@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade2.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-327 questions on 109 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+872 questions on 109 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 36c: English First Additional Language Grade 2, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, the survey and the chart were written for this app. Greetings, songs, the question of the day, guided and shared reading of the teacher's books and writing frames are classroom only. Draft, not teacher-reviewed.
 
@@ -59,6 +59,55 @@ Written for this app, not copied from a book.
 > Bananas: 9\
 > Oranges: 3
 
+### Passage party
+
+**A party for Gogo**
+
+> Today is Gogo's birthday. Lwazi and Nomsa make a card. Mom bakes a cake. Dad blows up red balloons. At six o'clock, Gogo comes home. "Surprise!" they shout. Gogo laughs. She blows out the candles.
+
+### Passage kite
+
+**The stuck kite**
+
+> Tumi's kite was stuck in a tall tree. She could not reach it. Tumi was sad. Her friend Bongi had an idea. "Let's ask Mr Nkosi for his long broom!" Mr Nkosi came with the broom. He pushed the kite, and it fell down. "Thank you!" said the girls.
+
+### Passage statue
+
+**The clay statue**
+
+> Mapula's class read a story about Mama Thandeka. In the story, she was a teacher long ago. She started the first school in her town. She taught many children to read. The class made a clay statue of her. They put flowers next to it.
+
+### Passage glasses
+
+**New glasses**
+
+> Lerato has new glasses. At school, Tom laughed and said, "Four eyes!" Lerato looked at the floor. Her friend Sam said, "Stop it, Tom. Glasses help Lerato to see." Tom's face went red. Later he said, "Sorry, Lerato. Your glasses are nice."
+
+### Passage song
+
+**A song for Sunrise Home**
+
+> The Grade 2 class learned a new song. Mrs Khumalo used her phone to make a video of the song. She sent it to the old people at Sunrise Home. The old people watched it and clapped. Then they sent a video back. It said, "Thank you, children!"
+
+### Passage pets
+
+**Our pets**
+
+> Our class asked: Which pet do you have?
+>
+> Dogs: 8 children\
+> Cats: 5 children\
+> Fish: 2 children
+
+### Passage transport
+
+**How we come to school**
+
+> Walk: 12 children\
+> Bus: 6 children\
+> Taxi: 9 children\
+> Car: 3 children
+
 ## ENGFAL-G2-T1-02-27
 
 ### ENGFAL-G2-T1-02-27-Q1: Choose one
@@ -103,6 +152,88 @@ The gap is shown as `___`.
 | Answer                | party                                      |
 | Hint                  | Read the sentence. Which word makes sense? |
 | Why (after answering) | Surprise! It is my birthday party!         |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-27-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Can you ___ up this balloon?                                                                                                   |
+| Option a ✔                   | blow                                                                                                                           |
+| Option b                     | unwrap                                                                                                                         |
+| Option c                     | remember                                                                                                                       |
+| Option d                     | present                                                                                                                        |
+| Answer                       | blow                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We blow air into a balloon to blow it up.                                                                                      |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-27-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo gives Ben a ___ for his birthday.                                                                                         |
+| Option a                     | forget                                                                                                                         |
+| Option b ✔                   | present                                                                                                                        |
+| Option c                     | celebrate                                                                                                                      |
+| Option d                     | blow                                                                                                                           |
+| Answer                       | present                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A present is a gift. Gogo gives Ben a present.                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-27-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lulu will ___ her present. It is a ball!                                                                                       |
+| Option a                     | blow                                                                                                                           |
+| Option b                     | forget                                                                                                                         |
+| Option c ✔                   | unwrap                                                                                                                         |
+| Option d                     | party                                                                                                                          |
+| Answer                       | unwrap                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To unwrap a present is to take the paper off it.                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-27-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | We can celebrate with a party.                                                        |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. To celebrate is to have fun on a special day, like a party.                      |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-27-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Do not ___ my birthday! It is on Friday.                                                                                       |
+| Option a                     | unwrap                                                                                                                         |
+| Option b                     | balloon                                                                                                                        |
+| Option c                     | blow                                                                                                                           |
+| Option d ✔                   | forget                                                                                                                         |
+| Answer                       | forget                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Do not forget means please remember.                                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
 The gap is shown as `___`.
 
@@ -153,6 +284,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T1-02-28-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We cut the bread with a ___.                                                                                                   |
+| Option a ✔                   | knife                                                                                                                          |
+| Option b                     | fork                                                                                                                           |
+| Option c                     | card                                                                                                                           |
+| Option d                     | wish                                                                                                                           |
+| Answer                       | knife                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We cut bread with a knife.                                                                                                     |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-28-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The ___ says: Come to my party on Saturday.                                                                                    |
+| Option a                     | fork                                                                                                                           |
+| Option b ✔                   | invitation                                                                                                                     |
+| Option c                     | believe                                                                                                                        |
+| Option d                     | yummy                                                                                                                          |
+| Answer                       | invitation                                                                                                                     |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | An invitation asks people to come to a party.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-28-Q6: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the opposite of give?                                                                                                  |
+| Option a                     | believe                                                                                                                        |
+| Option b                     | wish                                                                                                                           |
+| Option c ✔                   | receive                                                                                                                        |
+| Option d                     | yummy                                                                                                                          |
+| Answer                       | receive                                                                                                                        |
+| Hint                         | When you give, someone else gets.                                                                                              |
+| Why (after answering)        | Give and receive are opposites. To receive is to get.                                                                          |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T1-02-28-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | We can write on a card.                                                               |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. We write words on a card.                                                        |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-28-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | This cake is ___! I want more.                                                                                                 |
+| Option a                     | receive                                                                                                                        |
+| Option b                     | believe                                                                                                                        |
+| Option c                     | give                                                                                                                           |
+| Option d ✔                   | yummy                                                                                                                          |
+| Answer                       | yummy                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Yummy means it tastes very good.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T1-02-29
 
 ### ENGFAL-G2-T1-02-29-Q1: Choose one
@@ -199,6 +410,86 @@ The child sees the pictures without their words.
 | Why (after answering) | A plane can fly in the sky.                |
 
 The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-29-Q4: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Find the truck.                                                                                                                |
+| Option a ✔                   | 🚚 truck                                                                                                                       |
+| Option b                     | 🚌 bus                                                                                                                         |
+| Option c                     | 🚗 car                                                                                                                         |
+| Option d                     | 🚆 train                                                                                                                       |
+| Answer                       | truck                                                                                                                          |
+| Hint                         | Read the word. Look at each picture.                                                                                           |
+| Why (after answering)        | This is a truck. It carries big loads.                                                                                         |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-02-29-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana can ___ her bike to the shop.                                                                                              |
+| Option a                     | fly                                                                                                                            |
+| Option b ✔                   | ride                                                                                                                           |
+| Option c                     | slow                                                                                                                           |
+| Option d                     | fast                                                                                                                           |
+| Answer                       | ride                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We ride a bike.                                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-29-Q6: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | A snail is very fast.                                                                 |
+| Picture                               | 🐌 snail                                                                              |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. A snail is very slow.                                                             |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-29-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Mr Zulu will ___ the taxi to town.                                                                                             |
+| Option a                     | fly                                                                                                                            |
+| Option b                     | slow                                                                                                                           |
+| Option c ✔                   | drive                                                                                                                          |
+| Option d                     | fast                                                                                                                           |
+| Answer                       | drive                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A driver drives a taxi.                                                                                                        |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-29-Q8: Choose all that apply
+
+|                       | English                                                                 |
+| --------------------- | ----------------------------------------------------------------------- |
+| Question              | Which ones drive on a road?                                             |
+| Option a ✔            | 🚚 truck                                                                |
+| Option b ✔            | 🚌 bus                                                                  |
+| Option c              | ⛵ boat                                                                 |
+| Option d              | ✈️ plane                                                                |
+| Answer                | truck, bus                                                              |
+| Hint                  | Think of where each one goes.                                           |
+| Why (after answering) | A truck and a bus drive on a road. A boat goes on water. A plane flies. |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G2-T1-02-30
 
@@ -250,6 +541,86 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T1-02-30-Q4: Word bank
+
+|                               | English                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | The sun is very ___ today.                                                                                                     |
+| Option a                      | brave                                                                                                                          |
+| Option b                      | trip                                                                                                                           |
+| Option c                      | there                                                                                                                          |
+| Option d ✔                    | bright                                                                                                                         |
+| Answer                        | bright                                                                                                                         |
+| Hint                          | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)         | The sun is bright. It gives a lot of light.                                                                                    |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if b: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-30-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The ___ boy is not scared of the dark.                                                                                         |
+| Option a ✔                   | brave                                                                                                                          |
+| Option b                     | shiny                                                                                                                          |
+| Option c                     | travel                                                                                                                         |
+| Option d                     | here                                                                                                                           |
+| Answer                       | brave                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Brave means not scared.                                                                                                        |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-30-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Come ___ and sit next to me.                                                                                                   |
+| Option a                     | there                                                                                                                          |
+| Option b ✔                   | here                                                                                                                           |
+| Option c                     | trip                                                                                                                           |
+| Option d                     | shiny                                                                                                                          |
+| Answer                       | here                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Come here means come to this place.                                                                                            |
+| Mix-up if a: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-30-Q7: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one can we travel in?                                                           |
+| Option a                           | 🏠 house                                                                              |
+| Option b                           | 🌳 tree                                                                               |
+| Option c ✔                         | 🚆 train                                                                              |
+| Option d                           | 🪑 chair                                                                              |
+| Answer                             | train                                                                                 |
+| Hint                               | Which one moves and takes people places?                                              |
+| Why (after answering)              | We travel in a train. It is a kind of transportation.                                 |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-30-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A new coin is shiny.                                                                  |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A new coin is bright and shiny.                                                  |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T1-02-31
 
 ### ENGFAL-G2-T1-02-31-Q1: Word bank
@@ -300,6 +671,83 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T1-02-31-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lindi and Ayo play every day. They are ___.                                                                                    |
+| Option a                     | very                                                                                                                           |
+| Option b                     | sit                                                                                                                            |
+| Option c                     | saw                                                                                                                            |
+| Option d ✔                   | friends                                                                                                                        |
+| Answer                       | friends                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Lindi and Ayo are friends.                                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-31-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The elephant is ___ big.                                                                                                       |
+| Option a ✔                   | very                                                                                                                           |
+| Option b                     | sad                                                                                                                            |
+| Option c                     | saw                                                                                                                            |
+| Option d                     | friends                                                                                                                        |
+| Answer                       | very                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The elephant is very big.                                                                                                      |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-31-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Tom lost his ball. He is ___.                                                                                                  |
+| Option a                     | very                                                                                                                           |
+| Option b ✔                   | sad                                                                                                                            |
+| Option c                     | sit                                                                                                                            |
+| Option d                     | saw                                                                                                                            |
+| Answer                       | sad                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Tom lost his ball, so he is sad.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-31-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A dog can sit.                                                                        |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A dog can sit down.                                                              |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-31-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 2)    | saw                                                                 |
+| Option b (place 1)    | I                                                                   |
+| Option c (place 3)    | a                                                                   |
+| Option d (place 4)    | cow.                                                                |
+| Answer                | I → saw → a → cow.                                                  |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | I saw a cow.                                                        |
+
 ## ENGFAL-G2-T1-02-32
 
 ### ENGFAL-G2-T1-02-32-Q1: Word bank
@@ -342,6 +790,86 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. We sleep in a bed at night.                                                      |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T1-02-32-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The baby smiles. She is ___.                                                                                                   |
+| Option a                     | sleep                                                                                                                          |
+| Option b                     | doing                                                                                                                          |
+| Option c ✔                   | happy                                                                                                                          |
+| Option d                     | what                                                                                                                           |
+| Answer                       | happy                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A smile shows that she is happy.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-32-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the cat ___?                                                                                                           |
+| Option a                     | play                                                                                                                           |
+| Option b                     | happy                                                                                                                          |
+| Option c                     | sleep                                                                                                                          |
+| Option d ✔                   | doing                                                                                                                          |
+| Answer                       | doing                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | What is the cat doing?                                                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-32-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | A happy girl looks sad.                                               |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. A happy girl smiles. Sad is the opposite of happy.                |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T1-02-32-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Most bats ___ in the day.                                                                                                      |
+| Option a ✔                   | sleep                                                                                                                          |
+| Option b                     | what                                                                                                                           |
+| Option c                     | doing                                                                                                                          |
+| Option d                     | happy                                                                                                                          |
+| Answer                       | sleep                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Most bats sleep in the day and fly at night.                                                                                   |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-32-Q8: Choose one
+
+|                                   | English                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                          | Which one asks a question?                                                                                         |
+| Option a                          | I am happy.                                                                                                        |
+| Option b ✔                        | What is that?                                                                                                      |
+| Option c                          | We play ball.                                                                                                      |
+| Option d                          | Go to sleep.                                                                                                       |
+| Answer                            | What is that?                                                                                                      |
+| Hint                              | Look at the first word and the last mark.                                                                          |
+| Why (after answering)             | What is that? It starts with what and ends with a question mark.                                                   |
+| Mix-up if a: QUESTION_WORD_MISSED | Does not yet see that a question often starts with a question word (what, who, how) and ends with a question mark. |
+| Mix-up if c: QUESTION_WORD_MISSED | Does not yet see that a question often starts with a question word (what, who, how) and ends with a question mark. |
+| Mix-up if d: QUESTION_WORD_MISSED | Does not yet see that a question often starts with a question word (what, who, how) and ends with a question mark. |
+
 ## ENGFAL-G2-T1-02-33
 
 ### ENGFAL-G2-T1-02-33-Q1: Word bank
@@ -383,6 +911,88 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Good friends help each other.                                                    |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-33-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Mom cuts the ___. It is a round fruit.                                                                                         |
+| Option a                     | green                                                                                                                          |
+| Option b                     | wish                                                                                                                           |
+| Option c ✔                   | orange                                                                                                                         |
+| Option d                     | help                                                                                                                           |
+| Answer                       | orange                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Mom cuts the orange. An orange is a round fruit.                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-33-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | I ___ I had a puppy.                                                                                                           |
+| Option a                     | can't                                                                                                                          |
+| Option b                     | help                                                                                                                           |
+| Option c                     | orange                                                                                                                         |
+| Option d ✔                   | wish                                                                                                                           |
+| Answer                       | wish                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | I wish I had a puppy means I want a puppy.                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-33-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Mom asks Ben to ___ with the dishes.                                                                                           |
+| Option a ✔                   | help                                                                                                                           |
+| Option b                     | wish                                                                                                                           |
+| Option c                     | can't                                                                                                                          |
+| Option d                     | green                                                                                                                          |
+| Answer                       | help                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ben can help with the dishes.                                                                                                  |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-33-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Can't is short for cannot.                                                            |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Can't means cannot.                                                              |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T1-02-33-Q8: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is green?                                                                   |
+| Option a                           | 🍌 banana                                                                             |
+| Option b ✔                         | 🐸 frog                                                                               |
+| Option c                           | 🥕 carrot                                                                             |
+| Option d                           | 🍅 tomato                                                                             |
+| Answer                             | frog                                                                                  |
+| Hint                               | Think of the colour of each one.                                                      |
+| Why (after answering)              | A frog is green.                                                                      |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G2-T1-02-34
 
@@ -434,6 +1044,88 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T1-02-34-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Sit in ___ of the class.                                                                                                       |
+| Option a                     | top                                                                                                                            |
+| Option b                     | brave                                                                                                                          |
+| Option c ✔                   | front                                                                                                                          |
+| Option d                     | yellow                                                                                                                         |
+| Answer                       | front                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | In front means at the front.                                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-34-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The ___ firefighter helps people.                                                                                              |
+| Option a                     | front                                                                                                                          |
+| Option b                     | behind                                                                                                                         |
+| Option c                     | top                                                                                                                            |
+| Option d ✔                   | brave                                                                                                                          |
+| Answer                       | brave                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A brave person is not scared.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-02-34-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is yellow?                                                                  |
+| Option a ✔                         | 🍌 banana                                                                             |
+| Option b                           | 🐸 frog                                                                               |
+| Option c                           | 🍅 tomato                                                                             |
+| Option d                           | 🍇 grapes                                                                             |
+| Answer                             | banana                                                                                |
+| Hint                               | Think of the colour of each one.                                                      |
+| Why (after answering)              | A banana is yellow.                                                                   |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-02-34-Q7: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | A roof is under a house.                                              |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. A roof is on top of a house.                                      |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T1-02-34-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben hides ___ the tree.                                                                                                        |
+| Option a                     | yellow                                                                                                                         |
+| Option b ✔                   | behind                                                                                                                         |
+| Option c                     | brave                                                                                                                          |
+| Option d                     | front                                                                                                                          |
+| Answer                       | behind                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ben hides behind the tree, at its back.                                                                                        |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T1-04-03
 
 ### ENGFAL-G2-T1-04-03-Q1: Choose one
@@ -474,6 +1166,82 @@ The gap is shown as `___`.
 | Hint                        | Read the story again. Find the box.                                          |
 | Why (after answering)       | No. The story says it is a big box.                                          |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T1-04-03-Q4: Choose one
+
+|                                  | English                                                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| Passage                          | party                                                                              |
+| Question                         | What will this story be about?                                                     |
+| Option a                         | a trip on a bus                                                                    |
+| Option b                         | a lost dog                                                                         |
+| Option c ✔                       | a birthday party                                                                   |
+| Option d                         | a day at school                                                                    |
+| Answer                           | a birthday party                                                                   |
+| Hint                             | Read the title.                                                                    |
+| Why (after answering)            | The title is "A party for Gogo", so the story is about a party.                    |
+| Mix-up if a: PREDICT_CLUE_MISSED | Does not yet use the title or the first lines to guess what a story will be about. |
+| Mix-up if b: PREDICT_CLUE_MISSED | Does not yet use the title or the first lines to guess what a story will be about. |
+| Mix-up if d: PREDICT_CLUE_MISSED | Does not yet use the title or the first lines to guess what a story will be about. |
+
+### ENGFAL-G2-T1-04-03-Q5: Choose one
+
+|                              | English                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| Passage                      | party                                                   |
+| Question                     | Whose birthday is it?                                   |
+| Option a                     | Lwazi                                                   |
+| Option b                     | Nomsa                                                   |
+| Option c                     | Mom                                                     |
+| Option d ✔                   | Gogo                                                    |
+| Answer                       | Gogo                                                    |
+| Hint                         | Read the first sentence.                                |
+| Why (after answering)        | The story says: Today is Gogo's birthday.               |
+| Mix-up if a: CHARACTER_MIXED | Mixes up the people in the story: who did or said what. |
+| Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what. |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what. |
+
+### ENGFAL-G2-T1-04-03-Q6: True or false
+
+|                                 | English                                                 |
+| ------------------------------- | ------------------------------------------------------- |
+| Passage                         | party                                                   |
+| Question                        | Dad bakes the cake.                                     |
+| Answer                          | False                                                   |
+| Hint                            | Read the story again.                                   |
+| Why (after answering)           | No. Mom bakes the cake. Dad blows up the balloons.      |
+| Mix-up if true: CHARACTER_MIXED | Mixes up the people in the story: who did or said what. |
+
+### ENGFAL-G2-T1-04-03-Q7: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | party                                                                        |
+| Question                     | Who makes a card?                                                            |
+| Option a ✔                   | Lwazi and Nomsa                                                              |
+| Option b                     | Mom and Dad                                                                  |
+| Option c                     | Gogo                                                                         |
+| Option d                     | Sipho                                                                        |
+| Answer                       | Lwazi and Nomsa                                                              |
+| Hint                         | Read the story again.                                                        |
+| Why (after answering)        | The story says: Lwazi and Nomsa make a card.                                 |
+| Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T1-04-03-Q8: Choose all that apply
+
+|                       | English                                     |
+| --------------------- | ------------------------------------------- |
+| Passage               | party                                       |
+| Question              | What do they get ready?                     |
+| Option a ✔            | a card                                      |
+| Option b              | a hat                                       |
+| Option c ✔            | balloons                                    |
+| Option d ✔            | a cake                                      |
+| Answer                | a card, balloons, a cake                    |
+| Hint                  | Read the story again.                       |
+| Why (after answering) | They get a card, a cake and balloons ready. |
 
 ## ENGFAL-G2-T1-04-04
 
@@ -521,6 +1289,81 @@ The gap is shown as `___`.
 | Hint                  | What happens first in the story?                                    |
 | Why (after answering) | First the box comes. Then something goes "Woof!" Then Sipho smiles. |
 
+### ENGFAL-G2-T1-04-04-Q4: Put in order
+
+|                       | English                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| Passage               | party                                                                               |
+| Question              | Put the story in order.                                                             |
+| Option a (place 2)    | Gogo comes home.                                                                    |
+| Option b (place 1)    | Lwazi and Nomsa make a card.                                                        |
+| Option c (place 3)    | Gogo blows out the candles.                                                         |
+| Answer                | Lwazi and Nomsa make a card. → Gogo comes home. → Gogo blows out the candles.       |
+| Hint                  | What happens first in the story?                                                    |
+| Why (after answering) | First they make a card. Then Gogo comes home. At the end she blows out the candles. |
+
+### ENGFAL-G2-T1-04-04-Q5: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | party                                                                        |
+| Question                 | What do they shout?                                                          |
+| Option a                 | Happy birthday!                                                              |
+| Option b ✔               | Surprise!                                                                    |
+| Option c                 | Hello!                                                                       |
+| Option d                 | Thank you!                                                                   |
+| Answer                   | Surprise!                                                                    |
+| Hint                     | Read the story again.                                                        |
+| Why (after answering)    | The story says: "Surprise!" they shout.                                      |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T1-04-04-Q6: Choose one
+
+|                                  | English                                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Passage                          | party                                                                                         |
+| Question                         | How does Gogo feel?                                                                           |
+| Option a                         | tired                                                                                         |
+| Option b                         | angry                                                                                         |
+| Option c ✔                       | happy                                                                                         |
+| Option d                         | sad                                                                                           |
+| Answer                           | happy                                                                                         |
+| Hint                             | What does Gogo do when they shout?                                                            |
+| Why (after answering)            | Gogo laughs, so she is happy.                                                                 |
+| Mix-up if a: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+| Mix-up if b: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+| Mix-up if d: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+
+### ENGFAL-G2-T1-04-04-Q7: True or false
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | party                                                                        |
+| Question                     | Gogo comes home at six o'clock.                                              |
+| Answer                       | True                                                                         |
+| Hint                         | Read the story again.                                                        |
+| Why (after answering)        | Yes. The story says: At six o'clock, Gogo comes home.                        |
+| Mix-up if false: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T1-04-04-Q8: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | party                                                                        |
+| Question                 | What colour are the balloons?                                                |
+| Option a                 | blue                                                                         |
+| Option b                 | green                                                                        |
+| Option c                 | yellow                                                                       |
+| Option d ✔               | red                                                                          |
+| Answer                   | red                                                                          |
+| Hint                     | Find the balloons in the story.                                              |
+| Why (after answering)    | The story says: Dad blows up red balloons.                                   |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
 ## ENGFAL-G2-T1-05-02
 
 ### ENGFAL-G2-T1-05-02-Q1: Choose one
@@ -556,16 +1399,89 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T1-05-02-Q3: Choose one
 
-|                       | English                   |
-| --------------------- | ------------------------- |
-| Question              | Which word starts with j? |
-| Option a ✔            | jam                       |
-| Option b              | gap                       |
-| Option c              | yam                       |
-| Option d              | ham                       |
-| Answer                | jam                       |
-| Hint                  | Look for j at the start.  |
-| Why (after answering) | jam starts with j.        |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with j?                 |
+| Option a ✔            | jam                                       |
+| Option b              | gap                                       |
+| Option c              | yam                                       |
+| Option d              | ham                                       |
+| Answer                | jam                                       |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | jam starts with j.                        |
+
+### ENGFAL-G2-T1-05-02-Q4: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with j?                                                                           |
+| Option a ✔                    | jaw                                                                                                 |
+| Option b                      | saw                                                                                                 |
+| Option c                      | paw                                                                                                 |
+| Option d                      | raw                                                                                                 |
+| Answer                        | jaw                                                                                                 |
+| Hint                          | Say each word. Listen to the first sound.                                                           |
+| Why (after answering)         | jaw starts with j.                                                                                  |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T1-05-02-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Dad goes to his ___ every day.                                                                      |
+| Option a                      | jab                                                                                                 |
+| Option b ✔                    | job                                                                                                 |
+| Option c                      | jaw                                                                                                 |
+| Option d                      | jam                                                                                                 |
+| Answer                        | job                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Dad goes to his job. A job is the work you do.                                                      |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-02-Q6: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Jug and gum start the same.                                                                          |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Jug starts with j. Gum starts with g.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-02-Q7: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which sound starts jab?                                                                              |
+| Option a                 | ch                                                                                                   |
+| Option b                 | g                                                                                                    |
+| Option c ✔               | j                                                                                                    |
+| Option d                 | y                                                                                                    |
+| Answer                   | j                                                                                                    |
+| Hint                     | Say jab slowly.                                                                                      |
+| Why (after answering)    | jab starts with j: j-a-b.                                                                            |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-02-Q8: Choose all that apply
+
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which words start with j?                 |
+| Option a              | gap                                       |
+| Option b              | yak                                       |
+| Option c ✔            | jog                                       |
+| Option d ✔            | jab                                       |
+| Answer                | jog, jab                                  |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | jab and jog start with j.                 |
 
 ## ENGFAL-G2-T1-05-03
 
@@ -603,16 +1519,92 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T1-05-03-Q3: Choose one
 
-|                       | English                   |
-| --------------------- | ------------------------- |
-| Question              | Which word starts with r? |
-| Option a ✔            | red                       |
-| Option b              | led                       |
-| Option c              | wed                       |
-| Option d              | bed                       |
-| Answer                | red                       |
-| Hint                  | Look for r at the start.  |
-| Why (after answering) | red starts with r.        |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with r?                 |
+| Option a ✔            | red                                       |
+| Option b              | led                                       |
+| Option c              | wed                                       |
+| Option d              | bed                                       |
+| Answer                | red                                       |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | red starts with r.                        |
+
+### ENGFAL-G2-T1-05-03-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with r?                                                                             |
+| Option a                 | 🍋 lemon                                                                                             |
+| Option b                 | 🕸️ web                                                                                               |
+| Option c                 | 🍃 leaf                                                                                              |
+| Option d ✔               | 🚀 rocket                                                                                            |
+| Answer                   | rocket                                                                                               |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Rocket starts with r.                                                                                |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-03-Q5: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which name starts with r?                                                                            |
+| Option a ✔               | Rabia                                                                                                |
+| Option b                 | Lerato                                                                                               |
+| Option c                 | Wandile                                                                                              |
+| Answer                   | Rabia                                                                                                |
+| Hint                     | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)    | Rabia starts with r.                                                                                 |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-03-Q6: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | I ___ to catch the bus.                                                                             |
+| Option a ✔                    | run                                                                                                 |
+| Option b                      | rat                                                                                                 |
+| Option c                      | rob                                                                                                 |
+| Option d                      | rag                                                                                                 |
+| Answer                        | run                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | I run to catch the bus.                                                                             |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-03-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Ram and lamb start the same.                                                                         |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Ram starts with r. Lamb starts with l.                                                           |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-03-Q8: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which sound starts rag?                                                                              |
+| Option a                 | w                                                                                                    |
+| Option b ✔               | r                                                                                                    |
+| Option c                 | l                                                                                                    |
+| Option d                 | n                                                                                                    |
+| Answer                   | r                                                                                                    |
+| Hint                     | Say rag slowly.                                                                                      |
+| Why (after answering)    | rag starts with r: r-a-g.                                                                            |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T1-05-04
 
@@ -649,16 +1641,90 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T1-05-04-Q3: Choose one
 
-|                       | English                 |
-| --------------------- | ----------------------- |
-| Question              | Which word ends with x? |
-| Option a ✔            | wax                     |
-| Option b              | wag                     |
-| Option c              | was                     |
-| Option d              | wet                     |
-| Answer                | wax                     |
-| Hint                  | Look for x at the end.  |
-| Why (after answering) | wax ends with x.        |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with x?                  |
+| Option a ✔            | wax                                      |
+| Option b              | wag                                      |
+| Option c              | was                                      |
+| Option d              | wet                                      |
+| Answer                | wax                                      |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | wax ends with x.                         |
+
+### ENGFAL-G2-T1-05-04-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with w?                                                                             |
+| Option a                 | 🌋 volcano                                                                                           |
+| Option b ✔               | 🍉 watermelon                                                                                        |
+| Option c                 | 🌈 rainbow                                                                                           |
+| Answer                   | watermelon                                                                                           |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Watermelon starts with w.                                                                            |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-04-Q5: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with g?                                                                             |
+| Option a                      | win                                                                                                 |
+| Option b                      | wit                                                                                                 |
+| Option c ✔                    | wig                                                                                                 |
+| Option d                      | wet                                                                                                 |
+| Answer                        | wig                                                                                                 |
+| Hint                          | Say each word. Listen to the last sound.                                                            |
+| Why (after answering)         | wig ends with g: w-i-g.                                                                             |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T1-05-04-Q6: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has the e sound?                                                                          |
+| Option a                 | wit                                                                                                  |
+| Option b                 | wag                                                                                                  |
+| Option c ✔               | wet                                                                                                  |
+| Answer                   | wet                                                                                                  |
+| Hint                     | Say each word. Listen to the middle sound.                                                           |
+| Why (after answering)    | wet has e in the middle: w-e-t.                                                                      |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-04-Q7: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Our team will ___ the game.                                                                         |
+| Option a                      | wig                                                                                                 |
+| Option b                      | wet                                                                                                 |
+| Option c                      | wall                                                                                                |
+| Option d ✔                    | win                                                                                                 |
+| Answer                        | win                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Our team will win the game.                                                                         |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-04-Q8: True or false
+
+|                              | English                                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                     | Wall ends with the l sound.                                                                          |
+| Answer                       | True                                                                                                 |
+| Hint                         | Say each word. Listen to the last sound.                                                             |
+| Why (after answering)        | Yes. Wall ends with l.                                                                               |
+| Mix-up if false: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T1-05-05
 
@@ -709,6 +1775,80 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | mat and sat rhyme.                     |
 
+### ENGFAL-G2-T1-05-05-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦇 bat                                               |
+| Tile a                | b                                                    |
+| Tile b                | a                                                    |
+| Tile c                | t                                                    |
+| Tile d                | e                                                    |
+| Tile e                | d                                                    |
+| Answer                | bat                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Bat: b-a-t.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-05-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | ___ the dog softly.                                                                                 |
+| Option a ✔                    | Pat                                                                                                 |
+| Option b                      | Mat                                                                                                 |
+| Option c                      | Sat                                                                                                 |
+| Option d                      | Fat                                                                                                 |
+| Answer                        | Pat                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Pat the dog softly means touch it gently.                                                           |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-05-Q6: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with pat?                                                                      |
+| Option a                     | pit                                                                                              |
+| Option b ✔                   | sat                                                                                              |
+| Option c                     | pan                                                                                              |
+| Option d                     | pet                                                                                              |
+| Answer                       | sat                                                                                              |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | pat and sat rhyme: -at.                                                                          |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if c: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if d: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T1-05-05-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Rat and mat rhyme.                                                                               |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Rat and mat both end with -at.                                                              |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T1-05-05-Q8: Choose all that apply
+
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which words end with -at?                |
+| Option a              | fan                                      |
+| Option b              | map                                      |
+| Option c ✔            | mat                                      |
+| Option d ✔            | fat                                      |
+| Answer                | mat, fat                                 |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | mat and fat end with -at.                |
+
 ## ENGFAL-G2-T1-05-06
 
 ### ENGFAL-G2-T1-05-06-Q1: Make the word (letter tiles)
@@ -755,6 +1895,81 @@ The child sees the pictures without their words.
 | Why (after answering) | The man drives the bus.                    |
 
 The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-06-Q4: Choose one
+
+|                              | English                                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                     | Which word rhymes with can?                                                                          |
+| Option a                     | cap                                                                                                  |
+| Option b                     | cat                                                                                                  |
+| Option c ✔                   | ran                                                                                                  |
+| Option d                     | run                                                                                                  |
+| Answer                       | ran                                                                                                  |
+| Hint                         | Rhyming words end with the same sound.                                                               |
+| Why (after answering)        | can and ran rhyme: -an.                                                                              |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different.     |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different.     |
+| Mix-up if d: SOUND_MIXED     | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-06-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Dad opens a ___ of beans.                                                                           |
+| Option a                      | van                                                                                                 |
+| Option b                      | fan                                                                                                 |
+| Option c                      | man                                                                                                 |
+| Option d ✔                    | can                                                                                                 |
+| Answer                        | can                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Beans come in a can.                                                                                |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-06-Q6: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | It is hot. Switch on the ___.                                                                       |
+| Option a ✔                    | fan                                                                                                 |
+| Option b                      | pan                                                                                                 |
+| Option c                      | van                                                                                                 |
+| Option d                      | can                                                                                                 |
+| Answer                        | fan                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | A fan makes the air move.                                                                           |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-06-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Ran and run rhyme.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Rhyming words end with the same sound.                                                               |
+| Why (after answering)       | No. Ran ends with -an. Run ends with -un.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-06-Q8: Choose all that apply
+
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which words end with -an?                |
+| Option a              | men                                      |
+| Option b ✔            | man                                      |
+| Option c ✔            | van                                      |
+| Option d              | vat                                      |
+| Answer                | man, van                                 |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | man and van end with -an.                |
 
 ## ENGFAL-G2-T1-05-07
 
@@ -805,6 +2020,83 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | hen and men rhyme.                     |
 
+### ENGFAL-G2-T1-05-07-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🥅 net                                               |
+| Tile a                | n                                                    |
+| Tile b                | e                                                    |
+| Tile c                | t                                                    |
+| Tile d                | a                                                    |
+| Tile e                | i                                                    |
+| Answer                | net                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Net: n-e-t.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-07-Q5: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | A dog or a cat can be a ___.                                                                         |
+| Option a                 | pit                                                                                                  |
+| Option b ✔               | pet                                                                                                  |
+| Option c                 | pat                                                                                                  |
+| Option d                 | pot                                                                                                  |
+| Answer                   | pet                                                                                                  |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | A pet is an animal that lives with us.                                                               |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-07-Q6: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has the e sound?                                                                          |
+| Option a ✔               | get                                                                                                  |
+| Option b                 | got                                                                                                  |
+| Option c                 | gut                                                                                                  |
+| Answer                   | get                                                                                                  |
+| Hint                     | Say each word. Listen to the middle sound.                                                           |
+| Why (after answering)    | get has e in the middle: g-e-t.                                                                      |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-07-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Pet and pit rhyme.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Rhyming words end with the same sound.                                                               |
+| Why (after answering)       | No. Pet ends with -et. Pit ends with -it.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-07-Q8: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one has e like ten?                                                                            |
+| Option a                 | 🦇 bat                                                                                               |
+| Option b                 | 🚌 bus                                                                                               |
+| Option c ✔               | 🔔 bell                                                                                              |
+| Option d                 | 🐖 pig                                                                                               |
+| Answer                   | bell                                                                                                 |
+| Hint                     | Say the name of each picture. Listen to the middle sound.                                            |
+| Why (after answering)    | Bell has e in the middle, like ten.                                                                  |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G2-T1-05-08
 
 ### ENGFAL-G2-T1-05-08-Q1: Make the word (letter tiles)
@@ -854,6 +2146,83 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | sit and fit rhyme.                     |
 
+### ENGFAL-G2-T1-05-08-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 6️⃣ six                                               |
+| Tile a                | s                                                    |
+| Tile b                | i                                                    |
+| Tile c                | x                                                    |
+| Tile d                | e                                                    |
+| Tile e                | a                                                    |
+| Answer                | six                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Six: s-i-x.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-08-Q5: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Put the ___ on the pot.                                                                              |
+| Option a                      | lad                                                                                                  |
+| Option b                      | led                                                                                                  |
+| Option c                      | lip                                                                                                  |
+| Option d ✔                    | lid                                                                                                  |
+| Answer                        | lid                                                                                                  |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | A lid goes on top of a pot.                                                                          |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-08-Q6: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has the i sound?                                                                          |
+| Option a                 | fan                                                                                                  |
+| Option b ✔               | fin                                                                                                  |
+| Option c                 | fun                                                                                                  |
+| Answer                   | fin                                                                                                  |
+| Hint                     | Say each word. Listen to the middle sound.                                                           |
+| Why (after answering)    | fin has i in the middle: f-i-n.                                                                      |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-08-Q7: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one has i like pin?                                                                            |
+| Option a ✔               | 🐟 fish                                                                                              |
+| Option b                 | 🦊 fox                                                                                               |
+| Option c                 | 🛏️ bed                                                                                               |
+| Option d                 | ☀️ sun                                                                                               |
+| Answer                   | fish                                                                                                 |
+| Hint                     | Say the name of each picture. Listen to the middle sound.                                            |
+| Why (after answering)    | Fish has i, like pin.                                                                                |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-08-Q8: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Lid and kid rhyme.                                                                               |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Lid and kid both end with -id.                                                              |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
 ## ENGFAL-G2-T1-05-09
 
 ### ENGFAL-G2-T1-05-09-Q1: Make the word (letter tiles)
@@ -900,6 +2269,81 @@ The child sees the pictures without their words.
 | Why (after answering) | The tea is very hot.                       |
 
 The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-09-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦊 fox                                               |
+| Tile a                | f                                                    |
+| Tile b                | o                                                    |
+| Tile c                | x                                                    |
+| Tile d                | a                                                    |
+| Tile e                | u                                                    |
+| Answer                | fox                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Fox: f-o-x.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T1-05-09-Q5: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | The baby sleeps in a ___.                                                                            |
+| Option a                      | cat                                                                                                  |
+| Option b ✔                    | cot                                                                                                  |
+| Option c                      | cut                                                                                                  |
+| Option d                      | dot                                                                                                  |
+| Answer                        | cot                                                                                                  |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | A cot is a small bed for a baby.                                                                     |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-09-Q6: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with top?                                                                      |
+| Option a                     | tip                                                                                              |
+| Option b                     | pot                                                                                              |
+| Option c ✔                   | pop                                                                                              |
+| Option d                     | tap                                                                                              |
+| Answer                       | pop                                                                                              |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | top and pop rhyme: -op.                                                                          |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if d: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T1-05-09-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Rot and rat rhyme.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Rhyming words end with the same sound.                                                               |
+| Why (after answering)       | No. Rot ends with -ot. Rat ends with -at.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-09-Q8: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has the o sound?                                                                          |
+| Option a                 | let                                                                                                  |
+| Option b                 | lit                                                                                                  |
+| Option c ✔               | lot                                                                                                  |
+| Answer                   | lot                                                                                                  |
+| Hint                     | Say each word. Listen to the middle sound.                                                           |
+| Why (after answering)    | lot has o in the middle: l-o-t.                                                                      |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T1-05-10
 
@@ -950,6 +2394,82 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | run and fun rhyme.                     |
 
+### ENGFAL-G2-T1-05-10-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Blend the sounds: r-u-n.                                                                             |
+| Option a                 | ran                                                                                                  |
+| Option b ✔               | run                                                                                                  |
+| Option c                 | rub                                                                                                  |
+| Option d                 | sun                                                                                                  |
+| Answer                   | run                                                                                                  |
+| Hint                     | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)    | r-u-n makes run.                                                                                     |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T1-05-10-Q5: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | I crack a ___ and eat it.                                                                            |
+| Option a                      | net                                                                                                  |
+| Option b                      | not                                                                                                  |
+| Option c                      | nun                                                                                                  |
+| Option d ✔                    | nut                                                                                                  |
+| Answer                        | nut                                                                                                  |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | We crack a nut and eat it.                                                                           |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-10-Q6: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | I eat a ___ with jam.                                                                                |
+| Option a ✔               | bun                                                                                                  |
+| Option b                 | bin                                                                                                  |
+| Option c                 | ban                                                                                                  |
+| Answer                   | bun                                                                                                  |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | I eat a bun with jam. A bun is a small round bread.                                                  |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T1-05-10-Q7: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with nut?                                                                      |
+| Option a ✔                   | cut                                                                                              |
+| Option b                     | net                                                                                              |
+| Option c                     | not                                                                                              |
+| Option d                     | nun                                                                                              |
+| Answer                       | cut                                                                                              |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | nut and cut rhyme: -ut.                                                                          |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if c: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if d: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T1-05-10-Q8: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Fun and fan rhyme.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Rhyming words end with the same sound.                                                               |
+| Why (after answering)       | No. Fun ends with -un. Fan ends with -an.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
 ## ENGFAL-G2-T2-02-30
 
 ### ENGFAL-G2-T2-02-30-Q1: Word bank
@@ -990,6 +2510,86 @@ The gap is shown as `___`.
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Helpful people help others.                                                      |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-30-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We go down the ___ at the park.                                                                                                |
+| Option a                     | toys                                                                                                                           |
+| Option b ✔                   | slide                                                                                                                          |
+| Option c                     | pretend                                                                                                                        |
+| Option d                     | kind                                                                                                                           |
+| Answer                       | slide                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We go down the slide at the park.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-30-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | It is raining. We play ___.                                                                                                    |
+| Option a                     | outside                                                                                                                        |
+| Option b                     | slide                                                                                                                          |
+| Option c ✔                   | inside                                                                                                                         |
+| Option d                     | game                                                                                                                           |
+| Answer                       | inside                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | When it rains, we play inside the house.                                                                                       |
+| Mix-up if a: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-30-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Let's ___ we are lions!                                                                                                        |
+| Option a                     | game                                                                                                                           |
+| Option b                     | inside                                                                                                                         |
+| Option c                     | toys                                                                                                                           |
+| Option d ✔                   | pretend                                                                                                                        |
+| Answer                       | pretend                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To pretend is to play that you are someone or something else.                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-30-Q7: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is a toy?                                                                   |
+| Option a ✔                         | ⚽ ball                                                                               |
+| Option b                           | 🥕 carrot                                                                             |
+| Option c                           | 🍞 bread                                                                              |
+| Option d                           | 🥄 spoon                                                                              |
+| Answer                             | ball                                                                                  |
+| Hint                               | Which one do we play with?                                                            |
+| Why (after answering)              | A ball is a toy. We play with it.                                                     |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-30-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Hide and seek is a game.                                                              |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Hide and seek is a game we play with friends.                                    |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-02-31
@@ -1040,6 +2640,86 @@ The gap is shown as `___`.
 | Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 | Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T2-02-31-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The joke is funny. We ___.                                                                                                     |
+| Option a                     | listen                                                                                                                         |
+| Option b ✔                   | laugh                                                                                                                          |
+| Option c                     | share                                                                                                                          |
+| Option d                     | mean                                                                                                                           |
+| Answer                       | laugh                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A funny joke makes us laugh.                                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-31-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ to the teacher when she talks.                                                                                             |
+| Option a                     | Laugh                                                                                                                          |
+| Option b                     | Share                                                                                                                          |
+| Option c ✔                   | Listen                                                                                                                         |
+| Option d                     | Hug                                                                                                                            |
+| Answer                       | Listen                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We listen to the teacher when she talks.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-31-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ayo can ___ his crayons with Tom.                                                                                              |
+| Option a                     | listen                                                                                                                         |
+| Option b                     | hug                                                                                                                            |
+| Option c                     | understand                                                                                                                     |
+| Option d ✔                   | share                                                                                                                          |
+| Answer                       | share                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To share is to let others use your things too.                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-31-Q7: Choose one
+
+|                                    | English                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                           | What is the opposite of nice?                                                                                                  |
+| Option a ✔                         | mean                                                                                                                           |
+| Option b                           | kind                                                                                                                           |
+| Option c                           | share                                                                                                                          |
+| Option d                           | laugh                                                                                                                          |
+| Answer                             | mean                                                                                                                           |
+| Hint                               | Think of a word for someone who is not nice.                                                                                   |
+| Why (after answering)              | Mean is the opposite of nice. Kind means the same as nice.                                                                     |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
+| Mix-up if c: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-31-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Friends can hold hands.                                                               |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Friends can hold hands when they walk together.                                  |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T2-02-32
 
 ### ENGFAL-G2-T2-02-32-Q1: Word bank
@@ -1082,6 +2762,86 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. We pay money to buy bread at a shop.                                             |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T2-02-32-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | My ___ is to read ten books.                                                                                                   |
+| Option a                     | money                                                                                                                          |
+| Option b ✔                   | goal                                                                                                                           |
+| Option c                     | quicker                                                                                                                        |
+| Option d                     | earn                                                                                                                           |
+| Answer                       | goal                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A goal is something you want to do.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-32-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | A car is ___ than a bike.                                                                                                      |
+| Option a                     | neater                                                                                                                         |
+| Option b                     | excellent                                                                                                                      |
+| Option c ✔                   | quicker                                                                                                                        |
+| Option d                     | earn                                                                                                                           |
+| Answer                       | quicker                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A car goes faster than a bike. It is quicker.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-32-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | People ___ money when they work.                                                                                               |
+| Option a                     | set                                                                                                                            |
+| Option b                     | goal                                                                                                                           |
+| Option c                     | neater                                                                                                                         |
+| Option d ✔                   | earn                                                                                                                           |
+| Answer                       | earn                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To earn money is to get money for work.                                                                                        |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-32-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means very, very good?                                                                                              |
+| Option a ✔                   | excellent                                                                                                                      |
+| Option b                     | future                                                                                                                         |
+| Option c                     | money                                                                                                                          |
+| Option d                     | neater                                                                                                                         |
+| Answer                       | excellent                                                                                                                      |
+| Hint                         | Think of a word a teacher writes on good work.                                                                                 |
+| Why (after answering)        | Excellent means very, very good.                                                                                               |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-32-Q8: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | Yesterday is in the future.                                                           |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. The future is the time still to come. Yesterday is in the past.                   |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T2-02-33
 
 ### ENGFAL-G2-T2-02-33-Q1: Word bank
@@ -1122,6 +2882,86 @@ The gap is shown as `___`.
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. When you practise, you get better.                                               |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-33-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lebo works every day. She is ___.                                                                                              |
+| Option a                     | easy                                                                                                                           |
+| Option b ✔                   | hard-working                                                                                                                   |
+| Option c                     | competition                                                                                                                    |
+| Option d                     | plan                                                                                                                           |
+| Answer                       | hard-working                                                                                                                   |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Lebo works every day, so she is hard-working.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-33-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo gave Ben a gift. He is ___.                                                                                               |
+| Option a                     | easy                                                                                                                           |
+| Option b                     | competition                                                                                                                    |
+| Option c ✔                   | thankful                                                                                                                       |
+| Option d                     | difficult                                                                                                                      |
+| Answer                       | thankful                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ben got a gift, so he is thankful.                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-33-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We run in a ___ at school.                                                                                                     |
+| Option a                     | plan                                                                                                                           |
+| Option b                     | proud                                                                                                                          |
+| Option c                     | clever                                                                                                                         |
+| Option d ✔                   | competition                                                                                                                    |
+| Answer                       | competition                                                                                                                    |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A race is a competition.                                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-33-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the opposite of difficult?                                                                                             |
+| Option a ✔                   | easy                                                                                                                           |
+| Option b                     | clever                                                                                                                         |
+| Option c                     | proud                                                                                                                          |
+| Option d                     | hard-working                                                                                                                   |
+| Answer                       | easy                                                                                                                           |
+| Hint                         | Difficult means hard.                                                                                                          |
+| Why (after answering)        | Easy is the opposite of difficult.                                                                                             |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-33-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A clever dog can learn tricks.                                                        |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Clever means quick to learn.                                                     |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-02-34
@@ -1174,6 +3014,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T2-02-34-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We went on a long ___ by bus.                                                                                                  |
+| Option a                     | surgery                                                                                                                        |
+| Option b ✔                   | journey                                                                                                                        |
+| Option c                     | grumpy                                                                                                                         |
+| Option d                     | anxious                                                                                                                        |
+| Answer                       | journey                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A journey is a trip from one place to another.                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-34-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We walked far. Our legs are ___.                                                                                               |
+| Option a                     | early                                                                                                                          |
+| Option b                     | journey                                                                                                                        |
+| Option c ✔                   | tired                                                                                                                          |
+| Option d                     | thirsty                                                                                                                        |
+| Answer                       | tired                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | After a long walk, our legs are tired.                                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-34-Q6: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means not happy?                                                                                                    |
+| Option a                     | early                                                                                                                          |
+| Option b                     | hungry                                                                                                                         |
+| Option c                     | late                                                                                                                           |
+| Option d ✔                   | unhappy                                                                                                                        |
+| Answer                       | unhappy                                                                                                                        |
+| Hint                         | Look for a word that is about feelings.                                                                                        |
+| Why (after answering)        | Unhappy means not happy.                                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-34-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Sam wanted to win. He lost. He is ___.                                                                                         |
+| Option a ✔                   | disappointed                                                                                                                   |
+| Option b                     | early                                                                                                                          |
+| Option c                     | thirsty                                                                                                                        |
+| Option d                     | journey                                                                                                                        |
+| Answer                       | disappointed                                                                                                                   |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Sam did not get what he wanted, so he is disappointed.                                                                         |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-34-Q8: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | A grumpy man smiles a lot.                                                            |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. A grumpy person is cross and does not smile much.                                 |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T2-02-36
 
 ### ENGFAL-G2-T2-02-36-Q1: Word bank
@@ -1222,20 +3142,108 @@ The gap is shown as `___`.
 | Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 | Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T2-02-36-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Do not ___ the glass. It will break.                                                                                           |
+| Option a                     | calm                                                                                                                           |
+| Option b ✔                   | drop                                                                                                                           |
+| Option c                     | careful                                                                                                                        |
+| Option d                     | mistake                                                                                                                        |
+| Answer                       | drop                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | If we drop a glass, it can break.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-36-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Say sorry. ___ to your friend.                                                                                                 |
+| Option a                     | Calm                                                                                                                           |
+| Option b                     | Break                                                                                                                          |
+| Option c ✔                   | Apologise                                                                                                                      |
+| Option d                     | Drop                                                                                                                           |
+| Answer                       | Apologise                                                                                                                      |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To apologise is to say sorry.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-36-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Take a deep breath and stay ___.                                                                                               |
+| Option a                     | careless                                                                                                                       |
+| Option b                     | break                                                                                                                          |
+| Option c                     | mistake                                                                                                                        |
+| Option d ✔                   | calm                                                                                                                           |
+| Answer                       | calm                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A deep breath helps us stay calm.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-36-Q7: Choose one
+
+|                               | English                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | Which word means not careful?                                                                                                  |
+| Option a ✔                    | careless                                                                                                                       |
+| Option b                      | carefully                                                                                                                      |
+| Option c                      | calm                                                                                                                           |
+| Option d                      | sorry                                                                                                                          |
+| Answer                        | careless                                                                                                                       |
+| Hint                          | Think of someone who drops things a lot.                                                                                       |
+| Why (after answering)         | Careless means not careful.                                                                                                    |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if c: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-36-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Mom mixes eggs in a pan. She makes ___ eggs.                                                                                   |
+| Option a                     | careless                                                                                                                       |
+| Option b                     | calm                                                                                                                           |
+| Option c ✔                   | scrambled                                                                                                                      |
+| Option d                     | sorry                                                                                                                          |
+| Answer                       | scrambled                                                                                                                      |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Eggs mixed and cooked in a pan are scrambled eggs.                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T2-02-37
 
 ### ENGFAL-G2-T2-02-37-Q1: Choose one
 
 |                       | English                              |
 | --------------------- | ------------------------------------ |
-| Question              | Find the angry.                      |
+| Question              | Find the angry face.                 |
 | Option a ✔            | 😠 angry                             |
 | Option b              | 😀 happy                             |
 | Option c              | 😢 sad                               |
 | Option d              | 😨 scared                            |
 | Answer                | angry                                |
 | Hint                  | Read the word. Look at each picture. |
-| Why (after answering) | This is a angry.                     |
+| Why (after answering) | This face is angry.                  |
 
 The child sees the pictures without their words.
 
@@ -1269,6 +3277,88 @@ The gap is shown as `___`.
 | Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-37-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The dog runs ___ from the bee.                                                                                                 |
+| Option a                     | ground                                                                                                                         |
+| Option b                     | oops                                                                                                                           |
+| Option c ✔                   | away                                                                                                                           |
+| Option d                     | forget                                                                                                                         |
+| Answer                       | away                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The dog runs away from the bee.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-37-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The leaves fall on the ___.                                                                                                    |
+| Option a                     | away                                                                                                                           |
+| Option b                     | worry                                                                                                                          |
+| Option c                     | hurt                                                                                                                           |
+| Option d ✔                   | ground                                                                                                                         |
+| Answer                       | ground                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Leaves fall down on the ground.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-37-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___! I dropped my pencil.                                                                                                      |
+| Option a ✔                   | Oops                                                                                                                           |
+| Option b                     | Away                                                                                                                           |
+| Option c                     | Worry                                                                                                                          |
+| Option d                     | Ground                                                                                                                         |
+| Answer                       | Oops                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We say oops when we make a small mistake.                                                                                      |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-37-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A cut can hurt.                                                                       |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A cut can hurt. It is sore.                                                      |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-37-Q8: Word bank
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | Do not ___. We will find the book.                                                                                             |
+| Option a                       | worried                                                                                                                        |
+| Option b ✔                     | worry                                                                                                                          |
+| Option c                       | angry                                                                                                                          |
+| Option d                       | path                                                                                                                           |
+| Answer                         | worry                                                                                                                          |
+| Hint                           | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)          | Do not worry means do not be upset.                                                                                            |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping).                                                 |
+| Mix-up if c: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
 The gap is shown as `___`.
 
@@ -1312,6 +3402,86 @@ The gap is shown as `___`.
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A forest is a place with many trees.                                             |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-38-Q4: Word bank
+
+|                                    | English                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                           | Lisa is the ___ of Mr and Mrs Dube.                                                                                            |
+| Option a                           | son                                                                                                                            |
+| Option b                           | safe                                                                                                                           |
+| Option c ✔                         | daughter                                                                                                                       |
+| Option d                           | wear                                                                                                                           |
+| Answer                             | daughter                                                                                                                       |
+| Hint                               | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)              | Lisa is a girl, so she is their daughter.                                                                                      |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
+| Mix-up if b: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-38-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We are late! ___ up!                                                                                                           |
+| Option a                     | Wear                                                                                                                           |
+| Option b                     | Safe                                                                                                                           |
+| Option c                     | Lost                                                                                                                           |
+| Option d ✔                   | Hurry                                                                                                                          |
+| Answer                       | Hurry                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Hurry up means go faster.                                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-38-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is unsafe?                                                                  |
+| Option a ✔                         | playing with fire                                                                     |
+| Option b                           | wearing a seatbelt                                                                    |
+| Option c                           | looking both ways                                                                     |
+| Option d                           | washing hands                                                                         |
+| Answer                             | playing with fire                                                                     |
+| Hint                               | Which one can hurt us?                                                                |
+| Why (after answering)              | Playing with fire is unsafe. It can burn us.                                          |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-38-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Zola cannot find her way home. She is ___.                                                                                     |
+| Option a                     | safe                                                                                                                           |
+| Option b ✔                   | lost                                                                                                                           |
+| Option c                     | wear                                                                                                                           |
+| Option d                     | son                                                                                                                            |
+| Answer                       | lost                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Zola is lost. She does not know the way.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-38-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A responsible child looks after things.                                               |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Responsible means you take good care of things.                                  |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-02-39
@@ -1362,6 +3532,86 @@ The gap is shown as `___`.
 | Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
+### ENGFAL-G2-T2-02-39-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Thabo must ___ the chickens every day.                                                                                         |
+| Option a                     | torn                                                                                                                           |
+| Option b                     | fault                                                                                                                          |
+| Option c ✔                   | feed                                                                                                                           |
+| Option d                     | everyone                                                                                                                       |
+| Answer                       | feed                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To feed the chickens is to give them food.                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-39-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The shirt has a big hole. It is ___.                                                                                           |
+| Option a                     | clean                                                                                                                          |
+| Option b                     | feed                                                                                                                           |
+| Option c                     | adventure                                                                                                                      |
+| Option d ✔                   | torn                                                                                                                           |
+| Answer                       | torn                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A shirt with a hole is torn.                                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-39-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ in the class came. Nobody stayed home.                                                                                     |
+| Option a ✔                   | Everyone                                                                                                                       |
+| Option b                     | No one                                                                                                                         |
+| Option c                     | Animal                                                                                                                         |
+| Option d                     | Fault                                                                                                                          |
+| Answer                       | Everyone                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Everyone came. Nobody stayed home.                                                                                             |
+| Mix-up if b: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-39-Q7: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is an animal?                                                               |
+| Option a                           | 🌳 tree                                                                               |
+| Option b ✔                         | 🦓 zebra                                                                              |
+| Option c                           | 🏠 house                                                                              |
+| Option d                           | 🚗 car                                                                                |
+| Answer                             | zebra                                                                                 |
+| Hint                               | Which one is alive and can move by itself?                                            |
+| Why (after answering)              | A zebra is an animal.                                                                 |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-39-Q8: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | A clean plate has food.                                                               |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. A clean plate has no food on it.                                                  |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T2-02-40
 
 ### ENGFAL-G2-T2-02-40-Q1: Word bank
@@ -1404,6 +3654,89 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A bike has two wheels, and each wheel has a tyre.                                |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-40-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ does a bird fly? It flaps its wings.                                                                                       |
+| Option a                     | Home                                                                                                                           |
+| Option b                     | Rode                                                                                                                           |
+| Option c ✔                   | How                                                                                                                            |
+| Option d                     | Tyre                                                                                                                           |
+| Answer                       | How                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | How asks the way something is done.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-40-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | After school, we walk ___.                                                                                                     |
+| Option a                     | tyre                                                                                                                           |
+| Option b                     | how                                                                                                                            |
+| Option c                     | rode                                                                                                                           |
+| Option d ✔                   | home                                                                                                                           |
+| Answer                       | home                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | After school, we walk home.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-40-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The car has a flat ___.                                                                                                        |
+| Option a ✔                   | tyre                                                                                                                           |
+| Option b                     | home                                                                                                                           |
+| Option c                     | waited                                                                                                                         |
+| Option d                     | how                                                                                                                            |
+| Answer                       | tyre                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A flat tyre has no air in it.                                                                                                  |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-40-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | Gogo.                                                               |
+| Option b (place 1)    | We                                                                  |
+| Option c (place 3)    | for                                                                 |
+| Option d (place 2)    | waited                                                              |
+| Answer                | We → waited → for → Gogo.                                           |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | We waited for Gogo.                                                 |
+
+### ENGFAL-G2-T2-02-40-Q8: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one has tyres?                                                                  |
+| Option a                           | ⛵ boat                                                                               |
+| Option b ✔                         | 🚗 car                                                                                |
+| Option c                           | 🏠 house                                                                              |
+| Option d                           | 🌳 tree                                                                               |
+| Answer                             | car                                                                                   |
+| Hint                               | Which one has wheels?                                                                 |
+| Why (after answering)              | A car has tyres on its wheels.                                                        |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-02-41
 
@@ -1455,6 +3788,86 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T2-02-41-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana plays ___ her friend.                                                                                                      |
+| Option a                     | we                                                                                                                             |
+| Option b                     | had                                                                                                                            |
+| Option c ✔                   | with                                                                                                                           |
+| Option d                     | tree                                                                                                                           |
+| Answer                       | with                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ana plays with her friend.                                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-41-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ are in Grade 2.                                                                                                            |
+| Option a                     | Had                                                                                                                            |
+| Option b                     | With                                                                                                                           |
+| Option c                     | Tree                                                                                                                           |
+| Option d ✔                   | We                                                                                                                             |
+| Answer                       | We                                                                                                                             |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We are in Grade 2.                                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-41-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The bird sits in the ___.                                                                                                      |
+| Option a ✔                   | tree                                                                                                                           |
+| Option b                     | with                                                                                                                           |
+| Option c                     | had                                                                                                                            |
+| Option d                     | we                                                                                                                             |
+| Answer                       | tree                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The bird sits in the tree.                                                                                                     |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-41-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Let's means let us.                                                                   |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Let's is short for let us.                                                       |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-41-Q8: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one grows on a tree?                                                            |
+| Option a                           | 🥕 carrot                                                                             |
+| Option b ✔                         | 🥭 mango                                                                              |
+| Option c                           | 🥔 potato                                                                             |
+| Option d                           | 🥚 egg                                                                                |
+| Answer                             | mango                                                                                 |
+| Hint                               | Think of fruit we pick from a tree.                                                   |
+| Why (after answering)              | A mango grows on a tree.                                                              |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T2-02-42
 
 ### ENGFAL-G2-T2-02-42-Q1: Word bank
@@ -1505,6 +3918,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T2-02-42-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Sipho rides his ___ to school.                                                                                                 |
+| Option a                     | idea                                                                                                                           |
+| Option b                     | half                                                                                                                           |
+| Option c ✔                   | bike                                                                                                                           |
+| Option d                     | please                                                                                                                         |
+| Answer                       | bike                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We ride a bike.                                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-42-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Let's make a kite! What a good ___!                                                                                            |
+| Option a                     | please                                                                                                                         |
+| Option b                     | garden                                                                                                                         |
+| Option c                     | half                                                                                                                           |
+| Option d ✔                   | idea                                                                                                                           |
+| Answer                       | idea                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | What a good idea! An idea is a new thought or plan.                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-42-Q6: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Half of 4 is 2.                                                                       |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Make two equal parts.                                                                 |
+| Why (after answering)                  | Yes. 4 is 2 and 2. Half of 4 is 2.                                                    |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-42-Q7: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | What can grow in a garden?                                                            |
+| Option a ✔                         | 🌸 flower                                                                             |
+| Option b                           | 🚗 car                                                                                |
+| Option c                           | 📱 phone                                                                              |
+| Option d                           | 🚌 bus                                                                                |
+| Answer                             | flower                                                                                |
+| Hint                               | Which one is a plant?                                                                 |
+| Why (after answering)              | A flower can grow in a garden.                                                        |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-42-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ pass the salt.                                                                                                             |
+| Option a                     | Half                                                                                                                           |
+| Option b ✔                   | Please                                                                                                                         |
+| Option c                     | Idea                                                                                                                           |
+| Option d                     | Garden                                                                                                                         |
+| Answer                       | Please                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Please is a kind word we use when we ask.                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T2-02-43
 
 ### ENGFAL-G2-T2-02-43-Q1: Word bank
@@ -1548,20 +4041,102 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. A drum is loud when you hit it.                                                  |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T2-02-43-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | How much does the bread ___?                                                                                                   |
+| Option a                     | enough                                                                                                                         |
+| Option b                     | noise                                                                                                                          |
+| Option c ✔                   | cost                                                                                                                           |
+| Option d                     | kitten                                                                                                                         |
+| Answer                       | cost                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Cost tells how much money we pay.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-43-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben has ___ money to buy a sweet.                                                                                              |
+| Option a                     | cost                                                                                                                           |
+| Option b                     | together                                                                                                                       |
+| Option c                     | noise                                                                                                                          |
+| Option d ✔                   | enough                                                                                                                         |
+| Answer                       | enough                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Enough means as much as he needs.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-43-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which animal has kittens?                                                             |
+| Option a ✔                         | 🐈 cat                                                                                |
+| Option b                           | 🐕 dog                                                                                |
+| Option c                           | 🐄 cow                                                                                |
+| Option d                           | 🦆 duck                                                                               |
+| Answer                             | cat                                                                                   |
+| Hint                               | A kitten grows up to be this animal.                                                  |
+| Why (after answering)              | A cat has kittens. A kitten is a baby cat.                                            |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-02-43-Q7: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | A quiet room is noisy.                                                |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. A quiet room has no noise.                                        |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T2-02-43-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Two kittens play ___ in the box.                                                                                               |
+| Option a                     | cost                                                                                                                           |
+| Option b ✔                   | together                                                                                                                       |
+| Option c                     | enough                                                                                                                         |
+| Option d                     | noise                                                                                                                          |
+| Answer                       | together                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | They play together, with each other.                                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T2-02-44
 
 ### ENGFAL-G2-T2-02-44-Q1: Word bank
 
 |                       | English                                    |
 | --------------------- | ------------------------------------------ |
-| Question              | My ___ is my mother's sister.              |
+| Question              | Zola's ___ is her mother's sister.         |
 | Option a ✔            | aunt                                       |
 | Option b              | cousin                                     |
 | Option c              | needs                                      |
 | Option d              | was                                        |
 | Answer                | aunt                                       |
 | Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | My aunt is my mother's sister.             |
+| Why (after answering) | Zola's aunt is her mother's sister.        |
 
 The gap is shown as `___`.
 
@@ -1590,6 +4165,86 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A plant needs water to grow.                                                     |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-44-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Zola's aunt has a son. He is Zola's ___.                                                                                       |
+| Option a                     | aunt                                                                                                                           |
+| Option b                     | was                                                                                                                            |
+| Option c ✔                   | cousin                                                                                                                         |
+| Option d                     | needs                                                                                                                          |
+| Answer                       | cousin                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The son of an aunt is a cousin. He is Zola's cousin.                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-44-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Thabo laughs and claps. He is ___.                                                                                             |
+| Option a                     | was                                                                                                                            |
+| Option b                     | needs                                                                                                                          |
+| Option c                     | cousin                                                                                                                         |
+| Option d ✔                   | happy                                                                                                                          |
+| Answer                       | happy                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Laughing and clapping show that Thabo is happy.                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-44-Q6: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word tells about yesterday?                                                                                              |
+| Option a ✔                   | was                                                                                                                            |
+| Option b                     | needs                                                                                                                          |
+| Option c                     | happy                                                                                                                          |
+| Option d                     | cousin                                                                                                                         |
+| Answer                       | was                                                                                                                            |
+| Hint                         | Which word tells that it is past?                                                                                              |
+| Why (after answering)        | Was tells about the past: It was hot yesterday.                                                                                |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-44-Q7: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | A car needs grass to go.                                                              |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. A car needs fuel, like petrol, to go. A cow eats grass.                           |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-44-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo ___ her glasses to read.                                                                                                  |
+| Option a                     | was                                                                                                                            |
+| Option b ✔                   | needs                                                                                                                          |
+| Option c                     | happy                                                                                                                          |
+| Option d                     | cousin                                                                                                                         |
+| Answer                       | needs                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Gogo needs her glasses to read.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T2-02-45
 
@@ -1638,6 +4293,86 @@ The gap is shown as `___`.
 | Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-45-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The class ___ to the story.                                                                                                    |
+| Option a                     | dinner                                                                                                                         |
+| Option b                     | wasn't                                                                                                                         |
+| Option c ✔                   | listened                                                                                                                       |
+| Option d                     | flowers                                                                                                                        |
+| Answer                       | listened                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The class listened to the story.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-45-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The milk ___ cold. It was warm.                                                                                                |
+| Option a                     | beautiful                                                                                                                      |
+| Option b                     | dinner                                                                                                                         |
+| Option c                     | listened                                                                                                                       |
+| Option d ✔                   | wasn't                                                                                                                         |
+| Answer                       | wasn't                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The milk wasn't cold. Wasn't means was not.                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-45-Q6: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Wasn't means was not.                                                                 |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Wasn't is short for was not.                                                     |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-45-Q7: Choose one
+
+|                                    | English                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                           | Which one is a flower?                                                                                                         |
+| Option a ✔                         | 🌹 rose                                                                                                                        |
+| Option b                           | 🥕 carrot                                                                                                                      |
+| Option c                           | 🍃 leaf                                                                                                                        |
+| Option d                           | 🌳 tree                                                                                                                        |
+| Answer                             | rose                                                                                                                           |
+| Hint                               | Which one has petals?                                                                                                          |
+| Why (after answering)              | A rose is a flower.                                                                                                            |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
+| Mix-up if c: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-45-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The rainbow is ___.                                                                                                            |
+| Option a                     | dinner                                                                                                                         |
+| Option b ✔                   | beautiful                                                                                                                      |
+| Option c                     | listened                                                                                                                       |
+| Option d                     | wasn't                                                                                                                         |
+| Answer                       | beautiful                                                                                                                      |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A rainbow is beautiful. It is very pretty.                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T2-02-46
 
@@ -1689,6 +4424,81 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T2-02-46-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The bus will come ___.                                                                                                         |
+| Option a                     | dozen                                                                                                                          |
+| Option b                     | friends                                                                                                                        |
+| Option c ✔                   | soon                                                                                                                           |
+| Option d                     | didn't                                                                                                                         |
+| Answer                       | soon                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Soon means in a short time.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-46-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Thandi has many ___ at school.                                                                                                 |
+| Option a                     | soon                                                                                                                           |
+| Option b                     | come                                                                                                                           |
+| Option c                     | dozen                                                                                                                          |
+| Option d ✔                   | friends                                                                                                                        |
+| Answer                       | friends                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Thandi has many friends at school.                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-46-Q6: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | Soon means a long time ago.                                                           |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. Soon means in a short time from now.                                              |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-46-Q7: Choose one
+
+|                               | English                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | Which word means did not?                                                                                                      |
+| Option a ✔                    | didn't                                                                                                                         |
+| Option b                      | don't                                                                                                                          |
+| Option c                      | dozen                                                                                                                          |
+| Option d                      | come                                                                                                                           |
+| Answer                        | didn't                                                                                                                         |
+| Hint                          | Say each word slowly. Which one is two words?                                                                                  |
+| Why (after answering)         | Didn't is short for did not.                                                                                                   |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if d: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-46-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | soon.                                                               |
+| Option b (place 1)    | We                                                                  |
+| Option c (place 2)    | will                                                                |
+| Option d (place 3)    | come                                                                |
+| Answer                | We → will → come → soon.                                            |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | We will come soon.                                                  |
+
 ## ENGFAL-G2-T2-02-47
 
 ### ENGFAL-G2-T2-02-47-Q1: Word bank
@@ -1731,6 +4541,86 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A snail is wet and slimy.                                                        |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-47-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Carry the cups on a ___.                                                                                                       |
+| Option a                     | joked                                                                                                                          |
+| Option b ✔                   | tray                                                                                                                           |
+| Option c                     | slimy                                                                                                                          |
+| Option d                     | heard                                                                                                                          |
+| Answer                       | tray                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We carry cups on a tray.                                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-47-Q5: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means said something funny?                                                                                         |
+| Option a                     | heard                                                                                                                          |
+| Option b                     | tray                                                                                                                           |
+| Option c ✔                   | joked                                                                                                                          |
+| Option d                     | slimy                                                                                                                          |
+| Answer                       | joked                                                                                                                          |
+| Hint                         | What does a funny person do?                                                                                                   |
+| Why (after answering)        | Joked means told a joke or said something funny.                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T2-02-47-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lebo ___ a bird sing.                                                                                                          |
+| Option a                     | tray                                                                                                                           |
+| Option b                     | slimy                                                                                                                          |
+| Option c                     | joked                                                                                                                          |
+| Option d ✔                   | heard                                                                                                                          |
+| Answer                       | heard                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Lebo heard a bird. She used her ears.                                                                                          |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-47-Q7: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | We hear with our eyes.                                                                |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. We hear with our ears. We see with our eyes.                                      |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-47-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The frog feels wet and ___.                                                                                                    |
+| Option a ✔                   | slimy                                                                                                                          |
+| Option b                     | tray                                                                                                                           |
+| Option c                     | heard                                                                                                                          |
+| Option d                     | laughed                                                                                                                        |
+| Answer                       | slimy                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Slimy means wet and slippery.                                                                                                  |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T2-02-48
 
@@ -1780,6 +4670,85 @@ The gap is shown as `___`.
 | Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
+### ENGFAL-G2-T2-02-48-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The postman brings a ___.                                                                                                      |
+| Option a                     | short                                                                                                                          |
+| Option b ✔                   | parcel                                                                                                                         |
+| Option c                     | chase                                                                                                                          |
+| Option d                     | across                                                                                                                         |
+| Answer                       | parcel                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A parcel is a box that comes in the post.                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-48-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | A mouse is ___. A giraffe is tall.                                                                                             |
+| Option a                     | parcel                                                                                                                         |
+| Option b                     | farm                                                                                                                           |
+| Option c ✔                   | short                                                                                                                          |
+| Option d                     | chase                                                                                                                          |
+| Answer                       | short                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Short is the opposite of tall.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-48-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Cats like to ___ mice.                                                                                                         |
+| Option a                     | short                                                                                                                          |
+| Option b                     | parcel                                                                                                                         |
+| Option c                     | across                                                                                                                         |
+| Option d ✔                   | chase                                                                                                                          |
+| Answer                       | chase                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To chase is to run after something.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-48-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Across means from side to side.                                                       |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. To walk across a road is to go from one side to the other.                       |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-48-Q8: Choose all that apply
+
+|                       | English                                                                       |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Which ones live on a farm?                                                    |
+| Option a              | 🐧 penguin                                                                    |
+| Option b ✔            | 🐑 sheep                                                                      |
+| Option c              | 🐬 dolphin                                                                    |
+| Option d ✔            | 🐖 pig                                                                        |
+| Answer                | sheep, pig                                                                    |
+| Hint                  | Which animals does a farmer keep?                                             |
+| Why (after answering) | Sheep and pigs live on a farm. Dolphins and penguins live in or near the sea. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G2-T2-02-49
 
 ### ENGFAL-G2-T2-02-49-Q1: Word bank
@@ -1821,6 +4790,86 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. People live in a home.                                                           |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-49-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben stepped on Ana's toe. He said, "I am ___."                                                                                 |
+| Option a ✔                   | sorry                                                                                                                          |
+| Option b                     | very                                                                                                                           |
+| Option c                     | home                                                                                                                           |
+| Option d                     | tired                                                                                                                          |
+| Answer                       | sorry                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We say sorry when we hurt someone by mistake.                                                                                  |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-49-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The soup is ___ hot.                                                                                                           |
+| Option a                     | sorry                                                                                                                          |
+| Option b ✔                   | very                                                                                                                           |
+| Option c                     | home                                                                                                                           |
+| Option d                     | couldn't                                                                                                                       |
+| Answer                       | very                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The soup is very hot.                                                                                                          |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-49-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben ___ open the jar. It was stuck.                                                                                            |
+| Option a                     | very                                                                                                                           |
+| Option b                     | tired                                                                                                                          |
+| Option c ✔                   | couldn't                                                                                                                       |
+| Option d                     | sorry                                                                                                                          |
+| Answer                       | couldn't                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ben couldn't open the jar. Couldn't means could not.                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-02-49-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Tired people want to rest.                                                            |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. When we are tired, we want to rest or sleep.                                     |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T2-02-49-Q8: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Where do people live?                                                                 |
+| Option a                           | 🚗 car                                                                                |
+| Option b                           | 🌳 tree                                                                               |
+| Option c                           | 🚌 bus                                                                                |
+| Option d ✔                         | 🏠 house                                                                              |
+| Answer                             | house                                                                                 |
+| Hint                               | Think of a place with rooms and beds.                                                 |
+| Why (after answering)              | A house is a home. People live in it.                                                 |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T2-05-01
 
@@ -1867,6 +4916,76 @@ The child sees the pictures without their words.
 | Hint                  | Look at the middle letter. |
 | Why (after answering) | red has e, like bed.       |
 
+### ENGFAL-G2-T2-05-01-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🕸️ web                                               |
+| Tile a                | w                                                    |
+| Tile b                | e                                                    |
+| Tile c                | b                                                    |
+| Tile d                | a                                                    |
+| Tile e                | i                                                    |
+| Answer                | web                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Web: w-e-b.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-01-Q5: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has the a sound?                                                                          |
+| Option a                 | pen                                                                                                  |
+| Option b ✔               | pan                                                                                                  |
+| Option c                 | pin                                                                                                  |
+| Answer                   | pan                                                                                                  |
+| Hint                     | Say each word. Listen to the middle sound.                                                           |
+| Why (after answering)    | pan has a in the middle: p-a-n.                                                                      |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-01-Q6: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with peg?                                                                      |
+| Option a ✔                   | beg                                                                                              |
+| Option b                     | bag                                                                                              |
+| Option c                     | pig                                                                                              |
+| Option d                     | pet                                                                                              |
+| Answer                       | beg                                                                                              |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | peg and beg rhyme: -eg.                                                                          |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if c: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if d: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T2-05-01-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Wet and get rhyme.                                                                               |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Wet and get both end with -et.                                                              |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T2-05-01-Q8: Choose all that apply
+
+|                       | English                                    |
+| --------------------- | ------------------------------------------ |
+| Question              | Which words have e like hen?               |
+| Option a ✔            | get                                        |
+| Option b              | gut                                        |
+| Option c ✔            | men                                        |
+| Option d              | man                                        |
+| Answer                | get, men                                   |
+| Hint                  | Say each word. Listen to the middle sound. |
+| Why (after answering) | get and men have e in the middle.          |
+
 ## ENGFAL-G2-T2-05-02
 
 ### ENGFAL-G2-T2-05-02-Q1: Choose one
@@ -1901,16 +5020,92 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T2-05-02-Q3: Choose one
 
-|                       | English                   |
-| --------------------- | ------------------------- |
-| Question              | Which word starts with p? |
-| Option a ✔            | pot                       |
-| Option b              | bun                       |
-| Option c              | bed                       |
-| Option d              | but                       |
-| Answer                | pot                       |
-| Hint                  | Look for p at the start.  |
-| Why (after answering) | pot starts with p.        |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with p?                 |
+| Option a ✔            | pot                                       |
+| Option b              | bun                                       |
+| Option c              | bed                                       |
+| Option d              | but                                       |
+| Answer                | pot                                       |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | pot starts with p.                        |
+
+### ENGFAL-G2-T2-05-02-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with b?                                                                             |
+| Option a                 | 🥧 pie                                                                                               |
+| Option b                 | 🍕 pizza                                                                                             |
+| Option c ✔               | 🔔 bell                                                                                              |
+| Answer                   | bell                                                                                                 |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Bell starts with b.                                                                                  |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-02-Q5: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with p?                                                                             |
+| Option a                 | 🐻 bear                                                                                              |
+| Option b ✔               | 🐧 penguin                                                                                           |
+| Option c                 | 🚲 bike                                                                                              |
+| Option d                 | 🍌 banana                                                                                            |
+| Answer                   | penguin                                                                                              |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Penguin starts with p.                                                                               |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-02-Q6: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word starts with p?                                                                            |
+| Option a ✔               | pit                                                                                                  |
+| Option b                 | bit                                                                                                  |
+| Option c                 | bat                                                                                                  |
+| Answer                   | pit                                                                                                  |
+| Hint                     | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)    | pit starts with p.                                                                                   |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-02-Q7: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Fry the egg in a ___.                                                                                |
+| Option a                 | bun                                                                                                  |
+| Option b                 | pin                                                                                                  |
+| Option c ✔               | pan                                                                                                  |
+| Option d                 | pen                                                                                                  |
+| Answer                   | pan                                                                                                  |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | We fry an egg in a pan.                                                                              |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-02-Q8: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Pin and bin start the same.                                                                          |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Pin starts with p. Bin starts with b.                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T2-05-03
 
@@ -1942,16 +5137,89 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T2-05-03-Q3: Choose one
 
-|                       | English                 |
-| --------------------- | ----------------------- |
-| Question              | Which word ends with y? |
-| Option a ✔            | shy                     |
-| Option b              | she                     |
-| Option c              | shop                    |
-| Option d              | ship                    |
-| Answer                | shy                     |
-| Hint                  | Look for y at the end.  |
-| Why (after answering) | shy ends with y.        |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with y?                  |
+| Option a ✔            | shy                                      |
+| Option b              | she                                      |
+| Option c              | shop                                     |
+| Option d              | ship                                     |
+| Answer                | shy                                      |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | shy ends with y.                         |
+
+### ENGFAL-G2-T2-05-03-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ is the sky blue?                                                                                                           |
+| Option a                     | My                                                                                                                             |
+| Option b                     | Dry                                                                                                                            |
+| Option c                     | Shy                                                                                                                            |
+| Option d ✔                   | Why                                                                                                                            |
+| Answer                       | Why                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Why asks a question: Why is the sky blue?                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-03-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | I will ___ again. I will not give up.                                                               |
+| Option a ✔                    | try                                                                                                 |
+| Option b                      | dry                                                                                                 |
+| Option c                      | shy                                                                                                 |
+| Option d                      | sky                                                                                                 |
+| Answer                        | try                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | To try again is to have another go.                                                                 |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-03-Q6: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with y?                                                                             |
+| Option a                      | tree                                                                                                |
+| Option b ✔                    | try                                                                                                 |
+| Option c                      | trip                                                                                                |
+| Answer                        | try                                                                                                 |
+| Hint                          | Look at the last letter of each word.                                                               |
+| Why (after answering)         | try ends with y. The y sounds like the y in my.                                                     |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T2-05-03-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Sly and sky rhyme.                                                                               |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Sly and sky both end with the y sound of my.                                                |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T2-05-03-Q8: Choose all that apply
+
+|                       | English                                |
+| --------------------- | -------------------------------------- |
+| Question              | Which words rhyme with my?             |
+| Option a              | may                                    |
+| Option b ✔            | why                                    |
+| Option c              | me                                     |
+| Option d ✔            | by                                     |
+| Answer                | why, by                                |
+| Hint                  | Rhyming words end with the same sound. |
+| Why (after answering) | my, why and by rhyme.                  |
 
 ## ENGFAL-G2-T2-05-04
 
@@ -2000,6 +5268,82 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T2-05-04-Q4: Word bank
+
+|                                | English                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                       | One bee, two ___.                                                                                 |
+| Option a                       | bee                                                                                               |
+| Option b ✔                     | bees                                                                                              |
+| Option c                       | beees                                                                                             |
+| Option d                       | bes                                                                                               |
+| Answer                         | bees                                                                                              |
+| Hint                           | More than one: add s.                                                                             |
+| Why (after answering)          | One bee, two bees.                                                                                |
+| Mix-up if a: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+| Mix-up if c: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+| Mix-up if d: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-04-Q5: Choose one
+
+|                                | English                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Question                       | Which word means more than one?                                                                     |
+| Option a                       | kite                                                                                                |
+| Option b                       | kit                                                                                                 |
+| Option c ✔                     | kites                                                                                               |
+| Answer                         | kites                                                                                               |
+| Hint                           | Look at the end of each word.                                                                       |
+| Why (after answering)          | Kites means more than one kite.                                                                     |
+| Mix-up if a: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters).   |
+| Mix-up if b: LOOKS_ALIKE_WORD  | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T2-05-04-Q6: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Gogo ___ down to rest.                                                         |
+| Option a                       | lie                                                                            |
+| Option b                       | lying                                                                          |
+| Option c ✔                     | lies                                                                           |
+| Answer                         | lies                                                                           |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Gogo lies down to rest. Lie + s = lies.                                        |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-04-Q7: True or false
+
+|                                    | English                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Question                           | Dogs means more than one dog.                                                                     |
+| Answer                             | True                                                                                              |
+| Hint                               | Look at the end of the word.                                                                      |
+| Why (after answering)              | Yes. Dog + s = dogs, more than one.                                                               |
+| Mix-up if false: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+
+### ENGFAL-G2-T2-05-04-Q8: Word bank
+
+|                                | English                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Question                       | I see three ___ in the sky.                                                                         |
+| Option a                       | star                                                                                                |
+| Option b                       | starrs                                                                                              |
+| Option c                       | stares                                                                                              |
+| Option d ✔                     | stars                                                                                               |
+| Answer                         | stars                                                                                               |
+| Hint                           | More than one: add s.                                                                               |
+| Why (after answering)          | One star, three stars.                                                                              |
+| Mix-up if a: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters).   |
+| Mix-up if b: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters).   |
+| Mix-up if c: LOOKS_ALIKE_WORD  | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T2-05-05
 
 ### ENGFAL-G2-T2-05-05-Q1: Choose one
@@ -2045,6 +5389,80 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T2-05-05-Q4: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Add e to cap. What word?                                                                             |
+| Option a ✔                    | cape                                                                                                 |
+| Option b                      | cap                                                                                                  |
+| Option c                      | cup                                                                                                  |
+| Answer                        | cape                                                                                                 |
+| Hint                          | The e at the end changes the a sound.                                                                |
+| Why (after answering)         | cap + e = cape. The a says its name.                                                                 |
+| Mix-up if b: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-05-Q5: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word has a long a?                                                                             |
+| Option a ✔                    | made                                                                                                 |
+| Option b                      | mad                                                                                                  |
+| Option c                      | mud                                                                                                  |
+| Option d                      | mid                                                                                                  |
+| Answer                        | made                                                                                                 |
+| Hint                          | Long a says its name: a.                                                                             |
+| Why (after answering)         | made has a long a. The e at the end makes the a say its name.                                        |
+| Mix-up if b: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-05-Q6: Choose one
+
+|                               | English                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| Question                      | Which one has a long a?                                                               |
+| Option a                      | 🐈 cat                                                                                |
+| Option b ✔                    | 🎂 cake                                                                               |
+| Option c                      | 🎩 hat                                                                                |
+| Answer                        | cake                                                                                  |
+| Hint                          | Say the name of each picture. Listen to the a.                                        |
+| Why (after answering)         | Cake has a long a: the a says its name.                                               |
+| Mix-up if a: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+| Mix-up if c: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-05-Q7: True or false
+
+|                                  | English                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                         | Bit has a long i sound.                                                               |
+| Answer                           | False                                                                                 |
+| Hint                             | Does the i say its name?                                                              |
+| Why (after answering)            | No. Bit has a short i. In bite, the i says its name.                                  |
+| Mix-up if true: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+
+### ENGFAL-G2-T2-05-05-Q8: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | The dog wants to ___ the bone.                                                                       |
+| Option a                      | bit                                                                                                  |
+| Option b ✔                    | bite                                                                                                 |
+| Option c                      | bet                                                                                                  |
+| Option d                      | but                                                                                                  |
+| Answer                        | bite                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | The dog wants to bite the bone. In bite, the i says its name.                                        |
+| Mix-up if a: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T2-05-06
 
 ### ENGFAL-G2-T2-05-06-Q1: Choose one
@@ -2075,16 +5493,89 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T2-05-06-Q3: Choose one
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | Which has a long o?                        |
-| Option a ✔            | note                                       |
-| Option b              | not                                        |
-| Option c              | nut                                        |
-| Option d              | net                                        |
-| Answer                | note                                       |
-| Hint                  | The e at the end makes the o say its name. |
-| Why (after answering) | note: o-e.                                 |
+|                       | English                  |
+| --------------------- | ------------------------ |
+| Question              | Which has a long o?      |
+| Option a ✔            | note                     |
+| Option b              | not                      |
+| Option c              | nut                      |
+| Option d              | net                      |
+| Answer                | note                     |
+| Hint                  | Long o says its name: o. |
+| Why (after answering) | note: o-e.               |
+
+### ENGFAL-G2-T2-05-06-Q4: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Add e to cub. What word?                                                                             |
+| Option a                      | cub                                                                                                  |
+| Option b                      | cab                                                                                                  |
+| Option c ✔                    | cube                                                                                                 |
+| Answer                        | cube                                                                                                 |
+| Hint                          | The e at the end changes the u sound.                                                                |
+| Why (after answering)         | cub + e = cube. The u says its name.                                                                 |
+| Mix-up if a: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-06-Q5: Choose one
+
+|                               | English                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| Question                      | Which word has a short u?                                                             |
+| Option a ✔                    | tub                                                                                   |
+| Option b                      | tube                                                                                  |
+| Option c                      | cube                                                                                  |
+| Answer                        | tub                                                                                   |
+| Hint                          | A short u sounds like u in sun.                                                       |
+| Why (after answering)         | tub has a short u. Tube and cube have a long u.                                       |
+| Mix-up if b: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+| Mix-up if c: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+
+### ENGFAL-G2-T2-05-06-Q6: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | A lion ___ plays with its mother.                                                                    |
+| Option a                      | cube                                                                                                 |
+| Option b                      | cup                                                                                                  |
+| Option c ✔                    | cub                                                                                                  |
+| Option d                      | cut                                                                                                  |
+| Answer                        | cub                                                                                                  |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | A baby lion is a cub.                                                                                |
+| Mix-up if a: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-06-Q7: True or false
+
+|                                   | English                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                          | Tone has a long o sound.                                                              |
+| Answer                            | True                                                                                  |
+| Hint                              | Does the o say its name?                                                              |
+| Why (after answering)             | Yes. In tone, the o says its name.                                                    |
+| Mix-up if false: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+
+### ENGFAL-G2-T2-05-06-Q8: Make the word (letter tiles)
+
+|                       | English                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| Question              | Make the word.                                                 |
+| Picture               | 🌹 rose                                                        |
+| Tile a                | r                                                              |
+| Tile b                | o                                                              |
+| Tile c                | s                                                              |
+| Tile d                | e                                                              |
+| Tile e                | a                                                              |
+| Answer                | rose                                                           |
+| Hint                  | Say the name of the picture slowly. Remember the e at the end. |
+| Why (after answering) | Rose: r-o-s-e. The e at the end makes the o say its name.      |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G2-T2-05-07
 
@@ -2120,16 +5611,94 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T2-05-07-Q3: Choose one
 
-|                       | English                  |
-| --------------------- | ------------------------ |
-| Question              | Which word ends with ed? |
-| Option a ✔            | fed                      |
-| Option b              | fen                      |
-| Option c              | fat                      |
-| Option d              | fit                      |
-| Answer                | fed                      |
-| Hint                  | Look for ed at the end.  |
-| Why (after answering) | fed ends with ed.        |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with ed?                 |
+| Option a ✔            | fed                                      |
+| Option b              | fen                                      |
+| Option c              | fat                                      |
+| Option d              | fit                                      |
+| Answer                | fed                                      |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | fed ends with ed.                        |
+
+### ENGFAL-G2-T2-05-07-Q4: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which one ends with ed?                                                                             |
+| Option a                      | 🔔 bell                                                                                             |
+| Option b                      | 🐝 bee                                                                                              |
+| Option c                      | 🚌 bus                                                                                              |
+| Option d ✔                    | 🛏️ bed                                                                                              |
+| Answer                        | bed                                                                                                 |
+| Hint                          | Say the name of each picture. Listen to the last sound.                                             |
+| Why (after answering)         | Bed ends with ed.                                                                                   |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-07-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Dad keeps the tools in the ___.                                                                     |
+| Option a ✔                    | shed                                                                                                |
+| Option b                      | sled                                                                                                |
+| Option c                      | fed                                                                                                 |
+| Option d                      | red                                                                                                 |
+| Answer                        | shed                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | A shed is a small hut for tools.                                                                    |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-07-Q6: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with ed?                                                                            |
+| Option a                      | slid                                                                                                |
+| Option b ✔                    | sled                                                                                                |
+| Option c                      | slot                                                                                                |
+| Answer                        | sled                                                                                                |
+| Hint                          | Look at the last two letters.                                                                       |
+| Why (after answering)         | sled ends with ed.                                                                                  |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T2-05-07-Q7: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Yesterday we ___ to the shop.                                                  |
+| Option a                       | walk                                                                           |
+| Option b ✔                     | walked                                                                         |
+| Option c                       | walking                                                                        |
+| Option d                       | walks                                                                          |
+| Answer                         | walked                                                                         |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Yesterday tells us it is past: we walked.                                      |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-07-Q8: True or false
+
+|                                   | English                                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| Question                          | Jumping ends with ed.                                                          |
+| Answer                            | False                                                                          |
+| Hint                              | Look at the end of the word.                                                   |
+| Why (after answering)             | No. Jumping ends with ing. Jumped ends with ed.                                |
+| Mix-up if true: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
 
 ## ENGFAL-G2-T2-05-08
 
@@ -2165,16 +5734,92 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T2-05-08-Q3: Choose one
 
-|                       | English                   |
-| --------------------- | ------------------------- |
-| Question              | Which word ends with ing? |
-| Option a ✔            | cooking                   |
-| Option b              | cooked                    |
-| Option c              | cook                      |
-| Option d              | cooks                     |
-| Answer                | cooking                   |
-| Hint                  | Look for ing at the end.  |
-| Why (after answering) | cooking ends with ing.    |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with ing?                |
+| Option a ✔            | cooking                                  |
+| Option b              | cooked                                   |
+| Option c              | cook                                     |
+| Option d              | cooks                                    |
+| Answer                | cooking                                  |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | cooking ends with ing.                   |
+
+### ENGFAL-G2-T2-05-08-Q4: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Gogo is ___ bread now.                                                         |
+| Option a                       | bake                                                                           |
+| Option b                       | baked                                                                          |
+| Option c ✔                     | baking                                                                         |
+| Option d                       | bakes                                                                          |
+| Answer                         | baking                                                                         |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Gogo is baking bread now.                                                      |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-08-Q5: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Tumi is ___ her homework.                                                      |
+| Option a                       | do                                                                             |
+| Option b                       | does                                                                           |
+| Option c                       | did                                                                            |
+| Option d ✔                     | doing                                                                          |
+| Answer                         | doing                                                                          |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Tumi is doing her homework. Do + ing = doing.                                  |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-08-Q6: Choose one
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Which word ends with ing?                                                      |
+| Option a ✔                     | writing                                                                        |
+| Option b                       | write                                                                          |
+| Option c                       | writes                                                                         |
+| Option d                       | wrote                                                                          |
+| Answer                         | writing                                                                        |
+| Hint                           | Look at the end of each word.                                                  |
+| Why (after answering)          | Writing ends with ing.                                                         |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+### ENGFAL-G2-T2-05-08-Q7: True or false
+
+|                                    | English                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| Question                           | Walking ends with ing.                                                         |
+| Answer                             | True                                                                           |
+| Hint                               | Look at the end of the word.                                                   |
+| Why (after answering)              | Yes. Walk + ing = walking.                                                     |
+| Mix-up if false: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+### ENGFAL-G2-T2-05-08-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 3)    | writing                                                             |
+| Option b (place 1)    | She                                                                 |
+| Option c (place 5)    | letter.                                                             |
+| Option d (place 4)    | a                                                                   |
+| Option e (place 2)    | is                                                                  |
+| Answer                | She → is → writing → a → letter.                                    |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | She is writing a letter.                                            |
 
 ## ENGFAL-G2-T2-05-09
 
@@ -2226,6 +5871,83 @@ The gap is shown as `___`.
 | Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
 | Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
 
+### ENGFAL-G2-T2-05-09-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🐖 pig                                               |
+| Tile a                | p                                                    |
+| Tile b                | i                                                    |
+| Tile c                | g                                                    |
+| Tile d                | e                                                    |
+| Tile e                | b                                                    |
+| Answer                | pig                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Pig: p-i-g.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-09-Q5: Choose one
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                      | Which word rhymes with kite?                                                                     |
+| Option a                      | kit                                                                                              |
+| Option b ✔                    | bite                                                                                             |
+| Option c                      | bit                                                                                              |
+| Option d                      | cat                                                                                              |
+| Answer                        | bite                                                                                             |
+| Hint                          | Rhyming words end with the same sound.                                                           |
+| Why (after answering)         | kite and bite rhyme: -ite.                                                                       |
+| Mix-up if a: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).            |
+| Mix-up if c: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).            |
+| Mix-up if d: RHYME_NOT_HEARD  | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T2-05-09-Q6: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | The baby is ___ in the cot.                                                    |
+| Option a                       | sleep                                                                          |
+| Option b                       | slept                                                                          |
+| Option c ✔                     | sleeping                                                                       |
+| Option d                       | sleeps                                                                         |
+| Answer                         | sleeping                                                                       |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | The baby is sleeping.                                                          |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-09-Q7: True or false
+
+|                                  | English                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                         | Hat and hate sound the same.                                                          |
+| Answer                           | False                                                                                 |
+| Hint                             | Say both words. Listen to the a.                                                      |
+| Why (after answering)            | No. Hat has a short a. Hate has a long a.                                             |
+| Mix-up if true: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope). |
+
+### ENGFAL-G2-T2-05-09-Q8: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with m?                                                                             |
+| Option a                 | 👃 nose                                                                                              |
+| Option b                 | 🥅 net                                                                                               |
+| Option c ✔               | 🐁 mouse                                                                                             |
+| Answer                   | mouse                                                                                                |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Mouse starts with m.                                                                                 |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G2-T2-05-10
 
 ### ENGFAL-G2-T2-05-10-Q1: Word bank
@@ -2276,6 +5998,81 @@ The child sees the pictures without their words.
 | Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
+### ENGFAL-G2-T2-05-10-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🗺️ map                                               |
+| Tile a                | m                                                    |
+| Tile b                | a                                                    |
+| Tile c                | p                                                    |
+| Tile d                | o                                                    |
+| Tile e                | e                                                    |
+| Answer                | map                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Map: m-a-p.                                          |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T2-05-10-Q5: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Blend the sounds: m-u-g.                                                                             |
+| Option a                 | mag                                                                                                  |
+| Option b                 | mud                                                                                                  |
+| Option c                 | hug                                                                                                  |
+| Option d ✔               | mug                                                                                                  |
+| Answer                   | mug                                                                                                  |
+| Hint                     | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)    | m-u-g makes mug.                                                                                     |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T2-05-10-Q6: Word bank
+
+|                                | English                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Question                       | One cup, three ___.                                                                               |
+| Option a ✔                     | cups                                                                                              |
+| Option b                       | cup                                                                                               |
+| Option c                       | cupes                                                                                             |
+| Option d                       | cupps                                                                                             |
+| Answer                         | cups                                                                                              |
+| Hint                           | More than one: add s.                                                                             |
+| Why (after answering)          | One cup, three cups.                                                                              |
+| Mix-up if b: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+| Mix-up if c: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+| Mix-up if d: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T2-05-10-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Shy and my rhyme.                                                                                |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Shy and my end with the same sound.                                                         |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T2-05-10-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word has a long o?                                                                             |
+| Option a ✔                    | rope                                                                                                 |
+| Option b                      | rob                                                                                                  |
+| Option c                      | rip                                                                                                  |
+| Answer                        | rope                                                                                                 |
+| Hint                          | Long o says its name: o.                                                                             |
+| Why (after answering)         | rope has a long o. The e at the end makes the o say its name.                                        |
+| Mix-up if b: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
 ## ENGFAL-G2-T3-02-33
 
 ### ENGFAL-G2-T3-02-33-Q1: Word bank
@@ -2317,6 +6114,79 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A farmer grows food on a farm.                                                   |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-33-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We buy bread at the ___.                                                                                                       |
+| Option a                     | church                                                                                                                         |
+| Option b ✔                   | shop                                                                                                                           |
+| Option c                     | teacher                                                                                                                        |
+| Option d                     | herder                                                                                                                         |
+| Answer                       | shop                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We buy bread at the shop.                                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-33-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | A ___ helps children learn to read.                                                                                            |
+| Option a                     | farmer                                                                                                                         |
+| Option b                     | herder                                                                                                                         |
+| Option c ✔                   | teacher                                                                                                                        |
+| Option d                     | shop                                                                                                                           |
+| Answer                       | teacher                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A teacher helps children learn.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-33-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which place is the biggest?                                                           |
+| Option a                           | a village                                                                             |
+| Option b ✔                         | a city                                                                                |
+| Option c                           | a town                                                                                |
+| Answer                             | a city                                                                                |
+| Hint                               | Think of a place with many, many people.                                              |
+| Why (after answering)              | A city is bigger than a town. A town is bigger than a village.                        |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-33-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A city has many big buildings.                                                        |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A city is a big place with many buildings.                                       |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-33-Q8: Choose all that apply
+
+|                       | English                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| Question              | Which ones are places?                                             |
+| Option a ✔            | school                                                             |
+| Option b ✔            | shop                                                               |
+| Option c              | teacher                                                            |
+| Option d              | farmer                                                             |
+| Answer                | school, shop                                                       |
+| Hint                  | Which ones can we go to?                                           |
+| Why (after answering) | A school and a shop are places. A teacher and a farmer are people. |
 
 ## ENGFAL-G2-T3-02-34
 
@@ -2366,6 +6236,88 @@ The gap is shown as `___`.
 | Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
+### ENGFAL-G2-T3-02-34-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo ___ the pot with a big spoon.                                                                                             |
+| Option a                     | tricks                                                                                                                         |
+| Option b                     | plans                                                                                                                          |
+| Option c                     | thin                                                                                                                           |
+| Option d ✔                   | stirs                                                                                                                          |
+| Answer                       | stirs                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To stir is to move the spoon round and round.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-34-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Salt is one ___ in the soup.                                                                                                   |
+| Option a ✔                   | ingredient                                                                                                                     |
+| Option b                     | trick                                                                                                                          |
+| Option c                     | plan                                                                                                                           |
+| Option d                     | villager                                                                                                                       |
+| Answer                       | ingredient                                                                                                                     |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | An ingredient is one of the things we put in food.                                                                             |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-34-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The ___ all came to eat the soup.                                                                                              |
+| Option a                     | sneaky                                                                                                                         |
+| Option b ✔                   | villagers                                                                                                                      |
+| Option c                     | thin                                                                                                                           |
+| Option d                     | stir                                                                                                                           |
+| Answer                       | villagers                                                                                                                      |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Villagers are the people who live in a village.                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-34-Q7: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Clever means slow to learn.                                           |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Clever means quick to think and learn.                            |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-34-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The fox had a ___ to get the cheese.                                                                                           |
+| Option a                     | thin                                                                                                                           |
+| Option b                     | rich                                                                                                                           |
+| Option c ✔                   | plan                                                                                                                           |
+| Option d                     | soup                                                                                                                           |
+| Answer                       | plan                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A plan is an idea of what to do.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T3-02-36
 
 ### ENGFAL-G2-T3-02-36-Q1: Choose one
@@ -2414,6 +6366,88 @@ The gap is shown as `___`.
 | Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 | Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T3-02-36-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We tie the box with ___.                                                                                                       |
+| Option a                     | necklace                                                                                                                       |
+| Option b                     | music                                                                                                                          |
+| Option c                     | problem                                                                                                                        |
+| Option d ✔                   | string                                                                                                                         |
+| Answer                       | string                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We tie things with string.                                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-36-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana makes a ___ with beads.                                                                                                    |
+| Option a ✔                   | necklace                                                                                                                       |
+| Option b                     | music                                                                                                                          |
+| Option c                     | problem                                                                                                                        |
+| Option d                     | trash                                                                                                                          |
+| Answer                       | necklace                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A necklace is worn around the neck. Beads can make one.                                                                        |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-36-Q6: Word bank
+
+|                                    | English                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                           | The fan does not work. That is a ___.                                                                                          |
+| Option a                           | solution                                                                                                                       |
+| Option b ✔                         | problem                                                                                                                        |
+| Option c                           | necklace                                                                                                                       |
+| Option d                           | music                                                                                                                          |
+| Answer                             | problem                                                                                                                        |
+| Hint                               | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)              | Something that does not work is a problem.                                                                                     |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
+| Mix-up if c: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-36-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | We can recycle paper.                                                                 |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Old paper can be made into new paper.                                            |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-36-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We found a ___ to the problem.                                                                                                 |
+| Option a                     | instrument                                                                                                                     |
+| Option b                     | necklace                                                                                                                       |
+| Option c ✔                   | solution                                                                                                                       |
+| Option d                     | trash                                                                                                                          |
+| Answer                       | solution                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A solution is a way to fix a problem.                                                                                          |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T3-02-37
 
 ### ENGFAL-G2-T3-02-37-Q1: Word bank
@@ -2455,6 +6489,85 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Too many sweets are not good for your body.                                      |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-37-Q4: Choose all that apply
+
+|                       | English                                                                          |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Question              | Which ones give us protein?                                                      |
+| Option a ✔            | 🧀 cheese                                                                        |
+| Option b ✔            | 🐔 chicken                                                                       |
+| Option c              | 🍎 apple                                                                         |
+| Option d              | 🥕 carrot                                                                        |
+| Answer                | cheese, chicken                                                                  |
+| Hint                  | Think of meat, eggs and milk foods.                                              |
+| Why (after answering) | Chicken and cheese give us protein. Apples and carrots are fruit and vegetables. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-02-37-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Cake is a ___ for a special day.                                                                                               |
+| Option a                     | focus                                                                                                                          |
+| Option b                     | brain                                                                                                                          |
+| Option c                     | protein                                                                                                                        |
+| Option d ✔                   | treat                                                                                                                          |
+| Answer                       | treat                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A treat is something nice we have now and then.                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-37-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ on your work. Do not talk.                                                                                                 |
+| Option a ✔                   | Focus                                                                                                                          |
+| Option b                     | Brain                                                                                                                          |
+| Option c                     | Treat                                                                                                                          |
+| Option d                     | Meat                                                                                                                           |
+| Answer                       | Focus                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Focus means keep your mind on one thing.                                                                                       |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-37-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Peanuts are a healthy snack.                                                          |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Peanuts give us protein. They are a healthy snack.                               |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-37-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Milk helps our bones grow ___.                                                                                                 |
+| Option a                     | focus                                                                                                                          |
+| Option b ✔                   | strong                                                                                                                         |
+| Option c                     | treat                                                                                                                          |
+| Option d                     | peanuts                                                                                                                        |
+| Answer                       | strong                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Milk helps bones grow strong.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T3-02-38
 
@@ -2499,6 +6612,88 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. A field is open land with grass.                                                 |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T3-02-38-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Put the cups in the ___.                                                                                                       |
+| Option a                     | yard                                                                                                                           |
+| Option b                     | culture                                                                                                                        |
+| Option c ✔                   | cabinet                                                                                                                        |
+| Option d                     | field                                                                                                                          |
+| Answer                       | cabinet                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A cabinet is a cupboard. We keep cups in it.                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-38-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Thabo ate a big lunch. Now he is ___.                                                                                          |
+| Option a                     | hungry                                                                                                                         |
+| Option b                     | yard                                                                                                                           |
+| Option c                     | point                                                                                                                          |
+| Option d ✔                   | full                                                                                                                           |
+| Answer                       | full                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | After a big lunch, he is full.                                                                                                 |
+| Mix-up if a: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-38-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We show ___ to older people.                                                                                                   |
+| Option a ✔                   | respect                                                                                                                        |
+| Option b                     | full                                                                                                                           |
+| Option c                     | yard                                                                                                                           |
+| Option d                     | disgusting                                                                                                                     |
+| Answer                       | respect                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Respect means we are polite and kind to others.                                                                                |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-38-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Children can play in the yard.                                                        |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A yard is the open place around a house or school.                               |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-38-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben fell in front of everyone. He felt ___.                                                                                    |
+| Option a                     | delicious                                                                                                                      |
+| Option b ✔                   | embarrassed                                                                                                                    |
+| Option c                     | full                                                                                                                           |
+| Option d                     | respect                                                                                                                        |
+| Answer                       | embarrassed                                                                                                                    |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ben felt embarrassed. His face went red.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T3-02-39
 
 ### ENGFAL-G2-T3-02-39-Q1: Choose one
@@ -2535,16 +6730,98 @@ The child sees the pictures without their words.
 
 |                       | English                              |
 | --------------------- | ------------------------------------ |
-| Question              | Find the scared.                     |
+| Question              | Find the scared face.                |
 | Option a ✔            | 😨 scared                            |
 | Option b              | 😀 happy                             |
 | Option c              | 😠 angry                             |
 | Option d              | 😢 sad                               |
 | Answer                | scared                               |
 | Hint                  | Read the word. Look at each picture. |
-| Why (after answering) | This is a scared.                    |
+| Why (after answering) | This face is scared.                 |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-02-39-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Some people are ___ of the dark.                                                                                               |
+| Option a                     | trust                                                                                                                          |
+| Option b                     | pay                                                                                                                            |
+| Option c ✔                   | afraid                                                                                                                         |
+| Option d                     | fees                                                                                                                           |
+| Answer                       | afraid                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Afraid of the dark means scared of the dark.                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-39-Q5: Word bank
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | We must ___ for the bread.                                                                                                     |
+| Option a                       | paid                                                                                                                           |
+| Option b                       | fees                                                                                                                           |
+| Option c                       | trust                                                                                                                          |
+| Option d ✔                     | pay                                                                                                                            |
+| Answer                         | pay                                                                                                                            |
+| Hint                           | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)          | We must pay money for the bread.                                                                                               |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping).                                                 |
+| Mix-up if b: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-39-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Before the test, Sam feels ___.                                                                                                |
+| Option a ✔                   | nervous                                                                                                                        |
+| Option b                     | fees                                                                                                                           |
+| Option c                     | pay                                                                                                                            |
+| Option d                     | trust                                                                                                                          |
+| Answer                       | nervous                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Nervous means a bit worried and scared.                                                                                        |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-39-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana can ___ her friend. She tells the truth.                                                                                   |
+| Option a                     | fees                                                                                                                           |
+| Option b ✔                   | trust                                                                                                                          |
+| Option c                     | pay                                                                                                                            |
+| Option d                     | afraid                                                                                                                         |
+| Answer                       | trust                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We trust people who tell the truth.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-39-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | School fees are money we pay.                                                         |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Fees are money we pay, for example for school.                                   |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T3-02-41
 
@@ -2588,6 +6865,88 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. We often see the moon at night.                                                  |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-41-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We ___ blue and yellow to make green.                                                                                          |
+| Option a                     | own                                                                                                                            |
+| Option b                     | night                                                                                                                          |
+| Option c ✔                   | mixed                                                                                                                          |
+| Option d                     | round                                                                                                                          |
+| Answer                       | mixed                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Blue and yellow mixed together make green.                                                                                     |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-41-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lebo has her ___ pencil.                                                                                                       |
+| Option a                     | soil                                                                                                                           |
+| Option b                     | round                                                                                                                          |
+| Option c                     | mixed                                                                                                                          |
+| Option d ✔                   | own                                                                                                                            |
+| Answer                       | own                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Her own pencil is a pencil that is hers.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-41-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one is round?                                                                   |
+| Option a ✔                         | 🍊 orange                                                                             |
+| Option b                           | 📏 ruler                                                                              |
+| Option c                           | ✏️ pencil                                                                             |
+| Option d                           | 🔑 key                                                                                |
+| Answer                             | orange                                                                                |
+| Hint                               | Which one is shaped like a ball?                                                      |
+| Why (after answering)              | An orange is round, like a ball.                                                      |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-02-41-Q7: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | The sun shines at night.                                                              |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. At night it is dark. The sun shines in the day.                                   |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-41-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Owls hunt at ___ in the dark.                                                                                                  |
+| Option a                     | soil                                                                                                                           |
+| Option b ✔                   | night                                                                                                                          |
+| Option c                     | own                                                                                                                            |
+| Option d                     | mixed                                                                                                                          |
+| Answer                       | night                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Owls hunt at night, when it is dark.                                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T3-02-42
 
@@ -2639,6 +6998,85 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T3-02-42-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The rain ___ our picnic.                                                                                                       |
+| Option a                     | dance                                                                                                                          |
+| Option b                     | first                                                                                                                          |
+| Option c ✔                   | ruined                                                                                                                         |
+| Option d                     | woke                                                                                                                           |
+| Answer                       | ruined                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ruined means spoiled. The rain spoiled the picnic.                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-42-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We ___ to the music.                                                                                                           |
+| Option a                     | rain                                                                                                                           |
+| Option b                     | woke                                                                                                                           |
+| Option c                     | ruined                                                                                                                         |
+| Option d ✔                   | dance                                                                                                                          |
+| Answer                       | dance                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We dance to music.                                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-42-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Ruined means made better.                                             |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Ruined means spoiled, made worse.                                 |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-42-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which one shows rain?                                                                                                          |
+| Option a ✔                   | 🌧️ rain                                                                                                                        |
+| Option b                     | ☀️ sun                                                                                                                         |
+| Option c                     | ❄️ snow                                                                                                                        |
+| Option d                     | 🌈 rainbow                                                                                                                     |
+| Answer                       | rain                                                                                                                           |
+| Hint                         | Look for water falling from a cloud.                                                                                           |
+| Why (after answering)        | This picture shows rain.                                                                                                       |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-02-42-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 3)    | dance                                                               |
+| Option b (place 2)    | children                                                            |
+| Option c (place 5)    | the                                                                 |
+| Option d (place 1)    | The                                                                 |
+| Option e (place 4)    | in                                                                  |
+| Option f (place 6)    | rain.                                                               |
+| Answer                | The → children → dance → in → the → rain.                           |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | The children dance in the rain.                                     |
+
 ## ENGFAL-G2-T3-02-43
 
 ### ENGFAL-G2-T3-02-43-Q1: Word bank
@@ -2689,6 +7127,84 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T3-02-43-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo lives in a small ___.                                                                                                     |
+| Option a                     | spare                                                                                                                          |
+| Option b ✔                   | village                                                                                                                        |
+| Option c                     | quickly                                                                                                                        |
+| Option d                     | worried                                                                                                                        |
+| Answer                       | village                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A village is a small place where people live.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-43-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Sipho lost his bag. He is ___.                                                                                                 |
+| Option a                     | delicious                                                                                                                      |
+| Option b                     | village                                                                                                                        |
+| Option c ✔                   | worried                                                                                                                        |
+| Option d                     | spare                                                                                                                          |
+| Answer                       | worried                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Sipho is worried. He thinks about the lost bag.                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-43-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | A snail moves quickly.                                                |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. A snail moves slowly.                                             |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-43-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means extra?                                                                                                        |
+| Option a                     | village                                                                                                                        |
+| Option b                     | worried                                                                                                                        |
+| Option c                     | quickly                                                                                                                        |
+| Option d ✔                   | spare                                                                                                                          |
+| Answer                       | spare                                                                                                                          |
+| Hint                         | Think of a tyre we keep in case we need it.                                                                                    |
+| Why (after answering)        | Spare means extra, kept in case we need it.                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T3-02-43-Q8: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means very tasty?                                                                                                   |
+| Option a ✔                   | delicious                                                                                                                      |
+| Option b                     | quickly                                                                                                                        |
+| Option c                     | village                                                                                                                        |
+| Option d                     | spare                                                                                                                          |
+| Answer                       | delicious                                                                                                                      |
+| Hint                         | Think of a word for food we like a lot.                                                                                        |
+| Why (after answering)        | Delicious means very tasty.                                                                                                    |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
 ## ENGFAL-G2-T3-02-44
 
 ### ENGFAL-G2-T3-02-44-Q1: Word bank
@@ -2730,6 +7246,88 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. We put soup in a bowl.                                                           |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-44-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Everyone knows the singer. She is ___.                                                                                         |
+| Option a                     | tasty                                                                                                                          |
+| Option b ✔                   | famous                                                                                                                         |
+| Option c                     | bowl                                                                                                                           |
+| Option d                     | more                                                                                                                           |
+| Answer                       | famous                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Famous means many people know you.                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-44-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The pap is very ___.                                                                                                           |
+| Option a                     | famous                                                                                                                         |
+| Option b                     | bowl                                                                                                                           |
+| Option c ✔                   | tasty                                                                                                                          |
+| Option d                     | share                                                                                                                          |
+| Answer                       | tasty                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Tasty means it tastes good.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-44-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Tasty food is horrible to eat.                                        |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Tasty food is nice to eat. It tastes good.                        |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-44-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Put the porridge in a ___.                                                                                                     |
+| Option a                     | famous                                                                                                                         |
+| Option b                     | share                                                                                                                          |
+| Option c                     | more                                                                                                                           |
+| Option d ✔                   | bowl                                                                                                                           |
+| Answer                       | bowl                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We eat porridge from a bowl.                                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-44-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The cup is empty. Ben wants ___ juice.                                                                                         |
+| Option a ✔                   | more                                                                                                                           |
+| Option b                     | famous                                                                                                                         |
+| Option c                     | tasty                                                                                                                          |
+| Option d                     | bowl                                                                                                                           |
+| Answer                       | more                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | His cup is empty, so he wants more juice.                                                                                      |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T3-02-45
 
@@ -2773,11 +7371,88 @@ The gap is shown as `___`.
 | Option c                      | is it                                                                                               |
 | Option d                      | it                                                                                                  |
 | Answer                        | it's                                                                                                |
-| Hint                          | Look for the word with ' in it.                                                                     |
+| Hint                          | Which one means it is?                                                                              |
 | Why (after answering)         | It's is short for it is. The ' shows where a letter is missing.                                     |
 | Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
 | Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.                                                 |
 | Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T3-02-45-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana and her ___ walk to school.                                                                                                |
+| Option a                     | there                                                                                                                          |
+| Option b ✔                   | friend                                                                                                                         |
+| Option c                     | thinks                                                                                                                         |
+| Option d                     | it's                                                                                                                           |
+| Answer                       | friend                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ana walks to school with her friend.                                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-45-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Put the box over ___.                                                                                                          |
+| Option a                     | friend                                                                                                                         |
+| Option b                     | uses                                                                                                                           |
+| Option c ✔                   | there                                                                                                                          |
+| Option d                     | thinks                                                                                                                         |
+| Answer                       | there                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Over there means in that place.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-45-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Zola ___ about her holiday.                                                                                                    |
+| Option a                     | there                                                                                                                          |
+| Option b                     | friend                                                                                                                         |
+| Option c                     | it's                                                                                                                           |
+| Option d ✔                   | thinks                                                                                                                         |
+| Answer                       | thinks                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Zola thinks about her holiday.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-45-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Friends play and share together.                                                      |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Good friends play and share.                                                     |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-45-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | day.                                                                |
+| Option b (place 1)    | It's                                                                |
+| Option c (place 2)    | a                                                                   |
+| Option d (place 3)    | sunny                                                               |
+| Answer                | It's → a → sunny → day.                                             |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | It's a sunny day.                                                   |
 
 ## ENGFAL-G2-T3-02-46
 
@@ -2821,20 +7496,102 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. Didn't is short for did not.                                                     |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T3-02-46-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The cat ___ some milk.                                                                                                         |
+| Option a ✔                   | wants                                                                                                                          |
+| Option b                     | because                                                                                                                        |
+| Option c                     | didn't                                                                                                                         |
+| Option d                     | asked                                                                                                                          |
+| Answer                       | wants                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The cat wants some milk.                                                                                                       |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-46-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The sky ___ grey this morning.                                                                                                 |
+| Option a                     | wants                                                                                                                          |
+| Option b ✔                   | was                                                                                                                            |
+| Option c                     | asked                                                                                                                          |
+| Option d                     | because                                                                                                                        |
+| Answer                       | was                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The sky was grey this morning.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-46-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lulu ___ go to school. She was sick.                                                                                           |
+| Option a                     | because                                                                                                                        |
+| Option b                     | wants                                                                                                                          |
+| Option c ✔                   | didn't                                                                                                                         |
+| Option d                     | asked                                                                                                                          |
+| Answer                       | didn't                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Lulu didn't go to school. Didn't means did not.                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-46-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We wear coats ___ it is cold.                                                                                                  |
+| Option a                     | asked                                                                                                                          |
+| Option b                     | was                                                                                                                            |
+| Option c                     | wants                                                                                                                          |
+| Option d ✔                   | because                                                                                                                        |
+| Answer                       | because                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Because tells why: it is cold.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-46-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Wants means would like to have.                                                       |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. The cat wants milk: it would like to have milk.                                  |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T3-02-47
 
 ### ENGFAL-G2-T3-02-47-Q1: Word bank
 
 |                       | English                                    |
 | --------------------- | ------------------------------------------ |
-| Question              | My ___ is my mom's sister.                 |
+| Question              | Zola's ___ is her mother's sister.         |
 | Option a ✔            | auntie                                     |
 | Option b              | other                                      |
 | Option c              | better                                     |
 | Option d              | dried                                      |
 | Answer                | auntie                                     |
 | Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | My auntie is my mom's sister.              |
+| Why (after answering) | Zola's auntie is her mother's sister.      |
 
 The gap is shown as `___`.
 
@@ -2868,6 +7625,86 @@ The gap is shown as `___`.
 | Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-47-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The bad egg smells ___.                                                                                                        |
+| Option a ✔                   | disgusting                                                                                                                     |
+| Option b                     | dried                                                                                                                          |
+| Option c                     | other                                                                                                                          |
+| Option d                     | auntie                                                                                                                         |
+| Answer                       | disgusting                                                                                                                     |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A bad egg smells disgusting. It smells very bad.                                                                               |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-47-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Hold the cup in the ___ hand.                                                                                                  |
+| Option a                     | dried                                                                                                                          |
+| Option b ✔                   | other                                                                                                                          |
+| Option c                     | auntie                                                                                                                         |
+| Option d                     | disgusting                                                                                                                     |
+| Answer                       | other                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The other hand is the second hand.                                                                                             |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-47-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Dried clothes are wet.                                                |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Dried clothes are dry. The water is gone.                         |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-47-Q7: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Auntie is another word for:                                                           |
+| Option a                           | uncle                                                                                 |
+| Option b                           | cousin                                                                                |
+| Option c ✔                         | aunt                                                                                  |
+| Option d                           | gogo                                                                                  |
+| Answer                             | aunt                                                                                  |
+| Hint                               | Auntie and this word are the same person.                                             |
+| Why (after answering)              | Auntie is another word for aunt.                                                      |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-47-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | This pen is ___ than that one. It writes well.                                                                                 |
+| Option a                     | dried                                                                                                                          |
+| Option b                     | other                                                                                                                          |
+| Option c                     | auntie                                                                                                                         |
+| Option d ✔                   | better                                                                                                                         |
+| Answer                       | better                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | This pen writes well. It is better.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
 The gap is shown as `___`.
 
@@ -2921,6 +7758,82 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T3-02-48-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We wash the dishes in the ___.                                                                                                 |
+| Option a ✔                   | kitchen                                                                                                                        |
+| Option b                     | teased                                                                                                                         |
+| Option c                     | strong                                                                                                                         |
+| Option d                     | ate                                                                                                                            |
+| Answer                       | kitchen                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We wash dishes in the kitchen.                                                                                                 |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-48-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The boys ___ the new girl. That was unkind.                                                                                    |
+| Option a                     | boiled                                                                                                                         |
+| Option b ✔                   | teased                                                                                                                         |
+| Option c                     | ate                                                                                                                            |
+| Option d                     | strong                                                                                                                         |
+| Answer                       | teased                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To tease is to say unkind things to make fun of someone.                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-48-Q6: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Boiled water is very cold.                                            |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Boiled water is very hot.                                         |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T3-02-48-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means had food?                                                                                                     |
+| Option a                     | boiled                                                                                                                         |
+| Option b                     | teased                                                                                                                         |
+| Option c ✔                   | ate                                                                                                                            |
+| Option d                     | strong                                                                                                                         |
+| Answer                       | ate                                                                                                                            |
+| Hint                         | Think of what we do at lunch.                                                                                                  |
+| Why (after answering)        | Ate means had food: I ate an apple.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T3-02-48-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | the                                                                 |
+| Option b (place 3)    | in                                                                  |
+| Option c (place 2)    | ate                                                                 |
+| Option d (place 5)    | kitchen.                                                            |
+| Option e (place 1)    | We                                                                  |
+| Answer                | We → ate → in → the → kitchen.                                      |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | We ate in the kitchen.                                              |
+
 ## ENGFAL-G2-T3-02-49
 
 ### ENGFAL-G2-T3-02-49-Q1: Word bank
@@ -2971,6 +7884,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T3-02-49-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The singer has a lovely ___.                                                                                                   |
+| Option a                     | paid                                                                                                                           |
+| Option b                     | how                                                                                                                            |
+| Option c                     | heard                                                                                                                          |
+| Option d ✔                   | voice                                                                                                                          |
+| Answer                       | voice                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We sing with our voice.                                                                                                        |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-49-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Sam ___ reach the top shelf.                                                                                                   |
+| Option a ✔                   | couldn't                                                                                                                       |
+| Option b                     | voice                                                                                                                          |
+| Option c                     | paid                                                                                                                           |
+| Option d                     | how                                                                                                                            |
+| Answer                       | couldn't                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Sam couldn't reach it. Couldn't means could not.                                                                               |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-49-Q6: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | We use our voice to sing.                                                             |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Our voice makes the sound when we talk and sing.                                 |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-49-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Dad ___ R10 for the bread.                                                                                                     |
+| Option a                     | heard                                                                                                                          |
+| Option b ✔                   | paid                                                                                                                           |
+| Option c                     | voice                                                                                                                          |
+| Option d                     | how                                                                                                                            |
+| Answer                       | paid                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Dad paid money for the bread.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-49-Q8: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word starts a question?                                                                                                  |
+| Option a                     | Heard                                                                                                                          |
+| Option b                     | Paid                                                                                                                           |
+| Option c ✔                   | How                                                                                                                            |
+| Option d                     | Voice                                                                                                                          |
+| Answer                       | How                                                                                                                            |
+| Hint                         | Think of a word like what or who.                                                                                              |
+| Why (after answering)        | How starts a question: How old is Ben?                                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
 ## ENGFAL-G2-T3-02-50
 
 ### ENGFAL-G2-T3-02-50-Q1: Word bank
@@ -3013,6 +8006,88 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. There are twelve months in a year.                                               |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T3-02-50-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lungi ___ why the sky is blue.                                                                                                 |
+| Option a                     | ever                                                                                                                           |
+| Option b                     | year                                                                                                                           |
+| Option c                     | next                                                                                                                           |
+| Option d ✔                   | wondered                                                                                                                       |
+| Answer                       | wondered                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To wonder is to think about something and want to know.                                                                        |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-50-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Has Ana ___ seen a whale?                                                                                                      |
+| Option a ✔                   | ever                                                                                                                           |
+| Option b                     | new                                                                                                                            |
+| Option c                     | next                                                                                                                           |
+| Option d                     | year                                                                                                                           |
+| Answer                       | ever                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ever means at any time.                                                                                                        |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-50-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The old shoe is torn. Mia needs a ___ one.                                                                                     |
+| Option a                     | year                                                                                                                           |
+| Option b ✔                   | new                                                                                                                            |
+| Option c                     | next                                                                                                                           |
+| Option d                     | ever                                                                                                                           |
+| Answer                       | new                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | New is the opposite of old.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-02-50-Q7: True or false
+
+|                                       | English                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                              | A year has seven days.                                                                |
+| Answer                                | False                                                                                 |
+| Hint                                  | Think about what the words mean.                                                      |
+| Why (after answering)                 | No. A week has seven days. A year has twelve months.                                  |
+| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T3-02-50-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben sits ___ to Ana.                                                                                                           |
+| Option a                     | new                                                                                                                            |
+| Option b                     | ever                                                                                                                           |
+| Option c ✔                   | next                                                                                                                           |
+| Option d                     | year                                                                                                                           |
+| Answer                       | next                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Next to means right beside.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T3-05-01
 
 ### ENGFAL-G2-T3-05-01-Q1: Choose one
@@ -3047,16 +8122,92 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-01-Q3: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with sp? |
-| Option a ✔            | spot                       |
-| Option b              | stop                       |
-| Option c              | slot                       |
-| Option d              | shot                       |
-| Answer                | spot                       |
-| Hint                  | Look for sp at the start.  |
-| Why (after answering) | spot starts with sp.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with sp?                |
+| Option a ✔            | spot                                      |
+| Option b              | stop                                      |
+| Option c              | slot                                      |
+| Option d              | shot                                      |
+| Answer                | spot                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | spot starts with sp.                      |
+
+### ENGFAL-G2-T3-05-01-Q4: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Do not ___ the milk!                                                                                |
+| Option a                      | pill                                                                                                |
+| Option b                      | sill                                                                                                |
+| Option c                      | skill                                                                                               |
+| Option d ✔                    | spill                                                                                               |
+| Answer                        | spill                                                                                               |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | To spill is to let it fall out. spill starts with sp.                                               |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).              |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).              |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-01-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Can Ben ___ his name?                                                                               |
+| Option a ✔                    | spell                                                                                               |
+| Option b                      | sell                                                                                                |
+| Option c                      | smell                                                                                               |
+| Option d                      | spill                                                                                               |
+| Answer                        | spell                                                                                               |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | To spell a name is to say or write its letters.                                                     |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).              |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-01-Q6: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with sp?                                                                          |
+| Option a                      | pin                                                                                                 |
+| Option b                      | skin                                                                                                |
+| Option c ✔                    | spin                                                                                                |
+| Answer                        | spin                                                                                                |
+| Hint                          | Say each word. Listen to the first sound.                                                           |
+| Why (after answering)         | spin starts with sp: sp-i-n.                                                                        |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).              |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T3-05-01-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Star starts with sp.                                                                                 |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Star starts with st.                                                                             |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T3-05-01-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Blend the sounds: sp-a-t.                                                                            |
+| Option a                      | sat                                                                                                  |
+| Option b ✔                    | spat                                                                                                 |
+| Option c                      | pat                                                                                                  |
+| Option d                      | spot                                                                                                 |
+| Answer                        | spat                                                                                                 |
+| Hint                          | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)         | sp-a-t makes spat.                                                                                   |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T3-05-02
 
@@ -3094,16 +8245,92 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-02-Q3: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with sh? |
-| Option a ✔            | shop                       |
-| Option b              | chop                       |
-| Option c              | stop                       |
-| Option d              | hop                        |
-| Answer                | shop                       |
-| Hint                  | Look for sh at the start.  |
-| Why (after answering) | shop starts with sh.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with sh?                |
+| Option a ✔            | shop                                      |
+| Option b              | chop                                      |
+| Option c              | stop                                      |
+| Option d              | hop                                       |
+| Answer                | shop                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | shop starts with sh.                      |
+
+### ENGFAL-G2-T3-05-02-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with sh?                                                                            |
+| Option a ✔               | 🐑 sheep                                                                                             |
+| Option b                 | 🍟 chips                                                                                             |
+| Option c                 | ☀️ sun                                                                                               |
+| Answer                   | sheep                                                                                                |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Sheep starts with sh.                                                                                |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-05-02-Q5: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | Please ___ the door.                                                                                             |
+| Option a                        | shed                                                                                                             |
+| Option b                        | hut                                                                                                              |
+| Option c ✔                      | shut                                                                                                             |
+| Option d                        | shall                                                                                                            |
+| Answer                          | shut                                                                                                             |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | Shut the door means close it.                                                                                    |
+| Mix-up if a: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+| Mix-up if b: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if d: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-02-Q6: Choose one
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | Which word starts with sh?                                                                                       |
+| Option a                        | chop                                                                                                             |
+| Option b ✔                      | shock                                                                                                            |
+| Option c                        | sock                                                                                                             |
+| Answer                          | shock                                                                                                            |
+| Hint                            | Say each word. Listen to the first sound.                                                                        |
+| Why (after answering)           | shock starts with sh.                                                                                            |
+| Mix-up if a: SOUND_MIXED        | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).             |
+| Mix-up if c: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
+### ENGFAL-G2-T3-05-02-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Chop starts with sh.                                                                                 |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Chop starts with ch.                                                                             |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T3-05-02-Q8: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | ___ we go to the park?                                                                              |
+| Option a                      | Shell                                                                                               |
+| Option b                      | Shut                                                                                                |
+| Option c                      | Shed                                                                                                |
+| Option d ✔                    | Shall                                                                                               |
+| Answer                        | Shall                                                                                               |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Shall we go? asks if we will go.                                                                    |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G2-T3-05-03
 
@@ -3124,16 +8351,16 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-03-Q2: Choose one
 
-|                       | English                  |
-| --------------------- | ------------------------ |
-| Question              | Which word ends with sh? |
-| Option a ✔            | wash                     |
-| Option b              | was                      |
-| Option c              | watch                    |
-| Option d              | want                     |
-| Answer                | wash                     |
-| Hint                  | Look for sh at the end.  |
-| Why (after answering) | wash ends with sh.       |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with sh?                 |
+| Option a ✔            | wash                                     |
+| Option b              | was                                      |
+| Option c              | watch                                    |
+| Option d              | want                                     |
+| Answer                | wash                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | wash ends with sh.                       |
 
 ### ENGFAL-G2-T3-05-03-Q3: Choose one
 
@@ -3147,6 +8374,77 @@ The child sees the pictures without their words.
 | Answer                | crash                                  |
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | cash and crash rhyme.                  |
+
+### ENGFAL-G2-T3-05-03-Q4: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | ___ the door to open it.                                                                            |
+| Option a ✔                    | Push                                                                                                |
+| Option b                      | Bush                                                                                                |
+| Option c                      | Wish                                                                                                |
+| Option d                      | Wash                                                                                                |
+| Answer                        | Push                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | We push a door to open it.                                                                          |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-03-Q5: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | The bird hides in the ___.                                                                                       |
+| Option a                        | push                                                                                                             |
+| Option b                        | bus                                                                                                              |
+| Option c ✔                      | bush                                                                                                             |
+| Answer                          | bush                                                                                                             |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | A bush is a small plant like a short tree.                                                                       |
+| Mix-up if a: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+| Mix-up if b: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-03-Q6: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with sh?                                                                            |
+| Option a ✔                    | trash                                                                                               |
+| Option b                      | trap                                                                                                |
+| Option c                      | track                                                                                               |
+| Answer                        | trash                                                                                               |
+| Hint                          | Say each word. Listen to the last sound.                                                            |
+| Why (after answering)         | trash ends with sh.                                                                                 |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T3-05-03-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Wish ends with ch.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the last sound.                                                             |
+| Why (after answering)       | No. Wish ends with sh: w-i-sh.                                                                       |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T3-05-03-Q8: Choose all that apply
+
+|                       | English                                               |
+| --------------------- | ----------------------------------------------------- |
+| Question              | Which words end with sh?                              |
+| Option a ✔            | rush                                                  |
+| Option b              | rich                                                  |
+| Option c              | much                                                  |
+| Option d ✔            | dish                                                  |
+| Answer                | rush, dish                                            |
+| Hint                  | Say each word. Listen to the last sound.              |
+| Why (after answering) | dish and rush end with sh. rich and much end with ch. |
 
 ## ENGFAL-G2-T3-05-04
 
@@ -3167,70 +8465,212 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-04-Q2: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with th? |
-| Option a ✔            | think                      |
-| Option b              | sink                       |
-| Option c              | pink                       |
-| Option d              | tick                       |
-| Answer                | think                      |
-| Hint                  | Look for th at the start.  |
-| Why (after answering) | think starts with th.      |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with th?                |
+| Option a ✔            | think                                     |
+| Option b              | sink                                      |
+| Option c              | pink                                      |
+| Option d              | tick                                      |
+| Answer                | think                                     |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | think starts with th.                     |
 
 ### ENGFAL-G2-T3-05-04-Q3: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with th? |
-| Option a ✔            | that                       |
-| Option b              | hat                        |
-| Option c              | fat                        |
-| Option d              | chat                       |
-| Answer                | that                       |
-| Hint                  | Look for th at the start.  |
-| Why (after answering) | that starts with th.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with th?                |
+| Option a ✔            | that                                      |
+| Option b              | hat                                       |
+| Option c              | fat                                       |
+| Option d              | chat                                      |
+| Answer                | that                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | that starts with th.                      |
+
+### ENGFAL-G2-T3-05-04-Q4: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | ___ you for the gift.                                                                                            |
+| Option a                        | Tank                                                                                                             |
+| Option b ✔                      | Thank                                                                                                            |
+| Option c                        | Think                                                                                                            |
+| Option d                        | Than                                                                                                             |
+| Answer                          | Thank                                                                                                            |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | We say thank you for a gift.                                                                                     |
+| Mix-up if a: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if c: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+| Mix-up if d: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-04-Q5: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | We ate, and ___ we played.                                                                                       |
+| Option a                        | ten                                                                                                              |
+| Option b ✔                      | then                                                                                                             |
+| Option c                        | hen                                                                                                              |
+| Answer                          | then                                                                                                             |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | Then means after that.                                                                                           |
+| Mix-up if a: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if c: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-04-Q6: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | The children said ___ were hungry.                                                                  |
+| Option a                      | the                                                                                                 |
+| Option b                      | then                                                                                                |
+| Option c ✔                    | they                                                                                                |
+| Option d                      | them                                                                                                |
+| Answer                        | they                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | They means the children.                                                                            |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-04-Q7: True or false
+
+|                                    | English                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                           | Tent starts with th.                                                                                             |
+| Answer                             | False                                                                                                            |
+| Hint                               | Say each word. Listen to the first sound.                                                                        |
+| Why (after answering)              | No. Tent starts with t. Think starts with th.                                                                    |
+| Mix-up if true: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
+### ENGFAL-G2-T3-05-04-Q8: Choose all that apply
+
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which words start with th?                |
+| Option a              | hat                                       |
+| Option b              | tin                                       |
+| Option c ✔            | this                                      |
+| Option d ✔            | them                                      |
+| Answer                | this, them                                |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | this and them start with th.              |
 
 ## ENGFAL-G2-T3-05-05
 
 ### ENGFAL-G2-T3-05-05-Q1: Choose one
 
-|                       | English                              |
-| --------------------- | ------------------------------------ |
-| Question              | Which word ends like this: -in?      |
-| Option a ✔            | pin                                  |
-| Option b              | pen                                  |
-| Option c              | bed                                  |
-| Option d              | fly                                  |
-| Answer                | pin                                  |
-| Hint                  | Which word ends with -in?            |
-| Why (after answering) | pin ends with -in, like bin and tin. |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends like this: -in?          |
+| Option a ✔            | pin                                      |
+| Option b              | pen                                      |
+| Option c              | bed                                      |
+| Option d              | fly                                      |
+| Answer                | pin                                      |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | pin ends with -in, like bin and tin.     |
 
 ### ENGFAL-G2-T3-05-05-Q2: Choose one
 
-|                       | English                               |
-| --------------------- | ------------------------------------- |
-| Question              | Which word ends like this: -ed?       |
-| Option a ✔            | shed                                  |
-| Option b              | shy                                   |
-| Option c              | ship                                  |
-| Option d              | pin                                   |
-| Answer                | shed                                  |
-| Hint                  | Which word ends with -ed?             |
-| Why (after answering) | shed ends with -ed, like bed and fed. |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends like this: -ed?          |
+| Option a ✔            | shed                                     |
+| Option b              | shy                                      |
+| Option c              | ship                                     |
+| Option d              | pin                                      |
+| Answer                | shed                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | shed ends with -ed, like bed and fed.    |
 
 ### ENGFAL-G2-T3-05-05-Q3: Choose one
 
-|                       | English                            |
-| --------------------- | ---------------------------------- |
-| Question              | Which word ends like this: -y?     |
-| Option a ✔            | my                                 |
-| Option b              | men                                |
-| Option c              | mat                                |
-| Option d              | tin                                |
-| Answer                | my                                 |
-| Hint                  | Which word ends with -y?           |
-| Why (after answering) | my ends with -y, like why and fly. |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends like this: -y?           |
+| Option a ✔            | my                                       |
+| Option b              | men                                      |
+| Option c              | mat                                      |
+| Option d              | tin                                      |
+| Answer                | my                                       |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | my ends with -y, like why and fly.       |
+
+### ENGFAL-G2-T3-05-05-Q4: Choose all that apply
+
+|                       | English                             |
+| --------------------- | ----------------------------------- |
+| Question              | Which words end like pin?           |
+| Option a ✔            | bin                                 |
+| Option b              | bed                                 |
+| Option c ✔            | tin                                 |
+| Option d              | fly                                 |
+| Answer                | bin, tin                            |
+| Hint                  | Say pin. Listen to its end.         |
+| Why (after answering) | bin and tin end with -in, like pin. |
+
+### ENGFAL-G2-T3-05-05-Q5: Choose all that apply
+
+|                       | English                             |
+| --------------------- | ----------------------------------- |
+| Question              | Which words end like fed?           |
+| Option a ✔            | red                                 |
+| Option b              | why                                 |
+| Option c ✔            | bed                                 |
+| Option d              | tin                                 |
+| Answer                | red, bed                            |
+| Hint                  | Say fed. Listen to its end.         |
+| Why (after answering) | bed and red end with -ed, like fed. |
+
+### ENGFAL-G2-T3-05-05-Q6: Choose one
+
+|                                | English                                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| Question                       | Which word does not belong?                                                                   |
+| Option a                       | why                                                                                           |
+| Option b                       | fly                                                                                           |
+| Option c                       | my                                                                                            |
+| Option d ✔                     | bin                                                                                           |
+| Answer                         | bin                                                                                           |
+| Hint                           | Three words end the same way.                                                                 |
+| Why (after answering)          | why, fly and my end with -y. bin is in the -in family.                                        |
+| Mix-up if a: WORD_FAMILY_MIXED | Does not yet sort words into families by their shared ending (bin, tin, pin; bed, fed, shed). |
+| Mix-up if b: WORD_FAMILY_MIXED | Does not yet sort words into families by their shared ending (bin, tin, pin; bed, fed, shed). |
+| Mix-up if c: WORD_FAMILY_MIXED | Does not yet sort words into families by their shared ending (bin, tin, pin; bed, fed, shed). |
+
+### ENGFAL-G2-T3-05-05-Q7: True or false
+
+|                                    | English                                                                                       |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                           | Fly and my: same family.                                                                      |
+| Answer                             | True                                                                                          |
+| Hint                               | Listen to the end of each word.                                                               |
+| Why (after answering)              | Yes. Fly and my both end with -y.                                                             |
+| Mix-up if false: WORD_FAMILY_MIXED | Does not yet sort words into families by their shared ending (bin, tin, pin; bed, fed, shed). |
+
+### ENGFAL-G2-T3-05-05-Q8: Match
+
+|                       | English                         |
+| --------------------- | ------------------------------- |
+| Question              | Match each word to its family.  |
+| Option a              | shed                            |
+| Option b              | tin                             |
+| Option c              | why                             |
+| Partner 1             | -in                             |
+| Partner 2             | -y                              |
+| Partner 3             | -ed                             |
+| Answer                | shed – -ed; tin – -in; why – -y |
+| Hint                  | Look at the end of each word.   |
+| Why (after answering) | shed: -ed. tin: -in. why: -y.   |
 
 ## ENGFAL-G2-T3-05-06
 
@@ -3269,16 +8709,92 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-06-Q3: Choose one
 
-|                       | English                  |
-| --------------------- | ------------------------ |
-| Question              | Which word ends with ch? |
-| Option a ✔            | much                     |
-| Option b              | mush                     |
-| Option c              | mud                      |
-| Option d              | mug                      |
-| Answer                | much                     |
-| Hint                  | Look for ch at the end.  |
-| Why (after answering) | much ends with ch.       |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with ch?                 |
+| Option a ✔            | much                                     |
+| Option b              | mush                                     |
+| Option c              | mud                                      |
+| Option d              | mug                                      |
+| Answer                | much                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | much ends with ch.                       |
+
+### ENGFAL-G2-T3-05-06-Q4: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with ch?                                                                            |
+| Option a ✔               | 🐔 chicken                                                                                           |
+| Option b                 | 🐑 sheep                                                                                             |
+| Option c                 | 🐚 shell                                                                                             |
+| Option d                 | 🎂 cake                                                                                              |
+| Answer                   | chicken                                                                                              |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Chicken starts with ch.                                                                              |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-05-06-Q5: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | We ___ wood with an axe.                                                                                         |
+| Option a                        | shop                                                                                                             |
+| Option b ✔                      | chop                                                                                                             |
+| Option c                        | hop                                                                                                              |
+| Option d                        | chin                                                                                                             |
+| Answer                          | chop                                                                                                             |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | We chop wood with an axe.                                                                                        |
+| Mix-up if a: SOUND_MIXED        | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).             |
+| Mix-up if c: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if d: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-06-Q6: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | The bike has a ___.                                                                                 |
+| Option a                      | chin                                                                                                |
+| Option b                      | chip                                                                                                |
+| Option c ✔                    | chain                                                                                               |
+| Answer                        | chain                                                                                               |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | A bike has a chain that turns the wheel.                                                            |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-06-Q7: True or false
+
+|                                     | English                                                                                                          |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                            | The word each ends with ch.                                                                                      |
+| Answer                              | True                                                                                                             |
+| Hint                                | Say each word. Listen to the last sound.                                                                         |
+| Why (after answering)               | Yes. Each ends with ch.                                                                                          |
+| Mix-up if false: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
+### ENGFAL-G2-T3-05-06-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with ch?                                                                           |
+| Option a ✔                    | check                                                                                                |
+| Option b                      | deck                                                                                                 |
+| Option c                      | shed                                                                                                 |
+| Answer                        | check                                                                                                |
+| Hint                          | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)         | check starts with ch.                                                                                |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T3-05-07
 
@@ -3316,31 +8832,102 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T3-05-07-Q3: Choose one
 
-|                       | English                  |
-| --------------------- | ------------------------ |
-| Question              | Which word ends with th? |
-| Option a ✔            | with                     |
-| Option b              | wish                     |
-| Option c              | wit                      |
-| Option d              | win                      |
-| Answer                | with                     |
-| Hint                  | Look for th at the end.  |
-| Why (after answering) | with ends with th.       |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with th?                 |
+| Option a ✔            | with                                     |
+| Option b              | wish                                     |
+| Option c              | wit                                      |
+| Option d              | win                                      |
+| Answer                | with                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | with ends with th.                       |
+
+### ENGFAL-G2-T3-05-07-Q4: Word bank
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | We do sums in ___.                                                                                               |
+| Option a                        | mats                                                                                                             |
+| Option b                        | moth                                                                                                             |
+| Option c ✔                      | maths                                                                                                            |
+| Option d                        | mouth                                                                                                            |
+| Answer                          | maths                                                                                                            |
+| Hint                            | Read the sentence. Which word makes sense?                                                                       |
+| Why (after answering)           | We do sums in maths.                                                                                             |
+| Mix-up if a: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if b: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+| Mix-up if d: LOOKS_ALIKE_WORD   | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).              |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-07-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Wipe the table with a ___.                                                                          |
+| Option a                      | clock                                                                                               |
+| Option b ✔                    | cloth                                                                                               |
+| Option c                      | clap                                                                                                |
+| Answer                        | cloth                                                                                               |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | We wipe a table with a cloth.                                                                       |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-07-Q6: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word ends with th?                                                                             |
+| Option a                      | mouse                                                                                                |
+| Option b                      | mound                                                                                                |
+| Option c ✔                    | mouth                                                                                                |
+| Answer                        | mouth                                                                                                |
+| Hint                          | Say each word. Listen to the last sound.                                                             |
+| Why (after answering)         | mouth ends with th.                                                                                  |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+### ENGFAL-G2-T3-05-07-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Fifth ends with f.                                                                                   |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the last sound.                                                             |
+| Why (after answering)       | No. Fifth ends with th: f-i-f-th.                                                                    |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T3-05-07-Q8: Choose all that apply
+
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which words end with th?                 |
+| Option a              | pass                                     |
+| Option b ✔            | moth                                     |
+| Option c ✔            | path                                     |
+| Option d              | mop                                      |
+| Answer                | moth, path                               |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | moth and path end with th.               |
 
 ## ENGFAL-G2-T3-05-08
 
 ### ENGFAL-G2-T3-05-08-Q1: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with sl? |
-| Option a ✔            | slip                       |
-| Option b              | sip                        |
-| Option c              | lip                        |
-| Option d              | ship                       |
-| Answer                | slip                       |
-| Hint                  | Look for sl at the start.  |
-| Why (after answering) | slip starts with sl.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with sl?                |
+| Option a ✔            | slip                                      |
+| Option b              | sip                                       |
+| Option c              | lip                                       |
+| Option d              | ship                                      |
+| Answer                | slip                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | slip starts with sl.                      |
 
 ### ENGFAL-G2-T3-05-08-Q2: Word bank
 
@@ -3372,6 +8959,75 @@ The gap is shown as `___`.
 | Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
 | Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
 | Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+### ENGFAL-G2-T3-05-08-Q4: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with sl?                                                                          |
+| Option a ✔                    | slide                                                                                               |
+| Option b                      | side                                                                                                |
+| Option c                      | ride                                                                                                |
+| Answer                        | slide                                                                                               |
+| Hint                          | Say each word. Listen to the first sound.                                                           |
+| Why (after answering)         | slide starts with sl.                                                                               |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).              |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+### ENGFAL-G2-T3-05-08-Q5: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Ana is ___ down the slide.                                                     |
+| Option a                       | slide                                                                          |
+| Option b                       | slid                                                                           |
+| Option c                       | slides                                                                         |
+| Option d ✔                     | sliding                                                                        |
+| Answer                         | sliding                                                                        |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Ana is sliding. Slide + ing = sliding.                                         |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-08-Q6: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Blend the sounds: sl-u-g.                                                                            |
+| Option a                      | lug                                                                                                  |
+| Option b ✔                    | slug                                                                                                 |
+| Option c                      | plug                                                                                                 |
+| Answer                        | slug                                                                                                 |
+| Hint                          | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)         | sl-u-g makes slug.                                                                                   |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T3-05-08-Q7: True or false
+
+|                                  | English                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                         | Sing starts with sl.                                                                   |
+| Answer                           | False                                                                                  |
+| Hint                             | Say each word. Listen to the first sound.                                              |
+| Why (after answering)            | No. Sing starts with s. Sling starts with sl.                                          |
+| Mix-up if true: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+
+### ENGFAL-G2-T3-05-08-Q8: Choose all that apply
+
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which words end with ing?                |
+| Option a ✔            | sleeping                                 |
+| Option b              | slides                                   |
+| Option c ✔            | sliding                                  |
+| Option d              | slept                                    |
+| Answer                | sleeping, sliding                        |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | sliding and sleeping end with ing.       |
 
 ## ENGFAL-G2-T3-05-09
 
@@ -3423,6 +9079,81 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | pool and tool rhyme.                   |
 
+### ENGFAL-G2-T3-05-09-Q4: Word bank
+
+|                            | English                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                   | We swim in the ___.                                                                                  |
+| Option a ✔                 | pool                                                                                                 |
+| Option b                   | pole                                                                                                 |
+| Option c                   | pull                                                                                                 |
+| Option d                   | pal                                                                                                  |
+| Answer                     | pool                                                                                                 |
+| Hint                       | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)      | We swim in a pool. pool has oo.                                                                      |
+| Mix-up if b: SOUND_MIXED   | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: OO_LONG_SHORT | Mixes up the two sounds of oo (moon and book).                                                       |
+| Mix-up if d: SOUND_MIXED   | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-09-Q5: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | School will start ___.                                                                               |
+| Option a                 | sun                                                                                                  |
+| Option b                 | sin                                                                                                  |
+| Option c ✔               | soon                                                                                                 |
+| Answer                   | soon                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | Soon means in a short time.                                                                          |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-09-Q6: Choose one
+
+|                            | English                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                   | Which one has oo like moon?                                                                          |
+| Option a                   | 📖 book                                                                                              |
+| Option b ✔                 | 👢 boot                                                                                              |
+| Option c                   | ⛵ boat                                                                                              |
+| Option d                   | 🦇 bat                                                                                               |
+| Answer                     | boot                                                                                                 |
+| Hint                       | Say the name of each picture. Listen for the sound.                                                  |
+| Why (after answering)      | Boot has oo, like moon.                                                                              |
+| Mix-up if a: OO_LONG_SHORT | Mixes up the two sounds of oo (moon and book).                                                       |
+| Mix-up if c: SOUND_MIXED   | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED   | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T3-05-09-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Fool and pool rhyme.                                                                             |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Fool and pool both end with -ool.                                                           |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T3-05-09-Q8: Choose all that apply
+
+|                       | English                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| Question              | Which words have oo like moon?                             |
+| Option a              | coal                                                       |
+| Option b ✔            | food                                                       |
+| Option c              | foot                                                       |
+| Option d ✔            | cool                                                       |
+| Answer                | food, cool                                                 |
+| Hint                  | Say each word. Listen for the oo.                          |
+| Why (after answering) | food and cool have oo, like moon. foot has the oo of book. |
+
 ## ENGFAL-G2-T3-05-10
 
 ### ENGFAL-G2-T3-05-10-Q1: Word bank
@@ -3442,16 +9173,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T3-05-10-Q2: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with ch? |
-| Option a ✔            | chin                       |
-| Option b              | shin                       |
-| Option c              | tin                        |
-| Option d              | thin                       |
-| Answer                | chin                       |
-| Hint                  | Look for ch at the start.  |
-| Why (after answering) | chin starts with ch.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with ch?                |
+| Option a ✔            | chin                                      |
+| Option b              | shin                                      |
+| Option c              | tin                                       |
+| Option d              | thin                                      |
+| Answer                | chin                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | chin starts with ch.                      |
 
 ### ENGFAL-G2-T3-05-10-Q3: Choose one
 
@@ -3469,20 +9200,94 @@ The gap is shown as `___`.
 | Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
 | Mix-up if d: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
 
+### ENGFAL-G2-T3-05-10-Q4: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Yesterday Mom ___ the water.                                                   |
+| Option a ✔                     | chilled                                                                        |
+| Option b                       | chill                                                                          |
+| Option c                       | chills                                                                         |
+| Answer                         | chilled                                                                        |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Yesterday tells us it is past: Mom chilled the water.                          |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-10-Q5: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | The girls ___ and laughed.                                                     |
+| Option a                       | chat                                                                           |
+| Option b                       | chats                                                                          |
+| Option c ✔                     | chatted                                                                        |
+| Option d                       | chatting                                                                       |
+| Answer                         | chatted                                                                        |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | The girls chatted. Chat + ed = chatted.                                        |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-10-Q6: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Yesterday the teacher ___ our work.                                            |
+| Option a                       | check                                                                          |
+| Option b ✔                     | checked                                                                        |
+| Option c                       | checking                                                                       |
+| Answer                         | checked                                                                        |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | Yesterday tells us it is past: checked.                                        |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T3-05-10-Q7: True or false
+
+|                                    | English                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| Question                           | Chipped ends with ed.                                                          |
+| Answer                             | True                                                                           |
+| Hint                               | Look at the end of the word.                                                   |
+| Why (after answering)              | Yes. Chip + ed = chipped. We write ed, but we hear t at the end.               |
+| Mix-up if false: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+### ENGFAL-G2-T3-05-10-Q8: Choose one
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | What sound starts chatted?                                                                                       |
+| Option a                        | sh                                                                                                               |
+| Option b                        | c                                                                                                                |
+| Option c ✔                      | ch                                                                                                               |
+| Answer                          | ch                                                                                                               |
+| Hint                            | Say chatted slowly.                                                                                              |
+| Why (after answering)           | chatted starts with ch.                                                                                          |
+| Mix-up if a: SOUND_MIXED        | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).             |
+| Mix-up if b: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+
 ## ENGFAL-G2-T4-02-21
 
 ### ENGFAL-G2-T4-02-21-Q1: Choose one
 
 |                       | English                              |
 | --------------------- | ------------------------------------ |
-| Question              | Find the happy.                      |
+| Question              | Find the happy face.                 |
 | Option a ✔            | 😀 happy                             |
 | Option b              | 😢 sad                               |
 | Option c              | 😠 angry                             |
 | Option d              | 😨 scared                            |
 | Answer                | happy                                |
 | Hint                  | Read the word. Look at each picture. |
-| Why (after answering) | This is a happy.                     |
+| Why (after answering) | This face is happy.                  |
 
 The child sees the pictures without their words.
 
@@ -3510,6 +9315,86 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Furious means very, very angry.                                                  |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-21-Q4: Word bank
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | A good ___ hears every word.                                                                                                   |
+| Option a                       | listen                                                                                                                         |
+| Option b                       | smile                                                                                                                          |
+| Option c                       | terrible                                                                                                                       |
+| Option d ✔                     | listener                                                                                                                       |
+| Answer                         | listener                                                                                                                       |
+| Hint                           | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)          | A listener is a person who listens.                                                                                            |
+| Mix-up if a: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping).                                                 |
+| Mix-up if b: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD   | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-21-Q5: Word bank
+
+|                                | English                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Question                       | Ana is happy. Ben is ___ than Ana.                                             |
+| Option a ✔                     | happier                                                                        |
+| Option b                       | happiest                                                                       |
+| Option c                       | happy                                                                          |
+| Option d                       | happily                                                                        |
+| Answer                         | happier                                                                        |
+| Hint                           | Read the sentence. Which word makes sense?                                     |
+| Why (after answering)          | We use happier when we compare two people.                                     |
+| Mix-up if b: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if c: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+| Mix-up if d: WORD_ENDING_MIXED | Picks the right word with a different ending (for example sleep for sleeping). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-21-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The storm was ___. Trees fell down.                                                                                            |
+| Option a                     | smile                                                                                                                          |
+| Option b ✔                   | terrible                                                                                                                       |
+| Option c                     | respect                                                                                                                        |
+| Option d                     | listener                                                                                                                       |
+| Answer                       | terrible                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Terrible means very bad.                                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-21-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the opposite of front?                                                                                                 |
+| Option a                     | smile                                                                                                                          |
+| Option b                     | sorry                                                                                                                          |
+| Option c ✔                   | back                                                                                                                           |
+| Option d                     | listen                                                                                                                         |
+| Answer                       | back                                                                                                                           |
+| Hint                         | Think of a line of children.                                                                                                   |
+| Why (after answering)        | Back is the opposite of front.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T4-02-21-Q8: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | We smile when we are sad.                                             |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. We smile when we are happy.                                       |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
 
 ## ENGFAL-G2-T4-02-22
 
@@ -3551,6 +9436,86 @@ The gap is shown as `___`.
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A throne is a king's or queen's special chair.                                   |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-22-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | A ___ of a lion stands in the park.                                                                                            |
+| Option a                     | kingdom                                                                                                                        |
+| Option b                     | war                                                                                                                            |
+| Option c                     | past                                                                                                                           |
+| Option d ✔                   | statue                                                                                                                         |
+| Answer                       | statue                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A statue is a shape of a person or animal made of stone or metal.                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-22-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The king rules his ___.                                                                                                        |
+| Option a ✔                   | kingdom                                                                                                                        |
+| Option b                     | statue                                                                                                                         |
+| Option c                     | past                                                                                                                           |
+| Option d                     | protect                                                                                                                        |
+| Answer                       | kingdom                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A kingdom is the land a king rules.                                                                                            |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-22-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Long ago is the ___.                                                                                                           |
+| Option a                     | statue                                                                                                                         |
+| Option b ✔                   | past                                                                                                                           |
+| Option c                     | warrior                                                                                                                        |
+| Option d                     | throne                                                                                                                         |
+| Answer                       | past                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The past is the time long ago.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-22-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word is about long ago?                                                                                                  |
+| Option a                     | throne                                                                                                                         |
+| Option b                     | king                                                                                                                           |
+| Option c ✔                   | history                                                                                                                        |
+| Option d                     | protect                                                                                                                        |
+| Answer                       | history                                                                                                                        |
+| Hint                         | Think of the subject about the past.                                                                                           |
+| Why (after answering)        | History tells about people and things from long ago.                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T4-02-22-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A mother hen protects her chicks.                                                     |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. To protect is to keep safe. A hen keeps her chicks safe.                         |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T4-02-24
@@ -3603,6 +9568,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T4-02-24-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Tumi sees her ___ in the water.                                                                                                |
+| Option a                     | rubbish                                                                                                                        |
+| Option b                     | call                                                                                                                           |
+| Option c                     | hole                                                                                                                           |
+| Option d ✔                   | reflection                                                                                                                     |
+| Answer                       | reflection                                                                                                                     |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A reflection is the picture of yourself in water or a mirror.                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-24-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The floor is ___ now. We swept it.                                                                                             |
+| Option a ✔                   | clean                                                                                                                          |
+| Option b                     | dirty                                                                                                                          |
+| Option c                     | ugly                                                                                                                           |
+| Option d                     | call                                                                                                                           |
+| Answer                       | clean                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | After sweeping, the floor is clean.                                                                                            |
+| Mix-up if b: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-24-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Please ___ Gogo on the phone.                                                                                                  |
+| Option a                     | look                                                                                                                           |
+| Option b ✔                   | call                                                                                                                           |
+| Option c                     | hole                                                                                                                           |
+| Option d                     | pretty                                                                                                                         |
+| Answer                       | call                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To call someone is to phone them.                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-24-Q7: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means beautiful?                                                                                                    |
+| Option a                     | ugly                                                                                                                           |
+| Option b                     | dirty                                                                                                                          |
+| Option c ✔                   | pretty                                                                                                                         |
+| Option d                     | hole                                                                                                                           |
+| Answer                       | pretty                                                                                                                         |
+| Hint                         | Beautiful means nice to look at.                                                                                               |
+| Why (after answering)        | Pretty means the same as beautiful.                                                                                            |
+| Mix-up if a: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T4-02-24-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Appearance is how someone looks.                                                      |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Appearance is how a person or thing looks.                                       |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T4-02-25
 
 ### ENGFAL-G2-T4-02-25-Q1: Word bank
@@ -3653,6 +9698,84 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T4-02-25-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | If someone is unkind, ___ and tell a teacher.                                                                                  |
+| Option a                     | size                                                                                                                           |
+| Option b                     | fit                                                                                                                            |
+| Option c                     | small                                                                                                                          |
+| Option d ✔                   | speak up                                                                                                                       |
+| Answer                       | speak up                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To speak up is to say what is not right.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-25-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What ___ shoe does Sam wear?                                                                                                   |
+| Option a ✔                   | size                                                                                                                           |
+| Option b                     | stop                                                                                                                           |
+| Option c                     | proud                                                                                                                          |
+| Option d                     | speak up                                                                                                                       |
+| Answer                       | size                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Size tells how big something is.                                                                                               |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-25-Q6: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | What is the opposite of big?                                                                                                   |
+| Option a                     | size                                                                                                                           |
+| Option b ✔                   | small                                                                                                                          |
+| Option c                     | fit                                                                                                                            |
+| Option d                     | stop                                                                                                                           |
+| Answer                       | small                                                                                                                          |
+| Hint                         | Think of an ant and an elephant.                                                                                               |
+| Why (after answering)        | Small is the opposite of big.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T4-02-25-Q7: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | A red light means go.                                                 |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. A red light means stop. Green means go.                           |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+### ENGFAL-G2-T4-02-25-Q8: Choose one
+
+|                                | English                                                    |
+| ------------------------------ | ---------------------------------------------------------- |
+| Question                       | Which words are kind?                                      |
+| Option a                       | Your shoes are old.                                        |
+| Option b                       | You are too small.                                         |
+| Option c ✔                     | I like your drawing.                                       |
+| Option d                       | Go away!                                                   |
+| Answer                         | I like your drawing.                                       |
+| Hint                           | Which words make someone feel good?                        |
+| Why (after answering)          | I like your drawing is kind. The others are teasing.       |
+| Mix-up if a: KIND_UNKIND_MIXED | Does not yet tell kind words from teasing or unkind words. |
+| Mix-up if b: KIND_UNKIND_MIXED | Does not yet tell kind words from teasing or unkind words. |
+| Mix-up if d: KIND_UNKIND_MIXED | Does not yet tell kind words from teasing or unkind words. |
+
 ## ENGFAL-G2-T4-02-26
 
 ### ENGFAL-G2-T4-02-26-Q1: Word bank
@@ -3693,6 +9816,88 @@ The gap is shown as `___`.
 | Answer                                 | True                                                                                  |
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Earth is the planet we live on.                                                  |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-26-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We watch a ___ on the phone.                                                                                                   |
+| Option a                     | climate                                                                                                                        |
+| Option b                     | Earth                                                                                                                          |
+| Option c                     | expert                                                                                                                         |
+| Option d ✔                   | video                                                                                                                          |
+| Answer                       | video                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A video is moving pictures we can watch.                                                                                       |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-26-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ask the ___. She knows a lot about birds.                                                                                      |
+| Option a ✔                   | expert                                                                                                                         |
+| Option b                     | video                                                                                                                          |
+| Option c                     | climate                                                                                                                        |
+| Option d                     | plastic                                                                                                                        |
+| Answer                       | expert                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | An expert knows a lot about something.                                                                                         |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-26-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The teacher will ___ the photo on the school page.                                                                             |
+| Option a                     | speech                                                                                                                         |
+| Option b ✔                   | post                                                                                                                           |
+| Option c                     | climate                                                                                                                        |
+| Option d                     | expert                                                                                                                         |
+| Answer                       | post                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | To post a photo is to put it online for others to see.                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-26-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Lebo gives a ___ to the whole class.                                                                                           |
+| Option a                     | plastic                                                                                                                        |
+| Option b ✔                   | speech                                                                                                                         |
+| Option c                     | climate                                                                                                                        |
+| Option d                     | Earth                                                                                                                          |
+| Answer                       | speech                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | A speech is a talk we give to a group.                                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-26-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | The internet helps us find facts.                                                     |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. We can find facts on the internet.                                               |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ## ENGFAL-G2-T4-02-29
@@ -3745,6 +9950,83 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T4-02-29-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We learn to read at ___.                                                                                                       |
+| Option a                     | this                                                                                                                           |
+| Option b                     | then                                                                                                                           |
+| Option c                     | turn                                                                                                                           |
+| Option d ✔                   | school                                                                                                                         |
+| Answer                       | school                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We learn to read at school.                                                                                                    |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-29-Q5: Word bank
+
+|                               | English                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | ___ is my book.                                                                                                                |
+| Option a ✔                    | This                                                                                                                           |
+| Option b                      | Then                                                                                                                           |
+| Option c                      | Turn                                                                                                                           |
+| Option d                      | School                                                                                                                         |
+| Answer                        | This                                                                                                                           |
+| Hint                          | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)         | This is my book.                                                                                                               |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if c: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-29-Q6: Word bank
+
+|                               | English                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                      | First we eat, ___ we sleep.                                                                                                    |
+| Option a                      | this                                                                                                                           |
+| Option b ✔                    | then                                                                                                                           |
+| Option c                      | turn                                                                                                                           |
+| Option d                      | helping                                                                                                                        |
+| Answer                        | then                                                                                                                           |
+| Hint                          | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)         | Then means after that.                                                                                                         |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).                            |
+| Mix-up if c: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD  | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-29-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | Gogo.                                                               |
+| Option b (place 2)    | are                                                                 |
+| Option c (place 1)    | We                                                                  |
+| Option d (place 3)    | helping                                                             |
+| Answer                | We → are → helping → Gogo.                                          |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | We are helping Gogo.                                                |
+
+### ENGFAL-G2-T4-02-29-Q8: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Taking turns is fair.                                                                 |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. When we take turns, everyone gets a go.                                          |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
 ## ENGFAL-G2-T4-02-30
 
 ### ENGFAL-G2-T4-02-30-Q1: Word bank
@@ -3786,6 +10068,85 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. Saturday and Sunday are the weekend.                                             |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-30-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Gogo reads us a ___ at night.                                                                                                  |
+| Option a                     | choir                                                                                                                          |
+| Option b                     | when                                                                                                                           |
+| Option c ✔                   | story                                                                                                                          |
+| Option d                     | thought                                                                                                                        |
+| Answer                       | story                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Gogo reads a story.                                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-30-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ will the bus come?                                                                                                         |
+| Option a                     | Thought                                                                                                                        |
+| Option b                     | Story                                                                                                                          |
+| Option c                     | Choir                                                                                                                          |
+| Option d ✔                   | When                                                                                                                           |
+| Answer                       | When                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | When asks about the time.                                                                                                      |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-30-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ben ___ it would rain, but it was sunny.                                                                                       |
+| Option a ✔                   | thought                                                                                                                        |
+| Option b                     | when                                                                                                                           |
+| Option c                     | story                                                                                                                          |
+| Option d                     | weekend                                                                                                                        |
+| Answer                       | thought                                                                                                                        |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Thought means he had the idea in his head.                                                                                     |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-30-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A choir is a singing group.                                                           |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A choir sings together.                                                          |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-30-Q8: Match
+
+|                       | English                                                                       |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Match the word to its meaning.                                                |
+| Option a              | story                                                                         |
+| Option b              | when                                                                          |
+| Option c              | thought                                                                       |
+| Partner 1             | asks about time                                                               |
+| Partner 2             | had an idea                                                                   |
+| Partner 3             | tells what happened                                                           |
+| Answer                | story – tells what happened; when – asks about time; thought – had an idea    |
+| Hint                  | Read each word. Think about what it means.                                    |
+| Why (after answering) | A story tells what happened. When asks about time. Thought means had an idea. |
 
 ## ENGFAL-G2-T4-02-31
 
@@ -3834,6 +10195,88 @@ The gap is shown as `___`.
 | Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-31-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The bus ___ the school.                                                                                                        |
+| Option a                     | asked                                                                                                                          |
+| Option b ✔                   | passed                                                                                                                         |
+| Option c                     | until                                                                                                                          |
+| Option d                     | before                                                                                                                         |
+| Answer                       | passed                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | The bus passed the school: it went by.                                                                                         |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-31-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Ana ___ the teacher a question.                                                                                                |
+| Option a                     | until                                                                                                                          |
+| Option b                     | who's                                                                                                                          |
+| Option c ✔                   | asked                                                                                                                          |
+| Option d                     | before                                                                                                                         |
+| Answer                       | asked                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Ana asked a question.                                                                                                          |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-31-Q6: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | Who's means who is.                                                                   |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. Who's is short for who is.                                                       |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-31-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We brush our teeth ___ bed.                                                                                                    |
+| Option a                     | until                                                                                                                          |
+| Option b                     | passed                                                                                                                         |
+| Option c                     | asked                                                                                                                          |
+| Option d ✔                   | before                                                                                                                         |
+| Answer                       | before                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We brush our teeth before bed.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-31-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Wait ___ the light is green.                                                                                                   |
+| Option a ✔                   | until                                                                                                                          |
+| Option b                     | before                                                                                                                         |
+| Option c                     | asked                                                                                                                          |
+| Option d                     | who's                                                                                                                          |
+| Answer                       | until                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Until means up to the time that.                                                                                               |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
 The gap is shown as `___`.
 
@@ -3887,6 +10330,86 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T4-02-32-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We ___ a rainbow in the sky.                                                                                                   |
+| Option a                     | raise                                                                                                                          |
+| Option b ✔                   | saw                                                                                                                            |
+| Option c                     | how                                                                                                                            |
+| Option d                     | young                                                                                                                          |
+| Answer                       | saw                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | We saw a rainbow.                                                                                                              |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-32-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ does a seed grow?                                                                                                          |
+| Option a                     | Saw                                                                                                                            |
+| Option b                     | Other                                                                                                                          |
+| Option c ✔                   | How                                                                                                                            |
+| Option d                     | Raise                                                                                                                          |
+| Answer                       | How                                                                                                                            |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | How asks the way something happens.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-32-Q6: Choose one
+
+|                            | English                                                               |
+| -------------------------- | --------------------------------------------------------------------- |
+| Question                   | Which one is young?                                                   |
+| Option a ✔                 | 👦 boy                                                                |
+| Option b                   | 👵 grandmother                                                        |
+| Option c                   | 👴 grandfather                                                        |
+| Answer                     | boy                                                                   |
+| Hint                       | Who is the newest in the family?                                      |
+| Why (after answering)      | A boy is young.                                                       |
+| Mix-up if b: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+| Mix-up if c: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-02-32-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A kitten is a young cat.                                                              |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A kitten is a young cat.                                                         |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-32-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Some children walk. ___ children ride the bus.                                                                                 |
+| Option a                     | Raise                                                                                                                          |
+| Option b                     | How                                                                                                                            |
+| Option c                     | Saw                                                                                                                            |
+| Option d ✔                   | Other                                                                                                                          |
+| Answer                       | Other                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Other children means the rest of the children.                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T4-02-33
 
 ### ENGFAL-G2-T4-02-33-Q1: Word bank
@@ -3928,6 +10451,89 @@ The gap is shown as `___`.
 | Hint                                  | Think about what the words mean.                                                      |
 | Why (after answering)                 | No. Being mean is unkind.                                                             |
 | Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-33-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | I ___ what is in the big box.                                                                                                  |
+| Option a                     | break                                                                                                                          |
+| Option b ✔                   | wonder                                                                                                                         |
+| Option c                     | help                                                                                                                           |
+| Answer                       | wonder                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | I wonder means I want to know.                                                                                                 |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-33-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Can you ___ me lift this bag?                                                                                                  |
+| Option a ✔                   | help                                                                                                                           |
+| Option b                     | break                                                                                                                          |
+| Option c                     | mean                                                                                                                           |
+| Option d                     | wonder                                                                                                                         |
+| Answer                       | help                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Help me lift means lift it with me.                                                                                            |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-33-Q6: Choose one
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Which word means not kind?                                                                                                     |
+| Option a                     | help                                                                                                                           |
+| Option b ✔                   | mean                                                                                                                           |
+| Option c                     | wonder                                                                                                                         |
+| Option d                     | remember                                                                                                                       |
+| Answer                       | mean                                                                                                                           |
+| Hint                         | Think of a word for a bully.                                                                                                   |
+| Why (after answering)        | Mean means not kind.                                                                                                           |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+### ENGFAL-G2-T4-02-33-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Please ___ to bring your hat.                                                                                                  |
+| Option a                     | break                                                                                                                          |
+| Option b                     | mean                                                                                                                           |
+| Option c ✔                   | remember                                                                                                                       |
+| Option d                     | wonder                                                                                                                         |
+| Answer                       | remember                                                                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Remember means do not forget.                                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-33-Q8: Match
+
+|                       | English                                                                          |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Question              | Match the word to its meaning.                                                   |
+| Option a              | help                                                                             |
+| Option b              | remember                                                                         |
+| Option c              | break                                                                            |
+| Partner 1             | not forget                                                                       |
+| Partner 2             | do something for someone                                                         |
+| Partner 3             | make into pieces                                                                 |
+| Answer                | help – do something for someone; remember – not forget; break – make into pieces |
+| Hint                  | Read each word. Think about what it means.                                       |
+| Why (after answering) | Help: do something for someone. Remember: not forget. Break: make into pieces.   |
 
 ## ENGFAL-G2-T4-02-34
 
@@ -3979,6 +10585,83 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G2-T4-02-34-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | That ___ like a dog barking.                                                                                                   |
+| Option a                     | idea                                                                                                                           |
+| Option b                     | tell                                                                                                                           |
+| Option c                     | what                                                                                                                           |
+| Option d ✔                   | sounds                                                                                                                         |
+| Answer                       | sounds                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Sounds like tells what we hear.                                                                                                |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-34-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | ___ is in the bag?                                                                                                             |
+| Option a ✔                   | What                                                                                                                           |
+| Option b                     | Tell                                                                                                                           |
+| Option c                     | Idea                                                                                                                           |
+| Option d                     | Happen                                                                                                                         |
+| Answer                       | What                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | What asks about a thing.                                                                                                       |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-34-Q6: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | An idea is a thought.                                                                 |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. An idea is a thought or a plan.                                                  |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-34-Q7: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | How did that ___?                                                                                                              |
+| Option a                     | tell                                                                                                                           |
+| Option b ✔                   | happen                                                                                                                         |
+| Option c                     | idea                                                                                                                           |
+| Option d                     | sounds                                                                                                                         |
+| Answer                       | happen                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | How did that happen? Happen means take place.                                                                                  |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-34-Q8: Put in order
+
+|                       | English                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| Question              | Put the words in order.                                              |
+| Option a (place 2)    | is                                                                   |
+| Option b (place 1)    | What                                                                 |
+| Option c (place 3)    | that                                                                 |
+| Option d (place 4)    | sound?                                                               |
+| Answer                | What → is → that → sound?                                            |
+| Hint                  | The first word has a capital letter. The last mark shows a question. |
+| Why (after answering) | What is that sound?                                                  |
+
 ## ENGFAL-G2-T4-02-35
 
 ### ENGFAL-G2-T4-02-35-Q1: Word bank
@@ -4020,6 +10703,80 @@ The gap is shown as `___`.
 | Hint                                   | Think about what the words mean.                                                      |
 | Why (after answering)                  | Yes. A city is a big place with many people.                                          |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-35-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Climbing a tall tree is ___.                                                                                                   |
+| Option a                     | easy                                                                                                                           |
+| Option b                     | brain                                                                                                                          |
+| Option c ✔                   | difficult                                                                                                                      |
+| Option d                     | people                                                                                                                         |
+| Answer                       | difficult                                                                                                                      |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Climbing a tall tree is hard. It is difficult.                                                                                 |
+| Mix-up if a: OPPOSITE_WORD   | Picks the word with the opposite meaning (for example rich for poor).                                                          |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-35-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We all think ___. That is fine.                                                                                                |
+| Option a                     | difficult                                                                                                                      |
+| Option b                     | people                                                                                                                         |
+| Option c                     | brain                                                                                                                          |
+| Option d ✔                   | differently                                                                                                                    |
+| Answer                       | differently                                                                                                                    |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Differently means in other ways.                                                                                               |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-35-Q6: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Many ___ are at the shop.                                                                                                      |
+| Option a ✔                   | people                                                                                                                         |
+| Option b                     | brain                                                                                                                          |
+| Option c                     | easy                                                                                                                           |
+| Option d                     | differently                                                                                                                    |
+| Answer                       | people                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | People are men, women and children.                                                                                            |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-35-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | The brain is in the head.                                                             |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. The brain is in the head. We think with it.                                      |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-35-Q8: True or false
+
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Easy work is hard to do.                                              |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what the words mean.                                      |
+| Why (after answering)         | No. Easy work is not hard. Easy is the opposite of difficult.         |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
 
 ## ENGFAL-G2-T4-02-36
 
@@ -4063,6 +10820,88 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. Food gives our bodies energy to move and play.                                   |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
+### ENGFAL-G2-T4-02-36-Q4: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | The book is ___ animals.                                                                                                       |
+| Option a                     | energy                                                                                                                         |
+| Option b ✔                   | about                                                                                                                          |
+| Option c                     | gift                                                                                                                           |
+| Option d                     | fight                                                                                                                          |
+| Answer                       | about                                                                                                                          |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | About tells what the book tells of.                                                                                            |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-36-Q5: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | We ___ water when we close the tap.                                                                                            |
+| Option a                     | fight                                                                                                                          |
+| Option b                     | about                                                                                                                          |
+| Option c ✔                   | save                                                                                                                           |
+| Option d                     | gift                                                                                                                           |
+| Answer                       | save                                                                                                                           |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Closing the tap saves water.                                                                                                   |
+| Mix-up if a: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-02-36-Q6: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which one gives light and energy?                                                     |
+| Option a                           | 🎩 hat                                                                                |
+| Option b                           | 📖 book                                                                               |
+| Option c                           | ☁️ cloud                                                                              |
+| Option d ✔                         | ☀️ sun                                                                                |
+| Answer                             | sun                                                                                   |
+| Hint                               | Think of what shines in the day.                                                      |
+| Why (after answering)              | The sun gives us light and energy.                                                    |
+| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+| Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-02-36-Q7: True or false
+
+|                                        | English                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                               | A gift is something we give.                                                          |
+| Answer                                 | True                                                                                  |
+| Hint                                   | Think about what the words mean.                                                      |
+| Why (after answering)                  | Yes. A gift is a present we give.                                                     |
+| Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-02-36-Q8: Word bank
+
+|                              | English                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | Running uses a lot of ___.                                                                                                     |
+| Option a ✔                   | energy                                                                                                                         |
+| Option b                     | gift                                                                                                                           |
+| Option c                     | about                                                                                                                          |
+| Option d                     | fight                                                                                                                          |
+| Answer                       | energy                                                                                                                         |
+| Hint                         | Read the sentence. Which word makes sense?                                                                                     |
+| Why (after answering)        | Running uses energy.                                                                                                           |
+| Mix-up if b: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if c: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Mix-up if d: SAME_THEME_WORD | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G2-T4-04-01
 
 ### ENGFAL-G2-T4-04-01-Q1: Choose one
@@ -4102,6 +10941,85 @@ The gap is shown as `___`.
 | Answer                      | False                                                                        |
 | Hint                        | Read the story again.                                                        |
 | Why (after answering)       | No. The story says Zweli was sad.                                            |
+| Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-01-Q4: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | paper                                                                        |
+| Question                 | Where was the picture?                                                       |
+| Option a                 | on the fridge                                                                |
+| Option b ✔               | on the classroom wall                                                        |
+| Option c                 | in a book                                                                    |
+| Option d                 | on a tree                                                                    |
+| Answer                   | on the classroom wall                                                        |
+| Hint                     | Read the first sentence.                                                     |
+| Why (after answering)    | Zweli drew the lion for the classroom wall.                                  |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-01-Q5: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | paper                                                                        |
+| Question                 | When did the wind tear it?                                                   |
+| Option a                 | in the morning                                                               |
+| Option b                 | at break                                                                     |
+| Option c ✔               | in the night                                                                 |
+| Option d                 | on Sunday                                                                    |
+| Answer                   | in the night                                                                 |
+| Hint                     | Read about the wind.                                                         |
+| Why (after answering)    | The story says: In the night, the wind tore it.                              |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-01-Q6: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | kite                                                                         |
+| Question                 | Where was the kite?                                                          |
+| Option a                 | on the roof                                                                  |
+| Option b                 | in the river                                                                 |
+| Option c                 | on the road                                                                  |
+| Option d ✔               | in a tall tree                                                               |
+| Answer                   | in a tall tree                                                               |
+| Hint                     | Read the first sentence.                                                     |
+| Why (after answering)    | The story says: Tumi's kite was stuck in a tall tree.                        |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-01-Q7: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | kite                                                                         |
+| Question                     | Who had an idea?                                                             |
+| Option a ✔                   | Bongi                                                                        |
+| Option b                     | Tumi                                                                         |
+| Option c                     | Mr Nkosi                                                                     |
+| Option d                     | Zweli                                                                        |
+| Answer                       | Bongi                                                                        |
+| Hint                         | Read the story again.                                                        |
+| Why (after answering)        | The story says: Her friend Bongi had an idea.                                |
+| Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-01-Q8: True or false
+
+|                             | English                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Passage                     | kite                                                                         |
+| Question                    | Mr Nkosi came with a ladder.                                                 |
+| Answer                      | False                                                                        |
+| Hint                        | Read the story again.                                                        |
+| Why (after answering)       | No. Mr Nkosi came with a broom.                                              |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ## ENGFAL-G2-T4-04-02
@@ -4150,6 +11068,78 @@ The gap is shown as `___`.
 | Hint                  | What happened first in the story?                                       |
 | Why (after answering) | Zweli drew a lion. Then the wind tore it. Then they fixed it with tape. |
 
+### ENGFAL-G2-T4-04-02-Q4: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | paper                                                                        |
+| Question                 | What did Ayo say?                                                            |
+| Option a                 | Let's play!                                                                  |
+| Option b ✔               | Let's fix it!                                                                |
+| Option c                 | Go home!                                                                     |
+| Option d                 | Look at the wind!                                                            |
+| Answer                   | Let's fix it!                                                                |
+| Hint                     | Find what Ayo said.                                                          |
+| Why (after answering)    | The story says: His friend Ayo said, "Let's fix it!"                         |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-02-Q5: Choose all that apply
+
+|                       | English                                                           |
+| --------------------- | ----------------------------------------------------------------- |
+| Passage               | paper                                                             |
+| Question              | Which things are in the story?                                    |
+| Option a ✔            | a lion                                                            |
+| Option b ✔            | the wind                                                          |
+| Option c              | a dog                                                             |
+| Option d ✔            | tape                                                              |
+| Answer                | a lion, the wind, tape                                            |
+| Hint                  | Read the story again.                                             |
+| Why (after answering) | The story has a lion picture, the wind and tape. There is no dog. |
+
+### ENGFAL-G2-T4-04-02-Q6: Put in order
+
+|                       | English                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| Passage               | kite                                                                 |
+| Question              | Put the story in order.                                              |
+| Option a (place 3)    | The kite fell down.                                                  |
+| Option b (place 2)    | Bongi had an idea.                                                   |
+| Option c (place 1)    | The kite was stuck.                                                  |
+| Answer                | The kite was stuck. → Bongi had an idea. → The kite fell down.       |
+| Hint                  | What happened first in the story?                                    |
+| Why (after answering) | The kite was stuck. Then Bongi had an idea. Then the kite fell down. |
+
+### ENGFAL-G2-T4-04-02-Q7: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | kite                                                                         |
+| Question                 | What did Mr Nkosi use?                                                       |
+| Option a                 | a ladder                                                                     |
+| Option b                 | a rope                                                                       |
+| Option c ✔               | a broom                                                                      |
+| Option d                 | a ball                                                                       |
+| Answer                   | a broom                                                                      |
+| Hint                     | Find Mr Nkosi in the story.                                                  |
+| Why (after answering)    | The story says: Mr Nkosi came with the broom.                                |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-02-Q8: True or false
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | kite                                                                         |
+| Question                     | Tumi and Bongi said thank you.                                               |
+| Answer                       | True                                                                         |
+| Hint                         | Read the last sentence.                                                      |
+| Why (after answering)        | Yes. "Thank you!" said the girls.                                            |
+| Mix-up if false: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
 ## ENGFAL-G2-T4-04-03
 
 ### ENGFAL-G2-T4-04-03-Q1: Choose one
@@ -4189,6 +11179,79 @@ The gap is shown as `___`.
 | Answer                      | False                                                                        |
 | Hint                        | Read the story again.                                                        |
 | Why (after answering)       | No. The story says she became queen of a big city.                           |
+| Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-03-Q4: Choose one
+
+|                          | English                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Passage                  | queen                                                                                        |
+| Question                 | Was Amina's city a busy place?                                                               |
+| Option a                 | No, nobody came there.                                                                       |
+| Option b ✔               | Yes, traders came to sell things.                                                            |
+| Option c                 | No, it was very small.                                                                       |
+| Option d                 | Yes, it had a big zoo.                                                                       |
+| Answer                   | Yes, traders came to sell things.                                                            |
+| Hint                     | Who came to the city?                                                                        |
+| Why (after answering)    | Traders came to sell salt and cloth, so the city was busy. The story says it was a big city. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                 |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                 |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                 |
+
+### ENGFAL-G2-T4-04-03-Q5: True or false
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | queen                                                                        |
+| Question                     | Amina lived a long time ago.                                                 |
+| Answer                       | True                                                                         |
+| Hint                         | Read the first words of the story.                                           |
+| Why (after answering)        | Yes. The story starts: Long ago.                                             |
+| Mix-up if false: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-03-Q6: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | statue                                                                       |
+| Question                 | What did Mama Thandeka start?                                                |
+| Option a ✔               | the first school                                                             |
+| Option b                 | a shop                                                                       |
+| Option c                 | a farm                                                                       |
+| Option d                 | a clinic                                                                     |
+| Answer                   | the first school                                                             |
+| Hint                     | Read about what she did long ago.                                            |
+| Why (after answering)    | The story says: She started the first school in her town.                    |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-03-Q7: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | statue                                                                       |
+| Question                     | Was Mama Thandeka helpful?                                                   |
+| Option a                     | No, she was lazy.                                                            |
+| Option b ✔                   | Yes, she taught children to read.                                            |
+| Option c                     | Yes, she put flowers at a statue.                                            |
+| Option d                     | No, she lived far away.                                                      |
+| Answer                       | Yes, she taught children to read.                                            |
+| Hint                         | What did she do for the town?                                                |
+| Why (after answering)        | She taught many children to read, so she was helpful.                        |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-03-Q8: True or false
+
+|                             | English                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Passage                     | statue                                                                       |
+| Question                    | People forgot Mama Thandeka.                                                 |
+| Answer                      | False                                                                        |
+| Hint                        | Read the last sentence.                                                      |
+| Why (after answering)       | No. A class read a story about her and made her statue.                      |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ## ENGFAL-G2-T4-04-04
@@ -4235,6 +11298,81 @@ The gap is shown as `___`.
 | Hint                  | What happened first? What happens today?                                                            |
 | Why (after answering) | First, Amina became queen. Then she built strong walls. Today, people still tell stories about her. |
 
+### ENGFAL-G2-T4-04-04-Q4: Put in order
+
+|                       | English                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| Passage               | statue                                                                                        |
+| Question              | Put the story in order.                                                                       |
+| Option a (place 2)    | The class made a clay statue.                                                                 |
+| Option b (place 3)    | They put flowers next to it.                                                                  |
+| Option c (place 1)    | The class read a story.                                                                       |
+| Answer                | The class read a story. → The class made a clay statue. → They put flowers next to it.        |
+| Hint                  | What did the class do first?                                                                  |
+| Why (after answering) | First the class read a story. Then they made a clay statue. Then they put flowers next to it. |
+
+### ENGFAL-G2-T4-04-04-Q5: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | statue                                                                       |
+| Question                 | What is next to the statue?                                                  |
+| Option a                 | books                                                                        |
+| Option b                 | sweets                                                                       |
+| Option c ✔               | flowers                                                                      |
+| Option d                 | candles                                                                      |
+| Answer                   | flowers                                                                      |
+| Hint                     | Read the last sentence.                                                      |
+| Why (after answering)    | The story says: They put flowers next to it.                                 |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-04-Q6: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | statue                                                                       |
+| Question                 | What was Mama Thandeka's job?                                                |
+| Option a                 | farmer                                                                       |
+| Option b                 | nurse                                                                        |
+| Option c                 | driver                                                                       |
+| Option d ✔               | teacher                                                                      |
+| Answer                   | teacher                                                                      |
+| Hint                     | Read the second sentence.                                                    |
+| Why (after answering)    | The story says: she was a teacher long ago.                                  |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-04-Q7: True or false
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | statue                                                                       |
+| Question                     | The class made a clay statue.                                                |
+| Answer                       | True                                                                         |
+| Hint                         | Read the end of the story.                                                   |
+| Why (after answering)        | Yes. The story says: The class made a clay statue of her.                    |
+| Mix-up if false: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-04-Q8: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | statue                                                                       |
+| Question                     | Who made the statue?                                                         |
+| Option a                     | Mama Thandeka                                                                |
+| Option b ✔                   | Mapula's class                                                               |
+| Option c                     | a farmer                                                                     |
+| Option d                     | Gogo                                                                         |
+| Answer                       | Mapula's class                                                               |
+| Hint                         | Read the end of the story.                                                   |
+| Why (after answering)        | The story says: The class made a clay statue of her.                         |
+| Mix-up if a: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
 ## ENGFAL-G2-T4-04-05
 
 ### ENGFAL-G2-T4-04-05-Q1: Choose one
@@ -4275,6 +11413,79 @@ The gap is shown as `___`.
 | Hint                                   | Think about what Neo did.                                                             |
 | Why (after answering)                  | Yes. Neo helped Lindi when Jabu was unkind.                                           |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+
+### ENGFAL-G2-T4-04-05-Q4: True or false
+
+|                                 | English                                                 |
+| ------------------------------- | ------------------------------------------------------- |
+| Passage                         | bully                                                   |
+| Question                        | Neo laughed at Lindi's shoes.                           |
+| Answer                          | False                                                   |
+| Hint                            | Read the story again.                                   |
+| Why (after answering)           | No. Jabu laughed. Neo told Jabu to stop.                |
+| Mix-up if true: CHARACTER_MIXED | Mixes up the people in the story: who did or said what. |
+
+### ENGFAL-G2-T4-04-05-Q5: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | bully                                                                        |
+| Question                     | Why did Neo speak up?                                                        |
+| Option a                     | Neo wanted new shoes.                                                        |
+| Option b ✔                   | Jabu was unkind to Lindi.                                                    |
+| Option c                     | Lindi laughed at Jabu.                                                       |
+| Option d                     | Neo was hungry.                                                              |
+| Answer                       | Jabu was unkind to Lindi.                                                    |
+| Hint                         | What did Jabu do?                                                            |
+| Why (after answering)        | Jabu laughed at Lindi. Neo said it was unkind.                               |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-05-Q6: Choose one
+
+|                                  | English                                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Passage                          | glasses                                                                                       |
+| Question                         | Why did Tom's face go red?                                                                    |
+| Option a                         | He was too hot.                                                                               |
+| Option b                         | He ran a race.                                                                                |
+| Option c ✔                       | He felt bad for laughing.                                                                     |
+| Option d                         | He was cold.                                                                                  |
+| Answer                           | He felt bad for laughing.                                                                     |
+| Hint                             | What did Sam say to Tom?                                                                      |
+| Why (after answering)            | Sam told Tom to stop. Tom felt bad, and later he said sorry.                                  |
+| Mix-up if a: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+| Mix-up if b: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                  |
+| Mix-up if d: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+
+### ENGFAL-G2-T4-04-05-Q7: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | glasses                                                                      |
+| Question                 | Why does Lerato wear glasses?                                                |
+| Option a                 | to look funny                                                                |
+| Option b                 | to keep the sun out                                                          |
+| Option c                 | to play a game                                                               |
+| Option d ✔               | to help her see                                                              |
+| Answer                   | to help her see                                                              |
+| Hint                     | What did Sam say about glasses?                                              |
+| Why (after answering)    | Sam said: Glasses help Lerato to see.                                        |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-05-Q8: True or false
+
+|                                     | English                                                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| Passage                             | glasses                                                                                       |
+| Question                            | Sam was unkind to Lerato.                                                                     |
+| Answer                              | False                                                                                         |
+| Hint                                | What did Sam do?                                                                              |
+| Why (after answering)               | No. Sam was kind. He spoke up for Lerato.                                                     |
+| Mix-up if true: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
 
 ## ENGFAL-G2-T4-04-06
 
@@ -4324,6 +11535,81 @@ The gap is shown as `___`.
 | Hint                  | What happened first in the story?                                        |
 | Why (after answering) | Jabu laughed. Neo said, "Stop it." Later Jabu said sorry.                |
 
+### ENGFAL-G2-T4-04-06-Q4: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | glasses                                                                      |
+| Question                     | Who laughed at Lerato?                                                       |
+| Option a ✔                   | Tom                                                                          |
+| Option b                     | Sam                                                                          |
+| Option c                     | Lerato                                                                       |
+| Option d                     | the teacher                                                                  |
+| Answer                       | Tom                                                                          |
+| Hint                         | Read the story again.                                                        |
+| Why (after answering)        | The story says: Tom laughed and said, "Four eyes!"                           |
+| Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-06-Q5: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | glasses                                                                      |
+| Question                     | What did Tom say last?                                                       |
+| Option a                     | I like your shoes.                                                           |
+| Option b ✔                   | Your glasses are nice.                                                       |
+| Option c                     | Stop it, Tom.                                                                |
+| Option d                     | Glasses help me see.                                                         |
+| Answer                       | Your glasses are nice.                                                       |
+| Hint                         | Read the last sentence.                                                      |
+| Why (after answering)        | At the end Tom said, "Sorry, Lerato. Your glasses are nice."                 |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if d: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+
+### ENGFAL-G2-T4-04-06-Q6: Put in order
+
+|                       | English                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| Passage               | glasses                                                          |
+| Question              | Put the story in order.                                          |
+| Option a (place 3)    | Tom said sorry.                                                  |
+| Option b (place 2)    | Sam told Tom to stop.                                            |
+| Option c (place 1)    | Tom laughed at Lerato.                                           |
+| Answer                | Tom laughed at Lerato. → Sam told Tom to stop. → Tom said sorry. |
+| Hint                  | What happened first in the story?                                |
+| Why (after answering) | Tom laughed. Sam told him to stop. Later Tom said sorry.         |
+
+### ENGFAL-G2-T4-04-06-Q7: True or false
+
+|                                      | English                                                                                       |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Passage                              | glasses                                                                                       |
+| Question                             | Tom was sorry in the end.                                                                     |
+| Answer                               | True                                                                                          |
+| Hint                                 | What did Tom say later?                                                                       |
+| Why (after answering)                | Yes. Tom said, "Sorry, Lerato."                                                               |
+| Mix-up if false: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+
+### ENGFAL-G2-T4-04-06-Q8: Choose one
+
+|                                  | English                                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Passage                          | bully                                                                                         |
+| Question                         | What could Lindi say to Neo?                                                                  |
+| Option a                         | Stop laughing at me.                                                                          |
+| Option b                         | Go away, Neo.                                                                                 |
+| Option c ✔                       | Thank you for helping.                                                                        |
+| Option d                         | Your shoes are old.                                                                           |
+| Answer                           | Thank you for helping.                                                                        |
+| Hint                             | Neo stood up for Lindi.                                                                       |
+| Why (after answering)            | Neo helped Lindi, so she could say thank you.                                                 |
+| Mix-up if a: CHARACTER_MIXED     | Mixes up the people in the story: who did or said what.                                       |
+| Mix-up if b: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
+| Mix-up if d: KIND_UNKIND_MIXED   | Does not yet tell kind words from teasing or unkind words.                                    |
+
 ## ENGFAL-G2-T4-04-07
 
 ### ENGFAL-G2-T4-04-07-Q1: Choose one
@@ -4364,6 +11650,85 @@ The gap is shown as `___`.
 | Hint                         | Read the story again.                                                        |
 | Why (after answering)        | Yes. The story says: Her class watched it.                                   |
 | Mix-up if false: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-07-Q4: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | plastic                                                                      |
+| Question                 | What did Mpho say?                                                           |
+| Option a                 | Let's swim!                                                                  |
+| Option b                 | I like plastic!                                                              |
+| Option c                 | Look at the shells!                                                          |
+| Option d ✔               | The fish can get sick!                                                       |
+| Answer                   | The fish can get sick!                                                       |
+| Hint                     | Find what Mpho said.                                                         |
+| Why (after answering)    | The story says: "The fish can get sick!" she said.                           |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-07-Q5: True or false
+
+|                             | English                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Passage                     | plastic                                                                      |
+| Question                    | Mpho saw the bottles at school.                                              |
+| Answer                      | False                                                                        |
+| Hint                        | Read the story again.                                                        |
+| Why (after answering)       | No. Mpho saw the bottles on the beach.                                       |
+| Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-07-Q6: Choose one
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Passage                      | song                                                                         |
+| Question                     | Who made the video?                                                          |
+| Option a ✔                   | Mrs Khumalo                                                                  |
+| Option b                     | the old people                                                               |
+| Option c                     | a boy                                                                        |
+| Option d                     | Mpho                                                                         |
+| Answer                       | Mrs Khumalo                                                                  |
+| Hint                         | Find the phone in the story.                                                 |
+| Why (after answering)        | The story says: Mrs Khumalo used her phone to make a video.                  |
+| Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-07-Q7: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | song                                                                         |
+| Question                 | What did the class learn?                                                    |
+| Option a                 | a new game                                                                   |
+| Option b ✔               | a new song                                                                   |
+| Option c                 | a dance                                                                      |
+| Option d                 | a poem                                                                       |
+| Answer                   | a new song                                                                   |
+| Hint                     | Read the first sentence.                                                     |
+| Why (after answering)    | The story says: The Grade 2 class learned a new song.                        |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-07-Q8: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | song                                                                         |
+| Question                 | What did Mrs Khumalo use?                                                    |
+| Option a                 | a radio                                                                      |
+| Option b                 | a letter                                                                     |
+| Option c ✔               | her phone                                                                    |
+| Option d                 | a camera                                                                     |
+| Answer                   | her phone                                                                    |
+| Hint                     | Read the second sentence.                                                    |
+| Why (after answering)    | The story says: Mrs Khumalo used her phone.                                  |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ## ENGFAL-G2-T4-04-08
 
@@ -4409,6 +11774,78 @@ The gap is shown as `___`.
 | Hint                  | What happened first in the story?                                                      |
 | Why (after answering) | Mpho saw the plastic. She made a video. Then they all cleaned the beach.               |
 
+### ENGFAL-G2-T4-04-08-Q4: Put in order
+
+|                       | English                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| Passage               | song                                                                                        |
+| Question              | Put the story in order.                                                                     |
+| Option a (place 3)    | The old people clapped.                                                                     |
+| Option b (place 1)    | The class learned a song.                                                                   |
+| Option c (place 2)    | Mrs Khumalo made a video.                                                                   |
+| Answer                | The class learned a song. → Mrs Khumalo made a video. → The old people clapped.             |
+| Hint                  | What happened first in the story?                                                           |
+| Why (after answering) | First the class learned a song. Then Mrs Khumalo made a video. Then the old people clapped. |
+
+### ENGFAL-G2-T4-04-08-Q5: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | song                                                                         |
+| Question                 | What did the old people do?                                                  |
+| Option a                 | They sang.                                                                   |
+| Option b                 | They slept.                                                                  |
+| Option c                 | They danced.                                                                 |
+| Option d ✔               | They clapped.                                                                |
+| Answer                   | They clapped.                                                                |
+| Hint                     | Read about the old people.                                                   |
+| Why (after answering)    | The story says: The old people watched it and clapped.                       |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-08-Q6: True or false
+
+|                             | English                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Passage                     | song                                                                         |
+| Question                    | The old people sent a letter.                                                |
+| Answer                      | False                                                                        |
+| Hint                        | Read the end of the story.                                                   |
+| Why (after answering)       | No. They sent a video back that said thank you.                              |
+| Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-08-Q7: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | plastic                                                                      |
+| Question                 | Where did they clean?                                                        |
+| Option a ✔               | the beach                                                                    |
+| Option b                 | the classroom                                                                |
+| Option c                 | the park                                                                     |
+| Option d                 | the river                                                                    |
+| Answer                   | the beach                                                                    |
+| Hint                     | Read the last sentence.                                                      |
+| Why (after answering)    | The story says: they all came to clean the beach.                            |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGFAL-G2-T4-04-08-Q8: Choose all that apply
+
+|                       | English                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| Passage               | song                                                             |
+| Question              | Which ones are in the story?                                     |
+| Option a              | a beach                                                          |
+| Option b ✔            | a phone                                                          |
+| Option c              | a bus                                                            |
+| Option d ✔            | a song                                                           |
+| Answer                | a phone, a song                                                  |
+| Hint                  | Read the story again.                                            |
+| Why (after answering) | The story has a phone and a song. The beach is in another story. |
+
 ## ENGFAL-G2-T4-05-01
 
 ### ENGFAL-G2-T4-05-01-Q1: Choose one
@@ -4443,44 +11880,118 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T4-05-01-Q3: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with fl? |
-| Option a ✔            | flat                       |
-| Option b              | fat                        |
-| Option c              | lap                        |
-| Option d              | slap                       |
-| Answer                | flat                       |
-| Hint                  | Look for fl at the start.  |
-| Why (after answering) | flat starts with fl.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with fl?                |
+| Option a ✔            | flat                                      |
+| Option b              | fat                                       |
+| Option c              | lap                                       |
+| Option d              | slap                                      |
+| Answer                | flat                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | flat starts with fl.                      |
+
+### ENGFAL-G2-T4-05-01-Q4: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | A bird can ___ high.                                                                                 |
+| Option a                      | fry                                                                                                  |
+| Option b                      | sly                                                                                                  |
+| Option c ✔                    | fly                                                                                                  |
+| Answer                        | fly                                                                                                  |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | A bird can fly. fly starts with fl.                                                                  |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-01-Q5: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | The bird can ___ its wings.                                                                          |
+| Option a                      | lap                                                                                                  |
+| Option b ✔                    | flap                                                                                                 |
+| Option c                      | flip                                                                                                 |
+| Option d                      | clap                                                                                                 |
+| Answer                        | flap                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | Birds flap their wings to fly.                                                                       |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-01-Q6: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with fl?                                                                           |
+| Option a ✔                    | flash                                                                                                |
+| Option b                      | lash                                                                                                 |
+| Option c                      | cash                                                                                                 |
+| Answer                        | flash                                                                                                |
+| Hint                          | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)         | flash starts with fl.                                                                                |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-01-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Frog starts with fl.                                                                                 |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Frog starts with fr. Flag starts with fl.                                                        |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-01-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Blend the sounds: fl-i-p.                                                                            |
+| Option a                      | lip                                                                                                  |
+| Option b                      | flap                                                                                                 |
+| Option c ✔                    | flip                                                                                                 |
+| Option d                      | slip                                                                                                 |
+| Answer                        | flip                                                                                                 |
+| Hint                          | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)         | fl-i-p makes flip.                                                                                   |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T4-05-02
 
 ### ENGFAL-G2-T4-05-02-Q1: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with sl? |
-| Option a ✔            | slow                       |
-| Option b              | low                        |
-| Option c              | sow                        |
-| Option d              | snow                       |
-| Answer                | slow                       |
-| Hint                  | Look for sl at the start.  |
-| Why (after answering) | slow starts with sl.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with sl?                |
+| Option a ✔            | slow                                      |
+| Option b              | low                                       |
+| Option c              | sow                                       |
+| Option d              | snow                                      |
+| Answer                | slow                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | slow starts with sl.                      |
 
 ### ENGFAL-G2-T4-05-02-Q2: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with sl? |
-| Option a ✔            | slot                       |
-| Option b              | lot                        |
-| Option c              | spot                       |
-| Option d              | shot                       |
-| Answer                | slot                       |
-| Hint                  | Look for sl at the start.  |
-| Why (after answering) | slot starts with sl.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with sl?                |
+| Option a ✔            | slot                                      |
+| Option b              | lot                                       |
+| Option c              | spot                                      |
+| Option d              | shot                                      |
+| Answer                | slot                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | slot starts with sl.                      |
 
 ### ENGFAL-G2-T4-05-02-Q3: Choose one
 
@@ -4497,6 +12008,77 @@ The child sees the pictures without their words.
 | Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-02-Q4: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | The fox tricks everyone. It is ___.                                                                 |
+| Option a                      | shy                                                                                                 |
+| Option b                      | sky                                                                                                 |
+| Option c                      | slab                                                                                                |
+| Option d ✔                    | sly                                                                                                 |
+| Answer                        | sly                                                                                                 |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Sly means clever and tricky.                                                                        |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if b: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-02-Q5: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with sl?                                                                           |
+| Option a                      | lab                                                                                                  |
+| Option b ✔                    | slab                                                                                                 |
+| Option c                      | crab                                                                                                 |
+| Answer                        | slab                                                                                                 |
+| Hint                          | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)         | slab starts with sl.                                                                                 |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-02-Q6: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Snail starts with sl.                                                                                |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Snail starts with sn.                                                                            |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-02-Q7: Choose all that apply
+
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which words start with sl?                |
+| Option a ✔            | sleeve                                    |
+| Option b              | seed                                      |
+| Option c              | leave                                     |
+| Option d ✔            | sleep                                     |
+| Answer                | sleeve, sleep                             |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | sleep and sleeve start with sl.           |
+
+### ENGFAL-G2-T4-05-02-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Blend the sounds: sl-e-d.                                                                            |
+| Option a ✔                    | sled                                                                                                 |
+| Option b                      | led                                                                                                  |
+| Option c                      | sad                                                                                                  |
+| Option d                      | slid                                                                                                 |
+| Answer                        | sled                                                                                                 |
+| Hint                          | Say each sound. Then say them fast.                                                                  |
+| Why (after answering)         | sl-e-d makes sled.                                                                                   |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T4-05-03
 
@@ -4532,16 +12114,90 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G2-T4-05-03-Q3: Choose one
 
-|                       | English                    |
-| --------------------- | -------------------------- |
-| Question              | Which word starts with pl? |
-| Option a ✔            | play                       |
-| Option b              | pay                        |
-| Option c              | lay                        |
-| Option d              | clay                       |
-| Answer                | play                       |
-| Hint                  | Look for pl at the start.  |
-| Why (after answering) | play starts with pl.       |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with pl?                |
+| Option a ✔            | play                                      |
+| Option b              | pay                                       |
+| Option c              | lay                                       |
+| Option d              | clay                                      |
+| Answer                | play                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | play starts with pl.                      |
+
+### ENGFAL-G2-T4-05-03-Q4: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which one starts with cl?                                                                            |
+| Option a                      | 👑 crown                                                                                             |
+| Option b                      | 🎂 cake                                                                                              |
+| Option c ✔                    | ☁️ cloud                                                                                             |
+| Answer                        | cloud                                                                                                |
+| Hint                          | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)         | Cloud starts with cl.                                                                                |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-03-Q5: Choose one
+
+|                               | English                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Question                      | Which one starts with pl?                                                              |
+| Option a ✔                    | 🌱 plant                                                                               |
+| Option b                      | 🐖 pig                                                                                 |
+| Option c                      | 🐧 penguin                                                                             |
+| Answer                        | plant                                                                                  |
+| Hint                          | Say the name of each picture. Listen to the first sound.                               |
+| Why (after answering)         | Plant starts with pl.                                                                  |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-03-Q6: Word bank
+
+|                               | English                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Question                      | We ___ our hands to the music.                                                         |
+| Option a                      | cap                                                                                    |
+| Option b ✔                    | clap                                                                                   |
+| Option c                      | lap                                                                                    |
+| Answer                        | clap                                                                                   |
+| Hint                          | Read the sentence. Which word makes sense?                                             |
+| Why (after answering)         | We clap our hands.                                                                     |
+| Mix-up if a: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-03-Q7: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Our ___ has thirty children.                                                                         |
+| Option a                 | glass                                                                                                |
+| Option b                 | grass                                                                                                |
+| Option c ✔               | class                                                                                                |
+| Answer                   | class                                                                                                |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | A class is a group of children with a teacher.                                                       |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-03-Q8: True or false
+
+|                                   | English                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                          | Plan starts with pl.                                                                   |
+| Answer                            | True                                                                                   |
+| Hint                              | Say each word. Listen to the first sound.                                              |
+| Why (after answering)             | Yes. Plan: pl-a-n.                                                                     |
+| Mix-up if false: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
 
 ## ENGFAL-G2-T4-05-04
 
@@ -4591,6 +12247,80 @@ The child sees the pictures without their words.
 | Why (after answering) | Brick: br-i-ck.                                      |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-04-Q4: Choose one
+
+|                               | English                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| Question                      | Which one starts with br?                                                              |
+| Option a ✔                    | 🥦 broccoli                                                                            |
+| Option b                      | ⚽ ball                                                                                |
+| Option c                      | 🔔 bell                                                                                |
+| Answer                        | broccoli                                                                               |
+| Hint                          | Say the name of each picture. Listen to the first sound.                               |
+| Why (after answering)         | Broccoli starts with br.                                                               |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-04-Q5: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with gr?                                                                           |
+| Option a ✔                    | grow                                                                                                 |
+| Option b                      | row                                                                                                  |
+| Option c                      | go                                                                                                   |
+| Option d                      | glow                                                                                                 |
+| Answer                        | grow                                                                                                 |
+| Hint                          | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)         | grow starts with gr.                                                                                 |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if d: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-04-Q6: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Cows eat green ___.                                                                                  |
+| Option a                      | glass                                                                                                |
+| Option b ✔                    | grass                                                                                                |
+| Option c                      | gas                                                                                                  |
+| Answer                        | grass                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | Cows eat grass.                                                                                      |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-04-Q7: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | The bear is big and ___.                                                                             |
+| Option a                 | crown                                                                                                |
+| Option b                 | down                                                                                                 |
+| Option c ✔               | brown                                                                                                |
+| Answer                   | brown                                                                                                |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | The bear is brown.                                                                                   |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-04-Q8: True or false
+
+|                                   | English                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                          | Gran and grab start the same.                                                          |
+| Answer                            | True                                                                                   |
+| Hint                              | Say each word. Listen to the first sound.                                              |
+| Why (after answering)             | Yes. Gran and grab both start with gr.                                                 |
+| Mix-up if false: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
 
 ## ENGFAL-G2-T4-05-05
 
@@ -4642,6 +12372,76 @@ The child sees the pictures without their words.
 | Why (after answering) | Boot: b-oo-t.                                        |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-05-Q4: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | The bed is in the ___.                                                                               |
+| Option a ✔               | room                                                                                                 |
+| Option b                 | ram                                                                                                  |
+| Option c                 | rim                                                                                                  |
+| Answer                   | room                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | A bed is in a room.                                                                                  |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-05-Q5: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Gogo likes to ___ pap.                                                                               |
+| Option a                 | kick                                                                                                 |
+| Option b ✔               | cook                                                                                                 |
+| Option c                 | cake                                                                                                 |
+| Answer                   | cook                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | Gogo likes to cook pap.                                                                              |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-05-Q6: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with room?                                                                     |
+| Option a                     | ram                                                                                              |
+| Option b                     | roof                                                                                             |
+| Option c ✔                   | broom                                                                                            |
+| Answer                       | broom                                                                                            |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | room and broom rhyme: -oom.                                                                      |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T4-05-05-Q7: True or false
+
+|                                 | English                                                                                          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                        | Cool and coat rhyme.                                                                             |
+| Answer                          | False                                                                                            |
+| Hint                            | Rhyming words end with the same sound.                                                           |
+| Why (after answering)           | No. Cool ends with -ool. Coat ends with -oat.                                                    |
+| Mix-up if true: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T4-05-05-Q8: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which word has oo?                                                                                   |
+| Option a ✔               | tooth                                                                                                |
+| Option b                 | teeth                                                                                                |
+| Option c                 | tent                                                                                                 |
+| Answer                   | tooth                                                                                                |
+| Hint                     | Say each word. Listen for the oo.                                                                    |
+| Why (after answering)    | tooth has oo: t-oo-th.                                                                               |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T4-05-06
 
@@ -4695,6 +12495,79 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T4-05-06-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🌳 tree                                              |
+| Tile a                | t                                                    |
+| Tile b                | r                                                    |
+| Tile c                | ee                                                   |
+| Tile d                | e                                                    |
+| Tile e                | a                                                    |
+| Answer                | tree                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Tree: t-r-ee.                                        |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-06-Q5: Word bank
+
+|                               | English                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                      | We ___ with our eyes.                                                                                     |
+| Option a                      | sea                                                                                                       |
+| Option b ✔                    | see                                                                                                       |
+| Option c                      | set                                                                                                       |
+| Answer                        | see                                                                                                       |
+| Hint                          | Read the sentence. Which word makes sense?                                                                |
+| Why (after answering)         | We see with our eyes. See has ee.                                                                         |
+| Mix-up if a: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).       |
+| Mix-up if c: VOWEL_PAIR_SHORT | Reads a short vowel where the word has a long vowel pair like ee (for example set for see, fit for feet). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-06-Q6: Word bank
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | We brush our ___ every day.                                                                          |
+| Option a                       | tooth                                                                                                |
+| Option b                       | tent                                                                                                 |
+| Option c ✔                     | teeth                                                                                                |
+| Answer                         | teeth                                                                                                |
+| Hint                           | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)          | We brush our teeth. teeth has ee.                                                                    |
+| Mix-up if a: PLURAL_FORM_MIXED | Does not yet use the right ending for more than one (for example one for many, or extra letters).    |
+| Mix-up if b: SOUND_MIXED       | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-06-Q7: True or false
+
+|                                  | English                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                         | Feet and meet rhyme.                                                                             |
+| Answer                           | True                                                                                             |
+| Hint                             | Rhyming words end with the same sound.                                                           |
+| Why (after answering)            | Yes. Feet and meet both end with -eet.                                                           |
+| Mix-up if false: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T4-05-06-Q8: Choose one
+
+|                               | English                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                      | Which word has ee?                                                                                        |
+| Option a ✔                    | greet                                                                                                     |
+| Option b                      | grit                                                                                                      |
+| Option c                      | great                                                                                                     |
+| Answer                        | greet                                                                                                     |
+| Hint                          | Say each word. Listen for the ee.                                                                         |
+| Why (after answering)         | greet has ee: gr-ee-t.                                                                                    |
+| Mix-up if b: VOWEL_PAIR_SHORT | Reads a short vowel where the word has a long vowel pair like ee (for example set for see, fit for feet). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).       |
+
 ## ENGFAL-G2-T4-05-07
 
 ### ENGFAL-G2-T4-05-07-Q1: Make the word (letter tiles)
@@ -4746,6 +12619,77 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T4-05-07-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦀 crab                                              |
+| Tile a                | c                                                    |
+| Tile b                | r                                                    |
+| Tile c                | a                                                    |
+| Tile d                | b                                                    |
+| Tile e                | e                                                    |
+| Answer                | crab                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Crab: c-r-a-b.                                       |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-07-Q5: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with fish?                                                                     |
+| Option a                     | fist                                                                                             |
+| Option b ✔                   | dish                                                                                             |
+| Option c                     | fig                                                                                              |
+| Answer                       | dish                                                                                             |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | fish and dish rhyme: -ish.                                                                       |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if c: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
+### ENGFAL-G2-T4-05-07-Q6: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | The ___ swims in the pond.                                                                           |
+| Option a                 | dock                                                                                                 |
+| Option b                 | deck                                                                                                 |
+| Option c ✔               | duck                                                                                                 |
+| Answer                   | duck                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | A duck swims in the pond.                                                                            |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-07-Q7: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Chin and shin start the same.                                                                        |
+| Answer                      | False                                                                                                |
+| Hint                        | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)       | No. Chin starts with ch. Shin starts with sh.                                                        |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-07-Q8: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word has a long i?                                                                             |
+| Option a ✔                    | bike                                                                                                 |
+| Option b                      | big                                                                                                  |
+| Option c                      | bake                                                                                                 |
+| Answer                        | bike                                                                                                 |
+| Hint                          | Long i says its name: i.                                                                             |
+| Why (after answering)         | bike has a long i: the i says its name.                                                              |
+| Mix-up if b: LONG_SHORT_VOWEL | Mixes up the short and the long vowel sound (for example kit and kite, hop and hope).                |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
 ## ENGFAL-G2-T4-05-08
 
 ### ENGFAL-G2-T4-05-08-Q1: Choose one
@@ -4793,6 +12737,80 @@ The child sees the pictures without their words.
 | Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 | Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-08-Q4: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | The ___ sails on the sea.                                                                            |
+| Option a                 | sheep                                                                                                |
+| Option b ✔               | ship                                                                                                 |
+| Option c                 | shop                                                                                                 |
+| Answer                   | ship                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | A ship sails on the sea. Ship has a short i.                                                         |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-08-Q5: Word bank
+
+|                               | English                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                      | We ___ in a bed at night.                                                                                 |
+| Option a                      | slip                                                                                                      |
+| Option b                      | slap                                                                                                      |
+| Option c ✔                    | sleep                                                                                                     |
+| Answer                        | sleep                                                                                                     |
+| Hint                          | Read the sentence. Which word makes sense?                                                                |
+| Why (after answering)         | We sleep at night. Sleep has a long ee.                                                                   |
+| Mix-up if a: VOWEL_PAIR_SHORT | Reads a short vowel where the word has a long vowel pair like ee (for example set for see, fit for feet). |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).      |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-08-Q6: Word bank
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Ana will ___ the cup with water.                                                                     |
+| Option a ✔               | fill                                                                                                 |
+| Option b                 | feel                                                                                                 |
+| Option c                 | full                                                                                                 |
+| Answer                   | fill                                                                                                 |
+| Hint                     | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)    | To fill the cup is to put water in it.                                                               |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-08-Q7: Word bank
+
+|                               | English                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                      | Put on socks. The ___ are cold.                                                                           |
+| Option a                      | fit                                                                                                       |
+| Option b ✔                    | feet                                                                                                      |
+| Option c                      | feed                                                                                                      |
+| Answer                        | feet                                                                                                      |
+| Hint                          | Read the sentence. Which word makes sense?                                                                |
+| Why (after answering)         | Socks keep our feet warm. Feet has a long ee.                                                             |
+| Mix-up if a: VOWEL_PAIR_SHORT | Reads a short vowel where the word has a long vowel pair like ee (for example set for see, fit for feet). |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).      |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-08-Q8: True or false
+
+|                             | English                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                    | Ship and sheep sound the same.                                                                       |
+| Answer                      | False                                                                                                |
+| Hint                        | Say both words. Listen to the middle sound.                                                          |
+| Why (after answering)       | No. Ship has a short i. Sheep has a long ee.                                                         |
+| Mix-up if true: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
 
 ## ENGFAL-G2-T4-05-09
 
@@ -4848,6 +12866,83 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T4-05-09-Q4: Make the word (letter tiles)
+
+|                       | English                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | Make the word.                                              |
+| Picture               | ✈️ plane                                                    |
+| Tile a                | pl                                                          |
+| Tile b                | a                                                           |
+| Tile c                | n                                                           |
+| Tile d                | e                                                           |
+| Tile e                | i                                                           |
+| Answer                | plane                                                       |
+| Hint                  | Say the name of the picture slowly. Find each sound.        |
+| Why (after answering) | Plane: pl-a-n-e. The e at the end makes the a say its name. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-09-Q5: Choose one
+
+|                          | English                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                 | Which one starts with ch?                                                                            |
+| Option a                 | 👕 shirt                                                                                             |
+| Option b                 | 🐑 sheep                                                                                             |
+| Option c ✔               | 🍒 cherries                                                                                          |
+| Option d                 | 🐈 cat                                                                                               |
+| Answer                   | cherries                                                                                             |
+| Hint                     | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)    | Cherries starts with ch.                                                                             |
+| Mix-up if a: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if d: SOUND_MIXED | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-09-Q6: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Dad drives a big ___.                                                                                |
+| Option a                      | track                                                                                                |
+| Option b                      | trick                                                                                                |
+| Option c                      | tuck                                                                                                 |
+| Option d ✔                    | truck                                                                                                |
+| Answer                        | truck                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | Dad drives a truck.                                                                                  |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if b: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-09-Q7: True or false
+
+|                                   | English                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                          | Green starts with gr.                                                                  |
+| Answer                            | True                                                                                   |
+| Hint                              | Say each word. Listen to the first sound.                                              |
+| Why (after answering)             | Yes. Green: gr-ee-n.                                                                   |
+| Mix-up if false: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap). |
+
+### ENGFAL-G2-T4-05-09-Q8: Choose one
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Which word rhymes with clap?                                                                     |
+| Option a                     | clip                                                                                             |
+| Option b                     | class                                                                                            |
+| Option c ✔                   | map                                                                                              |
+| Answer                       | map                                                                                              |
+| Hint                         | Rhyming words end with the same sound.                                                           |
+| Why (after answering)        | clap and map rhyme: -ap.                                                                         |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word that starts the same or looks alike but does not rhyme: the end sound is different. |
+
 ## ENGFAL-G2-T4-05-10
 
 ### ENGFAL-G2-T4-05-10-Q1: Make the word (letter tiles)
@@ -4900,6 +12995,77 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G2-T4-05-10-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦆 duck                                              |
+| Tile a                | d                                                    |
+| Tile b                | u                                                    |
+| Tile c                | ck                                                   |
+| Tile d                | k                                                    |
+| Tile e                | o                                                    |
+| Answer                | duck                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Duck: d-u-ck.                                        |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G2-T4-05-10-Q5: Choose one
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Which word starts with pl?                                                                           |
+| Option a ✔                    | plum                                                                                                 |
+| Option b                      | pump                                                                                                 |
+| Option c                      | glum                                                                                                 |
+| Answer                        | plum                                                                                                 |
+| Hint                          | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)         | plum starts with pl.                                                                                 |
+| Mix-up if b: BLEND_PART_HEARD | Hears only one sound of a blend at the start (for example lip for slip, cap for clap).               |
+| Mix-up if c: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+
+### ENGFAL-G2-T4-05-10-Q6: Word bank
+
+|                               | English                                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                      | Ana has a ___ of grapes.                                                                             |
+| Option a                      | bench                                                                                                |
+| Option b ✔                    | bunch                                                                                                |
+| Option c                      | lunch                                                                                                |
+| Answer                        | bunch                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)         | A bunch of grapes is many grapes together.                                                           |
+| Mix-up if a: SOUND_MIXED      | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan). |
+| Mix-up if c: LOOKS_ALIKE_WORD | Picks a word that looks or sounds like the right one (for example its for it's, or rain for train).  |
+
+The gap is shown as `___`.
+
+### ENGFAL-G2-T4-05-10-Q7: True or false
+
+|                               | English                                                        |
+| ----------------------------- | -------------------------------------------------------------- |
+| Question                      | Moon and book rhyme.                                           |
+| Answer                        | False                                                          |
+| Hint                          | Rhyming words end with the same sound.                         |
+| Why (after answering)         | No. Moon and book have different oo sounds and different ends. |
+| Mix-up if true: OO_LONG_SHORT | Mixes up the two sounds of oo (moon and book).                 |
+
+### ENGFAL-G2-T4-05-10-Q8: Choose one
+
+|                                 | English                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question                        | Blend the sounds: th-i-n.                                                                                        |
+| Option a                        | tin                                                                                                              |
+| Option b                        | shin                                                                                                             |
+| Option c ✔                      | thin                                                                                                             |
+| Answer                          | thin                                                                                                             |
+| Hint                            | Say each sound. Then say them fast.                                                                              |
+| Why (after answering)           | th-i-n makes thin.                                                                                               |
+| Mix-up if a: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound like sh, ch or th (for example hut for shut, tin for thin). |
+| Mix-up if b: SOUND_MIXED        | Mixes up two sounds that are close (for example sh and ch, or the short vowels in pin, pen and pan).             |
+
 ## ENGFAL-G2-T4-06-06
 
 ### ENGFAL-G2-T4-06-06-Q1: Put in order
@@ -4943,6 +13109,77 @@ The child sees the pictures without their words.
 | Why (after answering)         | Birds can fly high. The words are in an order that makes sense. |
 | Mix-up if a: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.             |
 | Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.             |
+
+### ENGFAL-G2-T4-06-06-Q4: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 4)    | on                                                                  |
+| Option b (place 2)    | cat                                                                 |
+| Option c (place 5)    | the                                                                 |
+| Option d (place 6)    | bed.                                                                |
+| Option e (place 3)    | sleeps                                                              |
+| Option f (place 1)    | The                                                                 |
+| Answer                | The → cat → sleeps → on → the → bed.                                |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | The cat sleeps on the bed.                                          |
+
+### ENGFAL-G2-T4-06-06-Q5: Put in order
+
+|                       | English                         |
+| --------------------- | ------------------------------- |
+| Question              | Put the words in order.         |
+| Option a (place 3)    | soup                            |
+| Option b (place 1)    | Gogo                            |
+| Option c (place 5)    | us.                             |
+| Option d (place 4)    | for                             |
+| Option e (place 2)    | makes                           |
+| Answer                | Gogo → makes → soup → for → us. |
+| Hint                  | Who does it? What does she do?  |
+| Why (after answering) | Gogo makes soup for us.         |
+
+### ENGFAL-G2-T4-06-06-Q6: Choose one
+
+|                               | English                                                             |
+| ----------------------------- | ------------------------------------------------------------------- |
+| Question                      | Which sentence is in order?                                         |
+| Option a ✔                    | The boy kicks the ball.                                             |
+| Option b                      | Kicks the ball boy the.                                             |
+| Option c                      | Ball the boy kicks the.                                             |
+| Answer                        | The boy kicks the ball.                                             |
+| Hint                          | Read each one. Which one makes sense?                               |
+| Why (after answering)         | The boy kicks the ball. The words are in an order that makes sense. |
+| Mix-up if b: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.                 |
+| Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence.                 |
+
+### ENGFAL-G2-T4-06-06-Q7: Choose one
+
+|                               | English                                             |
+| ----------------------------- | --------------------------------------------------- |
+| Question                      | Which word comes first?                             |
+| Option a                      | dog                                                 |
+| Option b ✔                    | The                                                 |
+| Option c                      | barks.                                              |
+| Answer                        | The                                                 |
+| Hint                          | Make a sentence from these words.                   |
+| Why (after answering)         | The dog barks. The comes first.                     |
+| Mix-up if a: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+| Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+
+### ENGFAL-G2-T4-06-06-Q8: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 5)    | beans.                                                              |
+| Option b (place 4)    | and                                                                 |
+| Option c (place 3)    | rice                                                                |
+| Option d (place 1)    | We                                                                  |
+| Option e (place 2)    | eat                                                                 |
+| Answer                | We → eat → rice → and → beans.                                      |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | We eat rice and beans.                                              |
 
 ## ENGFAL-G2-T4-06-07
 
@@ -4988,6 +13225,75 @@ The child sees the pictures without their words.
 | Hint                  | The first word has a capital letter. The last word has a full stop. |
 | Why (after answering) | Ducks swim in the pond.                                             |
 
+### ENGFAL-G2-T4-06-07-Q4: Put in order
+
+|                       | English                        |
+| --------------------- | ------------------------------ |
+| Question              | Put the words in order.        |
+| Option a (place 5)    | bike.                          |
+| Option b (place 3)    | a                              |
+| Option c (place 4)    | red                            |
+| Option d (place 2)    | has                            |
+| Option e (place 1)    | Thabo                          |
+| Answer                | Thabo → has → a → red → bike.  |
+| Hint                  | Who has it? What does he have? |
+| Why (after answering) | Thabo has a red bike.          |
+
+### ENGFAL-G2-T4-06-07-Q5: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 2)    | sing                                                                |
+| Option b (place 5)    | morning.                                                            |
+| Option c (place 3)    | in                                                                  |
+| Option d (place 4)    | the                                                                 |
+| Option e (place 1)    | Birds                                                               |
+| Answer                | Birds → sing → in → the → morning.                                  |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | Birds sing in the morning.                                          |
+
+### ENGFAL-G2-T4-06-07-Q6: Choose one
+
+|                               | English                                             |
+| ----------------------------- | --------------------------------------------------- |
+| Question                      | Which sentence is in order?                         |
+| Option a                      | Pap Mom cooks.                                      |
+| Option b                      | Cooks pap Mom.                                      |
+| Option c ✔                    | Mom cooks pap.                                      |
+| Answer                        | Mom cooks pap.                                      |
+| Hint                          | Read each one. Which one makes sense?               |
+| Why (after answering)         | Mom cooks pap. Who: Mom. Does what: cooks pap.      |
+| Mix-up if a: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+| Mix-up if b: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+
+### ENGFAL-G2-T4-06-07-Q7: Choose one
+
+|                               | English                                             |
+| ----------------------------- | --------------------------------------------------- |
+| Question                      | Which word comes last?                              |
+| Option a ✔                    | rain.                                               |
+| Option b                      | It                                                  |
+| Option c                      | will                                                |
+| Answer                        | rain.                                               |
+| Hint                          | Make a sentence from these words.                   |
+| Why (after answering)         | It will rain. The last word has the full stop.      |
+| Mix-up if b: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+| Mix-up if c: WORD_ORDER_MIXED | Does not yet see which word order makes a sentence. |
+
+### ENGFAL-G2-T4-06-07-Q8: Put in order
+
+|                       | English                                                              |
+| --------------------- | -------------------------------------------------------------------- |
+| Question              | Put the words in order.                                              |
+| Option a (place 3)    | help                                                                 |
+| Option b (place 1)    | Can                                                                  |
+| Option c (place 2)    | you                                                                  |
+| Option d (place 4)    | me?                                                                  |
+| Answer                | Can → you → help → me?                                               |
+| Hint                  | The first word has a capital letter. The last mark shows a question. |
+| Why (after answering) | Can you help me?                                                     |
+
 ## ENGFAL-G2-T4-06-08
 
 ### ENGFAL-G2-T4-06-08-Q1: Choose one
@@ -5031,6 +13337,75 @@ The child sees the pictures without their words.
 | Hint                  | Add the yes and the no children.        |
 | Why (after answering) | 18 said yes and 7 said no. 18 + 7 = 25. |
 
+### ENGFAL-G2-T4-06-08-Q4: Choose one
+
+|                               | English                                                 |
+| ----------------------------- | ------------------------------------------------------- |
+| Passage                       | pets                                                    |
+| Question                      | Which pet do most children have?                        |
+| Option a                      | cats                                                    |
+| Option b ✔                    | dogs                                                    |
+| Option c                      | fish                                                    |
+| Answer                        | dogs                                                    |
+| Hint                          | Find the biggest number.                                |
+| Why (after answering)         | Dogs: 8 children. 8 is the most.                        |
+| Mix-up if a: TABLE_ROW_MIXED  | Reads the number or name from another row of the table. |
+| Mix-up if c: MORE_FEWER_MIXED | Mixes up which group has more and which has fewer.      |
+
+### ENGFAL-G2-T4-06-08-Q5: Choose one
+
+|                              | English                                                   |
+| ---------------------------- | --------------------------------------------------------- |
+| Passage                      | pets                                                      |
+| Question                     | How many children have cats?                              |
+| Option a ✔                   | 5                                                         |
+| Option b                     | 8                                                         |
+| Option c                     | 2                                                         |
+| Option d                     | 13                                                        |
+| Answer                       | 5                                                         |
+| Hint                         | Find Cats.                                                |
+| Why (after answering)        | Cats: 5 children.                                         |
+| Mix-up if b: TABLE_ROW_MIXED | Reads the number or name from another row of the table.   |
+| Mix-up if c: TABLE_ROW_MIXED | Reads the number or name from another row of the table.   |
+| Mix-up if d: SOME_ROWS_ADDED | Adds only some of the rows of the table, not all of them. |
+
+### ENGFAL-G2-T4-06-08-Q6: True or false
+
+|                                   | English                                              |
+| --------------------------------- | ---------------------------------------------------- |
+| Passage                           | pets                                                 |
+| Question                          | Fewer children have fish than cats.                  |
+| Answer                            | True                                                 |
+| Hint                              | Look at the numbers for fish and cats.               |
+| Why (after answering)             | Yes. 2 have fish and 5 have cats. 2 is fewer than 5. |
+| Mix-up if false: MORE_FEWER_MIXED | Mixes up which group has more and which has fewer.   |
+
+### ENGFAL-G2-T4-06-08-Q7: Choose one
+
+|                              | English                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| Passage                      | pets                                                    |
+| Question                     | Which pet do 2 children have?                           |
+| Option a                     | dogs                                                    |
+| Option b                     | cats                                                    |
+| Option c ✔                   | fish                                                    |
+| Answer                       | fish                                                    |
+| Hint                         | Find the number 2.                                      |
+| Why (after answering)        | Fish: 2 children.                                       |
+| Mix-up if a: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+| Mix-up if b: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+
+### ENGFAL-G2-T4-06-08-Q8: True or false
+
+|                                 | English                                                 |
+| ------------------------------- | ------------------------------------------------------- |
+| Passage                         | phones                                                  |
+| Question                        | 18 children said no.                                    |
+| Answer                          | False                                                   |
+| Hint                            | Find No.                                                |
+| Why (after answering)           | No. 18 said yes. 7 children said no.                    |
+| Mix-up if true: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+
 ## ENGFAL-G2-T4-06-09
 
 ### ENGFAL-G2-T4-06-09-Q1: Choose one
@@ -5070,6 +13445,79 @@ The child sees the pictures without their words.
 | Hint                             | Look at the numbers for apples and bananas.              |
 | Why (after answering)            | No. 5 like apples and 9 like bananas. More like bananas. |
 | Mix-up if true: MORE_FEWER_MIXED | Mixes up which group has more and which has fewer.       |
+
+### ENGFAL-G2-T4-06-09-Q4: Choose one
+
+|                               | English                                                 |
+| ----------------------------- | ------------------------------------------------------- |
+| Passage                       | transport                                               |
+| Question                      | How do most children come?                              |
+| Option a                      | taxi                                                    |
+| Option b                      | car                                                     |
+| Option c ✔                    | walk                                                    |
+| Option d                      | bus                                                     |
+| Answer                        | walk                                                    |
+| Hint                          | Find the biggest number.                                |
+| Why (after answering)         | Walk: 12 children. 12 is the most.                      |
+| Mix-up if a: TABLE_ROW_MIXED  | Reads the number or name from another row of the table. |
+| Mix-up if b: MORE_FEWER_MIXED | Mixes up which group has more and which has fewer.      |
+| Mix-up if d: TABLE_ROW_MIXED  | Reads the number or name from another row of the table. |
+
+### ENGFAL-G2-T4-06-09-Q5: Choose one
+
+|                              | English                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| Passage                      | transport                                               |
+| Question                     | How many come by taxi?                                  |
+| Option a                     | 6                                                       |
+| Option b                     | 3                                                       |
+| Option c                     | 12                                                      |
+| Option d ✔                   | 9                                                       |
+| Answer                       | 9                                                       |
+| Hint                         | Find Taxi.                                              |
+| Why (after answering)        | Taxi: 9 children.                                       |
+| Mix-up if a: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+| Mix-up if b: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+| Mix-up if c: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+
+### ENGFAL-G2-T4-06-09-Q6: True or false
+
+|                                  | English                                            |
+| -------------------------------- | -------------------------------------------------- |
+| Passage                          | transport                                          |
+| Question                         | More come by car than bus.                         |
+| Answer                           | False                                              |
+| Hint                             | Look at the numbers for car and bus.               |
+| Why (after answering)            | No. 3 come by car and 6 by bus. More come by bus.  |
+| Mix-up if true: MORE_FEWER_MIXED | Mixes up which group has more and which has fewer. |
+
+### ENGFAL-G2-T4-06-09-Q7: Choose one
+
+|                              | English                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| Passage                      | fruit                                                   |
+| Question                     | Which fruit did 5 children like?                        |
+| Option a ✔                   | apples                                                  |
+| Option b                     | bananas                                                 |
+| Option c                     | oranges                                                 |
+| Answer                       | apples                                                  |
+| Hint                         | Find the number 5.                                      |
+| Why (after answering)        | Apples: 5.                                              |
+| Mix-up if b: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+| Mix-up if c: TABLE_ROW_MIXED | Reads the number or name from another row of the table. |
+
+### ENGFAL-G2-T4-06-09-Q8: Put in order
+
+|                       | English                                      |
+| --------------------- | -------------------------------------------- |
+| Passage               | fruit                                        |
+| Question              | Put them from most to least.                 |
+| Option a (place 2)    | Apples                                       |
+| Option b (place 3)    | Oranges                                      |
+| Option c (place 1)    | Bananas                                      |
+| Answer                | Bananas → Apples → Oranges                   |
+| Hint                  | Look at the numbers. Start with the biggest. |
+| Why (after answering) | Bananas 9, apples 5, oranges 3.              |
 
 ## Classroom only (no questions)
 
