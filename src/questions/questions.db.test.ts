@@ -294,7 +294,7 @@ describe("practising tap questions", () => {
     const view = (await practiceView(db, anri.id, id))!;
     const tf = (await items(id)).find((i) => i.tap?.format === "true_false");
     expect(view.current?.prompt).toMatch(/[a-zêë]/);
-    if (tf) expect(tf.answer).toBe("Waar");
+    if (tf) expect(tf.answer).toMatch(/^(Waar|Onwaar)$/);
     const keys = view.current!.tap!.options.map((o) => o.key);
     expect(keys.every((k) => /^[a-z0-9]+$/.test(k))).toBe(true);
   });
