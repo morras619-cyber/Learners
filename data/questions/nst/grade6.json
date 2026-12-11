@@ -4879,7 +4879,7 @@
           "e": "'n groentetuin"
         },
         "hint": "Volg elektrisiteit van die myn na jou huis.",
-        "why": "Steenkoolmyne, kragstasies, kragmaste en substasies is almal nodig om elektrisiteit na ons te bring, en hulle voedsel geld. 'n Groentetuin is nie deel daarvan nie."
+        "why": "Steenkoolmyne, kragstasies, kragmaste en substasies is almal nodig om elektrisiteit na ons te bring, en hulle is duur. 'n Groentetuin is nie deel daarvan nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -4951,7 +4951,7 @@
         "options": {
           "a": "Om meer te gebruik beteken meer betaal en meer steenkool opgebruik.",
           "b": "Om meer te gebruik laat nuwe steenkool vinniger vorm.",
-          "c": "Elektrisiteit voedsel dieselfde hoeveel ons ook al gebruik."
+          "c": "Elektrisiteit is ewe duur, hoeveel ons ook al gebruik."
         },
         "hint": "Dink aan geld en aan steenkool.",
         "why": "Hoe meer elektrisiteit ons gebruik, hoe meer betaal ons en hoe meer steenkool word opgebruik."
