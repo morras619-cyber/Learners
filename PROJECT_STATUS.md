@@ -183,9 +183,12 @@ released. And yes also do I4."
   keeps the pool it started with), and the child home page crashed on them. Outside production
   the seed now removes journeys from an older pool or rules (`removeOutdatedJourneys`, made-up
   data only; refused in production). The children's pages also show a server error's message on
-  the preview (`src/components/PreviewError.tsx`), never in production. **Open for the founder
-  before real families:** what happens to a real child's journey under way when the pool or
-  rules change (finish it on the old pool, or close it with a note and start afresh).
+  the preview (`src/components/PreviewError.tsx`), never in production. **Founder decision
+  (11 December 2026): option 2.** When the pool or rules change, a real child's journey under
+  way is closed with a short note to the parent, and the child starts afresh with the new
+  questions; journeys are never silently removed in production. **To build before real
+  families** (none exist yet): a "closed because the questions changed" record (small schema
+  change), the parent note, and closing instead of crashing in production.
 
 ## Waiting for the founder
 
