@@ -467,5 +467,7 @@ export const FLAGS: Flag[] = [
     issue:
       "On the DBE page the Grade 2 'English HL (Term 3)' link gives the English First Additional Language Term 3 plan, so there is no Grade 2 English Home Language Term 3 plan to load. A teacher or the DBE may have it.",
     where: "Term 3",
+    decision:
+      "Founder, 11 December 2026: Term 3 is filled from the CAPS book (English Home Language, Foundation Phase, 2011) until the DBE publishes the plan.",
   },
 ];

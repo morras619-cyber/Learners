@@ -23,14 +23,27 @@ const FOUNDATION_LANGUAGE_PLANS: [number, string, number][] = [
   ...[1, 2, 3, 4].map((t): [number, string, number] => [1, "english_hl", t]),
   ...[1, 2, 3, 4].map((t): [number, string, number] => [1, "english_fal", t]),
   [1, "afrikaans_hl", 0],
-  ...[1, 2, 3].map((t): [number, string, number] => [1, "afrikaans_fal", t]), // no Term 4 file
-  ...[1, 2, 4].map((t): [number, string, number] => [2, "english_hl", t]), // no Term 3 file
+  ...[1, 2, 3].map((t): [number, string, number] => [1, "afrikaans_fal", t]), // Term 4: CAPS book
+  ...[1, 2, 4].map((t): [number, string, number] => [2, "english_hl", t]), // Term 3: CAPS book
   ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "english_fal", t]),
   [2, "afrikaans_hl", 0],
   ...[1, 2, 3, 4].map((t): [number, string, number] => [2, "afrikaans_fal", t]),
-  // Grade 3: no English First Additional Language or Afrikaans Huistaal plan was published.
+  // Grade 3 English First Additional Language and Afrikaans Huistaal: no plan on the DBE
+  // website, so the CAPS / KABV book is used (see FOUNDATION_LANGUAGE_CAPS_PLANS).
   ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_hl", t]),
   ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "afrikaans_fal", t]),
+];
+
+/**
+ * Grade 1-3 language plans missing from the DBE website (or whose link gives another plan),
+ * filled from the official CAPS / KABV books (2011), as the founder decided on 11 December 2026.
+ * Grade, part and term as above (0 = whole year).
+ */
+const FOUNDATION_LANGUAGE_CAPS_PLANS: [number, string, number][] = [
+  [1, "afrikaans_fal", 4],
+  [2, "english_hl", 3],
+  ...[1, 2, 3, 4].map((t): [number, string, number] => [3, "english_fal", t]),
+  [3, "afrikaans_hl", 0],
 ];
 
 export const TOPIC_MAPS = [
@@ -69,10 +82,16 @@ export const TOPIC_MAPS = [
   ),
   // English and Afrikaans Grades 1-3: the 2021 revised ATP is the newest on the DBE website
   // (labelled on every topic). One file per term, as the DBE publishes them; Afrikaans
-  // Huistaal is one file per year. Plans missing from the DBE website are flagged.
+  // Huistaal is one file per year. Plans missing from the DBE website (Grade 3 English FAL and
+  // Afrikaans Huistaal, Grade 1 Afrikaans FAL Term 4, Grade 2 English HL Term 3) come from the
+  // CAPS / KABV book instead (founder, 11 December 2026), labelled on every topic.
   ...FOUNDATION_LANGUAGE_PLANS.map(
     ([grade, part, term]) =>
       `data/curriculum/grade${grade}_${part}_2021_atp${term ? `_term${term}` : ""}_topic_map.xlsx`,
+  ),
+  ...FOUNDATION_LANGUAGE_CAPS_PLANS.map(
+    ([grade, part, term]) =>
+      `data/curriculum/grade${grade}_${part}_caps_2011${term ? `_term${term}` : ""}_topic_map.xlsx`,
   ),
   // Grade 7 Economic and Management Sciences, Life Orientation, Technology and Creative Arts
   // (one plan per art form): no 2026 plan published, so the 2023/24 ATP (labelled on every topic).

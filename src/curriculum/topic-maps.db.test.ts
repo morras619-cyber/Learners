@@ -459,34 +459,78 @@ describe("English and Afrikaans (Grades 4-7)", () => {
   });
 });
 
-describe("English and Afrikaans (Grades 1-3, 2021 revised plans)", () => {
+describe("English and Afrikaans (Grades 1-3, 2021 revised plans and CAPS books)", () => {
   const opts = (gradeNumber: number) => ({ gradeNumber, allowDraftContent: true });
+  // Plans missing from the DBE website come from the CAPS / KABV book (founder, 11 Dec 2026).
+  const CAPS_BOOKS = FP_LANGUAGES.filter(({ output }) => output.includes("_caps_2011"));
+  const ATPS = FP_LANGUAGES.filter(({ output }) => output.includes("_2021_atp"));
 
-  it("cite the 2021 revised ATP, one source document per published file", async () => {
+  it("cite the 2021 revised ATP, one source document per published file, or the CAPS book", async () => {
+    expect(ATPS.length + CAPS_BOOKS.length).toBe(FP_LANGUAGES.length);
+    expect(CAPS_BOOKS.map(({ output }) => output).sort()).toEqual([
+      "data/curriculum/grade1_afrikaans_fal_caps_2011_term4_topic_map.xlsx",
+      "data/curriculum/grade2_english_hl_caps_2011_term3_topic_map.xlsx",
+      "data/curriculum/grade3_afrikaans_hl_caps_2011_topic_map.xlsx",
+      "data/curriculum/grade3_english_fal_caps_2011_term1_topic_map.xlsx",
+      "data/curriculum/grade3_english_fal_caps_2011_term2_topic_map.xlsx",
+      "data/curriculum/grade3_english_fal_caps_2011_term3_topic_map.xlsx",
+      "data/curriculum/grade3_english_fal_caps_2011_term4_topic_map.xlsx",
+    ]);
     const docs = await db.topic.findMany({
       where: { subject: { code: { in: LANGUAGE_CODES } }, grade: { number: { lte: 3 } } },
-      select: { sourceDocument: { select: { versionLabel: true, year: true } } },
+      select: { sourceDocument: { select: { title: true, versionLabel: true, year: true } } },
       distinct: ["sourceDocumentId"],
     });
-    expect(docs).toHaveLength(FP_LANGUAGES.length);
-    expect(docs.every((d) => d.sourceDocument.versionLabel === "2021 revised ATP")).toBe(true);
-    expect(docs.every((d) => d.sourceDocument.year === 2021)).toBe(true);
+    const atp = docs.filter((d) => d.sourceDocument.versionLabel === "2021 revised ATP");
+    expect(atp).toHaveLength(ATPS.length);
+    expect(atp.every((d) => d.sourceDocument.year === 2021)).toBe(true);
+    // The four Grade 3 English FAL terms share one CAPS book.
+    const books = docs.filter((d) => d.sourceDocument.versionLabel !== "2021 revised ATP");
+    expect(books.map((d) => d.sourceDocument.versionLabel).sort()).toEqual([
+      "CAPS 2011",
+      "CAPS 2011",
+      "KABV 2011",
+      "KABV 2011",
+    ]);
+    expect(books.every((d) => d.sourceDocument.year === 2011)).toBe(true);
+    expect(docs).toHaveLength(ATPS.length + 4);
   });
 
-  it("Grade 3 has only the plans the DBE published: English HL and Afrikaans FAL", async () => {
+  it("Grade 3 has all four language subjects (the CAPS book where no plan was published)", async () => {
     const g3 = await subjectsForGrade(db, opts(3));
-    expect(g3.subjects.map((s) => s.code).sort()).toEqual(["AFRFAL", "ENGHL", "LS", "MATH"]);
+    expect(g3.subjects.map((s) => s.code).sort()).toEqual([
+      "AFRFAL",
+      "AFRHL",
+      "ENGFAL",
+      "ENGHL",
+      "LS",
+      "MATH",
+    ]);
   });
 
-  it("missing term files leave a gap that is flagged, not filled", async () => {
+  it("missing term files are filled from the CAPS book, and stay flagged with the decision", async () => {
     const terms = async (code: string, grade: number) =>
       (await topicsForSubject(db, code, opts(grade)))!.terms.map((t) => t.number);
     expect(await terms("ENGHL", 1)).toEqual([1, 2, 3, 4]);
-    expect(await terms("AFRFAL", 1)).toEqual([1, 2, 3]);
-    expect(await terms("ENGHL", 2)).toEqual([1, 2, 4]);
+    expect(await terms("AFRFAL", 1)).toEqual([1, 2, 3, 4]);
+    expect(await terms("ENGHL", 2)).toEqual([1, 2, 3, 4]);
     expect(await terms("AFRHL", 2)).toEqual([1, 2, 3, 4]);
+    expect(await terms("ENGFAL", 3)).toEqual([1, 2, 3, 4]);
+    expect(await terms("AFRHL", 3)).toEqual([1, 2, 3, 4]);
+    const filled = await db.topic.findMany({
+      where: {
+        OR: [
+          { subject: { code: "AFRFAL" }, grade: { number: 1 }, term: { number: 4 } },
+          { subject: { code: "ENGHL" }, grade: { number: 2 }, term: { number: 3 } },
+        ],
+      },
+      include: { sourceDocument: true },
+    });
+    expect(filled.length).toBeGreaterThan(0);
+    expect(filled.every((t) => t.sourceDocument.year === 2011)).toBe(true);
     const missing = await db.curriculumFlag.findMany({ where: { area: "Missing plan" } });
     expect(missing.map((f) => f.whereToLook).sort()).toEqual(["Term 3", "Term 4"]);
+    expect(missing.every((f) => f.decision?.includes("11 December 2026"))).toBe(true);
   });
 
   it("each term lists the plan's CAPS topics as printed", async () => {
@@ -503,12 +547,28 @@ describe("English and Afrikaans (Grades 1-3, 2021 revised plans)", () => {
   });
 
   it("each cell is one objective, word for word, with its week and page", async () => {
-    for (const { map } of FP_LANGUAGES) {
+    for (const { map } of ATPS) {
       for (const t of map.TOPICS) {
         expect(t.objectives.length).toBeGreaterThan(0);
         for (const o of t.objectives) {
           expect(o.concept).toMatch(/^Weeks? \d+(-\d+)?( \(.+\))?$/);
           expect(o.text.trim()).not.toBe("");
+          expect(o.atpPage).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("CAPS books: each printed bullet is one objective under its printed sub-heading and page", async () => {
+    for (const { map } of CAPS_BOOKS) {
+      expect(map.SOURCE.documentYear).toBe(2011);
+      for (const t of map.TOPICS) {
+        expect(t.weeks).toBe("Not given in CAPS");
+        expect(t.objectives.length).toBeGreaterThan(0);
+        for (const o of t.objectives) {
+          expect(o.concept.trim()).not.toBe("");
+          expect(o.text.trim()).not.toBe("");
+          expect(o.text.startsWith("•")).toBe(false);
           expect(o.atpPage).toBeGreaterThan(0);
         }
       }

@@ -773,6 +773,8 @@ export const FLAGS: Flag[] = [
     issue:
       "On the DBE page the 'Afrikaans FAL (Term 4)' link for Grade 1 gives this same Term 2 file, so there is no Grade 1 Afrikaans Eerste Addisionele Taal Term 4 plan to load. A teacher or the DBE may have it.",
     where: "Term 4",
+    decision:
+      "Founder, 11 December 2026: Term 4 is filled from the KABV book (Afrikaans Eerste Addisionele Taal, Graad 1-3, 2011) until the DBE publishes the plan.",
   },
   {
     area: "Not copied",
