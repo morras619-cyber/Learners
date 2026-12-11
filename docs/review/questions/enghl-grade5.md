@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-99 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28c: English Home Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -205,11 +205,11 @@ Written for this app, not copied from a book.
 
 **Why the Hare Has a Split Lip**
 
-> Long ago, Moon wanted to send a message to the people on Earth. "Tell them," Moon said to Tortoise, "that just as I die and come back to life, they too will die and live again."
+> Long ago, Moon wanted to send a message to the people on Earth. "Tell them," Moon said to Tortoise, "that just as I grow thin and then grow full again, they too will grow tired and then grow strong again."
 >
 > Tortoise set off, but he was very slow. Hare saw him and laughed. "Give me the message. I will run there in no time."
 >
-> Hare raced to Earth, but in his hurry he mixed up the words. "Moon says," he shouted, "that just as Moon dies and does not come back, you too will die and never return."
+> Hare raced to Earth, but in his hurry he mixed up the words. "Moon says," he shouted, "that just as Moon grows thin and stays thin, you too will grow tired and never be strong again."
 >
 > When Moon heard this, she was so angry that she struck Hare on the face with a stick. And that, the old people say, is why the hare has a split lip to this day.
 
@@ -237,6 +237,240 @@ Written for this app, not copied from a book.
 > October \| 80
 >
 > This table shows how much rain fell in four months of one year.
+
+### Passage t1-baobab
+
+**The Baobab Tree**
+
+> [Picture: a huge tree with a thick grey trunk. Its short, bare branches look like roots.]
+>
+> Where does it grow?\
+> Baobab trees grow in hot, dry parts of Limpopo and in other parts of Africa.
+>
+> A thirsty giant\
+> The trunk of a baobab is soft and spongy inside. In the rainy season it soaks up water and stores it for the long dry months. A big trunk can hold thousands of litres.
+>
+> Food and shelter\
+> Elephants chew the bark to get water. Birds build nests in the branches, and bats visit the large white flowers at night. People make a drink from the dry fruit pulp, which is full of vitamin C.
+>
+> Upside-down tree\
+> In winter the baobab has no leaves. Its bare branches look like roots sticking up into the sky, so some people call it the upside-down tree.
+
+### Passage t1-sms
+
+**SMS from Aunt Nomsa**
+
+> From: Aunt Nomsa
+>
+> Hi Ayanda! Can u fetch the cake from the bakery b4 5pm? I'll pay u back 2moro. Thx! :)
+
+### Passage t1-kite
+
+**Kagiso and the Kite**
+
+> Kagiso spent a whole Saturday building a kite from newspaper, thin sticks and string. His older sister, Naledi, laughed. "That thing will never fly," she said.
+>
+> On Sunday the wind blew strongly across the soccer field. Kagiso ran as fast as he could, and the kite rose higher and higher until it was a tiny dot above the trees.
+>
+> Then the string snapped. The kite drifted away over the rooftops. Kagiso's shoulders drooped, and he walked home slowly.
+>
+> That evening Naledi knocked on his door. She was holding a bundle of sticks and a new ball of string. "Your kite flew better than I thought," she said. "Shall we build two this time?"
+
+### Passage t1-bench
+
+**Learners build bench from bottle bricks**
+
+> POLOKWANE - Grade 5 learners at a primary school in the city have built a garden bench out of plastic bottles.
+>
+> Over three months, the learners collected 400 empty bottles from homes and shops nearby. They packed each bottle tightly with chip packets and sweet wrappers to make hard "eco-bricks".
+>
+> Builders from a nearby company helped the learners join the eco-bricks together with cement. The bench now stands under a marula tree next to the netball court.
+>
+> "Our playground used to be full of litter," said Palesa, a Grade 5 learner. "Now the rubbish is part of something useful."
+>
+> The school hopes to build a second bench next term.
+
+### Passage t1-feeder
+
+**Make a bottle bird feeder**
+
+> [Picture: a plastic bottle hanging from a branch. Two wooden spoons cross through it, and a small bird sits on the end of one spoon.]
+>
+> You will need:\
+>
+> - one clean, empty 2-litre plastic bottle with its lid\
+> - two wooden spoons\
+> - birdseed\
+> - string
+>
+> Steps:\
+>
+> 1. Ask an adult to cut two small holes on opposite sides of the bottle, about a third of the way up.\
+> 2. Push a wooden spoon through both holes so that it sticks out on each side.\
+> 3. Ask the adult to cut two more holes a little higher up. Push the second spoon through, crossing the first.\
+> 4. Ask the adult to cut a slightly bigger hole just above the end of each spoon, so that seeds can trickle out onto it.\
+> 5. Fill the bottle with birdseed and screw on the lid.\
+> 6. Tie the string around the neck of the bottle and hang it from a strong branch.
+
+### Passage t2-tin-roof
+
+**Rain on a Tin Roof**
+
+> Tap and rattle, tap and rattle,\
+> Raindrops dancing on the tin,\
+> Every drop a tiny drummer\
+> Beating out a cheerful din.
+>
+> Gogo's tomatoes lift their heads,\
+> The dusty yard turns green again,\
+> The frogs wake up inside their beds\
+> And sing a thank-you to the rain.
+
+### Passage t2-weather-map
+
+**Weather map: Tuesday**
+
+> [A map of South Africa. Each city has a weather symbol and its highest temperature.]
+>
+> City \| Symbol \| Highest temperature\
+> Cape Town \| rain cloud \| 17 °C\
+> Durban \| sun behind a cloud \| 27 °C\
+> Johannesburg \| lightning bolt \| 24 °C\
+> Gqeberha \| wind lines \| 19 °C\
+> Upington \| sun \| 35 °C
+>
+> Map key: sun = clear and sunny; sun behind a cloud = partly cloudy; rain cloud = rain; lightning bolt = thunderstorms; wind lines = strong wind
+
+### Passage t2-lunchbox
+
+**The Missing Lunchbox (a short play)**
+
+> CHARACTERS: Zinhle, Ruan, Mr Dube (a teacher)
+>
+> (A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)
+>
+> ZINHLE: (frantically) It was right here! My lunchbox has vanished!
+>
+> RUAN: (calmly, pointing at the doorway) Look. Muddy paw prints.
+>
+> (MR DUBE comes in, holding a chewed, empty lunchbox.)
+>
+> MR DUBE: (trying not to smile) I found this outside, next to the caretaker's puppy.
+>
+> ZINHLE: (groaning) My cheese sandwich!
+>
+> RUAN: (opening his own lunchbox) Here. We can share mine.
+
+### Passage t2-litter
+
+**Report: Litter collected on Clean-Up Day**
+
+> On Clean-Up Day, the Grade 5 learners picked up litter around the school and sorted it into four bags. The bar graph shows how many items were in each bag.
+>
+> [Bar graph: Items of litter collected]\
+> Plastic bottles: 60\
+> Sweet wrappers: 40\
+> Cans: 20\
+> Paper: 10
+>
+> Plastic bottles were the biggest problem. The learners think this is because the tuck shop sells most drinks in plastic bottles. They have asked the tuck shop to put a recycling bin for bottles next to its counter.
+
+### Passage t3-sunbird
+
+**Why the Sunbird Has Bright Feathers**
+
+> Long ago, all the birds of the veld were plain and brown. One summer no rain fell for months, and the flowers began to droop.
+>
+> The tiny sunbird flew from flower to flower, carrying drops of dew in her beak to keep them alive. The bigger birds laughed at her. "You are far too small to save a whole veld," said Hornbill.
+>
+> But the sunbird did not stop. Day after day she worked, until her wings ached.
+>
+> When the rain finally came, the flowers burst open in every colour. To thank the sunbird, each flower gave her a little of its colour: red from the aloe, gold from the daisy and green from the leaves.
+>
+> And that, the old people say, is why the sunbird shines like a jewel to this day.
+
+### Passage t3-folk-notes
+
+**Research notes: What makes a folktale?**
+
+> - Folktales were told aloud for a long time before anyone wrote them down.\
+> - They often begin with words like "Long ago" or "Once upon a time".\
+> - Animals often talk and act like people. A small, clever animal often tricks a bigger one.\
+> - Many folktales explain why something in nature is the way it is.\
+> - They usually end with a lesson for the listener.\
+> - The same folktale can change a little each time it is told.
+
+### Passage t3-market
+
+**Flyer: Sunbird Spring Market**
+
+> [A bright yellow flyer. At the top is a big drawing of a smiling sun. The words SPRING MARKET are in large green letters across the middle.]
+>
+> SPRING MARKET\
+> Saturday 14 September, 09:00 to 13:00\
+> Sunbird Primary School Hall
+>
+> Home-made jams and rusks * Plants and seedlings * Face painting * Second-hand books
+>
+> Entry: R10 (children under 6 free)\
+> All money raised buys new books for our school library!
+
+### Passage t3-hadeda
+
+**The Hadeda**
+
+> Before the sun has fully woken,\
+> The hadeda begins to cry:\
+> "HA-HA-HADEDA!" The silence broken,\
+> He flaps across the pale grey sky.
+>
+> He lands upon the dewy lawn\
+> And pokes the soil with curving beak.\
+> The neighbours groan, "It's only dawn!"\
+> He answers with another shriek.
+
+### Passage t4-honeyguide
+
+**Honeyguide's Secret**
+
+> Long ago, in the hot, dusty bushveld, Honeyguide was the only animal who knew where the wild bees hid their honey. She would flutter from tree to tree, calling "Chitik! Chitik!", and lead her friends to the hives.
+>
+> One morning she led Honey Badger to a hollow marula tree. "Break open the hive," she chirped, "and leave a little wax for me."
+>
+> Badger tore open the tree with his strong claws and gobbled every drop of honey and every scrap of wax. Honeyguide got nothing.
+>
+> The next day Badger came looking for her. "Show me another hive," he growled. Honeyguide led him on and on, through thorn bushes and over sharp stones, until the sun sank and Badger's paws were sore. There was no hive at the end at all.
+>
+> From that day, the old people say, Honeyguide shows the way only to those who share.
+
+### Passage t4-reserve-map
+
+**Map: Ubuntu Nature Reserve**
+
+> [A simple map. North is at the top.]
+>
+> - The Main Gate is in the south of the reserve.\
+> - A dirt road runs north from the Main Gate to the Picnic Site.\
+> - The Dam lies east of the Picnic Site. Hippos live in the Dam.\
+> - The Bird Hide is on the west bank of the Dam.\
+> - Lookout Hill is in the far north. A footpath climbs to the top from the Picnic Site.
+>
+> Map key: square = building or hide; wavy blue lines = water; dotted line = footpath; thick brown line = dirt road
+>
+> Rule: Visitors may walk only on footpaths. Stay in your car everywhere else.
+
+### Passage t4-books
+
+**Pictograph: Books borrowed from the class library**
+
+> [Pictograph. Each book symbol stands for 5 books.]
+>
+> Week 1: 4 symbols\
+> Week 2: 6 symbols\
+> Week 3: 3 symbols\
+> Week 4: 8 symbols
+>
+> In Week 3 the class wrote tests, so there was less time to read. In Week 4 the library got 20 new comic books.
 
 ## ENGHL-G5-T1-02-01
 
@@ -283,6 +517,89 @@ Written for this app, not copied from a book.
 | Answer                | From: and To:, a Subject line, Kind regards and the sender's name                                   |
 | Hint                  | What does every email have at the top and bottom?                                                   |
 | Why (after answering) | An email has From, To and Subject at the top, and a greeting and sign-off. It does not need rhymes. |
+
+### ENGHL-G5-T1-02-01-Q4: Choose one
+
+|                                   | English                                                                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-baobab                                                                                                                          |
+| Question                          | Look at the title, the headings and the picture. What will this text mostly tell you about?                                        |
+| Option a ✔                        | facts about one kind of very large tree                                                                                            |
+| Option b                          | a story about a girl who climbs a tall tree                                                                                        |
+| Option c                          | how to grow vegetables in a school garden                                                                                          |
+| Option d                          | the weather in Limpopo during the summer                                                                                           |
+| Answer                            | facts about one kind of very large tree                                                                                            |
+| Hint                              | Headings in an information text show what each part is about.                                                                      |
+| Why (after answering)             | The title names a tree, the picture shows a tree, and every heading is about the baobab. So the text gives facts about the baobab. |
+| Mix-up if b: TEXT_FEATURE_MIXED   | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).          |
+| Mix-up if c: PREDICTION_NO_CLUE   | Makes a prediction that the title, headings or pictures give no clue for.                                                          |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                             |
+
+### ENGHL-G5-T1-02-01-Q5: Choose one
+
+|                            | English                                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| Passage                    | t1-baobab                                                                                    |
+| Question                   | Under which heading would you find out why elephants chew the bark?                          |
+| Option a                   | Where does it grow?                                                                          |
+| Option b ✔                 | Food and shelter                                                                             |
+| Option c                   | Upside-down tree                                                                             |
+| Option d                   | A thirsty giant                                                                              |
+| Answer                     | Food and shelter                                                                             |
+| Hint                       | Skim the headings first, then scan the text for the word 'elephants'.                        |
+| Why (after answering)      | The part under 'Food and shelter' says elephants chew the bark to get water.                 |
+| Mix-up if a: SECTION_MIXED | Looks under a heading or in a part of the text that does not give the information asked for. |
+| Mix-up if c: SECTION_MIXED | Looks under a heading or in a part of the text that does not give the information asked for. |
+| Mix-up if d: SECTION_MIXED | Looks under a heading or in a part of the text that does not give the information asked for. |
+
+### ENGHL-G5-T1-02-01-Q6: Best explanation
+
+|                          | English                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t1-baobab                                                                                                                     |
+| Question                 | Why is the picture of the bare baobab a good choice for this text?                                                            |
+| Option a                 | Because it shows the bats visiting the white flowers                                                                          |
+| Option b                 | Because it shows how much water the trunk can store                                                                           |
+| Option c ✔               | Because it shows why people call it the upside-down tree                                                                      |
+| Option d                 | Because it shows people making a drink from the dry fruit pulp                                                                |
+| Answer                   | Because it shows why people call it the upside-down tree                                                                      |
+| Hint                     | Read what the picture shows, then find the part of the text it matches.                                                       |
+| Why (after answering)    | The picture shows bare branches that look like roots. That matches the last part, which explains the name 'upside-down tree'. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                  |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                  |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                  |
+
+### ENGHL-G5-T1-02-01-Q7: Choose all that apply
+
+|                       | English                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-baobab                                                                                                                 |
+| Question              | You are making a mind map. Choose ALL the facts that belong on the branch 'Animals that use the baobab'.                  |
+| Option a ✔            | Elephants chew the bark.                                                                                                  |
+| Option b              | The trunk stores water.                                                                                                   |
+| Option c ✔            | Birds build nests in the branches.                                                                                        |
+| Option d ✔            | Bats visit the flowers at night.                                                                                          |
+| Option e              | It has no leaves in winter.                                                                                               |
+| Answer                | Elephants chew the bark., Birds build nests in the branches., Bats visit the flowers at night.                            |
+| Hint                  | A branch of a mind map holds only the facts that fit its heading.                                                         |
+| Why (after answering) | Elephants, birds and bats are animals that use the tree. Storing water and losing leaves are facts about the tree itself. |
+
+### ENGHL-G5-T1-02-01-Q8: Choose one
+
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t1-sms                                                                                                                    |
+| Question                        | Why does Aunt Nomsa write 'u', 'b4' and '2moro' in her SMS?                                                               |
+| Option a                        | because an SMS must always rhyme at the end                                                                               |
+| Option b                        | because she is writing a formal business letter                                                                           |
+| Option c                        | because the bakery asked her to write it that way                                                                         |
+| Option d ✔                      | to keep the message short and quick to type                                                                               |
+| Answer                          | to keep the message short and quick to type                                                                               |
+| Hint                            | Think about how people write when they text on a phone.                                                                   |
+| Why (after answering)           | SMS messages are usually short, so people often shorten words, like 'u' for 'you' and 'b4' for 'before'.                  |
+| Mix-up if a: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if b: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if c: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                              |
 
 ## ENGHL-G5-T1-02-02
 
@@ -332,6 +649,88 @@ Written for this app, not copied from a book.
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.              |
 | Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.              |
 
+### ENGHL-G5-T1-02-02-Q4: Choose one
+
+|                                  | English                                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Passage                          | t1-novella                                                                                    |
+| Question                         | 'The wind howled across the sand.' What does 'howled' tell you about the wind?                |
+| Option a ✔                       | It was strong and noisy.                                                                      |
+| Option b                         | It was warm and gentle.                                                                       |
+| Option c                         | A dog was crying in the desert.                                                               |
+| Option d                         | It had stopped blowing.                                                                       |
+| Answer                           | It was strong and noisy.                                                                      |
+| Hint                             | Think of the sound something makes when it howls.                                             |
+| Why (after answering)            | To howl is to make a long, loud cry. Wind that howls is blowing hard and making a loud sound. |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                   |
+| Mix-up if c: LITERAL_READING     | Reads a figure of speech or idiom word for word instead of for its meaning.                   |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                   |
+
+### ENGHL-G5-T1-02-02-Q5: Choose one
+
+|                          | English                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| Passage                  | t1-novella                                                                          |
+| Question                 | Why did Tumelo most likely pull his scarf over his nose?                            |
+| Option a                 | because it had started to snow                                                      |
+| Option b ✔               | to keep the blowing sand out                                                        |
+| Option c                 | so that Lesedi would not see him                                                    |
+| Option d                 | because the map told him to do it                                                   |
+| Answer                   | to keep the blowing sand out                                                        |
+| Hint                     | Read the first sentence again. What is the wind blowing across?                     |
+| Why (after answering)    | The wind howled across the sand. Covering his nose would keep the blowing sand out. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.        |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.        |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.        |
+
+### ENGHL-G5-T1-02-02-Q6: Match
+
+|                       | English                                                                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each kind of text to what it is.                                                                                                                                              |
+| Option a              | biography                                                                                                                                                                           |
+| Option b              | diary                                                                                                                                                                               |
+| Option c              | story                                                                                                                                                                               |
+| Partner 1             | made-up events and characters                                                                                                                                                       |
+| Partner 2             | the true story of a real person's life, written by someone else                                                                                                                     |
+| Partner 3             | a person's own record of their days, usually with dates                                                                                                                             |
+| Answer                | biography – the true story of a real person's life, written by someone else; diary – a person's own record of their days, usually with dates; story – made-up events and characters |
+| Hint                  | Ask: Is it true or made up? Who wrote it?                                                                                                                                           |
+| Why (after answering) | A biography tells a real person's life. A diary is someone's own record of each day. A story is made up.                                                                            |
+
+### ENGHL-G5-T1-02-02-Q7: Choose one
+
+|                                 | English                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Question                        | Which of these sentences most likely comes from a diary?                                                                                   |
+| Option a                        | Thandi Mokoena was born in Polokwane in 1950 and became a nurse.                                                                           |
+| Option b                        | Once upon a time, a clever jackal lived beside a wide river.                                                                               |
+| Option c ✔                      | Tuesday, 4 March. Today I finally rode my cousin's bike!                                                                                   |
+| Option d                        | A bicycle has two wheels, pedals, brakes and a chain.                                                                                      |
+| Answer                          | Tuesday, 4 March. Today I finally rode my cousin's bike!                                                                                   |
+| Hint                            | A diary is written by a person about their own day.                                                                                        |
+| Why (after answering)           | A diary entry has a date and tells about the writer's own day using 'I'. The others are from a biography, a story and an information text. |
+| Mix-up if a: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).                  |
+| Mix-up if b: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).                  |
+| Mix-up if d: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).                  |
+
+### ENGHL-G5-T1-02-02-Q8: Choose one
+
+|                                 | English                                                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t1-novella                                                                                                                        |
+| Question                        | The extract is called 'Chapter 2'. What does that tell you about the text?                                                        |
+| Option a                        | It is the last part of the story.                                                                                                 |
+| Option b                        | It is the second verse of a poem.                                                                                                 |
+| Option c                        | It is a report from a newspaper.                                                                                                  |
+| Option d ✔                      | It is part of a longer book.                                                                                                      |
+| Answer                          | It is part of a longer book.                                                                                                      |
+| Hint                            | Think about how a novel or novella is divided.                                                                                    |
+| Why (after answering)           | Longer books are divided into chapters. 'Chapter 2' means there is at least one part before it, so this is part of a longer book. |
+| Mix-up if a: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                                      |
+| Mix-up if b: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).         |
+| Mix-up if c: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter).         |
+
 ## ENGHL-G5-T1-02-03
 
 ### ENGHL-G5-T1-02-03-Q1: Choose one
@@ -376,6 +775,90 @@ Written for this app, not copied from a book.
 | Why (after answering)             | Lindo asked for help, changed what he did, and his seed grew: you can learn and try again. |
 | Mix-up if b: NOT_IN_TEXT          | Chooses an answer that sounds likely but that the text does not say or show.               |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                     |
+
+### ENGHL-G5-T1-02-03-Q4: Choose one
+
+|                              | English                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                      | t1-kite                                                                                                     |
+| Question                     | 'Kagiso's shoulders drooped.' How was Kagiso feeling?                                                       |
+| Option a ✔                   | disappointed                                                                                                |
+| Option b                     | excited                                                                                                     |
+| Option c                     | proud                                                                                                       |
+| Option d                     | angry with Naledi                                                                                           |
+| Answer                       | disappointed                                                                                                |
+| Hint                         | Picture how a person stands when something they love is lost.                                               |
+| Why (after answering)        | Drooping shoulders and walking home slowly show that Kagiso was sad and disappointed after losing his kite. |
+| Mix-up if b: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support.  |
+| Mix-up if c: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support.  |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                |
+
+### ENGHL-G5-T1-02-03-Q5: Choose one
+
+|                                 | English                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                         | t1-kite                                                                                                |
+| Question                        | What caused the kite to drift away?                                                                    |
+| Option a                        | It drifted over the rooftops.                                                                          |
+| Option b ✔                      | The string snapped.                                                                                    |
+| Option c                        | Naledi cut the string.                                                                                 |
+| Option d                        | The wind stopped blowing.                                                                              |
+| Answer                          | The string snapped.                                                                                    |
+| Hint                            | Find the sentence just before the kite drifts away.                                                    |
+| Why (after answering)           | The text says, 'Then the string snapped.' That is the cause. Drifting over the rooftops is the effect. |
+| Mix-up if a: CAUSE_EFFECT_MIXED | Swaps the cause (why something happened) and the effect (what happened because of it).                 |
+| Mix-up if c: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                           |
+| Mix-up if d: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                           |
+
+### ENGHL-G5-T1-02-03-Q6: Best explanation
+
+|                              | English                                                                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t1-kite                                                                                                                                        |
+| Question                     | Why does Naledi bring sticks and string at the end of the story?                                                                               |
+| Option a                     | Because she wants to sell them to Kagiso                                                                                                       |
+| Option b                     | Because she broke the first kite                                                                                                               |
+| Option c ✔                   | Because she has changed her mind and wants to help                                                                                             |
+| Option d                     | Because she still thinks that Kagiso's kite can never fly                                                                                      |
+| Answer                       | Because she has changed her mind and wants to help                                                                                             |
+| Hint                         | Compare what Naledi says at the start with what she says at the end.                                                                           |
+| Why (after answering)        | At first Naledi laughed at the kite. At the end she says it flew better than she thought and offers to build two, so she has changed her mind. |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                                   |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                                   |
+| Mix-up if d: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support.                                     |
+
+### ENGHL-G5-T1-02-03-Q7: Choose one
+
+|                                 | English                                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | A story is called 'Sipho's First Day'. The cover shows a boy standing alone at a school gate with a new bag. What is the story most likely about? |
+| Option a                        | a teacher who is leaving her school                                                                                                               |
+| Option b                        | a soccer match between two teams                                                                                                                  |
+| Option c                        | a family holiday at the seaside                                                                                                                   |
+| Option d ✔                      | a boy starting at a new school                                                                                                                    |
+| Answer                          | a boy starting at a new school                                                                                                                    |
+| Hint                            | Use both clues: the words in the title and what the picture shows.                                                                                |
+| Why (after answering)           | 'First Day' and a boy alone at a school gate with a new bag both point to a boy starting at a new school.                                         |
+| Mix-up if a: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                                         |
+| Mix-up if b: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                                         |
+| Mix-up if c: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                                         |
+
+### ENGHL-G5-T1-02-03-Q8: Choose one
+
+|                                  | English                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Passage                          | t1-story                                                                                        |
+| Question                         | In 'Two Seeds', Bongani's seed had 'a small green shoot'. What does 'shoot' mean here?          |
+| Option a ✔                       | a new stem growing from a seed                                                                  |
+| Option b                         | a hard kick at the goal                                                                         |
+| Option c                         | a quick photo of something                                                                      |
+| Option d                         | a root growing deep down under the soil                                                         |
+| Answer                           | a new stem growing from a seed                                                                  |
+| Hint                             | The word has more than one meaning. Which meaning fits a growing bean seed?                     |
+| Why (after answering)            | The story is about seeds growing. A green shoot is the new stem that pushes up out of the soil. |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                     |
+| Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                     |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                     |
 
 ## ENGHL-G5-T1-02-04
 
@@ -424,6 +907,85 @@ Written for this app, not copied from a book.
 | Hint                  | Why do the schools need to save water?                                |
 | Why (after answering) | A drought is a long period with very little rain, so water is scarce. |
 
+### ENGHL-G5-T1-02-04-Q4: Choose one
+
+|                                 | English                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t1-bench                                                                                                                   |
+| Question                        | What does the headline tell you before you read the article?                                                               |
+| Option a                        | Learners bought a new bench from a shop.                                                                                   |
+| Option b ✔                      | Learners made a bench using bottles.                                                                                       |
+| Option c                        | Bottles were sold to raise money.                                                                                          |
+| Option d                        | A bench at the school was broken.                                                                                          |
+| Answer                          | Learners made a bench using bottles.                                                                                       |
+| Hint                            | Read only the headline. Who did what, and with what?                                                                       |
+| Why (after answering)           | The headline says learners built a bench from bottle bricks, so the article is about learners making a bench from bottles. |
+| Mix-up if a: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                  |
+| Mix-up if c: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                  |
+| Mix-up if d: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                  |
+
+### ENGHL-G5-T1-02-04-Q5: Choose one
+
+|                              | English                                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t1-bench                                                                                                                                                      |
+| Question                     | How many bottles did the learners collect?                                                                                                                    |
+| Option a                     | 2                                                                                                                                                             |
+| Option b                     | 3                                                                                                                                                             |
+| Option c ✔                   | 400                                                                                                                                                           |
+| Option d                     | 5                                                                                                                                                             |
+| Answer                       | 400                                                                                                                                                           |
+| Hint                         | Scan the article for the number that goes with 'bottles'.                                                                                                     |
+| Why (after answering)        | The article says the learners collected 400 empty bottles. 3 is the number of months, 5 is the grade and 2 is for the second bench the school hopes to build. |
+| Mix-up if a: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                                                                                   |
+| Mix-up if b: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                                                                                   |
+| Mix-up if d: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                                                                                   |
+
+### ENGHL-G5-T1-02-04-Q6: Choose one
+
+|                              | English                                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t1-bench                                                                                                                                  |
+| Question                     | What can you work out about the playground now?                                                                                           |
+| Option a                     | It is full of rubbish.                                                                                                                    |
+| Option b                     | It has no trees at all.                                                                                                                   |
+| Option c                     | It has a brand-new netball court next to it.                                                                                              |
+| Option d ✔                   | It has less litter than before.                                                                                                           |
+| Answer                       | It has less litter than before.                                                                                                           |
+| Hint                         | Read what Palesa says about the playground.                                                                                               |
+| Why (after answering)        | Palesa says the playground 'used to be' full of litter and that the rubbish is now part of something useful. So there is less litter now. |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                              |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                              |
+| Mix-up if c: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                                                               |
+
+### ENGHL-G5-T1-02-04-Q7: Choose one
+
+|                                  | English                                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Passage                          | t1-bench                                                                                                                 |
+| Question                         | Use the clues in the article. What is an 'eco-brick'?                                                                    |
+| Option a ✔                       | a plastic bottle packed hard with wrappers                                                                               |
+| Option b                         | a brick made from clay and baked in a hot oven                                                                           |
+| Option c                         | a bottle filled with wet cement                                                                                          |
+| Option d                         | a bench under a marula tree                                                                                              |
+| Answer                           | a plastic bottle packed hard with wrappers                                                                               |
+| Hint                             | Find the sentence where the word is first used.                                                                          |
+| Why (after answering)            | The article says the learners packed each bottle tightly with chip packets and sweet wrappers to make hard 'eco-bricks'. |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                              |
+| Mix-up if c: DETAIL_MIXED_UP     | Picks a real detail from the text, but not the one the question asks about.                                              |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                              |
+
+### ENGHL-G5-T1-02-04-Q8: True or false
+
+|                                | English                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Passage                        | t1-bench                                                                                  |
+| Question                       | True or false: Builders helped the learners join the eco-bricks together.                 |
+| Answer                         | True                                                                                      |
+| Hint                           | Scan the paragraph about cement.                                                          |
+| Why (after answering)          | True. Builders from a nearby company helped the learners join the eco-bricks with cement. |
+| Mix-up if false: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                 |
+
 ## ENGHL-G5-T1-02-05
 
 ### ENGHL-G5-T1-02-05-Q1: Put in order
@@ -465,6 +1027,86 @@ Written for this app, not copied from a book.
 | Hint                        | Check the 'You need' list.                                                   |
 | Why (after answering)       | False. You need only one rectangle of paper; nothing is cut.                 |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGHL-G5-T1-02-05-Q4: Choose one
+
+|                             | English                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                     | t1-feeder                                                                                                           |
+| Question                    | What must happen before you push in the first spoon?                                                                |
+| Option a                    | You fill the bottle with birdseed.                                                                                  |
+| Option b ✔                  | An adult cuts two holes in the bottle.                                                                              |
+| Option c                    | You tie string around the neck.                                                                                     |
+| Option d                    | You screw the lid tightly onto the full bottle.                                                                     |
+| Answer                      | An adult cuts two holes in the bottle.                                                                              |
+| Hint                        | Look at the step numbers.                                                                                           |
+| Why (after answering)       | Step 1 is cutting two holes. The spoon goes through those holes in step 2. Filling, closing and hanging come later. |
+| Mix-up if a: SEQUENCE_MIXED | Puts steps or events in an order the text does not give.                                                            |
+| Mix-up if c: SEQUENCE_MIXED | Puts steps or events in an order the text does not give.                                                            |
+| Mix-up if d: SEQUENCE_MIXED | Puts steps or events in an order the text does not give.                                                            |
+
+### ENGHL-G5-T1-02-05-Q5: Choose all that apply
+
+|                       | English                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-feeder                                                                                                 |
+| Question              | Choose ALL the things on the 'You will need' list.                                                        |
+| Option a              | glue                                                                                                      |
+| Option b ✔            | two wooden spoons                                                                                         |
+| Option c ✔            | string                                                                                                    |
+| Option d              | paint                                                                                                     |
+| Option e ✔            | birdseed                                                                                                  |
+| Answer                | two wooden spoons, string, birdseed                                                                       |
+| Hint                  | Scan only the list at the top.                                                                            |
+| Why (after answering) | The list has a bottle with its lid, two wooden spoons, birdseed and string. Glue and paint are not on it. |
+
+### ENGHL-G5-T1-02-05-Q6: Choose one
+
+|                          | English                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage                  | t1-feeder                                                                                                                                  |
+| Question                 | Look at the picture description. What are the spoons for?                                                                                  |
+| Option a                 | They are for stirring the seeds.                                                                                                           |
+| Option b                 | They hold the lid on tightly.                                                                                                              |
+| Option c ✔               | They give the birds a place to sit and eat.                                                                                                |
+| Option d                 | They let rain drain out of the bottom of the bottle.                                                                                       |
+| Answer                   | They give the birds a place to sit and eat.                                                                                                |
+| Hint                     | What is the bird in the picture doing?                                                                                                     |
+| Why (after answering)    | The picture shows a bird sitting on the end of a spoon, and step 4 says seeds trickle out onto the spoon. So the bird sits and eats there. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                               |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                               |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                               |
+
+### ENGHL-G5-T1-02-05-Q7: Put in order
+
+|                       | English                                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-feeder                                                                                                                   |
+| Question              | Put these steps for the bird feeder in order.                                                                               |
+| Option a (place 3)    | Fill the bottle with birdseed                                                                                               |
+| Option b (place 1)    | Push the first spoon through                                                                                                |
+| Option c (place 4)    | Hang it from a strong branch                                                                                                |
+| Option d (place 2)    | Push the second spoon through                                                                                               |
+| Answer                | Push the first spoon through → Push the second spoon through → Fill the bottle with birdseed → Hang it from a strong branch |
+| Hint                  | Use the step numbers in the text.                                                                                           |
+| Why (after answering) | Step 2 is the first spoon, step 3 the second spoon, step 5 filling with seed and step 6 hanging it up.                      |
+
+### ENGHL-G5-T1-02-05-Q8: Choose one
+
+|                                  | English                                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Passage                          | t1-feeder                                                                                                       |
+| Question                         | In step 4, seeds 'trickle out'. What does 'trickle' mean?                                                       |
+| Option a                         | burst out all at once                                                                                           |
+| Option b                         | stay stuck inside                                                                                               |
+| Option c                         | get blown away by the wind before birds come                                                                    |
+| Option d ✔                       | come out slowly, a little at a time                                                                             |
+| Answer                           | come out slowly, a little at a time                                                                             |
+| Hint                             | Think about the size of the hole and what the bird needs.                                                       |
+| Why (after answering)            | The hole is small, so only a few seeds come out at a time. 'Trickle' means to flow out slowly in small amounts. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                     |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                     |
+| Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                     |
 
 ## ENGHL-G5-T1-04-01
 
@@ -509,6 +1151,80 @@ The gap is shown as `___`.
 | Answer                | personification                                                                   |
 | Hint                  | Can a car really cough?                                                           |
 | Why (after answering) | A car cannot cough like a person: giving it a human action is personification.    |
+
+### ENGHL-G5-T1-04-01-Q4: Word bank
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | Tomorrow our netball team ___ against Sunbird Primary School.                                                |
+| Option a                     | played                                                                                                       |
+| Option b                     | playing                                                                                                      |
+| Option c ✔                   | will play                                                                                                    |
+| Answer                       | will play                                                                                                    |
+| Hint                         | Which word tells you when the game happens?                                                                  |
+| Why (after answering)        | 'Tomorrow' is in the future, so we use the simple future tense: will play.                                   |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if b: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T1-04-01-Q5: Choose one
+
+|                              | English                                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question                     | Which group of words is NOT a full sentence, because it has no finite verb?                                       |
+| Option a                     | Lerato catches the early bus.                                                                                     |
+| Option b ✔                   | To catch the early bus.                                                                                           |
+| Option c                     | We caught the early bus.                                                                                          |
+| Option d                     | The early bus will leave at six.                                                                                  |
+| Answer                       | To catch the early bus.                                                                                           |
+| Hint                         | A finite verb has a subject and shows the tense.                                                                  |
+| Why (after answering)        | 'To catch' is an infinitive. It has no subject and no tense, so 'To catch the early bus.' is not a full sentence. |
+| Mix-up if a: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.      |
+| Mix-up if c: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.      |
+| Mix-up if d: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.      |
+
+### ENGHL-G5-T1-04-01-Q6: Choose one
+
+|                                     | English                                                                                                                    |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | Which sentence contains a simile?                                                                                          |
+| Option a                            | The baby's skin was soft and warm.                                                                                         |
+| Option b                            | The wind whispered through the trees.                                                                                      |
+| Option c ✔                          | The baby's skin was as soft as silk.                                                                                       |
+| Option d                            | Don't count your chickens before they hatch.                                                                               |
+| Answer                              | The baby's skin was as soft as silk.                                                                                       |
+| Hint                                | A simile compares two things using 'like' or 'as'.                                                                         |
+| Why (after answering)               | 'As soft as silk' compares the skin to silk using 'as'. The others are a plain description, personification and a proverb. |
+| Mix-up if a: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                              |
+| Mix-up if b: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                              |
+| Mix-up if d: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                              |
+
+### ENGHL-G5-T1-04-01-Q7: Choose one
+
+|                                       | English                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                              | 'Many hands make light work.' What does this proverb mean?                                |
+| Option a                              | Hands are not heavy to carry.                                                             |
+| Option b                              | You should only work with light things.                                                   |
+| Option c                              | Big jobs are best done alone.                                                             |
+| Option d ✔                            | A job is easier when many people help.                                                    |
+| Answer                                | A job is easier when many people help.                                                    |
+| Hint                                  | A proverb gives advice. Think about a job that many people share.                         |
+| Why (after answering)                 | When many people share a job, each does a little, so the work feels 'light' (easy).       |
+| Mix-up if a: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if b: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if c: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say. |
+
+### ENGHL-G5-T1-04-01-Q8: True or false
+
+|                                  | English                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| Question                         | True or false: If someone 'lets the cat out of the bag', they tell a secret.    |
+| Answer                           | True                                                                            |
+| Hint                             | This is an idiom. It is not about a real cat.                                   |
+| Why (after answering)            | True. 'To let the cat out of the bag' means to tell a secret, often by mistake. |
+| Mix-up if false: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.     |
 
 ## ENGHL-G5-T1-04-02
 
@@ -556,6 +1272,89 @@ The gap is shown as `___`.
 | Why (after answering)        | 'A piece of cake' means something is very easy.                             |
 | Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning. |
 
+### ENGHL-G5-T1-04-02-Q4: Word bank
+
+|                            | English                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                   | Nobody gave Thabo lessons. He taught ___ to play the guitar.                                |
+| Option a ✔                 | himself                                                                                     |
+| Option b                   | hisself                                                                                     |
+| Option c                   | he                                                                                          |
+| Option d                   | themselves                                                                                  |
+| Answer                     | himself                                                                                     |
+| Hint                       | The person who taught and the person who learnt are the same person.                        |
+| Why (after answering)      | When the subject does the action to himself, we use a reflexive pronoun: he taught himself. |
+| Mix-up if b: PRONOUN_MIXED | Uses a pronoun that does not match the noun it stands for.                                  |
+| Mix-up if c: PRONOUN_MIXED | Uses a pronoun that does not match the noun it stands for.                                  |
+| Mix-up if d: PRONOUN_MIXED | Uses a pronoun that does not match the noun it stands for.                                  |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T1-04-02-Q5: Choose one
+
+|                                | English                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
+| Question                       | Which sentence uses commas correctly in a list?                                             |
+| Option a                       | We bought, bread milk eggs and butter.                                                      |
+| Option b ✔                     | We bought bread, milk, eggs and butter.                                                     |
+| Option c                       | We bought bread milk, eggs, and, butter.                                                    |
+| Option d                       | We, bought bread milk eggs and butter.                                                      |
+| Answer                         | We bought bread, milk, eggs and butter.                                                     |
+| Hint                           | Commas separate the things in a list.                                                       |
+| Why (after answering)          | A comma goes between the items in a list. Before 'and' at the end, no comma is needed here. |
+| Mix-up if a: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.             |
+| Mix-up if c: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.             |
+| Mix-up if d: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.             |
+
+### ENGHL-G5-T1-04-02-Q6: Choose one
+
+|                                     | English                                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                            | Which word would come FIRST in a dictionary?                                                   |
+| Option a                            | bridge                                                                                         |
+| Option b                            | bright                                                                                         |
+| Option c ✔                          | brick                                                                                          |
+| Option d                            | bring                                                                                          |
+| Answer                              | brick                                                                                          |
+| Hint                                | All four start with 'bri'. Look at the fourth letter.                                          |
+| Why (after answering)               | The fourth letters are c, d, g and n. 'c' comes first in the alphabet, so 'brick' comes first. |
+| Mix-up if a: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.     |
+| Mix-up if b: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.     |
+| Mix-up if d: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.     |
+
+### ENGHL-G5-T1-04-02-Q7: Choose one
+
+|                                  | English                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| Question                         | Where can you split the word 'garden' at the end of a line?                      |
+| Option a                         | ga-rden                                                                          |
+| Option b                         | gard-en                                                                          |
+| Option c                         | g-arden                                                                          |
+| Option d ✔                       | gar-den                                                                          |
+| Answer                           | gar-den                                                                          |
+| Hint                             | Clap the word and split it between the beats (syllables).                        |
+| Why (after answering)            | 'Garden' has two syllables: gar-den. We split a word only between its syllables. |
+| Mix-up if a: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                      |
+| Mix-up if b: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                      |
+| Mix-up if c: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                      |
+
+### ENGHL-G5-T1-04-02-Q8: Match
+
+|                       | English                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Question              | Match each word to its part of speech.                                                                                                           |
+| Option a              | Wow!                                                                                                                                             |
+| Option b              | because                                                                                                                                          |
+| Option c              | quietly                                                                                                                                          |
+| Option d              | shiny                                                                                                                                            |
+| Partner 1             | adjective                                                                                                                                        |
+| Partner 2             | interjection                                                                                                                                     |
+| Partner 3             | adverb                                                                                                                                           |
+| Partner 4             | conjunction                                                                                                                                      |
+| Answer                | Wow! – interjection; because – conjunction; quietly – adverb; shiny – adjective                                                                  |
+| Hint                  | Ask what job each word does: shows feeling, joins, tells how, or describes a noun.                                                               |
+| Why (after answering) | 'Wow!' shows feeling (interjection), 'because' joins ideas (conjunction), 'quietly' tells how (adverb) and 'shiny' describes a noun (adjective). |
+
 ## ENGHL-G5-T1-04-03
 
 ### ENGHL-G5-T1-04-03-Q1: Match
@@ -589,12 +1388,84 @@ The gap is shown as `___`.
 |                       | English                                                                     |
 | --------------------- | --------------------------------------------------------------------------- |
 | Question              | Which sentence is punctuated correctly?                                     |
-| Option a ✔            | "Come inside," called Gogo, "it is getting dark."                           |
+| Option a ✔            | "Come inside," called Gogo. "It is getting dark."                           |
 | Option b              | "Come inside, called Gogo, it is getting dark."                             |
 | Option c              | Come inside, "called Gogo" it is getting dark.                              |
-| Answer                | "Come inside," called Gogo, "it is getting dark."                           |
+| Answer                | "Come inside," called Gogo. "It is getting dark."                           |
 | Hint                  | Only Gogo's words go inside the quotation marks.                            |
 | Why (after answering) | The spoken words are in quotation marks, and 'called Gogo' is outside them. |
+
+### ENGHL-G5-T1-04-03-Q4: Choose all that apply
+
+|                       | English                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question              | Choose ALL the proper nouns: 'On Friday, Ayesha took the train to Durban with her aunt.'                                 |
+| Option a ✔            | Friday                                                                                                                   |
+| Option b              | train                                                                                                                    |
+| Option c ✔            | Ayesha                                                                                                                   |
+| Option d              | aunt                                                                                                                     |
+| Option e ✔            | Durban                                                                                                                   |
+| Answer                | Friday, Ayesha, Durban                                                                                                   |
+| Hint                  | Proper nouns name one particular day, person or place.                                                                   |
+| Why (after answering) | Friday, Ayesha and Durban are names, so they are proper nouns with capital letters. 'Train' and 'aunt' are common nouns. |
+
+### ENGHL-G5-T1-04-03-Q5: Choose one
+
+|                                  | English                                                                                      |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                         | Which suffix turns 'care' into a word that means 'without care'?                             |
+| Option a ✔                       | -less (careless)                                                                             |
+| Option b                         | -ful (careful)                                                                               |
+| Option c                         | -ing (caring)                                                                                |
+| Option d                         | -er (carer)                                                                                  |
+| Answer                           | -less (careless)                                                                             |
+| Hint                             | Think of the word for someone who does not take care.                                        |
+| Why (after answering)            | The suffix -less means 'without', so 'careless' means without care. '-ful' means 'full of'.  |
+| Mix-up if b: AFFIX_MEANING_MIXED | Picks a prefix or suffix that gives a different meaning, or that does not go with that word. |
+| Mix-up if c: AFFIX_MEANING_MIXED | Picks a prefix or suffix that gives a different meaning, or that does not go with that word. |
+| Mix-up if d: AFFIX_MEANING_MIXED | Picks a prefix or suffix that gives a different meaning, or that does not go with that word. |
+
+### ENGHL-G5-T1-04-03-Q6: Choose one
+
+|                                  | English                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Which prefix, added to 'agreement', makes it mean the opposite?                                                                                   |
+| Option a                         | re-                                                                                                                                               |
+| Option b                         | pre-                                                                                                                                              |
+| Option c ✔                       | dis-                                                                                                                                              |
+| Answer                           | dis-                                                                                                                                              |
+| Hint                             | Think of the word people use when they do not agree.                                                                                              |
+| Why (after answering)            | 'Dis-' + 'agreement' makes 'disagreement', which means not agreeing. 're-' means again and 'pre-' means before, so they do not make the opposite. |
+| Mix-up if a: AFFIX_MEANING_MIXED | Picks a prefix or suffix that gives a different meaning, or that does not go with that word.                                                      |
+| Mix-up if b: AFFIX_MEANING_MIXED | Picks a prefix or suffix that gives a different meaning, or that does not go with that word.                                                      |
+
+### ENGHL-G5-T1-04-03-Q7: Word bank
+
+|                                   | English                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                          | Last week Gogo ___ us a story about the old days.                                            |
+| Option a                          | telled                                                                                       |
+| Option b                          | tells                                                                                        |
+| Option c ✔                        | told                                                                                         |
+| Option d                          | will tell                                                                                    |
+| Answer                            | told                                                                                         |
+| Hint                              | 'Last week' is in the past. 'Tell' is an irregular verb.                                     |
+| Why (after answering)             | The past tense of 'tell' is 'told'. It does not take -ed.                                    |
+| Mix-up if a: IRREGULAR_PAST_MIXED | Adds -ed to a verb that has an irregular past form (for example 'telled' instead of 'told'). |
+| Mix-up if b: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+| Mix-up if d: TENSE_MIXED          | Uses the wrong tense for the time the sentence talks about.                                  |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T1-04-03-Q8: True or false
+
+|                                       | English                                                                                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                              | True or false: 'Begin' and 'finish' are synonyms.                                                                                  |
+| Answer                                | False                                                                                                                              |
+| Hint                                  | Synonyms are words with the same meaning.                                                                                          |
+| Why (after answering)                 | False. 'Begin' and 'finish' have opposite meanings, so they are antonyms. A synonym of 'begin' is 'start'.                         |
+| Mix-up if true: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
 
 ## ENGHL-G5-T1-04-04
 
@@ -641,6 +1512,86 @@ The gap is shown as `___`.
 | Hint                  | Think about time.                                |
 | Why (after answering) | The opposite of early is late.                   |
 
+### ENGHL-G5-T1-04-04-Q4: Choose one
+
+|                                   | English                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| Question                          | Which word is a determiner? 'Those shoes belong to my brother.'                         |
+| Option a                          | shoes                                                                                   |
+| Option b                          | belong                                                                                  |
+| Option c                          | to                                                                                      |
+| Option d ✔                        | Those                                                                                   |
+| Answer                            | Those                                                                                   |
+| Hint                              | A determiner comes before a noun and tells us which one.                                |
+| Why (after answering)             | 'Those' comes before the noun 'shoes' and tells us which shoes, so it is a determiner.  |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+
+### ENGHL-G5-T1-04-04-Q5: Choose one
+
+|                                  | English                                                                                      |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| Question                         | Which sentence needs a question mark at the end?                                             |
+| Option a ✔                       | Where did Mandla put the keys                                                                |
+| Option b                         | Put the keys on the table                                                                    |
+| Option c                         | Mandla put the keys on the table                                                             |
+| Option d                         | What a shiny set of keys                                                                     |
+| Answer                           | Where did Mandla put the keys                                                                |
+| Hint                             | A question asks something and expects an answer.                                             |
+| Why (after answering)            | 'Where did Mandla put the keys' asks for information, so it ends with a question mark.       |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex). |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex). |
+| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex). |
+
+### ENGHL-G5-T1-04-04-Q6: Word bank
+
+|                                | English                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| Question                       | The children walked ___ the bridge to get to the other side of the river. |
+| Option a                       | under                                                                     |
+| Option b ✔                     | across                                                                    |
+| Option c                       | into                                                                      |
+| Option d                       | behind                                                                    |
+| Answer                         | across                                                                    |
+| Hint                           | Picture the path the children take over the water.                        |
+| Why (after answering)          | To get from one side to the other, you walk across the bridge.            |
+| Mix-up if a: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.         |
+| Mix-up if c: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.         |
+| Mix-up if d: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.         |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T1-04-04-Q7: Choose one
+
+|                                    | English                                                                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                           | What is the antonym of 'shallow' in: 'The children swam in the shallow end of the pool'?                                           |
+| Option a                           | low                                                                                                                                |
+| Option b                           | wet                                                                                                                                |
+| Option c ✔                         | deep                                                                                                                               |
+| Option d                           | narrow                                                                                                                             |
+| Answer                             | deep                                                                                                                               |
+| Hint                               | Shallow water does not go far down. What is the opposite?                                                                          |
+| Why (after answering)              | Shallow water is not far to the bottom. The opposite is deep.                                                                      |
+| Mix-up if a: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if b: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if d: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+
+### ENGHL-G5-T1-04-04-Q8: Put in order
+
+|                       | English                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Question              | Put the words in order to make a sentence.                                                       |
+| Option a (place 4)    | goats                                                                                            |
+| Option b (place 2)    | milks                                                                                            |
+| Option c (place 5)    | daily.                                                                                           |
+| Option d (place 1)    | Grandpa                                                                                          |
+| Option e (place 3)    | the                                                                                              |
+| Answer                | Grandpa → milks → the → goats → daily.                                                           |
+| Hint                  | Start with who does the action. The full stop shows the last word.                               |
+| Why (after answering) | Who (Grandpa) + action (milks) + what (the goats) + when (daily): Grandpa milks the goats daily. |
+
 ## ENGHL-G5-T1-04-05
 
 ### ENGHL-G5-T1-04-05-Q1: Match
@@ -683,6 +1634,85 @@ The gap is shown as `___`.
 | Answer                | When the bell rang, we went home.                                                             |
 | Hint                  | One part starts with 'when' and cannot stand alone.                                           |
 | Why (after answering) | 'When the bell rang' cannot stand alone; joined to a main clause it makes a complex sentence. |
+
+### ENGHL-G5-T1-04-05-Q4: Choose one
+
+|                                | English                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| Question                       | In 'The water was extremely cold', what kind of adverb is 'extremely'?                     |
+| Option a                       | manner (how)                                                                               |
+| Option b                       | time (when)                                                                                |
+| Option c                       | place (where)                                                                              |
+| Option d ✔                     | degree (how much)                                                                          |
+| Answer                         | degree (how much)                                                                          |
+| Hint                           | Ask: how cold was the water?                                                               |
+| Why (after answering)          | 'Extremely' tells us how much: how cold the water was. That is an adverb of degree.        |
+| Mix-up if a: ADVERB_KIND_MIXED | Mixes up kinds of adverbs: manner (how), time (when), place (where) and degree (how much). |
+| Mix-up if b: ADVERB_KIND_MIXED | Mixes up kinds of adverbs: manner (how), time (when), place (where) and degree (how much). |
+| Mix-up if c: ADVERB_KIND_MIXED | Mixes up kinds of adverbs: manner (how), time (when), place (where) and degree (how much). |
+
+### ENGHL-G5-T1-04-05-Q5: Match
+
+|                       | English                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each abbreviation to its kind.                                                                                                                                                                |
+| Option a              | PIN (personal identification number)                                                                                                                                                                |
+| Option b              | ATM (automated teller machine)                                                                                                                                                                      |
+| Option c              | info (information)                                                                                                                                                                                  |
+| Partner 1             | initialism: each letter is said                                                                                                                                                                     |
+| Partner 2             | truncation: the end of the word is cut off                                                                                                                                                          |
+| Partner 3             | acronym: said as one word                                                                                                                                                                           |
+| Answer                | PIN (personal identification number) – acronym: said as one word; ATM (automated teller machine) – initialism: each letter is said; info (information) – truncation: the end of the word is cut off |
+| Hint                  | Say each one aloud. Is it said as a word, letter by letter, or is it part of a word?                                                                                                                |
+| Why (after answering) | We say PIN as one word (acronym), A-T-M letter by letter (initialism), and 'info' is 'information' with the end cut off (truncation).                                                               |
+
+### ENGHL-G5-T1-04-05-Q6: Choose one
+
+|                                | English                                                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Which sentence ends with the punctuation mark that fits it?                                                                     |
+| Option a ✔                     | What a beautiful sunset!                                                                                                        |
+| Option b                       | What a beautiful sunset?                                                                                                        |
+| Option c                       | Is the sun setting!                                                                                                             |
+| Option d                       | The sun is setting?                                                                                                             |
+| Answer                         | What a beautiful sunset!                                                                                                        |
+| Hint                           | Is the sentence asking, telling, or showing strong feeling?                                                                     |
+| Why (after answering)          | 'What a beautiful sunset' shows strong feeling, so it ends with an exclamation mark. A question would end with a question mark. |
+| Mix-up if b: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                 |
+| Mix-up if c: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                 |
+| Mix-up if d: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                 |
+
+### ENGHL-G5-T1-04-05-Q7: Choose one
+
+|                                  | English                                                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | Join the two simple sentences into one complex sentence: 'It was raining. We stayed inside.'                                      |
+| Option a                         | It was raining we stayed inside.                                                                                                  |
+| Option b ✔                       | Because it was raining, we stayed inside.                                                                                         |
+| Option c                         | It was raining, and so we all stayed inside.                                                                                      |
+| Option d                         | Raining, inside, we stayed.                                                                                                       |
+| Answer                           | Because it was raining, we stayed inside.                                                                                         |
+| Hint                             | A complex sentence joins a main idea and a part that cannot stand alone, using a word like 'because' or 'when'.                   |
+| Why (after answering)            | 'Because it was raining' cannot stand alone; it is joined to the main sentence 'we stayed inside'. That makes a complex sentence. |
+| Mix-up if a: PUNCTUATION_MIXED   | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                   |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).                                      |
+| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).                                      |
+
+### ENGHL-G5-T1-04-05-Q8: Choose one
+
+|                                   | English                                                                                                     |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | Which word is an adjective? 'The tired runner sat down slowly.'                                             |
+| Option a                          | runner                                                                                                      |
+| Option b                          | sat                                                                                                         |
+| Option c ✔                        | tired                                                                                                       |
+| Option d                          | slowly                                                                                                      |
+| Answer                            | tired                                                                                                       |
+| Hint                              | An adjective describes a noun.                                                                              |
+| Why (after answering)             | 'Tired' describes the noun 'runner', so it is an adjective. 'Slowly' is an adverb: it describes how he sat. |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                     |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                     |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                     |
 
 ## ENGHL-G5-T2-02-01
 
@@ -728,6 +1758,85 @@ The gap is shown as `___`.
 | Hint                  | Look at words like 'cheerful' and 'bounce'.                                         |
 | Why (after answering) | Lively words like 'cheerful', 'bounce' and 'sways' show an excited, lively feeling. |
 
+### ENGHL-G5-T2-02-01-Q4: Choose one
+
+|                          | English                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| Passage                  | t2-tin-roof                                                   |
+| Question                 | Which word in the poem rhymes with 'tin'?                     |
+| Option a                 | drummer                                                       |
+| Option b                 | rattle                                                        |
+| Option c                 | rain                                                          |
+| Option d ✔               | din                                                           |
+| Answer                   | din                                                           |
+| Hint                     | Rhyming words end with the same sound.                        |
+| Why (after answering)    | 'Tin' and 'din' both end with the sound 'in', so they rhyme.  |
+| Mix-up if a: RHYME_MIXED | Picks words or lines that do not share the same ending sound. |
+| Mix-up if b: RHYME_MIXED | Picks words or lines that do not share the same ending sound. |
+| Mix-up if c: RHYME_MIXED | Picks words or lines that do not share the same ending sound. |
+
+### ENGHL-G5-T2-02-01-Q5: Choose one
+
+|                                  | English                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage                          | t2-tin-roof                                                                                               |
+| Question                         | 'Every drop a tiny drummer.' What does this line help you imagine?                                        |
+| Option a ✔                       | raindrops tapping on the roof with a beat                                                                 |
+| Option b                         | a real band marching through the rain                                                                     |
+| Option c                         | tiny drops falling silently, making no sound at all                                                       |
+| Option d                         | people dancing together in the yard                                                                       |
+| Answer                           | raindrops tapping on the roof with a beat                                                                 |
+| Hint                             | The poet says the drops ARE drummers. What do drummers do?                                                |
+| Why (after answering)            | Drummers beat out a rhythm. The line makes us imagine each raindrop hitting the tin roof like a drumbeat. |
+| Mix-up if b: LITERAL_READING     | Reads a figure of speech or idiom word for word instead of for its meaning.                               |
+| Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                               |
+| Mix-up if d: LITERAL_READING     | Reads a figure of speech or idiom word for word instead of for its meaning.                               |
+
+### ENGHL-G5-T2-02-01-Q6: Choose one
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t2-tin-roof                                                                                                  |
+| Question                     | Why do Gogo's tomatoes 'lift their heads'?                                                                   |
+| Option a                     | Someone picks the tomatoes up off the ground and carries them.                                               |
+| Option b ✔                   | The rain gives them water, so they stand up straighter.                                                      |
+| Option c                     | They want to see the frogs waking up.                                                                        |
+| Option d                     | The strong wind blows the plants over.                                                                       |
+| Answer                       | The rain gives them water, so they stand up straighter.                                                      |
+| Hint                         | What has just happened in the first verse?                                                                   |
+| Why (after answering)        | Plants that were dry hang down. After the rain they get water and stand up again, as if lifting their heads. |
+| Mix-up if a: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                                  |
+| Mix-up if c: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                                  |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                 |
+
+### ENGHL-G5-T2-02-01-Q7: True or false
+
+|                                 | English                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage                         | t2-tin-roof                                                                                                |
+| Question                        | True or false: The mood of this poem is gloomy and sad.                                                    |
+| Answer                          | False                                                                                                      |
+| Hint                            | Read how the poet describes the rain, the yard and the frogs.                                              |
+| Why (after answering)           | False. The rain is 'cheerful', the yard turns green and the frogs sing a thank-you. The mood is happy.     |
+| Mix-up if true: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support. |
+
+### ENGHL-G5-T2-02-01-Q8: Choose one
+
+|                              | English                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t2-tin-roof                                                                                                        |
+| Question                     | The poem has a steady beat: 'TAP and RAT-tle, TAP and RAT-tle'. What effect does this rhythm have on the listener? |
+| Option a                     | It shows that the rain has stopped.                                                                                |
+| Option b                     | It makes the poem sound like a shopping list.                                                                      |
+| Option c ✔                   | It sounds like rain falling again and again.                                                                       |
+| Option d                     | It makes the listener feel sad and lonely.                                                                         |
+| Answer                       | It sounds like rain falling again and again.                                                                       |
+| Hint                         | Say the line aloud and listen to the beat.                                                                         |
+| Why (after answering)        | The repeated, even beat copies the sound of raindrops hitting the roof over and over.                              |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                       |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                       |
+| Mix-up if d: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support.         |
+
 ## ENGHL-G5-T2-02-02
 
 ### ENGHL-G5-T2-02-02-Q1: Choose one
@@ -768,6 +1877,83 @@ The gap is shown as `___`.
 | Answer                | True                                                                 |
 | Hint                  | Compare 14 °C and 16 °C with 32 °C and 31 °C.                        |
 | Why (after answering) | True. The south is 14 °C and 16 °C; the north is 32 °C and 31 °C.    |
+
+### ENGHL-G5-T2-02-02-Q4: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t2-weather-map                                                                           |
+| Question                   | Which city will be the hottest on Tuesday?                                               |
+| Option a                   | Durban                                                                                   |
+| Option b                   | Johannesburg                                                                             |
+| Option c                   | Cape Town                                                                                |
+| Option d ✔                 | Upington                                                                                 |
+| Answer                     | Upington                                                                                 |
+| Hint                       | Scan the temperature column for the biggest number.                                      |
+| Why (after answering)      | Upington has 35 °C, the highest temperature on the map.                                  |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if c: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T2-02-02-Q5: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t2-weather-map                                                                           |
+| Question                   | Use the map key. What weather is expected in Johannesburg?                               |
+| Option a ✔                 | thunderstorms                                                                            |
+| Option b                   | strong wind                                                                              |
+| Option c                   | clear and sunny                                                                          |
+| Option d                   | partly cloudy                                                                            |
+| Answer                     | thunderstorms                                                                            |
+| Hint                       | Find Johannesburg's symbol first, then look it up in the key.                            |
+| Why (after answering)      | Johannesburg has a lightning bolt. The key says a lightning bolt means thunderstorms.    |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if c: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if d: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T2-02-02-Q6: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t2-weather-map                                                                           |
+| Question                   | How will the weather in Cape Town be different from Upington?                            |
+| Option a                   | Cape Town will be hotter and sunnier than Upington.                                      |
+| Option b ✔                 | Cape Town will be cooler and rainy; Upington hot and sunny.                              |
+| Option c                   | Both cities will have thunderstorms, strong wind and heavy rain.                         |
+| Option d                   | Upington will be rainy and Cape Town will be sunny.                                      |
+| Answer                     | Cape Town will be cooler and rainy; Upington hot and sunny.                              |
+| Hint                       | Compare both the symbol and the temperature for the two cities.                          |
+| Why (after answering)      | Cape Town has a rain cloud and 17 °C. Upington has a sun and 35 °C.                      |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if c: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if d: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T2-02-02-Q7: Choose all that apply
+
+|                       | English                                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-weather-map                                                                                                               |
+| Question              | Choose ALL the cities that will be warmer than 20 °C.                                                                        |
+| Option a              | Cape Town                                                                                                                    |
+| Option b ✔            | Durban                                                                                                                       |
+| Option c ✔            | Johannesburg                                                                                                                 |
+| Option d              | Gqeberha                                                                                                                     |
+| Option e ✔            | Upington                                                                                                                     |
+| Answer                | Durban, Johannesburg, Upington                                                                                               |
+| Hint                  | Check each city's number against 20.                                                                                         |
+| Why (after answering) | Durban (27 °C), Johannesburg (24 °C) and Upington (35 °C) are above 20 °C. Cape Town (17 °C) and Gqeberha (19 °C) are below. |
+
+### ENGHL-G5-T2-02-02-Q8: True or false
+
+|                               | English                                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Passage                       | t2-weather                                                                                            |
+| Question                      | True or false: In 'Weather this weekend', the north will have more storms on Sunday than on Saturday. |
+| Answer                        | False                                                                                                 |
+| Hint                          | Find what the report says about the north on Sunday.                                                  |
+| Why (after answering)         | False. On Sunday the north will be 'still hot, fewer storms'.                                         |
+| Mix-up if true: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                             |
 
 ## ENGHL-G5-T2-02-03
 
@@ -816,6 +2002,91 @@ The gap is shown as `___`.
 | Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning. |
 | Mix-up if d: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning. |
 
+### ENGHL-G5-T2-02-03-Q4: Choose one
+
+|                              | English                                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| Passage                      | t2-lunchbox                                                                                        |
+| Question                     | What does the stage direction 'Rain drums against the windows' tell us about the setting?          |
+| Option a                     | Someone is playing drums in the class.                                                             |
+| Option b                     | The classroom windows are broken.                                                                  |
+| Option c ✔                   | It is raining outside during break.                                                                |
+| Option d                     | It is a hot, dry and sunny day.                                                                    |
+| Answer                       | It is raining outside during break.                                                                |
+| Hint                         | Stage directions tell the actors and readers where and when the scene happens.                     |
+| Why (after answering)        | The rain beating on the windows like a drum tells us it is a rainy day, and the scene is at break. |
+| Mix-up if a: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                        |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                       |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                       |
+
+### ENGHL-G5-T2-02-03-Q5: Choose one
+
+|                                  | English                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Passage                          | t2-lunchbox                                                                                                        |
+| Question                         | Zinhle speaks 'frantically'. How is she searching?                                                                 |
+| Option a                         | slowly and calmly                                                                                                  |
+| Option b                         | while she laughs loudly at Ruan's joke                                                                             |
+| Option c                         | with her eyes closed                                                                                               |
+| Option d ✔                       | in a hurried and worried way                                                                                       |
+| Answer                           | in a hurried and worried way                                                                                       |
+| Hint                             | Read what she says straight after. How would someone sound?                                                        |
+| Why (after answering)            | She says her lunchbox 'has vanished!' and searches under every desk. 'Frantically' means in a rushed, worried way. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                        |
+| Mix-up if b: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                                       |
+| Mix-up if c: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                                       |
+
+### ENGHL-G5-T2-02-03-Q6: Choose one
+
+|                          | English                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-lunchbox                                                                                                 |
+| Question                 | Why was the lunchbox empty?                                                                                 |
+| Option a ✔               | The puppy ate the food.                                                                                     |
+| Option b                 | Ruan ate the sandwich.                                                                                      |
+| Option c                 | Zinhle forgot to pack it.                                                                                   |
+| Option d                 | The rain washed it out.                                                                                     |
+| Answer                   | The puppy ate the food.                                                                                     |
+| Hint                     | Look for clues in the stage directions and in what the characters say.                                      |
+| Why (after answering)    | There are muddy paw prints, and the chewed lunchbox was found next to the puppy. So the puppy ate the food. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                |
+
+### ENGHL-G5-T2-02-03-Q7: Best explanation
+
+|                              | English                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t2-lunchbox                                                                                                      |
+| Question                     | Why does Mr Dube try not to smile?                                                                               |
+| Option a                     | Because he is cross with Ruan for taking Zinhle's lunchbox away                                                  |
+| Option b ✔                   | Because he finds the puppy's trick funny, but Zinhle is upset                                                    |
+| Option c                     | Because he ate the cheese sandwich himself                                                                       |
+| Option d                     | Because he has a sore tooth and cannot smile                                                                     |
+| Answer                       | Because he finds the puppy's trick funny, but Zinhle is upset                                                    |
+| Hint                         | Think about how a teacher might feel, and how Zinhle feels.                                                      |
+| Why (after answering)        | A puppy stealing lunch is funny, but Zinhle has lost her food. Mr Dube hides his smile so he does not upset her. |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                     |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                     |
+| Mix-up if d: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                                      |
+
+### ENGHL-G5-T2-02-03-Q8: Choose one
+
+|                              | English                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage                      | t2-lunchbox                                                                                                |
+| Question                     | What do Ruan's words and actions show about his character?                                                 |
+| Option a                     | He is selfish with his food.                                                                               |
+| Option b                     | He is afraid of the puppy.                                                                                 |
+| Option c ✔                   | He is kind and willing to share.                                                                           |
+| Option d                     | He is rude and unkind to the teacher.                                                                      |
+| Answer                       | He is kind and willing to share.                                                                           |
+| Hint                         | Read Ruan's last line and stage direction.                                                                 |
+| Why (after answering)        | Ruan opens his own lunchbox and says, 'We can share mine.' This shows he is kind.                          |
+| Mix-up if a: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support. |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
+
 ## ENGHL-G5-T2-02-04
 
 ### ENGHL-G5-T2-02-04-Q1: Choose one
@@ -863,6 +2134,85 @@ The gap is shown as `___`.
 | Hint                  | Subtract: 18 - 12.                               |
 | Why (after answering) | 18 come by taxi and 12 by car: 18 - 12 = 6.      |
 
+### ENGHL-G5-T2-02-04-Q4: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t2-litter                                                                                |
+| Question                   | Which kind of litter was found the least?                                                |
+| Option a                   | plastic bottles                                                                          |
+| Option b                   | cans                                                                                     |
+| Option c                   | sweet wrappers                                                                           |
+| Option d ✔                 | paper                                                                                    |
+| Answer                     | paper                                                                                    |
+| Hint                       | Look for the smallest number on the bar graph.                                           |
+| Why (after answering)      | Paper has the smallest number, 10, so it was found the least.                            |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if c: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T2-02-04-Q5: Choose one
+
+|                          | English                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Passage                  | t2-litter                                                                                              |
+| Question                 | Why do the learners think there were so many plastic bottles?                                          |
+| Option a ✔               | The tuck shop sells most drinks in plastic bottles.                                                    |
+| Option b                 | Plastic bottles are heavier than paper.                                                                |
+| Option c                 | The wind blows bottles in from the busy street outside.                                                |
+| Option d                 | The learners collected bottles on purpose.                                                             |
+| Answer                   | The tuck shop sells most drinks in plastic bottles.                                                    |
+| Hint                     | Find the sentence that starts 'The learners think...'.                                                 |
+| Why (after answering)    | The report says the learners think this is because the tuck shop sells most drinks in plastic bottles. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                           |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                           |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                           |
+
+### ENGHL-G5-T2-02-04-Q6: Choose one
+
+|                                   | English                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage                           | t2-litter                                                                                            |
+| Question                          | What is the central idea of this report?                                                             |
+| Option a                          | Paper is the easiest kind of litter to pick up.                                                      |
+| Option b ✔                        | Plastic bottles were the biggest litter problem at school.                                           |
+| Option c                          | The tuck shop sells sweets and cold drinks during every break.                                       |
+| Option d                          | Cans can be taken to a recycling centre.                                                             |
+| Answer                            | Plastic bottles were the biggest litter problem at school.                                           |
+| Hint                              | What do the graph and the writing mostly tell you?                                                   |
+| Why (after answering)             | The graph shows plastic bottles were the most, and the writing says plastic was the biggest problem. |
+| Mix-up if a: NOT_IN_TEXT          | Chooses an answer that sounds likely but that the text does not say or show.                         |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                               |
+| Mix-up if d: NOT_IN_TEXT          | Chooses an answer that sounds likely but that the text does not say or show.                         |
+
+### ENGHL-G5-T2-02-04-Q7: Choose one
+
+|                                 | English                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t2-litter                                                                                                     |
+| Question                        | Suppose the recycling bin works well. What would you expect on the next Clean-Up Day?                         |
+| Option a                        | more plastic bottles lying around                                                                             |
+| Option b                        | no litter of any kind at the school                                                                           |
+| Option c ✔                      | fewer plastic bottles lying around                                                                            |
+| Option d                        | more paper than plastic bottles                                                                               |
+| Answer                          | fewer plastic bottles lying around                                                                            |
+| Hint                            | What is the bin for? What should happen to the bottles?                                                       |
+| Why (after answering)           | If learners put bottles in the bin, fewer bottles would be thrown on the ground, so fewer would be picked up. |
+| Mix-up if a: CAUSE_EFFECT_MIXED | Swaps the cause (why something happened) and the effect (what happened because of it).                        |
+| Mix-up if b: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                  |
+| Mix-up if d: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                  |
+
+### ENGHL-G5-T2-02-04-Q8: True or false
+
+|                                | English                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Passage                        | t2-litter                                                                                |
+| Question                       | True or false: The graph shows that twice as many sweet wrappers as cans were collected. |
+| Answer                         | True                                                                                     |
+| Hint                           | Compare the numbers for sweet wrappers and cans.                                         |
+| Why (after answering)          | True. There were 40 sweet wrappers and 20 cans. 40 is twice 20.                          |
+| Mix-up if false: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
 ## ENGHL-G5-T2-04-01
 
 ### ENGHL-G5-T2-04-01-Q1: Word bank
@@ -908,6 +2258,84 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G5-T2-04-01-Q4: Word bank
+
+|                                    | English                                                                                                         |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                           | A ___ of bees flew out of the hive.                                                                             |
+| Option a                           | herd                                                                                                            |
+| Option b                           | pack                                                                                                            |
+| Option c                           | bunch                                                                                                           |
+| Option d ✔                         | swarm                                                                                                           |
+| Answer                             | swarm                                                                                                           |
+| Hint                               | Which group word is used for flying insects?                                                                    |
+| Why (after answering)              | A group of bees is a swarm. A herd is for cattle, a pack for wolves or dogs, and a bunch for flowers or grapes. |
+| Mix-up if a: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.                |
+| Mix-up if b: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.                |
+| Mix-up if c: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.                |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-01-Q5: Choose one
+
+|                                   | English                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                          | Which word is an abstract noun (something you cannot see or touch)?                                                |
+| Option a ✔                        | kindness                                                                                                           |
+| Option b                          | blanket                                                                                                            |
+| Option c                          | teacher                                                                                                            |
+| Option d                          | kind                                                                                                               |
+| Answer                            | kindness                                                                                                           |
+| Hint                              | An abstract noun names an idea or a feeling.                                                                       |
+| Why (after answering)             | 'Kindness' is an idea, not a thing you can touch. 'Kind' is an adjective, and a blanket and a teacher can be seen. |
+| Mix-up if b: NOUN_KIND_MIXED      | Mixes up kinds of nouns (common, proper, collective and abstract).                                                 |
+| Mix-up if c: NOUN_KIND_MIXED      | Mixes up kinds of nouns (common, proper, collective and abstract).                                                 |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                            |
+
+### ENGHL-G5-T2-04-01-Q6: Choose one
+
+|                                     | English                                                                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | Which sound device is used in 'Sam sold seven silver spoons'?                                                                       |
+| Option a                            | rhyme                                                                                                                               |
+| Option b ✔                          | alliteration                                                                                                                        |
+| Option c                            | assonance                                                                                                                           |
+| Option d                            | simile                                                                                                                              |
+| Answer                              | alliteration                                                                                                                        |
+| Hint                                | Listen to the first sound of each word.                                                                                             |
+| Why (after answering)               | Every word starts with the same 's' sound. That is alliteration.                                                                    |
+| Mix-up if a: SOUND_DEVICE_MIXED     | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
+| Mix-up if c: SOUND_DEVICE_MIXED     | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
+| Mix-up if d: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                                       |
+
+### ENGHL-G5-T2-04-01-Q7: Word bank
+
+|                                     | English                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                            | At the moment, Mrs Naidoo ___ the class register.                                                            |
+| Option a                            | marked                                                                                                       |
+| Option b                            | is mark                                                                                                      |
+| Option c ✔                          | is marking                                                                                                   |
+| Option d                            | are marking                                                                                                  |
+| Answer                              | is marking                                                                                                   |
+| Hint                                | 'At the moment' means it is happening now.                                                                   |
+| Why (after answering)               | The present continuous tense is am/is/are + an -ing verb. Mrs Naidoo is one person, so: is marking.          |
+| Mix-up if a: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if b: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+| Mix-up if d: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-01-Q8: True or false
+
+|                                       | English                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                              | True or false: 'The classroom was a zoo' is a simile.                                         |
+| Answer                                | False                                                                                         |
+| Hint                                  | Look for 'like' or 'as'.                                                                      |
+| Why (after answering)                 | False. It says the classroom WAS a zoo, without 'like' or 'as', so it is a metaphor.          |
+| Mix-up if true: SIMILE_METAPHOR_MIXED | Mixes up a simile (compares using 'like' or 'as') and a metaphor (says one thing IS another). |
+
 ## ENGHL-G5-T2-04-02
 
 ### ENGHL-G5-T2-04-02-Q1: Choose one
@@ -931,7 +2359,7 @@ The gap is shown as `___`.
 | Option a ✔                   | hear                                                                                    |
 | Option b                     | here                                                                                    |
 | Answer                       | hear                                                                                    |
-| Hint                         | Which word is about your ears?                                                          |
+| Hint                         | The two words sound the same. Think about what each one means.                          |
 | Why (after answering)        | 'Hear' is what your ears do. 'Here' means this place. They are homophones.              |
 | Mix-up if b: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things. |
 
@@ -950,6 +2378,88 @@ The gap is shown as `___`.
 | Why (after answering)             | A homonym is spelt and said the same but has different meanings: an animal and a piece of sports equipment. |
 | Mix-up if b: HOMOPHONE_MIXED      | Mixes up words that sound the same but are spelt differently and mean different things.                     |
 | Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                     |
+
+### ENGHL-G5-T2-04-02-Q4: Choose one
+
+|                               | English                                                                                                                     |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | In which sentence does 'light' mean 'not heavy'?                                                                            |
+| Option a                      | Please switch on the light in the passage.                                                                                  |
+| Option b                      | We will light the candles on the cake.                                                                                      |
+| Option c                      | She wore a light blue dress to her cousin's birthday party.                                                                 |
+| Option d ✔                    | This bag is so light that I can lift it with one finger.                                                                    |
+| Answer                        | This bag is so light that I can lift it with one finger.                                                                    |
+| Hint                          | Use the other words in each sentence to work out the meaning.                                                               |
+| Why (after answering)         | Lifting with one finger tells you the bag weighs very little. In the others 'light' means a lamp, to set fire to, and pale. |
+| Mix-up if a: WORD_SENSE_MIXED | Picks a different meaning of a word that has more than one meaning; the sentence shows which meaning is used.               |
+| Mix-up if b: WORD_SENSE_MIXED | Picks a different meaning of a word that has more than one meaning; the sentence shows which meaning is used.               |
+| Mix-up if c: WORD_SENSE_MIXED | Picks a different meaning of a word that has more than one meaning; the sentence shows which meaning is used.               |
+
+### ENGHL-G5-T2-04-02-Q5: Word bank
+
+|                              | English                                                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                     | The strong wind ___ the leaves off the tree.                                                              |
+| Option a ✔                   | blew                                                                                                      |
+| Option b                     | blue                                                                                                      |
+| Option c                     | blow                                                                                                      |
+| Answer                       | blew                                                                                                      |
+| Hint                         | Read the whole sentence. What did the wind do to the leaves?                                              |
+| Why (after answering)        | 'Blew' is the past tense of 'blow'. 'Blue' is a colour; it sounds the same but means something different. |
+| Mix-up if b: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                   |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                               |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-02-Q6: Word bank
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | I wanted to play outside, ___ the rain kept me indoors.                                                                        |
+| Option a                       | so                                                                                                                             |
+| Option b ✔                     | but                                                                                                                            |
+| Option c                       | because                                                                                                                        |
+| Option d                       | or                                                                                                                             |
+| Answer                         | but                                                                                                                            |
+| Hint                           | The two ideas do not go well together. Which joining word shows that?                                                          |
+| Why (after answering)          | 'But' joins two ideas that contrast: wanting to play outside, and the rain keeping me in.                                      |
+| Mix-up if a: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+| Mix-up if c: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+| Mix-up if d: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-02-Q7: Choose one
+
+|                          | English                                                                   |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Question                 | Which sentence is in the future tense?                                    |
+| Option a                 | We visited the museum on Saturday.                                        |
+| Option b                 | We are at the museum right now.                                           |
+| Option c ✔               | We will visit the museum on Saturday.                                     |
+| Option d                 | We visit the museum every single Saturday.                                |
+| Answer                   | We will visit the museum on Saturday.                                     |
+| Hint                     | Which sentence talks about something that has not happened yet?           |
+| Why (after answering)    | 'Will visit' shows the visit is still to come, so it is the future tense. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.               |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.               |
+| Mix-up if d: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.               |
+
+### ENGHL-G5-T2-04-02-Q8: Choose one
+
+|                                    | English                                                                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                           | Which word is a synonym of 'brave'?                                                                                                |
+| Option a                           | scared                                                                                                                             |
+| Option b                           | careless                                                                                                                           |
+| Option c                           | shy                                                                                                                                |
+| Option d ✔                         | courageous                                                                                                                         |
+| Answer                             | courageous                                                                                                                         |
+| Hint                               | A synonym means the same, or nearly the same.                                                                                      |
+| Why (after answering)              | 'Courageous' means brave. 'Scared' is the opposite, and 'shy' and 'careless' mean something else.                                  |
+| Mix-up if a: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if b: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if c: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
 
 ## ENGHL-G5-T2-04-03
 
@@ -991,6 +2501,87 @@ The gap is shown as `___`.
 | Answer                | The sun set; the stars came out.                                                         |
 | Hint                  | A semi-colon joins two complete sentences.                                               |
 | Why (after answering) | Both 'The sun set' and 'the stars came out' are complete, so a semi-colon can join them. |
+
+### ENGHL-G5-T2-04-03-Q4: Choose one
+
+|                              | English                                                                                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Which sentence uses a gerund (an -ing word used as a noun)?                                                                                        |
+| Option a ✔                   | Reading helps us learn new words.                                                                                                                  |
+| Option b                     | She is reading a comic.                                                                                                                            |
+| Option c                     | We read every night.                                                                                                                               |
+| Option d                     | The boy was singing loudly in the hall.                                                                                                            |
+| Answer                       | Reading helps us learn new words.                                                                                                                  |
+| Hint                         | A gerund can be the subject of a sentence, like a noun.                                                                                            |
+| Why (after answering)        | In 'Reading helps us', 'reading' is the thing that helps: it works as a noun. In 'is reading' and 'was singing' the -ing word is part of the verb. |
+| Mix-up if b: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.                                       |
+| Mix-up if c: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.                                       |
+| Mix-up if d: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form.                                       |
+
+### ENGHL-G5-T2-04-03-Q5: Match
+
+|                       | English                                                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Match each sentence to its type.                                                                                                         |
+| Option a              | Close the gate.                                                                                                                          |
+| Option b              | The gate is open.                                                                                                                        |
+| Option c              | Is the gate open?                                                                                                                        |
+| Partner 1             | statement                                                                                                                                |
+| Partner 2             | question                                                                                                                                 |
+| Partner 3             | command                                                                                                                                  |
+| Answer                | Close the gate. – command; The gate is open. – statement; Is the gate open? – question                                                   |
+| Hint                  | Does the sentence tell, ask or order?                                                                                                    |
+| Why (after answering) | 'Close the gate.' tells someone what to do (command). 'The gate is open.' tells a fact (statement). 'Is the gate open?' asks (question). |
+
+### ENGHL-G5-T2-04-03-Q6: Choose one
+
+|                                | English                                                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Question                       | Which sentence has the inverted commas in the correct place?                                   |
+| Option a                       | "Lwazi said, The bus is late."                                                                 |
+| Option b ✔                     | Lwazi said, "The bus is late."                                                                 |
+| Option c                       | Lwazi said, "The bus" is late.                                                                 |
+| Option d                       | Lwazi "said, The bus is late."                                                                 |
+| Answer                         | Lwazi said, "The bus is late."                                                                 |
+| Hint                           | Inverted commas go around only the words the person said.                                      |
+| Why (after answering)          | Lwazi's exact words are 'The bus is late.', so only those words go inside the inverted commas. |
+| Mix-up if a: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                |
+| Mix-up if c: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                |
+| Mix-up if d: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                |
+
+### ENGHL-G5-T2-04-03-Q7: Best explanation
+
+|                                     | English                                                                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | Why is 'a cold fire' an oxymoron?                                                                                                   |
+| Option a ✔                          | Because fire is hot, so 'cold' and 'fire' clash                                                                                     |
+| Option b                            | Because it gives the fire human feelings                                                                                            |
+| Option c                            | Because it compares a fire to ice using 'like'                                                                                      |
+| Option d                            | Because the two words rhyme with each other                                                                                         |
+| Answer                              | Because fire is hot, so 'cold' and 'fire' clash                                                                                     |
+| Hint                                | An oxymoron puts two words together that seem to say opposite things.                                                               |
+| Why (after answering)               | We expect fire to be hot. Putting 'cold' with 'fire' joins two opposite ideas, which makes an oxymoron.                             |
+| Mix-up if b: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                                       |
+| Mix-up if d: SOUND_DEVICE_MIXED     | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
+| Mix-up if c: FIGURE_OF_SPEECH_MIXED | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                                       |
+
+### ENGHL-G5-T2-04-03-Q8: Word bank
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | Thando loves ___ in the mud after the rain.                                                                  |
+| Option a                     | play                                                                                                         |
+| Option b                     | played                                                                                                       |
+| Option c                     | plays                                                                                                        |
+| Option d ✔                   | playing                                                                                                      |
+| Answer                       | playing                                                                                                      |
+| Hint                         | After 'loves', we need a word that names the activity.                                                       |
+| Why (after answering)        | 'Playing' is a gerund: it names the activity Thando loves, like a noun.                                      |
+| Mix-up if a: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+| Mix-up if b: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+| Mix-up if c: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G5-T2-04-04
 
@@ -1039,6 +2630,88 @@ The gap is shown as `___`.
 | Hint                  | Three dots.                                                                                   |
 | Why (after answering) | An ellipsis shows that words are left out or that the writer pauses, often to build suspense. |
 
+### ENGHL-G5-T2-04-04-Q4: Word bank
+
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | This time tomorrow, we ___ in the sea at Durban.                                                             |
+| Option a ✔                   | will be swimming                                                                                             |
+| Option b                     | were swimming                                                                                                |
+| Option c                     | swam                                                                                                         |
+| Option d                     | will swimming                                                                                                |
+| Answer                       | will be swimming                                                                                             |
+| Hint                         | The action will be going on at a time in the future.                                                         |
+| Why (after answering)        | The future continuous tense is 'will be' + an -ing verb: will be swimming.                                   |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if d: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-04-Q5: Choose one
+
+|                                   | English                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                          | Which sentence is in the passive voice?                                                                                  |
+| Option a                          | Our team won the match.                                                                                                  |
+| Option b ✔                        | The match was won by our team.                                                                                           |
+| Option c                          | Our team was winning the match.                                                                                          |
+| Option d                          | Our team will win the match.                                                                                             |
+| Answer                            | The match was won by our team.                                                                                           |
+| Hint                              | In the passive voice, the thing that the action is done to comes first.                                                  |
+| Why (after answering)             | In 'The match was won by our team', the match (what was won) comes first and the doer comes after 'by'. That is passive. |
+| Mix-up if a: ACTIVE_PASSIVE_MIXED | Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first).                          |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first).                          |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Mixes up active voice (the doer comes first) and passive voice (the thing done to comes first).                          |
+
+### ENGHL-G5-T2-04-04-Q6: Choose one
+
+|                                        | English                                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                               | Change to reported speech: Mpho asked Lindiwe, "Is Thabo coming to the party?"                                                              |
+| Option a                               | Mpho asked Lindiwe, is Thabo coming to the party.                                                                                           |
+| Option b                               | Mpho asked Lindiwe if Thabo was coming to the party?                                                                                        |
+| Option c ✔                             | Mpho asked Lindiwe if Thabo was coming to the party.                                                                                        |
+| Option d                               | Mpho asked Lindiwe was Thabo coming to the party.                                                                                           |
+| Answer                                 | Mpho asked Lindiwe if Thabo was coming to the party.                                                                                        |
+| Hint                                   | Reported speech tells what someone asked, without using their exact words.                                                                  |
+| Why (after answering)                  | The question becomes part of the sentence with 'if', 'is' becomes 'was', and it ends with a full stop because it only reports the question. |
+| Mix-up if a: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech.                                         |
+| Mix-up if b: PUNCTUATION_MIXED         | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                             |
+| Mix-up if d: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech.                                         |
+
+### ENGHL-G5-T2-04-04-Q7: Word bank
+
+|                                | English                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Question                       | Watch out, the pot is boiling over ___                                          |
+| Option a                       | ?                                                                               |
+| Option b                       | ,                                                                               |
+| Option c ✔                     | !                                                                               |
+| Answer                         | !                                                                               |
+| Hint                           | Is this a question, or a warning said with strong feeling?                      |
+| Why (after answering)          | A warning said with strong feeling ends with an exclamation mark.               |
+| Mix-up if a: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence. |
+| Mix-up if b: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-04-Q8: Choose one
+
+|                          | English                                                                                 |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| Question                 | Which sentence is in the past continuous tense?                                         |
+| Option a ✔               | The learners were singing when the bell rang.                                           |
+| Option b                 | The learners sang a song after the bell rang.                                           |
+| Option c                 | The learners will be singing at the concert.                                            |
+| Option d                 | The learners sing a song every morning.                                                 |
+| Answer                   | The learners were singing when the bell rang.                                           |
+| Hint                     | The past continuous shows an action that was going on in the past.                      |
+| Why (after answering)    | 'Were singing' is was/were + an -ing verb: the singing was going on when the bell rang. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
+| Mix-up if d: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
+
 ## ENGHL-G5-T3-02-01
 
 ### ENGHL-G5-T3-02-01-Q1: Choose one
@@ -1084,6 +2757,85 @@ The gap is shown as `___`.
 | Hint                  | Read the first sentence.                                |
 | Why (after answering) | The legend is set in a village beside a deep blue lake. |
 
+### ENGHL-G5-T3-02-01-Q4: Choose one
+
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t3-sunbird                                                                                                                |
+| Question                        | Before reading: the title starts with 'Why the Sunbird...'. What will the story most likely do?                           |
+| Option a                        | give the steps for feeding garden birds                                                                                   |
+| Option b ✔                      | explain how something in nature came to be                                                                                |
+| Option c                        | report today's news about birds in the veld                                                                               |
+| Option d                        | list facts about the eggs that birds lay                                                                                  |
+| Answer                          | explain how something in nature came to be                                                                                |
+| Hint                            | Many myths and folktales have titles that ask 'why' or 'how'.                                                             |
+| Why (after answering)           | A title like 'Why the Sunbird Has Bright Feathers' tells us the story will explain how something in nature came to be.    |
+| Mix-up if a: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if c: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if d: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                 |
+
+### ENGHL-G5-T3-02-01-Q5: Best explanation
+
+|                            | English                                                                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Passage                    | t3-sunbird                                                                                                           |
+| Question                   | Why does the sunbird keep carrying dew, even when Hornbill laughs at her?                                            |
+| Option a                   | Because she wants to take Hornbill's colours                                                                         |
+| Option b                   | Because she is the biggest bird in the veld                                                                          |
+| Option c                   | Because she knows the rain will surely come the very next day                                                        |
+| Option d ✔                 | Because she cares about the flowers and will not give up                                                             |
+| Answer                     | Because she cares about the flowers and will not give up                                                             |
+| Hint                       | Think about what she is trying to do for the flowers.                                                                |
+| Why (after answering)      | She carries dew 'to keep them alive' and works 'day after day' until her wings ache. She cares and does not give up. |
+| Mix-up if a: NOT_IN_TEXT   | Chooses an answer that sounds likely but that the text does not say or show.                                         |
+| Mix-up if b: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                                            |
+| Mix-up if c: NOT_IN_TEXT   | Chooses an answer that sounds likely but that the text does not say or show.                                         |
+
+### ENGHL-G5-T3-02-01-Q6: Choose one
+
+|                                  | English                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| Passage                          | t3-sunbird                                                                  |
+| Question                         | The flowers began to 'droop'. What does 'droop' mean here?                  |
+| Option a                         | grow taller and stronger in the hot summer sun                              |
+| Option b                         | change to a bright new colour                                               |
+| Option c                         | give off a sweet smell                                                      |
+| Option d ✔                       | hang down because they are thirsty and dry                                  |
+| Answer                           | hang down because they are thirsty and dry                                  |
+| Hint                             | No rain had fallen for months. What happens to plants without water?        |
+| Why (after answering)            | Without rain, flowers dry out and hang down. That is what 'droop' means.    |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in. |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in. |
+| Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in. |
+
+### ENGHL-G5-T3-02-01-Q7: Choose one
+
+|                                   | English                                                                                                   |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage                           | t3-sunbird                                                                                                |
+| Question                          | What is the theme (message) of this myth?                                                                 |
+| Option a ✔                        | Small efforts that do not stop can make a big difference.                                                 |
+| Option b                          | Bigger birds know more than small birds.                                                                  |
+| Option c                          | Flowers need dew more than they need rain to grow well in summer.                                         |
+| Option d                          | The aloe gives a red colour.                                                                              |
+| Answer                            | Small efforts that do not stop can make a big difference.                                                 |
+| Hint                              | Think about what the small bird does and how the story ends for her.                                      |
+| Why (after answering)             | The tiny sunbird keeps working even when others laugh, and she is rewarded. Small, steady efforts matter. |
+| Mix-up if b: LESSON_MISSED        | Does not see the lesson or message that the whole story teaches.                                          |
+| Mix-up if c: NOT_IN_TEXT          | Chooses an answer that sounds likely but that the text does not say or show.                              |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                    |
+
+### ENGHL-G5-T3-02-01-Q8: True or false
+
+|                                | English                                                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Passage                        | t3-legend                                                                                                        |
+| Question                       | True or false: In 'The Legend of the Lake Guardian', the water rose again after the people sang for many nights. |
+| Answer                         | True                                                                                                             |
+| Hint                           | Scan the last paragraph of the legend.                                                                           |
+| Why (after answering)          | True. The legend says the people sang for many nights, and slowly the water rose again.                          |
+| Mix-up if false: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                                        |
+
 ## ENGHL-G5-T3-02-02
 
 ### ENGHL-G5-T3-02-02-Q1: Choose one
@@ -1127,6 +2879,84 @@ The gap is shown as `___`.
 | Hint                        | Check the third paragraph.                                                   |
 | Why (after answering)       | False. The notes say stage directions are not said aloud.                    |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
+
+### ENGHL-G5-T3-02-02-Q4: Choose one
+
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t3-folk-notes                                                                                                             |
+| Question                        | According to the notes, how were folktales first shared?                                                                  |
+| Option a                        | They were printed in newspapers.                                                                                          |
+| Option b ✔                      | They were told aloud.                                                                                                     |
+| Option c                        | They were acted from written scripts.                                                                                     |
+| Option d                        | They were sent to people as letters.                                                                                      |
+| Answer                          | They were told aloud.                                                                                                     |
+| Hint                            | Scan the first note.                                                                                                      |
+| Why (after answering)           | The first note says folktales were told aloud for a long time before anyone wrote them down.                              |
+| Mix-up if a: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                              |
+| Mix-up if c: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if d: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                              |
+
+### ENGHL-G5-T3-02-02-Q5: Choose all that apply
+
+|                       | English                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t3-folk-notes                                                                                                                                   |
+| Question              | Choose ALL the features of a folktale that the notes mention.                                                                                   |
+| Option a ✔            | animals that talk and act like people                                                                                                           |
+| Option b              | a list of characters at the start                                                                                                               |
+| Option c ✔            | a lesson at the end                                                                                                                             |
+| Option d              | stage directions in brackets                                                                                                                    |
+| Option e ✔            | an opening like 'Long ago'                                                                                                                      |
+| Answer                | animals that talk and act like people, a lesson at the end, an opening like 'Long ago'                                                          |
+| Hint                  | Check each one against the notes. Some belong to a different genre.                                                                             |
+| Why (after answering) | The notes list talking animals, a lesson at the end and openings like 'Long ago'. A character list and stage directions are features of a play. |
+
+### ENGHL-G5-T3-02-02-Q6: Choose one
+
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | Zodwa makes a Venn diagram to compare a play and a folktale. What goes in the middle, where the circles overlap?          |
+| Option a                        | Both have stage directions.                                                                                               |
+| Option b                        | Both are divided into acts and scenes.                                                                                    |
+| Option c ✔                      | Both tell a story with characters.                                                                                        |
+| Option d                        | Both must start with 'Once upon a time'.                                                                                  |
+| Answer                          | Both tell a story with characters.                                                                                        |
+| Hint                            | The middle of a Venn diagram is for what is true of BOTH.                                                                 |
+| Why (after answering)           | Plays and folktales both tell a story with characters. Stage directions and acts belong only to plays.                    |
+| Mix-up if a: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if b: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if d: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+
+### ENGHL-G5-T3-02-02-Q7: Put in order
+
+|                       | English                                                                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage               | t3-legend                                                                                                                                                                                        |
+| Question              | Put the events of 'The Legend of the Lake Guardian' into a sequence chart.                                                                                                                       |
+| Option a (place 2)    | The chief orders his men to catch every fish.                                                                                                                                                    |
+| Option b (place 4)    | The water slowly rises and the fish return.                                                                                                                                                      |
+| Option c (place 1)    | The people thank the guardian with songs every year.                                                                                                                                             |
+| Option d (place 3)    | The lake grows dark and the fish disappear.                                                                                                                                                      |
+| Answer                | The people thank the guardian with songs every year. → The chief orders his men to catch every fish. → The lake grows dark and the fish disappear. → The water slowly rises and the fish return. |
+| Hint                  | A sequence chart shows what happened first, next and last.                                                                                                                                       |
+| Why (after answering) | First the people thank the guardian, then the greedy chief takes all the fish, then the lake changes, and last the water and fish return.                                                        |
+
+### ENGHL-G5-T3-02-02-Q8: Choose one
+
+|                           | English                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question                  | In a comic version of a folktale, some words are in BIG, bold letters inside a spiky bubble. What does this show? |
+| Option a                  | The character is whispering.                                                                                      |
+| Option b                  | It is the title of the book.                                                                                      |
+| Option c                  | The character is only thinking.                                                                                   |
+| Option d ✔                | The character is shouting.                                                                                        |
+| Answer                    | The character is shouting.                                                                                        |
+| Hint                      | Think about why an artist makes letters larger and the bubble sharp.                                              |
+| Why (after answering)     | Big, bold letters and a spiky bubble show loud speech, so the character is shouting.                              |
+| Mix-up if a: VISUAL_MIXED | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                                |
+| Mix-up if b: VISUAL_MIXED | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                                |
+| Mix-up if c: VISUAL_MIXED | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                                |
 
 ## ENGHL-G5-T3-02-04
 
@@ -1173,6 +3003,85 @@ The gap is shown as `___`.
 | Hint                  | What does the advertiser want you to remember?                         |
 | Why (after answering) | Capital letters make the slogan bold so people notice and remember it. |
 
+### ENGHL-G5-T3-02-04-Q4: Choose one
+
+|                              | English                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| Passage                      | t3-market                                                                   |
+| Question                     | How much must a 9-year-old pay to go into the market?                       |
+| Option a ✔                   | R10                                                                         |
+| Option b                     | nothing                                                                     |
+| Option c                     | R6                                                                          |
+| Option d                     | R14                                                                         |
+| Answer                       | R10                                                                         |
+| Hint                         | Scan the line about entry. Who gets in free?                                |
+| Why (after answering)        | Entry is R10. Only children under 6 get in free, and 9 is older than 6.     |
+| Mix-up if b: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about. |
+| Mix-up if c: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about. |
+| Mix-up if d: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about. |
+
+### ENGHL-G5-T3-02-04-Q5: Choose one
+
+|                                   | English                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t3-market                                                                                                                 |
+| Question                          | What is the main purpose of this flyer?                                                                                   |
+| Option a                          | to sell one new kind of home-made jam                                                                                     |
+| Option b ✔                        | to invite people to a market that raises money                                                                            |
+| Option c                          | to report on a market that is already over and done                                                                       |
+| Option d                          | to teach people how to do face painting                                                                                   |
+| Answer                            | to invite people to a market that raises money                                                                            |
+| Hint                              | Skim the whole flyer. What does it want readers to do?                                                                    |
+| Why (after answering)             | The flyer gives the date, time and place and says all money buys library books. It invites people to come.                |
+| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                    |
+| Mix-up if c: TEXT_FEATURE_MIXED   | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                    |
+
+### ENGHL-G5-T3-02-04-Q6: Choose one
+
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t3-market                                                                                                                 |
+| Question                        | Why did the designer use bright yellow and a smiling sun?                                                                 |
+| Option a                        | to show that the market is held at night                                                                                  |
+| Option b                        | to warn people that the school hall is dangerous to enter                                                                 |
+| Option c ✔                      | to make the market feel cheerful, like a spring day                                                                       |
+| Option d                        | because the flyer is a weather report                                                                                     |
+| Answer                          | to make the market feel cheerful, like a spring day                                                                       |
+| Hint                            | What feeling do bright colours and a smile give you?                                                                      |
+| Why (after answering)           | Bright yellow and a smiling sun are happy, sunny images. They make the spring market look cheerful and fun.               |
+| Mix-up if a: VISUAL_MIXED       | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                                        |
+| Mix-up if b: VISUAL_MIXED       | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                                        |
+| Mix-up if d: TEXT_FEATURE_MIXED | Mixes up the features or purpose of different kinds of text (for example a story, a diary, a report, a play or a letter). |
+
+### ENGHL-G5-T3-02-04-Q7: Choose one
+
+|                              | English                                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage                      | t3-market                                                                                            |
+| Question                     | Why is the date and time placed straight under the main heading?                                     |
+| Option a                     | because it is the least important information                                                        |
+| Option b                     | so that the flyer looks like a poem                                                                  |
+| Option c                     | because it shows the price of entry                                                                  |
+| Option d ✔                   | so readers quickly see when the market is                                                            |
+| Answer                       | so readers quickly see when the market is                                                            |
+| Hint                         | Think about what a reader needs to know first.                                                       |
+| Why (after answering)        | Layout puts the most useful facts where the eye goes first. Readers need to know when the market is. |
+| Mix-up if a: VISUAL_MIXED    | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                   |
+| Mix-up if b: VISUAL_MIXED    | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                   |
+| Mix-up if c: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                          |
+
+### ENGHL-G5-T3-02-04-Q8: True or false
+
+|                              | English                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t3-market                                                                                                     |
+| Question                     | True or false: Buying a jar of jam at the market helps the school library.                                    |
+| Answer                       | True                                                                                                          |
+| Hint                         | Read the last line of the flyer.                                                                              |
+| Why (after answering)        | True. The flyer says all money raised buys new books for the school library, so money spent on jam helps too. |
+| Mix-up if false: LINK_MISSED | Does not join two pieces of information in the text to work something out (an inference).                     |
+
 ## ENGHL-G5-T3-02-05
 
 ### ENGHL-G5-T3-02-05-Q1: Choose one
@@ -1218,6 +3127,85 @@ The gap is shown as `___`.
 | Hint                  | Look at lines 2 and 4.                                    |
 | Why (after answering) | 'Song' and 'long' end with the same sound, so they rhyme. |
 
+### ENGHL-G5-T3-02-05-Q4: Choose one
+
+|                          | English                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| Passage                  | t3-hadeda                                                                                      |
+| Question                 | Which lines rhyme in the first verse of 'The Hadeda'?                                          |
+| Option a ✔               | lines 1 and 3, and lines 2 and 4                                                               |
+| Option b                 | lines 1 and 2, and lines 3 and 4                                                               |
+| Option c                 | only lines 3 and 4                                                                             |
+| Option d                 | none of the lines                                                                              |
+| Answer                   | lines 1 and 3, and lines 2 and 4                                                               |
+| Hint                     | Read the last word of each line in the first verse.                                            |
+| Why (after answering)    | 'Woken' (line 1) rhymes with 'broken' (line 3), and 'cry' (line 2) rhymes with 'sky' (line 4). |
+| Mix-up if b: RHYME_MIXED | Picks words or lines that do not share the same ending sound.                                  |
+| Mix-up if c: RHYME_MIXED | Picks words or lines that do not share the same ending sound.                                  |
+| Mix-up if d: RHYME_MIXED | Picks words or lines that do not share the same ending sound.                                  |
+
+### ENGHL-G5-T3-02-05-Q5: Choose one
+
+|                              | English                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage                      | t3-hadeda                                                                                                  |
+| Question                     | 'HA-HA-HADEDA!' is in capital letters. What effect does this have on the listener?                         |
+| Option a                     | It shows the bird is whispering softly.                                                                    |
+| Option b ✔                   | It makes the bird's call seem very loud.                                                                   |
+| Option c                     | It shows the name of the poet.                                                                             |
+| Option d                     | It makes the poem sound sad.                                                                               |
+| Answer                       | It makes the bird's call seem very loud.                                                                   |
+| Hint                         | How do writers show that a sound is big?                                                                   |
+| Why (after answering)        | Capital letters make the call stand out and sound loud, like the real hadeda's harsh cry.                  |
+| Mix-up if a: VISUAL_MIXED    | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                         |
+| Mix-up if c: VISUAL_MIXED    | Misreads what a visual choice (colour, size, lettering or layout) is used to show.                         |
+| Mix-up if d: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support. |
+
+### ENGHL-G5-T3-02-05-Q6: True or false
+
+|                                 | English                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t3-hadeda                                                                                                     |
+| Question                        | True or false: The neighbours are happy to hear the hadeda at dawn.                                           |
+| Answer                          | False                                                                                                         |
+| Hint                            | Read what the neighbours say and how they say it.                                                             |
+| Why (after answering)           | False. The neighbours 'groan' and say 'It's only dawn!'. They are annoyed that the bird is so noisy so early. |
+| Mix-up if true: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support.    |
+
+### ENGHL-G5-T3-02-05-Q7: Choose one
+
+|                                  | English                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| Passage                          | t3-hadeda                                                                      |
+| Question                         | 'He answers with another shriek.' What is a 'shriek'?                          |
+| Option a                         | a soft whisper                                                                 |
+| Option b                         | a short, quick flight                                                          |
+| Option c ✔                       | a loud, high cry                                                               |
+| Option d                         | a kind of curved beak                                                          |
+| Answer                           | a loud, high cry                                                               |
+| Hint                             | Look at the words 'cry' and 'another' for clues.                               |
+| Why (after answering)            | The hadeda's call is loud, and 'another shriek' means one more loud, high cry. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.    |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.    |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.    |
+
+### ENGHL-G5-T3-02-05-Q8: Choose one
+
+|                                 | English                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage                         | t3-hadeda                                                                                                                            |
+| Question                        | If the poem had one more verse, which ending would fit best?                                                                         |
+| Option a                        | The hadeda sings a soft, gentle lullaby.                                                                                             |
+| Option b                        | The neighbours politely ask the hadeda to call even louder.                                                                          |
+| Option c                        | The hadeda turns into a quiet sparrow.                                                                                               |
+| Option d ✔                      | It keeps calling, and the neighbours cover their ears.                                                                               |
+| Answer                          | It keeps calling, and the neighbours cover their ears.                                                                               |
+| Hint                            | A good prediction follows on from what has already happened.                                                                         |
+| Why (after answering)           | The hadeda is noisy and the neighbours are annoyed. An ending where it keeps calling and they cover their ears follows on from that. |
+| Mix-up if a: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                            |
+| Mix-up if b: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                            |
+| Mix-up if c: PREDICTION_NO_CLUE | Makes a prediction that the title, headings or pictures give no clue for.                                                            |
+
 ## ENGHL-G5-T3-04-01
 
 ### ENGHL-G5-T3-04-01-Q1: Word bank
@@ -1260,6 +3248,82 @@ The gap is shown as `___`.
 | Hint                                   | Use the exact question in quotation marks.                                                          |
 | Why (after answering)                  | Direct speech gives the exact words: "May I go outside?"                                            |
 | Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
+
+### ENGHL-G5-T3-04-01-Q4: Word bank
+
+|                                | English                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| Question                       | Three ___ are playing in the sandpit.                                              |
+| Option a ✔                     | children                                                                           |
+| Option b                       | childs                                                                             |
+| Option c                       | childrens                                                                          |
+| Option d                       | child                                                                              |
+| Answer                         | children                                                                           |
+| Hint                           | 'Three' means more than one. Some plurals do not end in -s.                        |
+| Why (after answering)          | The plural of 'child' is 'children'. It does not take -s.                          |
+| Mix-up if b: PLURAL_FORM_MIXED | Uses a plural ending that does not fit the word (for example 'childs' or 'babys'). |
+| Mix-up if c: PLURAL_FORM_MIXED | Uses a plural ending that does not fit the word (for example 'childs' or 'babys'). |
+| Mix-up if d: PLURAL_FORM_MIXED | Uses a plural ending that does not fit the word (for example 'childs' or 'babys'). |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-01-Q5: Choose one
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | What is the plural of 'baby'?                                                                                                  |
+| Option a                       | babys                                                                                                                          |
+| Option b ✔                     | babies                                                                                                                         |
+| Option c                       | babyes                                                                                                                         |
+| Option d                       | baby's                                                                                                                         |
+| Answer                         | babies                                                                                                                         |
+| Hint                           | Look at the letter before the 'y'.                                                                                             |
+| Why (after answering)          | When a word ends in a consonant + y, change the y to i and add -es: baby, babies. 'Baby's' with an apostrophe shows ownership. |
+| Mix-up if a: PLURAL_FORM_MIXED | Uses a plural ending that does not fit the word (for example 'childs' or 'babys').                                             |
+| Mix-up if c: PLURAL_FORM_MIXED | Uses a plural ending that does not fit the word (for example 'childs' or 'babys').                                             |
+| Mix-up if d: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                                |
+
+### ENGHL-G5-T3-04-01-Q6: Choose one
+
+|                            | English                                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                   | Which sentence uses capital letters correctly?                                                           |
+| Option a                   | on Monday, Thandi and i visited Cape Town.                                                               |
+| Option b                   | On monday, thandi and I visited cape town.                                                               |
+| Option c ✔                 | On Monday, Thandi and I visited Cape Town.                                                               |
+| Option d                   | On Monday, Thandi And I Visited Cape Town.                                                               |
+| Answer                     | On Monday, Thandi and I visited Cape Town.                                                               |
+| Hint                       | Capitals go at the start of a sentence, for 'I', and for names of people, places and days.               |
+| Why (after answering)      | The sentence starts with a capital, 'I' is always a capital, and Monday, Thandi and Cape Town are names. |
+| Mix-up if a: CAPITAL_MIXED | Leaves out a capital letter where one is needed, or adds one where none is needed.                       |
+| Mix-up if b: CAPITAL_MIXED | Leaves out a capital letter where one is needed, or adds one where none is needed.                       |
+| Mix-up if d: CAPITAL_MIXED | Leaves out a capital letter where one is needed, or adds one where none is needed.                       |
+
+### ENGHL-G5-T3-04-01-Q7: Choose one
+
+|                              | English                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Question                     | When should a writer start a new paragraph?                                                             |
+| Option a                     | after every single sentence                                                                             |
+| Option b                     | only when the page is full and there is no more space                                                   |
+| Option c                     | whenever a long word is used                                                                            |
+| Option d ✔                   | when the writing moves to a new main idea                                                               |
+| Answer                       | when the writing moves to a new main idea                                                               |
+| Hint                         | A paragraph is a group of sentences about one thing.                                                    |
+| Why (after answering)        | Each paragraph holds one main idea with its supporting details. A new main idea starts a new paragraph. |
+| Mix-up if a: PARAGRAPH_MIXED | Thinks a new paragraph starts for a reason other than a new main idea, time, place or speaker.          |
+| Mix-up if b: PARAGRAPH_MIXED | Thinks a new paragraph starts for a reason other than a new main idea, time, place or speaker.          |
+| Mix-up if c: PARAGRAPH_MIXED | Thinks a new paragraph starts for a reason other than a new main idea, time, place or speaker.          |
+
+### ENGHL-G5-T3-04-01-Q8: True or false
+
+|                                   | English                                                                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Question                          | True or false: The sentence 'Mama Dlamini said that supper was ready.' needs inverted commas.                           |
+| Answer                            | False                                                                                                                   |
+| Hint                              | Is this the speaker's exact words, or reported (indirect) speech?                                                       |
+| Why (after answering)             | False. It is indirect speech: it reports what she said with 'that'. Only a speaker's exact words go in inverted commas. |
+| Mix-up if true: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                                         |
 
 ## ENGHL-G5-T3-04-02
 
@@ -1306,6 +3370,82 @@ The gap is shown as `___`.
 | Hint                  | Can the sun smile?                                                  |
 | Why (after answering) | Giving the sun a human action (smiling) is personification.         |
 
+### ENGHL-G5-T3-04-02-Q4: Choose one
+
+|                                       | English                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                              | 'It's raining cats and dogs.' What does this idiom mean?                                  |
+| Option a ✔                            | It is raining very hard.                                                                  |
+| Option b                              | Animals are falling from the sky.                                                         |
+| Option c                              | Cats and dogs are playing in the rain.                                                    |
+| Option d                              | The rain has just stopped.                                                                |
+| Answer                                | It is raining very hard.                                                                  |
+| Hint                                  | An idiom does not mean exactly what its words say.                                        |
+| Why (after answering)                 | 'Raining cats and dogs' is an idiom for very heavy rain.                                  |
+| Mix-up if b: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if c: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if d: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say. |
+
+### ENGHL-G5-T3-04-02-Q5: Choose one
+
+|                                       | English                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Question                              | Which sentence uses words figuratively (not literally)?                                                             |
+| Option a                              | I ate red jelly for pudding.                                                                                        |
+| Option b ✔                            | My legs turned to jelly before the speech.                                                                          |
+| Option c                              | The jelly wobbled on the plate.                                                                                     |
+| Option d                              | We need two packets of jelly for the class party.                                                                   |
+| Answer                                | My legs turned to jelly before the speech.                                                                          |
+| Hint                                  | Which sentence cannot be exactly true, but still makes sense?                                                       |
+| Why (after answering)                 | Legs cannot really turn into jelly. The words mean the legs felt wobbly and shaky from nerves. That is figurative.  |
+| Mix-up if a: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
+| Mix-up if c: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
+| Mix-up if d: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
+
+### ENGHL-G5-T3-04-02-Q6: Word bank
+
+|                                     | English                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                            | The sun ___ in the east every morning.                                                                       |
+| Option a                            | rose                                                                                                         |
+| Option b                            | rise                                                                                                         |
+| Option c ✔                          | rises                                                                                                        |
+| Option d                            | will rose                                                                                                    |
+| Answer                              | rises                                                                                                        |
+| Hint                                | This is something that happens every day. Which tense do we use for habits and facts?                        |
+| Why (after answering)               | We use the simple present tense for things that always happen. 'The sun' is singular, so: rises.             |
+| Mix-up if a: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if d: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-02-Q7: Choose one
+
+|                                       | English                                                                                                    |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                              | Lebo saved a little pocket money every week. After a year she bought a bicycle. Which proverb fits?        |
+| Option a                              | Don't cry over spilt milk.                                                                                 |
+| Option b                              | You can lead a horse to water, but you can't make it drink.                                                |
+| Option c                              | The early bird catches the worm.                                                                           |
+| Option d ✔                            | Little by little, the bird builds its nest.                                                                |
+| Answer                                | Little by little, the bird builds its nest.                                                                |
+| Hint                                  | Lebo reached her goal slowly, a bit at a time.                                                             |
+| Why (after answering)                 | This proverb means that small steps, one after another, add up to something big, just like Lebo's savings. |
+| Mix-up if a: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say.                  |
+| Mix-up if b: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say.                  |
+| Mix-up if c: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say.                  |
+
+### ENGHL-G5-T3-04-02-Q8: True or false
+
+|                                  | English                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                         | True or false: In 'We hope to win', the word 'hope' is a finite verb.                                        |
+| Answer                           | True                                                                                                         |
+| Hint                             | A finite verb has a subject and shows tense.                                                                 |
+| Why (after answering)            | True. 'Hope' has the subject 'we' and is in the present tense. 'To win' is the infinitive.                   |
+| Mix-up if false: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
 ## ENGHL-G5-T3-04-03
 
 ### ENGHL-G5-T3-04-03-Q1: Word bank
@@ -1349,6 +3489,87 @@ The gap is shown as `___`.
 | Answer                | selfish                                             |
 | Hint                  | Generous means happy to give.                       |
 | Why (after answering) | The opposite of generous is selfish.                |
+
+### ENGHL-G5-T3-04-03-Q4: Word bank
+
+|                                | English                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------- |
+| Question                       | The shop closes ___ 17:00 on Saturdays.                                               |
+| Option a ✔                     | at                                                                                    |
+| Option b                       | on                                                                                    |
+| Option c                       | in                                                                                    |
+| Option d                       | under                                                                                 |
+| Answer                         | at                                                                                    |
+| Hint                           | Which preposition goes with a clock time?                                             |
+| Why (after answering)          | We use 'at' with an exact time: at 17:00. We use 'on' with days and 'in' with months. |
+| Mix-up if b: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.                     |
+| Mix-up if c: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.                     |
+| Mix-up if d: PREPOSITION_MIXED | Uses a preposition that does not fit the meaning of the sentence.                     |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-03-Q5: Word bank
+
+|                               | English                                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                      | There isn't ___ milk left in the fridge.                                                                       |
+| Option a                      | many                                                                                                           |
+| Option b ✔                    | any                                                                                                            |
+| Option c                      | a                                                                                                              |
+| Option d                      | these                                                                                                          |
+| Answer                        | any                                                                                                            |
+| Hint                          | Milk is not counted one by one. The sentence is negative.                                                      |
+| Why (after answering)         | 'Any' fits a negative sentence and a word like 'milk' that we do not count. 'Many' is for things we count.     |
+| Mix-up if a: DETERMINER_MIXED | Uses a determiner that does not fit the noun (for example 'many' with a word like 'milk' that is not counted). |
+| Mix-up if c: ARTICLE_MIXED    | Mixes up the articles: 'a' and 'an', or 'a/an' (any one) and 'the' (a particular one).                         |
+| Mix-up if d: DETERMINER_MIXED | Uses a determiner that does not fit the noun (for example 'many' with a word like 'milk' that is not counted). |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-03-Q6: Choose one
+
+|                                | English                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| Question                       | Which question is punctuated correctly?                                            |
+| Option a                       | When does the train leave.                                                         |
+| Option b                       | When does the train leave!                                                         |
+| Option c ✔                     | When does the train leave?                                                         |
+| Option d                       | when does the train leave?                                                         |
+| Answer                         | When does the train leave?                                                         |
+| Hint                           | Check both the first letter and the end mark.                                      |
+| Why (after answering)          | A question starts with a capital letter and ends with a question mark.             |
+| Mix-up if a: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.    |
+| Mix-up if b: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.    |
+| Mix-up if d: CAPITAL_MIXED     | Leaves out a capital letter where one is needed, or adds one where none is needed. |
+
+### ENGHL-G5-T3-04-03-Q7: Choose one
+
+|                                    | English                                                                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                           | Which word is the antonym of 'arrive'?                                                                                             |
+| Option a                           | reach                                                                                                                              |
+| Option b                           | come                                                                                                                               |
+| Option c                           | travel                                                                                                                             |
+| Option d ✔                         | depart                                                                                                                             |
+| Answer                             | depart                                                                                                                             |
+| Hint                               | An antonym has the opposite meaning.                                                                                               |
+| Why (after answering)              | To arrive is to get to a place. To depart is to leave it, the opposite.                                                            |
+| Mix-up if a: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if b: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if c: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+
+### ENGHL-G5-T3-04-03-Q8: Put in order
+
+|                       | English                                                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Question              | Put these words in dictionary (alphabetical) order.                                                                                                          |
+| Option a (place 3)    | plant                                                                                                                                                        |
+| Option b (place 4)    | plate                                                                                                                                                        |
+| Option c (place 1)    | place                                                                                                                                                        |
+| Option d (place 2)    | plan                                                                                                                                                         |
+| Answer                | place → plan → plant → plate                                                                                                                                 |
+| Hint                  | They all start with 'pla'. Compare the letters after that.                                                                                                   |
+| Why (after answering) | The fourth letters are c, n, n and t, so 'place' is first and 'plate' is last. 'Plan' comes before 'plant' because it is shorter and the same up to the end. |
 
 ## ENGHL-G5-T3-04-04
 
@@ -1395,6 +3616,90 @@ The gap is shown as `___`.
 | Hint                  | It comes before an example.             |
 | Why (after answering) | 'e.g.' means 'for example'.             |
 
+### ENGHL-G5-T3-04-04-Q4: Word bank
+
+|                                    | English                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                           | A cheetah is ___ than a lion.                                                                          |
+| Option a ✔                         | faster                                                                                                 |
+| Option b                           | fastest                                                                                                |
+| Option c                           | more fast                                                                                              |
+| Option d                           | fast                                                                                                   |
+| Answer                             | faster                                                                                                 |
+| Hint                               | Two animals are being compared.                                                                        |
+| Why (after answering)              | When we compare two things, we use the comparative form. For short words like 'fast', add -er: faster. |
+| Mix-up if b: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it.   |
+| Mix-up if c: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it.   |
+| Mix-up if d: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it.   |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-04-Q5: Word bank
+
+|                                    | English                                                                                              |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                           | Lindiwe's drawing was good, but Ama's was even ___.                                                  |
+| Option a                           | gooder                                                                                               |
+| Option b ✔                         | better                                                                                               |
+| Option c                           | best                                                                                                 |
+| Option d                           | more good                                                                                            |
+| Answer                             | better                                                                                               |
+| Hint                               | 'Good' does not follow the usual -er rule.                                                           |
+| Why (after answering)              | 'Good' is irregular: good, better, best. Two drawings are compared, so 'better'.                     |
+| Mix-up if a: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it. |
+| Mix-up if c: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it. |
+| Mix-up if d: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-04-Q6: Word bank
+
+|                                     | English                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                            | The girls in the choir ___ every Friday.                                                                     |
+| Option a ✔                          | sing                                                                                                         |
+| Option b                            | sings                                                                                                        |
+| Option c                            | singing                                                                                                      |
+| Answer                              | sing                                                                                                         |
+| Hint                                | Find the subject. Is it one, or more than one?                                                               |
+| Why (after answering)               | The subject is 'the girls', which is plural, so the verb is 'sing'.                                          |
+| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if c: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-04-Q7: Choose one
+
+|                                 | English                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                        | What does 'Dr' stand for in 'Dr Mokoena will see you now'?                                          |
+| Option a                        | Drive                                                                                               |
+| Option b                        | Dear                                                                                                |
+| Option c                        | Driver                                                                                              |
+| Option d ✔                      | Doctor                                                                                              |
+| Answer                          | Doctor                                                                                              |
+| Hint                            | Use the rest of the sentence as a clue to the meaning.                                              |
+| Why (after answering)           | 'Dr' before a name is short for Doctor. In an address, 'Dr' can mean Drive, but here it is a title. |
+| Mix-up if a: ABBREVIATION_MIXED | Mixes up what a short form stands for, or which kind of abbreviation it is.                         |
+| Mix-up if b: ABBREVIATION_MIXED | Mixes up what a short form stands for, or which kind of abbreviation it is.                         |
+| Mix-up if c: ABBREVIATION_MIXED | Mixes up what a short form stands for, or which kind of abbreviation it is.                         |
+
+### ENGHL-G5-T3-04-04-Q8: Choose one
+
+|                                    | English                                                                                              |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                           | Which sentence correctly compares how fast two people ran?                                           |
+| Option a ✔                         | Thabo ran more quickly than Sam.                                                                     |
+| Option b                           | Thabo ran quicklier than Sam.                                                                        |
+| Option c                           | Thabo ran most quickly than Sam.                                                                     |
+| Option d                           | Thabo ran quick than Sam.                                                                            |
+| Answer                             | Thabo ran more quickly than Sam.                                                                     |
+| Hint                               | An -ly word does not take -er or -est when we compare.                                               |
+| Why (after answering)              | To compare two people with an -ly adverb, use 'more': more quickly.                                  |
+| Mix-up if b: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it. |
+| Mix-up if c: COMPARISON_FORM_MIXED | Mixes up the degrees of comparison, or adds -er/-est or 'more/most' where the word does not take it. |
+| Mix-up if d: PART_OF_SPEECH_MIXED  | Mixes up what job a word does in the sentence (for example an adjective and an adverb).              |
+
 ## ENGHL-G5-T3-04-05
 
 ### ENGHL-G5-T3-04-05-Q1: Choose one
@@ -1437,6 +3742,86 @@ The gap is shown as `___`.
 | Answer                | bravery – abstract noun; team – collective noun; pencil – common noun                              |
 | Hint                  | Is it a feeling, a group, or a thing?                                                              |
 | Why (after answering) | Bravery is a quality (abstract), a team is a group (collective), and a pencil is a thing (common). |
+
+### ENGHL-G5-T3-04-05-Q4: Choose one
+
+|                                    | English                                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                           | Which collective noun names a group of people who sing together?                                           |
+| Option a                           | a herd                                                                                                     |
+| Option b ✔                         | a choir                                                                                                    |
+| Option c                           | a bunch                                                                                                    |
+| Option d                           | a crew                                                                                                     |
+| Answer                             | a choir                                                                                                    |
+| Hint                               | Think of where singers stand together at a concert.                                                        |
+| Why (after answering)              | A group of singers is a choir. A crew works together on a ship or a job, and a herd is a group of animals. |
+| Mix-up if a: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.           |
+| Mix-up if c: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.           |
+| Mix-up if d: COLLECTIVE_NOUN_MIXED | Uses a group word (collective noun) that belongs to a different kind of animal, person or thing.           |
+
+### ENGHL-G5-T3-04-05-Q5: Word bank
+
+|                                   | English                                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Question                          | ___! I found the earring I lost.                                                                                    |
+| Option a                          | Because                                                                                                             |
+| Option b ✔                        | Hooray                                                                                                              |
+| Option c                          | Slowly                                                                                                              |
+| Answer                            | Hooray                                                                                                              |
+| Hint                              | Read the whole sentence aloud. How does the speaker feel?                                                           |
+| Why (after answering)             | 'Hooray' is an interjection: it shows strong, sudden feeling. 'Because' is a conjunction and 'slowly' is an adverb. |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                             |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                             |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T3-04-05-Q6: Choose one
+
+|                                       | English                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Question                              | Which sentence gives a human action to something that is not human?                                                 |
+| Option a                              | The old door was painted green.                                                                                     |
+| Option b                              | The door was as heavy as a rock.                                                                                    |
+| Option c                              | Dan's dog dug deep in the dirt.                                                                                     |
+| Option d ✔                            | The old door groaned as it opened.                                                                                  |
+| Answer                                | The old door groaned as it opened.                                                                                  |
+| Hint                                  | This is personification. Which thing does something only people do?                                                 |
+| Why (after answering)                 | People groan; doors do not. Saying the door 'groaned' gives it a human action, which is personification.            |
+| Mix-up if a: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
+| Mix-up if b: FIGURE_OF_SPEECH_MIXED   | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                       |
+| Mix-up if c: FIGURE_OF_SPEECH_MIXED   | Mixes up figures of speech, for example personification, simile, metaphor, idiom and proverb.                       |
+
+### ENGHL-G5-T3-04-05-Q7: Choose one
+
+|                                  | English                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                         | Which shows 'butterfly' correctly split into syllables?                                                |
+| Option a ✔                       | but-ter-fly                                                                                            |
+| Option b                         | butt-erf-ly                                                                                            |
+| Option c                         | bu-tter-fly                                                                                            |
+| Option d                         | butter-f-ly                                                                                            |
+| Answer                           | but-ter-fly                                                                                            |
+| Hint                             | Clap the word. Each clap is one syllable.                                                              |
+| Why (after answering)            | 'Butterfly' has three syllables: but-ter-fly. We split between double consonants, such as the two t's. |
+| Mix-up if b: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                                            |
+| Mix-up if c: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                                            |
+| Mix-up if d: WORD_DIVISION_MIXED | Splits a word at a place that is not between its syllables.                                            |
+
+### ENGHL-G5-T3-04-05-Q8: Choose one
+
+|                                 | English                                                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | Which pair of words has assonance (the same vowel sound) but does NOT rhyme?                                                        |
+| Option a                        | cat / hat                                                                                                                           |
+| Option b ✔                      | lake / fade                                                                                                                         |
+| Option c                        | sun / sock                                                                                                                          |
+| Option d                        | pen / pin                                                                                                                           |
+| Answer                          | lake / fade                                                                                                                         |
+| Hint                            | Listen to the middle vowel sound, then to the last sound.                                                                           |
+| Why (after answering)           | 'Lake' and 'fade' share the long 'a' sound but end differently, so they have assonance without rhyming. 'Cat' and 'hat' rhyme.      |
+| Mix-up if a: SOUND_DEVICE_MIXED | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
+| Mix-up if c: SOUND_DEVICE_MIXED | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
+| Mix-up if d: SOUND_DEVICE_MIXED | Mixes up sound devices: rhyme, alliteration (same first sound), assonance (same vowel sound) and consonance (same consonant sound). |
 
 ## ENGHL-G5-T4-02-01
 
@@ -1485,6 +3870,85 @@ The gap is shown as `___`.
 | Hint                  | Read the last sentence.                                    |
 | Why (after answering) | The story ends by explaining why the hare has a split lip. |
 
+### ENGHL-G5-T4-02-01-Q4: Choose one
+
+|                              | English                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                      | t4-honeyguide                                                                                               |
+| Question                     | The writer describes the bushveld as 'hot' and 'dusty'. Why?                                                |
+| Option a                     | so readers know that Badger is greedy                                                                       |
+| Option b                     | so readers learn how bees make honey                                                                        |
+| Option c ✔                   | so readers can picture the setting                                                                          |
+| Option d                     | so readers know the story happens at night                                                                  |
+| Answer                       | so readers can picture the setting                                                                          |
+| Hint                         | Ask what these words describe: a character, a place or an event.                                            |
+| Why (after answering)        | 'Hot' and 'dusty' describe the place, so readers can see and feel the dry bushveld where the story happens. |
+| Mix-up if a: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.                                 |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                |
+
+### ENGHL-G5-T4-02-01-Q5: Choose one
+
+|                              | English                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage                      | t4-honeyguide                                                                                              |
+| Question                     | Which word best describes Badger in this story?                                                            |
+| Option a                     | generous                                                                                                   |
+| Option b                     | shy                                                                                                        |
+| Option c                     | lazy                                                                                                       |
+| Option d ✔                   | greedy                                                                                                     |
+| Answer                       | greedy                                                                                                     |
+| Hint                         | Look at what Badger does with the honey and the wax.                                                       |
+| Why (after answering)        | Badger 'gobbled every drop of honey and every scrap of wax' and left nothing for Honeyguide. He is greedy. |
+| Mix-up if a: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support. |
+| Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
+
+### ENGHL-G5-T4-02-01-Q6: Choose one
+
+|                                  | English                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage                          | t4-honeyguide                                                                                              |
+| Question                         | '...until the sun sank.' What does this tell you?                                                          |
+| Option a ✔                       | Evening had come.                                                                                          |
+| Option b                         | The sun fell into the sea.                                                                                 |
+| Option c                         | A storm had started.                                                                                       |
+| Option d                         | It was early morning.                                                                                      |
+| Answer                           | Evening had come.                                                                                          |
+| Hint                             | Think about where the sun is at the end of the day.                                                        |
+| Why (after answering)            | When the sun 'sinks', it goes down below the horizon. That happens in the evening, so they walked all day. |
+| Mix-up if b: LITERAL_READING     | Reads a figure of speech or idiom word for word instead of for its meaning.                                |
+| Mix-up if c: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                               |
+| Mix-up if d: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                |
+
+### ENGHL-G5-T4-02-01-Q7: Best explanation
+
+|                          | English                                                                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t4-honeyguide                                                                                                                                   |
+| Question                 | Why does Honeyguide lead Badger to a place with no hive?                                                                                        |
+| Option a                 | Because she has forgotten where the hives are                                                                                                   |
+| Option b ✔               | Because she wants to teach him a lesson for not sharing                                                                                         |
+| Option c                 | Because she wants Badger to find a new home far from the bees                                                                                   |
+| Option d                 | Because she is afraid of the wild bees                                                                                                          |
+| Answer                   | Because she wants to teach him a lesson for not sharing                                                                                         |
+| Hint                     | Think about what Badger did the day before, and how the story ends.                                                                             |
+| Why (after answering)    | Badger kept all the honey and wax. The next day Honeyguide leads him far for nothing, and the story ends with her helping only those who share. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                                    |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                                    |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                                    |
+
+### ENGHL-G5-T4-02-01-Q8: True or false
+
+|                                | English                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Passage                        | t4-honeyguide                                                                            |
+| Question                       | True or false: The lesson of this folktale is that those who share are helped in return. |
+| Answer                         | True                                                                                     |
+| Hint                           | Read the last sentence of the folktale.                                                  |
+| Why (after answering)          | True. The story ends by saying Honeyguide shows the way only to those who share.         |
+| Mix-up if false: LESSON_MISSED | Does not see the lesson or message that the whole story teaches.                         |
+
 ## ENGHL-G5-T4-02-02
 
 ### ENGHL-G5-T4-02-02-Q1: Put in order
@@ -1530,6 +3994,88 @@ The gap is shown as `___`.
 | Hint                  | Scan stage 2.                                 |
 | Why (after answering) | Stage 2 says the tadpole breathes with gills. |
 
+### ENGHL-G5-T4-02-02-Q4: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t4-reserve-map                                                                           |
+| Question                   | In which direction does the dirt road go from the Main Gate to the Picnic Site?          |
+| Option a                   | south                                                                                    |
+| Option b                   | east                                                                                     |
+| Option c ✔                 | north                                                                                    |
+| Option d                   | west                                                                                     |
+| Answer                     | north                                                                                    |
+| Hint                       | Scan for the line about the dirt road.                                                   |
+| Why (after answering)      | The dirt road runs north from the Main Gate to the Picnic Site.                          |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if d: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T4-02-02-Q5: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t4-reserve-map                                                                           |
+| Question                   | Use the map key. What does a dotted line show?                                           |
+| Option a                   | a dirt road                                                                              |
+| Option b                   | water                                                                                    |
+| Option c                   | a building                                                                               |
+| Option d ✔                 | a footpath                                                                               |
+| Answer                     | a footpath                                                                               |
+| Hint                       | A map key explains each symbol and line.                                                 |
+| Why (after answering)      | The key says a dotted line is a footpath.                                                |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if c: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T4-02-02-Q6: Choose one
+
+|                            | English                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                    | t4-reserve-map                                                                                         |
+| Question                   | What is the most likely reason that visitors must stay in their cars, except on footpaths?             |
+| Option a ✔                 | to keep visitors safe from wild animals                                                                |
+| Option b                   | because the footpaths are made of tar                                                                  |
+| Option c                   | because there is no Picnic Site                                                                        |
+| Option d                   | so that the cars do not get dusty                                                                      |
+| Answer                     | to keep visitors safe from wild animals                                                                |
+| Hint                       | Think about what kind of place a nature reserve is.                                                    |
+| Why (after answering)      | Hippos live in the Dam, and a nature reserve has wild animals. Staying in the car keeps visitors safe. |
+| Mix-up if b: NOT_IN_TEXT   | Chooses an answer that sounds likely but that the text does not say or show.                           |
+| Mix-up if c: DETAIL_MISSED | Misses or misreads a detail that the text states clearly.                                              |
+| Mix-up if d: NOT_IN_TEXT   | Chooses an answer that sounds likely but that the text does not say or show.                           |
+
+### ENGHL-G5-T4-02-02-Q7: Choose one
+
+|                                      | English                                                                                                                                            |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                              | t4-reserve-map                                                                                                                                     |
+| Question                             | Which is a critical question about this map, one with no obvious answer in the text?                                                               |
+| Option a                             | Where is the Main Gate?                                                                                                                            |
+| Option b ✔                           | Why was the Bird Hide built at the Dam?                                                                                                            |
+| Option c                             | What does a dotted line show on this map?                                                                                                          |
+| Option d                             | Which animals live in the Dam?                                                                                                                     |
+| Answer                               | Why was the Bird Hide built at the Dam?                                                                                                            |
+| Hint                                 | A critical question makes you think beyond what is written.                                                                                        |
+| Why (after answering)                | The text does not say why the hide is at the Dam. You must think about it (for example, birds come to drink). The others are answered in the text. |
+| Mix-up if a: CRITICAL_QUESTION_MIXED | Picks a question whose answer can simply be found in the text, instead of one that needs thinking beyond it.                                       |
+| Mix-up if c: CRITICAL_QUESTION_MIXED | Picks a question whose answer can simply be found in the text, instead of one that needs thinking beyond it.                                       |
+| Mix-up if d: CRITICAL_QUESTION_MIXED | Picks a question whose answer can simply be found in the text, instead of one that needs thinking beyond it.                                       |
+
+### ENGHL-G5-T4-02-02-Q8: Choose all that apply
+
+|                       | English                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-reserve-map                                                                                                                     |
+| Question              | You make a mind map with a branch called 'Places at the water'. Choose ALL the places that belong.                                 |
+| Option a              | Lookout Hill                                                                                                                       |
+| Option b ✔            | the Dam                                                                                                                            |
+| Option c ✔            | the Bird Hide                                                                                                                      |
+| Option d              | the Main Gate                                                                                                                      |
+| Answer                | the Dam, the Bird Hide                                                                                                             |
+| Hint                  | Scan for the places that are in the water or on its bank.                                                                          |
+| Why (after answering) | The Dam is water, and the Bird Hide is on the bank of the Dam. Lookout Hill is in the far north and the Main Gate is in the south. |
+
 ## ENGHL-G5-T4-02-03
 
 ### ENGHL-G5-T4-02-03-Q1: Choose one
@@ -1572,6 +4118,82 @@ The gap is shown as `___`.
 | Answer                | True                                                                         |
 | Hint                  | Which month has the smallest number?                                         |
 | Why (after answering) | True. July has only 10 mm, the least of the four months.                     |
+
+### ENGHL-G5-T4-02-03-Q4: Choose one
+
+|                            | English                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                    | t4-books                                                                                 |
+| Question                   | How many books were borrowed in Week 2?                                                  |
+| Option a                   | 6                                                                                        |
+| Option b                   | 5                                                                                        |
+| Option c ✔                 | 30                                                                                       |
+| Option d                   | 20                                                                                       |
+| Answer                     | 30                                                                                       |
+| Hint                       | Read the key first: what does one symbol stand for?                                      |
+| Why (after answering)      | Week 2 has 6 symbols, and each symbol is 5 books. 6 × 5 = 30 books.                      |
+| Mix-up if a: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if b: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+| Mix-up if d: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key. |
+
+### ENGHL-G5-T4-02-03-Q5: Choose one
+
+|                              | English                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------- |
+| Passage                      | t4-books                                                                              |
+| Question                     | Which sentence best explains why Week 4 had the most books borrowed?                  |
+| Option a                     | The class wrote tests that week.                                                      |
+| Option b                     | Each book symbol stands for five books.                                               |
+| Option c                     | Fewer learners came to school during that week.                                       |
+| Option d ✔                   | The library got new comic books that week.                                            |
+| Answer                       | The library got new comic books that week.                                            |
+| Hint                         | Read the notes under the pictograph.                                                  |
+| Why (after answering)        | The notes say the library got 20 new comic books in Week 4. The tests were in Week 3. |
+| Mix-up if a: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.           |
+| Mix-up if b: DETAIL_MIXED_UP | Picks a real detail from the text, but not the one the question asks about.           |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.          |
+
+### ENGHL-G5-T4-02-03-Q6: Put in order
+
+|                       | English                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Passage               | t4-books                                                                                     |
+| Question              | Put the weeks in order from the fewest books borrowed to the most.                           |
+| Option a (place 2)    | Week 1                                                                                       |
+| Option b (place 4)    | Week 4                                                                                       |
+| Option c (place 1)    | Week 3                                                                                       |
+| Option d (place 3)    | Week 2                                                                                       |
+| Answer                | Week 3 → Week 1 → Week 2 → Week 4                                                            |
+| Hint                  | Count the symbols for each week.                                                             |
+| Why (after answering) | Week 3 has 3 symbols (15 books), Week 1 has 4 (20), Week 2 has 6 (30) and Week 4 has 8 (40). |
+
+### ENGHL-G5-T4-02-03-Q7: Choose one
+
+|                                   | English                                                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t4-books                                                                                                                                |
+| Question                          | Which is the best one-sentence summary of the pictograph and its notes?                                                                 |
+| Option a ✔                        | Borrowing fell in the test week and rose when new comics came.                                                                          |
+| Option b                          | Each book symbol on the pictograph stands for five books.                                                                               |
+| Option c                          | The class has a library with comic books.                                                                                               |
+| Option d                          | Learners borrowed exactly the same number of books every single week.                                                                   |
+| Answer                            | Borrowing fell in the test week and rose when new comics came.                                                                          |
+| Hint                              | A summary gives the main idea, not one small detail.                                                                                    |
+| Why (after answering)             | The main ideas are the low week (tests) and the high week (new comics). The other sentences give only one detail, or misread the graph. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                                  |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                                  |
+| Mix-up if d: GRAPH_MISREAD        | Reads a different row, column, value, symbol or direction in a table, graph, map or key.                                                |
+
+### ENGHL-G5-T4-02-03-Q8: True or false
+
+|                               | English                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Passage                       | t4-books                                                                                                           |
+| Question                      | True or false: The class borrowed fewer books in Week 2 than in Week 1.                                            |
+| Answer                        | False                                                                                                              |
+| Hint                          | Compare the number of symbols for the two weeks.                                                                   |
+| Why (after answering)         | False. Week 2 has 6 symbols (30 books) and Week 1 has 4 symbols (20 books), so more books were borrowed in Week 2. |
+| Mix-up if true: GRAPH_MISREAD | Reads a different row, column, value, symbol or direction in a table, graph, map or key.                           |
 
 ## ENGHL-G5-T4-04-01
 
@@ -1618,6 +4240,88 @@ The gap is shown as `___`.
 | Why (after answering)              | It says her voice WAS music, without 'like' or 'as': a metaphor.                              |
 | Mix-up if b: SIMILE_METAPHOR_MIXED | Mixes up a simile (compares using 'like' or 'as') and a metaphor (says one thing IS another). |
 
+### ENGHL-G5-T4-04-01-Q4: Choose one
+
+|                                   | English                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                          | What is the subject of this sentence? 'After lunch, the hungry goats ate the farmer's cabbages.'       |
+| Option a                          | After lunch                                                                                            |
+| Option b ✔                        | the hungry goats                                                                                       |
+| Option c                          | the farmer's cabbages                                                                                  |
+| Option d                          | ate                                                                                                    |
+| Answer                            | the hungry goats                                                                                       |
+| Hint                              | Ask: who or what did the eating?                                                                       |
+| Why (after answering)             | The goats did the action (ate), so 'the hungry goats' is the subject. The cabbages are the object.     |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                |
+| Mix-up if c: SUBJECT_OBJECT_MIXED | Mixes up the subject (who or what does the action) and the object (who or what the action is done to). |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb).                |
+
+### ENGHL-G5-T4-04-01-Q5: Word bank
+
+|                              | English                                                                                 |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| Question                     | The learners packed ___ bags before the trip.                                           |
+| Option a                     | his                                                                                     |
+| Option b                     | its                                                                                     |
+| Option c ✔                   | their                                                                                   |
+| Option d                     | there                                                                                   |
+| Answer                       | their                                                                                   |
+| Hint                         | The pronoun must match 'the learners'.                                                  |
+| Why (after answering)        | 'The learners' is plural, so we use 'their'. 'There' sounds the same but means a place. |
+| Mix-up if a: PRONOUN_MIXED   | Uses a pronoun that does not match the noun it stands for.                              |
+| Mix-up if b: PRONOUN_MIXED   | Uses a pronoun that does not match the noun it stands for.                              |
+| Mix-up if d: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things. |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T4-04-01-Q6: Choose one
+
+|                                       | English                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                              | 'The classroom was an oven in the afternoon.' What does the metaphor tell us?             |
+| Option a                              | There was a stove in the classroom.                                                       |
+| Option b                              | The learners were baking bread.                                                           |
+| Option c                              | The classroom was dark and quiet.                                                         |
+| Option d ✔                            | The classroom was very hot.                                                               |
+| Answer                                | The classroom was very hot.                                                               |
+| Hint                                  | What is the inside of an oven like?                                                       |
+| Why (after answering)                 | An oven is very hot inside. Saying the classroom WAS an oven means it was very hot.       |
+| Mix-up if a: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if b: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if c: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say. |
+
+### ENGHL-G5-T4-04-01-Q7: Choose one
+
+|                                     | English                                                                                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | A dictionary page has the guide words 'lamp' and 'leaf' at the top. Which word is on that page?                                   |
+| Option a ✔                          | lazy                                                                                                                              |
+| Option b                            | lion                                                                                                                              |
+| Option c                            | label                                                                                                                             |
+| Option d                            | lemon                                                                                                                             |
+| Answer                              | lazy                                                                                                                              |
+| Hint                                | The word must come after 'lamp' and before 'leaf' in alphabetical order.                                                          |
+| Why (after answering)               | 'Lazy' (l-a-z) comes after 'lamp' (l-a-m) and before 'leaf' (l-e). 'Label' is before 'lamp'; 'lemon' and 'lion' are after 'leaf'. |
+| Mix-up if b: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.                                        |
+| Mix-up if c: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.                                        |
+| Mix-up if d: DICTIONARY_ORDER_MIXED | Uses only the first letter (or a different letter) when putting words in dictionary order.                                        |
+
+### ENGHL-G5-T4-04-01-Q8: Choose one
+
+|                                       | English                                                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Question                              | Which situation fits the proverb 'Don't count your chickens before they hatch'?                                       |
+| Option a                              | Musa buys six chickens at the market.                                                                                 |
+| Option b ✔                            | Musa spends his prize money before he knows if he won.                                                                |
+| Option c                              | Musa practises every single day and then wins the big race.                                                           |
+| Option d                              | Musa shares his lunch with a friend.                                                                                  |
+| Answer                                | Musa spends his prize money before he knows if he won.                                                                |
+| Hint                                  | The proverb warns about being too sure of something that has not happened yet.                                        |
+| Why (after answering)                 | Musa is acting as if he has the prize before he knows the result. That is 'counting your chickens before they hatch'. |
+| Mix-up if a: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.                                           |
+| Mix-up if c: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say.                             |
+| Mix-up if d: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say.                             |
+
 ## ENGHL-G5-T4-04-02
 
 ### ENGHL-G5-T4-04-02-Q1: Match
@@ -1662,6 +4366,86 @@ The gap is shown as `___`.
 | Mix-up if b: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                       |
 | Mix-up if c: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                       |
 
+### ENGHL-G5-T4-04-02-Q4: Choose one
+
+|                                | English                                                                                |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| Question                       | In 'A big brown dog barked loudly', which words make the noun phrase?                  |
+| Option a                       | barked loudly                                                                          |
+| Option b                       | loudly                                                                                 |
+| Option c ✔                     | A big brown dog                                                                        |
+| Option d                       | brown dog barked                                                                       |
+| Answer                         | A big brown dog                                                                        |
+| Hint                           | A noun phrase is a noun together with the words that describe it.                      |
+| Why (after answering)          | 'Dog' is the noun, and 'A big brown' describes it. Together they make the noun phrase. |
+| Mix-up if a: PHRASE_KIND_MIXED | Picks a group of words that is not the kind of phrase asked for.                       |
+| Mix-up if b: PHRASE_KIND_MIXED | Picks a group of words that is not the kind of phrase asked for.                       |
+| Mix-up if d: PHRASE_KIND_MIXED | Picks a group of words that is not the kind of phrase asked for.                       |
+
+### ENGHL-G5-T4-04-02-Q5: Word bank
+
+|                                  | English                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question                         | The boat's white ___ filled with wind.                                                                        |
+| Option a                         | sale                                                                                                          |
+| Option b ✔                       | sail                                                                                                          |
+| Option c                         | seal                                                                                                          |
+| Answer                           | sail                                                                                                          |
+| Hint                             | Think about what each word means.                                                                             |
+| Why (after answering)            | A sail is the cloth on a boat that catches the wind. 'Sale' sounds the same but means selling things cheaply. |
+| Mix-up if a: HOMOPHONE_MIXED     | Mixes up words that sound the same but are spelt differently and mean different things.                       |
+| Mix-up if c: CONTEXT_CLUE_MISSED | Picks a meaning for a word that does not fit the sentence or text it is in.                                   |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T4-04-02-Q6: Word bank
+
+|                                | English                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Question                       | We stayed indoors ___ it was very cold.                                                                                        |
+| Option a ✔                     | because                                                                                                                        |
+| Option b                       | but                                                                                                                            |
+| Option c                       | or                                                                                                                             |
+| Option d                       | although                                                                                                                       |
+| Answer                         | because                                                                                                                        |
+| Hint                           | How are the two parts of the sentence linked?                                                                                  |
+| Why (after answering)          | 'Because' joins an action to its reason: we stayed indoors for the reason that it was cold.                                    |
+| Mix-up if b: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+| Mix-up if c: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+| Mix-up if d: CONJUNCTION_MIXED | Uses a joining word (conjunction) that does not show the link between the ideas (for example 'but' where 'because' is needed). |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T4-04-02-Q7: Choose all that apply
+
+|                       | English                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question              | Choose ALL the words that need a capital letter: 'last june my aunt visited kimberley.'                            |
+| Option a ✔            | last                                                                                                               |
+| Option b ✔            | june                                                                                                               |
+| Option c              | aunt                                                                                                               |
+| Option d ✔            | kimberley                                                                                                          |
+| Option e              | visited                                                                                                            |
+| Answer                | last, june, kimberley                                                                                              |
+| Hint                  | Think about the start of a sentence and the names of months and places.                                            |
+| Why (after answering) | 'Last' starts the sentence, 'June' is a month and 'Kimberley' is a place. 'Aunt' and 'visited' are not names here. |
+
+### ENGHL-G5-T4-04-02-Q8: Choose one
+
+|                                    | English                                                                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question                           | Which word means the same as 'enormous' in: 'An enormous whale swam past the boat'?                                                |
+| Option a                           | tiny                                                                                                                               |
+| Option b ✔                         | huge                                                                                                                               |
+| Option c                           | heavy                                                                                                                              |
+| Option d                           | grey                                                                                                                               |
+| Answer                             | huge                                                                                                                               |
+| Hint                               | Think about how big a whale is.                                                                                                    |
+| Why (after answering)              | 'Enormous' means very, very big, so its synonym is 'huge'. 'Tiny' is its antonym.                                                  |
+| Mix-up if a: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if c: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+| Mix-up if d: SYNONYM_ANTONYM_MIXED | Picks a word that is opposite, only close, or not related in meaning when a word with the same (or opposite) meaning is asked for. |
+
 ## ENGHL-G5-T4-04-03
 
 ### ENGHL-G5-T4-04-03-Q1: Choose one
@@ -1702,6 +4486,84 @@ The gap is shown as `___`.
 | Answer                | the – definite article (a particular one); a – indefinite article (any one)    |
 | Hint                  | Is it a particular thing or any thing?                                         |
 | Why (after answering) | 'The' points to a particular thing (definite); 'a' means any one (indefinite). |
+
+### ENGHL-G5-T4-04-03-Q4: Choose one
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Which is the negative form of 'She finished her homework'?                                  |
+| Option a                         | She did not finished her homework.                                                          |
+| Option b                         | She not finished her homework.                                                              |
+| Option c ✔                       | She did not finish her homework.                                                            |
+| Option d                         | She finished not her homework.                                                              |
+| Answer                           | She did not finish her homework.                                                            |
+| Hint                             | Which helping verb shows the past? What happens to the main verb after it?                  |
+| Why (after answering)            | 'Did' already shows the past, so the verb goes back to its base form: did not finish.       |
+| Mix-up if a: NEGATIVE_FORM_MIXED | Puts 'not' in a place, or with a verb form, that does not make a correct negative sentence. |
+| Mix-up if b: NEGATIVE_FORM_MIXED | Puts 'not' in a place, or with a verb form, that does not make a correct negative sentence. |
+| Mix-up if d: NEGATIVE_FORM_MIXED | Puts 'not' in a place, or with a verb form, that does not make a correct negative sentence. |
+
+### ENGHL-G5-T4-04-03-Q5: Choose one
+
+|                                     | English                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Question                            | Change to a question: 'They live near the river.'                                                 |
+| Option a                            | Does they live near the river?                                                                    |
+| Option b                            | They live near the river?                                                                         |
+| Option c                            | Live they near the river?                                                                         |
+| Option d ✔                          | Do they live near the river?                                                                      |
+| Answer                              | Do they live near the river?                                                                      |
+| Hint                                | Which helping word goes with 'they' at the start of a question?                                   |
+| Why (after answering)               | For 'they' in the present tense we start the question with 'Do': Do they live near the river?     |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.             |
+| Mix-up if b: QUESTION_FORM_MIXED    | Keeps the statement word order, or uses a helping verb that does not fit, when making a question. |
+| Mix-up if c: QUESTION_FORM_MIXED    | Keeps the statement word order, or uses a helping verb that does not fit, when making a question. |
+
+### ENGHL-G5-T4-04-03-Q6: Word bank
+
+|                            | English                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| Question                   | ___ moon is very bright tonight.                                                       |
+| Option a ✔                 | The                                                                                    |
+| Option b                   | A                                                                                      |
+| Option c                   | An                                                                                     |
+| Answer                     | The                                                                                    |
+| Hint                       | There is only one moon that we see in the sky.                                         |
+| Why (after answering)      | We use the definite article 'the' for something there is only one of, like the moon.   |
+| Mix-up if b: ARTICLE_MIXED | Mixes up the articles: 'a' and 'an', or 'a/an' (any one) and 'the' (a particular one). |
+| Mix-up if c: ARTICLE_MIXED | Mixes up the articles: 'a' and 'an', or 'a/an' (any one) and 'the' (a particular one). |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T4-04-03-Q7: Choose one
+
+|                                       | English                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                              | What does the idiom 'to hit the books' mean?                                              |
+| Option a                              | to throw books on the floor                                                               |
+| Option b ✔                            | to study hard                                                                             |
+| Option c                              | to buy a lot of new books                                                                 |
+| Option d                              | to tidy up a bookshelf                                                                    |
+| Answer                                | to study hard                                                                             |
+| Hint                                  | An idiom does not mean exactly what its words say. When do people say it?                 |
+| Why (after answering)                 | 'To hit the books' means to start studying hard, for example before a test.               |
+| Mix-up if a: LITERAL_READING          | Reads a figure of speech or idiom word for word instead of for its meaning.               |
+| Mix-up if c: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say. |
+| Mix-up if d: FIGURATIVE_MEANING_MIXED | Picks a meaning or situation that does not match what an idiom or proverb is used to say. |
+
+### ENGHL-G5-T4-04-03-Q8: Choose all that apply
+
+|                       | English                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Question              | Choose ALL the adjectives: 'The tall giraffe ate the green leaves.'                                                  |
+| Option a              | giraffe                                                                                                              |
+| Option b ✔            | tall                                                                                                                 |
+| Option c              | ate                                                                                                                  |
+| Option d ✔            | green                                                                                                                |
+| Option e              | leaves                                                                                                               |
+| Answer                | tall, green                                                                                                          |
+| Hint                  | Adjectives describe nouns.                                                                                           |
+| Why (after answering) | 'Tall' describes the giraffe and 'green' describes the leaves. 'Giraffe' and 'leaves' are nouns and 'ate' is a verb. |
 
 ## Classroom only (no questions)
 
