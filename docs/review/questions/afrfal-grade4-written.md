@@ -18,7 +18,7 @@ Reading passage: opsom-bome (Leerders plant 50 bome by hul skool).
 
 |                | Afrikaans                                                                                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, waarom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde.    |
+| Question       | Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, hoekom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde.    |
 | Model answer   | 1. Graad 4-leerders het 50 bome geplant. 2. Hulle het dit verlede Vrydag by hul skool gedoen. 3. Die skool het geen skadu gehad nie. 4. 'n Kwekery het die boompies geskenk. 5. Ouers het gegrawe, en die leerders het geplant en natgegooi. |
 | Marking points | 1. Graad 4-leerders het 50 bome geplant; 2. Verlede Vrydag by hul skool; 3. Die skool het geen skadu gehad nie; 4. 'n Kwekery het die boompies geskenk; 5. Ouers het gegrawe, leerders het geplant en natgegooi                              |
 

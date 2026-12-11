@@ -8,7 +8,7 @@
     "opsom-bome": {
       "af": {
         "title": "Leerders plant 50 bome by hul skool",
-        "text": "Deur Thabo Nkosi\n\nKLEINDORP – Die Graad 4-leerders van Laerskool Sonskyn het verlede Vrydag 50 bome op hul skoolterrein geplant.\n\nDaar was geen skadu by die skool nie. In die somer moes die leerders in die son eet en speel. Daarom het hulle besluit om bome te plant.\n\n'n Kwekery in die dorp het die klein boompies geskenk. Elke klas het 'n paar bome langs die sportveld geplant. Elke boom het 'n kaartjie met die naam van die klas gekry. Die ouers het die gate gegrawe, en die leerders het die bome geplant en water gegee.\n\n“Ons sal elke week vir ons boom water gee,” het Lindiwe (9) gesê.\n\nDie hoof, mnr. Pillay, is baie trots. “Oor 'n paar jaar kan die leerders koel onder die bome sit,” het hy gesê."
+        "text": "Deur Thabo Nkosi\n\nKLEINDORP – Die Graad 4-leerders van 'n laerskool in Kleindorp het verlede Vrydag 50 bome op hul skoolterrein geplant.\n\nDaar was geen skadu by die skool nie. In die somer moes die leerders in die son eet en speel. Daarom het hulle besluit om bome te plant.\n\n'n Kwekery in die dorp het die klein boompies geskenk. Elke klas het 'n paar bome langs die sportveld geplant. Elke boom het 'n kaartjie met die naam van die klas gekry. Die ouers het die gate gegrawe, en die leerders het die bome geplant en water gegee.\n\n“Ons sal elke week vir ons boom water gee,” het Lindiwe (9) gesê.\n\nDie hoof, mnr. Pillay, is baie trots. “Oor 'n paar jaar kan die leerders koel onder die bome sit,” het hy gesê."
       }
     }
   },
@@ -21,7 +21,7 @@
       "passage": "opsom-bome",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, waarom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde.",
+        "prompt": "Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, hoekom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde.",
         "model": "1. Graad 4-leerders het 50 bome geplant. 2. Hulle het dit verlede Vrydag by hul skool gedoen. 3. Die skool het geen skadu gehad nie. 4. 'n Kwekery het die boompies geskenk. 5. Ouers het gegrawe, en die leerders het geplant en natgegooi.",
         "points": [
           "Graad 4-leerders het 50 bome geplant",
