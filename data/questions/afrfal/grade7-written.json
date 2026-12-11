@@ -4,6 +4,26 @@
   "grade": 7,
   "language": "af",
   "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "opsom-houer": {
+      "af": {
+        "title": "'n Biblioteek in 'n houer",
+        "text": "Deur Lerato Dube, Skoolnuus\n\nLaerskool Rivierkant in Limpopo het nooit 'n biblioteek gehad nie. Die skool het net 'n paar ou boeke in 'n kas in die personeelkamer gehad. Nou het die leerders 'n nuwe biblioteek, en dit is in 'n ou skeepshouer!\n\n'n Plaaslike besigheid het die houer aan die skool geskenk. Ouers en onderwysers het die houer in drie naweke heeltemal verander. Hulle het vensters uitgesny, die mure geverf en rakke ingesit. Die boeke staan op die rakke volgens onderwerp. Op die dak is 'n sonpaneel wat krag vir die ligte en 'n waaier gee.\n\nMense van die dorp het meer as 2 000 boeke geskenk. Daar is storieboeke, tydskrifte en boeke oor diere, sport en die ruimte. Die boeke is in Afrikaans, Engels en Sepedi. Die leerders het self 'n naam vir die biblioteek gekies: Die Boekeboot.\n\nElke graad besoek die biblioteek een keer per week. Leerders mag twee boeke op 'n slag uitneem. Graad 7-leerders help in die pouses as biblioteekassistente.\n\nMe. Mokoena, die hoof, sê die leerders lees nou baie meer. “Kinders wat nooit 'n boek wou optel nie, staan nou in 'n ry om in te gaan,” sê sy.\n\nDie skool het nog een probleem: in die somer word die houer baie warm. Die ouers samel nou geld in om 'n ekstra dak bo-oor die houer te bou."
+      }
+    },
+    "opsom-aansluitvorm": {
+      "af": {
+        "title": "Hoe vul jy 'n aansluitingsvorm in?",
+        "text": "Wil jy by die skool se netbal- of sokkerklub aansluit? Dan moet jy eers 'n aansluitingsvorm invul. Hier is 'n paar wenke.\n\nLees eers die hele vorm deur. So weet jy watter inligting jy nodig het voordat jy begin skryf.\n\nGebruik 'n blou of swart pen en skryf in drukskrif. Dan kan die afrigter jou inligting maklik lees. Moenie potlood gebruik nie, want potlood kan maklik uitgevee word.\n\nVul jou volle naam, van, graad en klas in. Skryf ook die telefoonnommer van 'n ouer of voog. Die klub het dit nodig as daar tydens 'n wedstryd iets gebeur.\n\nParty vrae het blokkies. Maak 'n regmerkie in die blokkie wat by jou pas. Maak net een regmerkie per vraag, tensy die vraag sê dat jy meer as een mag kies. As 'n vraag nie by jou pas nie, skryf “n.v.t.”. Dit beteken “nie van toepassing nie”. Moenie blokkies leeg los nie.\n\nOp die vorm is daar ook 'n kort vraelys oor die dae waarop jy kan oefen. Die afrigter gebruik dit om die oefentye te beplan, beantwoord dit dus eerlik.\n\nOnderaan die vorm moet 'n ouer of voog teken en die datum skryf. Sonder 'n handtekening mag jy nie aan wedstryde deelneem nie.\n\nLees die vorm laastens weer deur. Kyk of jy niks uitgelaat het nie. Gee dit dan voor Vrydag aan jou afrigter."
+      }
+    },
+    "opsom-notule": {
+      "af": {
+        "title": "Hoe skryf jy 'n notule?",
+        "text": "Elke klub of komitee hou vergaderings. Die sekretaris skryf dan 'n notule. 'n Notule is 'n kort, amptelike verslag van wat by die vergadering gebeur het en wat besluit is.\n\nVoor die vergadering stuur die sekretaris 'n kennisgewing en 'n agenda aan al die lede. Die agenda is 'n lys van die sake wat bespreek sal word. Die notule volg dieselfde volgorde as die agenda.\n\nBo-aan die notule skryf jy die naam van die klub, die datum, die tyd en die plek van die vergadering. Daarna skryf jy wie teenwoordig was en wie afwesig was. Lede wat laat weet het dat hulle nie kan kom nie, is “afwesig met verskoning”.\n\nTydens die vergadering luister die sekretaris goed en maak notas. Hy of sy skryf nie elke woord neer nie, net die belangrikste punte en besluite. 'n Goeie notule is kort en duidelik, sodat lede wat afwesig was, kan lees wat gebeur het. Skryf ook wie watter taak gaan doen en wanneer.\n\nDie notule word in die verlede tyd en in formele taal geskryf. Gebruik volsinne en moenie jou eie mening gee nie.\n\nAan die einde skryf jy die datum van die volgende vergadering en die tyd waarop die vergadering afgesluit is. By die volgende vergadering lees die lede die notule, en die voorsitter teken dit as dit korrek is."
+      }
+    }
+  },
   "questions": [
     {
       "id": "AFRFAL-G7-T1-02-01-W1",
@@ -183,35 +203,35 @@
       "objective": "AFRFAL-G7-T1-02-04",
       "format": "on_paper",
       "marks": 10,
-      "passage": "t1-artikel",
+      "passage": "opsom-houer",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van die artikel “Skermtyd: is dit regtig so sleg?” in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
-        "model": "1. Graad 7's spandeer omtrent vyf uur per dag voor 'n skerm. 2. Dit sluit fone, rekenaars en TV in. 3. Baie ouers is bekommerd. 4. Te veel skermtyd kan slaap versteur. 5. Skerms help ook met huiswerk, leer en kontak met familie. 6. Die skrywer sê die probleem is hoe ons skerms gebruik. 7. Sit jou foon 'n uur voor slaaptyd weg.",
+        "prompt": "Skryf op papier 'n opsomming van die artikel “'n Biblioteek in 'n houer” in 7 genommerde punte. Gee net die hoofgedagtes. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.",
+        "model": "1. 'n Skool in Limpopo het geen biblioteek gehad nie. 2. Nou is daar een in 'n ou skeepshouer. 3. Ouers en onderwysers het die houer omgebou. 4. Mense het baie boeke geskenk. 5. Elke graad gaan weekliks biblioteek toe. 6. Die leerders lees nou baie meer. 7. In die somer is die houer te warm.",
         "points": [
-          "Graad 7's: omtrent vyf uur per dag voor skerms",
-          "Fone, rekenaars en TV",
-          "Ouers is bekommerd",
-          "Te veel skermtyd versteur slaap",
-          "Skerms help met huiswerk, leer, familie",
-          "Die probleem is hoe ons dit gebruik",
-          "Sit die foon 'n uur voor slaaptyd weg",
+          "Skool in Limpopo het geen biblioteek gehad nie",
+          "Nuwe biblioteek in 'n ou skeepshouer",
+          "Ouers en onderwysers het die houer omgebou",
+          "Mense van die dorp het (meer as 2 000) boeke geskenk",
+          "Elke graad een keer per week; twee boeke op 'n slag",
+          "Leerders lees nou baie meer",
+          "Probleem: die houer word in die somer te warm (geld vir 'n dak)",
           "In volsinne geskryf",
           "In eie woorde (nie uit die teks oorgeskryf nie)",
-          "Genommerde punte, omtrent 70 woorde of minder"
+          "Genommerde punte, 40 tot 50 woorde"
         ]
       },
       "pointsEn": [
-        "Grade 7s: about five hours a day on screens",
-        "Phones, computers and TV",
-        "Parents are worried",
-        "Too much screen time disturbs sleep",
-        "Screens help with homework, learning, family",
-        "The problem is how we use them",
-        "Put the phone away an hour before bedtime",
+        "School in Limpopo had no library",
+        "New library in an old shipping container",
+        "Parents and teachers converted the container",
+        "People of the town donated (more than 2 000) books",
+        "Each grade once a week; two books at a time",
+        "Learners now read much more",
+        "Problem: the container gets too hot in summer (money for a roof)",
         "Written in full sentences",
         "In own words (not copied from the text)",
-        "Numbered points, about 70 words or fewer"
+        "Numbered points, 40 to 50 words"
       ]
     },
     {
@@ -423,35 +443,35 @@
       "objective": "AFRFAL-G7-T2-02-04",
       "format": "on_paper",
       "marks": 10,
-      "passage": "t2-instruksie",
+      "passage": "opsom-aansluitvorm",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van hoe om 'n groentetuin in 'n bak te plant, in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
-        "model": "1. Kry 'n bak met gaatjies in die bodem. 2. Sit klippies onder in. 3. Vul die bak met potgrond. 4. Plant die saad omtrent 1 cm diep. 5. Gee dadelik water, maar nie te veel nie. 6. Sit die bak waar dit ses uur son kry. 7. Gee water as die grond droog voel.",
+        "prompt": "Skryf op papier 'n opsomming van die wenke in “Hoe vul jy 'n aansluitingsvorm in?” in 7 genommerde punte. Gee net die belangrikste feite. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.",
+        "model": "1. Lees die hele vorm deur. 2. Skryf in drukskrif met 'n pen. 3. Gee jou besonderhede en 'n ouer se nommer. 4. Skryf “n.v.t.” waar nodig en los geen blokkie leeg nie. 5. Beantwoord die vraelys oor oefendae eerlik. 6. 'n Ouer of voog teken. 7. Lees weer deur en gee dit voor Vrydag in.",
         "points": [
-          "'n Bak met gaatjies in die bodem",
-          "Klippies onder in",
-          "Vul met potgrond",
-          "Plant saad 1 cm diep (of saailinge)",
-          "Gee water, maar nie papnat nie",
-          "Ten minste ses uur son per dag",
-          "Water gee as die grond droog voel",
+          "Lees eers die hele vorm",
+          "Blou of swart pen, drukskrif (nie potlood nie)",
+          "Naam, van, graad, klas en 'n ouer/voog se nommer",
+          "Een regmerkie; n.v.t. waar nodig; geen leë blokkies",
+          "Beantwoord die vraelys oor oefendae eerlik",
+          "Ouer of voog teken en skryf die datum",
+          "Lees weer deur; gee voor Vrydag in",
           "In volsinne geskryf",
           "In eie woorde (nie uit die teks oorgeskryf nie)",
-          "Genommerde punte, omtrent 70 woorde of minder"
+          "Genommerde punte, 40 tot 50 woorde"
         ]
       },
       "pointsEn": [
-        "A container with holes in the bottom",
-        "Stones at the bottom",
-        "Fill with potting soil",
-        "Plant seeds 1 cm deep (or seedlings)",
-        "Water, but not soaking wet",
-        "At least six hours of sun a day",
-        "Water when the soil feels dry",
+        "First read the whole form",
+        "Blue or black pen, block letters (not pencil)",
+        "Name, surname, grade, class and a parent's/guardian's number",
+        "One tick; n/a where needed; no empty boxes",
+        "Answer the questionnaire about practice days honestly",
+        "Parent or guardian signs and writes the date",
+        "Read it through again; hand in before Friday",
         "Written in full sentences",
         "In own words (not copied from the text)",
-        "Numbered points, about 70 words or fewer"
+        "Numbered points, 40 to 50 words"
       ]
     },
     {
@@ -666,35 +686,35 @@
       "objective": "AFRFAL-G7-T4-02-02",
       "format": "on_paper",
       "marks": 10,
-      "passage": "t4-notule",
+      "passage": "opsom-notule",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van die belangrikste punte in die notule van die leerderraad in 7 punte. Gebruik volsinne en jou eie woorde, omtrent 70 woorde of minder.",
-        "model": "1. Die leerderraad het op 5 November in klas 7A vergader. 2. Thando was die voorsitter en Megan die sekretaris. 3. Liam was afwesig met verskoning. 4. Leerders wil gesonder kos by die snoepiewinkel hê. 5. Ayesha sal met die hoof praat. 6. Die Graad 7-afskeid is op 28 November, en Pieter en Sizwe versier die saal. 7. Die volgende vergadering is op 19 November.",
+        "prompt": "Skryf op papier 'n opsomming van die teks “Hoe skryf jy 'n notule?” in 7 genommerde punte. Gee net die belangrikste feite. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.",
+        "model": "1. 'n Notule is 'n amptelike verslag van 'n vergadering. 2. Dit volg die volgorde van die agenda. 3. Bo-aan kom die datum, tyd en plek. 4. Noem wie teenwoordig en afwesig was. 5. Skryf net belangrike besluite en take neer. 6. Gebruik die verlede tyd en formele taal. 7. Die voorsitter teken die notule later.",
         "points": [
-          "Vergadering op 5 November in klas 7A",
-          "Thando voorsitter, Megan sekretaris",
-          "Liam afwesig met verskoning",
-          "Leerders wil gesonder kos by die snoepiewinkel",
-          "Ayesha praat met die hoof",
-          "Afskeid op 28 November; Pieter en Sizwe versier",
-          "Volgende vergadering 19 November",
+          "Notule: kort, amptelike verslag van 'n vergadering",
+          "Volg die volgorde van die agenda",
+          "Bo-aan: naam van die klub, datum, tyd, plek",
+          "Wie teenwoordig en afwesig (met verskoning) was",
+          "Net belangrike punte, besluite en wie wat doen",
+          "Verlede tyd, formele taal, volsinne, geen eie mening",
+          "Einde: volgende vergadering, afsluiting; voorsitter teken later",
           "In volsinne geskryf",
           "In eie woorde (nie uit die teks oorgeskryf nie)",
-          "Genommerde punte, omtrent 70 woorde of minder"
+          "Genommerde punte, 40 tot 50 woorde"
         ]
       },
       "pointsEn": [
-        "Meeting on 5 November in class 7A",
-        "Thando chairperson, Megan secretary",
-        "Liam absent with apology",
-        "Learners want healthier food at the tuck shop",
-        "Ayesha will speak to the principal",
-        "Farewell on 28 November; Pieter and Sizwe decorate",
-        "Next meeting 19 November",
+        "Minutes: a short, official record of a meeting",
+        "Follow the order of the agenda",
+        "At the top: club name, date, time, place",
+        "Who was present and absent (with apology)",
+        "Only important points, decisions and who does what",
+        "Past tense, formal language, full sentences, no own opinion",
+        "End: next meeting, closing time; chairperson signs later",
         "Written in full sentences",
         "In own words (not copied from the text)",
-        "Numbered points, about 70 words or fewer"
+        "Numbered points, 40 to 50 words"
       ]
     },
     {

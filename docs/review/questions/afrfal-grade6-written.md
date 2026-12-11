@@ -579,14 +579,14 @@ Rules: spelling counts; a different single word is marked wrong.
 
 ### AFRFAL-G6-T4-03-02-W1: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t4-aanwysings (Hoe kom ek by die biblioteek?).
+Reading passage: opsom-voerder (Maak 'n voëlvoerder van 'n bottel).
 
-|                | Afrikaans                                                                                                                                                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Skryf op papier 'n opsomming van Thandi se aanwysings in 5 punte, in jou eie woorde.                                                                                                                                       |
-| Model answer   | 1. Loop by die skoolhek uit en draai links in Kerkstraat. 2. Loop reguit tot by die robot. 3. Steek by die voetoorgang oor. 4. Draai regs in Markstraat. 5. Die biblioteek is die derde gebou links, langs die poskantoor. |
-| Marking points | 1. Uit by die skoolhek, links in Kerkstraat; 2. Reguit tot by die robot; 3. Oor by die voetoorgang; 4. Regs in Markstraat; 5. Derde gebou links, langs die poskantoor                                                      |
+|                | Afrikaans                                                                                                                                                                                                                                                                                                            |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Skryf op papier 'n opsomming van die instruksies in “Maak 'n voëlvoerder van 'n bottel” in 5 genommerde punte. Gee net die belangrikste stappe in die regte volgorde. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 50 tot 60 woorde in volsinne en in jou eie woorde.                          |
+| Model answer   | 1. Jy het 'n leë bottel, twee houtlepels, tou en voëlsaad nodig. 2. Was die bottel en laat dit goed droog word. 3. 'n Grootmens sny gate vir die lepels en klein gaatjies vir die saad. 4. Gooi saad in, draai die doppie op en bind tou om die nek. 5. Hang dit hoog op, weg van katte, en maak dit weekliks skoon. |
+| Marking points | 1. Benodigdhede: leë bottel, twee houtlepels, tou, tregter, voëlsaad; 2. Was die bottel en laat dit droog word; 3. 'n Grootmens sny gate vir die lepels en gaatjies vir die saad; 4. Saad in (met 'n tregter), doppie op, tou om die nek; 5. Hang op waar katte nie kan kom nie; weekliks skoonmaak                  |
 
-Marking points in English for the parent: 1. Out of the school gate, left into Kerkstraat; 2. Straight to the traffic light; 3. Cross at the pedestrian crossing; 4. Right into Markstraat; 5. Third building on the left, next to the post office
+Marking points in English for the parent: 1. Materials: empty bottle, two wooden spoons, string, funnel, birdseed; 2. Wash the bottle and let it dry; 3. An adult cuts holes for the spoons and small holes for the seed; 4. Seed in (with a funnel), cap on, string around the neck; 5. Hang where cats cannot reach; clean weekly
 
 Rules: this is the test's summary.

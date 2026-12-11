@@ -4,6 +4,26 @@
   "grade": 7,
   "language": "en",
   "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "t1-summary": {
+      "en": {
+        "title": "The library that comes to you",
+        "text": "THE LIBRARY THAT COMES TO YOU\n\nIn many villages in the Eastern Cape, the nearest library is more than fifty kilometres away. Most families cannot pay for a taxi to town just to borrow a book. As a result, many children have very few books to read at home.\n\nA group of retired teachers decided to change this. Three years ago, they bought an old bus and turned it into a library. They took out the seats, built wooden shelves and filled them with more than two thousand books in English, isiXhosa and Afrikaans.\n\nToday the bus visits twelve schools. It stops at each school once every two weeks. Learners may borrow two books at a time and must bring them back at the next visit.\n\nThe teachers at these schools have seen a big difference. Learners read more often, and their spelling and writing have improved. \"Before the bus came, my learners read only their textbooks,\" says Mr Peter Jacobs, a Grade 7 teacher. \"Now they argue about which story is the best!\"\n\nHowever, the project has some problems. The old bus often breaks down, and new books are expensive. The group is asking local businesses to help with money and asking families to give books that they no longer need.\n\nIn my opinion, every village deserves a library like this one."
+      }
+    },
+    "t2-summary": {
+      "en": {
+        "title": "From kitchen scraps to rich compost",
+        "text": "FROM KITCHEN SCRAPS TO RICH COMPOST\n\nEvery day, South African homes and schools throw away large amounts of food waste. Most of it ends up at rubbish dumps, where it rots and gives off gases that harm the environment. Yet this waste could become something useful: compost.\n\nCompost is dark, crumbly material that looks like soil made from rotting plant material. Gardeners love it because it feeds plants and helps the soil to hold water. This is very useful in dry areas, where every drop counts.\n\nMaking compost is easy. First, choose a shady corner of the garden and mark out a space about one metre wide. Next, build the heap in layers. Put down a layer of dry \"brown\" material, such as dead leaves, twigs or torn newspaper. Then add a layer of \"green\" material, such as vegetable peels, fruit skins, tea leaves and grass cuttings. Keep adding layers until the heap is about one metre high. Do not add meat, bones or oily food, because these attract rats and flies.\n\nAfter that, look after the heap. Sprinkle it with water once a week so that it stays damp, like a cloth that has been squeezed out. Turn it over with a garden fork every two weeks to let air in.\n\nAfter about three months, the compost will be ready. Spread it around your vegetables and watch them grow."
+      }
+    },
+    "t4-summary": {
+      "en": {
+        "title": "Email: Beach clean-up",
+        "text": "From: ecoclub@example.org\nTo: grade7@example.org\nSubject: Beach clean-up next Saturday\n\nDear Grade 7 learners\n\nOur school's Eco Club is organising a beach clean-up, and we would like you to join us. It will take place next Saturday at the beach near the harbour. We will meet at the lifeguard tower at eight o'clock and finish at twelve.\n\nWhy are we doing this? Last month our club counted the rubbish on a short part of the beach. In only one hour, we picked up more than 400 bottle caps, 150 sweet wrappers and many pieces of fishing line. Plastic like this does not rot away. Sea birds, turtles and fish often swallow it or get caught in it, which can hurt or even kill them.\n\nPlease wear a hat, sunscreen and closed shoes, and bring a water bottle. We will give everyone gloves and bags. Learners will work in groups of five, and each group will have a teacher or a parent with them. Nobody may go into the water. If it rains, the clean-up will move to the following Saturday.\n\nTo take part, ask a parent or guardian to sign the form on the school notice board. Then hand it to Mr Naidoo by Wednesday.\n\nEvery learner who helps will receive a certificate. Together we can keep our beach clean and safe.\n\nKind regards\nZanele Mokoena\nEco Club Chairperson"
+      }
+    }
+  },
   "questions": [
     {
       "id": "ENGFAL-G7-T1-02-01-W1",
@@ -177,22 +197,22 @@
       "format": "on_paper",
       "marks": 10,
       "en": {
-        "prompt": "On paper, summarise the article “Too much screen time?” in 5 points. Give only the main ideas, not small details. Use full sentences and your own words, 40 words or fewer.",
-        "model": "1. Many teens use phones for too long each day. 2. This harms their health. 3. They lose time for other activities. 4. Switching off earlier helps. 5. Phones are useful, but we must limit them.",
+        "prompt": "On paper, summarise the article “The library that comes to you” in 5 points. Give only the main ideas, not small details or the writer's opinion. Use full sentences and your own words, 40 to 50 words (the point numbers do not count).",
+        "model": "1. Village children live far from libraries and have few books. 2. Retired teachers changed an old bus into a library. 3. The bus visits schools so learners can borrow books. 4. Learners now read and write better. 5. The bus breaks down, so they need money and books.",
         "points": [
-          "Teenagers spend too long on their phones (more than five hours a day)",
-          "Too much screen time harms health (sleep, eyes, headaches given as one idea)",
-          "It leaves less time for other activities (sport, reading, friends)",
-          "Switching off earlier helps (Lerato's example given as one idea)",
-          "Phones are useful but we must learn to put them down",
+          "Village children live far from a library / have few books at home",
+          "Retired teachers turned an old bus into a library",
+          "The bus visits (twelve) schools regularly and learners borrow books",
+          "Learners now read more / their spelling and writing have improved",
+          "The bus breaks down and books are expensive, so they ask for money / book donations (one idea)",
           "Written in full sentences",
           "In own words (not copied from the text)",
           "Main ideas only (no small details, examples or quotes)",
-          "Within the word limit (40 words or fewer)",
+          "Within the word limit (40 to 50 words)",
           "Correct spelling and punctuation"
         ]
       },
-      "passage": "t1-magazine",
+      "passage": "t1-summary",
       "summary": true
     },
     {
@@ -374,22 +394,22 @@
       "format": "on_paper",
       "marks": 10,
       "en": {
-        "prompt": "On paper, summarise how to make the pap and chakalaka in 5 points. Join steps that belong together and leave out the list of ingredients. Use full sentences and your own words, 40 words or fewer.",
-        "model": "1. Boil salted water. 2. Stir in the maize meal slowly. 3. Cook it covered on low heat for 20 minutes, stirring often. 4. Warm the chakalaka. 5. Serve the pap with the chakalaka on top.",
+        "prompt": "On paper, summarise the text “From kitchen scraps to rich compost” in 5 points. Give the main ideas and join steps that belong together; leave out the lists of examples. Use full sentences and your own words, 40 to 50 words (the point numbers do not count).",
+        "model": "1. Food waste at dumps harms the environment, but it can become compost. 2. Compost feeds plants and keeps soil moist. 3. Build a heap from layers of dry and green plant waste, without meat. 4. Keep it damp and turn it often. 5. Use it after three months.",
         "points": [
-          "Boil the water with salt",
-          "Add the maize meal slowly and stir",
-          "Cook covered on low heat for 20 minutes, stirring often (steps joined)",
-          "Heat the chakalaka",
-          "Serve the pap with the chakalaka on top",
+          "Food waste at dumps harms the environment but can be turned into compost",
+          "Compost feeds plants and helps soil hold water",
+          "Build the heap in layers of dry (brown) and fresh (green) plant material, no meat / bones / oily food (steps joined) (the no-meat warning is not needed for the mark)",
+          "Keep the heap damp and turn it regularly (steps joined)",
+          "The compost is ready after about three months to use in the garden",
           "Written in full sentences",
           "In own words (not copied from the text)",
           "Main ideas only (no small details, examples or quotes)",
-          "Within the word limit (40 words or fewer)",
+          "Within the word limit (40 to 50 words)",
           "Correct spelling and punctuation"
         ]
       },
-      "passage": "t2-recipe",
+      "passage": "t2-summary",
       "summary": true
     },
     {
@@ -621,22 +641,22 @@
       "format": "on_paper",
       "marks": 10,
       "en": {
-        "prompt": "On paper, summarise Ayesha's email to Anna in 5 points. Give only the main ideas. Use full sentences and your own words, 40 words or fewer.",
-        "model": "1. Ayesha thanks Anna for her news about the snow. 2. Durban has a hot summer and no snow. 3. She is going on a school trip next week. 4. She will send photos. 5. She asks about Anna's Christmas.",
+        "prompt": "On paper, summarise the Eco Club's email to the Grade 7 learners in 5 points. Give only the main ideas, not small details such as numbers and names. Use full sentences and your own words, 40 to 50 words (the point numbers do not count).",
+        "model": "1. The Eco Club invites Grade 7 learners to a beach clean-up next Saturday. 2. The club found lots of plastic on the beach. 3. Plastic harms sea animals. 4. Learners need sun protection and water and will work in supervised groups. 5. A signed form is needed by Wednesday.",
         "points": [
-          "Ayesha thanks Anna for her email (about the snow)",
-          "Durban has no snow; it is a hot summer there",
-          "She is going on a school trip to the Drakensberg next week",
-          "She will send photos",
-          "She asks Anna to write about her Christmas holidays",
+          "The Eco Club invites Grade 7s to a beach clean-up (next Saturday morning)",
+          "A lot of plastic / rubbish was found on the beach",
+          "Plastic does not rot and harms / kills sea animals",
+          "Bring a hat, sunscreen and water; work in groups with an adult (safety rules as one idea)",
+          "Hand in a form signed by a parent by Wednesday to take part",
           "Written in full sentences",
           "In own words (not copied from the text)",
           "Main ideas only (no small details, examples or quotes)",
-          "Within the word limit (40 words or fewer)",
+          "Within the word limit (40 to 50 words)",
           "Correct spelling and punctuation"
         ]
       },
-      "passage": "t4-email",
+      "passage": "t4-summary",
       "summary": true
     },
     {

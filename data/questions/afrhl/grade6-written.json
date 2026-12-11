@@ -4,6 +4,14 @@
   "grade": 6,
   "language": "af",
   "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "opsom-wurmplaas": {
+      "af": {
+        "title": "Bou jou eie wurmplaas",
+        "text": "Erdwurms is 'n tuinier se beste vriende. Hulle eet kombuisafval soos groenteskille en verander dit in ryk kompos wat plante laat groei. Met 'n paar eenvoudige stappe kan jy by die huis of by die skool 'n wurmplaas bou.\n\nEerstens het jy twee ou plastiekbakke nodig wat in mekaar pas, en 'n deksel. Vra 'n grootmens om tien klein gaatjies in die bodem van die boonste bak te boor. Deur die gaatjies loop die vloeistof na die onderste bak. Boor ook 'n paar gaatjies in die deksel sodat die wurms lug kry.\n\nMaak dan vir die wurms 'n bed. Skeur koerantpapier in repe, maak dit nat en druk die water uit totdat dit soos 'n uitgedrukte spons voel. Sprei die repe in die boonste bak en strooi 'n handvol grond daaroor.\n\nNou is dit tyd vir die wurms. Jy kan rooiwurms by 'n kwekery koop of by iemand kry wat al 'n wurmplaas het. Sit hulle versigtig op die bed en maak die deksel toe. Gee hulle 'n paar dae om gewoond te raak. Hou die bed klam, maar nie papnat nie.\n\nVoer die wurms daarna een keer per week met klein stukkies groente- en vrugteskille, teesakkies en eierdoppe. Moet nooit vleis, uie of lemoenskille in die bak sit nie, want dit trek vlieë aan of maak die wurms siek.\n\nSit die wurmplaas op 'n koel plek in die skadu. Wurms hou nie van direkte son of harde reën nie.\n\nNa drie tot vier maande is die boonste bak vol donker, krummelrige kompos. Skep dit uit en meng dit met jou potgrond. Die vloeistof in die onderste bak kan jy met water verdun en vir jou plante gee."
+      }
+    }
+  },
   "questions": [
     {
       "id": "AFRHL-G6-T1-02-01-W1",
@@ -655,25 +663,25 @@
       "objective": "AFRHL-G6-T4-03-02",
       "format": "on_paper",
       "marks": 5,
-      "passage": "t2-resep",
+      "passage": "opsom-wurmplaas",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van die resep vir piesangbrood in 5 punte, in jou eie woorde.",
-        "model": "1. Verhit die oond en smeer die pan. 2. Druk die piesangs fyn. 3. Klits die eiers, suiker en olie by. 4. Sif die droë bestanddele by en meng liggies. 5. Bak 50 minute en laat dit 10 minute afkoel.",
+        "prompt": "Skryf op papier 'n puntsgewyse opsomming van die instruksies in “Bou jou eie wurmplaas” in 5 genommerde punte. Gee net die belangrikste stappe in die regte volgorde. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 60 tot 70 woorde in volsinne en in jou eie woorde.",
+        "model": "1. Kry twee bakke wat in mekaar pas, en laat 'n grootmens gaatjies in die boonste bak en deksel boor. 2. Maak 'n bed van klam koerantrepe en 'n bietjie grond. 3. Sit rooiwurms op die bed en maak toe. 4. Voer hulle weekliks met groente- en vrugteafval, maar nooit vleis, uie of lemoenskille nie. 5. Hou die wurmplaas koel en in die skadu, en oes die kompos na drie tot vier maande.",
         "points": [
-          "Verhit die oond en smeer die pan",
-          "Druk die piesangs fyn",
-          "Klits eiers, suiker en olie by",
-          "Sif die koekmeel, bakpoeier en sout by en meng",
-          "Bak 50 minute en laat afkoel"
+          "Twee bakke wat in mekaar pas; 'n grootmens boor gaatjies (bodem en deksel)",
+          "Bed van klam/nat koerantrepe met 'n bietjie grond",
+          "Sit (rooi)wurms op die bed en maak toe",
+          "Voer weekliks groente-/vrugteafval; geen vleis, uie of lemoenskille",
+          "Koel plek in die skadu; kompos na 3 tot 4 maande uitskep"
         ]
       },
       "pointsEn": [
-        "Heat the oven and grease the pan",
-        "Mash the bananas",
-        "Beat in the eggs, sugar and oil",
-        "Sift in the flour, baking powder and salt and mix",
-        "Bake for 50 minutes and let it cool"
+        "Two containers that fit inside each other; an adult drills holes (bottom and lid)",
+        "Bed of damp/wet newspaper strips with a little soil",
+        "Put the (red) worms on the bed and close it",
+        "Feed vegetable/fruit scraps weekly; no meat, onions or orange peel",
+        "Cool place in the shade; scoop out compost after 3 to 4 months"
       ]
     }
   ]

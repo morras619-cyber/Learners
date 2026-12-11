@@ -571,14 +571,14 @@ Rules: spelling counts; a different single word is marked wrong.
 
 ### AFRHL-G6-T4-03-02-W1: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t2-resep (Piesangbrood (8 snye)).
+Reading passage: opsom-wurmplaas (Bou jou eie wurmplaas).
 
-|                | Afrikaans                                                                                                                                                                                            |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Skryf op papier 'n opsomming van die resep vir piesangbrood in 5 punte, in jou eie woorde.                                                                                                           |
-| Model answer   | 1. Verhit die oond en smeer die pan. 2. Druk die piesangs fyn. 3. Klits die eiers, suiker en olie by. 4. Sif die droë bestanddele by en meng liggies. 5. Bak 50 minute en laat dit 10 minute afkoel. |
-| Marking points | 1. Verhit die oond en smeer die pan; 2. Druk die piesangs fyn; 3. Klits eiers, suiker en olie by; 4. Sif die koekmeel, bakpoeier en sout by en meng; 5. Bak 50 minute en laat afkoel                 |
+|                | Afrikaans                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Skryf op papier 'n puntsgewyse opsomming van die instruksies in “Bou jou eie wurmplaas” in 5 genommerde punte. Gee net die belangrikste stappe in die regte volgorde. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 60 tot 70 woorde in volsinne en in jou eie woorde.                                                                                                  |
+| Model answer   | 1. Kry twee bakke wat in mekaar pas, en laat 'n grootmens gaatjies in die boonste bak en deksel boor. 2. Maak 'n bed van klam koerantrepe en 'n bietjie grond. 3. Sit rooiwurms op die bed en maak toe. 4. Voer hulle weekliks met groente- en vrugteafval, maar nooit vleis, uie of lemoenskille nie. 5. Hou die wurmplaas koel en in die skadu, en oes die kompos na drie tot vier maande. |
+| Marking points | 1. Twee bakke wat in mekaar pas; 'n grootmens boor gaatjies (bodem en deksel); 2. Bed van klam/nat koerantrepe met 'n bietjie grond; 3. Sit (rooi)wurms op die bed en maak toe; 4. Voer weekliks groente-/vrugteafval; geen vleis, uie of lemoenskille; 5. Koel plek in die skadu; kompos na 3 tot 4 maande uitskep                                                                          |
 
-Marking points in English for the parent: 1. Heat the oven and grease the pan; 2. Mash the bananas; 3. Beat in the eggs, sugar and oil; 4. Sift in the flour, baking powder and salt and mix; 5. Bake for 50 minutes and let it cool
+Marking points in English for the parent: 1. Two containers that fit inside each other; an adult drills holes (bottom and lid); 2. Bed of damp/wet newspaper strips with a little soil; 3. Put the (red) worms on the bed and close it; 4. Feed vegetable/fruit scraps weekly; no meat, onions or orange peel; 5. Cool place in the shade; scoop out compost after 3 to 4 months
 
 Rules: this is the test's summary.

@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade6-written.json` by `npm run review:questio
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. Used only in practice tests (Grades 4-7), never in everyday practice.
 
-41 questions (66 marks) on 27 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+41 questions (67 marks) on 27 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Please check: is the model answer right; would a teacher give these marks for these points; are the accepted typed answers complete (a right answer that is missing goes to the parent, it is never marked wrong unless the rules below say so); is the wording right for the grade.
 
@@ -155,13 +155,13 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### ENGFAL-G6-T1-03-01-W1: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t1-news (Girls' team goes to the national finals).
+Reading passage: t1-summary (Learners grow food for their village).
 
-|                | English                                                                                                                                                                                                                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | On paper, write a summary of the newspaper article about the netball team in 5 points. Use your own words.                                                                                                                                                                                         |
-| Model answer   | 1. Edendale Primary's under-13 netball team will play in the national finals. 2. The finals are in Johannesburg next month. 3. The team won all eight matches this season. 4. The girls practised every afternoon, even in the rain. 5. Parents sell cakes to raise R15 000 for the bus and hotel. |
-| Marking points | 1. The team will play in the national finals; 2. In Johannesburg, next month; 3. They won all eight matches; 4. They practised every afternoon, even in the rain; 5. Parents sell cakes to raise R15 000 for the bus and hotel                                                                     |
+|                | English                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | On paper, summarise the newspaper article about the school garden in 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.                                                                                                                                                                                                                         |
+| Model answer   | Learners at Lehlaba Primary School near Polokwane started a vegetable garden two years ago. Their science teacher taught them how to plant and care for it. The vegetables are used for school lunches and given to older people in the village. Because there is little rain, the learners collect rainwater from the roof and cover the soil. The school now wants fruit trees and is asking for help.       |
+| Marking points | 1. Learners started a vegetable garden at their school (near Polokwane, two years ago); 2. Their teacher taught them how to plant and look after it; 3. The vegetables are used for school lunches and given to older people in the village; 4. They solved the water problem by collecting rainwater / covering the soil; 5. The school wants to plant fruit trees and asks the community for trees and tools |
 
 Rules: this is the test's summary.
 
@@ -508,14 +508,14 @@ Rules: spelling counts; a different single word is marked wrong.
 
 ## ENGFAL-G6-T4-03-02
 
-### ENGFAL-G6-T4-03-02-W1: On paper (the parent marks it with the memo), 4 marks
+### ENGFAL-G6-T4-03-02-W2: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t2-instructions (How to make a bird feeder).
+Reading passage: t4-summary (Grow a bean in a jar).
 
-|                | English                                                                                                                                                                                                                                      |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | On paper, summarise the instructions for making a bird feeder in 4 points, in your own words.                                                                                                                                                |
-| Model answer   | 1. An adult cuts two holes near the bottom of a plastic bottle. 2. Push a wooden spoon through the holes as a perch. 3. Fill the bottle with birdseed and close it. 4. Tie string around the neck and hang it from a branch, away from cats. |
-| Marking points | 1. Cut two holes near the bottom of the bottle (with an adult); 2. Push a wooden spoon through the holes; 3. Fill it with birdseed and close the lid; 4. Tie string around the neck and hang it from a tree                                  |
+|                | English                                                                                                                                                                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | On paper, summarise the instructions for growing a bean in a jar in 5 points. Give only the main steps and leave out the list of things you need. Use your own words, 60 to 70 words (the point numbers do not count).                                                                                                                  |
+| Model answer   | 1. Roll up some paper towels and push them against the inside of a glass jar. 2. Wet the paper towels, then pour away any extra water. 3. Put the beans between the glass and the wet paper. 4. Keep the jar in a warm, light place out of direct sunlight. 5. Keep the paper damp every day and watch the roots and green leaves grow. |
+| Marking points | 1. Roll paper towels and press them against the inside of the jar; 2. Wet the paper and pour away extra water; 3. Put the beans between the glass and the paper; 4. Keep the jar warm and light, but out of direct sun; 5. Keep the paper damp each day and watch the root and shoot grow                                               |
 
 Rules: this is the test's summary.

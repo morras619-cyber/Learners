@@ -4,6 +4,20 @@
   "grade": 6,
   "language": "en",
   "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "t1-summary": {
+      "en": {
+        "title": "Learners grow food for their village",
+        "text": "LEARNERS GROW FOOD FOR THEIR VILLAGE\nBy Thandi Mabaso\n\nPOLOKWANE - A small school garden is now helping more than forty families in a village near Polokwane.\n\nTwo years ago, the learners of Lehlaba Primary School started growing vegetables on an empty piece of land behind their classrooms. Their science teacher, Mr Lesiba Mphahlele, showed them how to dig the beds, plant seeds and make compost from food scraps.\n\nToday the garden is full of spinach, tomatoes, onions and beans. The school uses some of the vegetables in its daily lunches. The rest is given to older people in the village who cannot work in their own gardens any more.\n\nWater was a big problem at first, because the area gets very little rain. The learners solved it by collecting rainwater from the school roof in large tanks. They also cover the soil with dry grass to keep it damp.\n\n\"I am proud that we can help our neighbours,\" said Grade 6 learner Kgomotso Ledwaba (11).\n\nThe school now hopes to plant fruit trees next year. It is asking the community to give young trees and garden tools."
+      }
+    },
+    "t4-summary": {
+      "en": {
+        "title": "Grow a bean in a jar",
+        "text": "GROW A BEAN IN A JAR\n\nWould you like to watch a seed turn into a plant? This simple activity lets you see every stage.\n\nYou will need: a clean glass jar, some paper towels, water and three dry beans.\n\n1. Fold two or three paper towels and roll them up loosely. Push them into the jar so that they press against the glass all the way round.\n2. Pour a little water into the jar until the paper towels are wet. Pour away any extra water, because the beans must not stand in a pool.\n3. Slide the beans between the glass and the wet paper, about halfway down the jar.\n4. Put the jar in a warm, light place, but not in direct sunlight, which can dry it out.\n5. Check the jar every day. Add a few drops of water whenever the paper starts to feel dry.\n6. After about three days, a small root will push out of each bean. A few days later, a green shoot with leaves will grow upwards.\n\nTip: Keep a diary and draw your beans every day."
+      }
+    }
+  },
   "questions": [
     {
       "id": "ENGFAL-G6-T1-02-01-W1",
@@ -180,16 +194,16 @@
       "objective": "ENGFAL-G6-T1-03-01",
       "format": "on_paper",
       "marks": 5,
-      "passage": "t1-news",
+      "passage": "t1-summary",
       "en": {
-        "prompt": "On paper, write a summary of the newspaper article about the netball team in 5 points. Use your own words.",
-        "model": "1. Edendale Primary's under-13 netball team will play in the national finals. 2. The finals are in Johannesburg next month. 3. The team won all eight matches this season. 4. The girls practised every afternoon, even in the rain. 5. Parents sell cakes to raise R15 000 for the bus and hotel.",
+        "prompt": "On paper, summarise the newspaper article about the school garden in 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.",
+        "model": "Learners at Lehlaba Primary School near Polokwane started a vegetable garden two years ago. Their science teacher taught them how to plant and care for it. The vegetables are used for school lunches and given to older people in the village. Because there is little rain, the learners collect rainwater from the roof and cover the soil. The school now wants fruit trees and is asking for help.",
         "points": [
-          "The team will play in the national finals",
-          "In Johannesburg, next month",
-          "They won all eight matches",
-          "They practised every afternoon, even in the rain",
-          "Parents sell cakes to raise R15 000 for the bus and hotel"
+          "Learners started a vegetable garden at their school (near Polokwane, two years ago)",
+          "Their teacher taught them how to plant and look after it",
+          "The vegetables are used for school lunches and given to older people in the village",
+          "They solved the water problem by collecting rainwater / covering the soil",
+          "The school wants to plant fruit trees and asks the community for trees and tools"
         ]
       },
       "summary": true
@@ -610,19 +624,20 @@
       "spellingCounts": true
     },
     {
-      "id": "ENGFAL-G6-T4-03-02-W1",
+      "id": "ENGFAL-G6-T4-03-02-W2",
       "objective": "ENGFAL-G6-T4-03-02",
       "format": "on_paper",
-      "marks": 4,
-      "passage": "t2-instructions",
+      "marks": 5,
+      "passage": "t4-summary",
       "en": {
-        "prompt": "On paper, summarise the instructions for making a bird feeder in 4 points, in your own words.",
-        "model": "1. An adult cuts two holes near the bottom of a plastic bottle. 2. Push a wooden spoon through the holes as a perch. 3. Fill the bottle with birdseed and close it. 4. Tie string around the neck and hang it from a branch, away from cats.",
+        "prompt": "On paper, summarise the instructions for growing a bean in a jar in 5 points. Give only the main steps and leave out the list of things you need. Use your own words, 60 to 70 words (the point numbers do not count).",
+        "model": "1. Roll up some paper towels and push them against the inside of a glass jar. 2. Wet the paper towels, then pour away any extra water. 3. Put the beans between the glass and the wet paper. 4. Keep the jar in a warm, light place out of direct sunlight. 5. Keep the paper damp every day and watch the roots and green leaves grow.",
         "points": [
-          "Cut two holes near the bottom of the bottle (with an adult)",
-          "Push a wooden spoon through the holes",
-          "Fill it with birdseed and close the lid",
-          "Tie string around the neck and hang it from a tree"
+          "Roll paper towels and press them against the inside of the jar",
+          "Wet the paper and pour away extra water",
+          "Put the beans between the glass and the paper",
+          "Keep the jar warm and light, but out of direct sun",
+          "Keep the paper damp each day and watch the root and shoot grow"
         ]
       },
       "summary": true

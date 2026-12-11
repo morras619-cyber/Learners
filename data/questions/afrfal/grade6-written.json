@@ -4,6 +4,14 @@
   "grade": 6,
   "language": "af",
   "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "opsom-voerder": {
+      "af": {
+        "title": "Maak 'n voëlvoerder van 'n bottel",
+        "text": "Wil jy meer voëls by jou huis of op die skoolterrein sien? Maak dan 'n eenvoudige voëlvoerder van 'n ou plastiekbottel. Jy het 'n leë 2-liter-bottel met 'n doppie, twee houtlepels, 'n stuk tou, 'n tregter en voëlsaad nodig.\n\nWas eers die bottel goed uit en laat dit heeltemal droog word. Die saad sal vrot as die bottel nat is.\n\nVra dan 'n grootmens om twee gate oorkant mekaar in die bottel te sny, omtrent tien sentimeter van die onderkant af. Druk 'n houtlepel deur die gate sodat die lepel aan die een kant uitsteek. Laat die grootmens 'n bietjie hoër nog twee gate vir die tweede lepel sny, en ook 'n klein gaatjie bo elke lepel, sodat die saad in die lepel kan val.\n\nGooi nou die voëlsaad met 'n tregter in die bottel en draai die doppie op. Bind die tou om die nek van die bottel.\n\nHang laastens die voerder aan 'n tak waar katte nie daarby kan kom nie. Binne 'n paar dae sal die eerste voëls op die lepels sit en eet. Maak die voerder elke week skoon en gooi vars saad in."
+      }
+    }
+  },
   "questions": [
     {
       "id": "AFRFAL-G6-T1-02-01-W1",
@@ -662,25 +670,25 @@
       "objective": "AFRFAL-G6-T4-03-02",
       "format": "on_paper",
       "marks": 5,
-      "passage": "t4-aanwysings",
+      "passage": "opsom-voerder",
       "summary": true,
       "af": {
-        "prompt": "Skryf op papier 'n opsomming van Thandi se aanwysings in 5 punte, in jou eie woorde.",
-        "model": "1. Loop by die skoolhek uit en draai links in Kerkstraat. 2. Loop reguit tot by die robot. 3. Steek by die voetoorgang oor. 4. Draai regs in Markstraat. 5. Die biblioteek is die derde gebou links, langs die poskantoor.",
+        "prompt": "Skryf op papier 'n opsomming van die instruksies in “Maak 'n voëlvoerder van 'n bottel” in 5 genommerde punte. Gee net die belangrikste stappe in die regte volgorde. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 50 tot 60 woorde in volsinne en in jou eie woorde.",
+        "model": "1. Jy het 'n leë bottel, twee houtlepels, tou en voëlsaad nodig. 2. Was die bottel en laat dit goed droog word. 3. 'n Grootmens sny gate vir die lepels en klein gaatjies vir die saad. 4. Gooi saad in, draai die doppie op en bind tou om die nek. 5. Hang dit hoog op, weg van katte, en maak dit weekliks skoon.",
         "points": [
-          "Uit by die skoolhek, links in Kerkstraat",
-          "Reguit tot by die robot",
-          "Oor by die voetoorgang",
-          "Regs in Markstraat",
-          "Derde gebou links, langs die poskantoor"
+          "Benodigdhede: leë bottel, twee houtlepels, tou, tregter, voëlsaad",
+          "Was die bottel en laat dit droog word",
+          "'n Grootmens sny gate vir die lepels en gaatjies vir die saad",
+          "Saad in (met 'n tregter), doppie op, tou om die nek",
+          "Hang op waar katte nie kan kom nie; weekliks skoonmaak"
         ]
       },
       "pointsEn": [
-        "Out of the school gate, left into Kerkstraat",
-        "Straight to the traffic light",
-        "Cross at the pedestrian crossing",
-        "Right into Markstraat",
-        "Third building on the left, next to the post office"
+        "Materials: empty bottle, two wooden spoons, string, funnel, birdseed",
+        "Wash the bottle and let it dry",
+        "An adult cuts holes for the spoons and small holes for the seed",
+        "Seed in (with a funnel), cap on, string around the neck",
+        "Hang where cats cannot reach; clean weekly"
       ]
     }
   ]
