@@ -16,6 +16,10 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { checkTemplateParams, TEMPLATES, isTemplateKey } from "./templates";
 
+/** A whole file is imported in one transaction. Over a network database (the hosted preview)
+ * a large file takes far longer than Prisma's 5-second default, so allow up to 5 minutes. */
+const BIG_IMPORT_TX = { timeout: 300_000, maxWait: 10_000 };
+
 const FileSchema = z.object({
   curriculumVersion: z.string().min(1),
   note: z.string().optional(),
@@ -163,5 +167,5 @@ export async function importQuestionTemplates(
       );
     }
     return { created, updated };
-  });
+  }, BIG_IMPORT_TX);
 }

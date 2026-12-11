@@ -25,6 +25,10 @@ import {
   type QuestionFile,
 } from "./formats";
 
+/** A whole file is imported in one transaction. Over a network database (the hosted preview)
+ * a large file takes far longer than Prisma's 5-second default, so allow up to 5 minutes. */
+const BIG_IMPORT_TX = { timeout: 300_000, maxWait: 10_000 };
+
 export class QuestionImportError extends Error {}
 
 export function parseQuestionFile(json: unknown): QuestionFile {
@@ -184,5 +188,5 @@ export async function importQuestionFile(db: Db, file: QuestionFile) {
       );
     }
     return { created, reworded };
-  });
+  }, BIG_IMPORT_TX);
 }

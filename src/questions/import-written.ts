@@ -23,6 +23,10 @@ import {
   type WrittenQuestion,
 } from "./written";
 
+/** A whole file is imported in one transaction. Over a network database (the hosted preview)
+ * a large file takes far longer than Prisma's 5-second default, so allow up to 5 minutes. */
+const BIG_IMPORT_TX = { timeout: 300_000, maxWait: 10_000 };
+
 export type ParsedWrittenFile = {
   file: WrittenFile;
   /** Every passage the questions may use: the tap file's, then this file's own. */
@@ -171,5 +175,5 @@ export async function importWrittenFile(db: Db, parsed: ParsedWrittenFile) {
       );
     }
     return { created, updated };
-  });
+  }, BIG_IMPORT_TX);
 }
