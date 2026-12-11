@@ -474,6 +474,16 @@
       "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [wholes up to 200 NOT FROM ATP]"
     },
     {
+      "objectiveCode": "G6-T2-05-05",
+      "templateKey": "share-equally",
+      "type": "multiple_choice",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 25
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [people up to 10, things up to 25 NOT FROM ATP]"
+    },
+    {
       "objectiveCode": "G6-T2-05-06",
       "templateKey": "percent-of",
       "type": "numeric",
@@ -1016,6 +1026,16 @@
         "max": 500
       },
       "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)"
+    },
+    {
+      "objectiveCode": "G6-T4-05-01",
+      "templateKey": "share-equally",
+      "type": "multiple_choice",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 25
+      },
+      "basis": "Solve problems in contexts involving whole numbers and fractions, including: – Financial contexts – Measurement contexts – Fractions, including grouping and equal sharing – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) [people up to 10, things up to 25 NOT FROM ATP]"
     },
     {
       "objectiveCode": "G6-T2-03-01",

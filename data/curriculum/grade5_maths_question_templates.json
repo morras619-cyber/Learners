@@ -296,6 +296,16 @@
       "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [wholes up to 100 NOT FROM ATP]"
     },
     {
+      "objectiveCode": "G5-T2-03-07",
+      "templateKey": "share-equally",
+      "type": "multiple_choice",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 20
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [people up to 10, things up to 20 NOT FROM ATP]"
+    },
+    {
       "objectiveCode": "G5-T2-03-08",
       "templateKey": "equivalent-fraction",
       "type": "numeric",

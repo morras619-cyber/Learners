@@ -284,6 +284,10 @@ export const mathsAf: MathsMessages = {
   fractionSumStep: (d: S, ans: S) =>
     `Gebruik ${d} as die onderste getal, en vereenvoudig dan: ${ans}.`,
   fractionSumKeepStep: (d: S, ans: S) => `Gebruik ${d} as die onderste getal: ${ans}.`,
+  shareEqually: (people: S, things: S, thing: number) =>
+    `${people} maats deel ${things} ${["pizzas", "sjokoladestafies", "toebroodjies", "pannekoeke"][thing] ?? "pizzas"} gelykop. Hoeveel kry elke maat?`,
+  shareEquallyStep: (things: S, people: S, fr: S, ans: S) =>
+    `As ${things} dinge gelykop tussen ${people} gedeel word, is dit ${things} ÷ ${people} = ${fr}. Elke maat kry ${ans}.`,
   fractionOfNumber: (fr: S, n: S) => `Wat is ${fr} van ${n}?`,
   shareInto: (d: S) => `Deel in ${d} gelyke dele.`,
   takeParts: (n: S) => `Neem ${n} van die dele.`,

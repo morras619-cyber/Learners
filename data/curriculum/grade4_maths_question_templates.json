@@ -546,6 +546,17 @@
       "basis": "Solve problems in contexts involving fractions, including grouping and equal sharing [wholes up to 100 NOT FROM ATP]"
     },
     {
+      "objectiveCode": "G4-T3-02-05",
+      "templateKey": "share-equally",
+      "type": "multiple_choice",
+      "params": {
+        "maxPeople": 8,
+        "maxThings": 7,
+        "properOnly": true
+      },
+      "basis": "Solve problems in contexts involving fractions, including grouping and equal sharing [people up to 8, things up to 7 NOT FROM ATP; less than one each]"
+    },
+    {
       "objectiveCode": "G4-T3-02-06",
       "templateKey": "equivalent-fraction",
       "type": "numeric",

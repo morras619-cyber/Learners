@@ -344,6 +344,57 @@ export const FRACTION_TEMPLATES = {
     },
   }),
 
+  // Grades 4-6 ATP: "Solve problems in contexts involving fractions, including grouping and
+  // equal sharing" - sharing whole things gives a fraction (3 pizzas among 4: 3/4 each).
+  "share-equally": define({
+    type: "multiple_choice",
+    description:
+      "Equal sharing with a fraction answer: N things shared among P people (N/P each, or a mixed number).",
+    params: z.object({
+      maxPeople: z.number().int().min(2).max(12),
+      maxThings: z.number().int().min(2).max(30),
+      /** Grade 4: less than one each (a proper fraction), no mixed numbers. */
+      properOnly: z.boolean().optional(),
+    }),
+    easier: (p, level) => ({
+      ...p,
+      maxPeople: Math.min(p.maxPeople, level === 1 ? 4 : 6),
+      maxThings: Math.min(p.maxThings, level === 1 ? 3 : 8),
+    }),
+    generate: ({ maxPeople, maxThings, properOnly }, rng, m) => {
+      // At least 2 things (so the plural reads right) and never a whole-number share.
+      const people = randomInt(rng, 3, Math.max(3, maxPeople));
+      let things = properOnly
+        ? randomInt(rng, 2, Math.min(people - 1, maxThings))
+        : randomInt(rng, 2, Math.max(2, maxThings));
+      if (things % people === 0) things += 1;
+      const answer = toMixed(things, people);
+      const wrong = notEqual(answer, [
+        { w: 0, n: people, d: things },
+        { w: 0, n: 1, d: people },
+        { w: 0, n: things, d: things + people },
+        { w: Math.floor(things / people), n: 1, d: people },
+        { w: 0, n: things - 1 > 0 ? things - 1 : 1, d: people },
+      ]);
+      const ans = ft(answer);
+      const thing = randomInt(rng, 0, 3);
+      return {
+        type: "multiple_choice",
+        prompt: m.mq.shareEqually(f(people), f(things), thing),
+        choices: choicesWith(rng, ans, wrong),
+        answer: ans,
+        workedStep: m.mq.shareEquallyStep(f(things), f(people), `${things}/${people}`, ans),
+        facts: {
+          kind: "steps",
+          steps: [
+            step(m.mq.shareInto(f(people)), `${f(things)} ÷ ${f(people)} = ${things}/${people}`),
+            step(m.mq.isAnswer(ans)),
+          ],
+        },
+      };
+    },
+  }),
+
   "fraction-of": define({
     type: "numeric",
     description: "A fraction of a whole number (3/4 of 20).",

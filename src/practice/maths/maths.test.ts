@@ -157,6 +157,10 @@ const SAMPLES: Record<Key, unknown[]> = {
     { ops: ["compare"], max: 10 },
     { ops: ["compare", "+", "−"], max: 50 },
   ],
+  "share-equally": [
+    { maxPeople: 4, maxThings: 3 },
+    { maxPeople: 10, maxThings: 25 },
+  ],
   "powers-mixed": [{ maxBase: 3 }, { maxBase: 10 }],
   "squares-cubes": [
     { kinds: ["square", "sqrt"], maxBase: 12 },

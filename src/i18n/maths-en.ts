@@ -295,6 +295,10 @@ export const mathsEn = {
   fractionSumStep: (d: S, ans: S) => `Use ${d} as the bottom number, then simplify: ${ans}.`,
   /** Grades 5 and 6 (CAPS: no simplifying rules expected): the answer keeps the bottom number. */
   fractionSumKeepStep: (d: S, ans: S) => `Use ${d} as the bottom number: ${ans}.`,
+  shareEqually: (people: S, things: S, thing: number) =>
+    `${people} friends share ${things} ${["pizzas", "chocolate bars", "sandwiches", "pancakes"][thing] ?? "pizzas"} equally. How much does each friend get?`,
+  shareEquallyStep: (things: S, people: S, fr: S, ans: S) =>
+    `Sharing ${things} things equally among ${people} is ${things} ÷ ${people} = ${fr}. Each friend gets ${ans}.`,
   fractionOfNumber: (fr: S, n: S) => `What is ${fr} of ${n}?`,
   shareInto: (d: S) => `Share into ${d} equal parts.`,
   takeParts: (n: S) => `Take ${n} of the parts.`,
