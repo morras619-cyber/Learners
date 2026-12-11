@@ -85,16 +85,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T1-02-33-Q2: Word bank
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | Keep the ___. Do not tell anyone.          |
-| Option a ✔            | secret                                     |
-| Option b              | friendship                                 |
-| Option c              | kind                                       |
-| Option d              | whisper                                    |
-| Answer                | secret                                     |
-| Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | Keep the secret. Do not tell anyone.       |
+|                       | English                                       |
+| --------------------- | --------------------------------------------- |
+| Question              | A ___ is something only a few people know.    |
+| Option a ✔            | secret                                        |
+| Option b              | friendship                                    |
+| Option c              | kind                                          |
+| Option d              | whisper                                       |
+| Answer                | secret                                        |
+| Hint                  | Read the sentence. Which word makes sense?    |
+| Why (after answering) | A secret is something only a few people know. |
 
 The gap is shown as `___`.
 
@@ -806,7 +806,7 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------ |
 | Question              | An ant is very ___.                        |
 | Option a ✔            | small                                      |
-| Option b              | happy                                      |
+| Option b              | because                                    |
 | Option c              | going                                      |
 | Option d              | will                                       |
 | Answer                | small                                      |
@@ -2265,7 +2265,7 @@ The gap is shown as `___`.
 | Question              | The ___ nest is high in the tree.                    |
 | Option a ✔            | bird's                                               |
 | Option b              | birds                                                |
-| Option c              | bird                                                 |
+| Option c              | bird is                                              |
 | Option d              | birds's                                              |
 | Answer                | bird's                                               |
 | Hint                  | We add 's to show that something belongs to someone. |
@@ -2479,7 +2479,7 @@ The gap is shown as `___`.
 | Option d              | baby                                                                       |
 | Answer                | babies                                                                     |
 | Hint                  | More than one: add s. A word ending in a consonant and y: change y to ies. |
-| Why (after answering) | Baby ends with y, so we change y to ies: babies.                           |
+| Why (after answering) | Baby ends with a consonant and y, so we change y to ies: babies.           |
 
 ### ENGFAL-G3-T1-07-03-Q6: Choose one
 
@@ -2492,7 +2492,7 @@ The gap is shown as `___`.
 | Option d              | kitty                                                                      |
 | Answer                | kitties                                                                    |
 | Hint                  | More than one: add s. A word ending in a consonant and y: change y to ies. |
-| Why (after answering) | Kitty ends with y, so we change y to ies: kitties.                         |
+| Why (after answering) | Kitty ends with a consonant and y, so we change y to ies: kitties.         |
 
 ### ENGFAL-G3-T1-07-03-Q7: Choose one
 
@@ -3991,7 +3991,7 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------ |
 | Question              | Lerato's ___ is ten years old.             |
 | Option a ✔            | sister                                     |
-| Option b              | home                                       |
+| Option b              | nice                                       |
 | Option c              | week                                       |
 | Option d              | each                                       |
 | Answer                | sister                                     |
@@ -4816,14 +4816,14 @@ The gap is shown as `___`.
 
 |                       | English                                    |
 | --------------------- | ------------------------------------------ |
-| Question              | Good friends keep ___.                     |
+| Question              | Noma writes her ___ in her diary.          |
 | Option a ✔            | secrets                                    |
 | Option b              | dirty                                      |
-| Option c              | calm                                       |
+| Option c              | there                                      |
 | Option d              | read                                       |
 | Answer                | secrets                                    |
 | Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | Good friends keep secrets.                 |
+| Why (after answering) | Noma writes her secrets in her diary.      |
 
 The gap is shown as `___`.
 
@@ -6386,7 +6386,7 @@ The gap is shown as `___`.
 | Question              | The ___ cover is torn.                               |
 | Option a ✔            | book's                                               |
 | Option b              | books                                                |
-| Option c              | book                                                 |
+| Option c              | book is                                              |
 | Option d              | books's                                              |
 | Answer                | book's                                               |
 | Hint                  | We add 's to show that something belongs to someone. |
@@ -6401,7 +6401,7 @@ The gap is shown as `___`.
 | Question              | The ___ wheel is flat.                               |
 | Option a ✔            | car's                                                |
 | Option b              | cars                                                 |
-| Option c              | car                                                  |
+| Option c              | car is                                               |
 | Option d              | cars's                                               |
 | Answer                | car's                                                |
 | Hint                  | We add 's to show that something belongs to someone. |
@@ -6457,7 +6457,7 @@ The gap is shown as `___`.
 | Question              | The ___ roof is red.                                 |
 | Option a ✔            | house's                                              |
 | Option b              | houses                                               |
-| Option c              | house                                                |
+| Option c              | house is                                             |
 | Option d              | houses's                                             |
 | Answer                | house's                                              |
 | Hint                  | We add 's to show that something belongs to someone. |
@@ -6644,7 +6644,7 @@ The gap is shown as `___`.
 | Option d              | flour                                                      |
 | Answer                | tomatoes                                                   |
 | Hint                  | Can you put a number in front of it? Then we can count it. |
-| Why (after answering) | We can say 3 tomatoes. We cannot say 3 teas or 3 flours.   |
+| Why (after answering) | We can say 3 tomatoes. We say some tea and some flour.     |
 
 ### ENGFAL-G3-T2-07-05-Q4: Choose one
 
@@ -7009,16 +7009,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T2-07-08-Q5: Choose one
 
-|                       | English                                       |
-| --------------------- | --------------------------------------------- |
-| Question              | Add ing to swim.                              |
-| Option a ✔            | swimming                                      |
-| Option b              | swiming                                       |
-| Option c              | swimeing                                      |
-| Option d              | swimmming                                     |
-| Answer                | swimming                                      |
-| Hint                  | Short words like swim double the last letter. |
-| Why (after answering) | swim + ing = swimming.                        |
+|                       | English                                                                 |
+| --------------------- | ----------------------------------------------------------------------- |
+| Question              | Add ing to swim.                                                        |
+| Option a ✔            | swimming                                                                |
+| Option b              | swiming                                                                 |
+| Option c              | swimeing                                                                |
+| Option d              | swimmming                                                               |
+| Answer                | swimming                                                                |
+| Hint                  | Swim ends with one vowel and one consonant: double the m, then add ing. |
+| Why (after answering) | swim + ing = swimming.                                                  |
 
 ### ENGFAL-G3-T2-07-08-Q6: Choose one
 
@@ -7543,16 +7543,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T3-02-23-Q3: Word bank
 
-|                       | English                                            |
-| --------------------- | -------------------------------------------------- |
-| Question              | I found a purse. I will ___ it to the owner.       |
-| Option a ✔            | give back                                          |
-| Option b              | lose                                               |
-| Option c              | sparkle                                            |
-| Option d              | belong to                                          |
-| Answer                | give back                                          |
-| Hint                  | Read the sentence. Which word makes sense?         |
-| Why (after answering) | I found a purse. I will give back it to the owner. |
+|                       | English                                                   |
+| --------------------- | --------------------------------------------------------- |
+| Question              | I found a purse. I will ___ the purse to its owner.       |
+| Option a ✔            | give back                                                 |
+| Option b              | lose                                                      |
+| Option c              | sparkle                                                   |
+| Option d              | belong to                                                 |
+| Answer                | give back                                                 |
+| Hint                  | Read the sentence. Which word makes sense?                |
+| Why (after answering) | I found a purse. I will give back the purse to its owner. |
 
 The gap is shown as `___`.
 
@@ -8126,16 +8126,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T3-02-28-Q2: Word bank
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | The ___ helps us find books.               |
-| Option a ✔            | librarian                                  |
-| Option b              | library                                    |
-| Option c              | bookstore                                  |
-| Option d              | information                                |
-| Answer                | librarian                                  |
-| Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | The librarian helps us find books.         |
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | The ___ is the person who helps us find books.       |
+| Option a ✔            | librarian                                            |
+| Option b              | library                                              |
+| Option c              | bookstore                                            |
+| Option d              | information                                          |
+| Answer                | librarian                                            |
+| Hint                  | Read the sentence. Which word makes sense?           |
+| Why (after answering) | The librarian is the person who helps us find books. |
 
 The gap is shown as `___`.
 
@@ -9223,16 +9223,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T3-02-37-Q5: Word bank
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | A cat and a dog are ___ animals.           |
-| Option a ✔            | different                                  |
-| Option b              | properly                                   |
-| Option c              | how                                        |
-| Option d              | seeds                                      |
-| Answer                | different                                  |
-| Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | A cat and a dog are different animals.     |
+|                       | English                                               |
+| --------------------- | ----------------------------------------------------- |
+| Question              | A cat and a dog are ___. They are not the same.       |
+| Option a ✔            | different                                             |
+| Option b              | properly                                              |
+| Option c              | how                                                   |
+| Option d              | seeds                                                 |
+| Answer                | different                                             |
+| Hint                  | Read the sentence. Which word makes sense?            |
+| Why (after answering) | A cat and a dog are different. They are not the same. |
 
 The gap is shown as `___`.
 
@@ -11253,14 +11253,14 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T3-07-05-Q2: Word bank
 
-|                       | English                                                       |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | Ama has ___ new bag.                                          |
-| Option a ✔            | a                                                             |
-| Option b              | the                                                           |
-| Answer                | a                                                             |
-| Hint                  | The is for one special thing we know. A is for any one thing. |
-| Why (after answering) | Ama has a new bag.                                            |
+|                       | English                                                                    |
+| --------------------- | -------------------------------------------------------------------------- |
+| Question              | There is ___ bag under my desk. Whose is it?                               |
+| Option a ✔            | a                                                                          |
+| Option b              | the                                                                        |
+| Answer                | a                                                                          |
+| Hint                  | The is for one special thing we know. A is for any one thing.              |
+| Why (after answering) | There is a bag under my desk. We do not know whose bag it is, so we say a. |
 
 The gap is shown as `___`.
 
@@ -11810,14 +11810,14 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T3-07-10-Q2: Word bank
 
-|                       | English                                                                 |
-| --------------------- | ----------------------------------------------------------------------- |
-| Question              | ___ owl hoots at night.                                                 |
-| Option a ✔            | An                                                                      |
-| Option b              | A                                                                       |
-| Answer                | An                                                                      |
-| Hint                  | Use an before a vowel sound (a, e, i, o, u). Use a before other sounds. |
-| Why (after answering) | An owl hoots at night.                                                  |
+|                       | English                                                               |
+| --------------------- | --------------------------------------------------------------------- |
+| Question              | Look at ___ moon tonight!                                             |
+| Option a ✔            | the                                                                   |
+| Option b              | a                                                                     |
+| Answer                | the                                                                   |
+| Hint                  | There is only one moon. We use the for one special thing we all know. |
+| Why (after answering) | There is only one moon, so we say the moon.                           |
 
 The gap is shown as `___`.
 
@@ -13233,14 +13233,14 @@ The gap is shown as `___`.
 
 |                       | English                                    |
 | --------------------- | ------------------------------------------ |
-| Question              | The soup tastes ___. It is blue!           |
+| Question              | The soup looks ___. It is blue!            |
 | Option a ✔            | weird                                      |
 | Option b              | calm                                       |
 | Option c              | tried                                      |
 | Option d              | parents                                    |
 | Answer                | weird                                      |
 | Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | The soup tastes weird. It is blue!         |
+| Why (after answering) | The soup looks weird. It is blue!          |
 
 The gap is shown as `___`.
 
@@ -13611,14 +13611,14 @@ The gap is shown as `___`.
 
 |                       | English                                    |
 | --------------------- | ------------------------------------------ |
-| Question              | The ___ showed us the old fort.            |
+| Question              | Our tour ___ showed us the old fort.       |
 | Option a ✔            | guide                                      |
 | Option b              | family                                     |
 | Option c              | great                                      |
 | Option d              | waiting                                    |
 | Answer                | guide                                      |
 | Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | The guide showed us the old fort.          |
+| Why (after answering) | Our tour guide showed us the old fort.     |
 
 The gap is shown as `___`.
 
@@ -13784,7 +13784,7 @@ The gap is shown as `___`.
 |                       | English                                                      |
 | --------------------- | ------------------------------------------------------------ |
 | Passage               | storm                                                        |
-| Question              | What will happen next?                                       |
+| Question              | What will most likely happen next?                           |
 | Option a ✔            | It will rain.                                                |
 | Option b              | They will go swimming.                                       |
 | Option c              | The clouds will turn pink.                                   |
@@ -13795,17 +13795,17 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T4-04-01-Q2: Choose one
 
-|                       | English                                                                     |
-| --------------------- | --------------------------------------------------------------------------- |
-| Passage               | storm                                                                       |
-| Question              | Why bring the washing inside?                                               |
-| Option a ✔            | Rain was coming.                                                            |
-| Option b              | It was dirty.                                                               |
-| Option c              | It was night.                                                               |
-| Option d              | A dog was near.                                                             |
-| Answer                | Rain was coming.                                                            |
-| Hint                  | The story does not say it. Use the clues in the story.                      |
-| Why (after answering) | Dark clouds and wind tell us rain was coming. Wet washing would get wetter. |
+|                       | English                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Passage               | storm                                                                              |
+| Question              | Why bring the washing inside?                                                      |
+| Option a ✔            | Rain was coming.                                                                   |
+| Option b              | It was dirty.                                                                      |
+| Option c              | It was night.                                                                      |
+| Option d              | A dog was near.                                                                    |
+| Answer                | Rain was coming.                                                                   |
+| Hint                  | The story does not say it. Use the clues in the story.                             |
+| Why (after answering) | Dark clouds and wind tell us rain was coming. The rain would make the washing wet. |
 
 ### ENGFAL-G3-T4-04-01-Q3: Choose one
 
@@ -13985,7 +13985,7 @@ The child sees the pictures without their words.
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | garden                                                 |
-| Question              | What did they cook?                                    |
+| Question              | What did everyone say was best?                        |
 | Option a ✔            | soup                                                   |
 | Option b              | bread                                                  |
 | Option c              | juice                                                  |
@@ -14015,7 +14015,7 @@ The child sees the pictures without their words.
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | puppy                                                  |
-| Question              | How did the puppy feel then?                           |
+| Question              | How did the puppy feel after?                          |
 | Option a ✔            | happy                                                  |
 | Option b              | angry                                                  |
 | Option c              | scared                                                 |
@@ -14071,7 +14071,7 @@ The child sees the pictures without their words.
 |                       | English                                                                   |
 | --------------------- | ------------------------------------------------------------------------- |
 | Passage               | puppy                                                                     |
-| Question              | What will Gran do next?                                                   |
+| Question              | What will Gran most likely do?                                            |
 | Option a ✔            | talk to the owner                                                         |
 | Option b              | go to the shop                                                            |
 | Option c              | cook supper                                                               |
@@ -14096,17 +14096,17 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G3-T4-04-03-Q7: Choose one
 
-|                       | English                                                             |
-| --------------------- | ------------------------------------------------------------------- |
-| Passage               | puppy                                                               |
-| Question              | Why was the puppy thin?                                             |
-| Option a ✔            | It did not get enough food.                                         |
-| Option b              | It ran too much.                                                    |
-| Option c              | It was a new puppy.                                                 |
-| Option d              | It ate too much.                                                    |
-| Answer                | It did not get enough food.                                         |
-| Hint                  | The story does not say it. Use the clues in the story.              |
-| Why (after answering) | The puppy looked thin and its bowl was empty. Nobody fed it enough. |
+|                       | English                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Passage               | puppy                                                                                      |
+| Question              | Why was the puppy thin?                                                                    |
+| Option a ✔            | It did not get enough food.                                                                |
+| Option b              | It ran too much.                                                                           |
+| Option c              | It was a new puppy.                                                                        |
+| Option d              | It ate too much.                                                                           |
+| Answer                | It did not get enough food.                                                                |
+| Hint                  | The story does not say it. Use the clues in the story.                                     |
+| Why (after answering) | The puppy was thin and its bowl was always empty. It was probably not getting enough food. |
 
 ### ENGFAL-G3-T4-04-03-Q8: Choose one
 
@@ -14256,7 +14256,7 @@ The child sees the pictures without their words.
 |                       | English                                                              |
 | --------------------- | -------------------------------------------------------------------- |
 | Passage               | newgirl                                                              |
-| Question              | What will Priya do next?                                             |
+| Question              | What will Priya most likely do?                                      |
 | Option a ✔            | play hopscotch                                                       |
 | Option b              | go home                                                              |
 | Option c              | cry                                                                  |
@@ -14470,7 +14470,7 @@ The child sees the pictures without their words.
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
 | Passage               | stars                                               |
-| Question              | Which picture shows their sky?                      |
+| Question              | What was in the sky?                                |
 | Option a ✔            | 🌙 moon                                             |
 | Option b              | ☀️ sun                                              |
 | Option c              | 🌈 rainbow                                          |
@@ -14560,7 +14560,7 @@ The child sees the pictures without their words.
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | stars                                                  |
-| Question              | What will they do later tonight?                       |
+| Question              | What will they most likely do?                         |
 | Option a ✔            | go inside to sleep                                     |
 | Option b              | go to school                                           |
 | Option c              | swim in the sea                                        |
@@ -16082,14 +16082,14 @@ The gap is shown as `___`.
 
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
-| Question              | The hat belongs to Sipho. It is ___ hat.             |
+| Question              | The hat is Sipho's. He wears ___ hat.                |
 | Option a ✔            | his                                                  |
 | Option b              | her                                                  |
 | Option c              | their                                                |
 | Option d              | my                                                   |
 | Answer                | his                                                  |
 | Hint                  | Who does it belong to? Choose the word that matches. |
-| Why (after answering) | The hat belongs to Sipho. It is his hat.             |
+| Why (after answering) | The hat is Sipho's. He wears his hat.                |
 
 The gap is shown as `___`.
 
@@ -16097,13 +16097,13 @@ The gap is shown as `___`.
 
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
-| Question              | The bag belongs to Lindi. It is ___ bag.             |
+| Question              | The bag is Lindi's. She carries ___ bag.             |
 | Option a ✔            | her                                                  |
 | Option b              | his                                                  |
 | Option c              | their                                                |
 | Answer                | her                                                  |
 | Hint                  | Who does it belong to? Choose the word that matches. |
-| Why (after answering) | The bag belongs to Lindi. It is her bag.             |
+| Why (after answering) | The bag is Lindi's. She carries her bag.             |
 
 The gap is shown as `___`.
 
@@ -16171,13 +16171,13 @@ The gap is shown as `___`.
 
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Lerato made ___ own lunch.                           |
+| Question              | Lerato is a girl. She made ___ own lunch.            |
 | Option a ✔            | her                                                  |
 | Option b              | his                                                  |
 | Option c              | their                                                |
 | Answer                | her                                                  |
 | Hint                  | Who does it belong to? Choose the word that matches. |
-| Why (after answering) | Lerato made her own lunch.                           |
+| Why (after answering) | Lerato is a girl. She made her own lunch.            |
 
 The gap is shown as `___`.
 
@@ -16543,14 +16543,14 @@ The gap is shown as `___`.
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Thabo is tall. ___ plays basketball.                |
+| Question              | Thabo is a tall boy. ___ plays basketball.          |
 | Option a ✔            | He                                                  |
 | Option b              | She                                                 |
 | Option c              | His                                                 |
 | Option d              | Her                                                 |
 | Answer                | He                                                  |
 | Hint                  | He is for a boy or man. She is for a girl or woman. |
-| Why (after answering) | Thabo is tall. He plays basketball.                 |
+| Why (after answering) | Thabo is a tall boy. He plays basketball.           |
 
 The gap is shown as `___`.
 
@@ -16573,14 +16573,14 @@ The gap is shown as `___`.
 
 |                       | English                                       |
 | --------------------- | --------------------------------------------- |
-| Question              | Sipho rides ___ own bike.                     |
+| Question              | Sipho is a boy. He rides ___ own bike.        |
 | Option a ✔            | his                                           |
 | Option b              | he                                            |
 | Option c              | she                                           |
 | Option d              | her                                           |
 | Answer                | his                                           |
 | Hint                  | His and her tell us who something belongs to. |
-| Why (after answering) | Sipho rides his own bike.                     |
+| Why (after answering) | Sipho is a boy. He rides his own bike.        |
 
 The gap is shown as `___`.
 
@@ -16588,14 +16588,14 @@ The gap is shown as `___`.
 
 |                       | English                                       |
 | --------------------- | --------------------------------------------- |
-| Question              | Lerato brushes ___ own hair.                  |
+| Question              | Lerato is a girl. She brushes ___ own hair.   |
 | Option a ✔            | her                                           |
 | Option b              | she                                           |
 | Option c              | he                                            |
 | Option d              | his                                           |
 | Answer                | her                                           |
 | Hint                  | His and her tell us who something belongs to. |
-| Why (after answering) | Lerato brushes her own hair.                  |
+| Why (after answering) | Lerato is a girl. She brushes her own hair.   |
 
 The gap is shown as `___`.
 
@@ -16618,14 +16618,14 @@ The gap is shown as `___`.
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Kabelo is hungry, so ___ eats an apple.             |
+| Question              | Kabelo is a boy. He is hungry, so ___ eats.         |
 | Option a ✔            | he                                                  |
 | Option b              | she                                                 |
 | Option c              | his                                                 |
 | Option d              | her                                                 |
 | Answer                | he                                                  |
 | Hint                  | He is for a boy or man. She is for a girl or woman. |
-| Why (after answering) | Kabelo is hungry, so he eats an apple.              |
+| Why (after answering) | Kabelo is a boy. He is hungry, so he eats.          |
 
 The gap is shown as `___`.
 
@@ -16633,7 +16633,7 @@ The gap is shown as `___`.
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Which word can replace Busi?                        |
+| Question              | Which word replaces Busi, a girl?                   |
 | Option a ✔            | she                                                 |
 | Option b              | he                                                  |
 | Option c              | his                                                 |
@@ -16646,7 +16646,7 @@ The gap is shown as `___`.
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Which word can replace Bongani?                     |
+| Question              | Which word replaces Bongani, a boy?                 |
 | Option a ✔            | he                                                  |
 | Option b              | she                                                 |
 | Option c              | her                                                 |
@@ -16921,8 +16921,8 @@ The gap is shown as `___`.
 | ENGFAL-G3-T1-02-31 | Words taught aloud in class with objects, drawings or learners (same, different, more, fewer).                                 |
 | ENGFAL-G3-T1-02-32 | Words taught aloud in class with objects, drawings or learners (same, different, more, fewer).                                 |
 | ENGFAL-G3-T1-03-01 | Group guided reading: the teacher listens to each group read aloud.                                                            |
-| ENGFAL-G3-T1-03-02 | Group guided reading: the teacher listens to each group read aloud.                                                            |
-| ENGFAL-G3-T1-03-03 | Group guided reading: the teacher listens to each group read aloud.                                                            |
+| ENGFAL-G3-T1-03-02 | The teacher listens to each child read alone to choose their reading group.                                                    |
+| ENGFAL-G3-T1-03-03 | The teacher sets up classroom routines for group guided reading.                                                               |
 | ENGFAL-G3-T1-03-04 | Group guided reading: the teacher listens to each group read aloud.                                                            |
 | ENGFAL-G3-T1-04-02 | Shared reading of the teacher's own book with the whole class (pre-read, first read, second read, post-read).                  |
 | ENGFAL-G3-T1-04-03 | Shared reading of the teacher's own book with the whole class (pre-read, first read, second read, post-read).                  |
@@ -16930,10 +16930,10 @@ The gap is shown as `___`.
 | ENGFAL-G3-T1-04-05 | Shared reading of the teacher's own book with the whole class (pre-read, first read, second read, post-read).                  |
 | ENGFAL-G3-T1-05-01 | Baseline assessment of the Grade 2 sounds, done with the teacher in class.                                                     |
 | ENGFAL-G3-T1-06-01 | Baseline writing assessment, done with the teacher in class.                                                                   |
-| ENGFAL-G3-T1-06-02 | Writing with a writing frame, on paper with the teacher.                                                                       |
-| ENGFAL-G3-T1-06-03 | Writing with a writing frame, on paper with the teacher.                                                                       |
-| ENGFAL-G3-T1-06-04 | Writing with a writing frame, on paper with the teacher.                                                                       |
-| ENGFAL-G3-T1-06-05 | Writing with a writing frame, on paper with the teacher.                                                                       |
+| ENGFAL-G3-T1-06-02 | Drawing and writing two sentences on paper, after the teacher models it on the board.                                          |
+| ENGFAL-G3-T1-06-03 | Drawing and writing two sentences on paper, after the teacher models it on the board.                                          |
+| ENGFAL-G3-T1-06-04 | Drawing and writing two sentences on paper, after the teacher models it on the board.                                          |
+| ENGFAL-G3-T1-06-05 | Drawing and writing two sentences on paper, after the teacher models it on the board.                                          |
 | ENGFAL-G3-T1-06-06 | Writing with a writing frame, on paper with the teacher.                                                                       |
 | ENGFAL-G3-T1-06-07 | Editing and publishing the learner's own writing with a checklist, on paper with the teacher and a partner.                    |
 | ENGFAL-G3-T1-06-08 | Writing with a writing frame, on paper with the teacher.                                                                       |
@@ -17050,16 +17050,16 @@ The gap is shown as `___`.
 | ENGFAL-G3-T4-01-08 | The week's theme: a heading for the teacher, not a skill on its own.                                                           |
 | ENGFAL-G3-T4-01-09 | Consolidation, baseline or revision weeks done with the teacher in class; the skills are practised under their own objectives. |
 | ENGFAL-G3-T4-01-10 | Consolidation, baseline or revision weeks done with the teacher in class; the skills are practised under their own objectives. |
-| ENGFAL-G3-T4-02-01 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-02 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-03 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-04 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-05 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-06 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-07 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-08 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-09 | Greetings, news and routines, done aloud in class.                                                                             |
-| ENGFAL-G3-T4-02-10 | Greetings, news and routines, done aloud in class.                                                                             |
+| ENGFAL-G3-T4-02-01 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-02 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-03 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-04 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-05 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-06 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-07 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-08 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-09 | A greeting, done aloud in class.                                                                                               |
+| ENGFAL-G3-T4-02-10 | A greeting, done aloud in class.                                                                                               |
 | ENGFAL-G3-T4-02-11 | A song or rhyme with actions, sung in class (the app has no sound yet).                                                        |
 | ENGFAL-G3-T4-02-12 | A song or rhyme with actions, sung in class (the app has no sound yet).                                                        |
 | ENGFAL-G3-T4-02-13 | A song or rhyme with actions, sung in class (the app has no sound yet).                                                        |

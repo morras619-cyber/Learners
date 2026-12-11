@@ -1086,7 +1086,7 @@
         "prompt": "'n Danser se voete is langs mekaar en wys albei reguit vorentoe. Hierdie posisie word ... genoem.",
         "options": {
           "a": "uitgedraai",
-          "b": "oogfokus",
+          "b": "kolkyk ('spotting')",
           "c": "parallel",
           "d": "'n baan"
         },
@@ -1168,10 +1168,10 @@
           "p": "A slow, flowing arm wave",
           "q": "A robot's sudden, stop-start moves",
           "r": "Pushing a heavy car",
-          "s": "A leaf drifting down"
+          "s": "Tiptoeing past a sleeping baby"
         },
         "hint": "Flowing, stop-start, heavy, or drifting?",
-        "why": "Smooth energy flows on and on, jerky energy stops and starts, strong energy pushes hard, and light energy drifts gently."
+        "why": "Smooth energy flows on and on, jerky energy stops and starts, strong energy pushes hard, and light energy is soft and careful."
       },
       "af": {
         "prompt": "Pas elke soort krag (energie) by 'n bewegingsbeeld.",
@@ -1185,7 +1185,7 @@
           "p": "'n Stadige, vloeiende armgolf",
           "q": "'n Robot se skielike stop-begin-bewegings",
           "r": "'n Swaar motor stoot",
-          "s": "'n Blaar wat stadig afdryf"
+          "s": "Op die tone verbysluip by 'n slapende baba"
         },
         "hint": "Vloeiend, stop-begin, swaar, of dryf?",
         "why": "Gladde energie vloei aanhoudend, rukkerige energie stop en begin, sterk energie stoot hard, en ligte energie dryf saggies."
@@ -1411,7 +1411,7 @@
           "a": "Dat die dans klaar is",
           "b": "Dat die vriende vir mekaar ontsteld is",
           "c": "Dat hulle die passies vergeet het",
-          "d": "Dat hulle oogfokus ('spotting') vir 'n draai gebruik"
+          "d": "Dat hulle kolkyk ('spotting') vir 'n draai gebruik"
         },
         "hint": "Waarheen die oë kyk, kan 'n gevoel wys.",
         "why": "Om van iemand weg te kyk, kan woede of seerkry wys. Oogfokus help die gehoor om die storie te lees."

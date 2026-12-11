@@ -83,7 +83,7 @@
       "objective": "ENGFAL-G3-T1-02-33",
       "format": "word_bank",
       "en": {
-        "prompt": "Keep the ___. Do not tell anyone.",
+        "prompt": "A ___ is something only a few people know.",
         "options": {
           "a": "secret",
           "b": "friendship",
@@ -91,7 +91,7 @@
           "d": "whisper"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "Keep the secret. Do not tell anyone."
+        "why": "A secret is something only a few people know."
       },
       "answer": "a"
     },
@@ -919,7 +919,7 @@
         "prompt": "An ant is very ___.",
         "options": {
           "a": "small",
-          "b": "happy",
+          "b": "because",
           "c": "going",
           "d": "will"
         },
@@ -2754,7 +2754,7 @@
         "options": {
           "a": "bird's",
           "b": "birds",
-          "c": "bird",
+          "c": "bird is",
           "d": "birds's"
         },
         "hint": "We add 's to show that something belongs to someone.",
@@ -2996,7 +2996,7 @@
           "d": "baby"
         },
         "hint": "More than one: add s. A word ending in a consonant and y: change y to ies.",
-        "why": "Baby ends with y, so we change y to ies: babies."
+        "why": "Baby ends with a consonant and y, so we change y to ies: babies."
       },
       "answer": "a"
     },
@@ -3013,7 +3013,7 @@
           "d": "kitty"
         },
         "hint": "More than one: add s. A word ending in a consonant and y: change y to ies.",
-        "why": "Kitty ends with y, so we change y to ies: kitties."
+        "why": "Kitty ends with a consonant and y, so we change y to ies: kitties."
       },
       "answer": "a"
     },
@@ -4742,7 +4742,7 @@
         "prompt": "Lerato's ___ is ten years old.",
         "options": {
           "a": "sister",
-          "b": "home",
+          "b": "nice",
           "c": "week",
           "d": "each"
         },
@@ -5708,15 +5708,15 @@
       "objective": "ENGFAL-G3-T2-02-39",
       "format": "word_bank",
       "en": {
-        "prompt": "Good friends keep ___.",
+        "prompt": "Noma writes her ___ in her diary.",
         "options": {
           "a": "secrets",
           "b": "dirty",
-          "c": "calm",
+          "c": "there",
           "d": "read"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "Good friends keep secrets."
+        "why": "Noma writes her secrets in her diary."
       },
       "answer": "a"
     },
@@ -7653,7 +7653,7 @@
         "options": {
           "a": "book's",
           "b": "books",
-          "c": "book",
+          "c": "book is",
           "d": "books's"
         },
         "hint": "We add 's to show that something belongs to someone.",
@@ -7670,7 +7670,7 @@
         "options": {
           "a": "car's",
           "b": "cars",
-          "c": "car",
+          "c": "car is",
           "d": "cars's"
         },
         "hint": "We add 's to show that something belongs to someone.",
@@ -7738,7 +7738,7 @@
         "options": {
           "a": "house's",
           "b": "houses",
-          "c": "house",
+          "c": "house is",
           "d": "houses's"
         },
         "hint": "We add 's to show that something belongs to someone.",
@@ -7961,7 +7961,7 @@
           "d": "flour"
         },
         "hint": "Can you put a number in front of it? Then we can count it.",
-        "why": "We can say 3 tomatoes. We cannot say 3 teas or 3 flours."
+        "why": "We can say 3 tomatoes. We say some tea and some flour."
       },
       "answer": "a"
     },
@@ -8402,7 +8402,7 @@
           "c": "swimeing",
           "d": "swimmming"
         },
-        "hint": "Short words like swim double the last letter.",
+        "hint": "Swim ends with one vowel and one consonant: double the m, then add ing.",
         "why": "swim + ing = swimming."
       },
       "answer": "a"
@@ -9023,7 +9023,7 @@
       "objective": "ENGFAL-G3-T3-02-23",
       "format": "word_bank",
       "en": {
-        "prompt": "I found a purse. I will ___ it to the owner.",
+        "prompt": "I found a purse. I will ___ the purse to its owner.",
         "options": {
           "a": "give back",
           "b": "lose",
@@ -9031,7 +9031,7 @@
           "d": "belong to"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "I found a purse. I will give back it to the owner."
+        "why": "I found a purse. I will give back the purse to its owner."
       },
       "answer": "a"
     },
@@ -9686,7 +9686,7 @@
       "objective": "ENGFAL-G3-T3-02-28",
       "format": "word_bank",
       "en": {
-        "prompt": "The ___ helps us find books.",
+        "prompt": "The ___ is the person who helps us find books.",
         "options": {
           "a": "librarian",
           "b": "library",
@@ -9694,7 +9694,7 @@
           "d": "information"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "The librarian helps us find books."
+        "why": "The librarian is the person who helps us find books."
       },
       "answer": "a"
     },
@@ -10961,7 +10961,7 @@
       "objective": "ENGFAL-G3-T3-02-37",
       "format": "word_bank",
       "en": {
-        "prompt": "A cat and a dog are ___ animals.",
+        "prompt": "A cat and a dog are ___. They are not the same.",
         "options": {
           "a": "different",
           "b": "properly",
@@ -10969,7 +10969,7 @@
           "d": "seeds"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "A cat and a dog are different animals."
+        "why": "A cat and a dog are different. They are not the same."
       },
       "answer": "a"
     },
@@ -13421,13 +13421,13 @@
       "objective": "ENGFAL-G3-T3-07-05",
       "format": "word_bank",
       "en": {
-        "prompt": "Ama has ___ new bag.",
+        "prompt": "There is ___ bag under my desk. Whose is it?",
         "options": {
           "a": "a",
           "b": "the"
         },
         "hint": "The is for one special thing we know. A is for any one thing.",
-        "why": "Ama has a new bag."
+        "why": "There is a bag under my desk. We do not know whose bag it is, so we say a."
       },
       "answer": "a"
     },
@@ -14074,13 +14074,13 @@
       "objective": "ENGFAL-G3-T3-07-10",
       "format": "word_bank",
       "en": {
-        "prompt": "___ owl hoots at night.",
+        "prompt": "Look at ___ moon tonight!",
         "options": {
-          "a": "An",
-          "b": "A"
+          "a": "the",
+          "b": "a"
         },
-        "hint": "Use an before a vowel sound (a, e, i, o, u). Use a before other sounds.",
-        "why": "An owl hoots at night."
+        "hint": "There is only one moon. We use the for one special thing we all know.",
+        "why": "There is only one moon, so we say the moon."
       },
       "answer": "a"
     },
@@ -15719,7 +15719,7 @@
       "objective": "ENGFAL-G3-T4-02-32",
       "format": "word_bank",
       "en": {
-        "prompt": "The soup tastes ___. It is blue!",
+        "prompt": "The soup looks ___. It is blue!",
         "options": {
           "a": "weird",
           "b": "calm",
@@ -15727,7 +15727,7 @@
           "d": "parents"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "The soup tastes weird. It is blue!"
+        "why": "The soup looks weird. It is blue!"
       },
       "answer": "a"
     },
@@ -16161,7 +16161,7 @@
       "objective": "ENGFAL-G3-T4-02-35",
       "format": "word_bank",
       "en": {
-        "prompt": "The ___ showed us the old fort.",
+        "prompt": "Our tour ___ showed us the old fort.",
         "options": {
           "a": "guide",
           "b": "family",
@@ -16169,7 +16169,7 @@
           "d": "waiting"
         },
         "hint": "Read the sentence. Which word makes sense?",
-        "why": "The guide showed us the old fort."
+        "why": "Our tour guide showed us the old fort."
       },
       "answer": "a"
     },
@@ -16366,7 +16366,7 @@
       "format": "choose_one",
       "passage": "storm",
       "en": {
-        "prompt": "What will happen next?",
+        "prompt": "What will most likely happen next?",
         "options": {
           "a": "It will rain.",
           "b": "They will go swimming.",
@@ -16392,7 +16392,7 @@
           "d": "A dog was near."
         },
         "hint": "The story does not say it. Use the clues in the story.",
-        "why": "Dark clouds and wind tell us rain was coming. Wet washing would get wetter."
+        "why": "Dark clouds and wind tell us rain was coming. The rain would make the washing wet."
       },
       "answer": "a"
     },
@@ -16631,7 +16631,7 @@
       "format": "choose_one",
       "passage": "garden",
       "en": {
-        "prompt": "What did they cook?",
+        "prompt": "What did everyone say was best?",
         "options": {
           "a": "soup",
           "b": "bread",
@@ -16667,7 +16667,7 @@
       "format": "choose_one",
       "passage": "puppy",
       "en": {
-        "prompt": "How did the puppy feel then?",
+        "prompt": "How did the puppy feel after?",
         "options": {
           "a": "happy",
           "b": "angry",
@@ -16739,7 +16739,7 @@
       "format": "choose_one",
       "passage": "puppy",
       "en": {
-        "prompt": "What will Gran do next?",
+        "prompt": "What will Gran most likely do?",
         "options": {
           "a": "talk to the owner",
           "b": "go to the shop",
@@ -16783,7 +16783,7 @@
           "d": "It ate too much."
         },
         "hint": "The story does not say it. Use the clues in the story.",
-        "why": "The puppy looked thin and its bowl was empty. Nobody fed it enough."
+        "why": "The puppy was thin and its bowl was always empty. It was probably not getting enough food."
       },
       "answer": "a"
     },
@@ -16972,7 +16972,7 @@
       "format": "choose_one",
       "passage": "newgirl",
       "en": {
-        "prompt": "What will Priya do next?",
+        "prompt": "What will Priya most likely do?",
         "options": {
           "a": "play hopscotch",
           "b": "go home",
@@ -17242,7 +17242,7 @@
       "format": "choose_one",
       "passage": "stars",
       "en": {
-        "prompt": "Which picture shows their sky?",
+        "prompt": "What was in the sky?",
         "options": {
           "a": "moon",
           "b": "sun",
@@ -17371,7 +17371,7 @@
       "format": "choose_one",
       "passage": "stars",
       "en": {
-        "prompt": "What will they do later tonight?",
+        "prompt": "What will they most likely do?",
         "options": {
           "a": "go inside to sleep",
           "b": "go to school",
@@ -19239,7 +19239,7 @@
       "objective": "ENGFAL-G3-T4-07-03",
       "format": "word_bank",
       "en": {
-        "prompt": "The hat belongs to Sipho. It is ___ hat.",
+        "prompt": "The hat is Sipho's. He wears ___ hat.",
         "options": {
           "a": "his",
           "b": "her",
@@ -19247,7 +19247,7 @@
           "d": "my"
         },
         "hint": "Who does it belong to? Choose the word that matches.",
-        "why": "The hat belongs to Sipho. It is his hat."
+        "why": "The hat is Sipho's. He wears his hat."
       },
       "answer": "a"
     },
@@ -19256,14 +19256,14 @@
       "objective": "ENGFAL-G3-T4-07-03",
       "format": "word_bank",
       "en": {
-        "prompt": "The bag belongs to Lindi. It is ___ bag.",
+        "prompt": "The bag is Lindi's. She carries ___ bag.",
         "options": {
           "a": "her",
           "b": "his",
           "c": "their"
         },
         "hint": "Who does it belong to? Choose the word that matches.",
-        "why": "The bag belongs to Lindi. It is her bag."
+        "why": "The bag is Lindi's. She carries her bag."
       },
       "answer": "a"
     },
@@ -19340,14 +19340,14 @@
       "objective": "ENGFAL-G3-T4-07-03",
       "format": "word_bank",
       "en": {
-        "prompt": "Lerato made ___ own lunch.",
+        "prompt": "Lerato is a girl. She made ___ own lunch.",
         "options": {
           "a": "her",
           "b": "his",
           "c": "their"
         },
         "hint": "Who does it belong to? Choose the word that matches.",
-        "why": "Lerato made her own lunch."
+        "why": "Lerato is a girl. She made her own lunch."
       },
       "answer": "a"
     },
@@ -19774,7 +19774,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "word_bank",
       "en": {
-        "prompt": "Thabo is tall. ___ plays basketball.",
+        "prompt": "Thabo is a tall boy. ___ plays basketball.",
         "options": {
           "a": "He",
           "b": "She",
@@ -19782,7 +19782,7 @@
           "d": "Her"
         },
         "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Thabo is tall. He plays basketball."
+        "why": "Thabo is a tall boy. He plays basketball."
       },
       "answer": "a"
     },
@@ -19808,7 +19808,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "word_bank",
       "en": {
-        "prompt": "Sipho rides ___ own bike.",
+        "prompt": "Sipho is a boy. He rides ___ own bike.",
         "options": {
           "a": "his",
           "b": "he",
@@ -19816,7 +19816,7 @@
           "d": "her"
         },
         "hint": "His and her tell us who something belongs to.",
-        "why": "Sipho rides his own bike."
+        "why": "Sipho is a boy. He rides his own bike."
       },
       "answer": "a"
     },
@@ -19825,7 +19825,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "word_bank",
       "en": {
-        "prompt": "Lerato brushes ___ own hair.",
+        "prompt": "Lerato is a girl. She brushes ___ own hair.",
         "options": {
           "a": "her",
           "b": "she",
@@ -19833,7 +19833,7 @@
           "d": "his"
         },
         "hint": "His and her tell us who something belongs to.",
-        "why": "Lerato brushes her own hair."
+        "why": "Lerato is a girl. She brushes her own hair."
       },
       "answer": "a"
     },
@@ -19859,7 +19859,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "word_bank",
       "en": {
-        "prompt": "Kabelo is hungry, so ___ eats an apple.",
+        "prompt": "Kabelo is a boy. He is hungry, so ___ eats.",
         "options": {
           "a": "he",
           "b": "she",
@@ -19867,7 +19867,7 @@
           "d": "her"
         },
         "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Kabelo is hungry, so he eats an apple."
+        "why": "Kabelo is a boy. He is hungry, so he eats."
       },
       "answer": "a"
     },
@@ -19876,7 +19876,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "choose_one",
       "en": {
-        "prompt": "Which word can replace Busi?",
+        "prompt": "Which word replaces Busi, a girl?",
         "options": {
           "a": "she",
           "b": "he",
@@ -19893,7 +19893,7 @@
       "objective": "ENGFAL-G3-T4-07-07",
       "format": "choose_one",
       "en": {
-        "prompt": "Which word can replace Bongani?",
+        "prompt": "Which word replaces Bongani, a boy?",
         "options": {
           "a": "he",
           "b": "she",
@@ -20324,11 +20324,11 @@
     },
     {
       "objective": "ENGFAL-G3-T1-03-02",
-      "why": "Group guided reading: the teacher listens to each group read aloud."
+      "why": "The teacher listens to each child read alone to choose their reading group."
     },
     {
       "objective": "ENGFAL-G3-T1-03-03",
-      "why": "Group guided reading: the teacher listens to each group read aloud."
+      "why": "The teacher sets up classroom routines for group guided reading."
     },
     {
       "objective": "ENGFAL-G3-T1-03-04",
@@ -20360,19 +20360,19 @@
     },
     {
       "objective": "ENGFAL-G3-T1-06-02",
-      "why": "Writing with a writing frame, on paper with the teacher."
+      "why": "Drawing and writing two sentences on paper, after the teacher models it on the board."
     },
     {
       "objective": "ENGFAL-G3-T1-06-03",
-      "why": "Writing with a writing frame, on paper with the teacher."
+      "why": "Drawing and writing two sentences on paper, after the teacher models it on the board."
     },
     {
       "objective": "ENGFAL-G3-T1-06-04",
-      "why": "Writing with a writing frame, on paper with the teacher."
+      "why": "Drawing and writing two sentences on paper, after the teacher models it on the board."
     },
     {
       "objective": "ENGFAL-G3-T1-06-05",
-      "why": "Writing with a writing frame, on paper with the teacher."
+      "why": "Drawing and writing two sentences on paper, after the teacher models it on the board."
     },
     {
       "objective": "ENGFAL-G3-T1-06-06",
@@ -20840,43 +20840,43 @@
     },
     {
       "objective": "ENGFAL-G3-T4-02-01",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-02",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-03",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-04",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-05",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-06",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-07",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-08",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-09",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-10",
-      "why": "Greetings, news and routines, done aloud in class."
+      "why": "A greeting, done aloud in class."
     },
     {
       "objective": "ENGFAL-G3-T4-02-11",

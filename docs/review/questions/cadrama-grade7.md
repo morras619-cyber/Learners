@@ -968,7 +968,7 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 |                       | English                                                                                              | Afrikaans                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Question              | Which of these sounds can be made with the voice alone?                                              | Watter van hierdie klanke kan net met die stem gemaak word?                      |
+| Question              | Which of these sounds can be made with the voice alone?                                              | Watter van hierdie klanke kan met die stem alleen gemaak word?                   |
 | Option a ✔            | Wind howling                                                                                         | Wind wat huil                                                                    |
 | Option b ✔            | A dog barking                                                                                        | 'n Hond wat blaf                                                                 |
 | Option c              | Stamping feet                                                                                        | Voete wat stamp                                                                  |
@@ -1086,13 +1086,13 @@ Note: Grade 7 Creative Arts: Drama (Stage 38e). Theory only (Stage 38 flag 4: mu
 
 ### CADRAMA-G7-T4-02-01-Q6: True or false
 
-|                                      | English                                                                               | Afrikaans                                                                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Question                             | Listening for cues helps a choral verse group start each line at the right moment.    | Om vir wenke (aanwysings) te luister, help 'n spreekkoorgroep om elke reël op die regte oomblik te begin. |
-| Answer                               | True                                                                                  | Waar                                                                                                      |
-| Hint                                 | A cue is a signal that it is your turn.                                               | 'n Wenk is 'n sein dat dit jou beurt is.                                                                  |
-| Why (after answering)                | Listening and responding to cues keeps a group together and makes the timing sharp.   | Om na wenke te luister en daarop te reageer, hou 'n groep saam en maak die tydsberekening skerp.          |
-| Mix-up if false: DRAMA_STORY_PURPOSE | Does not yet see what a part of a performance (voice, sound, song, listening) is for. | Sien nog nie waarvoor 'n deel van 'n opvoering (stem, klank, lied, luister) is nie.                       |
+|                                      | English                                                                               | Afrikaans                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question                             | Listening for cues helps a choral verse group start each line at the right moment.    | Om vir wagwoorde (aanwysings) te luister, help 'n spreekkoorgroep om elke reël op die regte oomblik te begin. |
+| Answer                               | True                                                                                  | Waar                                                                                                          |
+| Hint                                 | A cue is a signal that it is your turn.                                               | 'n Wagwoord is 'n sein dat dit jou beurt is.                                                                  |
+| Why (after answering)                | Listening and responding to cues keeps a group together and makes the timing sharp.   | Om na wagwoorde te luister en daarop te reageer, hou 'n groep saam en maak die tydsberekening skerp.          |
+| Mix-up if false: DRAMA_STORY_PURPOSE | Does not yet see what a part of a performance (voice, sound, song, listening) is for. | Sien nog nie waarvoor 'n deel van 'n opvoering (stem, klank, lied, luister) is nie.                           |
 
 ### CADRAMA-G7-T4-02-01-Q7: Choose one
 

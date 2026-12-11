@@ -2100,7 +2100,7 @@
         "why": "Howling, barking and creaking can be made with the voice. Stamping and clapping are body percussion."
       },
       "af": {
-        "prompt": "Watter van hierdie klanke kan net met die stem gemaak word?",
+        "prompt": "Watter van hierdie klanke kan met die stem alleen gemaak word?",
         "options": {
           "a": "Wind wat huil",
           "b": "'n Hond wat blaf",
@@ -2356,9 +2356,9 @@
         "why": "Listening and responding to cues keeps a group together and makes the timing sharp."
       },
       "af": {
-        "prompt": "Om vir wenke (aanwysings) te luister, help 'n spreekkoorgroep om elke reël op die regte oomblik te begin.",
-        "hint": "'n Wenk is 'n sein dat dit jou beurt is.",
-        "why": "Om na wenke te luister en daarop te reageer, hou 'n groep saam en maak die tydsberekening skerp."
+        "prompt": "Om vir wagwoorde (aanwysings) te luister, help 'n spreekkoorgroep om elke reël op die regte oomblik te begin.",
+        "hint": "'n Wagwoord is 'n sein dat dit jou beurt is.",
+        "why": "Om na wagwoorde te luister en daarop te reageer, hou 'n groep saam en maak die tydsberekening skerp."
       },
       "answer": "true",
       "mixUps": {

@@ -611,13 +611,13 @@ The gap is shown as `___`.
 
 ### CAMUSIC-G7-T4-01-03-Q4: True or false
 
-|                                   | English                                                                          | Afrikaans                                                                         |
-| --------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Question                          | A polyrhythm can be made by layering a pattern of 2 against a pattern of 3.      | 'n Poliritme kan gemaak word deur 'n patroon van 2 teen 'n patroon van 3 te laag. |
-| Answer                            | True                                                                             | Waar                                                                              |
-| Hint                              | Poly means many.                                                                 | Poli beteken baie.                                                                |
-| Why (after answering)             | Layering 2 against 3 puts two different rhythms together, which is a polyrhythm. | Om 2 teen 3 te laag, sit twee verskillende ritmes saam, wat 'n poliritme is.      |
-| Mix-up if false: MUSIC_POLYRHYTHM | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.         | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.             |
+|                                   | English                                                                          | Afrikaans                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question                          | A polyrhythm can be made by layering a pattern of 2 against a pattern of 3.      | 'n Poliritme kan gemaak word deur 'n patroon van 2 en 'n patroon van 3 gelyktydig (oor mekaar) te speel.      |
+| Answer                            | True                                                                             | Waar                                                                                                          |
+| Hint                              | Poly means many.                                                                 | Poli beteken baie.                                                                                            |
+| Why (after answering)             | Layering 2 against 3 puts two different rhythms together, which is a polyrhythm. | Om 'n patroon van 2 en een van 3 gelyktydig te speel, sit twee verskillende ritmes saam. Dit is 'n poliritme. |
+| Mix-up if false: MUSIC_POLYRHYTHM | Thinks a polyrhythm is one rhythm, or everyone playing the same pattern.         | Dink 'n poliritme is een ritme, of almal wat dieselfde patroon speel.                                         |
 
 ### CAMUSIC-G7-T4-01-03-Q5: Choose one
 

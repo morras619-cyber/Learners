@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade1.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-321 questions on 90 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+323 questions on 90 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 40c: Afrikaans First Additional Language Grade 1, Terms 1-3, from the 2021 revised ATP (there is no Term 4 plan in the published ATP; nothing is borrowed), written by Claude in Afrikaans only. For children only starting to learn Afrikaans: the ATP's own theme words (tap the picture), sight words (find the same word) and sounds in the ATP's order (a, s, l, v; o, p, g, r, h, e, b, w, k; j, i, m, u, d, y, x, f, t; plurals with -s). Pictures from the phone's own emoji, short fixed instructions, at most 3 choices. The parent is asked to read along. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's big book and drawing are classroom only. Term 4 (no ATP plan) follows the 2011 KABV book, Afrikaans Eerste Addisionele Taal Grondslagfase, PDF pp. 45-49: syllables, rhymes, beginning sounds, plurals with -s and -e, the theme words for things that fly, picture questions and riddles. Draft, not teacher-reviewed.
 
@@ -4421,6 +4421,30 @@ The child sees the pictures without their words.
 | Answer                | kangaroe                                   |
 | Hint                  | Luister na die raaisel. Kyk na elke prent. |
 | Why (after answering) | 'n Kangaroe kan spring.                    |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q10: True or false
+
+|                       | Afrikaans                                 |
+| --------------------- | ----------------------------------------- |
+| Question              | Woef! Ek is 'n kat.                       |
+| Picture               | 🐈 kat                                    |
+| Answer                | Onwaar                                    |
+| Hint                  | Luister na die raaisel. Kyk na die prent. |
+| Why (after answering) | 'n Hond sê woef. 'n Kat sê miaau.         |
+
+The child sees the pictures without their words.
+
+### AFRFAL-G1-T4-01-09-Q11: True or false
+
+|                       | Afrikaans                                 |
+| --------------------- | ----------------------------------------- |
+| Question              | 'n By maak heuning.                       |
+| Picture               | 🐝 by                                     |
+| Answer                | Waar                                      |
+| Hint                  | Luister na die raaisel. Kyk na die prent. |
+| Why (after answering) | 'n By maak heuning.                       |
 
 The child sees the pictures without their words.
 

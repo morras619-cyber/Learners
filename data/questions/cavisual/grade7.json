@@ -887,7 +887,7 @@
         "prompt": "Pas elke voorbeeld by die kunselement wat dit die meeste wys.",
         "options": {
           "a": "Die growwe bas van 'n getekende boom",
-          "b": "Skaduwee van liggrys tot swart",
+          "b": "Inskadu van liggrys tot swart",
           "c": "'n Dun pen-buitelyn om 'n gesig",
           "d": "Helder oranje langs diepblou"
         },
@@ -1322,7 +1322,7 @@
       "objective": "CAVISUAL-G7-T4-03-01",
       "format": "choose_one",
       "en": {
-        "prompt": "What is a maquette (sometimes spelt 'marquette')?",
+        "prompt": "What is a maquette?",
         "options": {
           "a": "A large finished statue",
           "b": "A flat drawing in line only",
@@ -1515,7 +1515,7 @@
           "a": "Cut, join and build the new form",
           "b": "Collect a clean recyclable object",
           "c": "Finish the surface, for example by painting or wrapping",
-          "d": "Plan the new form with a quick sketch or maquette"
+          "d": "Look at the object you collected and sketch how it could change"
         },
         "hint": "Collect, plan, build, finish.",
         "why": "First collect the object, then plan, then build, and finish the surface last."
@@ -1526,7 +1526,7 @@
           "a": "Sny, las en bou die nuwe vorm",
           "b": "Versamel 'n skoon herwinbare voorwerp",
           "c": "Werk die oppervlak af, byvoorbeeld deur te verf of toe te draai",
-          "d": "Beplan die nuwe vorm met 'n vinnige skets of maket"
+          "d": "Kyk na die voorwerp wat jy versamel het en skets hoe dit kan verander"
         },
         "hint": "Versamel, beplan, bou, afwerk.",
         "why": "Versamel eers die voorwerp, beplan dan, bou dan, en werk laaste die oppervlak af."

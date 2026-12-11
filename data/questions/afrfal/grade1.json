@@ -5939,6 +5939,32 @@
         "c": "snake"
       },
       "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q10",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "true_false",
+      "af": {
+        "prompt": "Woef! Ek is 'n kat.",
+        "hint": "Luister na die raaisel. Kyk na die prent.",
+        "why": "'n Hond sê woef. 'n Kat sê miaau."
+      },
+      "answer": "false",
+      "picture": "cat",
+      "showWords": false
+    },
+    {
+      "id": "AFRFAL-G1-T4-01-09-Q11",
+      "objective": "AFRFAL-G1-T4-01-09",
+      "format": "true_false",
+      "af": {
+        "prompt": "'n By maak heuning.",
+        "hint": "Luister na die raaisel. Kyk na die prent.",
+        "why": "'n By maak heuning."
+      },
+      "answer": "true",
+      "picture": "bee",
+      "showWords": false
     }
   ],
   "classroomOnly": [
