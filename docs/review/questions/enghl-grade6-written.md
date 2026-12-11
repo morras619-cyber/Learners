@@ -170,13 +170,13 @@ Rules: spelling counts.
 
 ### ENGHL-G6-T1-03-01-W1: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t1-news (Learners turn plastic into a school garden).
+Reading passage: summary-t1 (Learners turn plastic into a garden).
 
-|                | English                                                                                                                                                                                                                                                                                                    |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | On paper, write a summary of the newspaper article "Learners turn plastic into a school garden" in 5 points. Use your own words and full sentences.                                                                                                                                                        |
-| Model answer   | 1. Grade 6 learners at Umlazi Primary built a garden from plastic bottles. 2. They collected 2 000 bottles over three months. 3. The bottles were cut, filled with soil and hung on the fence. 4. Vegetables grow in them and are used for school lunches. 5. Next year they plan to add a rainwater tank. |
-| Marking points | 1. Learners built a garden from plastic bottles; 2. 2 000 bottles collected over three months; 3. Bottles cut, filled with soil and hung on the fence; 4. The vegetables are used for school lunches; 5. They plan a rainwater tank next year                                                              |
+|                | English                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | On paper, summarise the newspaper article “Learners turn plastic into a garden”. Write 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.                                                                                                                                                                                                                      |
+| Model answer   | Grade 6 learners in Umlazi turned plastic bottles from their streets into a vegetable garden. Over three months, they collected more than two thousand bottles. They cut the bottles in half, filled them with soil and compost, and hung them on the school fence. The vegetables they grow are used for the school lunches. Because watering is hard, they hope to get a rainwater tank next year.                          |
+| Marking points | 1. Learners turned plastic bottles from the streets into a vegetable garden; 2. They collected more than 2 000 bottles over three months (or: learners learnt about recycling, healthy food and teamwork); 3. The bottles were cut, filled with soil (and compost) and hung on the school fence; 4. The vegetables are used for the school lunches; 5. They hope to get a rainwater tank next year (because watering is hard) |
 
 Rules: this is the test's summary.
 
@@ -557,12 +557,12 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 ### ENGHL-G6-T4-03-02-W1: On paper (the parent marks it with the memo), 5 marks
 
-Reading passage: t4-directions (How to get from the school gate to the library).
+Reading passage: summary-t4 (How to find the library).
 
-|                | English                                                                                                                                                                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question       | On paper, summarise the directions from the school gate to the library in 5 points, in your own words.                                                                                                                                           |
-| Model answer   | 1. Go in at the main gate and turn left. 2. Walk past the tuck shop to the netball court. 3. Turn right at the netball court. 4. Go up the stairs to the first floor. 5. The library is the second door on the left, opposite the computer room. |
-| Marking points | 1. Enter the main gate and turn left; 2. Walk past the tuck shop to the netball court; 3. Turn right at the netball court; 4. Go up the stairs to the first floor; 5. Second door on the left, opposite the computer room                        |
+|                | English                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | On paper, summarise the directions to the library in 5 points. Give only the steps; leave out the warnings, the tips and the opening times. Use your own words, 60 to 70 words. Number your points 1 to 5; the numbers do not count as words.                                                                                                                              |
+| Model answer   | 1. Walk in at the main gate and turn left straight away. 2. Follow the covered walkway past the tuck shop until you reach the netball court. 3. Turn right at the court and go into the main building through the blue doors. 4. Climb the stairs to the first floor. 5. Turn left at the top, and the library is the second door on the left, opposite the computer room. |
+| Marking points | 1. Go in at the main gate and turn left; 2. Follow the walkway (past the tuck shop) to the netball court; 3. Turn right at the netball court and go into the main building (blue doors); 4. Go up the stairs to the first floor; 5. Turn left; the library is the second door on the left, opposite the computer room                                                      |
 
 Rules: this is the test's summary.

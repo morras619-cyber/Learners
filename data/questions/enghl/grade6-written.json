@@ -4,6 +4,20 @@
   "grade": 6,
   "language": "en",
   "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "summary-t1": {
+      "en": {
+        "title": "Learners turn plastic into a garden",
+        "text": "LEARNERS TURN PLASTIC INTO A GARDEN\nBy our reporter\n\nDURBAN - Grade 6 learners at a school in Umlazi have turned old plastic bottles into a vegetable garden that now helps to feed them.\n\nThe idea came from their teacher, Mrs Dlamini, after the class saw how many bottles lay in the streets near the school. \"We were tired of walking past rubbish every day. Now it feeds us,\" said Ayanda (12).\n\nFor three months, the class collected bottles from their homes and from the side of the road. By the end of the term they had more than 2 000. Some were dirty, so they washed them all first.\n\nNext, the learners cut each bottle in half and made small holes in the bottom to let extra water out. They filled the bottles with soil and compost. Then they hung them in rows on the school fence, where there is a lot of sun. It took them a whole week.\n\nToday spinach, onions, beetroot and herbs grow in the bottles. Each week the learners pick the vegetables and take them to the kitchen for the school's lunch scheme. Some of them have even started small bottle gardens at home.\n\nThe principal says the children have learnt about recycling, healthy food and teamwork. \"They have learnt more from this garden than from any worksheet,\" she said.\n\nWatering is hard work, because the learners had to carry buckets from a tap that is far away, many times a day. They now hope to raise money for a rainwater tank next year, so that the garden can be watered easily, even in the dry months."
+      }
+    },
+    "summary-t4": {
+      "en": {
+        "title": "How to find the library",
+        "text": "HOW TO FIND THE LIBRARY\nA note for new learners\n\nWelcome to our school! The library is at the back of the main building, but it is easy to find once you know the way. Follow these steps from the main gate.\n\nWhen you walk in at the main gate, turn left at once. Do not take the wide path to the right. It leads to the office and the staff car park, where learners may not go.\n\nWalk along the covered walkway, which keeps you dry when it rains. You will pass the tuck shop on your right, which is busy at break, and then the Grade 4 rooms on your left. Keep going until the walkway ends at the netball court. You will know you are there when you see a tall green fence and two netball poles.\n\nAt the netball court, turn right. Walk along the side of the court until you reach a big building with blue doors. This is the main building. Go in through the blue doors.\n\nJust inside, you will see the stairs in front of you. Walk up to the first floor. Please walk, do not run, and keep to the left so that people who are coming down can pass you safely.\n\nAt the top of the stairs, turn left into the passage. The library is the second door on your left, across from the computer room. If you reach the science room, you have gone too far, so turn back.\n\nThe library is open every school day from 07:30 to 14:30. Do not forget to bring your library card so that you can take out books and read them at home."
+      }
+    }
+  },
   "questions": [
     {
       "id": "ENGHL-G6-T1-02-01-W1",
@@ -210,17 +224,17 @@
       "id": "ENGHL-G6-T1-03-01-W1",
       "objective": "ENGHL-G6-T1-03-01",
       "format": "on_paper",
+      "passage": "summary-t1",
       "marks": 5,
-      "passage": "t1-news",
       "en": {
-        "prompt": "On paper, write a summary of the newspaper article \"Learners turn plastic into a school garden\" in 5 points. Use your own words and full sentences.",
-        "model": "1. Grade 6 learners at Umlazi Primary built a garden from plastic bottles. 2. They collected 2 000 bottles over three months. 3. The bottles were cut, filled with soil and hung on the fence. 4. Vegetables grow in them and are used for school lunches. 5. Next year they plan to add a rainwater tank.",
+        "prompt": "On paper, summarise the newspaper article “Learners turn plastic into a garden”. Write 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.",
+        "model": "Grade 6 learners in Umlazi turned plastic bottles from their streets into a vegetable garden. Over three months, they collected more than two thousand bottles. They cut the bottles in half, filled them with soil and compost, and hung them on the school fence. The vegetables they grow are used for the school lunches. Because watering is hard, they hope to get a rainwater tank next year.",
         "points": [
-          "Learners built a garden from plastic bottles",
-          "2 000 bottles collected over three months",
-          "Bottles cut, filled with soil and hung on the fence",
-          "The vegetables are used for school lunches",
-          "They plan a rainwater tank next year"
+          "Learners turned plastic bottles from the streets into a vegetable garden",
+          "They collected more than 2 000 bottles over three months (or: learners learnt about recycling, healthy food and teamwork)",
+          "The bottles were cut, filled with soil (and compost) and hung on the school fence",
+          "The vegetables are used for the school lunches",
+          "They hope to get a rainwater tank next year (because watering is hard)"
         ]
       },
       "summary": true
@@ -699,17 +713,17 @@
       "id": "ENGHL-G6-T4-03-02-W1",
       "objective": "ENGHL-G6-T4-03-02",
       "format": "on_paper",
+      "passage": "summary-t4",
       "marks": 5,
-      "passage": "t4-directions",
       "en": {
-        "prompt": "On paper, summarise the directions from the school gate to the library in 5 points, in your own words.",
-        "model": "1. Go in at the main gate and turn left. 2. Walk past the tuck shop to the netball court. 3. Turn right at the netball court. 4. Go up the stairs to the first floor. 5. The library is the second door on the left, opposite the computer room.",
+        "prompt": "On paper, summarise the directions to the library in 5 points. Give only the steps; leave out the warnings, the tips and the opening times. Use your own words, 60 to 70 words. Number your points 1 to 5; the numbers do not count as words.",
+        "model": "1. Walk in at the main gate and turn left straight away. 2. Follow the covered walkway past the tuck shop until you reach the netball court. 3. Turn right at the court and go into the main building through the blue doors. 4. Climb the stairs to the first floor. 5. Turn left at the top, and the library is the second door on the left, opposite the computer room.",
         "points": [
-          "Enter the main gate and turn left",
-          "Walk past the tuck shop to the netball court",
-          "Turn right at the netball court",
+          "Go in at the main gate and turn left",
+          "Follow the walkway (past the tuck shop) to the netball court",
+          "Turn right at the netball court and go into the main building (blue doors)",
           "Go up the stairs to the first floor",
-          "Second door on the left, opposite the computer room"
+          "Turn left; the library is the second door on the left, opposite the computer room"
         ]
       },
       "summary": true

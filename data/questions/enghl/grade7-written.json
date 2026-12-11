@@ -4,6 +4,26 @@
   "grade": 7,
   "language": "en",
   "note": "Stage 48: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "passages": {
+    "summary-t1": {
+      "en": {
+        "title": "Learners turn plastic into bricks",
+        "text": "LEARNERS TURN PLASTIC INTO BRICKS\n\nDURBAN - Learners at a primary school in Umlazi have found a clever way to deal with the plastic that blows through their streets. They turn it into building blocks called eco-bricks.\n\nThe project began last year, after a Grade 7 class counted the litter on the road outside the school. In one short walk they found more than three hundred chip packets, sweet wrappers and plastic bags. Their Natural Sciences teacher, Mr Mthembu, challenged them to solve the problem.\n\nTo make an eco-brick, a learner takes an empty plastic bottle and stuffs it with clean, dry plastic, pushing it down with a stick until the bottle is as hard as a brick. Wet or dirty plastic is not used, because it can rot.\n\nOver three months, the learners collected more than two thousand bottles from homes and neighbours. They then joined the eco-bricks together with cement to build a long bench under the playground trees.\n\nThe bench has made a big difference. The streets near the school are much cleaner, and learners now have a shady place to sit and eat at break.\n\n\"I never thought rubbish could become something so useful,\" said Grade 7 learner Zinhle.\n\nThe school now plans to build a second bench and a low garden wall next term. Other schools nearby have asked the learners to show them how.\n\nPlastic can take hundreds of years to break down. Every eco-brick keeps it out of rivers and the sea."
+      }
+    },
+    "summary-t2": {
+      "en": {
+        "title": "Making mealie bread",
+        "text": "MAKING MEALIE BREAD\n\nMealie bread is a sweet, moist loaf that many South African families enjoy with soup or stew. This method makes one loaf, enough for about six people.\n\nYou will need two cups of fresh mealie kernels, two eggs, one cup of flour, two teaspoons of baking powder, a pinch of salt and two tablespoons of melted butter.\n\nStart by asking an adult to switch on the oven at 180 °C, so that it is hot by the time the mixture is ready. While it heats, rub a little butter or oil over the inside of a loaf tin. This stops the bread from sticking.\n\nNext, put the mealie kernels into a blender and blend them until they look like a thick, lumpy porridge. If you do not have a blender, you can grate the kernels off the cobs instead.\n\nIn a large bowl, beat the eggs with a fork until they are frothy. Then stir in the blended mealies and the melted butter.\n\nNow sift the flour, baking powder and salt over the mealie mixture. Sifting adds air, which helps the bread to rise. Fold everything together gently until no dry flour can be seen, but do not beat it hard.\n\nPour the mixture into the greased tin and smooth the top. Bake the bread for about an hour. To test it, push a knife into the middle: if it comes out clean, the bread is cooked.\n\nFinally, leave the bread in the tin for ten minutes, then turn it out to cool."
+      }
+    },
+    "summary-t4": {
+      "en": {
+        "title": "Minutes of the Eco Club meeting",
+        "text": "ECO CLUB - MINUTES OF MEETING\nDate: 14 October 2026   Time: 13:30   Venue: Room 7\nPresent: L. Mokoena (chairperson), S. Khan (secretary) and 9 members\nApologies: T. Nkosi\n\n1. Welcome\nThe chairperson opened the meeting at 13:30 and welcomed two new Grade 5 members.\n\n2. Minutes of the previous meeting\nThe minutes of 30 September were read and accepted without changes.\n\n3. Recycling bins\nS. Khan reported that the three recycling bins promised by the municipality have arrived: one for paper, one for plastic and one for cans. Members discussed where to put them. Some wanted them at the front gate, but most felt that they would be used more next to the tuck shop, where learners buy and unwrap their snacks. It was agreed that the bins will be placed next to the tuck shop.\n\n4. Clean-up day\nThe club will clean up the school grounds and the open field next to the school on 31 October. Members were worried about broken glass on the field, so it was agreed that every member must bring gloves and that two teachers will supervise. J. Pillay offered to make posters inviting other learners to help.\n\n5. Water saving\nMembers reported that two taps near the toilets have been leaking for weeks and that a lot of water is being lost. The chairperson will write a letter to the principal asking for the taps to be repaired.\n\n6. General\nNone.\n\n7. Closure\nThe meeting closed at 14:05. The next meeting will be held on 28 October in Room 7.\n\nSigned: L. Mokoena (chairperson)"
+      }
+    }
+  },
   "questions": [
     {
       "id": "ENGHL-G7-T1-02-01-W1",
@@ -187,24 +207,24 @@
       "id": "ENGHL-G7-T1-02-04-W9",
       "objective": "ENGHL-G7-T1-02-04",
       "format": "on_paper",
+      "passage": "summary-t1",
       "marks": 10,
       "en": {
-        "prompt": "On paper, write a summary of the article “Learners turn plastic into bricks” in 7 points. Use full sentences and your own words, about 70 words or fewer.",
-        "model": "1. Grade 7 learners at Umlazi Primary built a bench from plastic bottles. 2. They collected over 2 000 bottles in three months. 3. They stuffed the bottles with chip packets and wrappers to make eco-bricks. 4. The streets are cleaner now. 5. Learners have a place to sit at break. 6. The school will build a second bench next term. 7. The project keeps plastic out of rivers and the sea.",
+        "prompt": "On paper, summarise the article “Learners turn plastic into bricks” in 7 points. Give only the main ideas; leave out examples and what people said. Use full sentences and your own words, 70 to 80 words. Number your points 1 to 7; the numbers do not count as words.",
+        "model": "1. Learners in Umlazi decided to tackle the plastic litter near their school. 2. They make eco-bricks by packing bottles hard with clean, dry plastic. 3. They collected over two thousand bottles in three months. 4. They joined the eco-bricks with cement to build a bench. 5. The streets are cleaner, and learners have a shady place to sit. 6. The school plans more building, and other schools want to learn how. 7. Eco-bricks keep long-lasting plastic out of rivers and the sea.",
         "points": [
-          "Learners at Umlazi Primary built a bench from plastic bottles",
-          "Over 2 000 bottles collected in three months",
-          "Bottles stuffed with chip packets / wrappers (eco-bricks)",
-          "Streets are cleaner",
-          "Learners have a place to sit at break",
-          "A second bench is planned next term (other schools are interested)",
-          "It keeps plastic out of rivers and the sea (plastic takes hundreds of years to break down)",
+          "Learners decided to tackle the plastic litter near their school (after counting it)",
+          "Eco-bricks are bottles packed hard with clean, dry plastic",
+          "More than 2 000 bottles collected in three months",
+          "The eco-bricks were joined with cement to build a bench",
+          "The streets are cleaner and learners have a (shady) place to sit at break",
+          "More building is planned (second bench / wall) and other schools want to learn how (either idea)",
+          "It keeps plastic, which takes hundreds of years to break down, out of rivers and the sea",
           "Written in full sentences",
           "In own words (not copied from the text)",
-          "Numbered points, about 70 words or fewer"
+          "Numbered points, 70 to 80 words (the numbers do not count)"
         ]
       },
-      "passage": "t1-article",
       "summary": true
     },
     {
@@ -427,24 +447,24 @@
       "id": "ENGHL-G7-T2-02-04-W9",
       "objective": "ENGHL-G7-T2-02-04",
       "format": "on_paper",
+      "passage": "summary-t2",
       "marks": 10,
       "en": {
-        "prompt": "On paper, summarise the method for making mealie bread in 7 points. Use full sentences and your own words, about 70 words or fewer.",
-        "model": "1. Heat the oven to 180 °C. 2. Grease a loaf tin. 3. Blend the mealies until mushy. 4. Beat the eggs and mix them with the mealies. 5. Sift in the flour, baking powder and salt and mix. 6. Pour the mixture into the tin. 7. Bake for an hour until a knife comes out clean.",
+        "prompt": "On paper, summarise the method for making mealie bread in 7 points. Give only the steps; leave out the list of ingredients, the reasons and the tips. Use full sentences and your own words, 70 to 80 words. Number your points 1 to 7; the numbers do not count as words.",
+        "model": "1. Ask an adult to heat the oven to 180 °C and grease a loaf tin. 2. Blend the mealie kernels until thick and lumpy. 3. Beat the eggs, then stir in the mealies and melted butter. 4. Sift the flour, baking powder and salt over the mixture and fold in gently. 5. Pour the mixture into the tin and smooth it. 6. Bake for about an hour, until a knife comes out clean. 7. Leave it in the tin for ten minutes, then turn it out.",
         "points": [
-          "Heat the oven to 180 °C",
-          "Grease a loaf tin",
-          "Blend the mealies until mushy",
-          "Beat the eggs and add them",
-          "Sift in the flour, baking powder and salt and mix",
-          "Pour the mixture into the tin",
-          "Bake for an hour, until a knife comes out clean",
+          "Heat the oven to 180 °C and grease a loaf tin",
+          "Blend (or grate) the mealie kernels until thick and lumpy",
+          "Beat the eggs, then mix in the mealies and melted butter",
+          "Sift the flour, baking powder and salt over and fold in gently",
+          "Pour the mixture into the tin (and smooth the top)",
+          "Bake for about an hour, until a knife comes out clean",
+          "Leave it in the tin for ten minutes, then turn it out to cool",
           "Written in full sentences",
           "In own words (not copied from the text)",
-          "Numbered points, about 70 words or fewer"
+          "Numbered points, 70 to 80 words (the numbers do not count)"
         ]
       },
-      "passage": "t2-recipe",
       "summary": true
     },
     {
@@ -801,24 +821,24 @@
       "id": "ENGHL-G7-T4-02-04-W9",
       "objective": "ENGHL-G7-T4-02-04",
       "format": "on_paper",
+      "passage": "summary-t4",
       "marks": 10,
       "en": {
-        "prompt": "On paper, write a summary of the main points of the Eco Club minutes in 7 points. Use full sentences and your own words, about 70 words or fewer.",
-        "model": "1. The Eco Club met on 14 October in Room 7. 2. L. Mokoena chaired the meeting. 3. Nine members were present and T. Nkosi sent apologies. 4. Three new recycling bins have arrived. 5. They will be placed next to the tuck shop. 6. A clean-up day will be held on 31 October, and members must bring gloves. 7. The next meeting is on 28 October.",
+        "prompt": "On paper, summarise the Eco Club minutes in 7 points: when the club met, what was reported and decided, and the next meeting. Leave out names and clock times. Use full sentences and your own words, 70 to 80 words. Number your points 1 to 7; the numbers do not count as words.",
+        "model": "1. The Eco Club held a meeting on 14 October. 2. Three new recycling bins, for paper, plastic and cans, have arrived. 3. The club agreed to put the bins next to the tuck shop, where learners unwrap snacks. 4. The school grounds and nearby field will be cleaned up on 31 October. 5. Members must bring gloves, and two teachers will supervise. 6. The chairperson will ask the principal to repair two leaking taps. 7. The next meeting is on 28 October.",
         "points": [
-          "The meeting was on 14 October in Room 7",
-          "L. Mokoena chaired it",
-          "Nine members were present (T. Nkosi sent apologies)",
-          "Three new recycling bins arrived",
-          "The bins will go next to the tuck shop",
-          "Clean-up day on 31 October; members bring gloves",
-          "Next meeting on 28 October",
+          "The Eco Club met on 14 October",
+          "Three new recycling bins (paper, plastic, cans) have arrived",
+          "The bins will be placed next to the tuck shop (where learners unwrap snacks)",
+          "A clean-up of the school grounds and field will be held on 31 October",
+          "Members must bring gloves and teachers will supervise (because of broken glass)",
+          "The chairperson will write to the principal to have the leaking taps repaired",
+          "The next meeting is on 28 October (in Room 7)",
           "Written in full sentences",
           "In own words (not copied from the text)",
-          "Numbered points, about 70 words or fewer"
+          "Numbered points, 70 to 80 words (the numbers do not count)"
         ]
       },
-      "passage": "t4-minutes",
       "summary": true
     },
     {
