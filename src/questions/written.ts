@@ -87,6 +87,11 @@ export const WrittenQuestionSchema = z
     reasonNeedsFirst: z.boolean().optional(),
     /** on_paper: this is the test's summary (the blueprint's "summary" section). */
     summary: z.boolean().optional(),
+    /**
+     * Never in a practice test (written questions appear only there): the objective is
+     * classroom only for now, e.g. a sensitive Life Orientation topic awaiting a founder decision.
+     */
+    notInTests: z.literal(true).optional(),
   })
   .strict();
 export type WrittenQuestion = z.infer<typeof WrittenQuestionSchema>;

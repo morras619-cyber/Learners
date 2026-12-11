@@ -73,6 +73,7 @@
     {
       "id": "LO-G7-T1-01-03-W1",
       "objective": "LO-G7-T1-01-03",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -95,6 +96,7 @@
     {
       "id": "LO-G7-T1-01-03-W2",
       "objective": "LO-G7-T1-01-03",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -117,6 +119,7 @@
     {
       "id": "LO-G7-T1-01-03-W3",
       "objective": "LO-G7-T1-01-03",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -508,6 +511,7 @@
     {
       "id": "LO-G7-T4-02-01-W1",
       "objective": "LO-G7-T4-02-01",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -530,6 +534,7 @@
     {
       "id": "LO-G7-T4-02-01-W2",
       "objective": "LO-G7-T4-02-01",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -552,6 +557,7 @@
     {
       "id": "LO-G7-T4-02-01-W3",
       "objective": "LO-G7-T4-02-01",
+      "notInTests": true,
       "format": "written",
       "marks": 2,
       "en": {
@@ -634,6 +640,7 @@
     {
       "id": "LO-G7-T1-01-03-W4",
       "objective": "LO-G7-T1-01-03",
+      "notInTests": true,
       "format": "on_paper",
       "marks": 6,
       "en": {
