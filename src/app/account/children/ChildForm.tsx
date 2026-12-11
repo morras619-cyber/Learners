@@ -1,13 +1,12 @@
 "use client";
 
-import { AnimalArt } from "@/components/kids/animals/AnimalArt";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
-import { AVATARS } from "@/lib/avatars";
 import { LANGUAGES, LANGUAGE_NAMES } from "@/i18n/languages";
 import { ART_FORMS, ART_FORM_NAMES, ART_FORMS_GRADE } from "@/curriculum/art-forms";
 import type { FormState } from "./actions";
+import { BuddyPicker } from "./BuddyPicker";
 
 type Props = {
   action: (prev: FormState, form: FormData) => Promise<FormState>;
@@ -181,30 +180,7 @@ function ChildFormFields({
         </fieldset>
       )}
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-base font-semibold">Picture</legend>
-        <p className="text-sm text-zinc-600">Your child taps this picture to log in.</p>
-        <div className="grid grid-cols-4 gap-2">
-          {AVATARS.map((a) => (
-            <label
-              key={a.key}
-              className="flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-zinc-300 has-checked:border-blue-700 has-checked:bg-blue-50"
-            >
-              <input
-                type="radio"
-                name="avatarKey"
-                value={a.key}
-                defaultChecked={shown?.avatarKey === a.key}
-                className="sr-only"
-                aria-label={a.label}
-              />
-              <AnimalArt animal={a.key} px={44} />
-              <span className="text-xs">{a.label}</span>
-            </label>
-          ))}
-        </div>
-        <FieldError message={e.avatarKey} />
-      </fieldset>
+      <BuddyPicker initial={shown?.avatarKey} error={e.avatarKey} />
 
       {mode === "new" && (
         <>

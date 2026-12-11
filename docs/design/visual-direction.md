@@ -175,6 +175,11 @@ the 12-animal list above.
   shows the face: normal while the child works, excited after a right answer or a cheer, and the
   calm normal face after a mistake (never a sad face). It still moves for its mood. The whole body
   stays on "Who is learning?", the PIN screen and the parent's picker.
+- **Choose your buddy (founder mock-up, 11 December 2026):** when a child profile is added or
+  edited, the ten buddies sit on a slider under a teal "Choose your buddy" band: swipe, use the
+  arrows or tap a buddy; the one in the middle is chosen (name pill with a tick, orange dot).
+  The lion starts in the middle. Each buddy is a real radio button, so the form works as before
+  (`src/app/account/children/BuddyPicker.tsx`).
 - **Code drawings:** kept only as a stand-in for the seven animals that had them, in case a picture
   is ever missing.
 - **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat

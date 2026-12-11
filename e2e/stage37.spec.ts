@@ -36,7 +36,20 @@ test("the buddy is the founder's picture, and its mood follows what happens", as
   await page.getByLabel("Nickname", { exact: true }).fill("Ayanda");
   await page.getByLabel("Grade", { exact: true }).selectOption("6");
   await page.getByRole("radio", { name: "English", exact: true }).check();
+  // "Choose your buddy" slider (founder mock-up): the lion starts in the middle; the arrows move
+  // the choice; tapping a buddy chooses it and slides it to the middle.
+  await expect(page.getByRole("radio", { name: "Lion" })).toBeChecked();
+  await accessible(page, "choose your buddy");
+  await shot(page, info, "0-choose-buddy");
+  await page.getByRole("button", { name: "Next buddy" }).click();
+  await expect(page.getByRole("radio", { name: "Owl" })).toBeChecked();
+  await page.getByRole("button", { name: "Previous buddy" }).click();
+  await expect(page.getByRole("radio", { name: "Lion" })).toBeChecked();
   await page.locator("label", { hasText: "Fox" }).click();
+  await expect(page.getByRole("radio", { name: "Fox" })).toBeChecked();
+  // Once the slide settles, the fox is still the one in the middle (still chosen).
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("radio", { name: "Fox" })).toBeChecked();
   await page.getByLabel("PIN (4 numbers)").fill("7391");
   await page.getByLabel("Type the PIN again").fill("7391");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
