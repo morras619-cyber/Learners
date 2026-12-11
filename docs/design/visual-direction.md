@@ -132,3 +132,16 @@ scenery. Decisions:
 Learners runs as a website for now so everything is easy to test, but it will become a phone app
 (open question 73). Screens are designed phone-first and must work the same when packaged as an
 app: no hover-only actions, big touch targets, pictures sized for phone screens and mobile data.
+
+## The Learners lion is the mascot (founder, 11 December 2026)
+
+- **Picture:** `docs/design/mascot/lion-original.png`: a lion cub with round navy glasses, a blue
+  hoodie with a yellow open-book badge, a backpack and books, giving a thumbs up. **The founder owns
+  this picture outright** (stated 11 December 2026), so it is not held back by open question 72,
+  which still covers the earlier ChatGPT character sheet.
+- **Role:** the lion **replaces the teal code-drawn mascot** as the logo, on grown-up screens and as
+  the **guide in the helper speech bubble** on child screens. Children still choose their own buddy
+  from the 12 animals; the buddy lion is matched to him.
+- **Name:** none yet; docs call him "the Learners lion".
+- **Files:** web copies follow the real-art rule (see-through background, at most 30 KB each).
+  Placement: `docs/design/mascot/placement-spec.md`.
