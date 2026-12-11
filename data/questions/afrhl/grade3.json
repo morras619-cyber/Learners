@@ -4571,7 +4571,7 @@
       "objective": "AFRHL-G3-T2-03-05",
       "format": "choose_all",
       "af": {
-        "prompt": "Wie of wat leer jou van plante?",
+        "prompt": "Waar leer jy meer van plante?",
         "options": {
           "a": "'n Tuinier",
           "b": "'n Boek oor plante",
@@ -6725,13 +6725,12 @@
       "objective": "AFRHL-G3-T3-02-09",
       "format": "build_word",
       "af": {
-        "prompt": "Maak die woord.",
+        "prompt": "Maak die verkleinwoord van klok.",
         "options": {
           "a": "kl",
           "b": "o",
           "c": "kk",
-          "d": "ie",
-          "e": "k"
+          "d": "ie"
         },
         "hint": "Sê die prent se naam stadig. Is die o kort?",
         "why": "Klokkie: kl-o-kk-ie. Ná die kort o kom twee k's."
@@ -6745,7 +6744,7 @@
       "objective": "AFRHL-G3-T3-02-09",
       "format": "build_word",
       "af": {
-        "prompt": "Maak die woord.",
+        "prompt": "Maak die verkleinwoord van plant.",
         "options": {
           "a": "pla",
           "b": "nt",
@@ -6784,7 +6783,7 @@
       "objective": "AFRHL-G3-T3-02-09",
       "format": "build_word",
       "af": {
-        "prompt": "Maak die woord.",
+        "prompt": "Maak die meervoud van lekker.",
         "options": {
           "a": "le",
           "b": "kk",
@@ -6990,7 +6989,7 @@
       "objective": "AFRHL-G3-T3-02-10",
       "format": "true_false",
       "af": {
-        "prompt": "Die v klink soms soos f.",
+        "prompt": "Die v klink meestal soos f.",
         "hint": "Dink aan die woord vis.",
         "why": "In vis en vlag klink die v soos f."
       },
@@ -7980,7 +7979,7 @@
       "objective": "AFRHL-G3-T3-03-09",
       "format": "choose_one",
       "af": {
-        "prompt": "Wie kry die sleutel raak?",
+        "prompt": "Wie sien die sleutel eerste?",
         "options": {
           "a": "Refilwe",
           "b": "Tumelo",
@@ -8534,7 +8533,7 @@
       "objective": "AFRHL-G3-T3-04-07",
       "format": "choose_one",
       "af": {
-        "prompt": "Hy hardloop vinnig. Wat is hy?",
+        "prompt": "Hy hardloop. Watter woordsoort is hy?",
         "options": {
           "a": "'n Voornaamwoord",
           "b": "'n Werkwoord",
@@ -11540,7 +11539,7 @@
     },
     {
       "objective": "AFRHL-G3-T3-03-11",
-      "why": "Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner."
+      "why": "Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke."
     },
     {
       "objective": "AFRHL-G3-T3-03-12",
@@ -11580,7 +11579,7 @@
     },
     {
       "objective": "AFRHL-G3-T3-04-11",
-      "why": "Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class."
+      "why": "Reading own writing aloud to the class: done aloud in class (the app has no sound yet)."
     },
     {
       "objective": "AFRHL-G3-T3-05-01",
@@ -11640,7 +11639,7 @@
     },
     {
       "objective": "AFRHL-G3-T4-03-08",
-      "why": "Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner."
+      "why": "Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke."
     },
     {
       "objective": "AFRHL-G3-T4-03-09",
@@ -11656,7 +11655,7 @@
     },
     {
       "objective": "AFRHL-G3-T4-03-12",
-      "why": "Reading games and crossword puzzles played in pairs or groups in class (for example Snap and memory games)."
+      "why": "Word games played in pairs or groups in class; the word skills are practised under Klanke."
     },
     {
       "objective": "AFRHL-G3-T4-03-13",
@@ -11692,7 +11691,7 @@
     },
     {
       "objective": "AFRHL-G3-T4-04-12",
-      "why": "Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class."
+      "why": "Discussing own and others' writing to give and receive feedback: done in class with a partner or group."
     },
     {
       "objective": "AFRHL-G3-T4-04-13",

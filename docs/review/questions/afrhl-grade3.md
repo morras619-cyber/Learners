@@ -1563,15 +1563,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-02-13-Q2: Word bank
 
-|                       | Afrikaans                                 |
-| --------------------- | ----------------------------------------- |
-| Question              | Die kinders speel buite, ___ dit is warm. |
-| Option a ✔            | omdat                                     |
-| Option b              | ondat                                     |
-| Option c              | omdad                                     |
-| Answer                | omdat                                     |
-| Hint                  | Die woord is om + dat.                    |
-| Why (after answering) | Omdat: om + dat.                          |
+|                       | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| Question              | Die kinders speel buite, ___ dit warm is.                    |
+| Option a ✔            | omdat                                                        |
+| Option b              | ondat                                                        |
+| Option c              | omdad                                                        |
+| Answer                | omdat                                                        |
+| Hint                  | Die woord is om + dat.                                       |
+| Why (after answering) | Omdat: om + dat. Ná omdat staan die werkwoord aan die einde. |
 
 The gap is shown as `___`.
 
@@ -2971,7 +2971,7 @@ The child sees the pictures without their words.
 | Question              | Pienk eindig op -nk.            |
 | Answer                | Waar                            |
 | Hint                  | Kyk na die laaste twee letters. |
-| Why (after answering) | Pi-e-n-k: pienk eindig op -nk.  |
+| Why (after answering) | P-ie-n-k: pienk eindig op -nk.  |
 
 ### AFRHL-G3-T2-02-04-Q8: Choose all that apply
 
@@ -3761,7 +3761,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                             |
 | --------------------- | ----------------------------------------------------- |
-| Question              | Wie melk koeie op 'n plaas?                           |
+| Question              | Wie weet die meeste van koeie?                        |
 | Option a ✔            | 'n Boer                                               |
 | Option b              | 'n Vlieënier                                          |
 | Option c              | 'n Haarkapper                                         |
@@ -3818,7 +3818,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                                        |
 | --------------------- | ---------------------------------------------------------------- |
-| Question              | Wat leer jou van plante?                                         |
+| Question              | Waar leer jy meer van plante?                                    |
 | Option a ✔            | 'n Tuinier                                                       |
 | Option b ✔            | 'n Boek oor plante                                               |
 | Option c              | 'n Busbestuurder                                                 |
@@ -4126,10 +4126,10 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------------- |
 | Passage               | kameelperd                                        |
 | Question              | Hoe weet ons Kameelperd het verander?             |
-| Option a ✔            | Hy sê dankie en ons het mekaar nodig              |
+| Option a ✔            | Hy sê dankie en dat hulle mekaar nodig het        |
 | Option b              | Hy word korter                                    |
 | Option c              | Hy eet nie meer blare nie                         |
-| Answer                | Hy sê dankie en ons het mekaar nodig              |
+| Answer                | Hy sê dankie en dat hulle mekaar nodig het        |
 | Hint                  | Lees die laaste twee sinne.                       |
 | Why (after answering) | Hy bedank hulle en sê dat almal mekaar nodig het. |
 
@@ -4223,15 +4223,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-04-07-Q8: Word bank
 
-|                       | Afrikaans                                                                    |
-| --------------------- | ---------------------------------------------------------------------------- |
-| Question              | Ma sê___ "Was julle hande."                                                  |
-| Option a ✔            | :                                                                            |
-| Option b              | ?                                                                            |
-| Option c              | !                                                                            |
-| Answer                | :                                                                            |
-| Hint                  | Watter teken kom voor die woorde wat iemand sê?                              |
-| Why (after answering) | Ons skryf 'n dubbelpunt voor die aanhalingstekens: Ma sê: "Was julle hande." |
+|                       | Afrikaans                                                                        |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Question              | Ma sê___ "Was julle hande."                                                      |
+| Option a ✔            | :                                                                                |
+| Option b              | ?                                                                                |
+| Option c              | !                                                                                |
+| Answer                | :                                                                                |
+| Hint                  | Watter teken kom voor die woorde wat iemand sê?                                  |
+| Why (after answering) | As die woorde ná 'Ma sê' kom, skryf ons 'n dubbelpunt: Ma sê: "Was julle hande." |
 
 The gap is shown as `___`.
 
@@ -5548,13 +5548,12 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                                        |
 | --------------------- | ------------------------------------------------ |
-| Question              | Maak die woord.                                  |
+| Question              | Maak die verkleinwoord van klok.                 |
 | Picture               | 🔔 klokkie                                       |
 | Tile a                | kl                                               |
 | Tile b                | o                                                |
 | Tile c                | kk                                               |
 | Tile d                | ie                                               |
-| Tile e                | k                                                |
 | Answer                | klokkie                                          |
 | Hint                  | Sê die prent se naam stadig. Is die o kort?      |
 | Why (after answering) | Klokkie: kl-o-kk-ie. Ná die kort o kom twee k's. |
@@ -5565,7 +5564,7 @@ The child sees the pictures without their words.
 
 |                       | Afrikaans                               |
 | --------------------- | --------------------------------------- |
-| Question              | Maak die woord.                         |
+| Question              | Maak die verkleinwoord van plant.       |
 | Picture               | 🌱 plantjie                             |
 | Tile a                | pla                                     |
 | Tile b                | nt                                      |
@@ -5596,18 +5595,18 @@ The child sees the pictures without their words.
 
 ### AFRHL-G3-T3-02-09-Q4: Make the word (letter tiles)
 
-|                       | Afrikaans                 |
-| --------------------- | ------------------------- |
-| Question              | Maak die woord.           |
-| Picture               | 🍬 lekkers                |
-| Tile a                | le                        |
-| Tile b                | kk                        |
-| Tile c                | er                        |
-| Tile d                | s                         |
-| Tile e                | k                         |
-| Answer                | lekkers                   |
-| Hint                  | Klap die woord: lek-kers. |
-| Why (after answering) | Lekkers: le-kk-er-s.      |
+|                       | Afrikaans                     |
+| --------------------- | ----------------------------- |
+| Question              | Maak die meervoud van lekker. |
+| Picture               | 🍬 lekkers                    |
+| Tile a                | le                            |
+| Tile b                | kk                            |
+| Tile c                | er                            |
+| Tile d                | s                             |
+| Tile e                | k                             |
+| Answer                | lekkers                       |
+| Hint                  | Klap die woord: lek-kers.     |
+| Why (after answering) | Lekkers: le-kk-er-s.          |
 
 The child sees the pictures without their words.
 
@@ -5763,7 +5762,7 @@ The gap is shown as `___`.
 
 |                       | Afrikaans                          |
 | --------------------- | ---------------------------------- |
-| Question              | Die v klink soms soos f.           |
+| Question              | Die v klink meestal soos f.        |
 | Answer                | Waar                               |
 | Hint                  | Dink aan die woord vis.            |
 | Why (after answering) | In vis en vlag klink die v soos f. |
@@ -6554,7 +6553,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                               |
 | --------------------- | --------------------------------------- |
 | Passage               | toneel                                  |
-| Question              | Wie kry die sleutel raak?               |
+| Question              | Wie sien die sleutel eerste?            |
 | Option a ✔            | Refilwe                                 |
 | Option b              | Tumelo                                  |
 | Option c              | Ma                                      |
@@ -6993,15 +6992,15 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-04-07-Q8: Choose one
 
-|                       | Afrikaans                         |
-| --------------------- | --------------------------------- |
-| Question              | Hy hardloop vinnig. Wat is hy?    |
-| Option a ✔            | 'n Voornaamwoord                  |
-| Option b              | 'n Werkwoord                      |
-| Option c              | 'n Bywoord                        |
-| Answer                | 'n Voornaamwoord                  |
-| Hint                  | Hy staan in die plek van 'n naam. |
-| Why (after answering) | Hy is 'n voornaamwoord.           |
+|                       | Afrikaans                             |
+| --------------------- | ------------------------------------- |
+| Question              | Hy hardloop. Watter woordsoort is hy? |
+| Option a ✔            | 'n Voornaamwoord                      |
+| Option b              | 'n Werkwoord                          |
+| Option c              | 'n Bywoord                            |
+| Answer                | 'n Voornaamwoord                      |
+| Hint                  | Hy staan in die plek van 'n naam.     |
+| Why (after answering) | Hy is 'n voornaamwoord.               |
 
 ## AFRHL-G3-T3-04-08
 
@@ -9161,7 +9160,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T1-03-10 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T1-03-11 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T1-03-12 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
-| AFRHL-G3-T1-03-13 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
+| AFRHL-G3-T1-03-13 | Independent reading of picture books and simple storybooks from the class reading corner.                                                                            |
 | AFRHL-G3-T1-03-14 | Reading games and crossword puzzles played in pairs or groups in class (for example Snap and memory games).                                                          |
 | AFRHL-G3-T1-04-01 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T1-04-02 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
@@ -9199,7 +9198,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T2-03-11 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T2-03-12 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T2-03-13 | Using the diagrams and pictures in the class reader: needs the book's own pictures, which the app cannot show.                                                       |
-| AFRHL-G3-T2-03-14 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
+| AFRHL-G3-T2-03-14 | Group guided reading: reading aloud fluently and with expression with the teacher (the app has no sound yet).                                                        |
 | AFRHL-G3-T2-03-15 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
 | AFRHL-G3-T2-03-16 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
 | AFRHL-G3-T2-03-17 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
@@ -9209,7 +9208,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T2-04-04 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T2-04-05 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T2-04-06 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
-| AFRHL-G3-T2-04-12 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
+| AFRHL-G3-T2-04-12 | Reading their own and others' writing aloud to a partner or group: done aloud in class (the app has no sound yet).                                                   |
 | AFRHL-G3-T2-05-01 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
 | AFRHL-G3-T2-05-02 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
 | AFRHL-G3-T2-05-03 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
@@ -9229,7 +9228,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T3-03-05 | Saying whether the child liked a story and why: an opinion, with no single right answer to mark.                                                                     |
 | AFRHL-G3-T3-03-08 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T3-03-10 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
-| AFRHL-G3-T3-03-11 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
+| AFRHL-G3-T3-03-11 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T3-03-12 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T3-03-13 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T3-03-14 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
@@ -9239,7 +9238,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T3-04-02 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T3-04-03 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T3-04-04 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
-| AFRHL-G3-T3-04-11 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
+| AFRHL-G3-T3-04-11 | Reading own writing aloud to the class: done aloud in class (the app has no sound yet).                                                                              |
 | AFRHL-G3-T3-05-01 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
 | AFRHL-G3-T3-05-02 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
 | AFRHL-G3-T4-01-02 | Listening and speaking: done aloud with the teacher and the class (the app has no sound yet).                                                                        |
@@ -9254,11 +9253,11 @@ The gap is shown as `___`.
 | AFRHL-G3-T4-03-01 | Shared reading: the teacher reads an enlarged text (big book, poster, screen) with the class; no part that can be marked on a screen.                                |
 | AFRHL-G3-T4-03-03 | Saying whether the child liked a story and why: an opinion, with no single right answer to mark.                                                                     |
 | AFRHL-G3-T4-03-07 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
-| AFRHL-G3-T4-03-08 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
+| AFRHL-G3-T4-03-08 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T4-03-09 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T4-03-10 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
 | AFRHL-G3-T4-03-11 | Group guided reading: reading aloud from the child's own reader with the teacher, at the group's level. The word skills in it are practised under Klanke.            |
-| AFRHL-G3-T4-03-12 | Reading games and crossword puzzles played in pairs or groups in class (for example Snap and memory games).                                                          |
+| AFRHL-G3-T4-03-12 | Word games played in pairs or groups in class; the word skills are practised under Klanke.                                                                           |
 | AFRHL-G3-T4-03-13 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
 | AFRHL-G3-T4-03-14 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
 | AFRHL-G3-T4-03-15 | Pair and independent reading: the child reads aloud to a friend, reads their own writing or chooses books in the reading corner.                                     |
@@ -9267,7 +9266,7 @@ The gap is shown as `___`.
 | AFRHL-G3-T4-04-03 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T4-04-04 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T4-04-05 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
-| AFRHL-G3-T4-04-12 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
+| AFRHL-G3-T4-04-12 | Discussing own and others' writing to give and receive feedback: done in class with a partner or group.                                                              |
 | AFRHL-G3-T4-04-13 | Writing: the child's own drawings, sentences, paragraphs, stories and planning, done on paper in class.                                                              |
 | AFRHL-G3-T4-05-01 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
 | AFRHL-G3-T4-05-02 | Handwriting: forming letters, cursive and using writing tools need a pencil and paper.                                                                               |
