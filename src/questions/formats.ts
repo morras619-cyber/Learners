@@ -107,6 +107,11 @@ export const QuestionSchema = z
      * not show "ball"). Screen readers still say the word.
      */
     showWords: z.boolean().optional(),
+    /**
+     * Practice only, never in a practice test: the plan says the content is "not examinable"
+     * (e.g. Grade 7 Geography, COVID-19; 2023/24 ATP p.3).
+     */
+    notInTests: z.literal(true).optional(),
   })
   .strict();
 export type QuestionDef = z.infer<typeof QuestionSchema>;

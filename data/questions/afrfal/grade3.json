@@ -153,13 +153,13 @@
       "objective": "AFRFAL-G3-T1-02-31",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 12 of 21?",
+        "prompt": "Watter kant het meer sirkels?",
         "options": {
-          "a": "21",
-          "b": "12"
+          "a": "● ● ● ● ● ●",
+          "b": "● ● ●"
         },
-        "hint": "Kyk na die tiene.",
-        "why": "21 is meer as 12."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 6 sirkels het meer."
       },
       "answer": "a"
     },
@@ -168,13 +168,13 @@
       "objective": "AFRFAL-G3-T1-02-31",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 45 of 54?",
+        "prompt": "Watter kant het meer sterre?",
         "options": {
-          "a": "54",
-          "b": "45"
+          "a": "★ ★ ★ ★ ★",
+          "b": "★ ★"
         },
-        "hint": "Kyk na die tiene.",
-        "why": "54 is meer as 45."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 5 sterre het meer."
       },
       "answer": "a"
     },
@@ -183,13 +183,13 @@
       "objective": "AFRFAL-G3-T1-02-31",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 99 of 90?",
+        "prompt": "Watter kant het meer blokkies?",
         "options": {
-          "a": "99",
-          "b": "90"
+          "a": "■ ■ ■ ■",
+          "b": "■ ■"
         },
-        "hint": "Kyk na die ene.",
-        "why": "99 is meer as 90."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 4 blokkies het meer."
       },
       "answer": "a"
     },
@@ -198,13 +198,13 @@
       "objective": "AFRFAL-G3-T1-02-32",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 30 of 13?",
+        "prompt": "Watter kant het minder sirkels?",
         "options": {
-          "a": "13",
-          "b": "30"
+          "a": "● ● ●",
+          "b": "● ● ● ● ● ●"
         },
-        "hint": "Kyk na die tiene.",
-        "why": "13 is minder as 30."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 3 sirkels het minder."
       },
       "answer": "a"
     },
@@ -213,13 +213,13 @@
       "objective": "AFRFAL-G3-T1-02-32",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 67 of 76?",
+        "prompt": "Watter kant het minder sterre?",
         "options": {
-          "a": "67",
-          "b": "76"
+          "a": "★ ★",
+          "b": "★ ★ ★ ★ ★"
         },
-        "hint": "Kyk na die tiene.",
-        "why": "67 is minder as 76."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 2 sterre het minder."
       },
       "answer": "a"
     },
@@ -228,13 +228,13 @@
       "objective": "AFRFAL-G3-T1-02-32",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 50 of 55?",
+        "prompt": "Watter kant het minder blokkies?",
         "options": {
-          "a": "50",
-          "b": "55"
+          "a": "■",
+          "b": "■ ■ ■ ■"
         },
-        "hint": "Kyk na die ene.",
-        "why": "50 is minder as 55."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 1 blokkies het minder."
       },
       "answer": "a"
     },

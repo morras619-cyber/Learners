@@ -123,71 +123,71 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G3-T1-02-31-Q1: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 12 of 21? |
-| Option a ✔            | 21                     |
-| Option b              | 12                     |
-| Answer                | 21                     |
-| Hint                  | Kyk na die tiene.      |
-| Why (after answering) | 21 is meer as 12.      |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Question              | Watter kant het meer sirkels?    |
+| Option a ✔            | ● ● ● ● ● ●                      |
+| Option b              | ● ● ●                            |
+| Answer                | ● ● ● ● ● ●                      |
+| Hint                  | Meer beteken 'n groter klomp.    |
+| Why (after answering) | Die kant met 6 sirkels het meer. |
 
 ### AFRFAL-G3-T1-02-31-Q2: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 45 of 54? |
-| Option a ✔            | 54                     |
-| Option b              | 45                     |
-| Answer                | 54                     |
-| Hint                  | Kyk na die tiene.      |
-| Why (after answering) | 54 is meer as 45.      |
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Watter kant het meer sterre?    |
+| Option a ✔            | ★ ★ ★ ★ ★                       |
+| Option b              | ★ ★                             |
+| Answer                | ★ ★ ★ ★ ★                       |
+| Hint                  | Meer beteken 'n groter klomp.   |
+| Why (after answering) | Die kant met 5 sterre het meer. |
 
 ### AFRFAL-G3-T1-02-31-Q3: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 99 of 90? |
-| Option a ✔            | 99                     |
-| Option b              | 90                     |
-| Answer                | 99                     |
-| Hint                  | Kyk na die ene.        |
-| Why (after answering) | 99 is meer as 90.      |
+|                       | Afrikaans                         |
+| --------------------- | --------------------------------- |
+| Question              | Watter kant het meer blokkies?    |
+| Option a ✔            | ■ ■ ■ ■                           |
+| Option b              | ■ ■                               |
+| Answer                | ■ ■ ■ ■                           |
+| Hint                  | Meer beteken 'n groter klomp.     |
+| Why (after answering) | Die kant met 4 blokkies het meer. |
 
 ## AFRFAL-G3-T1-02-32
 
 ### AFRFAL-G3-T1-02-32-Q1: Choose one
 
-|                       | Afrikaans                |
-| --------------------- | ------------------------ |
-| Question              | Wat is minder: 30 of 13? |
-| Option a ✔            | 13                       |
-| Option b              | 30                       |
-| Answer                | 13                       |
-| Hint                  | Kyk na die tiene.        |
-| Why (after answering) | 13 is minder as 30.      |
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Watter kant het minder sirkels?    |
+| Option a ✔            | ● ● ●                              |
+| Option b              | ● ● ● ● ● ●                        |
+| Answer                | ● ● ●                              |
+| Hint                  | Minder beteken 'n kleiner klomp.   |
+| Why (after answering) | Die kant met 3 sirkels het minder. |
 
 ### AFRFAL-G3-T1-02-32-Q2: Choose one
 
-|                       | Afrikaans                |
-| --------------------- | ------------------------ |
-| Question              | Wat is minder: 67 of 76? |
-| Option a ✔            | 67                       |
-| Option b              | 76                       |
-| Answer                | 67                       |
-| Hint                  | Kyk na die tiene.        |
-| Why (after answering) | 67 is minder as 76.      |
+|                       | Afrikaans                         |
+| --------------------- | --------------------------------- |
+| Question              | Watter kant het minder sterre?    |
+| Option a ✔            | ★ ★                               |
+| Option b              | ★ ★ ★ ★ ★                         |
+| Answer                | ★ ★                               |
+| Hint                  | Minder beteken 'n kleiner klomp.  |
+| Why (after answering) | Die kant met 2 sterre het minder. |
 
 ### AFRFAL-G3-T1-02-32-Q3: Choose one
 
-|                       | Afrikaans                |
-| --------------------- | ------------------------ |
-| Question              | Wat is minder: 50 of 55? |
-| Option a ✔            | 50                       |
-| Option b              | 55                       |
-| Answer                | 50                       |
-| Hint                  | Kyk na die ene.          |
-| Why (after answering) | 50 is minder as 55.      |
+|                       | Afrikaans                           |
+| --------------------- | ----------------------------------- |
+| Question              | Watter kant het minder blokkies?    |
+| Option a ✔            | ■                                   |
+| Option b              | ■ ■ ■ ■                             |
+| Answer                | ■                                   |
+| Hint                  | Minder beteken 'n kleiner klomp.    |
+| Why (after answering) | Die kant met 1 blokkies het minder. |
 
 ## AFRFAL-G3-T1-02-33
 

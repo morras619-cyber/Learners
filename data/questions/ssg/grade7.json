@@ -1686,6 +1686,7 @@
       "id": "SSG-G7-T3-01-05-Q3",
       "objective": "SSG-G7-T3-01-05",
       "format": "choose_all",
+      "notInTests": true,
       "en": {
         "prompt": "Choose ALL the ways the Spanish flu and COVID-19 pandemics were alike.",
         "options": {

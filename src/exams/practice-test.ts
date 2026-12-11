@@ -192,6 +192,11 @@ export function suggestedMinutes(n: number, blueprint: Blueprint | null) {
   return Math.max(5, Math.min(90, Math.round(raw)));
 }
 
+/** May a stored question go into a practice test? Not where the plan says "not examinable". */
+export function inTests(content: unknown) {
+  return !(content as { notInTests?: boolean } | null)?.notInTests;
+}
+
 // ─── Written answers (Stage 46) ───
 
 /** Written questions for these topics: Grades 4-7 only, practice tests only. */
@@ -287,7 +292,8 @@ export async function startPracticeTest(
         topics.map((t) => t.id),
         opts.allowDraftContent,
       );
-  const questions = [...tapQuestions, ...written];
+  // Practice-only questions ("not examinable" in the plan) never go into a test.
+  const questions = [...tapQuestions, ...written].filter((q) => inTests(q.content));
   if (questions.length === 0) return null;
 
   const byTopic = new Map<string, typeof questions>();

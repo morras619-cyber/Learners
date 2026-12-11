@@ -127,71 +127,71 @@ The child sees the pictures without their words.
 
 ### AFRFAL-G2-T1-02-34-Q1: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 3 of 5?   |
-| Option a ✔            | 5                      |
-| Option b              | 3                      |
-| Answer                | 5                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 5 is meer.             |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Question              | Watter kant het meer sirkels?    |
+| Option a ✔            | ● ● ● ●                          |
+| Option b              | ● ●                              |
+| Answer                | ● ● ● ●                          |
+| Hint                  | Meer beteken 'n groter klomp.    |
+| Why (after answering) | Die kant met 4 sirkels het meer. |
 
 ### AFRFAL-G2-T1-02-34-Q2: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 9 of 4?   |
-| Option a ✔            | 9                      |
-| Option b              | 4                      |
-| Answer                | 9                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 9 is meer.             |
+|                       | Afrikaans                       |
+| --------------------- | ------------------------------- |
+| Question              | Watter kant het meer sterre?    |
+| Option a ✔            | ★ ★ ★                           |
+| Option b              | ★                               |
+| Answer                | ★ ★ ★                           |
+| Hint                  | Meer beteken 'n groter klomp.   |
+| Why (after answering) | Die kant met 3 sterre het meer. |
 
 ### AFRFAL-G2-T1-02-34-Q3: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is meer: 1 of 10?  |
-| Option a ✔            | 10                     |
-| Option b              | 1                      |
-| Answer                | 10                     |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 10 is meer.            |
+|                       | Afrikaans                         |
+| --------------------- | --------------------------------- |
+| Question              | Watter kant het meer blokkies?    |
+| Option a ✔            | ■ ■ ■ ■ ■                         |
+| Option b              | ■ ■                               |
+| Answer                | ■ ■ ■ ■ ■                         |
+| Hint                  | Meer beteken 'n groter klomp.     |
+| Why (after answering) | Die kant met 5 blokkies het meer. |
 
 ## AFRFAL-G2-T1-02-35
 
 ### AFRFAL-G2-T1-02-35-Q1: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is minder: 4 of 2? |
-| Option a ✔            | 2                      |
-| Option b              | 4                      |
-| Answer                | 2                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 2 is minder.           |
+|                       | Afrikaans                          |
+| --------------------- | ---------------------------------- |
+| Question              | Watter kant het minder sirkels?    |
+| Option a ✔            | ● ●                                |
+| Option b              | ● ● ● ●                            |
+| Answer                | ● ●                                |
+| Hint                  | Minder beteken 'n kleiner klomp.   |
+| Why (after answering) | Die kant met 2 sirkels het minder. |
 
 ### AFRFAL-G2-T1-02-35-Q2: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is minder: 7 of 9? |
-| Option a ✔            | 7                      |
-| Option b              | 9                      |
-| Answer                | 7                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 7 is minder.           |
+|                       | Afrikaans                         |
+| --------------------- | --------------------------------- |
+| Question              | Watter kant het minder sterre?    |
+| Option a ✔            | ★                                 |
+| Option b              | ★ ★ ★ ★                           |
+| Answer                | ★                                 |
+| Hint                  | Minder beteken 'n kleiner klomp.  |
+| Why (after answering) | Die kant met 1 sterre het minder. |
 
 ### AFRFAL-G2-T1-02-35-Q3: Choose one
 
-|                       | Afrikaans              |
-| --------------------- | ---------------------- |
-| Question              | Wat is minder: 6 of 3? |
-| Option a ✔            | 3                      |
-| Option b              | 6                      |
-| Answer                | 3                      |
-| Hint                  | Tel tot by elke getal. |
-| Why (after answering) | 3 is minder.           |
+|                       | Afrikaans                           |
+| --------------------- | ----------------------------------- |
+| Question              | Watter kant het minder blokkies?    |
+| Option a ✔            | ■ ■ ■                               |
+| Option b              | ■ ■ ■ ■ ■                           |
+| Answer                | ■ ■ ■                               |
+| Hint                  | Minder beteken 'n kleiner klomp.    |
+| Why (after answering) | Die kant met 3 blokkies het minder. |
 
 ## AFRFAL-G2-T1-02-36
 

@@ -168,13 +168,13 @@
       "objective": "AFRFAL-G2-T1-02-34",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 3 of 5?",
+        "prompt": "Watter kant het meer sirkels?",
         "options": {
-          "a": "5",
-          "b": "3"
+          "a": "● ● ● ●",
+          "b": "● ●"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "5 is meer."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 4 sirkels het meer."
       },
       "answer": "a"
     },
@@ -183,13 +183,13 @@
       "objective": "AFRFAL-G2-T1-02-34",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 9 of 4?",
+        "prompt": "Watter kant het meer sterre?",
         "options": {
-          "a": "9",
-          "b": "4"
+          "a": "★ ★ ★",
+          "b": "★"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "9 is meer."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 3 sterre het meer."
       },
       "answer": "a"
     },
@@ -198,13 +198,13 @@
       "objective": "AFRFAL-G2-T1-02-34",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is meer: 1 of 10?",
+        "prompt": "Watter kant het meer blokkies?",
         "options": {
-          "a": "10",
-          "b": "1"
+          "a": "■ ■ ■ ■ ■",
+          "b": "■ ■"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "10 is meer."
+        "hint": "Meer beteken 'n groter klomp.",
+        "why": "Die kant met 5 blokkies het meer."
       },
       "answer": "a"
     },
@@ -213,13 +213,13 @@
       "objective": "AFRFAL-G2-T1-02-35",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 4 of 2?",
+        "prompt": "Watter kant het minder sirkels?",
         "options": {
-          "a": "2",
-          "b": "4"
+          "a": "● ●",
+          "b": "● ● ● ●"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "2 is minder."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 2 sirkels het minder."
       },
       "answer": "a"
     },
@@ -228,13 +228,13 @@
       "objective": "AFRFAL-G2-T1-02-35",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 7 of 9?",
+        "prompt": "Watter kant het minder sterre?",
         "options": {
-          "a": "7",
-          "b": "9"
+          "a": "★",
+          "b": "★ ★ ★ ★"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "7 is minder."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 1 sterre het minder."
       },
       "answer": "a"
     },
@@ -243,13 +243,13 @@
       "objective": "AFRFAL-G2-T1-02-35",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is minder: 6 of 3?",
+        "prompt": "Watter kant het minder blokkies?",
         "options": {
-          "a": "3",
-          "b": "6"
+          "a": "■ ■ ■",
+          "b": "■ ■ ■ ■ ■"
         },
-        "hint": "Tel tot by elke getal.",
-        "why": "3 is minder."
+        "hint": "Minder beteken 'n kleiner klomp.",
+        "why": "Die kant met 3 blokkies het minder."
       },
       "answer": "a"
     },
