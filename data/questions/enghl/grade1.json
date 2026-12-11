@@ -667,14 +667,14 @@
       "objective": "ENGHL-G1-T1-03-13",
       "format": "word_bank",
       "en": {
-        "prompt": "Sipho starts with ___.",
+        "prompt": "Musa starts with ___.",
         "options": {
-          "a": "S",
-          "b": "P",
-          "c": "O"
+          "a": "M",
+          "b": "S",
+          "c": "A"
         },
         "hint": "Look at the first letter of the name.",
-        "why": "Sipho starts with S."
+        "why": "Musa starts with M."
       },
       "answer": "a",
       "mixUps": {
@@ -1247,7 +1247,7 @@
       },
       "answer": "false",
       "mixUps": {
-        "true": "MAIN_CHARACTER"
+        "true": "DETAIL_NOT_IN_TEXT"
       }
     },
     {
@@ -1304,17 +1304,19 @@
       "objective": "ENGHL-G1-T2-03-07",
       "format": "word_bank",
       "en": {
-        "prompt": "___ sits in the sun.",
+        "prompt": "Max sits in the sun ___",
         "options": {
-          "a": "Max",
-          "b": "max"
+          "a": ".",
+          "b": "?",
+          "c": ","
         },
-        "hint": "A sentence starts with a capital letter.",
-        "why": "Max starts the sentence and is a name, so it has a capital M."
+        "hint": "A telling sentence ends with a full stop.",
+        "why": "It tells us something, so it ends with a full stop."
       },
       "answer": "a",
       "mixUps": {
-        "b": "CAPITAL_LETTER"
+        "b": "END_MARK",
+        "c": "END_MARK"
       }
     },
     {
@@ -3943,9 +3945,6 @@
     "DETAIL_NOT_IN_TEXT": {
       "en": "Chose something the text does not say. The child may have guessed instead of looking back at the text."
     },
-    "MAIN_CHARACTER": {
-      "en": "Chose a character who is only in part of the story, not the one the whole story is about."
-    },
     "CAPITAL_LETTER": {
       "en": "Missed that a sentence and a name start with a capital letter."
     },
@@ -3954,6 +3953,9 @@
     },
     "BOOK_HANDLING": {
       "en": "Not yet sure how a book is held and read (front to back)."
+    },
+    "END_MARK": {
+      "en": "Chose an end mark that does not fit the kind of sentence (a question needs a question mark, a telling sentence a full stop)."
     }
   }
 }

@@ -886,14 +886,14 @@
       "format": "choose_one",
       "passage": "new-girl",
       "en": {
-        "prompt": "Who says \"Yes, please!\"?",
+        "prompt": "Which words are inside speech marks?",
         "options": {
-          "a": "Lerato",
-          "b": "Thabo",
-          "c": "the teacher"
+          "a": "Yes, please!",
+          "b": "Lerato smiled.",
+          "c": "Soon everyone was laughing and playing."
         },
         "hint": "Speech marks show the words someone says. Who says them?",
-        "why": "Lerato smiled and said \"Yes, please!\" when Thabo asked her to play."
+        "why": "Speech marks go around the words someone says."
       },
       "answer": "a",
       "mixUps": {
@@ -1075,8 +1075,8 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "DETAIL_NOT_IN_TEXT",
-        "c": "DETAIL_NOT_IN_TEXT"
+        "b": "MISSED_REPEAT",
+        "c": "MISSED_REPEAT"
       }
     },
     {
@@ -1091,7 +1091,7 @@
       },
       "answer": "true",
       "mixUps": {
-        "false": "DETAIL_NOT_IN_TEXT"
+        "false": "MISSED_REPEAT"
       }
     },
     {
@@ -1137,7 +1137,7 @@
         "prompt": "What is the story mostly about?",
         "options": {
           "a": "A grumpy goat becomes kind.",
-          "b": "A girl sells oranges.",
+          "b": "A girl peels an orange.",
           "c": "A bridge falls down."
         },
         "hint": "Think about the start and the end of the story.",
@@ -2094,7 +2094,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "DETAIL_NOT_IN_TEXT",
+        "b": "OTHER_PART_OF_STORY",
         "c": "DETAIL_NOT_IN_TEXT"
       }
     },
@@ -2415,7 +2415,7 @@
       "answer": "a",
       "mixUps": {
         "b": "SPELT_AS_IT_SOUNDS",
-        "c": "SPELT_AS_IT_SOUNDS"
+        "c": "Y_TO_I_RULE"
       }
     },
     {
@@ -3866,7 +3866,7 @@
       "answer": "a",
       "mixUps": {
         "b": "DETAIL_NOT_IN_TEXT",
-        "c": "DETAIL_NOT_IN_TEXT"
+        "c": "OTHER_PART_OF_STORY"
       }
     },
     {
@@ -4591,6 +4591,15 @@
     },
     "ABC_ORDER": {
       "en": "Looked only at the first letter, or not at ABC order, when the first letters are the same."
+    },
+    "MISSED_REPEAT": {
+      "en": "Did not spot the words that repeat at the start of lines."
+    },
+    "OTHER_PART_OF_STORY": {
+      "en": "Chose something the story says, but about a different time or character."
+    },
+    "Y_TO_I_RULE": {
+      "en": "Changed y to i before -ed, but after a vowel the y stays."
     }
   }
 }

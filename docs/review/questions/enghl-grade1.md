@@ -527,13 +527,13 @@ The child sees the pictures without their words.
 
 |                           | English                                                             |
 | ------------------------- | ------------------------------------------------------------------- |
-| Question                  | Sipho starts with ___.                                              |
-| Option a ✔                | S                                                                   |
-| Option b                  | P                                                                   |
-| Option c                  | O                                                                   |
-| Answer                    | S                                                                   |
+| Question                  | Musa starts with ___.                                               |
+| Option a ✔                | M                                                                   |
+| Option b                  | S                                                                   |
+| Option c                  | A                                                                   |
+| Answer                    | M                                                                   |
 | Hint                      | Look at the first letter of the name.                               |
-| Why (after answering)     | Sipho starts with S.                                                |
+| Why (after answering)     | Musa starts with M.                                                 |
 | Mix-up if b: FIRST_LETTER | Chose a letter from inside the word, not the letter it starts with. |
 | Mix-up if c: FIRST_LETTER | Chose a letter from inside the word, not the letter it starts with. |
 
@@ -971,14 +971,14 @@ The gap is shown as `___`.
 
 ### ENGHL-G1-T2-03-06-Q4: True or false
 
-|                                | English                                                                                   |
-| ------------------------------ | ----------------------------------------------------------------------------------------- |
-| Passage                        | max                                                                                       |
-| Question                       | Max is a dog.                                                                             |
-| Answer                         | False                                                                                     |
-| Hint                           | Read the story again.                                                                     |
-| Why (after answering)          | Max is a cat, not a dog.                                                                  |
-| Mix-up if true: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
+|                                    | English                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                            | max                                                                                                    |
+| Question                           | Max is a dog.                                                                                          |
+| Answer                             | False                                                                                                  |
+| Hint                               | Read the story again.                                                                                  |
+| Why (after answering)              | Max is a cat, not a dog.                                                                               |
+| Mix-up if true: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 ## ENGHL-G1-T2-03-07
 
@@ -1021,15 +1021,17 @@ The gap is shown as `___`.
 
 ### ENGHL-G1-T2-03-07-Q4: Word bank
 
-|                             | English                                                        |
-| --------------------------- | -------------------------------------------------------------- |
-| Question                    | ___ sits in the sun.                                           |
-| Option a ✔                  | Max                                                            |
-| Option b                    | max                                                            |
-| Answer                      | Max                                                            |
-| Hint                        | A sentence starts with a capital letter.                       |
-| Why (after answering)       | Max starts the sentence and is a name, so it has a capital M.  |
-| Mix-up if b: CAPITAL_LETTER | Missed that a sentence and a name start with a capital letter. |
+|                       | English                                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Max sits in the sun ___                                                                                                      |
+| Option a ✔            | .                                                                                                                            |
+| Option b              | ?                                                                                                                            |
+| Option c              | ,                                                                                                                            |
+| Answer                | .                                                                                                                            |
+| Hint                  | A telling sentence ends with a full stop.                                                                                    |
+| Why (after answering) | It tells us something, so it ends with a full stop.                                                                          |
+| Mix-up if b: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark, a telling sentence a full stop). |
+| Mix-up if c: END_MARK | Chose an end mark that does not fit the kind of sentence (a question needs a question mark, a telling sentence a full stop). |
 
 The gap is shown as `___`.
 

@@ -846,13 +846,13 @@ The gap is shown as `___`.
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | new-girl                                                                                               |
-| Question                        | Who says "Yes, please!"?                                                                               |
-| Option a ✔                      | Lerato                                                                                                 |
-| Option b                        | Thabo                                                                                                  |
-| Option c                        | the teacher                                                                                            |
-| Answer                          | Lerato                                                                                                 |
+| Question                        | Which words are inside speech marks?                                                                   |
+| Option a ✔                      | Yes, please!                                                                                           |
+| Option b                        | Lerato smiled.                                                                                         |
+| Option c                        | Soon everyone was laughing and playing.                                                                |
+| Answer                          | Yes, please!                                                                                           |
 | Hint                            | Speech marks show the words someone says. Who says them?                                               |
-| Why (after answering)           | Lerato smiled and said "Yes, please!" when Thabo asked her to play.                                    |
+| Why (after answering)           | Speech marks go around the words someone says.                                                         |
 | Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
@@ -985,29 +985,29 @@ The gap is shown as `___`.
 
 ### ENGHL-G3-T1-03-11-Q3: Choose one
 
-|                                 | English                                                                                                |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage                         | wind                                                                                                   |
-| Question                        | Which words start two lines?                                                                           |
-| Option a ✔                      | The wind is                                                                                            |
-| Option b                        | It shakes the                                                                                          |
-| Option c                        | All day long                                                                                           |
-| Answer                          | The wind is                                                                                            |
-| Hint                            | Look at the start of each line.                                                                        |
-| Why (after answering)           | The first two lines both start with The wind is.                                                       |
-| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
-| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+|                            | English                                                   |
+| -------------------------- | --------------------------------------------------------- |
+| Passage                    | wind                                                      |
+| Question                   | Which words start two lines?                              |
+| Option a ✔                 | The wind is                                               |
+| Option b                   | It shakes the                                             |
+| Option c                   | All day long                                              |
+| Answer                     | The wind is                                               |
+| Hint                       | Look at the start of each line.                           |
+| Why (after answering)      | The first two lines both start with The wind is.          |
+| Mix-up if b: MISSED_REPEAT | Did not spot the words that repeat at the start of lines. |
+| Mix-up if c: MISSED_REPEAT | Did not spot the words that repeat at the start of lines. |
 
 ### ENGHL-G3-T1-03-11-Q4: True or false
 
-|                                     | English                                                                                                |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage                             | sea                                                                                                    |
-| Question                            | Two lines start with Waves.                                                                            |
-| Answer                              | True                                                                                                   |
-| Hint                                | Look at the first word of each line.                                                                   |
-| Why (after answering)               | True. Waves come in, Waves go out.                                                                     |
-| Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+|                                | English                                                   |
+| ------------------------------ | --------------------------------------------------------- |
+| Passage                        | sea                                                       |
+| Question                       | Two lines start with Waves.                               |
+| Answer                         | True                                                      |
+| Hint                           | Look at the first word of each line.                      |
+| Why (after answering)          | True. Waves come in, Waves go out.                        |
+| Mix-up if false: MISSED_REPEAT | Did not spot the words that repeat at the start of lines. |
 
 ## ENGHL-G3-T1-03-12
 
@@ -1044,7 +1044,7 @@ The gap is shown as `___`.
 | Passage                              | bridge                                                                                                 |
 | Question                             | What is the story mostly about?                                                                        |
 | Option a ✔                           | A grumpy goat becomes kind.                                                                            |
-| Option b                             | A girl sells oranges.                                                                                  |
+| Option b                             | A girl peels an orange.                                                                                |
 | Option c                             | A bridge falls down.                                                                                   |
 | Answer                               | A grumpy goat becomes kind.                                                                            |
 | Hint                                 | Think about the start and the end of the story.                                                        |
@@ -1825,18 +1825,18 @@ The child sees the pictures without their words.
 
 ### ENGHL-G3-T2-03-07-Q4: Word bank
 
-|                                 | English                                                                                                |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage                         | bridge                                                                                                 |
-| Question                        | At first, the goat was ___ to people.                                                                  |
-| Option a ✔                      | rude                                                                                                   |
-| Option b                        | kind                                                                                                   |
-| Option c                        | quiet                                                                                                  |
-| Answer                          | rude                                                                                                   |
-| Hint                            | What did the goat shout at people?                                                                     |
-| Why (after answering)           | He shouted "Go away!", so at first he was rude.                                                        |
-| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
-| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+|                                  | English                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                          | bridge                                                                                                 |
+| Question                         | At first, the goat was ___ to people.                                                                  |
+| Option a ✔                       | rude                                                                                                   |
+| Option b                         | kind                                                                                                   |
+| Option c                         | quiet                                                                                                  |
+| Answer                           | rude                                                                                                   |
+| Hint                             | What did the goat shout at people?                                                                     |
+| Why (after answering)            | He shouted "Go away!", so at first he was rude.                                                        |
+| Mix-up if b: OTHER_PART_OF_STORY | Chose something the story says, but about a different time or character.                               |
+| Mix-up if c: DETAIL_NOT_IN_TEXT  | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 The gap is shown as `___`.
 
@@ -2100,7 +2100,7 @@ The gap is shown as `___`.
 | Hint                            | Think of words like stayed and sprayed.                                       |
 | Why (after answering)           | played is play + ed.                                                          |
 | Mix-up if b: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
-| Mix-up if c: SPELT_AS_IT_SOUNDS | Spelt the word the way it sounds instead of using the usual spelling pattern. |
+| Mix-up if c: Y_TO_I_RULE        | Changed y to i before -ed, but after a vowel the y stays.                     |
 
 The gap is shown as `___`.
 
@@ -3274,18 +3274,18 @@ The gap is shown as `___`.
 
 ### ENGHL-G3-T4-03-06-Q3: Choose one
 
-|                                 | English                                                                                                |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage                         | shop                                                                                                   |
-| Question                        | Why did Kagiso get a job?                                                                              |
-| Option a ✔                      | He was honest.                                                                                         |
-| Option b                        | He took the sweets.                                                                                    |
-| Option c                        | He locked the door.                                                                                    |
-| Answer                          | He was honest.                                                                                         |
-| Hint                            | What did Kagiso do when he saw the open shop?                                                          |
-| Why (after answering)           | He did not take anything and told Mr Dlamini. He was honest.                                           |
-| Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
-| Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+|                                  | English                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage                          | shop                                                                                                   |
+| Question                         | Why did Kagiso get a job?                                                                              |
+| Option a ✔                       | He was honest.                                                                                         |
+| Option b                         | He took the sweets.                                                                                    |
+| Option c                         | He locked the door.                                                                                    |
+| Answer                           | He was honest.                                                                                         |
+| Hint                             | What did Kagiso do when he saw the open shop?                                                          |
+| Why (after answering)            | He did not take anything and told Mr Dlamini. He was honest.                                           |
+| Mix-up if b: DETAIL_NOT_IN_TEXT  | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
+| Mix-up if c: OTHER_PART_OF_STORY | Chose something the story says, but about a different time or character.                               |
 
 ### ENGHL-G3-T4-03-06-Q4: Choose one
 
