@@ -136,10 +136,11 @@ describe("older plans are clearly labelled", () => {
     // History share one plan per grade, and an identical flag is stored once) + Life Skills 4-6
     // + English and Afrikaans, Home Language and First Additional Language, Grades 4-7
     // + the 2021 plans for Grades 1-3 (the term files of one subject share one flag): English
-    // HL and FAL, Afrikaans HL and FAL in Grades 1 and 2; English HL and Afrikaans FAL in Grade 3
+    // HL and FAL, Afrikaans HL and FAL in Grades 1 and 2; English HL, English FAL and Afrikaans
+    // FAL in Grade 3
     // + Grade 7 Economic and Management Sciences, Life Orientation, Technology and the four
     // Creative Arts plans
-    expect(flags).toHaveLength(5 + 4 + 3 + 16 + 10 + 7);
+    expect(flags).toHaveLength(5 + 4 + 3 + 16 + 11 + 7);
   });
 
   it("Grade 1-3 weekly notes stay in the spreadsheet only (no prior-knowledge rows imported)", async () => {
