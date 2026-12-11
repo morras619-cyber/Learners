@@ -3,7 +3,120 @@
   "subject": "ENGHL",
   "grade": 2,
   "language": "en",
-  "note": "Stage 35c: English Home Language Grade 2, Terms 1, 2 and 4 (the Term 3 ATP is not in the app), written by Claude from the objectives' own words, in English only (Stage 27c). Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, poems, posters, adverts and the recipe were written for this app. Listening and speaking, handwriting, reading with the teacher and writing whole texts are classroom only. Draft, not teacher-reviewed.",
+  "note": "Stage 35c: English Home Language Grade 2, Terms 1, 2 and 4, written by Claude from the objectives' own words, in English only (Stage 27c). Term 3 (added 11 December 2026) follows the CAPS book (2011, PDF pages 97-102), because there is no 2021 Term 3 plan. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, poems, posters, adverts, cards, tables and the recipe were written for this app. Listening and speaking, handwriting, reading with the teacher and writing whole texts are classroom only. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "BLEND_LETTER_MISSING": {
+      "en": "Hears only one of the two sounds of a blend (for example cap for clap)."
+    },
+    "BLEND_MIXUP": {
+      "en": "Mixes up two blends that sound alike (for example gl and gr, sn and st)."
+    },
+    "CAPITAL_MISSING": {
+      "en": "Leaves out the capital letter at the start of the sentence."
+    },
+    "CARD_PART": {
+      "en": "Mixes up the parts of a card: who it is to, the message, and who it is from."
+    },
+    "CARD_PURPOSE": {
+      "en": "Mixes up what the card is for (get well, birthday, thank you)."
+    },
+    "CAUSE_EFFECT_MIXUP": {
+      "en": "Does not yet link what happens to why it happens."
+    },
+    "COMMA_LIST": {
+      "en": "Puts the commas in the wrong place in a list, or leaves them out."
+    },
+    "DIGRAPH_MIXUP": {
+      "en": "Mixes up the end sounds sh, ch, th and s."
+    },
+    "ENDING_LEFT_OFF": {
+      "en": "Leaves off the ending the sentence needs (-s, -es, -ing or -ed)."
+    },
+    "ENDING_MIXUP": {
+      "en": "Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened)."
+    },
+    "FIRST_ROW_ANSWER": {
+      "en": "Takes the first row of the table as the answer without reading the dates."
+    },
+    "LETTERS_SWAPPED": {
+      "en": "Has the right letters but in a different order."
+    },
+    "LETTER_NOT_SOUND": {
+      "en": "Goes by the first sound instead of the first letter (city sounds like s but starts with c)."
+    },
+    "LOOKS_LIKE_WORD": {
+      "en": "Picks a word that looks like the right one but does not make sense in the sentence."
+    },
+    "MIDDLE_VOWEL": {
+      "en": "Mixes up the short vowel sound in the middle of the word (a, e, i, o, u)."
+    },
+    "NOT_IN_TEXT": {
+      "en": "Chooses something the text does not say."
+    },
+    "NOUN_VERB": {
+      "en": "Mixes up naming words (nouns) and doing words (verbs)."
+    },
+    "ONSET_MIXUP": {
+      "en": "Hears the ending (eam) but picks the wrong first sound (cr, dr, scr, str)."
+    },
+    "PLURAL_S_ES": {
+      "en": "Adds s where es is needed (after x, s, sh or ch), or es where s is enough."
+    },
+    "PRONOUN_CASE": {
+      "en": "Mixes up I and me (or he and him) in a sentence."
+    },
+    "PRONOUN_PERSON": {
+      "en": "Uses a pronoun for the wrong person or number (he for a girl, it for a person, he for two people)."
+    },
+    "PUNCT_ASK_TELL": {
+      "en": "Mixes up a question mark (asking) and a full stop (telling)."
+    },
+    "READS_ONE_VOWEL": {
+      "en": "Reads only the first letter of a vowel pair (for example tap for tray)."
+    },
+    "RHYME_FIRST_SOUND": {
+      "en": "Matches the first sound of the word instead of its ending."
+    },
+    "SEQUENCE_MIXUP": {
+      "en": "Picks something that happened at another point in the story."
+    },
+    "SINGLE_FOR_DOUBLE": {
+      "en": "Writes one letter where the word ends with a double letter (ll, ss, zz)."
+    },
+    "SOUNDS_RIGHT_SPELLING": {
+      "en": "Spells the word the way it sounds, not the way it is written."
+    },
+    "SOUND_FAMILY_MIXUP": {
+      "en": "Groups words because a letter looks the same, not because they share the sound family."
+    },
+    "SYNONYM_ANTONYM": {
+      "en": "Mixes up a word that means the same with a word that means the opposite."
+    },
+    "TABLE_WRONG_ROW": {
+      "en": "Reads the answer from the row next to the right one."
+    },
+    "TENSE_TIME_WORD": {
+      "en": "Does not yet use the time word (yesterday, now, tomorrow) to choose the verb."
+    },
+    "UNRELATED_WORD": {
+      "en": "Picks a word that neither means the same nor the opposite."
+    },
+    "VOWEL_DIGRAPH_MIXUP": {
+      "en": "Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs."
+    },
+    "WRONG_END_SOUND": {
+      "en": "Listens to the start of the word but not to the sound at the end."
+    },
+    "WRONG_PART_OF_TEXT": {
+      "en": "Picks a true detail from another part of the text."
+    },
+    "WRONG_PART_REMOVED": {
+      "en": "Takes the sound away from the wrong part of the word."
+    },
+    "WRONG_START_SOUND": {
+      "en": "Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r)."
+    }
+  },
   "passages": {
     "fun-run": {
       "en": {
@@ -69,6 +182,60 @@
       "en": {
         "title": "How we come to school",
         "text": "Walk: 12 children\nBus: 8 children\nCar: 5 children\nTaxi: 3 children"
+      }
+    },
+    "lost-hat": {
+      "en": {
+        "title": "The lost hat",
+        "text": "On a windy day, Tumi and Ravi went to the park. The wind blew Tumi's hat into a tree. Ravi got a long stick. He poked the hat, and it fell down. Tumi put her hat back on. Then they went home for lunch."
+      }
+    },
+    "beach-day": {
+      "en": {
+        "title": "A day at the beach",
+        "text": "Early one morning, Gogo took Neo and Amahle to the beach. First they built a sandcastle. Next they swam in the sea. After that, they ate oranges under an umbrella. When the sun went down, they walked home."
+      }
+    },
+    "umbrella": {
+      "en": {
+        "title": "Kagiso's umbrella",
+        "text": "Kagiso saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Kagiso opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry."
+      }
+    },
+    "ice-lolly": {
+      "en": {
+        "title": "Ice lollies",
+        "text": "Fatima made ice lollies with juice. She put them in the freezer. After lunch, she gave one to her brother Yusuf. They sat in the hot sun. Yusuf licked very slowly, and his lolly melted down his arm!"
+      }
+    },
+    "week-plan": {
+      "en": {
+        "title": "OUR WEEK",
+        "text": "Monday: Library day\nTuesday: Sport\nWednesday: Art\nThursday: Music\nFriday: Show and tell"
+      }
+    },
+    "birthdays": {
+      "en": {
+        "title": "BIRTHDAYS IN GRADE 2",
+        "text": "Johan: 12 May\nPriya: 9 August\nLerato: 3 March\nAyanda: 20 May"
+      }
+    },
+    "get-well": {
+      "en": {
+        "title": "A card for Kabelo",
+        "text": "Dear Kabelo,\n\nI am sorry you have the flu. We miss you at school. Get well soon!\n\nFrom Anika"
+      }
+    },
+    "postcard": {
+      "en": {
+        "title": "A postcard",
+        "text": "Dear Aunt Sara,\n\nWe are in the Drakensberg. The mountains are very high. Today we saw a big waterfall! I miss you.\n\nLove,\nThandeka"
+      }
+    },
+    "train-wait": {
+      "en": {
+        "title": "Waiting for the train",
+        "text": "Ayesha and her dad wait for the train. It is late. Rain drips on the roof. Ayesha plays a game with her toy car. At last the train comes. \"Hooray!\" she shouts."
       }
     }
   },
@@ -1853,6 +2020,3632 @@
       "answer": "a"
     },
     {
+      "id": "ENGHL-G2-T3-02-01-Q1",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with j?",
+        "options": {
+          "a": "juice",
+          "b": "cheese",
+          "c": "goat",
+          "d": "dog"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Juice starts with j."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_START_SOUND",
+        "c": "WRONG_START_SOUND"
+      },
+      "pictures": {
+        "a": "juice",
+        "b": "cheese",
+        "c": "goat",
+        "d": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q2",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with x?",
+        "options": {
+          "a": "fox",
+          "b": "fish",
+          "c": "frog",
+          "d": "pig"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Fox ends with x."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND"
+      },
+      "pictures": {
+        "a": "fox",
+        "b": "fish",
+        "c": "frog",
+        "d": "pig"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q3",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with z?",
+        "options": {
+          "a": "zebra",
+          "b": "snake",
+          "c": "sun",
+          "d": "six"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Zebra starts with z."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_START_SOUND",
+        "c": "WRONG_START_SOUND",
+        "d": "WRONG_START_SOUND"
+      },
+      "pictures": {
+        "a": "zebra",
+        "b": "snake",
+        "c": "sun",
+        "d": "six"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q4",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with m?",
+        "options": {
+          "a": "drum",
+          "b": "map",
+          "c": "sun",
+          "d": "pin"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Drum ends with m."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND",
+        "d": "WRONG_END_SOUND"
+      },
+      "pictures": {
+        "a": "drum",
+        "b": "map",
+        "c": "sun",
+        "d": "pin"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q5",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has the u sound?",
+        "options": {
+          "a": "hut",
+          "b": "hat",
+          "c": "hot",
+          "d": "hit"
+        },
+        "hint": "Say each word. Listen to the middle sound.",
+        "why": "hut has the u sound in the middle: h-u-t."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIDDLE_VOWEL",
+        "c": "MIDDLE_VOWEL",
+        "d": "MIDDLE_VOWEL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q6",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one starts with w?",
+        "options": {
+          "a": "web",
+          "b": "violin",
+          "c": "ring",
+          "d": "bed"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Web starts with w."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_START_SOUND",
+        "c": "WRONG_START_SOUND"
+      },
+      "pictures": {
+        "a": "web",
+        "b": "violin",
+        "c": "ring",
+        "d": "bed"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q7",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "n",
+          "b": "e",
+          "c": "t",
+          "d": "m",
+          "e": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Net: n-e-t."
+      },
+      "answer": "net",
+      "picture": "net",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-01-Q8",
+      "objective": "ENGHL-G2-T3-02-01",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "i",
+          "c": "x",
+          "d": "z",
+          "e": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Six: s-i-x. The x at the end says ks."
+      },
+      "answer": "six",
+      "picture": "six",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q1",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "f",
+          "b": "l",
+          "c": "a",
+          "d": "g",
+          "e": "r"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Flag: f-l-a-g. f and l make the blend fl."
+      },
+      "answer": "flag",
+      "picture": "flag",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q2",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "p",
+          "b": "l",
+          "c": "a",
+          "d": "n",
+          "e": "t",
+          "f": "r"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Plant: p-l-a-n-t. It starts with pl and ends with nt."
+      },
+      "answer": "plant",
+      "picture": "plant",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q3",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "l",
+          "c": "o",
+          "d": "ck",
+          "e": "r"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Clock: c-l-o-ck."
+      },
+      "answer": "clock",
+      "picture": "clock",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q4",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with gl?",
+        "options": {
+          "a": "glad",
+          "b": "lad",
+          "c": "gap",
+          "d": "grab"
+        },
+        "hint": "Look for g and l together at the start.",
+        "why": "glad starts with gl: gl-ad."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BLEND_LETTER_MISSING",
+        "c": "BLEND_LETTER_MISSING",
+        "d": "BLEND_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q5",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which blend starts this word?",
+        "options": {
+          "a": "sn",
+          "b": "sl",
+          "c": "st"
+        },
+        "hint": "Say the name of the picture slowly. Listen to the first two sounds.",
+        "why": "Snake starts with sn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BLEND_MIXUP",
+        "c": "BLEND_MIXUP"
+      },
+      "picture": "snake",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q6",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which blend starts this word?",
+        "options": {
+          "a": "gl",
+          "b": "gr",
+          "c": "cl"
+        },
+        "hint": "Say the name of the picture slowly. Listen to the first two sounds.",
+        "why": "Gloves starts with gl."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BLEND_MIXUP",
+        "c": "BLEND_MIXUP"
+      },
+      "picture": "gloves",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q7",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We ___ our hands when we are happy.",
+        "options": {
+          "a": "clap",
+          "b": "cap",
+          "c": "lap"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "We clap our hands. clap starts with cl."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BLEND_LETTER_MISSING",
+        "c": "BLEND_LETTER_MISSING"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-02-Q8",
+      "objective": "ENGHL-G2-T3-02-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Take the s off spin.",
+        "options": {
+          "a": "pin",
+          "b": "spi",
+          "c": "sip"
+        },
+        "hint": "Cover the s. Read what is left.",
+        "why": "spin without the s is pin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_PART_REMOVED",
+        "c": "WRONG_PART_REMOVED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q1",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One box, two ___.",
+        "options": {
+          "a": "boxes",
+          "b": "boxs",
+          "c": "box"
+        },
+        "hint": "More than one: add s. Add es after x, s, sh or ch.",
+        "why": "Box ends with x, so add es: boxes."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_S_ES",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q2",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One bus, two ___.",
+        "options": {
+          "a": "buses",
+          "b": "buss",
+          "c": "bus"
+        },
+        "hint": "More than one: add s. Add es after x, s, sh or ch.",
+        "why": "Bus ends with s, so add es: buses."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_S_ES",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q3",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One cup, two ___.",
+        "options": {
+          "a": "cups",
+          "b": "cupes",
+          "c": "cup"
+        },
+        "hint": "More than one: add s. Add es after x, s, sh or ch.",
+        "why": "Cup does not end with x, s, sh or ch, so just add s: cups."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_S_ES",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q4",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Gogo has two ___ in her garden.",
+        "options": {
+          "a": "benches",
+          "b": "benchs",
+          "c": "bench"
+        },
+        "hint": "More than one: add s. Add es after x, s, sh or ch.",
+        "why": "Bench ends with ch, so add es: benches."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_S_ES",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q5",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word means more than one?",
+        "options": {
+          "a": "brushes",
+          "b": "brush",
+          "c": "brushing"
+        },
+        "hint": "Which word has the ending for more than one?",
+        "why": "brushes means more than one brush."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENDING_LEFT_OFF",
+        "c": "ENDING_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q6",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Look! Kagiso is ___ over the rope.",
+        "options": {
+          "a": "jumping",
+          "b": "jumped",
+          "c": "jump"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Look! It is happening now: is jumping."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENDING_MIXUP",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q7",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday Thandi ___ the dishes.",
+        "options": {
+          "a": "washed",
+          "b": "washing",
+          "c": "wash"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Yesterday is before now: washed."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENDING_MIXUP",
+        "c": "ENDING_LEFT_OFF"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-03-Q8",
+      "objective": "ENGHL-G2-T3-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night the dog ___ at a cat.",
+        "options": {
+          "a": "barked",
+          "b": "barking",
+          "c": "barks"
+        },
+        "hint": "Is it happening now, or did it happen before?",
+        "why": "Last night is before now: barked."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENDING_MIXUP",
+        "c": "ENDING_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q1",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with sh?",
+        "options": {
+          "a": "fish",
+          "b": "ship",
+          "c": "cheese",
+          "d": "bus"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Fish ends with sh: fi-sh."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND",
+        "d": "DIGRAPH_MIXUP"
+      },
+      "pictures": {
+        "a": "fish",
+        "b": "ship",
+        "c": "cheese",
+        "d": "bus"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q2",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with th?",
+        "options": {
+          "a": "tooth",
+          "b": "thumb",
+          "c": "tent",
+          "d": "fish"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Tooth ends with th: too-th."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "DIGRAPH_MIXUP",
+        "d": "DIGRAPH_MIXUP"
+      },
+      "pictures": {
+        "a": "tooth",
+        "b": "thumb",
+        "c": "tent",
+        "d": "fish"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q3",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with ch?",
+        "options": {
+          "a": "much",
+          "b": "mush",
+          "c": "moth",
+          "d": "mug"
+        },
+        "hint": "Look at the last two letters.",
+        "why": "much ends with ch: mu-ch."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIGRAPH_MIXUP",
+        "c": "DIGRAPH_MIXUP",
+        "d": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q4",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sipho sat on a ___ in the park.",
+        "options": {
+          "a": "bench",
+          "b": "bend",
+          "c": "bent"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Sipho sat on a bench. bench ends with ch."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q5",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Walk on the ___ to the gate.",
+        "options": {
+          "a": "path",
+          "b": "pass",
+          "c": "pat"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Walk on the path. path ends with th."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIGRAPH_MIXUP",
+        "c": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q6",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ my hands with soap.",
+        "options": {
+          "a": "wash",
+          "b": "was",
+          "c": "wax"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "I wash my hands. wash ends with sh."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIGRAPH_MIXUP",
+        "c": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q7",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "a",
+          "c": "th",
+          "d": "t",
+          "e": "sh"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bath: b-a-th."
+      },
+      "answer": "bath",
+      "picture": "bath",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-04-Q8",
+      "objective": "ENGHL-G2-T3-02-04",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "s",
+          "b": "a",
+          "c": "n",
+          "d": "d",
+          "e": "w",
+          "f": "i",
+          "g": "ch",
+          "h": "sh"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Sandwich: s-a-n-d-w-i-ch."
+      },
+      "answer": "sandwich",
+      "picture": "sandwich",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q1",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with ll?",
+        "options": {
+          "a": "ball",
+          "b": "bat",
+          "c": "bag",
+          "d": "bee"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Ball ends with ll: ba-ll."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND"
+      },
+      "pictures": {
+        "a": "ball",
+        "b": "bat",
+        "c": "bag",
+        "d": "bee"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q2",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one ends with ss?",
+        "options": {
+          "a": "dress",
+          "b": "bus",
+          "c": "drum",
+          "d": "dog"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Dress ends with ss: dre-ss. Bus has only one s."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SINGLE_FOR_DOUBLE",
+        "c": "WRONG_END_SOUND"
+      },
+      "pictures": {
+        "a": "dress",
+        "b": "bus",
+        "c": "drum",
+        "d": "dog"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q3",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word ends with zz?",
+        "options": {
+          "a": "fizz",
+          "b": "fuss",
+          "c": "fix",
+          "d": "fin"
+        },
+        "hint": "Look for two z's at the end.",
+        "why": "fizz ends with zz."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q4",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelled right?",
+        "options": {
+          "a": "kiss",
+          "b": "kis",
+          "c": "kiz"
+        },
+        "hint": "Short words that end with an s sound often end with ss.",
+        "why": "kiss ends with ss."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SINGLE_FOR_DOUBLE",
+        "c": "SOUNDS_RIGHT_SPELLING"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q5",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The cold drink will ___ in the glass.",
+        "options": {
+          "a": "fizz",
+          "b": "fix",
+          "c": "fits"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The cold drink will fizz. fizz ends with zz."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKS_LIKE_WORD",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q6",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Please ___ me the salt.",
+        "options": {
+          "a": "pass",
+          "b": "past",
+          "c": "pat"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Please pass me the salt. pass ends with ss."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKS_LIKE_WORD",
+        "c": "SINGLE_FOR_DOUBLE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q7",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The goat climbs up the ___.",
+        "options": {
+          "a": "hill",
+          "b": "hit",
+          "c": "him"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The goat climbs up the hill. hill ends with ll."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_END_SOUND",
+        "c": "WRONG_END_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-05-Q8",
+      "objective": "ENGHL-G2-T3-02-05",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "b",
+          "b": "e",
+          "c": "ll",
+          "d": "l",
+          "e": "d"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Bell: b-e-ll. The l sound at the end is spelled ll."
+      },
+      "answer": "bell",
+      "picture": "bell",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q1",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with dream?",
+        "options": {
+          "a": "cream",
+          "b": "drum",
+          "c": "dear"
+        },
+        "hint": "Rhyming words end with the same sound.",
+        "why": "dream and cream both end with -eam."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RHYME_FIRST_SOUND",
+        "c": "RHYME_FIRST_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q2",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "sn",
+          "b": "ail",
+          "c": "st",
+          "d": "ain",
+          "e": "tr"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Snail: sn-ail."
+      },
+      "answer": "snail",
+      "picture": "snail",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q3",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "cr",
+          "b": "own",
+          "c": "dr",
+          "d": "ain",
+          "e": "fr"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Crown: cr-own."
+      },
+      "answer": "crown",
+      "picture": "crown",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q4",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "sp",
+          "b": "oon",
+          "c": "sn",
+          "d": "ail"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Spoon: sp-oon."
+      },
+      "answer": "spoon",
+      "picture": "spoon",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q5",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A ___ of water runs past the farm.",
+        "options": {
+          "a": "stream",
+          "b": "scream",
+          "c": "cream"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "A stream of water. str + eam = stream."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONSET_MIXUP",
+        "c": "ONSET_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q6",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Ice ___ is cold and sweet.",
+        "options": {
+          "a": "cream",
+          "b": "dream",
+          "c": "scream"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Ice cream is cold and sweet. cr + eam = cream."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONSET_MIXUP",
+        "c": "ONSET_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q7",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Ruben had a good ___ last night.",
+        "options": {
+          "a": "dream",
+          "b": "cream",
+          "c": "stream"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Ruben had a good dream. dr + eam = dream."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONSET_MIXUP",
+        "c": "ONSET_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-06-Q8",
+      "objective": "ENGHL-G2-T3-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts like scream?",
+        "options": {
+          "a": "scrap",
+          "b": "cream",
+          "c": "stream"
+        },
+        "hint": "Look at the first three letters.",
+        "why": "scream and scrap both start with scr."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ONSET_MIXUP",
+        "c": "ONSET_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q1",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one has ai like rain?",
+        "options": {
+          "a": "snail",
+          "b": "sun",
+          "c": "socks",
+          "d": "star"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Snail has ai, like rain."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "snail",
+        "b": "sun",
+        "c": "socks",
+        "d": "star"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q2",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one has oy like toy?",
+        "options": {
+          "a": "boy",
+          "b": "bee",
+          "c": "bus",
+          "d": "bear"
+        },
+        "hint": "Say the name of each picture. Listen for the sound.",
+        "why": "Boy has oy, like toy."
+      },
+      "answer": "a",
+      "pictures": {
+        "a": "boy",
+        "b": "bee",
+        "c": "bus",
+        "d": "bear"
+      },
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q3",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has oi like coin?",
+        "options": {
+          "a": "soil",
+          "b": "sail",
+          "c": "soap"
+        },
+        "hint": "Look for o and i together.",
+        "why": "soil has oi, like coin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "VOWEL_DIGRAPH_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q4",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has ay like day?",
+        "options": {
+          "a": "tray",
+          "b": "toy",
+          "c": "tap"
+        },
+        "hint": "Look for a and y together.",
+        "why": "tray has ay, like day."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "READS_ONE_VOWEL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q5",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Thabo has a new ___ car.",
+        "options": {
+          "a": "toy",
+          "b": "tray",
+          "c": "tail"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Thabo has a new toy car. toy has oy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "VOWEL_DIGRAPH_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q6",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Water the plants so the ___ is wet.",
+        "options": {
+          "a": "soil",
+          "b": "sail",
+          "c": "sell"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Water the plants so the soil is wet. soil has oi."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q7",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The dog wags its ___.",
+        "options": {
+          "a": "tail",
+          "b": "toil",
+          "c": "tall"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The dog wags its tail. tail has ai."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "READS_ONE_VOWEL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-07-Q8",
+      "objective": "ENGHL-G2-T3-02-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Come and ___ soccer with us.",
+        "options": {
+          "a": "play",
+          "b": "plain",
+          "c": "ploy"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Come and play soccer. play has ay."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VOWEL_DIGRAPH_MIXUP",
+        "c": "VOWEL_DIGRAPH_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q1",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "sh",
+          "b": "i",
+          "c": "p",
+          "d": "ch",
+          "e": "s"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Ship: sh-i-p."
+      },
+      "answer": "ship",
+      "picture": "ship",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q2",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "ch",
+          "b": "ee",
+          "c": "s",
+          "d": "e",
+          "e": "sh"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Cheese: ch-ee-s-e."
+      },
+      "answer": "cheese",
+      "picture": "cheese",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q3",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "ch",
+          "b": "i",
+          "c": "ck",
+          "d": "e",
+          "e": "n",
+          "f": "sh"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Chicken: ch-i-ck-e-n."
+      },
+      "answer": "chicken",
+      "picture": "chicken",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q4",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "th",
+          "b": "u",
+          "c": "m",
+          "d": "b",
+          "e": "f",
+          "f": "sh"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Thumb: th-u-m-b. The b is silent."
+      },
+      "answer": "thumb",
+      "picture": "thumb",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q5",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "sh",
+          "b": "ee",
+          "c": "p",
+          "d": "ch",
+          "e": "ea"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Sheep: sh-ee-p."
+      },
+      "answer": "sheep",
+      "picture": "sheep",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q6",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "gr",
+          "b": "a",
+          "c": "p",
+          "d": "e",
+          "e": "s",
+          "f": "cr"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Grapes: gr-a-p-e-s."
+      },
+      "answer": "grapes",
+      "picture": "grapes",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q7",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "tr",
+          "b": "u",
+          "c": "ck",
+          "d": "dr",
+          "e": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Truck: tr-u-ck."
+      },
+      "answer": "truck",
+      "picture": "truck",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-08-Q8",
+      "objective": "ENGHL-G2-T3-02-08",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "gl",
+          "b": "a",
+          "c": "ss",
+          "d": "e",
+          "e": "s",
+          "f": "cl"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Glasses: gl-a-ss-e-s."
+      },
+      "answer": "glasses",
+      "picture": "glasses",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q1",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which goes with boy and toy?",
+        "options": {
+          "a": "joy",
+          "b": "jay",
+          "c": "jog"
+        },
+        "hint": "Words in one sound family share the same sound and letters.",
+        "why": "boy, toy and joy are in the oy family."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q2",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which goes with rain and tail?",
+        "options": {
+          "a": "snail",
+          "b": "soil",
+          "c": "sun"
+        },
+        "hint": "Words in one sound family share the same sound and letters.",
+        "why": "rain, tail and snail are in the ai family."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q3",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word does not belong?",
+        "options": {
+          "a": "pay",
+          "b": "boy",
+          "c": "toy",
+          "d": "joy"
+        },
+        "hint": "Which word has a different sound?",
+        "why": "boy, toy and joy have oy. pay has ay."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP",
+        "d": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q4",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word does not belong?",
+        "options": {
+          "a": "coin",
+          "b": "day",
+          "c": "say",
+          "d": "stay"
+        },
+        "hint": "Which word has a different sound?",
+        "why": "day, say and stay have ay. coin has oi."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP",
+        "d": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q5",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word does not belong?",
+        "options": {
+          "a": "rain",
+          "b": "oil",
+          "c": "boil",
+          "d": "soil"
+        },
+        "hint": "Which word has a different sound?",
+        "why": "oil, boil and soil have oi. rain has ai."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP",
+        "d": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q6",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which goes with way and may?",
+        "options": {
+          "a": "clay",
+          "b": "claw",
+          "c": "toy"
+        },
+        "hint": "Words in one sound family share the same sound and letters.",
+        "why": "way, may and clay are in the ay family."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q7",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Boil, soil and ___ are in one family.",
+        "options": {
+          "a": "spoil",
+          "b": "spill",
+          "c": "spell"
+        },
+        "hint": "Words in one sound family share the same sound and letters.",
+        "why": "boil, soil and spoil all have oi."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-09-Q8",
+      "objective": "ENGHL-G2-T3-02-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Day, play and ___ are in one family.",
+        "options": {
+          "a": "stay",
+          "b": "stag",
+          "c": "star"
+        },
+        "hint": "Words in one sound family share the same sound and letters.",
+        "why": "day, play and stay all have ay."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_FAMILY_MIXUP",
+        "c": "SOUND_FAMILY_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q1",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ___ sails on the sea.",
+        "options": {
+          "a": "ship",
+          "b": "chip",
+          "c": "shop"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The ship sails on the sea."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIGRAPH_MIXUP",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q2",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Palesa wears a ___ on her head.",
+        "options": {
+          "a": "crown",
+          "b": "clown",
+          "c": "cream"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Palesa wears a crown on her head."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "BLEND_MIXUP",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q3",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We sat in the ___ under the tree.",
+        "options": {
+          "a": "shade",
+          "b": "shake",
+          "c": "shape"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "We sat in the shade under the tree."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKS_LIKE_WORD",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q4",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Six ___ swim in the pond.",
+        "options": {
+          "a": "ducks",
+          "b": "docks",
+          "c": "dusk"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Six ducks swim in the pond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIDDLE_VOWEL",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q5",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Please ___ the door when you go out.",
+        "options": {
+          "a": "shut",
+          "b": "shot",
+          "c": "chat"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "Please shut the door."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIDDLE_VOWEL",
+        "c": "DIGRAPH_MIXUP"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q6",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The cat likes to ___ in the sun.",
+        "options": {
+          "a": "sleep",
+          "b": "slip",
+          "c": "sheep"
+        },
+        "hint": "Read the sentence. Which word makes sense?",
+        "why": "The cat likes to sleep in the sun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKS_LIKE_WORD",
+        "c": "LOOKS_LIKE_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q7",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does Ayesha play with?",
+        "options": {
+          "a": "her toy car",
+          "b": "a tray",
+          "c": "a coin"
+        },
+        "hint": "Read the fourth sentence.",
+        "why": "Ayesha plays a game with her toy car."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "train-wait"
+    },
+    {
+      "id": "ENGHL-G2-T3-02-10-Q8",
+      "objective": "ENGHL-G2-T3-02-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What drips on the roof?",
+        "options": {
+          "a": "rain",
+          "b": "paint",
+          "c": "the train"
+        },
+        "hint": "Read the third sentence.",
+        "why": "Rain drips on the roof."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "WRONG_PART_OF_TEXT"
+      },
+      "passage": "train-wait"
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q1",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelled right?",
+        "options": {
+          "a": "said",
+          "b": "sed",
+          "c": "siad"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "said is spelled s-a-i-d."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q2",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelled right?",
+        "options": {
+          "a": "they",
+          "b": "thay",
+          "c": "tehy"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "they is spelled t-h-e-y."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q3",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelled right?",
+        "options": {
+          "a": "because",
+          "b": "becos",
+          "c": "becuase"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "because is spelled b-e-c-a-u-s-e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q4",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is spelled right?",
+        "options": {
+          "a": "friend",
+          "b": "frend",
+          "c": "freind"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "friend is spelled f-r-i-e-n-d."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q5",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The children ___ happy.",
+        "options": {
+          "a": "were",
+          "b": "wer",
+          "c": "whre"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "The children were happy. were is spelled w-e-r-e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q6",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Kabelo and Tumi ___ a dog.",
+        "options": {
+          "a": "have",
+          "b": "hav",
+          "c": "haf"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "Kabelo and Tumi have a dog. have ends with e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "SOUNDS_RIGHT_SPELLING"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q7",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "g",
+          "b": "oa",
+          "c": "t",
+          "d": "o",
+          "e": "a"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Goat: g-oa-t."
+      },
+      "answer": "goat",
+      "picture": "goat",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-02-11-Q8",
+      "objective": "ENGHL-G2-T3-02-11",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "m",
+          "b": "oo",
+          "c": "n",
+          "d": "ou"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Moon: m-oo-n."
+      },
+      "answer": "moon",
+      "picture": "moon",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q1",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where were Tumi and Ravi?",
+        "options": {
+          "a": "in the park",
+          "b": "at school",
+          "c": "at the beach"
+        },
+        "hint": "Read the first sentence.",
+        "why": "They went to the park."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q2",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What was the weather like?",
+        "options": {
+          "a": "windy",
+          "b": "rainy",
+          "c": "very hot"
+        },
+        "hint": "Read the first sentence.",
+        "why": "It was a windy day."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q3",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the story in order.",
+        "options": {
+          "a": "The wind blew the hat away.",
+          "b": "Ravi got a long stick.",
+          "c": "The hat fell down.",
+          "d": "They went home for lunch."
+        },
+        "hint": "What happened first? Read the story again.",
+        "why": "The hat blew away, Ravi got a stick, the hat fell, and they went home."
+      },
+      "answer": ["a", "b", "c", "d"],
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q4",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What happened first?",
+        "options": {
+          "a": "The wind blew the hat away.",
+          "b": "Ravi got a stick.",
+          "c": "They went home."
+        },
+        "hint": "Read the story from the start.",
+        "why": "First the wind blew Tumi's hat into a tree."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEQUENCE_MIXUP",
+        "c": "SEQUENCE_MIXUP"
+      },
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q5",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where did they go?",
+        "options": {
+          "a": "to the beach",
+          "b": "to the park",
+          "c": "to the farm"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Gogo took Neo and Amahle to the beach."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "beach-day"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q6",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When did the trip start?",
+        "options": {
+          "a": "early in the morning",
+          "b": "when the sun went down",
+          "c": "at night"
+        },
+        "hint": "Read the first sentence.",
+        "why": "Early one morning, Gogo took them to the beach."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_PART_OF_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "beach-day"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q7",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the beach day in order.",
+        "options": {
+          "a": "They built a sandcastle.",
+          "b": "They swam in the sea.",
+          "c": "They ate oranges.",
+          "d": "They walked home."
+        },
+        "hint": "Look for first, next, after that and when.",
+        "why": "Sandcastle, swim, oranges, then home."
+      },
+      "answer": ["a", "b", "c", "d"],
+      "passage": "beach-day"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-01-Q8",
+      "objective": "ENGHL-G2-T3-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What did they do after swimming?",
+        "options": {
+          "a": "They ate oranges.",
+          "b": "They built a sandcastle.",
+          "c": "They walked home."
+        },
+        "hint": "Find the swim. What comes next?",
+        "why": "After that, they ate oranges under an umbrella."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEQUENCE_MIXUP",
+        "c": "SEQUENCE_MIXUP"
+      },
+      "passage": "beach-day"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q1",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if Kagiso left his umbrella?",
+        "options": {
+          "a": "He would get wet.",
+          "b": "He would stay dry.",
+          "c": "It would not rain."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "It rained hard, so without an umbrella Kagiso would get wet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "CAUSE_EFFECT_MIXUP"
+      },
+      "passage": "umbrella"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q2",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did Kagiso take his umbrella?",
+        "options": {
+          "a": "He saw dark clouds.",
+          "b": "It was sunny.",
+          "c": "Lwazi asked him to."
+        },
+        "hint": "Read the first sentence.",
+        "why": "Kagiso saw dark clouds, so he took his umbrella."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "umbrella"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q3",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if they did not share?",
+        "options": {
+          "a": "Lwazi would get wet.",
+          "b": "Kagiso would get wet.",
+          "c": "They would both stay dry."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "Lwazi had no umbrella, so he would get wet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "CAUSE_EFFECT_MIXUP"
+      },
+      "passage": "umbrella"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q4",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if Ravi had no stick?",
+        "options": {
+          "a": "The hat might stay in the tree.",
+          "b": "The wind would stop.",
+          "c": "Tumi would lose her shoe."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "Ravi used the stick to get the hat down. Without it, the hat might stay up."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q5",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if it was not windy?",
+        "options": {
+          "a": "The hat would stay on.",
+          "b": "The hat would still blow away.",
+          "c": "Ravi would get a stick."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "The wind blew the hat away. With no wind, the hat would stay on."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "CAUSE_EFFECT_MIXUP"
+      },
+      "passage": "lost-hat"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q6",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did the lolly melt?",
+        "options": {
+          "a": "They sat in the hot sun.",
+          "b": "It was in the freezer.",
+          "c": "Fatima made it."
+        },
+        "hint": "Read the fourth sentence.",
+        "why": "They sat in the hot sun, so the lolly melted."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "CAUSE_EFFECT_MIXUP"
+      },
+      "passage": "ice-lolly"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q7",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if the day was cold?",
+        "options": {
+          "a": "The lolly would melt slowly.",
+          "b": "The lolly would melt faster.",
+          "c": "Yusuf would want two lollies."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "Heat made the lolly melt. On a cold day it would melt more slowly."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "ice-lolly"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-03-Q8",
+      "objective": "ENGHL-G2-T3-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What if Fatima forgot the freezer?",
+        "options": {
+          "a": "The juice would not freeze.",
+          "b": "The lollies would be hard.",
+          "c": "Yusuf would be cold."
+        },
+        "hint": "Think about what happened in the story. What would change?",
+        "why": "The freezer makes the juice hard. Without it, the juice would stay runny."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CAUSE_EFFECT_MIXUP",
+        "c": "CAUSE_EFFECT_MIXUP"
+      },
+      "passage": "ice-lolly"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q1",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which means the same as big?",
+        "options": {
+          "a": "large",
+          "b": "small",
+          "c": "loud"
+        },
+        "hint": "Which word has the same meaning?",
+        "why": "big and large mean the same."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q2",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the opposite of hot?",
+        "options": {
+          "a": "cold",
+          "b": "warm",
+          "c": "wet"
+        },
+        "hint": "Which word means the opposite?",
+        "why": "hot and cold are opposites."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q3",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which means the same as happy?",
+        "options": {
+          "a": "glad",
+          "b": "sad",
+          "c": "hungry"
+        },
+        "hint": "Which word has the same meaning?",
+        "why": "happy and glad mean the same."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q4",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is the opposite of fast?",
+        "options": {
+          "a": "slow",
+          "b": "quick",
+          "c": "loud"
+        },
+        "hint": "Which word means the opposite?",
+        "why": "fast and slow are opposites."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q5",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The mouse is not big. It is ___.",
+        "options": {
+          "a": "small",
+          "b": "large",
+          "c": "tall"
+        },
+        "hint": "Which word means the opposite?",
+        "why": "Not big means small. big and small are opposites."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q6",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neo was not sad. He was ___.",
+        "options": {
+          "a": "happy",
+          "b": "unhappy",
+          "c": "upset"
+        },
+        "hint": "Which word means the opposite?",
+        "why": "Not sad means happy. sad and happy are opposites."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "SYNONYM_ANTONYM"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q7",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which means the same as shut?",
+        "options": {
+          "a": "close",
+          "b": "open",
+          "c": "push"
+        },
+        "hint": "Which word has the same meaning?",
+        "why": "shut and close mean the same."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-05-Q8",
+      "objective": "ENGHL-G2-T3-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which pair are opposites?",
+        "options": {
+          "a": "up and down",
+          "b": "big and large",
+          "c": "sun and hot"
+        },
+        "hint": "Opposites mean very different things.",
+        "why": "up and down are opposites."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SYNONYM_ANTONYM",
+        "c": "UNRELATED_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q1",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On which day is Art?",
+        "options": {
+          "a": "Wednesday",
+          "b": "Tuesday",
+          "c": "Thursday"
+        },
+        "hint": "Find the right line in the table.",
+        "why": "Wednesday: Art."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "week-plan"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q2",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What happens on Friday?",
+        "options": {
+          "a": "Show and tell",
+          "b": "Music",
+          "c": "Sport"
+        },
+        "hint": "Find the right line in the table.",
+        "why": "Friday: Show and tell."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "week-plan"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q3",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which day is Library day?",
+        "options": {
+          "a": "Monday",
+          "b": "Friday",
+          "c": "Sunday"
+        },
+        "hint": "Find the right line in the table.",
+        "why": "Monday: Library day."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "week-plan"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q4",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What comes the day after Music?",
+        "options": {
+          "a": "Show and tell",
+          "b": "Art",
+          "c": "Library day"
+        },
+        "hint": "Find Music. Look at the next line.",
+        "why": "Music is on Thursday. The next day, Friday, is Show and tell."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "week-plan"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q5",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Whose birthday is in August?",
+        "options": {
+          "a": "Priya",
+          "b": "Johan",
+          "c": "Lerato"
+        },
+        "hint": "Find the right line in the table.",
+        "why": "Priya: 9 August."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "birthdays"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q6",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "When is Johan's birthday?",
+        "options": {
+          "a": "12 May",
+          "b": "20 May",
+          "c": "3 March"
+        },
+        "hint": "Find the right line in the table.",
+        "why": "Johan: 12 May."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "birthdays"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q7",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which two birthdays are in May?",
+        "options": {
+          "a": "Johan and Ayanda",
+          "b": "Johan and Priya",
+          "c": "Lerato and Ayanda"
+        },
+        "hint": "Look for May in the table.",
+        "why": "Johan: 12 May and Ayanda: 20 May."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_WRONG_ROW",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "birthdays"
+    },
+    {
+      "id": "ENGHL-G2-T3-03-06-Q8",
+      "objective": "ENGHL-G2-T3-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Whose birthday comes first each year?",
+        "options": {
+          "a": "Lerato",
+          "b": "Johan",
+          "c": "Priya"
+        },
+        "hint": "Which month comes first: March, May or August?",
+        "why": "March comes before May and August, so Lerato's birthday is first."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FIRST_ROW_ANSWER",
+        "c": "TABLE_WRONG_ROW"
+      },
+      "passage": "birthdays"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q1",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who wrote the card?",
+        "options": {
+          "a": "Anika",
+          "b": "Kabelo",
+          "c": "the teacher"
+        },
+        "hint": "Look at the end of the card.",
+        "why": "The card ends From Anika, so Anika wrote it."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PART",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "get-well"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q2",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why did Anika write the card?",
+        "options": {
+          "a": "Kabelo is sick.",
+          "b": "It is his birthday.",
+          "c": "She wants to say thank you."
+        },
+        "hint": "Read the first line of the message.",
+        "why": "Kabelo has the flu, so it is a get well card."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PURPOSE",
+        "c": "CARD_PURPOSE"
+      },
+      "passage": "get-well"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q3",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Where is Thandeka?",
+        "options": {
+          "a": "in the Drakensberg",
+          "b": "at school",
+          "c": "at the sea"
+        },
+        "hint": "Read the first line of the message.",
+        "why": "We are in the Drakensberg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "postcard"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q4",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who will get the postcard?",
+        "options": {
+          "a": "Aunt Sara",
+          "b": "Thandeka",
+          "c": "Thandeka's teacher"
+        },
+        "hint": "Look at the greeting at the top.",
+        "why": "Dear Aunt Sara: the postcard is for Aunt Sara."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PART",
+        "c": "NOT_IN_TEXT"
+      },
+      "passage": "postcard"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q5",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What fits a get well card?",
+        "options": {
+          "a": "Get well soon!",
+          "b": "Happy birthday!",
+          "c": "Thank you for the present."
+        },
+        "hint": "A get well card is for someone who is sick.",
+        "why": "Get well soon! is for someone who is sick."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PURPOSE",
+        "c": "CARD_PURPOSE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q6",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "Put the card in order.",
+        "options": {
+          "a": "Dear Nomsa,",
+          "b": "Get well soon!",
+          "c": "Love from Pieter"
+        },
+        "hint": "A card starts with a greeting and ends with a name.",
+        "why": "Greeting, message, then who it is from."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q7",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We hope you feel ___ soon.",
+        "options": {
+          "a": "better",
+          "b": "worse",
+          "c": "sleepy"
+        },
+        "hint": "What would you write to a friend who is sick?",
+        "why": "We hope you feel better soon: kind words for a get well card."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PURPOSE",
+        "c": "CARD_PURPOSE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-02-Q8",
+      "objective": "ENGHL-G2-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a greeting?",
+        "options": {
+          "a": "Dear Ouma,",
+          "b": "Love from Musa",
+          "c": "See you soon."
+        },
+        "hint": "A greeting comes at the start of a card.",
+        "why": "Dear Ouma, is a greeting: it starts the card."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CARD_PART",
+        "c": "CARD_PART"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q1",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Can I borrow your ruler ___",
+        "options": {
+          "a": "?",
+          "b": "."
+        },
+        "hint": "Is it asking, telling, or showing a strong feeling?",
+        "why": "It asks something, so it ends with a question mark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCT_ASK_TELL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q2",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Wow ___ What a big cake!",
+        "options": {
+          "a": "!",
+          "b": "?"
+        },
+        "hint": "Is it asking, telling, or showing a strong feeling?",
+        "why": "Wow shows a strong feeling, so it takes an exclamation mark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCT_ASK_TELL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q3",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "I have a pen, a book and a bag.",
+          "b": "I have a pen a book, and a bag.",
+          "c": "I have, a pen a book and a bag."
+        },
+        "hint": "Commas go between the things in a list.",
+        "why": "A comma goes after pen, between the things in the list."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMMA_LIST",
+        "c": "COMMA_LIST"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q4",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence needs a question mark?",
+        "options": {
+          "a": "What time is it",
+          "b": "It is two o'clock",
+          "c": "Lunch is ready"
+        },
+        "hint": "Which one is asking something?",
+        "why": "What time is it? asks something."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCT_ASK_TELL",
+        "c": "PUNCT_ASK_TELL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q5",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is right?",
+        "options": {
+          "a": "Does Zanele like mangoes?",
+          "b": "Does Zanele like mangoes.",
+          "c": "does Zanele like mangoes?"
+        },
+        "hint": "Look at the first letter and the end mark.",
+        "why": "It starts with a capital letter and asks, so it ends with a question mark."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCT_ASK_TELL",
+        "c": "CAPITAL_MISSING"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q6",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We need eggs ___ milk and bread.",
+        "options": {
+          "a": ",",
+          "b": ".",
+          "c": "?"
+        },
+        "hint": "Is this a list of things?",
+        "why": "A comma goes between the things in a list."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "COMMA_LIST",
+        "c": "PUNCT_ASK_TELL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q7",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in order.",
+        "options": {
+          "a": "Where",
+          "b": "is",
+          "c": "the",
+          "d": "cat?"
+        },
+        "hint": "The first word has a capital letter. The last word has the end mark.",
+        "why": "Where is the cat?"
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G2-T3-04-05-Q8",
+      "objective": "ENGHL-G2-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence tells, not asks?",
+        "options": {
+          "a": "The bus is here.",
+          "b": "Is the bus here?",
+          "c": "Where is the bus?"
+        },
+        "hint": "A telling sentence ends with a full stop.",
+        "why": "The bus is here. tells something and ends with a full stop."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCT_ASK_TELL",
+        "c": "PUNCT_ASK_TELL"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q1",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We drink ___ when we are thirsty.",
+        "options": {
+          "a": "water",
+          "b": "worter",
+          "c": "watre"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "water is spelled w-a-t-e-r."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q2",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Many ___ came to the concert.",
+        "options": {
+          "a": "people",
+          "b": "peeple",
+          "c": "poeple"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "people is spelled p-e-o-p-l-e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q3",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ___ bell rings at eight.",
+        "options": {
+          "a": "school",
+          "b": "skool",
+          "c": "shcool"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "school is spelled s-c-h-o-o-l."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUNDS_RIGHT_SPELLING",
+        "c": "LETTERS_SWAPPED"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q4",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which spelling is right?",
+        "options": {
+          "a": "little",
+          "b": "littel",
+          "c": "litle"
+        },
+        "hint": "Say the word. Look carefully at each letter.",
+        "why": "little is spelled l-i-t-t-l-e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LETTERS_SWAPPED",
+        "c": "SINGLE_FOR_DOUBLE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q5",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "r",
+          "b": "o",
+          "c": "ck",
+          "d": "e",
+          "e": "t",
+          "f": "k"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Rocket: r-o-ck-e-t."
+      },
+      "answer": "rocket",
+      "picture": "rocket",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q6",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "c",
+          "b": "a",
+          "c": "rr",
+          "d": "o",
+          "e": "t",
+          "f": "r"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Carrot: c-a-rr-o-t."
+      },
+      "answer": "carrot",
+      "picture": "carrot",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q7",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "u",
+          "b": "m",
+          "c": "b",
+          "d": "r",
+          "e": "e",
+          "f": "ll",
+          "g": "a",
+          "h": "i"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Umbrella: u-m-b-r-e-ll-a."
+      },
+      "answer": "umbrella",
+      "picture": "umbrella",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-04-06-Q8",
+      "objective": "ENGHL-G2-T3-04-06",
+      "format": "build_word",
+      "en": {
+        "prompt": "Make the word.",
+        "options": {
+          "a": "k",
+          "b": "a",
+          "c": "n",
+          "d": "g",
+          "e": "a",
+          "f": "r",
+          "g": "oo",
+          "h": "u"
+        },
+        "hint": "Say the name of the picture slowly. Find each sound.",
+        "why": "Kangaroo: k-a-n-g-a-r-oo."
+      },
+      "answer": "kangaroo",
+      "picture": "kangaroo",
+      "showWords": false
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q1",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Tomorrow Lindiwe ___ her bike.",
+        "options": {
+          "a": "will ride",
+          "b": "rode",
+          "c": "rides"
+        },
+        "hint": "Is it happening now, did it happen before, or will it happen later?",
+        "why": "Tomorrow is later: will ride."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q2",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last night it ___ a lot.",
+        "options": {
+          "a": "rained",
+          "b": "rains",
+          "c": "will rain"
+        },
+        "hint": "Is it happening now, did it happen before, or will it happen later?",
+        "why": "Last night is before now: rained."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q3",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Right now, Themba ___ his lunch.",
+        "options": {
+          "a": "is eating",
+          "b": "ate",
+          "c": "will eat"
+        },
+        "hint": "Is it happening now, did it happen before, or will it happen later?",
+        "why": "Right now is happening now: is eating."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q4",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one tells about the past?",
+        "options": {
+          "a": "I walked to the shop.",
+          "b": "I walk to the shop.",
+          "c": "I will walk to the shop."
+        },
+        "hint": "The past already happened. Look at the doing word.",
+        "why": "walked already happened: it is the past."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q5",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one tells about the future?",
+        "options": {
+          "a": "We will swim later.",
+          "b": "We swam this morning.",
+          "c": "We are swimming now."
+        },
+        "hint": "The future has not happened yet.",
+        "why": "will swim later has not happened yet: it is the future."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q6",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Listen! Zanele ___ a song.",
+        "options": {
+          "a": "is singing",
+          "b": "sang",
+          "c": "will sing"
+        },
+        "hint": "Is it happening now, did it happen before, or will it happen later?",
+        "why": "Listen! It is happening now: is singing."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q7",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Two days ago, we ___ a play.",
+        "options": {
+          "a": "watched",
+          "b": "watch",
+          "c": "will watch"
+        },
+        "hint": "Is it happening now, did it happen before, or will it happen later?",
+        "why": "Two days ago is before now: watched."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-07-Q8",
+      "objective": "ENGHL-G2-T3-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word means later than today?",
+        "options": {
+          "a": "tomorrow",
+          "b": "yesterday",
+          "c": "now"
+        },
+        "hint": "Later means it has not happened yet.",
+        "why": "tomorrow is later: it has not come yet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_TIME_WORD",
+        "c": "TENSE_TIME_WORD"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q1",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is a noun?",
+        "options": {
+          "a": "girl",
+          "b": "eat",
+          "c": "sing"
+        },
+        "hint": "A noun names a person, animal, place or thing.",
+        "why": "girl names a person, so it is a noun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q2",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is a verb?",
+        "options": {
+          "a": "sit",
+          "b": "chair",
+          "c": "apple"
+        },
+        "hint": "A verb is a doing word.",
+        "why": "sit is something you do, so it is a verb."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q3",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The children ___ in the park.",
+        "options": {
+          "a": "play",
+          "b": "ball",
+          "c": "green"
+        },
+        "hint": "Which word tells what they do?",
+        "why": "The children play: play is the doing word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q4",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Musa kicks the ___.",
+        "options": {
+          "a": "ball",
+          "b": "kick",
+          "c": "runs"
+        },
+        "hint": "Which word names a thing?",
+        "why": "Musa kicks the ball: ball is the thing, a noun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q5",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a doing word?",
+        "options": {
+          "a": "write",
+          "b": "pencil",
+          "c": "desk"
+        },
+        "hint": "A verb is a doing word.",
+        "why": "write is something you do."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q6",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a naming word?",
+        "options": {
+          "a": "teacher",
+          "b": "teach",
+          "c": "teaching"
+        },
+        "hint": "A noun names a person, animal, place or thing.",
+        "why": "teacher names a person."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q7",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the verb: The dog barks.",
+        "options": {
+          "a": "barks",
+          "b": "dog",
+          "c": "The"
+        },
+        "hint": "A verb is a doing word.",
+        "why": "barks is what the dog does."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-08-Q8",
+      "objective": "ENGHL-G2-T3-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find the noun: Birds sing loudly.",
+        "options": {
+          "a": "Birds",
+          "b": "sing",
+          "c": "loudly"
+        },
+        "hint": "A noun names a person, animal, place or thing.",
+        "why": "Birds names animals, so it is a noun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q1",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Zinhle is tall. ___ plays netball.",
+        "options": {
+          "a": "She",
+          "b": "He",
+          "c": "They"
+        },
+        "hint": "Who or what is the sentence about?",
+        "why": "Zinhle is a girl, so we say she."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_PERSON",
+        "c": "PRONOUN_PERSON"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q2",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Pieter has a dog. ___ walks it every day.",
+        "options": {
+          "a": "He",
+          "b": "She",
+          "c": "It"
+        },
+        "hint": "Who or what is the sentence about?",
+        "why": "Pieter is a boy, so we say he."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_PERSON",
+        "c": "PRONOUN_PERSON"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q3",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Amahle and Liam are friends. ___ play together.",
+        "options": {
+          "a": "They",
+          "b": "He",
+          "c": "She"
+        },
+        "hint": "Who or what is the sentence about?",
+        "why": "Amahle and Liam are two people, so we say they."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_PERSON",
+        "c": "PRONOUN_PERSON"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q4",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ball is flat. Please pump ___ up.",
+        "options": {
+          "a": "it",
+          "b": "him",
+          "c": "them"
+        },
+        "hint": "Who or what is the sentence about?",
+        "why": "The ball is a thing, so we say it."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_PERSON",
+        "c": "PRONOUN_PERSON"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q5",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Gogo made a cake for Tshepo and ___.",
+        "options": {
+          "a": "me",
+          "b": "I",
+          "c": "my"
+        },
+        "hint": "Cover Tshepo and. Read it again.",
+        "why": "for Tshepo and me: take away Tshepo and you say for me."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_CASE",
+        "c": "PRONOUN_CASE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q6",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Nomsa and ___ went to the shop.",
+        "options": {
+          "a": "I",
+          "b": "me",
+          "c": "my"
+        },
+        "hint": "Cover Nomsa and. Read it again.",
+        "why": "Nomsa and I went: take away Nomsa and you say I went."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_CASE",
+        "c": "PRONOUN_CASE"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q7",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word is a pronoun?",
+        "options": {
+          "a": "they",
+          "b": "table",
+          "c": "run"
+        },
+        "hint": "A pronoun takes the place of a name: he, she, it, we, they.",
+        "why": "they is a pronoun: it takes the place of names."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOUN_VERB",
+        "c": "NOUN_VERB"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-09-Q8",
+      "objective": "ENGHL-G2-T3-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "One word for Sello and Ayesha?",
+        "options": {
+          "a": "they",
+          "b": "he",
+          "c": "she"
+        },
+        "hint": "Sello and Ayesha are two people.",
+        "why": "Two people: they."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_PERSON",
+        "c": "PRONOUN_PERSON"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q1",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in ABC order.",
+        "options": {
+          "a": "goat",
+          "b": "lion",
+          "c": "zebra"
+        },
+        "hint": "Look at the first letter of each word. Say the alphabet: a, b, c...",
+        "why": "goat, lion, zebra."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q2",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in ABC order.",
+        "options": {
+          "a": "chair",
+          "b": "ship",
+          "c": "thumb"
+        },
+        "hint": "Look at the first letter of each word. Say the alphabet: a, b, c...",
+        "why": "chair, ship, thumb: c, s, t."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q3",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which comes first in ABC order?",
+        "options": {
+          "a": "bell",
+          "b": "drum",
+          "c": "fish"
+        },
+        "hint": "Which first letter comes first in the alphabet?",
+        "why": "bell starts with b, which comes first."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q4",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which goes on the s page?",
+        "options": {
+          "a": "snail",
+          "b": "city",
+          "c": "zebra"
+        },
+        "hint": "Look at the first letter, not the first sound.",
+        "why": "snail starts with the letter s."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LETTER_NOT_SOUND",
+        "c": "LETTER_NOT_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q5",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which goes on the k page?",
+        "options": {
+          "a": "kite",
+          "b": "cake",
+          "c": "goat"
+        },
+        "hint": "Look at the first letter, not the first sound.",
+        "why": "kite starts with the letter k."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LETTER_NOT_SOUND",
+        "c": "LETTER_NOT_SOUND"
+      }
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q6",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which comes last in ABC order?",
+        "options": {
+          "a": "yellow",
+          "b": "blue",
+          "c": "red"
+        },
+        "hint": "Which first letter comes last in the alphabet?",
+        "why": "yellow starts with y, which comes last."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q7",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "order",
+      "en": {
+        "prompt": "Put the words in ABC order.",
+        "options": {
+          "a": "bee",
+          "b": "hen",
+          "c": "owl",
+          "d": "rat"
+        },
+        "hint": "Look at the first letter of each word. Say the alphabet: a, b, c...",
+        "why": "bee, hen, owl, rat."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ENGHL-G2-T3-04-11-Q8",
+      "objective": "ENGHL-G2-T3-04-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which page does jelly go on?",
+        "options": {
+          "a": "j",
+          "b": "g",
+          "c": "y"
+        },
+        "hint": "Look at the first letter of jelly.",
+        "why": "jelly starts with j, so it goes on the j page."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LETTER_NOT_SOUND"
+      }
+    },
+    {
       "id": "ENGHL-G2-T4-02-01-Q1",
       "objective": "ENGHL-G2-T4-02-01",
       "format": "word_bank",
@@ -2884,6 +6677,146 @@
     },
     {
       "objective": "ENGHL-G2-T2-05-06",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-01",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-02",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-03",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-04",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-05",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-06",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-07",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-08",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-09",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-10",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-11",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-01-12",
+      "why": "Listening and speaking: done aloud with the teacher and the class (the app has no sound yet)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-02",
+      "why": "Shared reading with the whole class and the teacher, and talking about it (predicting, opinions)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-04",
+      "why": "Shared reading with the whole class and the teacher, and talking about it (predicting, opinions)."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-07",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-08",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-09",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-10",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-11",
+      "why": "Guided reading aloud in a small group with the teacher; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-12",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-13",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-14",
+      "why": "Reading books from the reading corner, own writing, or to a partner; the app cannot hear the child read."
+    },
+    {
+      "objective": "ENGHL-G2-T3-03-15",
+      "why": "Reading games and crosswords played in class."
+    },
+    {
+      "objective": "ENGHL-G2-T3-04-01",
+      "why": "Writing own news and stories on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-04-03",
+      "why": "Writing own news and stories on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-04-04",
+      "why": "Writing own news and stories on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-04-10",
+      "why": "Writing own news and stories on paper, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-01",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-02",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-03",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-04",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-05",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-06",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-07",
+      "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
+    },
+    {
+      "objective": "ENGHL-G2-T3-05-08",
       "why": "Handwriting: forming letters and joined writing with a pencil, with the teacher."
     },
     {
