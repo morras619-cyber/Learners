@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade1.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-242 questions on 107 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+321 questions on 107 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 36b: English First Additional Language Grade 1, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories were written for this app. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's book and writing frames are classroom only. Draft, not teacher-reviewed.
 
@@ -95,6 +95,22 @@ The child sees the pictures without their words.
 | Why (after answering) | This one is sad.                     |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T1-02-21-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I ___ happy.                                                                                                   |
+| Option a ✔                     | feel                                                                                                           |
+| Option b                       | sad                                                                                                            |
+| Option c                       | happy                                                                                                          |
+| Answer                         | feel                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | I feel happy. Only feel makes sense.                                                                           |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T1-02-23
 
@@ -302,6 +318,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T1-02-28-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I splash in the water. Now I am ___.                                                                           |
+| Option a ✔                     | wet                                                                                                            |
+| Option b                       | dry                                                                                                            |
+| Option c                       | spring                                                                                                         |
+| Answer                         | wet                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Splashing in water makes you wet.                                                                              |
+| Mix-up if b: OPPOSITE_MEANING  | Picks the opposite word (for example quickly for slowly), so may mix up a pair of words.                       |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T1-02-29
 
 ### ENGFAL-G1-T1-02-29-Q1: Choose one
@@ -376,6 +408,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T1-02-30-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | A snail moves ___.                                                                                             |
+| Option a ✔                     | slowly                                                                                                         |
+| Option b                       | quickly                                                                                                        |
+| Option c                       | clap                                                                                                           |
+| Answer                         | slowly                                                                                                         |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | A snail is slow. It moves slowly.                                                                              |
+| Mix-up if b: OPPOSITE_MEANING  | Picks the opposite word (for example quickly for slowly), so may mix up a pair of words.                       |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T1-02-31
 
 ### ENGFAL-G1-T1-02-31-Q1: Choose one
@@ -401,6 +449,22 @@ The child sees the pictures without their words.
 | Answer                | play                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | play is the same word: p-l-a-y. |
+
+### ENGFAL-G1-T1-02-31-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I like to ___ ball.                                                                                            |
+| Option a ✔                     | play                                                                                                           |
+| Option b                       | like                                                                                                           |
+| Option c                       | to                                                                                                             |
+| Answer                         | play                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | I like to play ball.                                                                                           |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T1-02-32
 
@@ -428,6 +492,22 @@ The child sees the pictures without their words.
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | school is the same word: s-c-h-o-o-l. |
 
+### ENGFAL-G1-T1-02-32-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | We are ___ school.                                                                                             |
+| Option a ✔                     | at                                                                                                             |
+| Option b                       | all                                                                                                            |
+| Option c                       | day                                                                                                            |
+| Answer                         | at                                                                                                             |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | We are at school.                                                                                              |
+| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T1-02-33
 
 ### ENGFAL-G1-T1-02-33-Q1: Choose one
@@ -453,6 +533,22 @@ The child sees the pictures without their words.
 | Answer                | and                          |
 | Hint                  | Look at every letter.        |
 | Why (after answering) | and is the same word: a-n-d. |
+
+### ENGFAL-G1-T1-02-33-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | Mom ___ Dad are at home.                                                                                       |
+| Option a ✔                     | and                                                                                                            |
+| Option b                       | my                                                                                                             |
+| Option c                       | Mom                                                                                                            |
+| Answer                         | and                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Mom and Dad are at home. And joins two names.                                                                  |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T1-02-34
 
@@ -480,6 +576,19 @@ The child sees the pictures without their words.
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | family is the same word: f-a-m-i-l-y. |
 
+### ENGFAL-G1-T1-02-34-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | The elephant is big.                                                                 |
+| Picture                                | 🐘 elephant                                                                          |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | An elephant is a big animal.                                                         |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T1-02-35
 
 ### ENGFAL-G1-T1-02-35-Q1: Choose one
@@ -505,6 +614,22 @@ The child sees the pictures without their words.
 | Answer                | sun                          |
 | Hint                  | Look at every letter.        |
 | Why (after answering) | sun is the same word: s-u-n. |
+
+### ENGFAL-G1-T1-02-35-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | We play in the ___.                                                                                            |
+| Option a ✔                     | sun                                                                                                            |
+| Option b                       | we                                                                                                             |
+| Option c                       | in                                                                                                             |
+| Answer                         | sun                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | We play in the sun.                                                                                            |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T1-02-36
 
@@ -532,6 +657,22 @@ The child sees the pictures without their words.
 | Hint                  | Look at every letter.        |
 | Why (after answering) | run is the same word: r-u-n. |
 
+### ENGFAL-G1-T1-02-36-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | The sun is ___.                                                                                                |
+| Option a ✔                     | hot                                                                                                            |
+| Option b                       | run                                                                                                            |
+| Option c                       | you                                                                                                            |
+| Answer                         | hot                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | The sun is hot.                                                                                                |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T1-02-37
 
 ### ENGFAL-G1-T1-02-37-Q1: Choose one
@@ -558,6 +699,19 @@ The child sees the pictures without their words.
 | Hint                  | Look at every letter.     |
 | Why (after answering) | am is the same word: a-m. |
 
+### ENGFAL-G1-T1-02-37-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | He is sad.                                                                           |
+| Picture                                | 😢 sad                                                                               |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a sad face. He is sad.                                             |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T1-02-38
 
 ### ENGFAL-G1-T1-02-38-Q1: Choose one
@@ -583,6 +737,22 @@ The child sees the pictures without their words.
 | Answer                | she                          |
 | Hint                  | Look at every letter.        |
 | Why (after answering) | she is the same word: s-h-e. |
+
+### ENGFAL-G1-T1-02-38-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | ___ is happy.                                                                                                  |
+| Option a ✔                     | She                                                                                                            |
+| Option b                       | So                                                                                                             |
+| Option c                       | Is                                                                                                             |
+| Answer                         | She                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | She is happy.                                                                                                  |
+| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T1-03-01
 
@@ -612,6 +782,17 @@ The child sees the pictures without their words.
 | Hint                  | Read the story again. |
 | Why (after answering) | They play ball.       |
 
+### ENGFAL-G1-T1-03-01-Q3: True or false
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                      | hello                                                                                            |
+| Question                     | Lebo and Sam are sad.                                                                            |
+| Answer                       | False                                                                                            |
+| Hint                         | Read the story again.                                                                            |
+| Why (after answering)        | The story says: They are happy.                                                                  |
+| Mix-up if true: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
 ## ENGFAL-G1-T1-03-02
 
 ### ENGFAL-G1-T1-03-02-Q1: Choose one
@@ -639,6 +820,17 @@ The child sees the pictures without their words.
 | Answer                | cake                     |
 | Hint                  | Read the story again.    |
 | Why (after answering) | Her friends eat cake.    |
+
+### ENGFAL-G1-T1-03-02-Q3: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | cake                                                                                             |
+| Question                      | Zola's friends sing.                                                                             |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | The story says: They sing.                                                                       |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T1-03-09
 
@@ -668,6 +860,23 @@ The child sees the pictures without their words.
 | Hint                  | The kite is stuck in a tree.                               |
 | Why (after answering) | The kite is stuck, so Ben will ask someone to get it down. |
 
+### ENGFAL-G1-T1-03-09-Q3: Word bank
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                   | kite                                                                                             |
+| Question                  | The kite gets stuck in a ___.                                                                    |
+| Option a ✔                | tree                                                                                             |
+| Option b                  | house                                                                                            |
+| Option c                  | bag                                                                                              |
+| Answer                    | tree                                                                                             |
+| Hint                      | Read the story again.                                                                            |
+| Why (after answering)     | The story says: It gets stuck in a tree.                                                         |
+| Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+| Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T1-03-10
 
 ### ENGFAL-G1-T1-03-10-Q1: Choose one
@@ -695,6 +904,17 @@ The child sees the pictures without their words.
 | Answer                | to play in the wet                  |
 | Hint                  | What is it like outside after rain? |
 | Why (after answering) | Boots keep her feet dry in the wet. |
+
+### ENGFAL-G1-T1-03-10-Q3: True or false
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                      | rain                                                                                             |
+| Question                     | The sun is out.                                                                                  |
+| Answer                       | False                                                                                            |
+| Hint                         | Read the story again.                                                                            |
+| Why (after answering)        | Dark clouds come and rain falls, so the sun is not out.                                          |
+| Mix-up if true: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T1-04-06
 
@@ -900,6 +1120,16 @@ The child sees the pictures without their words.
 | Hint                  | Say star. Then say each word. Which one ends with the same sound? |
 | Why (after answering) | Star and car rhyme: they end with the same sound.                 |
 
+### ENGFAL-G1-T1-04-10-Q3: True or false
+
+|                                  | English                                                     |
+| -------------------------------- | ----------------------------------------------------------- |
+| Question                         | Goat and boat rhyme.                                        |
+| Answer                           | True                                                        |
+| Hint                             | Say both words. Do the ends sound the same?                 |
+| Why (after answering)            | Goat and boat sound the same at the end: -oat.              |
+| Mix-up if false: RHYME_NOT_HEARD | Does not yet hear that two words sound the same at the end. |
+
 ## ENGFAL-G1-T2-02-33
 
 ### ENGFAL-G1-T2-02-33-Q1: Choose one
@@ -930,6 +1160,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T2-02-33-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | We bake ___ with flour.                                                                                        |
+| Option a ✔                     | bread                                                                                                          |
+| Option b                       | rain                                                                                                           |
+| Option c                       | soil                                                                                                           |
+| Answer                         | bread                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | We bake bread with flour.                                                                                      |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-34
 
 ### ENGFAL-G1-T2-02-34-Q1: Choose one
@@ -957,6 +1203,19 @@ The child sees the pictures without their words.
 | Answer                | tomato                               |
 | Hint                  | Read the word. Look at each picture. |
 | Why (after answering) | This is a tomato.                    |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G1-T2-02-34-Q3: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | This is a tomato.                                                                    |
+| Picture                               | 🥕 carrot                                                                            |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | This is a carrot, not a tomato.                                                      |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
 
 The child sees the pictures without their words.
 
@@ -1078,6 +1337,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T2-02-38-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I ___ the ball to you.                                                                                         |
+| Option a ✔                     | throw                                                                                                          |
+| Option b                       | tower                                                                                                          |
+| Option c                       | tins                                                                                                           |
+| Answer                         | throw                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | I throw the ball to you.                                                                                       |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-39
 
 ### ENGFAL-G1-T2-02-39-Q1: Choose one
@@ -1152,6 +1427,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T2-02-40-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | The bird sits in its ___.                                                                                      |
+| Option a ✔                     | nest                                                                                                           |
+| Option b                       | tail                                                                                                           |
+| Option c                       | squeak                                                                                                         |
+| Answer                         | nest                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | A bird sits in its nest.                                                                                       |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-41
 
 ### ENGFAL-G1-T2-02-41-Q1: Word bank
@@ -1179,6 +1470,22 @@ The gap is shown as `___`.
 | Answer                | very                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | very is the same word: v-e-r-y. |
+
+### ENGFAL-G1-T2-02-41-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | Sam is a ___ good friend.                                                                                      |
+| Option a ✔                     | very                                                                                                           |
+| Option b                       | my                                                                                                             |
+| Option c                       | friend                                                                                                         |
+| Answer                         | very                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Sam is a very good friend.                                                                                     |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T2-02-42
 
@@ -1210,6 +1517,20 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGFAL-G1-T2-02-42-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: they                                                                                      |
+| Option a ✔                  | they                                                                                                      |
+| Option b                    | then                                                                                                      |
+| Option c                    | them                                                                                                      |
+| Answer                      | they                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | they is the same word: t-h-e-y.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+
 ## ENGFAL-G1-T2-02-43
 
 ### ENGFAL-G1-T2-02-43-Q1: Word bank
@@ -1237,6 +1558,22 @@ The gap is shown as `___`.
 | Answer                | there                              |
 | Hint                  | Look at every letter.              |
 | Why (after answering) | there is the same word: t-h-e-r-e. |
+
+### ENGFAL-G1-T2-02-43-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | The little ___ lays eggs.                                                                                      |
+| Option a ✔                     | hen                                                                                                            |
+| Option b                       | red                                                                                                            |
+| Option c                       | there                                                                                                          |
+| Answer                         | hen                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | A hen lays eggs.                                                                                               |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T2-02-44
 
@@ -1266,6 +1603,22 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | didn't is the same word: d-i-d-n-'-t. |
 
+### ENGFAL-G1-T2-02-44-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I ___ see the cat. It hid.                                                                                     |
+| Option a ✔                     | didn't                                                                                                         |
+| Option b                       | saw                                                                                                            |
+| Option c                       | that                                                                                                           |
+| Answer                         | didn't                                                                                                         |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | The cat hid, so I didn't see it.                                                                               |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-45
 
 ### ENGFAL-G1-T2-02-45-Q1: Word bank
@@ -1293,6 +1646,19 @@ The gap is shown as `___`.
 | Answer                | pretty                                |
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | pretty is the same word: p-r-e-t-t-y. |
+
+### ENGFAL-G1-T2-02-45-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | I see a bird.                                                                        |
+| Picture                                | 🐦 bird                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a bird.                                                            |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G1-T2-02-46
 
@@ -1322,6 +1688,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.        |
 | Why (after answering) | can is the same word: c-a-n. |
 
+### ENGFAL-G1-T2-02-46-Q3: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | This is a pig.                                                                       |
+| Picture                               | 🐄 cow                                                                               |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | This is a cow, not a pig.                                                            |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T2-02-47
 
 ### ENGFAL-G1-T2-02-47-Q1: Word bank
@@ -1349,6 +1728,22 @@ The gap is shown as `___`.
 | Answer                | want                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | want is the same word: w-a-n-t. |
+
+### ENGFAL-G1-T2-02-47-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | Play with ___, please!                                                                                         |
+| Option a ✔                     | me                                                                                                             |
+| Option b                       | do                                                                                                             |
+| Option c                       | want                                                                                                           |
+| Answer                         | me                                                                                                             |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Play with me, please!                                                                                          |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T2-02-48
 
@@ -1378,6 +1773,22 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.              |
 | Why (after answering) | today is the same word: t-o-d-a-y. |
 
+### ENGFAL-G1-T2-02-48-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | ___ is in the box?                                                                                             |
+| Option a ✔                     | What                                                                                                           |
+| Option b                       | Game                                                                                                           |
+| Option c                       | Today                                                                                                          |
+| Answer                         | What                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | What is in the box? It asks a question.                                                                        |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-49
 
 ### ENGFAL-G1-T2-02-49-Q1: Word bank
@@ -1406,6 +1817,22 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.              |
 | Why (after answering) | funny is the same word: f-u-n-n-y. |
 
+### ENGFAL-G1-T2-02-49-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I ___ it will rain.                                                                                            |
+| Option a ✔                     | think                                                                                                          |
+| Option b                       | three                                                                                                          |
+| Option c                       | pigs                                                                                                           |
+| Answer                         | think                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | I think it will rain.                                                                                          |
+| Mix-up if b: LOOKALIKE_WORD    | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter.      |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T2-02-50
 
 ### ENGFAL-G1-T2-02-50-Q1: Word bank
@@ -1433,6 +1860,20 @@ The gap is shown as `___`.
 | Answer                | about                              |
 | Hint                  | Look at every letter.              |
 | Why (after answering) | about is the same word: a-b-o-u-t. |
+
+### ENGFAL-G1-T2-02-50-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: mice                                                                                      |
+| Option a ✔                  | mice                                                                                                      |
+| Option b                    | nice                                                                                                      |
+| Option c                    | rice                                                                                                      |
+| Answer                      | mice                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | mice is the same word: m-i-c-e.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
 
 ## ENGFAL-G1-T2-04-01
 
@@ -1463,6 +1904,20 @@ The gap is shown as `___`.
 | Why (after answering) | Pin: p-i-n.                                          |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T2-04-01-Q3: Choose one
+
+|                                | English                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| Question                       | Which word starts with p?                                                    |
+| Option a ✔                     | pit                                                                          |
+| Option b                       | tip                                                                          |
+| Option c                       | sit                                                                          |
+| Answer                         | pit                                                                          |
+| Hint                           | Say each word. Listen to the first sound.                                    |
+| Why (after answering)          | pit starts with p. tip ends with p.                                          |
+| Mix-up if b: SOUND_WRONG_PLACE | Hears the sound, but at the end of the word instead of at the start.         |
+| Mix-up if c: WRONG_SOUND       | Picks a word with a different sound, so may not yet hear or know this sound. |
 
 ## ENGFAL-G1-T2-04-02
 
@@ -1897,6 +2352,35 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T3-02-34-Q2: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | The room is a mess. Let us ___ it.                                                                             |
+| Option a ✔                     | clean                                                                                                          |
+| Option b                       | box                                                                                                            |
+| Option c                       | messy                                                                                                          |
+| Answer                         | clean                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | A messy room needs cleaning. Let us clean it.                                                                  |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G1-T3-02-34-Q3: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | This is a box.                                                                       |
+| Picture                               | 🎒 bag                                                                               |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | This is a bag, not a box.                                                            |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T3-02-35
 
 ### ENGFAL-G1-T3-02-35-Q1: Choose one
@@ -2001,6 +2485,35 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T3-02-38-Q2: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | This is a phone.                                                                     |
+| Picture                               | 📖 book                                                                              |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | This is a book, not a phone.                                                         |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G1-T3-02-38-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | Shh! Be ___. Do not make a noise.                                                                              |
+| Option a ✔                     | silent                                                                                                         |
+| Option b                       | noise                                                                                                          |
+| Option c                       | phone                                                                                                          |
+| Answer                         | silent                                                                                                         |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Silent means no noise at all.                                                                                  |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T3-02-39
 
 ### ENGFAL-G1-T3-02-39-Q1: Choose one
@@ -2014,6 +2527,35 @@ The child sees the pictures without their words.
 | Answer                | bike                                 |
 | Hint                  | Read the word. Look at each picture. |
 | Why (after answering) | This is a bike.                      |
+
+The child sees the pictures without their words.
+
+### ENGFAL-G1-T3-02-39-Q2: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I am tired. I want to ___.                                                                                     |
+| Option a ✔                     | sleep                                                                                                          |
+| Option b                       | helmet                                                                                                         |
+| Option c                       | healthy                                                                                                        |
+| Answer                         | sleep                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | When you are tired, you want to sleep.                                                                         |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G1-T3-02-39-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | This is a bicycle.                                                                   |
+| Picture                                | 🚲 bike                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | A bike and a bicycle are the same thing.                                             |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
 
 The child sees the pictures without their words.
 
@@ -2045,6 +2587,20 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | around is the same word: a-r-o-u-n-d. |
 
+### ENGFAL-G1-T3-02-41-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: taxi                                                                                      |
+| Option a ✔                  | taxi                                                                                                      |
+| Option b                    | tail                                                                                                      |
+| Option c                    | tax                                                                                                       |
+| Answer                      | taxi                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | taxi is the same word: t-a-x-i.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+
 ## ENGFAL-G1-T3-02-42
 
 ### ENGFAL-G1-T3-02-42-Q1: Word bank
@@ -2072,6 +2628,20 @@ The gap is shown as `___`.
 | Answer                | sister                                |
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | sister is the same word: s-i-s-t-e-r. |
+
+### ENGFAL-G1-T3-02-42-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: shop                                                                                      |
+| Option a ✔                  | shop                                                                                                      |
+| Option b                    | ship                                                                                                      |
+| Option c                    | stop                                                                                                      |
+| Answer                      | shop                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | shop is the same word: s-h-o-p.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
 
 ## ENGFAL-G1-T3-02-43
 
@@ -2101,6 +2671,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | here is the same word: h-e-r-e. |
 
+### ENGFAL-G1-T3-02-43-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | Here is a dog.                                                                       |
+| Picture                                | 🐕 dog                                                                               |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a dog.                                                             |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T3-02-44
 
 ### ENGFAL-G1-T3-02-44-Q1: Word bank
@@ -2128,6 +2711,20 @@ The gap is shown as `___`.
 | Answer                | pull                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | pull is the same word: p-u-l-l. |
+
+### ENGFAL-G1-T3-02-44-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: work                                                                                      |
+| Option a ✔                  | work                                                                                                      |
+| Option b                    | word                                                                                                      |
+| Option c                    | fork                                                                                                      |
+| Answer                      | work                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | work is the same word: w-o-r-k.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
 
 ## ENGFAL-G1-T3-02-45
 
@@ -2157,6 +2754,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | down is the same word: d-o-w-n. |
 
+### ENGFAL-G1-T3-02-45-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | This is a boot.                                                                      |
+| Picture                                | 👢 boot                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a boot.                                                            |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T3-02-46
 
 ### ENGFAL-G1-T3-02-46-Q1: Word bank
@@ -2184,6 +2794,22 @@ The gap is shown as `___`.
 | Answer                | shirts                                |
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | shirts is the same word: s-h-i-r-t-s. |
+
+### ENGFAL-G1-T3-02-46-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I want to ___ bread at the shop.                                                                               |
+| Option a ✔                     | buy                                                                                                            |
+| Option b                       | two                                                                                                            |
+| Option c                       | what                                                                                                           |
+| Answer                         | buy                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | We buy bread at the shop.                                                                                      |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T3-02-47
 
@@ -2213,6 +2839,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | this is the same word: t-h-i-s. |
 
+### ENGFAL-G1-T3-02-47-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | This is a book.                                                                      |
+| Picture                                | 📖 book                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a book.                                                            |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T3-02-48
 
 ### ENGFAL-G1-T3-02-48-Q1: Word bank
@@ -2240,6 +2879,22 @@ The gap is shown as `___`.
 | Answer                | books                              |
 | Hint                  | Look at every letter.              |
 | Why (after answering) | books is the same word: b-o-o-k-s. |
+
+### ENGFAL-G1-T3-02-48-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | This book is ___ you.                                                                                          |
+| Option a ✔                     | for                                                                                                            |
+| Option b                       | read                                                                                                           |
+| Option c                       | wants                                                                                                          |
+| Answer                         | for                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | This book is for you.                                                                                          |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T3-02-49
 
@@ -2269,6 +2924,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | ride is the same word: r-i-d-e. |
 
+### ENGFAL-G1-T3-02-49-Q3: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | This is a helmet.                                                                    |
+| Picture                               | 🚲 bike                                                                              |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | This is a bike, not a helmet.                                                        |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T3-02-50
 
 ### ENGFAL-G1-T3-02-50-Q1: Word bank
@@ -2296,6 +2964,20 @@ The gap is shown as `___`.
 | Answer                | father                                |
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | father is the same word: f-a-t-h-e-r. |
+
+### ENGFAL-G1-T3-02-50-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: tell                                                                                      |
+| Option a ✔                  | tell                                                                                                      |
+| Option b                    | tall                                                                                                      |
+| Option c                    | bell                                                                                                      |
+| Answer                      | tell                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | tell is the same word: t-e-l-l.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
 
 ## ENGFAL-G1-T3-04-01
 
@@ -2781,6 +3463,22 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T4-02-29-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | We sit in the ___ of the tree.                                                                                 |
+| Option a ✔                     | shade                                                                                                          |
+| Option b                       | mango                                                                                                          |
+| Option c                       | half                                                                                                           |
+| Answer                         | shade                                                                                                          |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | We sit in the shade, out of the sun.                                                                           |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T4-02-33
 
 ### ENGFAL-G1-T4-02-33-Q1: Choose one
@@ -2810,6 +3508,22 @@ The child sees the pictures without their words.
 | Why (after answering) | This is a ring.                      |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T4-02-33-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | I did not eat. I am ___.                                                                                       |
+| Option a ✔                     | hungry                                                                                                         |
+| Option b                       | ring                                                                                                           |
+| Option c                       | biscuit                                                                                                        |
+| Answer                         | hungry                                                                                                         |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | If you did not eat, you are hungry.                                                                            |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T4-02-35
 
@@ -2883,6 +3597,20 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | find is the same word: f-i-n-d. |
 
+### ENGFAL-G1-T4-02-37-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: can't                                                                                     |
+| Option a ✔                  | can't                                                                                                     |
+| Option b                    | can                                                                                                       |
+| Option c                    | cat                                                                                                       |
+| Answer                      | can't                                                                                                     |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | can't is the same word: c-a-n-'-t.                                                                        |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+
 ## ENGFAL-G1-T4-02-38
 
 ### ENGFAL-G1-T4-02-38-Q1: Word bank
@@ -2910,6 +3638,19 @@ The gap is shown as `___`.
 | Answer                | that                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | that is the same word: t-h-a-t. |
+
+### ENGFAL-G1-T4-02-38-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | That is a tree.                                                                      |
+| Picture                                | 🌳 tree                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | The picture shows a tree.                                                            |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G1-T4-02-39
 
@@ -2939,6 +3680,22 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.              |
 | Why (after answering) | every is the same word: e-v-e-r-y. |
 
+### ENGFAL-G1-T4-02-39-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | Plants ___ in the sun.                                                                                         |
+| Option a ✔                     | grow                                                                                                           |
+| Option b                       | every                                                                                                          |
+| Option c                       | very                                                                                                           |
+| Answer                         | grow                                                                                                           |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Plants grow in the sun.                                                                                        |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T4-02-40
 
 ### ENGFAL-G1-T4-02-40-Q1: Word bank
@@ -2966,6 +3723,19 @@ The gap is shown as `___`.
 | Answer                | does                            |
 | Hint                  | Look at every letter.           |
 | Why (after answering) | does is the same word: d-o-e-s. |
+
+### ENGFAL-G1-T4-02-40-Q3: True or false
+
+|                                       | English                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                              | An elephant is small.                                                                |
+| Picture                               | 🐘 elephant                                                                          |
+| Answer                                | False                                                                                |
+| Hint                                  | Look at the picture. Read the words.                                                 |
+| Why (after answering)                 | An elephant is big, not small.                                                       |
+| Mix-up if true: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
 
 ## ENGFAL-G1-T4-02-41
 
@@ -2995,6 +3765,20 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | your is the same word: y-o-u-r. |
 
+### ENGFAL-G1-T4-02-41-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: special                                                                                   |
+| Option a ✔                  | special                                                                                                   |
+| Option b                    | speak                                                                                                     |
+| Option c                    | spell                                                                                                     |
+| Answer                      | special                                                                                                   |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | special is the same word: s-p-e-c-i-a-l.                                                                  |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+
 ## ENGFAL-G1-T4-02-42
 
 ### ENGFAL-G1-T4-02-42-Q1: Word bank
@@ -3022,6 +3806,22 @@ The gap is shown as `___`.
 | Answer                | Friday                                |
 | Hint                  | Look at every letter.                 |
 | Why (after answering) | Friday is the same word: F-r-i-d-a-y. |
+
+### ENGFAL-G1-T4-02-42-Q3: Word bank
+
+|                                | English                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                       | ___ hat is red.                                                                                                |
+| Option a ✔                     | Her                                                                                                            |
+| Option b                       | Bakes                                                                                                          |
+| Option c                       | Friday                                                                                                         |
+| Answer                         | Her                                                                                                            |
+| Hint                           | Read the sentence with each word.                                                                              |
+| Why (after answering)          | Her hat is red.                                                                                                |
+| Mix-up if b: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+| Mix-up if c: WORD_DOES_NOT_FIT | Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T4-02-43
 
@@ -3051,6 +3851,19 @@ The gap is shown as `___`.
 | Hint                  | Look at every letter.           |
 | Why (after answering) | sick is the same word: s-i-c-k. |
 
+### ENGFAL-G1-T4-02-43-Q3: True or false
+
+|                                        | English                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| Question                               | We get milk from cows.                                                               |
+| Picture                                | 🥛 milk                                                                              |
+| Answer                                 | True                                                                                 |
+| Hint                                   | Look at the picture. Read the words.                                                 |
+| Why (after answering)                  | Cows give us milk.                                                                   |
+| Mix-up if false: PICTURE_WORD_MISMATCH | Does not yet link the word to its picture, or answered without checking the picture. |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T4-02-44
 
 ### ENGFAL-G1-T4-02-44-Q1: Word bank
@@ -3078,6 +3891,20 @@ The gap is shown as `___`.
 | Answer                | learn                              |
 | Hint                  | Look at every letter.              |
 | Why (after answering) | learn is the same word: l-e-a-r-n. |
+
+### ENGFAL-G1-T4-02-44-Q3: Choose one
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Find this word: just                                                                                      |
+| Option a ✔                  | just                                                                                                      |
+| Option b                    | jump                                                                                                      |
+| Option c                    | must                                                                                                      |
+| Answer                      | just                                                                                                      |
+| Hint                        | Look at every letter.                                                                                     |
+| Why (after answering)       | just is the same word: j-u-s-t.                                                                           |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
 
 ## ENGFAL-G1-T4-03-01
 
@@ -3107,6 +3934,17 @@ The gap is shown as `___`.
 | Hint                  | Read the last two sentences.       |
 | Why (after answering) | She looks in her bag. There it is! |
 
+### ENGFAL-G1-T4-03-01-Q3: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | paint                                                                                            |
+| Question                      | Thandi finds her brush.                                                                          |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | She looks in her bag. There it is! She finds it.                                                 |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
 ## ENGFAL-G1-T4-03-02
 
 ### ENGFAL-G1-T4-03-02-Q1: Choose one
@@ -3134,6 +3972,17 @@ The gap is shown as `___`.
 | Answer                | two                              |
 | Hint                  | Read the first sentence.         |
 | Why (after answering) | Two boys sit under a mango tree. |
+
+### ENGFAL-G1-T4-03-02-Q3: True or false
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                      | mango                                                                                            |
+| Question                     | The boys end up sad.                                                                             |
+| Answer                       | False                                                                                            |
+| Hint                         | Read the story again.                                                                            |
+| Why (after answering)        | Gogo cuts the mango in half. Now they are both happy.                                            |
+| Mix-up if true: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T4-03-03
 
@@ -3163,6 +4012,17 @@ The gap is shown as `___`.
 | Hint                  | Read the last sentence.  |
 | Why (after answering) | Tom has grown so much!   |
 
+### ENGFAL-G1-T4-03-03-Q3: True or false
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                      | jersey                                                                                           |
+| Question                     | It is a hot day.                                                                                 |
+| Answer                       | False                                                                                            |
+| Hint                         | Read the story again.                                                                            |
+| Why (after answering)        | It is winter, so it is cold. Tom needs a jersey.                                                 |
+| Mix-up if true: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
 ## ENGFAL-G1-T4-03-04
 
 ### ENGFAL-G1-T4-03-04-Q1: Choose one
@@ -3190,6 +4050,17 @@ The gap is shown as `___`.
 | Answer                | the neighbours                               |
 | Hint                  | Read the last sentence.                      |
 | Why (after answering) | They share the biscuits with the neighbours. |
+
+### ENGFAL-G1-T4-03-04-Q3: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | biscuits                                                                                         |
+| Question                      | Aisha bakes with her mother.                                                                     |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | The story says: Aisha and her mother bake biscuits.                                              |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T4-03-05
 
@@ -3219,6 +4090,23 @@ The gap is shown as `___`.
 | Hint                  | Read the second sentence. |
 | Why (after answering) | The sun comes out.        |
 
+### ENGFAL-G1-T4-03-05-Q3: Word bank
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                   | rainbow                                                                                          |
+| Question                  | The rainbow has many ___.                                                                        |
+| Option a ✔                | colours                                                                                          |
+| Option b                  | clouds                                                                                           |
+| Option c                  | suns                                                                                             |
+| Answer                    | colours                                                                                          |
+| Hint                      | Read the story again.                                                                            |
+| Why (after answering)     | The story says: It has many colours.                                                             |
+| Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+| Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G1-T4-03-06
 
 ### ENGFAL-G1-T4-03-06-Q1: Choose one
@@ -3233,6 +4121,32 @@ The gap is shown as `___`.
 | Answer                | Nobody, she finds it.                     |
 | Hint                  | Read the story again.                     |
 | Why (after answering) | Thandi looks and finds the brush herself. |
+
+### ENGFAL-G1-T4-03-06-Q2: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | paint                                                                                            |
+| Question                      | Thandi looks in her bag.                                                                         |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | The story says: She looks in her bag.                                                            |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+### ENGFAL-G1-T4-03-06-Q3: Choose one
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                   | paint                                                                                            |
+| Question                  | Where does Thandi look first?                                                                    |
+| Option a ✔                | under the bed                                                                                    |
+| Option b                  | in her bag                                                                                       |
+| Option c                  | in the kitchen                                                                                   |
+| Answer                    | under the bed                                                                                    |
+| Hint                      | Read the story again.                                                                            |
+| Why (after answering)     | First she looks under the bed. Then she looks in her bag.                                        |
+| Mix-up if b: STORY_ORDER  | Picks something that is in the story, but at the wrong time.                                     |
+| Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T4-03-07
 
@@ -3249,6 +4163,32 @@ The gap is shown as `___`.
 | Hint                  | What happens at the end?                             |
 | Why (after answering) | Gogo cuts the mango in half and they are both happy. |
 
+### ENGFAL-G1-T4-03-07-Q2: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | mango                                                                                            |
+| Question                      | The boys sit under a tree.                                                                       |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | The story says: Two boys sit under a mango tree.                                                 |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+### ENGFAL-G1-T4-03-07-Q3: Choose one
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                   | mango                                                                                            |
+| Question                  | Why is Gogo's plan good?                                                                         |
+| Option a ✔                | Both boys get some.                                                                              |
+| Option b                  | Gogo gets the mango.                                                                             |
+| Option c                  | The mango is big.                                                                                |
+| Answer                    | Both boys get some.                                                                              |
+| Hint                      | Read the story again.                                                                            |
+| Why (after answering)     | Each boy gets half, so it is fair and both are happy.                                            |
+| Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+| Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
 ## ENGFAL-G1-T4-03-08
 
 ### ENGFAL-G1-T4-03-08-Q1: Choose one
@@ -3264,6 +4204,32 @@ The gap is shown as `___`.
 | Hint                  | Oh no! It is too small.                |
 | Why (after answering) | Tom did not know he had grown so much. |
 
+### ENGFAL-G1-T4-03-08-Q2: Choose one
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | jersey                                                                                           |
+| Question                      | Why does Tom need a jersey?                                                                      |
+| Option a ✔                    | It is cold.                                                                                      |
+| Option b                      | It is hot.                                                                                       |
+| Option c                      | It is new.                                                                                       |
+| Answer                        | It is cold.                                                                                      |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | It is winter. Winter is cold.                                                                    |
+| Mix-up if b: OPPOSITE_MEANING | Picks the opposite word (for example quickly for slowly), so may mix up a pair of words.         |
+| Mix-up if c: NOT_IN_STORY     | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+### ENGFAL-G1-T4-03-08-Q3: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | jersey                                                                                           |
+| Question                      | Tom is bigger now.                                                                               |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | Tom has grown, so his old jersey is too small.                                                   |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
 ## ENGFAL-G1-T4-03-09
 
 ### ENGFAL-G1-T4-03-09-Q1: Choose one
@@ -3278,6 +4244,32 @@ The gap is shown as `___`.
 | Answer                | It smells sweet.          |
 | Hint                  | Read the third sentence.  |
 | Why (after answering) | The kitchen smells sweet. |
+
+### ENGFAL-G1-T4-03-09-Q2: True or false
+
+|                               | English                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                       | biscuits                                                                                         |
+| Question                      | Aisha and her mother are kind.                                                                   |
+| Answer                        | True                                                                                             |
+| Hint                          | Read the story again.                                                                            |
+| Why (after answering)         | They share the biscuits with the neighbours. That is kind.                                       |
+| Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+
+### ENGFAL-G1-T4-03-09-Q3: Choose one
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                   | biscuits                                                                                         |
+| Question                  | Where are Aisha and her mother?                                                                  |
+| Option a ✔                | in the kitchen                                                                                   |
+| Option b                  | at school                                                                                        |
+| Option c                  | in the park                                                                                      |
+| Answer                    | in the kitchen                                                                                   |
+| Hint                      | Read the story again.                                                                            |
+| Why (after answering)     | The kitchen smells sweet, so they bake in the kitchen.                                           |
+| Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
+| Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T4-04-01
 
@@ -3310,6 +4302,20 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGFAL-G1-T4-04-01-Q3: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Question                 | Which word starts with j?                                                    |
+| Option a ✔               | jam                                                                          |
+| Option b                 | gap                                                                          |
+| Option c                 | yam                                                                          |
+| Answer                   | jam                                                                          |
+| Hint                     | Say each word. Listen to the first sound.                                    |
+| Why (after answering)    | jam starts with j.                                                           |
+| Mix-up if b: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
+| Mix-up if c: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
+
 ## ENGFAL-G1-T4-04-02
 
 ### ENGFAL-G1-T4-04-02-Q1: Choose one
@@ -3340,6 +4346,20 @@ The child sees the pictures without their words.
 | Why (after answering) | Volcano starts with v.                                       |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T4-04-02-Q3: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Question                 | Which word starts with v?                                                    |
+| Option a ✔               | van                                                                          |
+| Option b                 | fan                                                                          |
+| Option c                 | wet                                                                          |
+| Answer                   | van                                                                          |
+| Hint                     | Say each word. Listen to the first sound.                                    |
+| Why (after answering)    | van starts with v.                                                           |
+| Mix-up if b: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
+| Mix-up if c: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
 
 ## ENGFAL-G1-T4-04-03
 
@@ -3372,6 +4392,20 @@ The child sees the pictures without their words.
 | Why (after answering) | Watch starts with w.                                     |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T4-04-03-Q3: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Question                 | Which word starts with w?                                                    |
+| Option a ✔               | wet                                                                          |
+| Option b                 | vet                                                                          |
+| Option c                 | yet                                                                          |
+| Answer                   | wet                                                                          |
+| Hint                     | Say each word. Listen to the first sound.                                    |
+| Why (after answering)    | wet starts with w.                                                           |
+| Mix-up if b: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
+| Mix-up if c: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
 
 ## ENGFAL-G1-T4-04-04
 
@@ -3451,6 +4485,16 @@ The child sees the pictures without their words.
 | Hint                  | Look at the first letter. |
 | Why (after answering) | yes starts with y.        |
 
+### ENGFAL-G1-T4-04-05-Q3: True or false
+
+|                              | English                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Question                     | Yum starts with y.                                                           |
+| Answer                       | True                                                                         |
+| Hint                         | Say each word. Listen to the first sound.                                    |
+| Why (after answering)        | y-u-m. Yum starts with y.                                                    |
+| Mix-up if false: WRONG_SOUND | Picks a word with a different sound, so may not yet hear or know this sound. |
+
 ## ENGFAL-G1-T4-04-06
 
 ### ENGFAL-G1-T4-04-06-Q1: Choose one
@@ -3476,6 +4520,22 @@ The child sees the pictures without their words.
 | Answer                | cry                                    |
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | fly and cry both end with -y.          |
+
+### ENGFAL-G1-T4-04-06-Q3: Word bank
+
+|                             | English                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                    | Birds ___ in the sky.                                                                                     |
+| Option a ✔                  | fly                                                                                                       |
+| Option b                    | fry                                                                                                       |
+| Option c                    | dry                                                                                                       |
+| Answer                      | fly                                                                                                       |
+| Hint                        | Read the sentence with each word.                                                                         |
+| Why (after answering)       | Birds fly in the sky.                                                                                     |
+| Mix-up if b: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+| Mix-up if c: LOOKALIKE_WORD | Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter. |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G1-T4-04-07
 
@@ -3504,6 +4564,22 @@ The gap is shown as `___`.
 | Answer                | pens                                              |
 | Hint                  | More than one: add s, or es after x, sh, ch or s. |
 | Why (after answering) | One pen, two pens.                                |
+
+The gap is shown as `___`.
+
+### ENGFAL-G1-T4-04-07-Q3: Word bank
+
+|                             | English                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Question                    | One brush, two ___.                                                          |
+| Option a ✔                  | brushes                                                                      |
+| Option b                    | brushs                                                                       |
+| Option c                    | brush                                                                        |
+| Answer                      | brushes                                                                      |
+| Hint                        | More than one. Say it.                                                       |
+| Why (after answering)       | brush ends in sh, so add -es: brushes.                                       |
+| Mix-up if b: PLURAL_ENDING  | Adds -s where -es is needed, so may not yet hear the extra sound at the end. |
+| Mix-up if c: PLURAL_MISSING | Leaves the word as one thing, so may not yet show more than one.             |
 
 The gap is shown as `___`.
 
@@ -3537,6 +4613,23 @@ The child sees the pictures without their words.
 
 The gap is shown as `___`.
 
+### ENGFAL-G1-T4-04-08-Q3: Choose one
+
+|                            | English                                                    |
+| -------------------------- | ---------------------------------------------------------- |
+| Question                   | Which letter does it start with?                           |
+| Picture                    | 🐧 penguin                                                 |
+| Option a ✔                 | p                                                          |
+| Option b                   | b                                                          |
+| Option c                   | d                                                          |
+| Answer                     | p                                                          |
+| Hint                       | Say each word. Listen to the first sound.                  |
+| Why (after answering)      | penguin starts with p.                                     |
+| Mix-up if b: LETTER_TURNED | Mixes up letters that look alike when turned (b, d and p). |
+| Mix-up if c: LETTER_TURNED | Mixes up letters that look alike when turned (b, d and p). |
+
+The child sees the pictures without their words.
+
 ## ENGFAL-G1-T4-04-09
 
 ### ENGFAL-G1-T4-04-09-Q1: Choose one
@@ -3564,6 +4657,21 @@ The gap is shown as `___`.
 | Answer                | spoon                                                             |
 | Hint                  | Say moon. Then say each word. Which one ends with the same sound? |
 | Why (after answering) | Moon and spoon rhyme: they end with the same sound.               |
+
+### ENGFAL-G1-T4-04-09-Q3: Choose one
+
+|                                   | English                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| Question                          | Which one rhymes with bear?                                              |
+| Picture                           | 🐻 bear                                                                  |
+| Option a ✔                        | 🍐 pear                                                                  |
+| Option b                          | 🐝 bee                                                                   |
+| Option c                          | ⚽ ball                                                                  |
+| Answer                            | pear                                                                     |
+| Hint                              | Rhyming words sound the same at the end.                                 |
+| Why (after answering)             | Bear and pear sound the same at the end.                                 |
+| Mix-up if b: SAME_START_NOT_RHYME | Picks a word that starts the same, not one that ends the same (a rhyme). |
+| Mix-up if c: SAME_START_NOT_RHYME | Picks a word that starts the same, not one that ends the same (a rhyme). |
 
 ## ENGFAL-G1-T4-04-10
 
@@ -3598,6 +4706,20 @@ The child sees the pictures without their words.
 | Why (after answering) | Hat: h-a-t.                                          |
 
 The child sees the pictures without their words.
+
+### ENGFAL-G1-T4-04-10-Q3: Choose one
+
+|                                   | English                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| Question                          | Which word rhymes with fan?                                              |
+| Option a ✔                        | pan                                                                      |
+| Option b                          | fun                                                                      |
+| Option c                          | fat                                                                      |
+| Answer                            | pan                                                                      |
+| Hint                              | Rhyming words sound the same at the end.                                 |
+| Why (after answering)             | fan and pan end with -an.                                                |
+| Mix-up if b: SAME_START_NOT_RHYME | Picks a word that starts the same, not one that ends the same (a rhyme). |
+| Mix-up if c: SAME_START_NOT_RHYME | Picks a word that starts the same, not one that ends the same (a rhyme). |
 
 ## Classroom only (no questions)
 

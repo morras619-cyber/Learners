@@ -4,6 +4,47 @@
   "grade": 1,
   "language": "en",
   "note": "Stage 36b: English First Additional Language Grade 1, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its sounds, sight words and theme words), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories were written for this app. Greetings, songs, rhymes, the question of the day, shared reading of the teacher's book and writing frames are classroom only. Draft, not teacher-reviewed.",
+  "mixUps": {
+    "LETTER_TURNED": {
+      "en": "Mixes up letters that look alike when turned (b, d and p)."
+    },
+    "LOOKALIKE_WORD": {
+      "en": "Picks a word that looks almost the same (one or two letters differ), so may not yet look at every letter."
+    },
+    "NOT_IN_STORY": {
+      "en": "Picks an answer the story does not say, so may be guessing or not yet reading the story closely."
+    },
+    "OPPOSITE_MEANING": {
+      "en": "Picks the opposite word (for example quickly for slowly), so may mix up a pair of words."
+    },
+    "PICTURE_WORD_MISMATCH": {
+      "en": "Does not yet link the word to its picture, or answered without checking the picture."
+    },
+    "PLURAL_ENDING": {
+      "en": "Adds -s where -es is needed, so may not yet hear the extra sound at the end."
+    },
+    "PLURAL_MISSING": {
+      "en": "Leaves the word as one thing, so may not yet show more than one."
+    },
+    "RHYME_NOT_HEARD": {
+      "en": "Does not yet hear that two words sound the same at the end."
+    },
+    "SAME_START_NOT_RHYME": {
+      "en": "Picks a word that starts the same, not one that ends the same (a rhyme)."
+    },
+    "SOUND_WRONG_PLACE": {
+      "en": "Hears the sound, but at the end of the word instead of at the start."
+    },
+    "STORY_ORDER": {
+      "en": "Picks something that is in the story, but at the wrong time."
+    },
+    "WORD_DOES_NOT_FIT": {
+      "en": "Picks a word that does not make sense in the sentence, so may be reading word by word without the meaning yet."
+    },
+    "WRONG_SOUND": {
+      "en": "Picks a word with a different sound, so may not yet hear or know this sound."
+    }
+  },
   "passages": {
     "hello": {
       "en": {
@@ -104,6 +145,26 @@
         "c": "scared"
       },
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-21-Q3",
+      "objective": "ENGFAL-G1-T1-02-21",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ happy.",
+        "options": {
+          "a": "feel",
+          "b": "sad",
+          "c": "happy"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "I feel happy. Only feel makes sense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-02-23-Q1",
@@ -414,6 +475,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T1-02-28-Q3",
+      "objective": "ENGFAL-G1-T1-02-28",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I splash in the water. Now I am ___.",
+        "options": {
+          "a": "wet",
+          "b": "dry",
+          "c": "spring"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Splashing in water makes you wet."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OPPOSITE_MEANING",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-29-Q1",
       "objective": "ENGFAL-G1-T1-02-29",
       "format": "choose_one",
@@ -524,6 +605,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T1-02-30-Q3",
+      "objective": "ENGFAL-G1-T1-02-30",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A snail moves ___.",
+        "options": {
+          "a": "slowly",
+          "b": "quickly",
+          "c": "clap"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "A snail is slow. It moves slowly."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OPPOSITE_MEANING",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-31-Q1",
       "objective": "ENGFAL-G1-T1-02-31",
       "format": "choose_one",
@@ -554,6 +655,26 @@
         "why": "play is the same word: p-l-a-y."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-31-Q3",
+      "objective": "ENGFAL-G1-T1-02-31",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I like to ___ ball.",
+        "options": {
+          "a": "play",
+          "b": "like",
+          "c": "to"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "I like to play ball."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-02-32-Q1",
@@ -588,6 +709,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T1-02-32-Q3",
+      "objective": "ENGFAL-G1-T1-02-32",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We are ___ school.",
+        "options": {
+          "a": "at",
+          "b": "all",
+          "c": "day"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "We are at school."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-33-Q1",
       "objective": "ENGFAL-G1-T1-02-33",
       "format": "choose_one",
@@ -618,6 +759,26 @@
         "why": "and is the same word: a-n-d."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-33-Q3",
+      "objective": "ENGFAL-G1-T1-02-33",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Mom ___ Dad are at home.",
+        "options": {
+          "a": "and",
+          "b": "my",
+          "c": "Mom"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Mom and Dad are at home. And joins two names."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-02-34-Q1",
@@ -652,6 +813,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T1-02-34-Q3",
+      "objective": "ENGFAL-G1-T1-02-34",
+      "format": "true_false",
+      "en": {
+        "prompt": "The elephant is big.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "An elephant is a big animal."
+      },
+      "answer": "true",
+      "picture": "elephant",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-35-Q1",
       "objective": "ENGFAL-G1-T1-02-35",
       "format": "choose_one",
@@ -682,6 +859,26 @@
         "why": "sun is the same word: s-u-n."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-35-Q3",
+      "objective": "ENGFAL-G1-T1-02-35",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We play in the ___.",
+        "options": {
+          "a": "sun",
+          "b": "we",
+          "c": "in"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "We play in the sun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-02-36-Q1",
@@ -716,6 +913,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T1-02-36-Q3",
+      "objective": "ENGFAL-G1-T1-02-36",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The sun is ___.",
+        "options": {
+          "a": "hot",
+          "b": "run",
+          "c": "you"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "The sun is hot."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-37-Q1",
       "objective": "ENGFAL-G1-T1-02-37",
       "format": "choose_one",
@@ -748,6 +965,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T1-02-37-Q3",
+      "objective": "ENGFAL-G1-T1-02-37",
+      "format": "true_false",
+      "en": {
+        "prompt": "He is sad.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a sad face. He is sad."
+      },
+      "answer": "true",
+      "picture": "sad",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-02-38-Q1",
       "objective": "ENGFAL-G1-T1-02-38",
       "format": "choose_one",
@@ -778,6 +1011,26 @@
         "why": "she is the same word: s-h-e."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T1-02-38-Q3",
+      "objective": "ENGFAL-G1-T1-02-38",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ is happy.",
+        "options": {
+          "a": "She",
+          "b": "So",
+          "c": "Is"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "She is happy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-03-01-Q1",
@@ -814,6 +1067,21 @@
       "passage": "hello"
     },
     {
+      "id": "ENGFAL-G1-T1-03-01-Q3",
+      "objective": "ENGFAL-G1-T1-03-01",
+      "format": "true_false",
+      "passage": "hello",
+      "en": {
+        "prompt": "Lebo and Sam are sad.",
+        "hint": "Read the story again.",
+        "why": "The story says: They are happy."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-03-02-Q1",
       "objective": "ENGFAL-G1-T1-03-02",
       "format": "choose_one",
@@ -846,6 +1114,21 @@
       },
       "answer": "a",
       "passage": "cake"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-02-Q3",
+      "objective": "ENGFAL-G1-T1-03-02",
+      "format": "true_false",
+      "passage": "cake",
+      "en": {
+        "prompt": "Zola's friends sing.",
+        "hint": "Read the story again.",
+        "why": "The story says: They sing."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-03-09-Q1",
@@ -882,6 +1165,27 @@
       "passage": "kite"
     },
     {
+      "id": "ENGFAL-G1-T1-03-09-Q3",
+      "objective": "ENGFAL-G1-T1-03-09",
+      "format": "word_bank",
+      "passage": "kite",
+      "en": {
+        "prompt": "The kite gets stuck in a ___.",
+        "options": {
+          "a": "tree",
+          "b": "house",
+          "c": "bag"
+        },
+        "hint": "Read the story again.",
+        "why": "The story says: It gets stuck in a tree."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_STORY",
+        "c": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T1-03-10-Q1",
       "objective": "ENGFAL-G1-T1-03-10",
       "format": "choose_one",
@@ -914,6 +1218,21 @@
       },
       "answer": "a",
       "passage": "rain"
+    },
+    {
+      "id": "ENGFAL-G1-T1-03-10-Q3",
+      "objective": "ENGFAL-G1-T1-03-10",
+      "format": "true_false",
+      "passage": "rain",
+      "en": {
+        "prompt": "The sun is out.",
+        "hint": "Read the story again.",
+        "why": "Dark clouds come and rain falls, so the sun is not out."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T1-04-06-Q1",
@@ -1206,6 +1525,20 @@
       }
     },
     {
+      "id": "ENGFAL-G1-T1-04-10-Q3",
+      "objective": "ENGFAL-G1-T1-04-10",
+      "format": "true_false",
+      "en": {
+        "prompt": "Goat and boat rhyme.",
+        "hint": "Say both words. Do the ends sound the same?",
+        "why": "Goat and boat sound the same at the end: -oat."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "RHYME_NOT_HEARD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-33-Q1",
       "objective": "ENGFAL-G1-T2-02-33",
       "format": "choose_one",
@@ -1250,6 +1583,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T2-02-33-Q3",
+      "objective": "ENGFAL-G1-T2-02-33",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We bake ___ with flour.",
+        "options": {
+          "a": "bread",
+          "b": "rain",
+          "c": "soil"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "We bake bread with flour."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-34-Q1",
       "objective": "ENGFAL-G1-T2-02-34",
       "format": "choose_one",
@@ -1292,6 +1645,22 @@
         "c": "apple"
       },
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-34-Q3",
+      "objective": "ENGFAL-G1-T2-02-34",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a tomato.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "This is a carrot, not a tomato."
+      },
+      "answer": "false",
+      "picture": "carrot",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-02-35-Q1",
@@ -1470,6 +1839,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T2-02-38-Q3",
+      "objective": "ENGFAL-G1-T2-02-38",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ the ball to you.",
+        "options": {
+          "a": "throw",
+          "b": "tower",
+          "c": "tins"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "I throw the ball to you."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-39-Q1",
       "objective": "ENGFAL-G1-T2-02-39",
       "format": "choose_one",
@@ -1580,6 +1969,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T2-02-40-Q3",
+      "objective": "ENGFAL-G1-T2-02-40",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The bird sits in its ___.",
+        "options": {
+          "a": "nest",
+          "b": "tail",
+          "c": "squeak"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "A bird sits in its nest."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-41-Q1",
       "objective": "ENGFAL-G1-T2-02-41",
       "format": "word_bank",
@@ -1610,6 +2019,26 @@
         "why": "very is the same word: v-e-r-y."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-41-Q3",
+      "objective": "ENGFAL-G1-T2-02-41",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sam is a ___ good friend.",
+        "options": {
+          "a": "very",
+          "b": "my",
+          "c": "friend"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Sam is a very good friend."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-02-42-Q1",
@@ -1644,6 +2073,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T2-02-42-Q3",
+      "objective": "ENGFAL-G1-T2-02-42",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: they",
+        "options": {
+          "a": "they",
+          "b": "then",
+          "c": "them"
+        },
+        "hint": "Look at every letter.",
+        "why": "they is the same word: t-h-e-y."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-43-Q1",
       "objective": "ENGFAL-G1-T2-02-43",
       "format": "word_bank",
@@ -1674,6 +2123,26 @@
         "why": "there is the same word: t-h-e-r-e."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-43-Q3",
+      "objective": "ENGFAL-G1-T2-02-43",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The little ___ lays eggs.",
+        "options": {
+          "a": "hen",
+          "b": "red",
+          "c": "there"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "A hen lays eggs."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-02-44-Q1",
@@ -1708,6 +2177,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T2-02-44-Q3",
+      "objective": "ENGFAL-G1-T2-02-44",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ see the cat. It hid.",
+        "options": {
+          "a": "didn't",
+          "b": "saw",
+          "c": "that"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "The cat hid, so I didn't see it."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-45-Q1",
       "objective": "ENGFAL-G1-T2-02-45",
       "format": "word_bank",
@@ -1738,6 +2227,22 @@
         "why": "pretty is the same word: p-r-e-t-t-y."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-45-Q3",
+      "objective": "ENGFAL-G1-T2-02-45",
+      "format": "true_false",
+      "en": {
+        "prompt": "I see a bird.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a bird."
+      },
+      "answer": "true",
+      "picture": "bird",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-02-46-Q1",
@@ -1772,6 +2277,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T2-02-46-Q3",
+      "objective": "ENGFAL-G1-T2-02-46",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a pig.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "This is a cow, not a pig."
+      },
+      "answer": "false",
+      "picture": "cow",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-47-Q1",
       "objective": "ENGFAL-G1-T2-02-47",
       "format": "word_bank",
@@ -1802,6 +2323,26 @@
         "why": "want is the same word: w-a-n-t."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-47-Q3",
+      "objective": "ENGFAL-G1-T2-02-47",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Play with ___, please!",
+        "options": {
+          "a": "me",
+          "b": "do",
+          "c": "want"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Play with me, please!"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-02-48-Q1",
@@ -1836,6 +2377,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T2-02-48-Q3",
+      "objective": "ENGFAL-G1-T2-02-48",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ is in the box?",
+        "options": {
+          "a": "What",
+          "b": "Game",
+          "c": "Today"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "What is in the box? It asks a question."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-49-Q1",
       "objective": "ENGFAL-G1-T2-02-49",
       "format": "word_bank",
@@ -1868,6 +2429,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T2-02-49-Q3",
+      "objective": "ENGFAL-G1-T2-02-49",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I ___ it will rain.",
+        "options": {
+          "a": "think",
+          "b": "three",
+          "c": "pigs"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "I think it will rain."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T2-02-50-Q1",
       "objective": "ENGFAL-G1-T2-02-50",
       "format": "word_bank",
@@ -1898,6 +2479,26 @@
         "why": "about is the same word: a-b-o-u-t."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T2-02-50-Q3",
+      "objective": "ENGFAL-G1-T2-02-50",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: mice",
+        "options": {
+          "a": "mice",
+          "b": "nice",
+          "c": "rice"
+        },
+        "hint": "Look at every letter.",
+        "why": "mice is the same word: m-i-c-e."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-04-01-Q1",
@@ -1933,6 +2534,26 @@
       "answer": "pin",
       "picture": "pin",
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T2-04-01-Q3",
+      "objective": "ENGFAL-G1-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with p?",
+        "options": {
+          "a": "pit",
+          "b": "tip",
+          "c": "sit"
+        },
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "pit starts with p. tip ends with p."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOUND_WRONG_PLACE",
+        "c": "WRONG_SOUND"
+      }
     },
     {
       "id": "ENGFAL-G1-T2-04-02-Q1",
@@ -2490,6 +3111,42 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T3-02-34-Q2",
+      "objective": "ENGFAL-G1-T3-02-34",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The room is a mess. Let us ___ it.",
+        "options": {
+          "a": "clean",
+          "b": "box",
+          "c": "messy"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "A messy room needs cleaning. Let us clean it."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-34-Q3",
+      "objective": "ENGFAL-G1-T3-02-34",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a box.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "This is a bag, not a box."
+      },
+      "answer": "false",
+      "picture": "bag",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-35-Q1",
       "objective": "ENGFAL-G1-T3-02-35",
       "format": "choose_one",
@@ -2644,6 +3301,42 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T3-02-38-Q2",
+      "objective": "ENGFAL-G1-T3-02-38",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a phone.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "This is a book, not a phone."
+      },
+      "answer": "false",
+      "picture": "book",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-38-Q3",
+      "objective": "ENGFAL-G1-T3-02-38",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Shh! Be ___. Do not make a noise.",
+        "options": {
+          "a": "silent",
+          "b": "noise",
+          "c": "phone"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Silent means no noise at all."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-39-Q1",
       "objective": "ENGFAL-G1-T3-02-39",
       "format": "choose_one",
@@ -2664,6 +3357,42 @@
         "c": "bus"
       },
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-39-Q2",
+      "objective": "ENGFAL-G1-T3-02-39",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I am tired. I want to ___.",
+        "options": {
+          "a": "sleep",
+          "b": "helmet",
+          "c": "healthy"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "When you are tired, you want to sleep."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-39-Q3",
+      "objective": "ENGFAL-G1-T3-02-39",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a bicycle.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "A bike and a bicycle are the same thing."
+      },
+      "answer": "true",
+      "picture": "bike",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-02-41-Q1",
@@ -2698,6 +3427,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T3-02-41-Q3",
+      "objective": "ENGFAL-G1-T3-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: taxi",
+        "options": {
+          "a": "taxi",
+          "b": "tail",
+          "c": "tax"
+        },
+        "hint": "Look at every letter.",
+        "why": "taxi is the same word: t-a-x-i."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-42-Q1",
       "objective": "ENGFAL-G1-T3-02-42",
       "format": "word_bank",
@@ -2728,6 +3477,26 @@
         "why": "sister is the same word: s-i-s-t-e-r."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-42-Q3",
+      "objective": "ENGFAL-G1-T3-02-42",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: shop",
+        "options": {
+          "a": "shop",
+          "b": "ship",
+          "c": "stop"
+        },
+        "hint": "Look at every letter.",
+        "why": "shop is the same word: s-h-o-p."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-02-43-Q1",
@@ -2762,6 +3531,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T3-02-43-Q3",
+      "objective": "ENGFAL-G1-T3-02-43",
+      "format": "true_false",
+      "en": {
+        "prompt": "Here is a dog.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a dog."
+      },
+      "answer": "true",
+      "picture": "dog",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-44-Q1",
       "objective": "ENGFAL-G1-T3-02-44",
       "format": "word_bank",
@@ -2792,6 +3577,26 @@
         "why": "pull is the same word: p-u-l-l."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-44-Q3",
+      "objective": "ENGFAL-G1-T3-02-44",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: work",
+        "options": {
+          "a": "work",
+          "b": "word",
+          "c": "fork"
+        },
+        "hint": "Look at every letter.",
+        "why": "work is the same word: w-o-r-k."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-02-45-Q1",
@@ -2826,6 +3631,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T3-02-45-Q3",
+      "objective": "ENGFAL-G1-T3-02-45",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a boot.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a boot."
+      },
+      "answer": "true",
+      "picture": "boot",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-46-Q1",
       "objective": "ENGFAL-G1-T3-02-46",
       "format": "word_bank",
@@ -2856,6 +3677,26 @@
         "why": "shirts is the same word: s-h-i-r-t-s."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-46-Q3",
+      "objective": "ENGFAL-G1-T3-02-46",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I want to ___ bread at the shop.",
+        "options": {
+          "a": "buy",
+          "b": "two",
+          "c": "what"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "We buy bread at the shop."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-02-47-Q1",
@@ -2890,6 +3731,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T3-02-47-Q3",
+      "objective": "ENGFAL-G1-T3-02-47",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a book.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a book."
+      },
+      "answer": "true",
+      "picture": "book",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-48-Q1",
       "objective": "ENGFAL-G1-T3-02-48",
       "format": "word_bank",
@@ -2920,6 +3777,26 @@
         "why": "books is the same word: b-o-o-k-s."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-48-Q3",
+      "objective": "ENGFAL-G1-T3-02-48",
+      "format": "word_bank",
+      "en": {
+        "prompt": "This book is ___ you.",
+        "options": {
+          "a": "for",
+          "b": "read",
+          "c": "wants"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "This book is for you."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-02-49-Q1",
@@ -2954,6 +3831,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T3-02-49-Q3",
+      "objective": "ENGFAL-G1-T3-02-49",
+      "format": "true_false",
+      "en": {
+        "prompt": "This is a helmet.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "This is a bike, not a helmet."
+      },
+      "answer": "false",
+      "picture": "bike",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T3-02-50-Q1",
       "objective": "ENGFAL-G1-T3-02-50",
       "format": "word_bank",
@@ -2984,6 +3877,26 @@
         "why": "father is the same word: f-a-t-h-e-r."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T3-02-50-Q3",
+      "objective": "ENGFAL-G1-T3-02-50",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: tell",
+        "options": {
+          "a": "tell",
+          "b": "tall",
+          "c": "bell"
+        },
+        "hint": "Look at every letter.",
+        "why": "tell is the same word: t-e-l-l."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
     },
     {
       "id": "ENGFAL-G1-T3-04-01-Q1",
@@ -3587,6 +4500,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T4-02-29-Q3",
+      "objective": "ENGFAL-G1-T4-02-29",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We sit in the ___ of the tree.",
+        "options": {
+          "a": "shade",
+          "b": "mango",
+          "c": "half"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "We sit in the shade, out of the sun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-02-33-Q1",
       "objective": "ENGFAL-G1-T4-02-33",
       "format": "choose_one",
@@ -3629,6 +4562,26 @@
         "c": "crown"
       },
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-33-Q3",
+      "objective": "ENGFAL-G1-T4-02-33",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I did not eat. I am ___.",
+        "options": {
+          "a": "hungry",
+          "b": "ring",
+          "c": "biscuit"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "If you did not eat, you are hungry."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-02-35-Q1",
@@ -3729,6 +4682,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-02-37-Q3",
+      "objective": "ENGFAL-G1-T4-02-37",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: can't",
+        "options": {
+          "a": "can't",
+          "b": "can",
+          "c": "cat"
+        },
+        "hint": "Look at every letter.",
+        "why": "can't is the same word: c-a-n-'-t."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-02-38-Q1",
       "objective": "ENGFAL-G1-T4-02-38",
       "format": "word_bank",
@@ -3759,6 +4732,22 @@
         "why": "that is the same word: t-h-a-t."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-38-Q3",
+      "objective": "ENGFAL-G1-T4-02-38",
+      "format": "true_false",
+      "en": {
+        "prompt": "That is a tree.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "The picture shows a tree."
+      },
+      "answer": "true",
+      "picture": "tree",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-02-39-Q1",
@@ -3793,6 +4782,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-02-39-Q3",
+      "objective": "ENGFAL-G1-T4-02-39",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Plants ___ in the sun.",
+        "options": {
+          "a": "grow",
+          "b": "every",
+          "c": "very"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Plants grow in the sun."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-02-40-Q1",
       "objective": "ENGFAL-G1-T4-02-40",
       "format": "word_bank",
@@ -3823,6 +4832,22 @@
         "why": "does is the same word: d-o-e-s."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-40-Q3",
+      "objective": "ENGFAL-G1-T4-02-40",
+      "format": "true_false",
+      "en": {
+        "prompt": "An elephant is small.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "An elephant is big, not small."
+      },
+      "answer": "false",
+      "picture": "elephant",
+      "showWords": false,
+      "mixUps": {
+        "true": "PICTURE_WORD_MISMATCH"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-02-41-Q1",
@@ -3857,6 +4882,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-02-41-Q3",
+      "objective": "ENGFAL-G1-T4-02-41",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: special",
+        "options": {
+          "a": "special",
+          "b": "speak",
+          "c": "spell"
+        },
+        "hint": "Look at every letter.",
+        "why": "special is the same word: s-p-e-c-i-a-l."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-02-42-Q1",
       "objective": "ENGFAL-G1-T4-02-42",
       "format": "word_bank",
@@ -3887,6 +4932,26 @@
         "why": "Friday is the same word: F-r-i-d-a-y."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-42-Q3",
+      "objective": "ENGFAL-G1-T4-02-42",
+      "format": "word_bank",
+      "en": {
+        "prompt": "___ hat is red.",
+        "options": {
+          "a": "Her",
+          "b": "Bakes",
+          "c": "Friday"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Her hat is red."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_DOES_NOT_FIT",
+        "c": "WORD_DOES_NOT_FIT"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-02-43-Q1",
@@ -3921,6 +4986,22 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-02-43-Q3",
+      "objective": "ENGFAL-G1-T4-02-43",
+      "format": "true_false",
+      "en": {
+        "prompt": "We get milk from cows.",
+        "hint": "Look at the picture. Read the words.",
+        "why": "Cows give us milk."
+      },
+      "answer": "true",
+      "picture": "milk",
+      "showWords": false,
+      "mixUps": {
+        "false": "PICTURE_WORD_MISMATCH"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-02-44-Q1",
       "objective": "ENGFAL-G1-T4-02-44",
       "format": "word_bank",
@@ -3951,6 +5032,26 @@
         "why": "learn is the same word: l-e-a-r-n."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-02-44-Q3",
+      "objective": "ENGFAL-G1-T4-02-44",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Find this word: just",
+        "options": {
+          "a": "just",
+          "b": "jump",
+          "c": "must"
+        },
+        "hint": "Look at every letter.",
+        "why": "just is the same word: j-u-s-t."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-03-01-Q1",
@@ -3987,6 +5088,21 @@
       "passage": "paint"
     },
     {
+      "id": "ENGFAL-G1-T4-03-01-Q3",
+      "objective": "ENGFAL-G1-T4-03-01",
+      "format": "true_false",
+      "passage": "paint",
+      "en": {
+        "prompt": "Thandi finds her brush.",
+        "hint": "Read the story again.",
+        "why": "She looks in her bag. There it is! She finds it."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-03-02-Q1",
       "objective": "ENGFAL-G1-T4-03-02",
       "format": "choose_one",
@@ -4019,6 +5135,21 @@
       },
       "answer": "a",
       "passage": "mango"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-02-Q3",
+      "objective": "ENGFAL-G1-T4-03-02",
+      "format": "true_false",
+      "passage": "mango",
+      "en": {
+        "prompt": "The boys end up sad.",
+        "hint": "Read the story again.",
+        "why": "Gogo cuts the mango in half. Now they are both happy."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-03-03-Q1",
@@ -4055,6 +5186,21 @@
       "passage": "jersey"
     },
     {
+      "id": "ENGFAL-G1-T4-03-03-Q3",
+      "objective": "ENGFAL-G1-T4-03-03",
+      "format": "true_false",
+      "passage": "jersey",
+      "en": {
+        "prompt": "It is a hot day.",
+        "hint": "Read the story again.",
+        "why": "It is winter, so it is cold. Tom needs a jersey."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-03-04-Q1",
       "objective": "ENGFAL-G1-T4-03-04",
       "format": "choose_one",
@@ -4087,6 +5233,21 @@
       },
       "answer": "a",
       "passage": "biscuits"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-04-Q3",
+      "objective": "ENGFAL-G1-T4-03-04",
+      "format": "true_false",
+      "passage": "biscuits",
+      "en": {
+        "prompt": "Aisha bakes with her mother.",
+        "hint": "Read the story again.",
+        "why": "The story says: Aisha and her mother bake biscuits."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-03-05-Q1",
@@ -4123,6 +5284,27 @@
       "passage": "rainbow"
     },
     {
+      "id": "ENGFAL-G1-T4-03-05-Q3",
+      "objective": "ENGFAL-G1-T4-03-05",
+      "format": "word_bank",
+      "passage": "rainbow",
+      "en": {
+        "prompt": "The rainbow has many ___.",
+        "options": {
+          "a": "colours",
+          "b": "clouds",
+          "c": "suns"
+        },
+        "hint": "Read the story again.",
+        "why": "The story says: It has many colours."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_STORY",
+        "c": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-03-06-Q1",
       "objective": "ENGFAL-G1-T4-03-06",
       "format": "choose_one",
@@ -4138,6 +5320,42 @@
       },
       "answer": "a",
       "passage": "paint"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-06-Q2",
+      "objective": "ENGFAL-G1-T4-03-06",
+      "format": "true_false",
+      "passage": "paint",
+      "en": {
+        "prompt": "Thandi looks in her bag.",
+        "hint": "Read the story again.",
+        "why": "The story says: She looks in her bag."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-06-Q3",
+      "objective": "ENGFAL-G1-T4-03-06",
+      "format": "choose_one",
+      "passage": "paint",
+      "en": {
+        "prompt": "Where does Thandi look first?",
+        "options": {
+          "a": "under the bed",
+          "b": "in her bag",
+          "c": "in the kitchen"
+        },
+        "hint": "Read the story again.",
+        "why": "First she looks under the bed. Then she looks in her bag."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STORY_ORDER",
+        "c": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-03-07-Q1",
@@ -4157,6 +5375,42 @@
       "passage": "mango"
     },
     {
+      "id": "ENGFAL-G1-T4-03-07-Q2",
+      "objective": "ENGFAL-G1-T4-03-07",
+      "format": "true_false",
+      "passage": "mango",
+      "en": {
+        "prompt": "The boys sit under a tree.",
+        "hint": "Read the story again.",
+        "why": "The story says: Two boys sit under a mango tree."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-07-Q3",
+      "objective": "ENGFAL-G1-T4-03-07",
+      "format": "choose_one",
+      "passage": "mango",
+      "en": {
+        "prompt": "Why is Gogo's plan good?",
+        "options": {
+          "a": "Both boys get some.",
+          "b": "Gogo gets the mango.",
+          "c": "The mango is big."
+        },
+        "hint": "Read the story again.",
+        "why": "Each boy gets half, so it is fair and both are happy."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_STORY",
+        "c": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-03-08-Q1",
       "objective": "ENGFAL-G1-T4-03-08",
       "format": "choose_one",
@@ -4174,6 +5428,42 @@
       "passage": "jersey"
     },
     {
+      "id": "ENGFAL-G1-T4-03-08-Q2",
+      "objective": "ENGFAL-G1-T4-03-08",
+      "format": "choose_one",
+      "passage": "jersey",
+      "en": {
+        "prompt": "Why does Tom need a jersey?",
+        "options": {
+          "a": "It is cold.",
+          "b": "It is hot.",
+          "c": "It is new."
+        },
+        "hint": "Read the story again.",
+        "why": "It is winter. Winter is cold."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OPPOSITE_MEANING",
+        "c": "NOT_IN_STORY"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-08-Q3",
+      "objective": "ENGFAL-G1-T4-03-08",
+      "format": "true_false",
+      "passage": "jersey",
+      "en": {
+        "prompt": "Tom is bigger now.",
+        "hint": "Read the story again.",
+        "why": "Tom has grown, so his old jersey is too small."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-03-09-Q1",
       "objective": "ENGFAL-G1-T4-03-09",
       "format": "choose_one",
@@ -4189,6 +5479,42 @@
       },
       "answer": "a",
       "passage": "biscuits"
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-09-Q2",
+      "objective": "ENGFAL-G1-T4-03-09",
+      "format": "true_false",
+      "passage": "biscuits",
+      "en": {
+        "prompt": "Aisha and her mother are kind.",
+        "hint": "Read the story again.",
+        "why": "They share the biscuits with the neighbours. That is kind."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "NOT_IN_STORY"
+      }
+    },
+    {
+      "id": "ENGFAL-G1-T4-03-09-Q3",
+      "objective": "ENGFAL-G1-T4-03-09",
+      "format": "choose_one",
+      "passage": "biscuits",
+      "en": {
+        "prompt": "Where are Aisha and her mother?",
+        "options": {
+          "a": "in the kitchen",
+          "b": "at school",
+          "c": "in the park"
+        },
+        "hint": "Read the story again.",
+        "why": "The kitchen smells sweet, so they bake in the kitchen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_STORY",
+        "c": "NOT_IN_STORY"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-04-01-Q1",
@@ -4231,6 +5557,26 @@
       "showWords": false
     },
     {
+      "id": "ENGFAL-G1-T4-04-01-Q3",
+      "objective": "ENGFAL-G1-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with j?",
+        "options": {
+          "a": "jam",
+          "b": "gap",
+          "c": "yam"
+        },
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "jam starts with j."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_SOUND",
+        "c": "WRONG_SOUND"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-04-02-Q1",
       "objective": "ENGFAL-G1-T4-04-02",
       "format": "choose_one",
@@ -4269,6 +5615,26 @@
       "answer": "a",
       "picture": "volcano",
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-02-Q3",
+      "objective": "ENGFAL-G1-T4-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with v?",
+        "options": {
+          "a": "van",
+          "b": "fan",
+          "c": "wet"
+        },
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "van starts with v."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_SOUND",
+        "c": "WRONG_SOUND"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-04-03-Q1",
@@ -4310,6 +5676,26 @@
         "c": "yo-yo"
       },
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-03-Q3",
+      "objective": "ENGFAL-G1-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word starts with w?",
+        "options": {
+          "a": "wet",
+          "b": "vet",
+          "c": "yet"
+        },
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "wet starts with w."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_SOUND",
+        "c": "WRONG_SOUND"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-04-04-Q1",
@@ -4407,6 +5793,20 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-04-05-Q3",
+      "objective": "ENGFAL-G1-T4-04-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Yum starts with y.",
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "y-u-m. Yum starts with y."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "WRONG_SOUND"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-04-06-Q1",
       "objective": "ENGFAL-G1-T4-04-06",
       "format": "choose_one",
@@ -4439,6 +5839,26 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G1-T4-04-06-Q3",
+      "objective": "ENGFAL-G1-T4-04-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Birds ___ in the sky.",
+        "options": {
+          "a": "fly",
+          "b": "fry",
+          "c": "dry"
+        },
+        "hint": "Read the sentence with each word.",
+        "why": "Birds fly in the sky."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LOOKALIKE_WORD",
+        "c": "LOOKALIKE_WORD"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-04-07-Q1",
       "objective": "ENGFAL-G1-T4-04-07",
       "format": "word_bank",
@@ -4469,6 +5889,26 @@
         "why": "One pen, two pens."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-07-Q3",
+      "objective": "ENGFAL-G1-T4-04-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One brush, two ___.",
+        "options": {
+          "a": "brushes",
+          "b": "brushs",
+          "c": "brush"
+        },
+        "hint": "More than one. Say it.",
+        "why": "brush ends in sh, so add -es: brushes."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLURAL_ENDING",
+        "c": "PLURAL_MISSING"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-04-08-Q1",
@@ -4507,6 +5947,28 @@
         "why": "One bus, two buses."
       },
       "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-08-Q3",
+      "objective": "ENGFAL-G1-T4-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which letter does it start with?",
+        "options": {
+          "a": "p",
+          "b": "b",
+          "c": "d"
+        },
+        "hint": "Say each word. Listen to the first sound.",
+        "why": "penguin starts with p."
+      },
+      "answer": "a",
+      "picture": "penguin",
+      "showWords": false,
+      "mixUps": {
+        "b": "LETTER_TURNED",
+        "c": "LETTER_TURNED"
+      }
     },
     {
       "id": "ENGFAL-G1-T4-04-09-Q1",
@@ -4553,6 +6015,32 @@
       }
     },
     {
+      "id": "ENGFAL-G1-T4-04-09-Q3",
+      "objective": "ENGFAL-G1-T4-04-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one rhymes with bear?",
+        "options": {
+          "a": "pear",
+          "b": "bee",
+          "c": "ball"
+        },
+        "hint": "Rhyming words sound the same at the end.",
+        "why": "Bear and pear sound the same at the end."
+      },
+      "answer": "a",
+      "picture": "bear",
+      "pictures": {
+        "a": "pear",
+        "b": "bee",
+        "c": "ball"
+      },
+      "mixUps": {
+        "b": "SAME_START_NOT_RHYME",
+        "c": "SAME_START_NOT_RHYME"
+      }
+    },
+    {
       "id": "ENGFAL-G1-T4-04-10-Q1",
       "objective": "ENGFAL-G1-T4-04-10",
       "format": "build_word",
@@ -4589,6 +6077,26 @@
       "answer": "hat",
       "picture": "hat",
       "showWords": false
+    },
+    {
+      "id": "ENGFAL-G1-T4-04-10-Q3",
+      "objective": "ENGFAL-G1-T4-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word rhymes with fan?",
+        "options": {
+          "a": "pan",
+          "b": "fun",
+          "c": "fat"
+        },
+        "hint": "Rhyming words sound the same at the end.",
+        "why": "fan and pan end with -an."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SAME_START_NOT_RHYME",
+        "c": "SAME_START_NOT_RHYME"
+      }
     }
   ],
   "classroomOnly": [
