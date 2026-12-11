@@ -191,4 +191,14 @@ describe("Intermediate and Senior Phase grade fit", () => {
       file.questions.filter((l) => grade8.has(l.templateKey)).map((l) => l.objectiveCode),
     ).toEqual([]);
   });
+  it("isosceles triangles can exist: the base is shorter than the two equal sides together", () => {
+    const rng = seededRng(77);
+    const bad: string[] = [];
+    for (let i = 0; i < 300; i++) {
+      const q = generateQuestion("shape-property-problem", { kinds: ["isoscelesSide"] }, rng, en);
+      const [pq, qr] = numbersIn(q.prompt);
+      if (!(qr < 2 * pq) || qr === pq) bad.push(q.prompt);
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
 });

@@ -1068,7 +1068,8 @@
       "params": {
         "tables": [2, 5],
         "upTo": 10,
-        "divide": false
+        "divide": false,
+        "maxProduct": 40
       },
       "basis": "Multiply numbers 1 to 10 by 2 and 5 to 40"
     },

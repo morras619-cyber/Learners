@@ -391,8 +391,11 @@ export const SHAPE_TEMPLATES = {
     generate: ({ kinds }, rng, m) => {
       const kind = pick(rng, kinds);
       const a = randomInt(rng, 3, 12);
-      let b = randomInt(rng, 3, 12);
-      if (b === a) b = a + 2;
+      // An isosceles triangle with equal sides a and base b needs b < 2a, or it is flat or
+      // impossible (audit 11 Dec 2026).
+      const bMax = kind === "isoscelesSide" ? Math.min(12, 2 * a - 1) : 12;
+      let b = randomInt(rng, 3, bMax);
+      if (b === a) b = b + 1 <= bMax ? b + 1 : b - 1;
       const answer = kind === "kiteSide" ? b : kind === "squareAngle" ? 90 : a;
       const work = kind === "squareAngle" ? `${f(answer)}°` : `${f(answer)} cm`;
       return {
