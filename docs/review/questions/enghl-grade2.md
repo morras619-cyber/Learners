@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade2.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-326 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+576 questions on 72 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 35c: English Home Language Grade 2, Terms 1, 2 and 4, written by Claude from the objectives' own words, in English only (Stage 27c). Term 3 (added 11 December 2026) follows the CAPS book (2011, PDF pages 97-102), because there is no 2021 Term 3 plan. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories, poems, posters, adverts, cards, tables and the recipe were written for this app. Listening and speaking, handwriting, reading with the teacher and writing whole texts are classroom only. Draft, not teacher-reviewed.
 
@@ -172,6 +172,127 @@ Written for this app, not copied from a book.
 
 > Ayesha and her dad wait for the train. It is late. Rain drips on the roof. Ayesha plays a game with her toy car. At last the train comes. "Hooray!" she shouts.
 
+### Passage school-market
+
+**SCHOOL MARKET**
+
+> Friday after school\
+> In the school hall\
+> Cakes: R5\
+> Juice: R3\
+> Come and have fun!
+
+### Passage kite
+
+**Lindiwe's kite**
+
+> Lindiwe made a kite with paper and sticks. She tied on a long string. Then she ran across the field. The wind lifted the kite up high. Lindiwe laughed and waved at the sky.
+
+### Passage tidy-up
+
+**Tidy-up time**
+
+> 1. Put your crayons in the box.\
+> 2. Pack your books on the shelf.\
+> 3. Push in your chair.\
+> 4. Sit on the mat.
+
+### Passage haircut
+
+**Sipho's haircut**
+
+> Sipho's hair was long. He went to the barber with his uncle. First the barber cut the top. Next he cut the sides. Then he brushed off the hair. Sipho looked in the mirror and smiled.
+
+### Passage lunch-box
+
+**Nomsa's lunch box**
+
+> Nomsa could not find her lunch box. She looked in her bag. She looked under her desk. Then Pieter came in. "Is this yours?" he asked. He had found it on the bench outside. Nomsa said thank you.
+
+### Passage dish-song
+
+**The dish song**
+
+> Wash, wash, wash the plate,\
+> Splash, splash, don't be late.\
+> Dry, dry, dry the cup,\
+> Now we put the dishes up!
+
+### Passage fruit-stall
+
+**At the fruit stall**
+
+> Mama Thoko sells fruit at the taxi rank. Every morning she puts mangoes and bananas on her table. Today a big wind blew her hat away. A boy called Jabu ran after it. He gave it back, and Mama Thoko gave him a mango.
+
+### Passage lolly-ad
+
+**FUN FRUIT LOLLIES**
+
+> Kids, cool down after school!\
+> Mango or orange\
+> Only R6 each\
+> At the school tuck shop
+
+### Passage thank-card
+
+**A card for Uncle Sam**
+
+> Dear Uncle Sam,
+>
+> Thank you for the blue bike. I ride it every day after school. It is very fast!
+>
+> Love,\
+> Khanya
+
+### Passage joe-boat
+
+**Joe's boat**
+
+> Joe has a red boat. He takes it to the lake. He ties a rope to it. The boat floats on the water. Joe smiles. What a good day!
+
+### Passage storm
+
+**The storm**
+
+> A dark cloud came over the farm. The wind began to blow. Kim ran to the barn with her goat. Soon the rain stopped, and the sun came out. Kim saw a rainbow!
+
+### Passage wind-poem
+
+**The wind**
+
+> The wind is a giant who sings in the trees,\
+> He tugs at the washing and tickles our knees.\
+> He chases the leaves in a swirl and a spin,\
+> Then tiptoes away when the night settles in.
+
+### Passage penguins
+
+**Penguins**
+
+> Penguins are birds, but they cannot fly. They swim very well. Some penguins live on a beach near Cape Town. They eat small fish.
+
+### Passage fruit-table
+
+**FRUIT WE LIKE**
+
+> Apples: 6\
+> Bananas: 9\
+> Oranges: 4\
+> Grapes: 7
+
+### Passage fruit-salad
+
+**Fruit salad**
+
+> You need: 1 apple, 1 orange, 2 bananas, a bowl.
+>
+> What to do:\
+>
+> 1. Wash the apple.\
+> 2. Cut up all the fruit.\
+> 3. Put the fruit in the bowl.\
+> 4. Mix and eat!
+
 ## ENGHL-G2-T1-02-01
 
 ### ENGHL-G2-T1-02-01-Q1: Choose one
@@ -214,6 +335,83 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | rack and pack both end with -ack.      |
 
+### ENGHL-G2-T1-02-01-Q4: Choose one
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | Which one starts with l?                                                                             |
+| Option a ✔                     | 🦁 lion                                                                                              |
+| Option b                       | 🐀 rat                                                                                               |
+| Option c                       | 👃 nose                                                                                              |
+| Option d                       | 🐻 bear                                                                                              |
+| Answer                         | lion                                                                                                 |
+| Hint                           | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)          | Lion starts with l.                                                                                  |
+| Mix-up if b: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if c: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if d: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-01-Q5: Choose one
+
+|                              | English                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Question                     | Which one ends with g?                                            |
+| Option a                     | 📌 pin                                                            |
+| Option b ✔                   | 🐖 pig                                                            |
+| Option c                     | 🦇 bat                                                            |
+| Option d                     | 🚌 bus                                                            |
+| Answer                       | pig                                                               |
+| Hint                         | Say the name of each picture. Listen to the last sound.           |
+| Why (after answering)        | Pig ends with g.                                                  |
+| Mix-up if a: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+| Mix-up if d: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-01-Q6: Choose all that apply
+
+|                       | English                                |
+| --------------------- | -------------------------------------- |
+| Question              | Which words rhyme with back?           |
+| Option a              | bag                                    |
+| Option b ✔            | tack                                   |
+| Option c ✔            | lack                                   |
+| Option d              | lock                                   |
+| Answer                | tack, lack                             |
+| Hint                  | Rhyming words end with the same sound. |
+| Why (after answering) | back, lack and tack all end with -ack. |
+
+### ENGHL-G2-T1-02-01-Q7: True or false
+
+|                                    | English                                                    |
+| ---------------------------------- | ---------------------------------------------------------- |
+| Question                           | Hen and pen rhyme.                                         |
+| Answer                             | True                                                       |
+| Hint                               | Say both words. Listen to the end of each.                 |
+| Why (after answering)              | True. hen and pen both end with -en.                       |
+| Mix-up if false: RHYME_FIRST_SOUND | Matches the first sound of the word instead of its ending. |
+
+### ENGHL-G2-T1-02-01-Q8: Word bank
+
+|                              | English                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Question                     | Mug, rug and ___ are in one family.                                       |
+| Option a                     | bag                                                                       |
+| Option b                     | mud                                                                       |
+| Option c ✔                   | bug                                                                       |
+| Option d                     | rag                                                                       |
+| Answer                       | bug                                                                       |
+| Hint                         | Words in one sound family end with the same sound.                        |
+| Why (after answering)        | mug, rug and bug all end with -ug.                                        |
+| Mix-up if a: MIDDLE_VOWEL    | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u). |
+| Mix-up if b: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end.         |
+| Mix-up if d: MIDDLE_VOWEL    | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u). |
+
+The gap is shown as `___`.
+
 ## ENGHL-G2-T1-02-02
 
 ### ENGHL-G2-T1-02-02-Q1: Choose one
@@ -255,6 +453,76 @@ The child sees the pictures without their words.
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | sit and hit both end with -it.         |
 
+### ENGHL-G2-T1-02-02-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦇 bat                                               |
+| Tile a                | b                                                    |
+| Tile b                | a                                                    |
+| Tile c                | t                                                    |
+| Tile d                | sh                                                   |
+| Tile e                | e                                                    |
+| Answer                | bat                                                  |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Bat: b-a-t. It is in the -at family.                 |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-02-Q5: Word bank
+
+|                              | English                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Question                     | The cat sat on the ___.                                                   |
+| Option a ✔                   | mat                                                                       |
+| Option b                     | met                                                                       |
+| Option c                     | mad                                                                       |
+| Answer                       | mat                                                                       |
+| Hint                         | Read the sentence. Which word makes sense?                                |
+| Why (after answering)        | The cat sat on the mat. mat is in the -at family.                         |
+| Mix-up if b: MIDDLE_VOWEL    | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u). |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end.         |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-02-Q6: Choose one
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | Which word starts with sh?                                                                           |
+| Option a                       | bed                                                                                                  |
+| Option b ✔                     | shed                                                                                                 |
+| Option c                       | red                                                                                                  |
+| Answer                         | shed                                                                                                 |
+| Hint                           | Say each word. Listen to the first sound.                                                            |
+| Why (after answering)          | shed starts with sh: sh-e-d.                                                                         |
+| Mix-up if a: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if c: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+### ENGHL-G2-T1-02-02-Q7: Choose all that apply
+
+|                       | English                                          |
+| --------------------- | ------------------------------------------------ |
+| Question              | Which are in the -it family?                     |
+| Option a ✔            | fit                                              |
+| Option b              | pat                                              |
+| Option c              | pet                                              |
+| Option d ✔            | kit                                              |
+| Answer                | fit, kit                                         |
+| Hint                  | Words in the -it family end with the same sound. |
+| Why (after answering) | kit and fit end with -it.                        |
+
+### ENGHL-G2-T1-02-02-Q8: True or false
+
+|                              | English                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Question                     | Dam and dim are one family.                                               |
+| Answer                       | False                                                                     |
+| Hint                         | Say both words. Listen to the middle sound.                               |
+| Why (after answering)        | False. dam ends with -am, dim ends with -im.                              |
+| Mix-up if true: MIDDLE_VOWEL | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u). |
+
 ## ENGHL-G2-T1-02-03
 
 ### ENGHL-G2-T1-02-03-Q1: Make the word (letter tiles)
@@ -291,29 +559,102 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-02-03-Q3: Choose one
 
-|                       | English                                 |
-| --------------------- | --------------------------------------- |
-| Question              | Which word starts with th?              |
-| Option a ✔            | thick                                   |
-| Option b              | chick                                   |
-| Option c              | sick                                    |
-| Answer                | thick                                   |
-| Hint                  | Look for t and h together at the start. |
-| Why (after answering) | thick starts with th: th-ick.           |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with th?                |
+| Option a ✔            | thick                                     |
+| Option b              | chick                                     |
+| Option c              | sick                                      |
+| Answer                | thick                                     |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | thick starts with th: th-ick.             |
+
+### ENGHL-G2-T1-02-03-Q4: Word bank
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | The hen has a little ___.                                                                            |
+| Option a                       | chin                                                                                                 |
+| Option b                       | kick                                                                                                 |
+| Option c ✔                     | chick                                                                                                |
+| Answer                         | chick                                                                                                |
+| Hint                           | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)          | The hen has a little chick. chick starts with ch.                                                    |
+| Mix-up if a: WRONG_END_SOUND   | Listens to the start of the word but not to the sound at the end.                                    |
+| Mix-up if b: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-03-Q5: Choose one
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | Which one starts with th?                                                                            |
+| Option a                       | 🦷 tooth                                                                                             |
+| Option b                       | ☀️ sun                                                                                               |
+| Option c                       | 🐟 fish                                                                                              |
+| Option d ✔                     | 👍 thumb                                                                                             |
+| Answer                         | thumb                                                                                                |
+| Hint                           | Say the name of each picture. Listen to the first sound.                                             |
+| Why (after answering)          | Thumb starts with th. Tooth starts with t.                                                           |
+| Mix-up if a: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if b: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if c: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-03-Q6: Word bank
+
+|                                 | English                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                        | ___ you for the lovely gift.                                                                         |
+| Option a ✔                      | Thank                                                                                                |
+| Option b                        | Tank                                                                                                 |
+| Option c                        | Sank                                                                                                 |
+| Answer                          | Thank                                                                                                |
+| Hint                            | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)           | Thank you for the lovely gift. Thank starts with th.                                                 |
+| Mix-up if b: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound (for example hen for when, hop for shop).       |
+| Mix-up if c: WRONG_START_SOUND  | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-03-Q7: Choose all that apply
+
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which words start with ch?                |
+| Option a ✔            | chop                                      |
+| Option b ✔            | chin                                      |
+| Option c              | tin                                       |
+| Option d              | shin                                      |
+| Answer                | chop, chin                                |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | chin and chop start with ch.              |
+
+### ENGHL-G2-T1-02-03-Q8: True or false
+
+|                                | English                                        |
+| ------------------------------ | ---------------------------------------------- |
+| Question                       | Moth ends with th.                             |
+| Answer                         | True                                           |
+| Hint                           | Say the word slowly. Listen to the last sound. |
+| Why (after answering)          | True. moth: m-o-th.                            |
+| Mix-up if false: DIGRAPH_MIXUP | Mixes up the end sounds sh, ch, th and s.      |
 
 ## ENGHL-G2-T1-02-04
 
 ### ENGHL-G2-T1-02-04-Q1: Choose one
 
-|                       | English                                 |
-| --------------------- | --------------------------------------- |
-| Question              | Which word starts with wh?              |
-| Option a ✔            | when                                    |
-| Option b              | wet                                     |
-| Option c              | hen                                     |
-| Answer                | when                                    |
-| Hint                  | Look for w and h together at the start. |
-| Why (after answering) | when starts with wh: wh-en.             |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with wh?                |
+| Option a ✔            | when                                      |
+| Option b              | wet                                       |
+| Option c              | hen                                       |
+| Answer                | when                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | when starts with wh: wh-en.               |
 
 ### ENGHL-G2-T1-02-04-Q2: Choose one
 
@@ -341,6 +682,85 @@ The child sees the pictures without their words.
 | Answer                | wag                                    |
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | bag and wag both end with -ag.         |
+
+### ENGHL-G2-T1-02-04-Q4: Choose one
+
+|                                   | English                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| Question                          | Which word starts with bl?                                               |
+| Option a ✔                        | block                                                                    |
+| Option b                          | lock                                                                     |
+| Option c                          | clock                                                                    |
+| Option d                          | back                                                                     |
+| Answer                            | block                                                                    |
+| Hint                              | Say each word. Listen to the first two sounds.                           |
+| Why (after answering)             | block starts with bl: bl-o-ck.                                           |
+| Mix-up if b: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap).  |
+| Mix-up if c: BLEND_MIXUP          | Mixes up two blends that sound alike (for example gl and gr, sn and st). |
+| Mix-up if d: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap).  |
+
+### ENGHL-G2-T1-02-04-Q5: Choose one
+
+|                                 | English                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                        | Which word ends with th?                                                                       |
+| Option a                        | rich                                                                                           |
+| Option b ✔                      | bath                                                                                           |
+| Option c                        | bat                                                                                            |
+| Answer                          | bath                                                                                           |
+| Hint                            | Say each word. Listen to the last sound.                                                       |
+| Why (after answering)           | bath ends with th: ba-th.                                                                      |
+| Mix-up if a: DIGRAPH_MIXUP      | Mixes up the end sounds sh, ch, th and s.                                                      |
+| Mix-up if c: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound (for example hen for when, hop for shop). |
+
+### ENGHL-G2-T1-02-04-Q6: Word bank
+
+|                                   | English                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| Question                          | The bell ___ at break time.                                             |
+| Option a                          | rag                                                                     |
+| Option b                          | ran                                                                     |
+| Option c ✔                        | rang                                                                    |
+| Answer                            | rang                                                                    |
+| Hint                              | Read the sentence. Which word makes sense?                              |
+| Why (after answering)             | The bell rang. rang ends with ng: ra-ng.                                |
+| Mix-up if a: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap). |
+| Mix-up if b: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-04-Q7: Word bank
+
+|                                | English                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Question                       | ___ is the dog barking?                                                                              |
+| Option a ✔                     | Why                                                                                                  |
+| Option b                       | My                                                                                                   |
+| Option c                       | Shy                                                                                                  |
+| Answer                         | Why                                                                                                  |
+| Hint                           | Read the sentence. Which word makes sense?                                                           |
+| Why (after answering)          | Why asks for a reason. Why starts with wh.                                                           |
+| Mix-up if b: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+| Mix-up if c: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-04-Q8: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🥁 drum                                              |
+| Tile a                | dr                                                   |
+| Tile b                | u                                                    |
+| Tile c                | m                                                    |
+| Tile d                | br                                                   |
+| Tile e                | n                                                    |
+| Answer                | drum                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Drum: dr-u-m.                                        |
+
+The child sees the pictures without their words.
 
 ## ENGHL-G2-T1-02-05
 
@@ -390,6 +810,77 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGHL-G2-T1-02-05-Q4: Word bank
+
+|                                  | English                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                         | We swim in the ___.                                                                                      |
+| Option a                         | pot                                                                                                      |
+| Option b ✔                       | pool                                                                                                     |
+| Option c                         | peel                                                                                                     |
+| Answer                           | pool                                                                                                     |
+| Hint                             | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)            | We swim in the pool. pool has oo, like moon.                                                             |
+| Mix-up if a: VOWEL_PAIR_SHORT    | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if c: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                                        |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-05-Q5: Choose all that apply
+
+|                       | English                                      |
+| --------------------- | -------------------------------------------- |
+| Question              | Which words have oo like moon?               |
+| Option a              | feed                                         |
+| Option b              | rod                                          |
+| Option c ✔            | food                                         |
+| Option d ✔            | zoo                                          |
+| Answer                | food, zoo                                    |
+| Hint                  | Say each word. Listen for the sound in moon. |
+| Why (after answering) | food and zoo have oo, like moon.             |
+
+### ENGHL-G2-T1-02-05-Q6: True or false
+
+|                                     | English                                                           |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| Question                            | Boot has ee like tree.                                            |
+| Answer                              | False                                                             |
+| Hint                                | Say boot. Which sound is in the middle?                           |
+| Why (after answering)               | False. boot has oo, like moon.                                    |
+| Mix-up if true: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs. |
+
+### ENGHL-G2-T1-02-05-Q7: Choose one
+
+|                              | English                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Question                     | Which word rhymes with snack?                                             |
+| Option a                     | trick                                                                     |
+| Option b ✔                   | track                                                                     |
+| Option c                     | snap                                                                      |
+| Option d                     | sank                                                                      |
+| Answer                       | track                                                                     |
+| Hint                         | Rhyming words end with the same sound.                                    |
+| Why (after answering)        | snack and track both end with -ack.                                       |
+| Mix-up if a: MIDDLE_VOWEL    | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u). |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end.         |
+| Mix-up if d: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end.         |
+
+### ENGHL-G2-T1-02-05-Q8: Word bank
+
+|                                  | English                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                         | Sweep the floor with a ___.                                                                              |
+| Option a                         | brim                                                                                                     |
+| Option b                         | breed                                                                                                    |
+| Option c ✔                       | broom                                                                                                    |
+| Answer                           | broom                                                                                                    |
+| Hint                             | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)            | Sweep with a broom. broom has oo, like moon.                                                             |
+| Mix-up if a: VOWEL_PAIR_SHORT    | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if b: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                                        |
+
+The gap is shown as `___`.
+
 ## ENGHL-G2-T1-02-06
 
 ### ENGHL-G2-T1-02-06-Q1: Make the word (letter tiles)
@@ -410,15 +901,15 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-02-06-Q2: Choose one
 
-|                       | English                                 |
-| --------------------- | --------------------------------------- |
-| Question              | Which word starts with wh?              |
-| Option a ✔            | what                                    |
-| Option b              | hat                                     |
-| Option c              | wet                                     |
-| Answer                | what                                    |
-| Hint                  | Look for w and h together at the start. |
-| Why (after answering) | what starts with wh: wh-at.             |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with wh?                |
+| Option a ✔            | what                                      |
+| Option b              | hat                                       |
+| Option c              | wet                                       |
+| Answer                | what                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | what starts with wh: wh-at.               |
 
 ### ENGHL-G2-T1-02-06-Q3: Make the word (letter tiles)
 
@@ -435,6 +926,76 @@ The child sees the pictures without their words.
 | Why (after answering) | Moon: m-oo-n.                                        |
 
 The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-06-Q4: Choose all that apply
+
+|                       | English                                       |
+| --------------------- | --------------------------------------------- |
+| Question              | Which words start with wh?                    |
+| Option a              | well                                          |
+| Option b ✔            | wheel                                         |
+| Option c ✔            | whisk                                         |
+| Option d              | heel                                          |
+| Answer                | wheel, whisk                                  |
+| Hint                  | Say each word. Look at the first two letters. |
+| Why (after answering) | wheel and whisk start with wh.                |
+
+### ENGHL-G2-T1-02-06-Q5: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🐟 fish                                              |
+| Tile a                | f                                                    |
+| Tile b                | i                                                    |
+| Tile c                | sh                                                   |
+| Tile d                | s                                                    |
+| Tile e                | ch                                                   |
+| Answer                | fish                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Fish: f-i-sh.                                        |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-06-Q6: Word bank
+
+|                                 | English                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                        | We buy bread at the ___.                                                                       |
+| Option a ✔                      | shop                                                                                           |
+| Option b                        | chop                                                                                           |
+| Option c                        | hop                                                                                            |
+| Answer                          | shop                                                                                           |
+| Hint                            | Read the sentence. Which word makes sense?                                                     |
+| Why (after answering)           | We buy bread at the shop. shop starts with sh.                                                 |
+| Mix-up if b: DIGRAPH_MIXUP      | Mixes up the end sounds sh, ch, th and s.                                                      |
+| Mix-up if c: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound (for example hen for when, hop for shop). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-02-06-Q7: True or false
+
+|                               | English                                    |
+| ----------------------------- | ------------------------------------------ |
+| Question                      | Path ends with sh.                         |
+| Answer                        | False                                      |
+| Hint                          | Say path slowly. Listen to the last sound. |
+| Why (after answering)         | False. path ends with th: pa-th.           |
+| Mix-up if true: DIGRAPH_MIXUP | Mixes up the end sounds sh, ch, th and s.  |
+
+### ENGHL-G2-T1-02-06-Q8: Choose one
+
+|                                 | English                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                        | Which word is th-i-n?                                                                                |
+| Option a                        | tin                                                                                                  |
+| Option b ✔                      | thin                                                                                                 |
+| Option c                        | chin                                                                                                 |
+| Answer                          | thin                                                                                                 |
+| Hint                            | Say the sounds one by one, then put them together.                                                   |
+| Why (after answering)           | th-i-n makes thin.                                                                                   |
+| Mix-up if a: DIGRAPH_ONE_LETTER | Hears or reads only one letter of a two-letter sound (for example hen for when, hop for shop).       |
+| Mix-up if c: WRONG_START_SOUND  | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
 
 ## ENGHL-G2-T1-02-07
 
@@ -457,27 +1018,97 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-02-07-Q2: Choose one
 
-|                       | English                                 |
-| --------------------- | --------------------------------------- |
-| Question              | Which word starts with st?              |
-| Option a ✔            | stop                                    |
-| Option b              | spot                                    |
-| Option c              | top                                     |
-| Answer                | stop                                    |
-| Hint                  | Look for s and t together at the start. |
-| Why (after answering) | stop starts with st: st-op.             |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with st?                |
+| Option a ✔            | stop                                      |
+| Option b              | spot                                      |
+| Option c              | top                                       |
+| Answer                | stop                                      |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | stop starts with st: st-op.               |
 
 ### ENGHL-G2-T1-02-07-Q3: Choose one
 
-|                       | English                               |
-| --------------------- | ------------------------------------- |
-| Question              | Which word ends with ng?              |
-| Option a ✔            | sang                                  |
-| Option b              | sat                                   |
-| Option c              | sad                                   |
-| Answer                | sang                                  |
-| Hint                  | Look for n and g together at the end. |
-| Why (after answering) | sang ends with ng: sa-ng.             |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with ng?                 |
+| Option a ✔            | sang                                     |
+| Option b              | sat                                      |
+| Option c              | sad                                      |
+| Answer                | sang                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | sang ends with ng: sa-ng.                |
+
+### ENGHL-G2-T1-02-07-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🧱 brick                                             |
+| Tile a                | br                                                   |
+| Tile b                | i                                                    |
+| Tile c                | ck                                                   |
+| Tile d                | dr                                                   |
+| Tile e                | a                                                    |
+| Answer                | brick                                                |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Brick: br-i-ck.                                      |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-02-07-Q5: Choose one
+
+|                                   | English                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| Question                          | Which word ends with nd?                                                |
+| Option a                          | had                                                                     |
+| Option b                          | hang                                                                    |
+| Option c ✔                        | hand                                                                    |
+| Answer                            | hand                                                                    |
+| Hint                              | Say each word. Listen to the last two sounds.                           |
+| Why (after answering)             | hand ends with nd: ha-nd.                                               |
+| Mix-up if a: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap). |
+| Mix-up if b: WRONG_END_SOUND      | Listens to the start of the word but not to the sound at the end.       |
+
+### ENGHL-G2-T1-02-07-Q6: Choose one
+
+|                                   | English                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| Question                          | Which shows the sounds in swim?                                          |
+| Option a ✔                        | sw-i-m                                                                   |
+| Option b                          | s-i-m                                                                    |
+| Option c                          | sl-i-m                                                                   |
+| Answer                            | sw-i-m                                                                   |
+| Hint                              | Say swim slowly. Listen to the start.                                    |
+| Why (after answering)             | swim: sw-i-m. It starts with the blend sw.                               |
+| Mix-up if b: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap).  |
+| Mix-up if c: BLEND_MIXUP          | Mixes up two blends that sound alike (for example gl and gr, sn and st). |
+
+### ENGHL-G2-T1-02-07-Q7: Match
+
+|                       | English                                        |
+| --------------------- | ---------------------------------------------- |
+| Question              | Match each blend to its word.                  |
+| Option a              | sk                                             |
+| Option b              | pl                                             |
+| Option c              | tr                                             |
+| Partner 1             | trap                                           |
+| Partner 2             | skip                                           |
+| Partner 3             | plum                                           |
+| Answer                | sk – skip; pl – plum; tr – trap                |
+| Hint                  | Say each word. Listen to the first two sounds. |
+| Why (after answering) | sk-ip, pl-um, tr-ap.                           |
+
+### ENGHL-G2-T1-02-07-Q8: True or false
+
+|                                       | English                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------- |
+| Question                              | Desk ends with sk.                                                      |
+| Answer                                | True                                                                    |
+| Hint                                  | Say desk slowly. Listen to the last two sounds.                         |
+| Why (after answering)                 | True. desk: de-sk.                                                      |
+| Mix-up if false: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap). |
 
 ## ENGHL-G2-T1-03-02
 
@@ -519,6 +1150,78 @@ The child sees the pictures without their words.
 | Answer                | your school T-shirt       |
 | Hint                  | Read the third line.      |
 | Why (after answering) | Wear your school T-shirt. |
+
+### ENGHL-G2-T1-03-02-Q4: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | fun-run                                            |
+| Question                        | What time does it start?                           |
+| Option a                        | Saturday                                           |
+| Option b ✔                      | 8 o'clock                                          |
+| Option c                        | 9 o'clock                                          |
+| Answer                          | 8 o'clock                                          |
+| Hint                            | Find the line that tells when.                     |
+| Why (after answering)           | Saturday at 8 o'clock.                             |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.           |
+
+### ENGHL-G2-T1-03-02-Q5: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | fun-run                                            |
+| Question                        | What must you bring?                               |
+| Option a                        | your school T-shirt                                |
+| Option b                        | lunch                                              |
+| Option c ✔                      | water                                              |
+| Option d                        | a ball                                             |
+| Answer                          | water                                              |
+| Hint                            | Find the word bring.                               |
+| Why (after answering)           | Bring water.                                       |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if b: NOT_IN_TEXT        | Chooses something the text does not say.           |
+| Mix-up if d: NOT_IN_TEXT        | Chooses something the text does not say.           |
+
+### ENGHL-G2-T1-03-02-Q6: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | school-market                            |
+| Question                 | Where is the market?                     |
+| Option a                 | at the school gate                       |
+| Option b                 | in the park near school                  |
+| Option c ✔               | in the school hall                       |
+| Answer                   | in the school hall                       |
+| Hint                     | Read the poster line by line.            |
+| Why (after answering)    | In the school hall.                      |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T1-03-02-Q7: True or false
+
+|                                    | English                                            |
+| ---------------------------------- | -------------------------------------------------- |
+| Passage                            | school-market                                      |
+| Question                           | Juice costs R5 at the market.                      |
+| Answer                             | False                                              |
+| Hint                               | Find Juice on the poster.                          |
+| Why (after answering)              | False. Juice costs R3. Cakes cost R5.              |
+| Mix-up if true: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T1-03-02-Q8: Put in order
+
+|                       | English                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| Passage               | kite                                                                                              |
+| Question              | Put the story in order.                                                                           |
+| Option a (place 3)    | She ran across the field.                                                                         |
+| Option b (place 1)    | Lindiwe made a kite.                                                                              |
+| Option c (place 2)    | She tied on a string.                                                                             |
+| Option d (place 4)    | The kite went up high.                                                                            |
+| Answer                | Lindiwe made a kite. → She tied on a string. → She ran across the field. → The kite went up high. |
+| Hint                  | What did Lindiwe do first? Read the story again.                                                  |
+| Why (after answering) | She made the kite, tied the string, ran, and the wind lifted it.                                  |
 
 ## ENGHL-G2-T1-03-03
 
@@ -562,6 +1265,77 @@ The child sees the pictures without their words.
 | Hint                  | Read the first two sentences.        |
 | Why (after answering) | Spot ran into the mud and was dirty. |
 
+### ENGHL-G2-T1-03-03-Q4: Choose one
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Passage                     | hands                                                        |
+| Question                    | What is step 3?                                              |
+| Option a ✔                  | Wash off the soap.                                           |
+| Option b                    | Dry your hands.                                              |
+| Option c                    | Rub them with soap.                                          |
+| Answer                      | Wash off the soap.                                           |
+| Hint                        | Find the number 3.                                           |
+| Why (after answering)       | Step 3: Wash off the soap.                                   |
+| Mix-up if b: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+| Mix-up if c: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+
+### ENGHL-G2-T1-03-03-Q5: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | tidy-up                                            |
+| Question                        | Where do the crayons go?                           |
+| Option a                        | on the shelf                                       |
+| Option b ✔                      | in the box                                         |
+| Option c                        | on the mat                                         |
+| Answer                          | in the box                                         |
+| Hint                            | Find the step about crayons.                       |
+| Why (after answering)           | Step 1: Put your crayons in the box.               |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T1-03-03-Q6: Choose one
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Passage                     | tidy-up                                                      |
+| Question                    | What do you do last?                                         |
+| Option a                    | Push in your chair.                                          |
+| Option b                    | Put your crayons in the box.                                 |
+| Option c ✔                  | Sit on the mat.                                              |
+| Answer                      | Sit on the mat.                                              |
+| Hint                        | Look at the numbers. Which is the biggest?                   |
+| Why (after answering)       | Step 4, the last step: Sit on the mat.                       |
+| Mix-up if a: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+| Mix-up if b: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+
+### ENGHL-G2-T1-03-03-Q7: Best explanation
+
+|                                 | English                                           |
+| ------------------------------- | ------------------------------------------------- |
+| Passage                         | kite                                              |
+| Question                        | Why did the kite go up?                           |
+| Option a ✔                      | Because the wind lifted it.                       |
+| Option b                        | Because Lindiwe tied on a long string.            |
+| Option c                        | Because Lindiwe laughed and waved.                |
+| Answer                          | Because the wind lifted it.                       |
+| Hint                            | What made the kite move up into the sky?          |
+| Why (after answering)           | The wind lifted the kite up high.                 |
+| Mix-up if b: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens. |
+| Mix-up if c: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens. |
+
+### ENGHL-G2-T1-03-03-Q8: True or false
+
+|                                    | English                                                         |
+| ---------------------------------- | --------------------------------------------------------------- |
+| Passage                            | tidy-up                                                         |
+| Question                           | Books go in the box.                                            |
+| Answer                             | False                                                           |
+| Hint                               | Find the step about books.                                      |
+| Why (after answering)              | False. Pack your books on the shelf. The crayons go in the box. |
+| Mix-up if true: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text.              |
+
 ## ENGHL-G2-T1-03-06
 
 ### ENGHL-G2-T1-03-06-Q1: Put in order
@@ -604,6 +1378,76 @@ The child sees the pictures without their words.
 | Hint                  | Read the fourth sentence. |
 | Why (after answering) | Gogo gives it water.      |
 
+### ENGHL-G2-T1-03-06-Q4: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | garden                                   |
+| Question                 | What does Zinhle check every day?        |
+| Option a                 | the sky                                  |
+| Option b ✔               | the soil                                 |
+| Option c                 | the seed packet                          |
+| Answer                   | the soil                                 |
+| Hint                     | Find the words every day.                |
+| Why (after answering)    | Every day Zinhle looks at the soil.      |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T1-03-06-Q5: Put in order
+
+|                       | English                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| Passage               | spot                                                                                          |
+| Question              | Put the story in order.                                                                       |
+| Option a (place 2)    | Bongi put Spot in a bath.                                                                     |
+| Option b (place 4)    | They both laughed.                                                                            |
+| Option c (place 3)    | Spot shook himself.                                                                           |
+| Option d (place 1)    | Spot ran into the mud.                                                                        |
+| Answer                | Spot ran into the mud. → Bongi put Spot in a bath. → Spot shook himself. → They both laughed. |
+| Hint                  | What happened at the start of the story?                                                      |
+| Why (after answering) | Mud, bath, shake, and then they laughed.                                                      |
+
+### ENGHL-G2-T1-03-06-Q6: Choose one
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Passage                     | spot                                                         |
+| Question                    | What happened in the bath?                                   |
+| Option a                    | He ran into the mud.                                         |
+| Option b                    | He went to sleep.                                            |
+| Option c ✔                  | He shook himself.                                            |
+| Answer                      | He shook himself.                                            |
+| Hint                        | Read what happened after Bongi put Spot in the bath.         |
+| Why (after answering)       | Spot shook himself, and Bongi got wet too.                   |
+| Mix-up if a: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+| Mix-up if b: NOT_IN_TEXT    | Chooses something the text does not say.                     |
+
+### ENGHL-G2-T1-03-06-Q7: True or false
+
+|                                 | English                                              |
+| ------------------------------- | ---------------------------------------------------- |
+| Passage                         | garden                                               |
+| Question                        | Gogo puts in the seed.                               |
+| Answer                          | False                                                |
+| Hint                            | Who puts in the seed?                                |
+| Why (after answering)           | False. Zinhle puts in the seed. Gogo gives it water. |
+| Mix-up if true: CHARACTER_MIXUP | Mixes up the characters: who did what in the story.  |
+
+### ENGHL-G2-T1-03-06-Q8: Choose one
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Passage                     | haircut                                                      |
+| Question                    | What did the barber cut first?                               |
+| Option a ✔                  | the top                                                      |
+| Option b                    | the sides                                                    |
+| Option c                    | the back                                                     |
+| Answer                      | the top                                                      |
+| Hint                        | Find the word first.                                         |
+| Why (after answering)       | First the barber cut the top.                                |
+| Mix-up if b: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+| Mix-up if c: NOT_IN_TEXT    | Chooses something the text does not say.                     |
+
 ## ENGHL-G2-T1-03-07
 
 ### ENGHL-G2-T1-03-07-Q1: Choose one
@@ -645,6 +1489,77 @@ The child sees the pictures without their words.
 | Hint                  | Read the last two sentences.                       |
 | Why (after answering) | A little green plant comes up, so Zinhle is happy. |
 
+### ENGHL-G2-T1-03-07-Q4: Choose one
+
+|                          | English                                    |
+| ------------------------ | ------------------------------------------ |
+| Passage                  | garden                                     |
+| Question                 | What is the story mostly about?            |
+| Option a                 | cooking vegetables                         |
+| Option b ✔               | growing a plant                            |
+| Option c                 | a dog in the mud                           |
+| Answer                   | growing a plant                            |
+| Hint                     | What happens in most of the story?         |
+| Why (after answering)    | Zinhle and Gogo plant a seed and it grows. |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say.   |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say.   |
+
+### ENGHL-G2-T1-03-07-Q5: Choose one
+
+|                                 | English                                           |
+| ------------------------------- | ------------------------------------------------- |
+| Passage                         | haircut                                           |
+| Question                        | Why did Sipho visit the barber?                   |
+| Option a                        | He looked in the mirror.                          |
+| Option b                        | His uncle was hungry.                             |
+| Option c ✔                      | His hair was long.                                |
+| Answer                          | His hair was long.                                |
+| Hint                            | Read the first sentence.                          |
+| Why (after answering)           | Sipho's hair was long, so he went to the barber.  |
+| Mix-up if a: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens. |
+| Mix-up if b: NOT_IN_TEXT        | Chooses something the text does not say.          |
+
+### ENGHL-G2-T1-03-07-Q6: Best explanation
+
+|                                 | English                                           |
+| ------------------------------- | ------------------------------------------------- |
+| Passage                         | haircut                                           |
+| Question                        | Why did Sipho smile?                              |
+| Option a                        | Because the barber gave him a sweet.              |
+| Option b ✔                      | Because he liked his new haircut.                 |
+| Option c                        | Because his hair was very long.                   |
+| Answer                          | Because he liked his new haircut.                 |
+| Hint                            | What did Sipho see in the mirror?                 |
+| Why (after answering)           | He saw his new haircut in the mirror and smiled.  |
+| Mix-up if a: NOT_IN_TEXT        | Chooses something the text does not say.          |
+| Mix-up if c: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens. |
+
+### ENGHL-G2-T1-03-07-Q7: Choose one
+
+|                                 | English                                             |
+| ------------------------------- | --------------------------------------------------- |
+| Passage                         | lunch-box                                           |
+| Question                        | What is this story mostly about?                    |
+| Option a                        | a new desk                                          |
+| Option b ✔                      | a lost lunch box                                    |
+| Option c                        | a bench outside the class                           |
+| Answer                          | a lost lunch box                                    |
+| Hint                            | What is Nomsa looking for in most of the story?     |
+| Why (after answering)           | Nomsa looks for her lunch box, and Pieter finds it. |
+| Mix-up if a: NOT_IN_TEXT        | Chooses something the text does not say.            |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text.  |
+
+### ENGHL-G2-T1-03-07-Q8: True or false
+
+|                                  | English                                             |
+| -------------------------------- | --------------------------------------------------- |
+| Passage                          | lunch-box                                           |
+| Question                         | Pieter found the lunch box.                         |
+| Answer                           | True                                                |
+| Hint                             | Who had the lunch box?                              |
+| Why (after answering)            | True. Pieter found it on the bench outside.         |
+| Mix-up if false: CHARACTER_MIXUP | Mixes up the characters: who did what in the story. |
+
 ## ENGHL-G2-T1-03-08
 
 ### ENGHL-G2-T1-03-08-Q1: Choose one
@@ -685,6 +1600,75 @@ The child sees the pictures without their words.
 | Answer                | a fun run                      |
 | Hint                  | Read the title.                |
 | Why (after answering) | The title says SCHOOL FUN RUN. |
+
+### ENGHL-G2-T1-03-08-Q4: Choose one
+
+|                                 | English                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| Passage                         | lunch-box                                                               |
+| Question                        | What is the title?                                                      |
+| Option a                        | Nomsa could not find her lunch box.                                     |
+| Option b                        | Pieter                                                                  |
+| Option c ✔                      | Nomsa's lunch box                                                       |
+| Answer                          | Nomsa's lunch box                                                       |
+| Hint                            | The title is at the top.                                                |
+| Why (after answering)           | The title is Nomsa's lunch box.                                         |
+| Mix-up if a: TEXT_FEATURE_MIXUP | Mixes up parts of a text: the title, the first sentence and the writer. |
+| Mix-up if b: TEXT_FEATURE_MIXUP | Mixes up parts of a text: the title, the first sentence and the writer. |
+
+### ENGHL-G2-T1-03-08-Q5: Choose one
+
+|                                  | English                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| Question                         | Where does a telling sentence end?                                      |
+| Option a ✔                       | at the full stop                                                        |
+| Option b                         | at the end of the line                                                  |
+| Option c                         | after the first word                                                    |
+| Answer                           | at the full stop                                                        |
+| Hint                             | Look for the dot.                                                       |
+| Why (after answering)            | A telling sentence ends at the full stop, even in the middle of a line. |
+| Mix-up if b: PRINT_CONCEPT_MIXUP | Mixes up how print works: where a sentence starts and ends.             |
+| Mix-up if c: PRINT_CONCEPT_MIXUP | Mixes up how print works: where a sentence starts and ends.             |
+
+### ENGHL-G2-T1-03-08-Q6: Choose one
+
+|                            | English                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| Question                   | Guess the story from this cover.                                               |
+| Picture                    | ⛺ tent                                                                        |
+| Option a                   | a day at school                                                                |
+| Option b ✔                 | a camping trip                                                                 |
+| Option c                   | a birthday party                                                               |
+| Answer                     | a camping trip                                                                 |
+| Hint                       | Look at the picture. Where could the story happen?                             |
+| Why (after answering)      | A tent on the cover tells us the story may be about camping.                   |
+| Mix-up if a: PREDICT_MIXUP | Does not yet use the cover picture or the title to guess what a book is about. |
+| Mix-up if c: PREDICT_MIXUP | Does not yet use the cover picture or the title to guess what a book is about. |
+
+### ENGHL-G2-T1-03-08-Q7: Put in order
+
+|                       | English                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| Passage               | lunch-box                                                                                       |
+| Question              | Put the story in order.                                                                         |
+| Option a (place 3)    | Pieter came in.                                                                                 |
+| Option b (place 1)    | Nomsa looked in her bag.                                                                        |
+| Option c (place 2)    | She looked under her desk.                                                                      |
+| Option d (place 4)    | Nomsa said thank you.                                                                           |
+| Answer                | Nomsa looked in her bag. → She looked under her desk. → Pieter came in. → Nomsa said thank you. |
+| Hint                  | Where did Nomsa look first?                                                                     |
+| Why (after answering) | Bag, desk, then Pieter came in, then thank you.                                                 |
+
+### ENGHL-G2-T1-03-08-Q8: True or false
+
+|                                    | English                                                               |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| Passage                            | lunch-box                                                             |
+| Question                           | Pieter found it under the desk.                                       |
+| Answer                             | False                                                                 |
+| Hint                               | Read what Pieter asked and where he looked.                           |
+| Why (after answering)              | False. He found it on the bench outside. Nomsa looked under her desk. |
+| Mix-up if true: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text.                    |
 
 ## ENGHL-G2-T1-04-03
 
@@ -729,6 +1713,74 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGHL-G2-T1-04-03-Q4: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in ABC order.                                         |
+| Option a (place 4)    | pen                                                                 |
+| Option b (place 1)    | leg                                                                 |
+| Option c (place 3)    | nut                                                                 |
+| Option d (place 2)    | mat                                                                 |
+| Answer                | leg → mat → nut → pen                                               |
+| Hint                  | Look at the first letter of each word. Say the alphabet: a, b, c... |
+| Why (after answering) | leg, mat, nut, pen: l, m, n, p.                                     |
+
+### ENGHL-G2-T1-04-03-Q5: Choose one
+
+|                             | English                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| Question                    | Which goes on the m page?                                         |
+| Option a                    | jam                                                               |
+| Option b                    | hum                                                               |
+| Option c ✔                  | mug                                                               |
+| Answer                      | mug                                                               |
+| Hint                        | Look at the first letter.                                         |
+| Why (after answering)       | mug starts with m. jam and hum end with m.                        |
+| Mix-up if a: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+| Mix-up if b: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+
+### ENGHL-G2-T1-04-03-Q6: Choose one
+
+|                        | English                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Question               | Which comes last in ABC order?                                                  |
+| Option a ✔             | sun                                                                             |
+| Option b               | cup                                                                             |
+| Option c               | kid                                                                             |
+| Answer                 | sun                                                                             |
+| Hint                   | Look at the first letter of each word.                                          |
+| Why (after answering)  | c, k, s: s comes last, so sun is last.                                          |
+| Mix-up if b: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+| Mix-up if c: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+
+### ENGHL-G2-T1-04-03-Q7: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦆 duck                                              |
+| Tile a                | d                                                    |
+| Tile b                | u                                                    |
+| Tile c                | ck                                                   |
+| Tile d                | k                                                    |
+| Tile e                | o                                                    |
+| Answer                | duck                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Duck: d-u-ck.                                        |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T1-04-03-Q8: True or false
+
+|                                 | English                                                           |
+| ------------------------------- | ----------------------------------------------------------------- |
+| Question                        | Bus goes on the b page.                                           |
+| Answer                          | True                                                              |
+| Hint                            | Look at the first letter.                                         |
+| Why (after answering)           | True. bus starts with b.                                          |
+| Mix-up if false: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+
 ## ENGHL-G2-T1-04-04
 
 ### ENGHL-G2-T1-04-04-Q1: Choose one
@@ -766,6 +1818,76 @@ The child sees the pictures without their words.
 | Answer                | We have eggs, bread and jam.             |
 | Hint                  | Commas go between the things in a list.  |
 | Why (after answering) | Eggs, bread and jam: a comma after eggs. |
+
+### ENGHL-G2-T1-04-04-Q4: Word bank
+
+|                         | English                                                           |
+| ----------------------- | ----------------------------------------------------------------- |
+| Question                | We need cups___ plates and spoons.                                |
+| Option a ✔              | ,                                                                 |
+| Option b                | .                                                                 |
+| Answer                  | ,                                                                 |
+| Hint                    | Commas go between the things in a list.                           |
+| Why (after answering)   | We need cups, plates and spoons.                                  |
+| Mix-up if b: COMMA_LIST | Puts the commas in the wrong place in a list, or leaves them out. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-04-Q5: Choose all that apply
+
+|                       | English                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| Question              | Which lists use commas well?                               |
+| Option a              | I see a cat a dog, and a hen.                              |
+| Option b ✔            | I see a cat, a dog and a hen.                              |
+| Option c ✔            | We ate rice, peas and meat.                                |
+| Option d              | We ate, rice peas and meat.                                |
+| Answer                | I see a cat, a dog and a hen., We ate rice, peas and meat. |
+| Hint                  | Commas go between the things in a list.                    |
+| Why (after answering) | A comma goes between things in a list, but not before and. |
+
+### ENGHL-G2-T1-04-04-Q6: Word bank
+
+|                             | English                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| Question                    | Find fan on the ___ page.                                         |
+| Option a                    | a                                                                 |
+| Option b ✔                  | f                                                                 |
+| Option c                    | n                                                                 |
+| Answer                      | f                                                                 |
+| Hint                        | Look at the first letter.                                         |
+| Why (after answering)       | fan starts with f.                                                |
+| Mix-up if a: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+| Mix-up if c: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-04-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in ABC order.                                         |
+| Option a (place 4)    | plum                                                                |
+| Option b (place 2)    | kiwi                                                                |
+| Option c (place 3)    | lemon                                                               |
+| Option d (place 1)    | grape                                                               |
+| Answer                | grape → kiwi → lemon → plum                                         |
+| Hint                  | Look at the first letter of each word. Say the alphabet: a, b, c... |
+| Why (after answering) | grape, kiwi, lemon, plum: g, k, l, p.                               |
+
+### ENGHL-G2-T1-04-04-Q8: Choose one
+
+|                         | English                                                           |
+| ----------------------- | ----------------------------------------------------------------- |
+| Question                | Which one needs a comma?                                          |
+| Option a                | I like tea and milk.                                              |
+| Option b                | I like tea.                                                       |
+| Option c ✔              | I like tea milk and juice.                                        |
+| Answer                  | I like tea milk and juice.                                        |
+| Hint                    | How many things are in each list?                                 |
+| Why (after answering)   | Three things: I like tea, milk and juice.                         |
+| Mix-up if a: COMMA_LIST | Puts the commas in the wrong place in a list, or leaves them out. |
+| Mix-up if b: COMMA_LIST | Puts the commas in the wrong place in a list, or leaves them out. |
 
 ## ENGHL-G2-T1-04-05
 
@@ -807,6 +1929,74 @@ The child sees the pictures without their words.
 | Hint                  | The first word has a capital letter. The last word has a full stop. |
 | Why (after answering) | The children sing a song.                                           |
 
+### ENGHL-G2-T1-04-05-Q4: Word bank
+
+|                              | English                                                       |
+| ---------------------------- | ------------------------------------------------------------- |
+| Question                     | ___ like to swim.                                             |
+| Option a                     | we                                                            |
+| Option b ✔                   | We                                                            |
+| Answer                       | We                                                            |
+| Hint                         | How does a sentence start?                                    |
+| Why (after answering)        | We like to swim. The first word starts with a capital letter. |
+| Mix-up if a: CAPITAL_MISSING | Leaves out the capital letter at the start of the sentence.   |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-05-Q5: Word bank
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Question                    | The dog is asleep___                                         |
+| Option a ✔                  | .                                                            |
+| Option b                    | ?                                                            |
+| Answer                      | .                                                            |
+| Hint                        | Is it asking or telling?                                     |
+| Why (after answering)       | It tells something, so it ends with a full stop.             |
+| Mix-up if b: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-05-Q6: Choose all that apply
+
+|                       | English                                                                      |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | Which sentences are written well?                                            |
+| Option a              | I can run                                                                    |
+| Option b              | the sky is blue.                                                             |
+| Option c ✔            | Ben has a cat.                                                               |
+| Option d ✔            | The tree is tall.                                                            |
+| Answer                | Ben has a cat., The tree is tall.                                            |
+| Hint                  | A sentence starts with a capital letter and ends with a full stop.           |
+| Why (after answering) | Ben has a cat. The tree is tall. Both have a capital letter and a full stop. |
+
+### ENGHL-G2-T1-04-05-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 3)    | kick                                                                |
+| Option b (place 1)    | Thabo                                                               |
+| Option c (place 4)    | far.                                                                |
+| Option d (place 2)    | can                                                                 |
+| Answer                | Thabo → can → kick → far.                                           |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | Thabo can kick far.                                                 |
+
+### ENGHL-G2-T1-04-05-Q8: Choose one
+
+|                             | English                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| Question                    | Which needs a full stop?                                                            |
+| Option a ✔                  | I see a bird                                                                        |
+| Option b                    | Where is the bird                                                                   |
+| Option c                    | What a big bird                                                                     |
+| Answer                      | I see a bird                                                                        |
+| Hint                        | Which one is telling, not asking, not a strong feeling?                             |
+| Why (after answering)       | I see a bird. It tells something.                                                   |
+| Mix-up if b: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling).                        |
+| Mix-up if c: EXCLAIM_MIXUP  | Mixes up the exclamation mark (strong feeling) with a full stop or a question mark. |
+
 ## ENGHL-G2-T1-04-06
 
 ### ENGHL-G2-T1-04-06-Q1: Choose one
@@ -846,6 +2036,76 @@ The child sees the pictures without their words.
 | Answer                | I → can → see → the → moon.                                         |
 | Hint                  | The first word has a capital letter. The last word has a full stop. |
 | Why (after answering) | I can see the moon.                                                 |
+
+### ENGHL-G2-T1-04-06-Q4: Word bank
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Question                           | ___ and sit on the mat.                                       |
+| Option a                           | Cum                                                           |
+| Option b ✔                         | Come                                                          |
+| Option c                           | Coem                                                          |
+| Answer                             | Come                                                          |
+| Hint                               | Look carefully at each letter.                                |
+| Why (after answering)              | Come is spelled C-o-m-e.                                      |
+| Mix-up if a: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+| Mix-up if c: LETTERS_SWAPPED       | Has the right letters but in a different order.               |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-06-Q5: Word bank
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Question                           | The cat ___ on the roof.                                      |
+| Option a                           | woz                                                           |
+| Option b                           | wsa                                                           |
+| Option c ✔                         | was                                                           |
+| Answer                             | was                                                           |
+| Hint                               | Look carefully at each letter.                                |
+| Why (after answering)              | was is spelled w-a-s.                                         |
+| Mix-up if a: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+| Mix-up if b: LETTERS_SWAPPED       | Has the right letters but in a different order.               |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-06-Q6: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in ABC order.                                         |
+| Option a (place 4)    | tap                                                                 |
+| Option b (place 1)    | car                                                                 |
+| Option c (place 3)    | lip                                                                 |
+| Option d (place 2)    | fox                                                                 |
+| Answer                | car → fox → lip → tap                                               |
+| Hint                  | Look at the first letter of each word. Say the alphabet: a, b, c... |
+| Why (after answering) | car, fox, lip, tap: c, f, l, t.                                     |
+
+### ENGHL-G2-T1-04-06-Q7: Choose one
+
+|                                 | English                                           |
+| ------------------------------- | ------------------------------------------------- |
+| Question                        | Which sentence matches the picture?               |
+| Picture                         | 🌧️ rain                                           |
+| Option a ✔                      | It is raining.                                    |
+| Option b                        | It is sunny.                                      |
+| Option c                        | It is snowing.                                    |
+| Answer                          | It is raining.                                    |
+| Hint                            | Look at the picture carefully.                    |
+| Why (after answering)           | The picture shows a rain cloud.                   |
+| Mix-up if b: PICTURE_TEXT_MIXUP | Picks a sentence that does not match the picture. |
+| Mix-up if c: PICTURE_TEXT_MIXUP | Picks a sentence that does not match the picture. |
+
+### ENGHL-G2-T1-04-06-Q8: True or false
+
+|                                  | English                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Question                         | Kite goes on the c page.                                                                    |
+| Answer                           | False                                                                                       |
+| Hint                             | Look at the first letter, not the first sound.                                              |
+| Why (after answering)            | False. kite starts with the letter k.                                                       |
+| Mix-up if true: LETTER_NOT_SOUND | Goes by the first sound instead of the first letter (city sounds like s but starts with c). |
 
 ## ENGHL-G2-T1-04-07
 
@@ -887,6 +2147,72 @@ The child sees the pictures without their words.
 | Hint                  | Names of people and places start with a capital letter. |
 | Why (after answering) | Durban is a place, so it starts with a capital letter.  |
 
+### ENGHL-G2-T1-04-07-Q4: Choose one
+
+|                                   | English                                                                      |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| Question                          | Which sentence is written well?                                              |
+| Option a                          | Ayanda plays with ben.                                                       |
+| Option b ✔                        | Ayanda plays with Ben.                                                       |
+| Option c                          | ayanda plays with Ben.                                                       |
+| Answer                            | Ayanda plays with Ben.                                                       |
+| Hint                              | Look at the start of each name.                                              |
+| Why (after answering)             | Ayanda and Ben are names, so both start with a capital letter.               |
+| Mix-up if a: CAPITAL_NAME_MISSING | Leaves out the capital letter at the start of the name of a person or place. |
+| Mix-up if c: CAPITAL_MISSING      | Leaves out the capital letter at the start of the sentence.                  |
+
+### ENGHL-G2-T1-04-07-Q5: Word bank
+
+|                                   | English                                                                      |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| Question                          | We went to ___ by train.                                                     |
+| Option a                          | cape town                                                                    |
+| Option b                          | Cape town                                                                    |
+| Option c ✔                        | Cape Town                                                                    |
+| Answer                            | Cape Town                                                                    |
+| Hint                              | It is the name of a place.                                                   |
+| Why (after answering)             | Cape Town is a place: each part starts with a capital letter.                |
+| Mix-up if a: CAPITAL_NAME_MISSING | Leaves out the capital letter at the start of the name of a person or place. |
+| Mix-up if b: CAPITAL_NAME_MISSING | Leaves out the capital letter at the start of the name of a person or place. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T1-04-07-Q6: Choose all that apply
+
+|                       | English                                                 |
+| --------------------- | ------------------------------------------------------- |
+| Question              | Which words need a capital letter?                      |
+| Option a ✔            | kim                                                     |
+| Option b ✔            | soweto                                                  |
+| Option c              | table                                                   |
+| Option d              | bird                                                    |
+| Answer                | kim, soweto                                             |
+| Hint                  | Names of people and places start with a capital letter. |
+| Why (after answering) | Kim is a name and Soweto is a place.                    |
+
+### ENGHL-G2-T1-04-07-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 1)    | Lungi                                                               |
+| Option b (place 3)    | a                                                                   |
+| Option c (place 4)    | book.                                                               |
+| Option d (place 2)    | reads                                                               |
+| Answer                | Lungi → reads → a → book.                                           |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | Lungi reads a book.                                                 |
+
+### ENGHL-G2-T1-04-07-Q8: True or false
+
+|                                 | English                                                               |
+| ------------------------------- | --------------------------------------------------------------------- |
+| Question                        | This is written well: i sing.                                         |
+| Answer                          | False                                                                 |
+| Hint                            | Look at the first letter.                                             |
+| Why (after answering)           | False. It should be: I sing. A sentence starts with a capital letter. |
+| Mix-up if true: CAPITAL_MISSING | Leaves out the capital letter at the start of the sentence.           |
+
 ## ENGHL-G2-T2-02-01
 
 ### ENGHL-G2-T2-02-01-Q1: Make the word (letter tiles)
@@ -926,41 +2252,112 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T2-02-01-Q3: Choose one
 
-|                       | English                               |
-| --------------------- | ------------------------------------- |
-| Question              | Which word ends with st?              |
-| Option a ✔            | nest                                  |
-| Option b              | net                                   |
-| Option c              | neck                                  |
-| Answer                | nest                                  |
-| Hint                  | Look for s and t together at the end. |
-| Why (after answering) | nest ends with st: ne-st.             |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with st?                 |
+| Option a ✔            | nest                                     |
+| Option b              | net                                      |
+| Option c              | neck                                     |
+| Answer                | nest                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | nest ends with st: ne-st.                |
+
+### ENGHL-G2-T2-02-01-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 💍 ring                                              |
+| Tile a                | r                                                    |
+| Tile b                | i                                                    |
+| Tile c                | ng                                                   |
+| Tile d                | nk                                                   |
+| Answer                | ring                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Ring: r-i-ng.                                        |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T2-02-01-Q5: Choose one
+
+|                                   | English                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                          | Which word starts with sl?                                                                           |
+| Option a                          | lip                                                                                                  |
+| Option b                          | snip                                                                                                 |
+| Option c                          | ship                                                                                                 |
+| Option d ✔                        | slip                                                                                                 |
+| Answer                            | slip                                                                                                 |
+| Hint                              | Say each word. Listen to the first two sounds.                                                       |
+| Why (after answering)             | slip starts with sl: sl-i-p.                                                                         |
+| Mix-up if a: BLEND_LETTER_MISSING | Hears only one of the two sounds of a blend (for example cap for clap).                              |
+| Mix-up if b: BLEND_MIXUP          | Mixes up two blends that sound alike (for example gl and gr, sn and st).                             |
+| Mix-up if c: WRONG_START_SOUND    | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
+
+### ENGHL-G2-T2-02-01-Q6: Word bank
+
+|                              | English                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Question                     | Wash the cups in the ___.                                         |
+| Option a ✔                   | sink                                                              |
+| Option b                     | sing                                                              |
+| Option c                     | sick                                                              |
+| Answer                       | sink                                                              |
+| Hint                         | Read the sentence. Which word makes sense?                        |
+| Why (after answering)        | Wash the cups in the sink. sink ends with nk.                     |
+| Mix-up if b: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-01-Q7: Choose all that apply
+
+|                       | English                                       |
+| --------------------- | --------------------------------------------- |
+| Question              | Which words end with nt?                      |
+| Option a              | plan                                          |
+| Option b ✔            | tent                                          |
+| Option c ✔            | plant                                         |
+| Option d              | ten                                           |
+| Answer                | tent, plant                                   |
+| Hint                  | Say each word. Listen to the last two sounds. |
+| Why (after answering) | tent and plant end with nt.                   |
+
+### ENGHL-G2-T2-02-01-Q8: True or false
+
+|                                    | English                                                                                              |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                           | Shop and ship start the same.                                                                        |
+| Answer                             | True                                                                                                 |
+| Hint                               | Say both words. Listen to the first sound.                                                           |
+| Why (after answering)              | True. Both start with sh.                                                                            |
+| Mix-up if false: WRONG_START_SOUND | Picks a word with a different first sound, often one that sounds alike (j and ch, z and s, w and r). |
 
 ## ENGHL-G2-T2-02-02
 
 ### ENGHL-G2-T2-02-02-Q1: Choose one
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | Which word starts with str?                |
-| Option a ✔            | strap                                      |
-| Option b              | trap                                       |
-| Option c              | star                                       |
-| Answer                | strap                                      |
-| Hint                  | Look for s, t and r together at the start. |
-| Why (after answering) | strap starts with str: str-ap.             |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with str?               |
+| Option a ✔            | strap                                     |
+| Option b              | trap                                      |
+| Option c              | star                                      |
+| Answer                | strap                                     |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | strap starts with str: str-ap.            |
 
 ### ENGHL-G2-T2-02-02-Q2: Choose one
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | Which word starts with spr?                |
-| Option a ✔            | spring                                     |
-| Option b              | sing                                       |
-| Option c              | ring                                       |
-| Answer                | spring                                     |
-| Hint                  | Look for s, p and r together at the start. |
-| Why (after answering) | spring starts with spr: spr-ing.           |
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Question              | Which word starts with spr?               |
+| Option a ✔            | spring                                    |
+| Option b              | sing                                      |
+| Option c              | ring                                      |
+| Answer                | spring                                    |
+| Hint                  | Say each word. Listen to the first sound. |
+| Why (after answering) | spring starts with spr: spr-ing.          |
 
 ### ENGHL-G2-T2-02-02-Q3: Word bank
 
@@ -976,6 +2373,75 @@ The child sees the pictures without their words.
 
 The gap is shown as `___`.
 
+### ENGHL-G2-T2-02-02-Q4: Choose one
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | Which word starts with scr?                                                           |
+| Option a                           | cub                                                                                   |
+| Option b ✔                         | scrub                                                                                 |
+| Option c                           | shrub                                                                                 |
+| Answer                             | scrub                                                                                 |
+| Hint                               | Say each word. Listen to the first three sounds.                                      |
+| Why (after answering)              | scrub starts with scr: scr-u-b.                                                       |
+| Mix-up if a: BLEND3_LETTER_MISSING | Hears only part of a three-letter blend (for example crub for scrub, tree for three). |
+| Mix-up if c: BLEND_MIXUP           | Mixes up two blends that sound alike (for example gl and gr, sn and st).              |
+
+### ENGHL-G2-T2-02-02-Q5: Word bank
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | The frog jumped in with a big ___.                                                    |
+| Option a                           | sash                                                                                  |
+| Option b                           | smash                                                                                 |
+| Option c ✔                         | splash                                                                                |
+| Answer                             | splash                                                                                |
+| Hint                               | Read the sentence. Which word makes sense?                                            |
+| Why (after answering)              | The frog jumped in with a big splash. splash starts with spl.                         |
+| Mix-up if a: BLEND3_LETTER_MISSING | Hears only part of a three-letter blend (for example crub for scrub, tree for three). |
+| Mix-up if b: BLEND_MIXUP           | Mixes up two blends that sound alike (for example gl and gr, sn and st).              |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-02-Q6: Choose all that apply
+
+|                       | English                                          |
+| --------------------- | ------------------------------------------------ |
+| Question              | Which words start with thr?                      |
+| Option a              | free                                             |
+| Option b ✔            | three                                            |
+| Option c              | tree                                             |
+| Option d ✔            | thrill                                           |
+| Answer                | three, thrill                                    |
+| Hint                  | Say each word. Listen to the first three sounds. |
+| Why (after answering) | three and thrill start with thr.                 |
+
+### ENGHL-G2-T2-02-02-Q7: True or false
+
+|                              | English                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| Question                     | Splat and split start the same.                                          |
+| Answer                       | True                                                                     |
+| Hint                         | Say both words. Listen to the first three sounds.                        |
+| Why (after answering)        | True. Both start with spl.                                               |
+| Mix-up if false: BLEND_MIXUP | Mixes up two blends that sound alike (for example gl and gr, sn and st). |
+
+### ENGHL-G2-T2-02-02-Q8: Word bank
+
+|                                    | English                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Question                           | We walk down the ___ to school.                                                       |
+| Option a ✔                         | street                                                                                |
+| Option b                           | sweet                                                                                 |
+| Option c                           | steep                                                                                 |
+| Answer                             | street                                                                                |
+| Hint                               | Read the sentence. Which word makes sense?                                            |
+| Why (after answering)              | We walk down the street. street starts with str.                                      |
+| Mix-up if b: BLEND_MIXUP           | Mixes up two blends that sound alike (for example gl and gr, sn and st).              |
+| Mix-up if c: BLEND3_LETTER_MISSING | Hears only part of a three-letter blend (for example crub for scrub, tree for three). |
+
+The gap is shown as `___`.
+
 ## ENGHL-G2-T2-02-03
 
 ### ENGHL-G2-T2-02-03-Q1: Choose one
@@ -987,7 +2453,7 @@ The gap is shown as `___`.
 | Option b              | cat                                      |
 | Option c              | cash                                     |
 | Answer                | catch                                    |
-| Hint                  | Look for t, c and h together at the end. |
+| Hint                  | Say each word. Listen to the last sound. |
 | Why (after answering) | catch ends with tch: ca-tch.             |
 
 ### ENGHL-G2-T2-02-03-Q2: Word bank
@@ -1015,6 +2481,78 @@ The gap is shown as `___`.
 | Answer                | match                                  |
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | patch and match both end with -atch.   |
+
+### ENGHL-G2-T2-02-03-Q4: Word bank
+
+|                              | English                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Question                     | The dog will ___ the stick.                                       |
+| Option a                     | fresh                                                             |
+| Option b ✔                   | fetch                                                             |
+| Option c                     | fed                                                               |
+| Answer                       | fetch                                                             |
+| Hint                         | Read the sentence. Which word makes sense?                        |
+| Why (after answering)        | The dog will fetch the stick. fetch ends with tch.                |
+| Mix-up if a: DIGRAPH_MIXUP   | Mixes up the end sounds sh, ch, th and s.                         |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-03-Q5: Choose one
+
+|                                    | English                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
+| Question                           | Which spelling is right?                                                      |
+| Picture                            | ⌚ watch                                                                      |
+| Option a                           | wach                                                                          |
+| Option b                           | woch                                                                          |
+| Option c ✔                         | watch                                                                         |
+| Answer                             | watch                                                                         |
+| Hint                               | Look at the picture. Look carefully at the end of each word.                  |
+| Why (after answering)              | watch ends with tch: wa-tch.                                                  |
+| Mix-up if a: TCH_SPELLING          | Mixes up the endings tch and ch (for example cach for catch, mutch for much). |
+| Mix-up if b: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written.                 |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T2-02-03-Q6: Choose all that apply
+
+|                       | English                                         |
+| --------------------- | ----------------------------------------------- |
+| Question              | Which words end with tch?                       |
+| Option a              | dish                                            |
+| Option b ✔            | ditch                                           |
+| Option c              | rich                                            |
+| Option d ✔            | itch                                            |
+| Answer                | ditch, itch                                     |
+| Hint                  | Look carefully at the last letters.             |
+| Why (after answering) | itch and ditch end with tch. rich ends with ch. |
+
+### ENGHL-G2-T2-02-03-Q7: True or false
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Much ends with tch.                                                           |
+| Answer                       | False                                                                         |
+| Hint                         | Look carefully at the last letters.                                           |
+| Why (after answering)        | False. much ends with ch: mu-ch.                                              |
+| Mix-up if true: TCH_SPELLING | Mixes up the endings tch and ch (for example cach for catch, mutch for much). |
+
+### ENGHL-G2-T2-02-03-Q8: Word bank
+
+|                              | English                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Question                     | The eggs will ___ soon.                                           |
+| Option a ✔                   | hatch                                                             |
+| Option b                     | hat                                                               |
+| Option c                     | has                                                               |
+| Answer                       | hatch                                                             |
+| Hint                         | Read the sentence. Which word makes sense?                        |
+| Why (after answering)        | The eggs will hatch soon. hatch ends with tch.                    |
+| Mix-up if b: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+| Mix-up if c: WRONG_END_SOUND | Listens to the start of the word but not to the sound at the end. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G2-T2-02-04
 
@@ -1064,6 +2602,81 @@ The child sees the pictures without their words.
 
 The child sees the pictures without their words.
 
+### ENGHL-G2-T2-02-04-Q4: Choose one
+
+|                                 | English                                                                                                  |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                        | Which one has ea like eat?                                                                               |
+| Option a ✔                      | 🍃 leaf                                                                                                  |
+| Option b                        | 🍞 bread                                                                                                 |
+| Option c                        | 🛏️ bed                                                                                                   |
+| Option d                        | 🍋 lemon                                                                                                 |
+| Answer                          | leaf                                                                                                     |
+| Hint                            | Say the name of each picture. Listen for the sound.                                                      |
+| Why (after answering)           | Leaf has ea, like eat. Bread has ea too, but it sounds like bed.                                         |
+| Mix-up if b: SOUND_FAMILY_MIXUP | Groups words because a letter looks the same, not because they share the sound family.                   |
+| Mix-up if c: VOWEL_PAIR_SHORT   | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if d: VOWEL_PAIR_SHORT   | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T2-02-04-Q5: Word bank
+
+|                               | English                                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                      | Hang your bag on the ___.                                                                                |
+| Option a ✔                    | hook                                                                                                     |
+| Option b                      | hack                                                                                                     |
+| Option c                      | hug                                                                                                      |
+| Answer                        | hook                                                                                                     |
+| Hint                          | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)         | Hang it on the hook. hook has oo, like book.                                                             |
+| Mix-up if b: VOWEL_PAIR_SHORT | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if c: VOWEL_PAIR_SHORT | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-04-Q6: Word bank
+
+|                                  | English                                                           |
+| -------------------------------- | ----------------------------------------------------------------- |
+| Question                         | We sail on the lake in a ___.                                     |
+| Option a                         | beat                                                              |
+| Option b                         | bait                                                              |
+| Option c ✔                       | boat                                                              |
+| Answer                           | boat                                                              |
+| Hint                             | Read the sentence. Which word makes sense?                        |
+| Why (after answering)            | We sail in a boat. boat has oa.                                   |
+| Mix-up if a: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs. |
+| Mix-up if b: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-04-Q7: Match
+
+|                       | English                                            |
+| --------------------- | -------------------------------------------------- |
+| Question              | Match each word to its vowels.                     |
+| Option a              | soap                                               |
+| Option b              | seat                                               |
+| Option c              | sail                                               |
+| Partner 1             | oa                                                 |
+| Partner 2             | ai                                                 |
+| Partner 3             | ea                                                 |
+| Answer                | soap – oa; seat – ea; sail – ai                    |
+| Hint                  | Look at the two vowels in the middle of each word. |
+| Why (after answering) | s-oa-p, s-ea-t, s-ai-l.                            |
+
+### ENGHL-G2-T2-02-04-Q8: True or false
+
+|                                | English                                        |
+| ------------------------------ | ---------------------------------------------- |
+| Question                       | Wood has oo like book.                         |
+| Answer                         | True                                           |
+| Hint                           | Say wood and book. Listen to the middle sound. |
+| Why (after answering)          | True. wood and book have the same oo sound.    |
+| Mix-up if false: OO_LONG_SHORT | Mixes up the two sounds of oo (moon and book). |
+
 ## ENGHL-G2-T2-02-05
 
 ### ENGHL-G2-T2-02-05-Q1: Choose one
@@ -1110,6 +2723,79 @@ The child sees the pictures without their words.
 
 The gap is shown as `___`.
 
+### ENGHL-G2-T2-02-05-Q4: Choose one
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Which one has a silent e?                                                                           |
+| Option a ✔                    | ✈️ plane                                                                                            |
+| Option b                      | 🌱 plant                                                                                            |
+| Option c                      | 🪐 planet                                                                                           |
+| Answer                        | plane                                                                                               |
+| Hint                          | Say each word. Which vowel says its name?                                                           |
+| Why (after answering)         | Plane: p-l-a-n-e. The e is silent and the a says its name.                                          |
+| Mix-up if b: SILENT_E_MISSING | Does not yet see or hear the silent e that makes the vowel say its name (for example tap for tape). |
+| Mix-up if c: SILENT_E_MISSING | Does not yet see or hear the silent e that makes the vowel say its name (for example tap for tape). |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T2-02-05-Q5: Word bank
+
+|                               | English                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                      | Stick the paper down with ___.                                                                      |
+| Option a                      | tap                                                                                                 |
+| Option b ✔                    | tape                                                                                                |
+| Option c                      | tip                                                                                                 |
+| Answer                        | tape                                                                                                |
+| Hint                          | Read the sentence. Which word makes sense?                                                          |
+| Why (after answering)         | Stick it with tape. The silent e makes the a say its name.                                          |
+| Mix-up if a: SILENT_E_MISSING | Does not yet see or hear the silent e that makes the vowel say its name (for example tap for tape). |
+| Mix-up if c: MIDDLE_VOWEL     | Mixes up the short vowel sound in the middle of the word (a, e, i, o, u).                           |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-05-Q6: Choose one
+
+|                               | English                                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                      | Which word has ea like eat?                                                                              |
+| Option a                      | set                                                                                                      |
+| Option b                      | sat                                                                                                      |
+| Option c ✔                    | seat                                                                                                     |
+| Answer                        | seat                                                                                                     |
+| Hint                          | Say each word. Listen for the sound in eat.                                                              |
+| Why (after answering)         | seat has ea, like eat.                                                                                   |
+| Mix-up if a: VOWEL_PAIR_SHORT | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if b: VOWEL_PAIR_SHORT | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+
+### ENGHL-G2-T2-02-05-Q7: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🌹 rose                                              |
+| Tile a                | r                                                    |
+| Tile b                | o                                                    |
+| Tile c                | s                                                    |
+| Tile d                | e                                                    |
+| Tile e                | oa                                                   |
+| Answer                | rose                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Rose: r-o-s-e. The e is silent.                      |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T2-02-05-Q8: True or false
+
+|                                   | English                                                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                          | Note has a silent e.                                                                                |
+| Answer                            | True                                                                                                |
+| Hint                              | Look at the end of the word.                                                                        |
+| Why (after answering)             | True. note: the e is silent and the o says its name.                                                |
+| Mix-up if false: SILENT_E_MISSING | Does not yet see or hear the silent e that makes the vowel say its name (for example tap for tape). |
+
 ## ENGHL-G2-T2-02-06
 
 ### ENGHL-G2-T2-02-06-Q1: Choose one
@@ -1155,6 +2841,76 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGHL-G2-T2-02-06-Q4: Word bank
+
+|                                  | English                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                         | What ___ is it? It is two o'clock.                                                  |
+| Option a ✔                       | time                                                                                |
+| Option b                         | tame                                                                                |
+| Option c                         | team                                                                                |
+| Answer                           | time                                                                                |
+| Hint                             | Read the sentence. Which word makes sense?                                          |
+| Why (after answering)            | What time is it? time has a silent e.                                               |
+| Mix-up if b: LOOKS_LIKE_WORD     | Picks a word that looks like the right one but does not make sense in the sentence. |
+| Mix-up if c: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                   |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-06-Q5: Word bank
+
+|                               | English                                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                      | Wash your hands with ___ and water.                                                                      |
+| Option a                      | sap                                                                                                      |
+| Option b ✔                    | soap                                                                                                     |
+| Option c                      | sock                                                                                                     |
+| Answer                        | soap                                                                                                     |
+| Hint                          | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)         | Wash with soap and water. soap has oa.                                                                   |
+| Mix-up if a: VOWEL_PAIR_SHORT | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+| Mix-up if c: LOOKS_LIKE_WORD  | Picks a word that looks like the right one but does not make sense in the sentence.                      |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-02-06-Q6: True or false
+
+|                                 | English                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| Question                        | Rain and ran sound the same.                                            |
+| Answer                          | False                                                                   |
+| Hint                            | Say both words slowly. Listen to the middle.                            |
+| Why (after answering)           | False. rain has ai, like train. ran has a short a.                      |
+| Mix-up if true: READS_ONE_VOWEL | Reads only the first letter of a vowel pair (for example tap for tray). |
+
+### ENGHL-G2-T2-02-06-Q7: Choose all that apply
+
+|                       | English                            |
+| --------------------- | ---------------------------------- |
+| Question              | Which words have a silent e?       |
+| Option a ✔            | home                               |
+| Option b ✔            | bike                               |
+| Option c              | bin                                |
+| Option d              | hot                                |
+| Answer                | home, bike                         |
+| Hint                  | Look at the end of each word.      |
+| Why (after answering) | bike and home end with a silent e. |
+
+### ENGHL-G2-T2-02-06-Q8: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | joe-boat                                 |
+| Question                 | What is tied to the boat?                |
+| Option a                 | a kite                                   |
+| Option b                 | a coat                                   |
+| Option c ✔               | a rope                                   |
+| Answer                   | a rope                                   |
+| Hint                     | Read the third sentence.                 |
+| Why (after answering)    | He ties a rope to it.                    |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+
 ## ENGHL-G2-T2-03-03
 
 ### ENGHL-G2-T2-03-03-Q1: Choose one
@@ -1196,6 +2952,77 @@ The child sees the pictures without their words.
 | Hint                  | Look at the short lines and the rhyming words. |
 | Why (after answering) | Rain is a poem: it has short lines that rhyme. |
 
+### ENGHL-G2-T2-03-03-Q4: Best explanation
+
+|                                 | English                                                   |
+| ------------------------------- | --------------------------------------------------------- |
+| Passage                         | lion-mouse                                                |
+| Question                        | Why did the mouse help him?                               |
+| Option a ✔                      | Because the lion had let her go.                          |
+| Option b                        | Because the lion laughed at her.                          |
+| Option c                        | Because she wanted to eat the rope.                       |
+| Answer                          | Because the lion had let her go.                          |
+| Hint                            | Think about what the lion did for the mouse at the start. |
+| Why (after answering)           | The lion let the mouse go, so later she helped him.       |
+| Mix-up if b: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.         |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.                  |
+
+### ENGHL-G2-T2-03-03-Q5: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | rain-poem                                          |
+| Question                        | What is falling on the roof?                       |
+| Option a                        | puddles                                            |
+| Option b ✔                      | rain                                               |
+| Option c                        | leaves                                             |
+| Answer                          | rain                                               |
+| Hint                            | Read the title and the first two lines.            |
+| Why (after answering)           | Rain is falling on the roof.                       |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.           |
+
+### ENGHL-G2-T2-03-03-Q6: Choose one
+
+|                              | English                                                               |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Passage                      | dish-song                                                             |
+| Question                     | Which line rhymes with plate?                                         |
+| Option a                     | Dry, dry, dry the cup,                                                |
+| Option b                     | Now we put the dishes up!                                             |
+| Option c ✔                   | Splash, splash, don't be late.                                        |
+| Answer                       | Splash, splash, don't be late.                                        |
+| Hint                         | Rhyming words end with the same sound.                                |
+| Why (after answering)        | plate and late rhyme.                                                 |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word or line that does not rhyme: the end sound is different. |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word or line that does not rhyme: the end sound is different. |
+
+### ENGHL-G2-T2-03-03-Q7: Choose one
+
+|                              | English                                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| Passage                      | dish-song                                                           |
+| Question                     | Poems and songs often have what?                                    |
+| Option a ✔                   | rhyming words                                                       |
+| Option b                     | a list of things you need                                           |
+| Option c                     | Dear at the start                                                   |
+| Answer                       | rhyming words                                                       |
+| Hint                         | Think of the song and the poem you read.                            |
+| Why (after answering)        | Poems and songs often have rhyming words, like plate and late.      |
+| Mix-up if b: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+| Mix-up if c: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+
+### ENGHL-G2-T2-03-03-Q8: True or false
+
+|                             | English                                    |
+| --------------------------- | ------------------------------------------ |
+| Passage                     | rain-poem                                  |
+| Question                    | The poem is about sunshine.                |
+| Answer                      | False                                      |
+| Hint                        | Read the title.                            |
+| Why (after answering)       | False. The poem is about rain and puddles. |
+| Mix-up if true: NOT_IN_TEXT | Chooses something the text does not say.   |
+
 ## ENGHL-G2-T2-03-04
 
 ### ENGHL-G2-T2-03-04-Q1: Choose one
@@ -1236,6 +3063,76 @@ The child sees the pictures without their words.
 | Answer                | She chewed the rope.                        |
 | Hint                  | Read the last sentence.                     |
 | Why (after answering) | The mouse chewed the rope and set him free. |
+
+### ENGHL-G2-T2-03-04-Q4: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | fruit-stall                              |
+| Question                 | Where does the story happen?             |
+| Option a                 | at the train station                     |
+| Option b ✔               | at the taxi rank                         |
+| Option c                 | in Jabu's classroom                      |
+| Answer                   | at the taxi rank                         |
+| Hint                     | Read the first sentence.                 |
+| Why (after answering)    | Mama Thoko sells fruit at the taxi rank. |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T2-03-04-Q5: Choose all that apply
+
+|                       | English                                 |
+| --------------------- | --------------------------------------- |
+| Passage               | fruit-stall                             |
+| Question              | Who is in the story?                    |
+| Option a              | the bus driver                          |
+| Option b ✔            | Jabu                                    |
+| Option c              | Gogo                                    |
+| Option d ✔            | Mama Thoko                              |
+| Answer                | Jabu, Mama Thoko                        |
+| Hint                  | Look for the names in the story.        |
+| Why (after answering) | The story is about Mama Thoko and Jabu. |
+
+### ENGHL-G2-T2-03-04-Q6: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | fruit-stall                                        |
+| Question                        | Why did Jabu run?                                  |
+| Option a                        | to buy a mango                                     |
+| Option b                        | to catch a taxi                                    |
+| Option c ✔                      | to get the hat                                     |
+| Answer                          | to get the hat                                     |
+| Hint                            | What did the wind do?                              |
+| Why (after answering)           | The wind blew the hat away, and Jabu ran after it. |
+| Mix-up if a: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.  |
+| Mix-up if b: NOT_IN_TEXT        | Chooses something the text does not say.           |
+
+### ENGHL-G2-T2-03-04-Q7: Best explanation
+
+|                          | English                                                 |
+| ------------------------ | ------------------------------------------------------- |
+| Passage                  | fruit-stall                                             |
+| Question                 | Why did Jabu get a mango?                               |
+| Option a                 | Because Jabu asked to buy one.                          |
+| Option b                 | Because the mangoes fell off the table.                 |
+| Option c ✔               | Because he gave her hat back.                           |
+| Answer                   | Because he gave her hat back.                           |
+| Hint                     | What did Jabu do for Mama Thoko?                        |
+| Why (after answering)    | Jabu gave the hat back, so Mama Thoko gave him a mango. |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say.                |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.                |
+
+### ENGHL-G2-T2-03-04-Q8: True or false
+
+|                                 | English                                             |
+| ------------------------------- | --------------------------------------------------- |
+| Passage                         | fruit-stall                                         |
+| Question                        | Jabu sells fruit at the rank.                       |
+| Answer                          | False                                               |
+| Hint                            | Who sells fruit?                                    |
+| Why (after answering)           | False. Mama Thoko sells fruit.                      |
+| Mix-up if true: CHARACTER_MIXUP | Mixes up the characters: who did what in the story. |
 
 ## ENGHL-G2-T2-03-05
 
@@ -1279,6 +3176,77 @@ The child sees the pictures without their words.
 | Hint                  | What happened first? Read the story again.                                                                             |
 | Why (after answering) | The lion caught the mouse, let her go, was caught in a net and was set free.                                           |
 
+### ENGHL-G2-T2-03-05-Q4: Choose one
+
+|                          | English                                                   |
+| ------------------------ | --------------------------------------------------------- |
+| Passage                  | lolly-ad                                                  |
+| Question                 | Who is the advert for?                                    |
+| Option a                 | grown-ups at work                                         |
+| Option b ✔               | children                                                  |
+| Option c                 | babies                                                    |
+| Answer                   | children                                                  |
+| Hint                     | Read the first line.                                      |
+| Why (after answering)    | Kids, cool down after school! The advert is for children. |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say.                  |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say.                  |
+
+### ENGHL-G2-T2-03-05-Q5: Choose one
+
+|                                 | English                                                          |
+| ------------------------------- | ---------------------------------------------------------------- |
+| Passage                         | lolly-ad                                                         |
+| Question                        | What does the advert sell?                                       |
+| Option a                        | mangoes and oranges                                              |
+| Option b                        | school bags                                                      |
+| Option c ✔                      | fruit lollies                                                    |
+| Answer                          | fruit lollies                                                    |
+| Hint                            | Read the title.                                                  |
+| Why (after answering)           | It sells fruit lollies. Mango and orange are the kinds of lolly. |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text.               |
+| Mix-up if b: NOT_IN_TEXT        | Chooses something the text does not say.                         |
+
+### ENGHL-G2-T2-03-05-Q6: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | lolly-ad                                 |
+| Question                 | Where are the lollies sold?              |
+| Option a ✔               | at the school tuck shop                  |
+| Option b                 | at the beach                             |
+| Option c                 | at the bus stop                          |
+| Answer                   | at the school tuck shop                  |
+| Hint                     | Read the last line.                      |
+| Why (after answering)    | At the school tuck shop.                 |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T2-03-05-Q7: Choose one
+
+|                                 | English                                           |
+| ------------------------------- | ------------------------------------------------- |
+| Passage                         | fruit-stall                                       |
+| Question                        | What happened because of the wind?                |
+| Option a                        | Jabu got a mango.                                 |
+| Option b ✔                      | Mama Thoko's hat blew away.                       |
+| Option c                        | The bananas fell down.                            |
+| Answer                          | Mama Thoko's hat blew away.                       |
+| Hint                            | Read the third sentence.                          |
+| Why (after answering)           | A big wind blew Mama Thoko's hat away.            |
+| Mix-up if a: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens. |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.          |
+
+### ENGHL-G2-T2-03-05-Q8: True or false
+
+|                             | English                                  |
+| --------------------------- | ---------------------------------------- |
+| Passage                     | lolly-ad                                 |
+| Question                    | The lollies cost R60 each.               |
+| Answer                      | False                                    |
+| Hint                        | Find the price.                          |
+| Why (after answering)       | False. They cost R6 each.                |
+| Mix-up if true: NOT_IN_TEXT | Chooses something the text does not say. |
+
 ## ENGHL-G2-T2-03-06
 
 ### ENGHL-G2-T2-03-06-Q1: Choose one
@@ -1319,6 +3287,76 @@ The child sees the pictures without their words.
 | Answer                | at Bright Shop           |
 | Hint                  | Read the last line.      |
 | Why (after answering) | Only R20 at Bright Shop. |
+
+### ENGHL-G2-T2-03-06-Q4: Choose one
+
+|                              | English                                                               |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Passage                      | dish-song                                                             |
+| Question                     | Which word rhymes with cup?                                           |
+| Option a                     | plate                                                                 |
+| Option b                     | dry                                                                   |
+| Option c ✔                   | up                                                                    |
+| Answer                       | up                                                                    |
+| Hint                         | Rhyming words end with the same sound.                                |
+| Why (after answering)        | cup and up rhyme at the end of the last two lines.                    |
+| Mix-up if a: RHYME_NOT_HEARD | Picks a word or line that does not rhyme: the end sound is different. |
+| Mix-up if b: RHYME_NOT_HEARD | Picks a word or line that does not rhyme: the end sound is different. |
+
+### ENGHL-G2-T2-03-06-Q5: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | socks-ad                                 |
+| Question                 | Why are the socks good?                  |
+| Option a ✔               | They keep feet warm.                     |
+| Option b                 | They cost R200.                          |
+| Option c                 | They are for dogs.                       |
+| Answer                   | They keep feet warm.                     |
+| Hint                     | Read the first line.                     |
+| Why (after answering)    | Warm feet all winter.                    |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T2-03-06-Q6: Choose one
+
+|                              | English                                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| Passage                      | socks-ad                                                            |
+| Question                     | What kind of text is this?                                          |
+| Option a                     | a poem                                                              |
+| Option b ✔                   | an advert                                                           |
+| Option c                     | a story                                                             |
+| Answer                       | an advert                                                           |
+| Hint                         | Does it try to sell something?                                      |
+| Why (after answering)        | It tells you what to buy, the price and the shop: it is an advert.  |
+| Mix-up if a: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+| Mix-up if c: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+
+### ENGHL-G2-T2-03-06-Q7: Put in order
+
+|                       | English                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Passage               | dish-song                                                                                                         |
+| Question              | Put the song lines in order.                                                                                      |
+| Option a (place 2)    | Splash, splash, don't be late.                                                                                    |
+| Option b (place 4)    | Now we put the dishes up!                                                                                         |
+| Option c (place 1)    | Wash, wash, wash the plate,                                                                                       |
+| Option d (place 3)    | Dry, dry, dry the cup,                                                                                            |
+| Answer                | Wash, wash, wash the plate, → Splash, splash, don't be late. → Dry, dry, dry the cup, → Now we put the dishes up! |
+| Hint                  | Read the song again from the top.                                                                                 |
+| Why (after answering) | Wash, splash, dry, then put the dishes up.                                                                        |
+
+### ENGHL-G2-T2-03-06-Q8: True or false
+
+|                                  | English                                                             |
+| -------------------------------- | ------------------------------------------------------------------- |
+| Passage                          | dish-song                                                           |
+| Question                         | The song is about washing dishes.                                   |
+| Answer                           | True                                                                |
+| Hint                             | Read the title and each line.                                       |
+| Why (after answering)            | True. The song is about washing and drying the dishes.              |
+| Mix-up if false: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
 
 ## ENGHL-G2-T2-03-07
 
@@ -1361,6 +3399,77 @@ The child sees the pictures without their words.
 | Hint                  | Read what the lion did when the mouse spoke. |
 | Why (after answering) | The lion laughed, but he let her go.         |
 
+### ENGHL-G2-T2-03-07-Q4: Best explanation
+
+|                             | English                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| Passage                     | lion-mouse                                                                                |
+| Question                    | Why did the lion laugh?                                                                   |
+| Option a                    | Because the mouse tickled his nose.                                                       |
+| Option b                    | Because he was caught in a net.                                                           |
+| Option c ✔                  | Because he thought a mouse could not help him.                                            |
+| Answer                      | Because he thought a mouse could not help him.                                            |
+| Hint                        | What did the mouse say she would do one day?                                              |
+| Why (after answering)       | The mouse said she would help him one day. A big lion did not think a little mouse could. |
+| Mix-up if a: NOT_IN_TEXT    | Chooses something the text does not say.                                                  |
+| Mix-up if b: SEQUENCE_MIXUP | Picks something that happened at another point in the story.                              |
+
+### ENGHL-G2-T2-03-07-Q5: Choose one
+
+|                          | English                                                  |
+| ------------------------ | -------------------------------------------------------- |
+| Passage                  | fruit-stall                                              |
+| Question                 | What was Jabu like?                                      |
+| Option a ✔               | helpful                                                  |
+| Option b                 | lazy                                                     |
+| Option c                 | unkind                                                   |
+| Answer                   | helpful                                                  |
+| Hint                     | Think about what Jabu did.                               |
+| Why (after answering)    | Jabu ran after the hat and gave it back: he was helpful. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.                 |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say.                 |
+
+### ENGHL-G2-T2-03-07-Q6: Choose one
+
+|                                 | English                                              |
+| ------------------------------- | ---------------------------------------------------- |
+| Passage                         | lunch-box                                            |
+| Question                        | Why did Nomsa say thank you?                         |
+| Option a                        | She looked in her bag.                               |
+| Option b ✔                      | Pieter found her lunch box.                          |
+| Option c                        | Pieter gave her a new desk.                          |
+| Answer                          | Pieter found her lunch box.                          |
+| Hint                            | What did Pieter do?                                  |
+| Why (after answering)           | Pieter found her lunch box, so Nomsa said thank you. |
+| Mix-up if a: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.    |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.             |
+
+### ENGHL-G2-T2-03-07-Q7: True or false
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Passage                            | umbrella                                                      |
+| Question                           | Lwazi got wet in the rain.                                    |
+| Answer                             | False                                                         |
+| Hint                               | What did Kagiso do with his umbrella?                         |
+| Why (after answering)              | False. Kagiso shared his umbrella, so they both got home dry. |
+| Mix-up if true: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.             |
+
+### ENGHL-G2-T2-03-07-Q8: Choose one
+
+|                          | English                                                           |
+| ------------------------ | ----------------------------------------------------------------- |
+| Passage                  | lion-mouse                                                        |
+| Question                 | What does the story teach us?                                     |
+| Option a                 | Lions like to eat rope.                                           |
+| Option b                 | Mice are bigger than lions.                                       |
+| Option c ✔               | Small friends can help too.                                       |
+| Answer                   | Small friends can help too.                                       |
+| Hint                     | Think about who helped whom.                                      |
+| Why (after answering)    | The little mouse helped the big lion: small friends can help too. |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say.                          |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.                          |
+
 ## ENGHL-G2-T2-04-02
 
 ### ENGHL-G2-T2-04-02-Q1: Choose one
@@ -1401,6 +3510,73 @@ The child sees the pictures without their words.
 | Hint                  | A sentence starts with a capital letter and ends with a full stop.         |
 | Why (after answering) | “The bus is late.” starts with a capital letter and ends with a full stop. |
 
+### ENGHL-G2-T2-04-02-Q4: Choose one
+
+|                                | English                                                            |
+| ------------------------------ | ------------------------------------------------------------------ |
+| Question                       | Which shows two sentences?                                         |
+| Option a ✔                     | I ran. I fell.                                                     |
+| Option b                       | I ran I fell.                                                      |
+| Option c                       | i ran. i fell.                                                     |
+| Answer                         | I ran. I fell.                                                     |
+| Hint                           | A sentence starts with a capital letter and ends with a full stop. |
+| Why (after answering)          | I ran. I fell. Each sentence has a capital letter and a full stop. |
+| Mix-up if b: FULL_STOP_MISSING | Leaves out the full stop at the end of a telling sentence.         |
+| Mix-up if c: CAPITAL_MISSING   | Leaves out the capital letter at the start of the sentence.        |
+
+### ENGHL-G2-T2-04-02-Q5: Word bank
+
+|                                | English                                                    |
+| ------------------------------ | ---------------------------------------------------------- |
+| Question                       | Sam has a red ball___                                      |
+| Option a                       | ,                                                          |
+| Option b ✔                     | .                                                          |
+| Answer                         | .                                                          |
+| Hint                           | Is the sentence finished?                                  |
+| Why (after answering)          | The sentence is finished, so it ends with a full stop.     |
+| Mix-up if a: FULL_STOP_MISSING | Leaves out the full stop at the end of a telling sentence. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-02-Q6: True or false
+
+|                                 | English                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| Question                        | Sentences start with small letters.                         |
+| Answer                          | False                                                       |
+| Hint                            | Look at the first letter of a sentence.                     |
+| Why (after answering)           | False. A sentence starts with a capital letter.             |
+| Mix-up if true: CAPITAL_MISSING | Leaves out the capital letter at the start of the sentence. |
+
+### ENGHL-G2-T2-04-02-Q7: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in order.                                             |
+| Option a (place 2)    | goat                                                                |
+| Option b (place 3)    | eats                                                                |
+| Option c (place 1)    | The                                                                 |
+| Option d (place 4)    | grass.                                                              |
+| Answer                | The → goat → eats → grass.                                          |
+| Hint                  | The first word has a capital letter. The last word has a full stop. |
+| Why (after answering) | The goat eats grass.                                                |
+
+### ENGHL-G2-T2-04-02-Q8: Word bank
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Question                           | ___ is a bird in the tree.                                    |
+| Option a                           | Ther                                                          |
+| Option b ✔                         | There                                                         |
+| Option c                           | Theer                                                         |
+| Answer                             | There                                                         |
+| Hint                               | Look carefully at each letter.                                |
+| Why (after answering)              | There is spelled T-h-e-r-e.                                   |
+| Mix-up if a: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+| Mix-up if c: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G2-T2-04-03
 
 ### ENGHL-G2-T2-04-03-Q1: Word bank
@@ -1439,6 +3615,74 @@ The gap is shown as `___`.
 | Answer                | Lerato lives in Soweto.                                                           |
 | Hint                  | A sentence starts with a capital letter and ends with a full stop.                |
 | Why (after answering) | “Lerato lives in Soweto.” starts with a capital letter and ends with a full stop. |
+
+### ENGHL-G2-T2-04-03-Q4: Word bank
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Question                    | It is raining___                                             |
+| Option a ✔                  | .                                                            |
+| Option b                    | ?                                                            |
+| Answer                      | .                                                            |
+| Hint                        | Is it asking or telling?                                     |
+| Why (after answering)       | It tells something, so it ends with a full stop.             |
+| Mix-up if b: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-03-Q5: Choose one
+
+|                            | English                                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| Question                   | Which word needs a capital letter?                                                  |
+| Option a                   | chair                                                                               |
+| Option b                   | happy                                                                               |
+| Option c ✔                 | thabo                                                                               |
+| Answer                     | thabo                                                                               |
+| Hint                       | Which one is a name?                                                                |
+| Why (after answering)      | Thabo is a name, so it starts with a capital letter.                                |
+| Mix-up if a: EXTRA_CAPITAL | Puts a capital letter on a word that is not a name and does not start the sentence. |
+| Mix-up if b: EXTRA_CAPITAL | Puts a capital letter on a word that is not a name and does not start the sentence. |
+
+### ENGHL-G2-T2-04-03-Q6: Word bank
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Question                           | Lebo likes to play at ___.                                    |
+| Option a ✔                         | home                                                          |
+| Option b                           | hom                                                           |
+| Option c                           | hoem                                                          |
+| Answer                             | home                                                          |
+| Hint                               | Look carefully at each letter.                                |
+| Why (after answering)              | home is spelled h-o-m-e.                                      |
+| Mix-up if b: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+| Mix-up if c: LETTERS_SWAPPED       | Has the right letters but in a different order.               |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-03-Q7: Choose one
+
+|                             | English                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| Question                    | Which goes on the g page?                                         |
+| Option a                    | bag                                                               |
+| Option b ✔                  | gum                                                               |
+| Option c                    | egg                                                               |
+| Answer                      | gum                                                               |
+| Hint                        | Look at the first letter.                                         |
+| Why (after answering)       | gum starts with g. bag and egg end with g.                        |
+| Mix-up if a: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+| Mix-up if c: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+
+### ENGHL-G2-T2-04-03-Q8: True or false
+
+|                                       | English                                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------- |
+| Question                              | Names start with a capital letter.                                           |
+| Answer                                | True                                                                         |
+| Hint                                  | Think of Lerato and Soweto.                                                  |
+| Why (after answering)                 | True. Names of people and places start with a capital letter.                |
+| Mix-up if false: CAPITAL_NAME_MISSING | Leaves out the capital letter at the start of the name of a person or place. |
 
 ## ENGHL-G2-T2-04-04
 
@@ -1479,6 +3723,81 @@ The gap is shown as `___`.
 | Answer                | lovely                                     |
 | Hint                  | Read the sentence. Which word makes sense? |
 | Why (after answering) | Thank you for the lovely present.          |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-04-Q4: Choose one
+
+|                          | English                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | thank-card                                                                   |
+| Question                 | Who wrote the card?                                                          |
+| Option a                 | Uncle Sam                                                                    |
+| Option b                 | the bike shop                                                                |
+| Option c ✔               | Khanya                                                                       |
+| Answer                   | Khanya                                                                       |
+| Hint                     | Look at the end of the card.                                                 |
+| Why (after answering)    | Love, Khanya: Khanya wrote the card.                                         |
+| Mix-up if a: CARD_PART   | Mixes up the parts of a card: who it is to, the message, and who it is from. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.                                     |
+
+### ENGHL-G2-T2-04-04-Q5: Choose one
+
+|                           | English                                                        |
+| ------------------------- | -------------------------------------------------------------- |
+| Passage                   | thank-card                                                     |
+| Question                  | Why did Khanya write the card?                                 |
+| Option a ✔                | to say thank you for a bike                                    |
+| Option b                  | to say happy birthday                                          |
+| Option c                  | to ask Uncle Sam to come and visit                             |
+| Answer                    | to say thank you for a bike                                    |
+| Hint                      | Read the first line after Dear.                                |
+| Why (after answering)     | Thank you for the blue bike.                                   |
+| Mix-up if b: CARD_PURPOSE | Mixes up what the card is for (get well, birthday, thank you). |
+| Mix-up if c: CARD_PURPOSE | Mixes up what the card is for (get well, birthday, thank you). |
+
+### ENGHL-G2-T2-04-04-Q6: Put in order
+
+|                       | English                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| Question              | Put the card in order.                                     |
+| Option a (place 4)    | Khanya                                                     |
+| Option b (place 2)    | Thank you for the bike.                                    |
+| Option c (place 3)    | Love,                                                      |
+| Option d (place 1)    | Dear Uncle Sam,                                            |
+| Answer                | Dear Uncle Sam, → Thank you for the bike. → Love, → Khanya |
+| Hint                  | How does a card start? How does it end?                    |
+| Why (after answering) | Greeting, message, Love, then the name.                    |
+
+### ENGHL-G2-T2-04-04-Q7: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Every day Khanya ___ the bike.                                                                   |
+| Option a                     | riding                                                                                           |
+| Option b ✔                   | rides                                                                                            |
+| Option c                     | ride                                                                                             |
+| Answer                       | rides                                                                                            |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?                              |
+| Why (after answering)        | Every day tells us it happens now, again and again: rides.                                       |
+| Mix-up if a: ENDING_MIXUP    | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+| Mix-up if c: ENDING_LEFT_OFF | Leaves off the ending the sentence needs (-s, -es, -ing or -ed).                                 |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-04-Q8: Word bank
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Last summer we ___ in the sea.                                                |
+| Option a                     | swim                                                                          |
+| Option b                     | swims                                                                         |
+| Option c ✔                   | swam                                                                          |
+| Answer                       | swam                                                                          |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?           |
+| Why (after answering)        | Last summer is before now: swam.                                              |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+| Mix-up if b: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
 
 The gap is shown as `___`.
 
@@ -1524,6 +3843,78 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G2-T2-04-05-Q4: Choose one
+
+|                              | English                                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| Question                     | Edit this: we play ball                                                             |
+| Option a ✔                   | We play ball.                                                                       |
+| Option b                     | we play ball.                                                                       |
+| Option c                     | We Play ball.                                                                       |
+| Answer                       | We play ball.                                                                       |
+| Hint                         | A sentence starts with a capital letter and ends with a full stop.                  |
+| Why (after answering)        | We play ball. A capital letter at the start and a full stop at the end.             |
+| Mix-up if b: CAPITAL_MISSING | Leaves out the capital letter at the start of the sentence.                         |
+| Mix-up if c: EXTRA_CAPITAL   | Puts a capital letter on a word that is not a name and does not start the sentence. |
+
+### ENGHL-G2-T2-04-05-Q5: Word bank
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Right now the birds ___.                                                      |
+| Option a                     | sang                                                                          |
+| Option b ✔                   | are singing                                                                   |
+| Option c                     | will sing                                                                     |
+| Answer                       | are singing                                                                   |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?           |
+| Why (after answering)        | Right now: it is happening, so are singing.                                   |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+| Mix-up if c: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-05-Q6: Word bank
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Last Sunday we ___ a cake.                                                    |
+| Option a                     | bake                                                                          |
+| Option b                     | bakes                                                                         |
+| Option c ✔                   | baked                                                                         |
+| Answer                       | baked                                                                         |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?           |
+| Why (after answering)        | Last Sunday is before now: baked.                                             |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+| Mix-up if b: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-05-Q7: Word bank
+
+|                                    | English                                                       |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Question                           | Ben ___ a new hat.                                            |
+| Option a ✔                         | has                                                           |
+| Option b                           | haz                                                           |
+| Option c                           | hsa                                                           |
+| Answer                             | has                                                           |
+| Hint                               | Look carefully at each letter.                                |
+| Why (after answering)              | has is spelled h-a-s.                                         |
+| Mix-up if b: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written. |
+| Mix-up if c: LETTERS_SWAPPED       | Has the right letters but in a different order.               |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-05-Q8: True or false
+
+|                                  | English                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| Question                         | We edit to fix our mistakes.                                                  |
+| Answer                           | True                                                                          |
+| Hint                             | What do we do when we check our writing?                                      |
+| Why (after answering)            | True. When we edit, we check our writing and fix it.                          |
+| Mix-up if false: WRITING_PROCESS | Does not yet know the writing steps: draft, write, then check and fix (edit). |
+
 ## ENGHL-G2-T2-04-06
 
 ### ENGHL-G2-T2-04-06-Q1: Word bank
@@ -1568,6 +3959,76 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G2-T2-04-06-Q4: Word bank
+
+|                                | English                                                                                            |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Question                       | The cat hides ___ the bed.                                                                         |
+| Option a                       | of                                                                                                 |
+| Option b ✔                     | under                                                                                              |
+| Option c                       | with                                                                                               |
+| Answer                         | under                                                                                              |
+| Hint                           | Think about where it is.                                                                           |
+| Why (after answering)          | The cat hides under the bed.                                                                       |
+| Mix-up if a: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+| Mix-up if c: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-06-Q5: Word bank
+
+|                                | English                                                                                            |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Question                       | The children wait ___ the bus stop.                                                                |
+| Option a                       | of                                                                                                 |
+| Option b                       | into                                                                                               |
+| Option c ✔                     | at                                                                                                 |
+| Answer                         | at                                                                                                 |
+| Hint                           | Think about where they are.                                                                        |
+| Why (after answering)          | The children wait at the bus stop.                                                                 |
+| Mix-up if a: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+| Mix-up if b: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T2-04-06-Q6: Choose one
+
+|                                | English                                                                                            |
+| ------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Question                       | Which word tells where?                                                                            |
+| Option a ✔                     | behind                                                                                             |
+| Option b                       | happy                                                                                              |
+| Option c                       | jump                                                                                               |
+| Answer                         | behind                                                                                             |
+| Hint                           | Which word can tell us where a thing is?                                                           |
+| Why (after answering)          | behind tells where: The ball is behind the door.                                                   |
+| Mix-up if b: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+| Mix-up if c: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+
+### ENGHL-G2-T2-04-06-Q7: True or false
+
+|                                    | English                                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Question                           | Under is the opposite of over.                                                                     |
+| Answer                             | True                                                                                               |
+| Hint                               | Think of a bridge over a river and a fish under it.                                                |
+| Why (after answering)              | True. Over is on top, under is below.                                                              |
+| Mix-up if false: PREPOSITION_MIXUP | Mixes up position words (in, on, under, at, next to), or does not yet know which words tell where. |
+
+### ENGHL-G2-T2-04-06-Q8: Choose one
+
+|                              | English                                                                |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Question                     | Which question is written well?                                        |
+| Option a                     | where is Lindi?                                                        |
+| Option b ✔                   | Where is Lindi?                                                        |
+| Option c                     | Where is Lindi.                                                        |
+| Answer                       | Where is Lindi?                                                        |
+| Hint                         | Look at the first letter and the last mark.                            |
+| Why (after answering)        | Where is Lindi? A capital letter, and a question mark because it asks. |
+| Mix-up if a: CAPITAL_MISSING | Leaves out the capital letter at the start of the sentence.            |
+| Mix-up if c: PUNCT_ASK_TELL  | Mixes up a question mark (asking) and a full stop (telling).           |
+
 ## ENGHL-G2-T2-04-07
 
 ### ENGHL-G2-T2-04-07-Q1: Choose one
@@ -1605,6 +4066,71 @@ The gap is shown as `___`.
 | Answer                | home                                                                             |
 | Hint                  | Look at the first letter of each word. Which letter comes first in the alphabet? |
 | Why (after answering) | home starts with h, which comes first in the alphabet.                           |
+
+### ENGHL-G2-T2-04-07-Q4: Choose one
+
+|                        | English                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Question               | Which comes last in ABC order?                                                  |
+| Option a               | rope                                                                            |
+| Option b               | sun                                                                             |
+| Option c ✔             | web                                                                             |
+| Answer                 | web                                                                             |
+| Hint                   | Look at the first letter of each word.                                          |
+| Why (after answering)  | r, s, w: w comes last, so web is last.                                          |
+| Mix-up if a: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+| Mix-up if b: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+
+### ENGHL-G2-T2-04-07-Q5: Put in order
+
+|                       | English                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| Question              | Put the words in ABC order.                                         |
+| Option a (place 1)    | jug                                                                 |
+| Option b (place 2)    | kettle                                                              |
+| Option c (place 4)    | tin                                                                 |
+| Option d (place 3)    | pot                                                                 |
+| Answer                | jug → kettle → pot → tin                                            |
+| Hint                  | Look at the first letter of each word. Say the alphabet: a, b, c... |
+| Why (after answering) | jug, kettle, pot, tin: j, k, p, t.                                  |
+
+### ENGHL-G2-T2-04-07-Q6: Choose one
+
+|                             | English                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| Question                    | Which goes on the p page?                                         |
+| Option a ✔                  | pan                                                               |
+| Option b                    | nap                                                               |
+| Option c                    | top                                                               |
+| Answer                      | pan                                                               |
+| Hint                        | Look at the first letter.                                         |
+| Why (after answering)       | pan starts with p. nap and top end with p.                        |
+| Mix-up if b: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+| Mix-up if c: WORD_BANK_PAGE | Puts a word on the page of a letter that is not its first letter. |
+
+### ENGHL-G2-T2-04-07-Q7: True or false
+
+|                           | English                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| Question                  | Fish is before bird in ABC.                                                     |
+| Answer                    | False                                                                           |
+| Hint                      | Which comes first in the alphabet, b or f?                                      |
+| Why (after answering)     | False. b comes before f, so bird comes before fish.                             |
+| Mix-up if true: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+
+### ENGHL-G2-T2-04-07-Q8: Choose one
+
+|                        | English                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Question               | Which fits between hen and jam?                                                 |
+| Option a               | gum                                                                             |
+| Option b ✔             | ink                                                                             |
+| Option c               | kid                                                                             |
+| Answer                 | ink                                                                             |
+| Hint                   | Say the alphabet: h, ?, j.                                                      |
+| Why (after answering)  | h, i, j: ink fits between hen and jam.                                          |
+| Mix-up if a: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
+| Mix-up if c: ABC_ORDER | Does not yet use the order of the alphabet to sort words by their first letter. |
 
 ## ENGHL-G2-T3-02-01
 
@@ -4382,15 +6908,15 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T4-02-01-Q2: Choose one
 
-|                       | English                      |
-| --------------------- | ---------------------------- |
-| Question              | Which word ends with ll?     |
-| Option a ✔            | doll                         |
-| Option b              | dot                          |
-| Option c              | dog                          |
-| Answer                | doll                         |
-| Hint                  | Look for two l's at the end. |
-| Why (after answering) | doll ends with ll.           |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Question              | Which word ends with ll?                 |
+| Option a ✔            | doll                                     |
+| Option b              | dot                                      |
+| Option c              | dog                                      |
+| Answer                | doll                                     |
+| Hint                  | Say each word. Listen to the last sound. |
+| Why (after answering) | doll ends with ll.                       |
 
 ### ENGHL-G2-T4-02-01-Q3: Choose one
 
@@ -4403,6 +6929,77 @@ The gap is shown as `___`.
 | Answer                | toy                                    |
 | Hint                  | Rhyming words end with the same sound. |
 | Why (after answering) | boy and toy both end with -oy.         |
+
+### ENGHL-G2-T4-02-01-Q4: Word bank
+
+|                              | English                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Question                     | Two ___ ran into the bush.                                                 |
+| Option a                     | foxs                                                                       |
+| Option b                     | fox                                                                        |
+| Option c ✔                   | foxes                                                                      |
+| Answer                       | foxes                                                                      |
+| Hint                         | More than one: add s. Add es after x, s, sh or ch.                         |
+| Why (after answering)        | Fox ends with x, so add es: foxes.                                         |
+| Mix-up if a: PLURAL_S_ES     | Adds s where es is needed (after x, s, sh or ch), or es where s is enough. |
+| Mix-up if b: ENDING_LEFT_OFF | Leaves off the ending the sentence needs (-s, -es, -ing or -ed).           |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-01-Q5: Word bank
+
+|                                    | English                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| Question                           | The ___ in the park is green.                                            |
+| Option a ✔                         | grass                                                                    |
+| Option b                           | gras                                                                     |
+| Option c                           | grazz                                                                    |
+| Answer                             | grass                                                                    |
+| Hint                               | Look carefully at the end of each word.                                  |
+| Why (after answering)              | grass ends with ss.                                                      |
+| Mix-up if b: SINGLE_FOR_DOUBLE     | Writes one letter where the word ends with a double letter (ll, ss, zz). |
+| Mix-up if c: SOUNDS_RIGHT_SPELLING | Spells the word the way it sounds, not the way it is written.            |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-01-Q6: Choose all that apply
+
+|                       | English                                      |
+| --------------------- | -------------------------------------------- |
+| Question              | Which are in the oi family?                  |
+| Option a ✔            | join                                         |
+| Option b ✔            | point                                        |
+| Option c              | pond                                         |
+| Option d              | jog                                          |
+| Answer                | join, point                                  |
+| Hint                  | Look for the same two letters in the middle. |
+| Why (after answering) | join and point both have oi, like coin.      |
+
+### ENGHL-G2-T4-02-01-Q7: Word bank
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                  | Look! Thabo is ___ a song.                                                                       |
+| Option a                  | sang                                                                                             |
+| Option b ✔                | singing                                                                                          |
+| Option c                  | sings                                                                                            |
+| Answer                    | singing                                                                                          |
+| Hint                      | Is it happening now, did it happen before, or will it happen later?                              |
+| Why (after answering)     | Look! It is happening now: is singing.                                                           |
+| Mix-up if a: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+| Mix-up if c: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-01-Q8: True or false
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Played tells about now.                                                                          |
+| Answer                       | False                                                                                            |
+| Hint                         | What does -ed at the end tell us?                                                                |
+| Why (after answering)        | False. played ends with -ed: it already happened.                                                |
+| Mix-up if true: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
 
 ## ENGHL-G2-T4-02-02
 
@@ -4423,15 +7020,15 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T4-02-02-Q2: Choose one
 
-|                       | English                       |
-| --------------------- | ----------------------------- |
-| Question              | Which word has ir like shirt? |
-| Option a ✔            | bird                          |
-| Option b              | bed                           |
-| Option c              | bad                           |
-| Answer                | bird                          |
-| Hint                  | Look for i and r together.    |
-| Why (after answering) | bird has ir, like shirt.      |
+|                       | English                                    |
+| --------------------- | ------------------------------------------ |
+| Question              | Which word has ir like shirt?              |
+| Option a ✔            | bird                                       |
+| Option b              | bed                                        |
+| Option c              | bad                                        |
+| Answer                | bird                                       |
+| Hint                  | Say each word. Listen to the middle sound. |
+| Why (after answering) | bird has ir, like shirt.                   |
 
 ### ENGHL-G2-T4-02-02-Q3: Make the word (letter tiles)
 
@@ -4448,6 +7045,84 @@ The child sees the pictures without their words.
 | Why (after answering) | Star: s-t-ar.                                        |
 
 The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-02-Q4: Choose one
+
+|                                  | English                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| Question                         | Which word has ur like church?                                                  |
+| Option a                         | barn                                                                            |
+| Option b                         | bun                                                                             |
+| Option c ✔                       | burn                                                                            |
+| Answer                           | burn                                                                            |
+| Hint                             | Say each word. Listen for the sound in church.                                  |
+| Why (after answering)            | burn has ur, like church.                                                       |
+| Mix-up if a: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.               |
+| Mix-up if b: R_VOWEL_SHORT       | Leaves out the r sound in ar, er, ir, or or ur and hears a short vowel instead. |
+
+### ENGHL-G2-T4-02-02-Q5: Word bank
+
+|                                  | English                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                         | We ___ left at the shop.                                                            |
+| Option a ✔                       | turn                                                                                |
+| Option b                         | torn                                                                                |
+| Option c                         | tan                                                                                 |
+| Answer                           | turn                                                                                |
+| Hint                             | Read the sentence. Which word makes sense?                                          |
+| Why (after answering)            | We turn left. turn has ur.                                                          |
+| Mix-up if b: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                   |
+| Mix-up if c: LOOKS_LIKE_WORD     | Picks a word that looks like the right one but does not make sense in the sentence. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-02-Q6: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 👕 shirt                                             |
+| Tile a                | sh                                                   |
+| Tile b                | ir                                                   |
+| Tile c                | t                                                    |
+| Tile d                | ur                                                   |
+| Tile e                | ch                                                   |
+| Answer                | shirt                                                |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Shirt: sh-ir-t.                                      |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-02-Q7: Match
+
+|                       | English                                                         |
+| --------------------- | --------------------------------------------------------------- |
+| Question              | Match each word to its sound.                                   |
+| Option a              | farm                                                            |
+| Option b              | fork                                                            |
+| Option c              | her                                                             |
+| Partner 1             | er as in fern                                                   |
+| Partner 2             | ar as in car                                                    |
+| Partner 3             | or as in short                                                  |
+| Answer                | farm – ar as in car; fork – or as in short; her – er as in fern |
+| Hint                  | Say each word. Listen for the sound with r.                     |
+| Why (after answering) | f-ar-m, f-or-k, h-er.                                           |
+
+### ENGHL-G2-T4-02-02-Q8: Word bank
+
+|                                  | English                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| Question                         | The dog chews a ___.                                                                |
+| Option a                         | born                                                                                |
+| Option b ✔                       | bone                                                                                |
+| Option c                         | bun                                                                                 |
+| Answer                           | bone                                                                                |
+| Hint                             | Read the sentence. Which word makes sense?                                          |
+| Why (after answering)            | The dog chews a bone. The silent e makes the o say its name.                        |
+| Mix-up if a: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                   |
+| Mix-up if c: LOOKS_LIKE_WORD     | Picks a word that looks like the right one but does not make sense in the sentence. |
+
+The gap is shown as `___`.
 
 ## ENGHL-G2-T4-02-03
 
@@ -4477,15 +7152,86 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T4-02-03-Q3: Choose one
 
-|                       | English                       |
-| --------------------- | ----------------------------- |
-| Question              | Which word has or like short? |
-| Option a ✔            | horse                         |
-| Option b              | hose                          |
-| Option c              | house                         |
-| Answer                | horse                         |
-| Hint                  | Look for o and r together.    |
-| Why (after answering) | horse has or, like short.     |
+|                       | English                                    |
+| --------------------- | ------------------------------------------ |
+| Question              | Which word has or like short?              |
+| Option a ✔            | horse                                      |
+| Option b              | hose                                       |
+| Option c              | house                                      |
+| Answer                | horse                                      |
+| Hint                  | Say each word. Listen to the middle sound. |
+| Why (after answering) | horse has or, like short.                  |
+
+### ENGHL-G2-T4-02-03-Q4: Choose one
+
+|                                  | English                                                           |
+| -------------------------------- | ----------------------------------------------------------------- |
+| Question                         | Which one has ow like cow?                                        |
+| Option a                         | ⛄ snowman                                                        |
+| Option b                         | ⛵ boat                                                           |
+| Option c ✔                       | 🦉 owl                                                            |
+| Answer                           | owl                                                               |
+| Hint                             | Say the name of each picture. Listen for the sound.               |
+| Why (after answering)            | Owl has ow, like cow. Snowman has ow like show.                   |
+| Mix-up if a: OW_SOUND_MIXUP      | Mixes up the two sounds of ow (cow and show).                     |
+| Mix-up if b: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs. |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-03-Q5: Word bank
+
+|                                  | English                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                         | Lebo wiggles her ___ in the sand.                                                                        |
+| Option a ✔                       | toes                                                                                                     |
+| Option b                         | toys                                                                                                     |
+| Option c                         | tops                                                                                                     |
+| Answer                           | toes                                                                                                     |
+| Hint                             | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)            | Lebo wiggles her toes. toes has oe.                                                                      |
+| Mix-up if b: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                                        |
+| Mix-up if c: VOWEL_PAIR_SHORT    | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-03-Q6: Word bank
+
+|                                  | English                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question                         | The wind will ___ the leaves away.                                                                       |
+| Option a                         | blue                                                                                                     |
+| Option b ✔                       | blow                                                                                                     |
+| Option c                         | blot                                                                                                     |
+| Answer                           | blow                                                                                                     |
+| Hint                             | Read the sentence. Which word makes sense?                                                               |
+| Why (after answering)            | The wind will blow the leaves away. blow has ow like show.                                               |
+| Mix-up if a: VOWEL_DIGRAPH_MIXUP | Mixes up the vowel pairs oy, oi, ay and ai, or other vowel pairs.                                        |
+| Mix-up if c: VOWEL_PAIR_SHORT    | Hears or reads a short vowel where the word has a vowel pair (for example slip for sleep, set for seat). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-03-Q7: Choose all that apply
+
+|                       | English                                 |
+| --------------------- | --------------------------------------- |
+| Question              | Which words rhyme with boat?            |
+| Option a              | bat                                     |
+| Option b ✔            | coat                                    |
+| Option c ✔            | float                                   |
+| Option d              | boot                                    |
+| Answer                | coat, float                             |
+| Hint                  | Rhyming words end with the same sound.  |
+| Why (after answering) | boat, coat and float all end with -oat. |
+
+### ENGHL-G2-T4-02-03-Q8: True or false
+
+|                                | English                                       |
+| ------------------------------ | --------------------------------------------- |
+| Question                       | Clown has ow like snow.                       |
+| Answer                         | False                                         |
+| Hint                           | Say clown and snow. Listen to the ow.         |
+| Why (after answering)          | False. clown has ow like cow.                 |
+| Mix-up if true: OW_SOUND_MIXUP | Mixes up the two sounds of ow (cow and show). |
 
 ## ENGHL-G2-T4-02-04
 
@@ -4505,31 +7251,104 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T4-02-04-Q2: Word bank
 
-|                       | English                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Question              | One baby, two ___.                                                                         |
-| Option a ✔            | babies                                                                                     |
-| Option b              | babys                                                                                      |
-| Option c              | baby                                                                                       |
-| Answer                | babies                                                                                     |
-| Hint                  | More than one: add s, or es after x, sh, ch or s. A word ending in y often changes to ies. |
-| Why (after answering) | Baby ends with y: change y to ies, babies.                                                 |
+|                       | English                                        |
+| --------------------- | ---------------------------------------------- |
+| Question              | One baby, two ___.                             |
+| Option a ✔            | babies                                         |
+| Option b              | babys                                          |
+| Option c              | baby                                           |
+| Answer                | babies                                         |
+| Hint                  | More than one: what happens to a y at the end? |
+| Why (after answering) | Baby ends with y: change y to ies, babies.     |
 
 The gap is shown as `___`.
 
 ### ENGHL-G2-T4-02-04-Q3: Word bank
 
-|                       | English                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Question              | One puppy, two ___.                                                                        |
-| Option a ✔            | puppies                                                                                    |
-| Option b              | puppys                                                                                     |
-| Option c              | puppy                                                                                      |
-| Answer                | puppies                                                                                    |
-| Hint                  | More than one: add s, or es after x, sh, ch or s. A word ending in y often changes to ies. |
-| Why (after answering) | Puppy ends with y: change y to ies, puppies.                                               |
+|                       | English                                        |
+| --------------------- | ---------------------------------------------- |
+| Question              | One puppy, two ___.                            |
+| Option a ✔            | puppies                                        |
+| Option b              | puppys                                         |
+| Option c              | puppy                                          |
+| Answer                | puppies                                        |
+| Hint                  | More than one: what happens to a y at the end? |
+| Why (after answering) | Puppy ends with y: change y to ies, puppies.   |
 
 The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-04-Q4: Word bank
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                  | Walk ___ in the classroom.                                                                       |
+| Option a                  | quiet                                                                                            |
+| Option b                  | quiets                                                                                           |
+| Option c ✔                | quietly                                                                                          |
+| Answer                    | quietly                                                                                          |
+| Hint                      | Which word tells how to walk?                                                                    |
+| Why (after answering)     | quiet + ly = quietly.                                                                            |
+| Mix-up if a: LY_LEFT_OFF  | Leaves off -ly when the word tells how something is done.                                        |
+| Mix-up if b: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-04-Q5: Word bank
+
+|                              | English                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| Question                     | One cherry, two ___.                                                              |
+| Option a ✔                   | cherries                                                                          |
+| Option b                     | cherrys                                                                           |
+| Option c                     | cherry                                                                            |
+| Answer                       | cherries                                                                          |
+| Hint                         | More than one: what happens to a y at the end?                                    |
+| Why (after answering)        | Cherry ends with y: change y to ies, cherries.                                    |
+| Mix-up if b: Y_TO_IES        | Adds s to a word ending in y instead of changing the y to ies (babys for babies). |
+| Mix-up if c: ENDING_LEFT_OFF | Leaves off the ending the sentence needs (-s, -es, -ing or -ed).                  |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-04-Q6: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | ⛵ boat                                              |
+| Tile a                | b                                                    |
+| Tile b                | oa                                                   |
+| Tile c                | t                                                    |
+| Tile d                | ow                                                   |
+| Tile e                | o                                                    |
+| Answer                | boat                                                 |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Boat: b-oa-t.                                        |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-04-Q7: Choose one
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                  | Which means in a kind way?                                                                       |
+| Option a                  | kind                                                                                             |
+| Option b ✔                | kindly                                                                                           |
+| Option c                  | kinds                                                                                            |
+| Answer                    | kindly                                                                                           |
+| Hint                      | Which word tells how something is done?                                                          |
+| Why (after answering)     | kind + ly = kindly: in a kind way.                                                               |
+| Mix-up if a: LY_LEFT_OFF  | Leaves off -ly when the word tells how something is done.                                        |
+| Mix-up if c: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+### ENGHL-G2-T4-02-04-Q8: True or false
+
+|                          | English                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| Question                 | More than one fly is flys.                                                        |
+| Answer                   | False                                                                             |
+| Hint                     | Fly ends with y. What happens to the y?                                           |
+| Why (after answering)    | False. Change y to ies: flies.                                                    |
+| Mix-up if true: Y_TO_IES | Adds s to a word ending in y instead of changing the y to ies (babys for babies). |
 
 ## ENGHL-G2-T4-02-05
 
@@ -4549,15 +7368,15 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T4-02-05-Q2: Word bank
 
-|                       | English                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| Question              | One lady, two ___.                                                                         |
-| Option a ✔            | ladies                                                                                     |
-| Option b              | ladys                                                                                      |
-| Option c              | lady                                                                                       |
-| Answer                | ladies                                                                                     |
-| Hint                  | More than one: add s, or es after x, sh, ch or s. A word ending in y often changes to ies. |
-| Why (after answering) | Lady ends with y: change y to ies, ladies.                                                 |
+|                       | English                                        |
+| --------------------- | ---------------------------------------------- |
+| Question              | One lady, two ___.                             |
+| Option a ✔            | ladies                                         |
+| Option b              | ladys                                          |
+| Option c              | lady                                           |
+| Answer                | ladies                                         |
+| Hint                  | More than one: what happens to a y at the end? |
+| Why (after answering) | Lady ends with y: change y to ies, ladies.     |
 
 The gap is shown as `___`.
 
@@ -4577,6 +7396,83 @@ The gap is shown as `___`.
 | Why (after answering) | Shell: sh-e-ll.                                      |
 
 The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-05-Q4: Word bank
+
+|                              | English                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| Question                     | Gogo tells us ___ at night.                                                       |
+| Option a                     | storys                                                                            |
+| Option b                     | story                                                                             |
+| Option c ✔                   | stories                                                                           |
+| Answer                       | stories                                                                           |
+| Hint                         | More than one: what happens to a y at the end?                                    |
+| Why (after answering)        | Story ends with y: change y to ies, stories.                                      |
+| Mix-up if a: Y_TO_IES        | Adds s to a word ending in y instead of changing the y to ies (babys for babies). |
+| Mix-up if b: ENDING_LEFT_OFF | Leaves off the ending the sentence needs (-s, -es, -ing or -ed).                  |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-05-Q5: Choose one
+
+|                           | English                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                  | Which word has the suffix -ly?                                                                       |
+| Option a ✔                | safely                                                                                               |
+| Option b                  | fly                                                                                                  |
+| Option c                  | jelly                                                                                                |
+| Answer                    | safely                                                                                               |
+| Hint                      | Take off ly. Is a word left?                                                                         |
+| Why (after answering)     | safe + ly = safely. fly and jelly are words on their own.                                            |
+| Mix-up if b: SUFFIX_LOOKS | Thinks letters at the end of a word are a suffix when they are part of the word (fly is not f + ly). |
+| Mix-up if c: SUFFIX_LOOKS | Thinks letters at the end of a word are a suffix when they are part of the word (fly is not f + ly). |
+
+### ENGHL-G2-T4-02-05-Q6: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🍒 cherries                                          |
+| Tile a                | ch                                                   |
+| Tile b                | e                                                    |
+| Tile c                | rr                                                   |
+| Tile d                | ies                                                  |
+| Tile e                | s                                                    |
+| Answer                | cherries                                             |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Cherries: ch-e-rr-ies.                               |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-05-Q7: Choose one
+
+|                                | English                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| Question                       | Which means more than one party?                                                  |
+| Option a                       | partys                                                                            |
+| Option b ✔                     | parties                                                                           |
+| Option c                       | party's                                                                           |
+| Answer                         | parties                                                                           |
+| Hint                           | Party ends with y. What happens to the y?                                         |
+| Why (after answering)          | Change y to ies: parties.                                                         |
+| Mix-up if a: Y_TO_IES          | Adds s to a word ending in y instead of changing the y to ies (babys for babies). |
+| Mix-up if c: APOSTROPHE_PLURAL | Thinks 's means more than one, instead of showing who owns something.             |
+
+### ENGHL-G2-T4-02-05-Q8: Word bank
+
+|                           | English                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                  | Please close the door ___.                                                                       |
+| Option a                  | soft                                                                                             |
+| Option b                  | softs                                                                                            |
+| Option c ✔                | softly                                                                                           |
+| Answer                    | softly                                                                                           |
+| Hint                      | Which word tells how to close it?                                                                |
+| Why (after answering)     | soft + ly = softly.                                                                              |
+| Mix-up if a: LY_LEFT_OFF  | Leaves off -ly when the word tells how something is done.                                        |
+| Mix-up if b: ENDING_MIXUP | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+The gap is shown as `___`.
 
 ## ENGHL-G2-T4-02-06
 
@@ -4626,6 +7522,83 @@ The gap is shown as `___`.
 
 The child sees the pictures without their words.
 
+### ENGHL-G2-T4-02-06-Q4: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | ⛄ snowman                                           |
+| Tile a                | sn                                                   |
+| Tile b                | ow                                                   |
+| Tile c                | m                                                    |
+| Tile d                | a                                                    |
+| Tile e                | n                                                    |
+| Tile f                | oa                                                   |
+| Answer                | snowman                                              |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Snowman: sn-ow-m-a-n.                                |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-06-Q5: Make the word (letter tiles)
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Make the word.                                       |
+| Picture               | 🦈 shark                                             |
+| Tile a                | sh                                                   |
+| Tile b                | ar                                                   |
+| Tile c                | k                                                    |
+| Tile d                | or                                                   |
+| Tile e                | ch                                                   |
+| Answer                | shark                                                |
+| Hint                  | Say the name of the picture slowly. Find each sound. |
+| Why (after answering) | Shark: sh-ar-k.                                      |
+
+The child sees the pictures without their words.
+
+### ENGHL-G2-T4-02-06-Q6: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | storm                                    |
+| Question                 | Where did Kim run?                       |
+| Option a ✔               | to the barn                              |
+| Option b                 | to the shop                              |
+| Option c                 | to the farm gate                         |
+| Answer                   | to the barn                              |
+| Hint                     | Read the third sentence.                 |
+| Why (after answering)    | Kim ran to the barn with her goat.       |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T4-02-06-Q7: Word bank
+
+|                              | English                                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| Question                     | After the rain, a ___ was in the sky.                                               |
+| Option a                     | raincoat                                                                            |
+| Option b ✔                   | rainbow                                                                             |
+| Option c                     | ribbon                                                                              |
+| Answer                       | rainbow                                                                             |
+| Hint                         | Read the sentence. Which word makes sense?                                          |
+| Why (after answering)        | A rainbow was in the sky: rain + bow.                                               |
+| Mix-up if a: LOOKS_LIKE_WORD | Picks a word that looks like the right one but does not make sense in the sentence. |
+| Mix-up if c: LOOKS_LIKE_WORD | Picks a word that looks like the right one but does not make sense in the sentence. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-02-06-Q8: True or false
+
+|                             | English                                  |
+| --------------------------- | ---------------------------------------- |
+| Passage                     | storm                                    |
+| Question                    | Kim ran with her dog.                    |
+| Answer                      | False                                    |
+| Hint                        | Read the third sentence.                 |
+| Why (after answering)       | False. Kim ran with her goat.            |
+| Mix-up if true: NOT_IN_TEXT | Chooses something the text does not say. |
+
 ## ENGHL-G2-T4-03-02
 
 ### ENGHL-G2-T4-03-02-Q1: Put in order
@@ -4668,6 +7641,76 @@ The child sees the pictures without their words.
 | Hint                  | Read the fourth sentence.        |
 | Why (after answering) | They had lunch under a big tree. |
 
+### ENGHL-G2-T4-03-02-Q4: Choose one
+
+|                             | English                                                      |
+| --------------------------- | ------------------------------------------------------------ |
+| Passage                     | farm-trip                                                    |
+| Question                    | What came after the chickens?                                |
+| Option a                    | lunch under a tree                                           |
+| Option b                    | the bus ride home                                            |
+| Option c ✔                  | a cow giving milk                                            |
+| Answer                      | a cow giving milk                                            |
+| Hint                        | Find the word next.                                          |
+| Why (after answering)       | First the chickens, next they saw a cow give milk.           |
+| Mix-up if a: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+| Mix-up if b: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
+
+### ENGHL-G2-T4-03-02-Q5: Choose one
+
+|                                 | English                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| Passage                         | storm                                                                           |
+| Question                        | What if Kim did not run?                                                        |
+| Option a ✔                      | She and the goat would get wet.                                                 |
+| Option b                        | The sun would not come out.                                                     |
+| Option c                        | The barn would blow away.                                                       |
+| Answer                          | She and the goat would get wet.                                                 |
+| Hint                            | Why did Kim run to the barn?                                                    |
+| Why (after answering)           | Kim ran to the barn when the storm came. Outside, the rain would make them wet. |
+| Mix-up if b: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.                               |
+| Mix-up if c: NOT_IN_TEXT        | Chooses something the text does not say.                                        |
+
+### ENGHL-G2-T4-03-02-Q6: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | storm                                    |
+| Question                 | Where is Kim in the story?               |
+| Option a                 | at the beach                             |
+| Option b ✔               | on a farm                                |
+| Option c                 | in a big town                            |
+| Answer                   | on a farm                                |
+| Hint                     | Read the first sentence.                 |
+| Why (after answering)    | A dark cloud came over the farm.         |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T4-03-02-Q7: Put in order
+
+|                       | English                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Passage               | storm                                                                                   |
+| Question              | Put the story in order.                                                                 |
+| Option a (place 4)    | The sun came out.                                                                       |
+| Option b (place 2)    | The wind began to blow.                                                                 |
+| Option c (place 3)    | Kim ran to the barn.                                                                    |
+| Option d (place 1)    | A dark cloud came.                                                                      |
+| Answer                | A dark cloud came. → The wind began to blow. → Kim ran to the barn. → The sun came out. |
+| Hint                  | What happened at the start?                                                             |
+| Why (after answering) | Cloud, wind, Kim ran, then the sun came out.                                            |
+
+### ENGHL-G2-T4-03-02-Q8: True or false
+
+|                                 | English                                                          |
+| ------------------------------- | ---------------------------------------------------------------- |
+| Passage                         | storm                                                            |
+| Question                        | Kim saw a rainbow last.                                          |
+| Answer                          | True                                                             |
+| Hint                            | What happened after the rain stopped?                            |
+| Why (after answering)           | True. The rain stopped, the sun came out, and Kim saw a rainbow. |
+| Mix-up if false: SEQUENCE_MIXUP | Picks something that happened at another point in the story.     |
+
 ## ENGHL-G2-T4-03-03
 
 ### ENGHL-G2-T4-03-03-Q1: Choose one
@@ -4707,6 +7750,75 @@ The child sees the pictures without their words.
 | Why (after answering) | do not = don't.                            |
 
 The gap is shown as `___`.
+
+### ENGHL-G2-T4-03-03-Q4: Choose one
+
+|                                  | English                                                             |
+| -------------------------------- | ------------------------------------------------------------------- |
+| Question                         | What does isn't mean?                                               |
+| Option a                         | it is                                                               |
+| Option b                         | was not                                                             |
+| Option c ✔                       | is not                                                              |
+| Answer                           | is not                                                              |
+| Hint                             | The ' shows where a letter is left out.                             |
+| Why (after answering)            | isn't is short for is not.                                          |
+| Mix-up if a: CONTRACTION_MEANING | Mixes up what a short form stands for (don't, isn't, it's, Lisa's). |
+| Mix-up if b: CONTRACTION_MEANING | Mixes up what a short form stands for (don't, isn't, it's, Lisa's). |
+
+### ENGHL-G2-T4-03-03-Q5: Word bank
+
+|                                 | English                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                        | The ___ tail is long.                                                                                      |
+| Option a ✔                      | cat's                                                                                                      |
+| Option b                        | cats                                                                                                       |
+| Option c                        | ca't                                                                                                       |
+| Answer                          | cat's                                                                                                      |
+| Hint                            | 's shows that something belongs to someone.                                                                |
+| Why (after answering)           | The tail belongs to the cat: the cat's tail.                                                               |
+| Mix-up if b: APOSTROPHE_MISSING | Leaves out the apostrophe (') in a short form or in a word that shows who owns something.                  |
+| Mix-up if c: APOSTROPHE_PLACE   | Puts the apostrophe (') in another place in the word, not where the letters were left out or before the s. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-03-03-Q6: Choose one
+
+|                                 | English                                                                     |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| Question                        | Which book is non-fiction?                                                  |
+| Option a                        | The frog who could fly                                                      |
+| Option b ✔                      | All about frogs                                                             |
+| Option c                        | Lulu and the magic hat                                                      |
+| Answer                          | All about frogs                                                             |
+| Hint                            | Which book gives true facts?                                                |
+| Why (after answering)           | All about frogs gives true facts. The others are made-up stories.           |
+| Mix-up if a: FICTION_NONFICTION | Mixes up made-up stories (fiction) and books with true facts (non-fiction). |
+| Mix-up if c: FICTION_NONFICTION | Mixes up made-up stories (fiction) and books with true facts (non-fiction). |
+
+### ENGHL-G2-T4-03-03-Q7: Match
+
+|                       | English                                     |
+| --------------------- | ------------------------------------------- |
+| Question              | Match the short forms.                      |
+| Option a              | I'm                                         |
+| Option b              | didn't                                      |
+| Option c              | he's                                        |
+| Partner 1             | I am                                        |
+| Partner 2             | he is                                       |
+| Partner 3             | did not                                     |
+| Answer                | I'm – I am; didn't – did not; he's – he is  |
+| Hint                  | The ' shows where letters are left out.     |
+| Why (after answering) | I'm = I am, didn't = did not, he's = he is. |
+
+### ENGHL-G2-T4-03-03-Q8: True or false
+
+|                                      | English                                                             |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| Question                             | Doesn't means does not.                                             |
+| Answer                               | True                                                                |
+| Hint                                 | Put back the letter the ' stands for.                               |
+| Why (after answering)                | True. doesn't is short for does not.                                |
+| Mix-up if false: CONTRACTION_MEANING | Mixes up what a short form stands for (don't, isn't, it's, Lisa's). |
 
 ## ENGHL-G2-T4-03-04
 
@@ -4749,6 +7861,76 @@ The gap is shown as `___`.
 | Hint                  | Look at the short lines and the rhyming words. |
 | Why (after answering) | My cat is a poem: its lines rhyme.             |
 
+### ENGHL-G2-T4-03-04-Q4: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | my-cat                                             |
+| Question                        | Which words show she is quiet?                     |
+| Option a                        | around and around                                  |
+| Option b                        | soft and grey                                      |
+| Option c ✔                      | without a sound                                    |
+| Answer                          | without a sound                                    |
+| Hint                            | Read the third line.                               |
+| Why (after answering)           | At night she creeps without a sound.               |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if b: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-03-04-Q5: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | my-cat                                   |
+| Question                 | What colour is the cat?                  |
+| Option a ✔               | grey                                     |
+| Option b                 | black                                    |
+| Option c                 | white                                    |
+| Answer                   | grey                                     |
+| Hint                     | Read the first line.                     |
+| Why (after answering)    | My cat is soft, my cat is grey.          |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say. |
+
+### ENGHL-G2-T4-03-04-Q6: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | wind-poem                                          |
+| Question                        | What is the wind like?                             |
+| Option a                        | a leaf                                             |
+| Option b ✔                      | a giant                                            |
+| Option c                        | a tree                                             |
+| Answer                          | a giant                                            |
+| Hint                            | Read the first line.                               |
+| Why (after answering)           | The wind is a giant who sings in the trees.        |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-03-04-Q7: Choose all that apply
+
+|                       | English                                   |
+| --------------------- | ----------------------------------------- |
+| Passage               | wind-poem                                 |
+| Question              | Which pairs of words rhyme?               |
+| Option a              | giant and night                           |
+| Option b ✔            | spin and in                               |
+| Option c ✔            | trees and knees                           |
+| Option d              | washing and leaves                        |
+| Answer                | spin and in, trees and knees              |
+| Hint                  | Look at the last word of each line.       |
+| Why (after answering) | trees and knees rhyme. spin and in rhyme. |
+
+### ENGHL-G2-T4-03-04-Q8: True or false
+
+|                                     | English                                                        |
+| ----------------------------------- | -------------------------------------------------------------- |
+| Passage                             | wind-poem                                                      |
+| Question                            | Tiptoes means walks very quietly.                              |
+| Answer                              | True                                                           |
+| Hint                                | Think how you walk on the tips of your toes.                   |
+| Why (after answering)               | True. The wind leaves quietly, like someone walking on tiptoe. |
+| Mix-up if false: WORD_MEANING_MIXUP | Does not yet know what the word means in the text.             |
+
 ## ENGHL-G2-T4-03-05
 
 ### ENGHL-G2-T4-03-05-Q1: Choose one
@@ -4788,6 +7970,76 @@ The gap is shown as `___`.
 | Why (after answering) | The bag belongs to Sipho: Sipho's bag.      |
 
 The gap is shown as `___`.
+
+### ENGHL-G2-T4-03-05-Q4: Word bank
+
+|                                 | English                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                        | The bus ___ late today.                                                                                    |
+| Option a                        | wasnt                                                                                                      |
+| Option b                        | was'nt                                                                                                     |
+| Option c ✔                      | wasn't                                                                                                     |
+| Answer                          | wasn't                                                                                                     |
+| Hint                            | The ' goes where the o of not is left out.                                                                 |
+| Why (after answering)           | was not = wasn't.                                                                                          |
+| Mix-up if a: APOSTROPHE_MISSING | Leaves out the apostrophe (') in a short form or in a word that shows who owns something.                  |
+| Mix-up if b: APOSTROPHE_PLACE   | Puts the apostrophe (') in another place in the word, not where the letters were left out or before the s. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-03-05-Q5: Choose one
+
+|                                  | English                                                               |
+| -------------------------------- | --------------------------------------------------------------------- |
+| Question                         | What does Lisa's book mean?                                           |
+| Option a ✔                       | The book belongs to Lisa.                                             |
+| Option b                         | There are many Lisas.                                                 |
+| Option c                         | Lisa is a book.                                                       |
+| Answer                           | The book belongs to Lisa.                                             |
+| Hint                             | 's after a name shows something.                                      |
+| Why (after answering)            | Lisa's book: the book belongs to Lisa.                                |
+| Mix-up if b: APOSTROPHE_PLURAL   | Thinks 's means more than one, instead of showing who owns something. |
+| Mix-up if c: CONTRACTION_MEANING | Mixes up what a short form stands for (don't, isn't, it's, Lisa's).   |
+
+### ENGHL-G2-T4-03-05-Q6: True or false
+
+|                                     | English                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| Question                            | Non-fiction books give true facts.                                          |
+| Answer                              | True                                                                        |
+| Hint                                | Think of a book about frogs or the sun.                                     |
+| Why (after answering)               | True. Non-fiction gives true facts. Fiction is made up.                     |
+| Mix-up if false: FICTION_NONFICTION | Mixes up made-up stories (fiction) and books with true facts (non-fiction). |
+
+### ENGHL-G2-T4-03-05-Q7: Choose one
+
+|                                 | English                                                                     |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| Passage                         | penguins                                                                    |
+| Question                        | What kind of text is this?                                                  |
+| Option a                        | fiction                                                                     |
+| Option b ✔                      | non-fiction                                                                 |
+| Option c                        | a poem                                                                      |
+| Answer                          | non-fiction                                                                 |
+| Hint                            | Does it tell a made-up story or true facts?                                 |
+| Why (after answering)           | It gives true facts about penguins: it is non-fiction.                      |
+| Mix-up if a: FICTION_NONFICTION | Mixes up made-up stories (fiction) and books with true facts (non-fiction). |
+| Mix-up if c: TEXT_TYPE_MIXUP    | Mixes up kinds of text (poem, song, story, recipe, letter, advert).         |
+
+### ENGHL-G2-T4-03-05-Q8: Choose one
+
+|                          | English                                  |
+| ------------------------ | ---------------------------------------- |
+| Passage                  | penguins                                 |
+| Question                 | What do penguins eat?                    |
+| Option a                 | grass                                    |
+| Option b                 | seeds and leaves                         |
+| Option c ✔               | small fish                               |
+| Answer                   | small fish                               |
+| Hint                     | Read the last sentence.                  |
+| Why (after answering)    | They eat small fish.                     |
+| Mix-up if a: NOT_IN_TEXT | Chooses something the text does not say. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say. |
 
 ## ENGHL-G2-T4-03-06
 
@@ -4829,6 +8081,77 @@ The gap is shown as `___`.
 | Answer                | moths                               |
 | Hint                  | Read the last line.                 |
 | Why (after answering) | And chases moths around and around. |
+
+### ENGHL-G2-T4-03-06-Q4: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | wind-poem                                          |
+| Question                        | What does the wind tug at?                         |
+| Option a ✔                      | the washing                                        |
+| Option b                        | the trees                                          |
+| Option c                        | the leaves                                         |
+| Answer                          | the washing                                        |
+| Hint                            | Read the second line.                              |
+| Why (after answering)           | He tugs at the washing.                            |
+| Mix-up if b: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-03-06-Q5: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | wind-poem                                          |
+| Question                        | How does the wind leave?                           |
+| Option a                        | It chases the leaves.                              |
+| Option b ✔                      | It tiptoes away.                                   |
+| Option c                        | It sings in the trees.                             |
+| Answer                          | It tiptoes away.                                   |
+| Hint                            | Read the last line.                                |
+| Why (after answering)           | Then tiptoes away when the night settles in.       |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-03-06-Q6: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | rain-poem                                          |
+| Question                        | Which words copy the rain's sound?                 |
+| Option a                        | Puddles here                                       |
+| Option b                        | here's the proof                                   |
+| Option c ✔                      | Pitter, patter                                     |
+| Answer                          | Pitter, patter                                     |
+| Hint                            | Say the words aloud. Which ones sound like rain?   |
+| Why (after answering)           | Pitter, patter sounds like rain on the roof.       |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if b: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-03-06-Q7: Choose one
+
+|                              | English                                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| Passage                      | wind-poem                                                           |
+| Question                     | How is a poem set out?                                              |
+| Option a ✔                   | in short lines                                                      |
+| Option b                     | in numbered steps                                                   |
+| Option c                     | with Dear at the top                                                |
+| Answer                       | in short lines                                                      |
+| Hint                         | Look at the shape of the poem.                                      |
+| Why (after answering)        | The poem is written in short lines.                                 |
+| Mix-up if b: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+| Mix-up if c: TEXT_TYPE_MIXUP | Mixes up kinds of text (poem, song, story, recipe, letter, advert). |
+
+### ENGHL-G2-T4-03-06-Q8: True or false
+
+|                              | English                                             |
+| ---------------------------- | --------------------------------------------------- |
+| Passage                      | wind-poem                                           |
+| Question                     | The wind tickles our knees.                         |
+| Answer                       | True                                                |
+| Hint                         | Read the second line.                               |
+| Why (after answering)        | True. He tugs at the washing and tickles our knees. |
+| Mix-up if false: NOT_IN_TEXT | Chooses something the text does not say.            |
 
 ## ENGHL-G2-T4-04-02
 
@@ -4874,6 +8197,77 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G2-T4-04-02-Q4: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Next week we ___ to the zoo.                                                                     |
+| Option a                     | went                                                                                             |
+| Option b ✔                   | will go                                                                                          |
+| Option c                     | going                                                                                            |
+| Answer                       | will go                                                                                          |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?                              |
+| Why (after answering)        | Next week is later: will go.                                                                     |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb.                    |
+| Mix-up if c: ENDING_MIXUP    | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-02-Q5: Choose one
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Which one tells about the future?                                             |
+| Option a                     | I swam.                                                                       |
+| Option b                     | I am swimming.                                                                |
+| Option c ✔                   | I will swim.                                                                  |
+| Answer                       | I will swim.                                                                  |
+| Hint                         | The future has not happened yet.                                              |
+| Why (after answering)        | I will swim: it will happen later.                                            |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+| Mix-up if b: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+
+### ENGHL-G2-T4-04-02-Q6: Match
+
+|                       | English                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| Question              | Match each sentence to its time.                                   |
+| Option a              | She ran.                                                           |
+| Option b              | She is running.                                                    |
+| Option c              | She will run.                                                      |
+| Partner 1             | present                                                            |
+| Partner 2             | future                                                             |
+| Partner 3             | past                                                               |
+| Answer                | She ran. – past; She is running. – present; She will run. – future |
+| Hint                  | Look at the doing word in each sentence.                           |
+| Why (after answering) | ran: past. is running: present. will run: future.                  |
+
+### ENGHL-G2-T4-04-02-Q7: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Every morning Gogo ___ tea.                                                                      |
+| Option a ✔                   | drinks                                                                                           |
+| Option b                     | drink                                                                                            |
+| Option c                     | drinking                                                                                         |
+| Answer                       | drinks                                                                                           |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?                              |
+| Why (after answering)        | Every morning: it happens again and again. Gogo drinks tea.                                      |
+| Mix-up if b: ENDING_LEFT_OFF | Leaves off the ending the sentence needs (-s, -es, -ing or -ed).                                 |
+| Mix-up if c: ENDING_MIXUP    | Mixes up the endings -s or -es (more than one), -ing (happening now) and -ed (already happened). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-02-Q8: True or false
+
+|                                 | English                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| Question                        | Tomorrow tells about the past.                                                |
+| Answer                          | False                                                                         |
+| Hint                            | Has tomorrow happened yet?                                                    |
+| Why (after answering)           | False. Tomorrow has not happened yet: it tells about the future.              |
+| Mix-up if true: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+
 ## ENGHL-G2-T4-04-03
 
 ### ENGHL-G2-T4-04-03-Q1: Put in order
@@ -4914,6 +8308,76 @@ The gap is shown as `___`.
 | Hint                  | Commas go between the things in a list. |
 | Why (after answering) | Red, blue and green: a comma after red. |
 
+### ENGHL-G2-T4-04-03-Q4: Choose one
+
+|                               | English                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Passage                       | fruit-table                                                               |
+| Question                      | Which fruit has the most?                                                 |
+| Option a                      | Apples                                                                    |
+| Option b ✔                    | Bananas                                                                   |
+| Option c                      | Oranges                                                                   |
+| Answer                        | Bananas                                                                   |
+| Hint                          | Which number is the biggest?                                              |
+| Why (after answering)         | Bananas: 9. That is the most.                                             |
+| Mix-up if a: FIRST_ROW_ANSWER | Takes the first row of the table as the answer without reading the dates. |
+| Mix-up if c: TABLE_MOST_LEAST | Mixes up the most and the fewest in a table.                              |
+
+### ENGHL-G2-T4-04-03-Q5: Choose one
+
+|                               | English                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Passage                       | fruit-table                                                               |
+| Question                      | How many like grapes?                                                     |
+| Option a                      | 4                                                                         |
+| Option b                      | 6                                                                         |
+| Option c ✔                    | 7                                                                         |
+| Answer                        | 7                                                                         |
+| Hint                          | Find Grapes in the table.                                                 |
+| Why (after answering)         | Grapes: 7.                                                                |
+| Mix-up if a: TABLE_WRONG_ROW  | Reads the answer from the row next to the right one.                      |
+| Mix-up if b: FIRST_ROW_ANSWER | Takes the first row of the table as the answer without reading the dates. |
+
+### ENGHL-G2-T4-04-03-Q6: Word bank
+
+|                             | English                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| Question                    | Can you pass the salt ___                                                           |
+| Option a ✔                  | ?                                                                                   |
+| Option b                    | !                                                                                   |
+| Option c                    | .                                                                                   |
+| Answer                      | ?                                                                                   |
+| Hint                        | Is it asking or telling?                                                            |
+| Why (after answering)       | It asks something, so it ends with a question mark.                                 |
+| Mix-up if b: EXCLAIM_MIXUP  | Mixes up the exclamation mark (strong feeling) with a full stop or a question mark. |
+| Mix-up if c: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling).                        |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-03-Q7: Choose one
+
+|                             | English                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| Question                    | What does a dictionary tell us?                                                |
+| Option a                    | how old a book is                                                              |
+| Option b ✔                  | what a word means                                                              |
+| Option c                    | where a shop is                                                                |
+| Answer                      | what a word means                                                              |
+| Hint                        | Think of when we look up a word.                                               |
+| Why (after answering)       | A dictionary tells us what words mean and how to spell them.                   |
+| Mix-up if a: DICTIONARY_USE | Does not yet know what a dictionary is for: the meaning and spelling of words. |
+| Mix-up if c: DICTIONARY_USE | Does not yet know what a dictionary is for: the meaning and spelling of words. |
+
+### ENGHL-G2-T4-04-03-Q8: True or false
+
+|                                | English                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------- |
+| Question                       | An exclamation mark shows strong feeling.                                           |
+| Answer                         | True                                                                                |
+| Hint                           | Think of: Ouch! That is hot!                                                        |
+| Why (after answering)          | True. ! shows a strong feeling, like surprise.                                      |
+| Mix-up if false: EXCLAIM_MIXUP | Mixes up the exclamation mark (strong feeling) with a full stop or a question mark. |
+
 ## ENGHL-G2-T4-04-04
 
 ### ENGHL-G2-T4-04-04-Q1: Choose one
@@ -4953,6 +8417,74 @@ The gap is shown as `___`.
 | Why (after answering) | Finally tells us it is the last thing.    |
 
 The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-04-Q4: Choose one
+
+|                               | English                                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                      | Which words can end a story?                                                                                   |
+| Option a                      | Once upon a time                                                                                               |
+| Option b                      | First                                                                                                          |
+| Option c ✔                    | In the end                                                                                                     |
+| Answer                        | In the end                                                                                                     |
+| Hint                          | Which words tell us it is finishing?                                                                           |
+| Why (after answering)         | In the end tells us the story is finishing.                                                                    |
+| Mix-up if a: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+| Mix-up if b: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+
+### ENGHL-G2-T4-04-04-Q5: Word bank
+
+|                               | English                                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                      | ___, put on your socks. Then put on your shoes.                                                                |
+| Option a ✔                    | First                                                                                                          |
+| Option b                      | Finally                                                                                                        |
+| Option c                      | Once upon a time                                                                                               |
+| Answer                        | First                                                                                                          |
+| Hint                          | Which word tells us it is the first step?                                                                      |
+| Why (after answering)         | First socks, then shoes.                                                                                       |
+| Mix-up if b: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+| Mix-up if c: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-04-Q6: Put in order
+
+|                       | English                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Put the story in order.                                                                                                                       |
+| Option a (place 4)    | In the end, he made a new home.                                                                                                               |
+| Option b (place 3)    | Next, the frog hopped to a river.                                                                                                             |
+| Option c (place 1)    | Once upon a time, a frog lived in a pond.                                                                                                     |
+| Option d (place 2)    | One day, the pond dried up.                                                                                                                   |
+| Answer                | Once upon a time, a frog lived in a pond. → One day, the pond dried up. → Next, the frog hopped to a river. → In the end, he made a new home. |
+| Hint                  | Look for the story words at the start of each sentence.                                                                                       |
+| Why (after answering) | Once upon a time, one day, next, in the end.                                                                                                  |
+
+### ENGHL-G2-T4-04-04-Q7: Choose one
+
+|                               | English                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Passage                       | survey                                                                    |
+| Question                      | How many come by taxi?                                                    |
+| Option a                      | 5                                                                         |
+| Option b ✔                    | 3                                                                         |
+| Option c                      | 12                                                                        |
+| Answer                        | 3                                                                         |
+| Hint                          | Find Taxi in the table.                                                   |
+| Why (after answering)         | Taxi: 3 children.                                                         |
+| Mix-up if a: TABLE_WRONG_ROW  | Reads the answer from the row next to the right one.                      |
+| Mix-up if c: FIRST_ROW_ANSWER | Takes the first row of the table as the answer without reading the dates. |
+
+### ENGHL-G2-T4-04-04-Q8: True or false
+
+|                                  | English                                                                                                        |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                         | Next tells us the first step.                                                                                  |
+| Answer                           | False                                                                                                          |
+| Hint                             | Think of first, next and finally.                                                                              |
+| Why (after answering)            | False. First tells the first step. Next tells what comes after it.                                             |
+| Mix-up if true: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
 
 ## ENGHL-G2-T4-04-05
 
@@ -4995,6 +8527,79 @@ The gap is shown as `___`.
 | Hint                  | It tells you what you need and what to do.                |
 | Why (after answering) | A recipe tells you what you need and the steps to follow. |
 
+### ENGHL-G2-T4-04-05-Q4: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | milkshake                                          |
+| Question                        | How much honey do you need?                        |
+| Option a                        | 1 cup                                              |
+| Option b                        | 2 spoons                                           |
+| Option c ✔                      | 1 spoon                                            |
+| Answer                          | 1 spoon                                            |
+| Hint                            | Read what you need.                                |
+| Why (after answering)           | You need 1 spoon of honey.                         |
+| Mix-up if a: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if b: NOT_IN_TEXT        | Chooses something the text does not say.           |
+
+### ENGHL-G2-T4-04-05-Q5: Put in order
+
+|                       | English                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Passage               | milkshake                                                                          |
+| Question              | Put the steps in order.                                                            |
+| Option a (place 2)    | Put everything in a jug.                                                           |
+| Option b (place 4)    | Pour it into a glass.                                                              |
+| Option c (place 1)    | Peel the banana.                                                                   |
+| Option d (place 3)    | Mix it well.                                                                       |
+| Answer                | Peel the banana. → Put everything in a jug. → Mix it well. → Pour it into a glass. |
+| Hint                  | Look at the numbers in the steps.                                                  |
+| Why (after answering) | Peel, put in the jug, mix, pour.                                                   |
+
+### ENGHL-G2-T4-04-05-Q6: Choose one
+
+|                                 | English                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Passage                         | fruit-salad                                        |
+| Question                        | What do you wash?                                  |
+| Option a ✔                      | the apple                                          |
+| Option b                        | the bowl                                           |
+| Option c                        | the bananas                                        |
+| Answer                          | the apple                                          |
+| Hint                            | Read step 1.                                       |
+| Why (after answering)           | Step 1: Wash the apple.                            |
+| Mix-up if b: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+| Mix-up if c: WRONG_PART_OF_TEXT | Picks a true detail from another part of the text. |
+
+### ENGHL-G2-T4-04-05-Q7: Choose all that apply
+
+|                       | English                                             |
+| --------------------- | --------------------------------------------------- |
+| Passage               | fruit-salad                                         |
+| Question              | Which things do you need?                           |
+| Option a ✔            | an apple                                            |
+| Option b              | milk                                                |
+| Option c              | sugar                                               |
+| Option d ✔            | a bowl                                              |
+| Answer                | an apple, a bowl                                    |
+| Hint                  | Read the You need line.                             |
+| Why (after answering) | You need an apple, an orange, 2 bananas and a bowl. |
+
+### ENGHL-G2-T4-04-05-Q8: Choose one
+
+|                          | English                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| Passage                  | fruit-salad                                                    |
+| Question                 | What does a recipe list first?                                 |
+| Option a                 | how it tastes                                                  |
+| Option b ✔               | what you need                                                  |
+| Option c                 | who ate it                                                     |
+| Answer                   | what you need                                                  |
+| Hint                     | Look at the top of the recipe.                                 |
+| Why (after answering)    | A recipe starts with what you need, then what to do.           |
+| Mix-up if a: RECIPE_PART | Mixes up the parts of a recipe: what you need, and what to do. |
+| Mix-up if c: RECIPE_PART | Mixes up the parts of a recipe: what you need, and what to do. |
+
 ## ENGHL-G2-T4-04-06
 
 ### ENGHL-G2-T4-04-06-Q1: Choose one
@@ -5034,6 +8639,76 @@ The gap is shown as `___`.
 | Answer                | egg                                                                              |
 | Hint                  | Look at the first letter of each word. Which letter comes first in the alphabet? |
 | Why (after answering) | egg starts with e, which comes first in the alphabet.                            |
+
+### ENGHL-G2-T4-04-06-Q4: Choose one
+
+|                               | English                                              |
+| ----------------------------- | ---------------------------------------------------- |
+| Passage                       | survey                                               |
+| Question                      | How do the fewest children come?                     |
+| Option a                      | on foot                                              |
+| Option b                      | by car                                               |
+| Option c ✔                    | by taxi                                              |
+| Answer                        | by taxi                                              |
+| Hint                          | Which number is the smallest?                        |
+| Why (after answering)         | Taxi: 3 children. That is the fewest.                |
+| Mix-up if a: TABLE_MOST_LEAST | Mixes up the most and the fewest in a table.         |
+| Mix-up if b: TABLE_WRONG_ROW  | Reads the answer from the row next to the right one. |
+
+### ENGHL-G2-T4-04-06-Q5: Choose one
+
+|                              | English                                              |
+| ---------------------------- | ---------------------------------------------------- |
+| Passage                      | survey                                               |
+| Question                     | Which is more: bus or car?                           |
+| Option a                     | car                                                  |
+| Option b ✔                   | bus                                                  |
+| Answer                       | bus                                                  |
+| Hint                         | Find Bus and Car. Which number is bigger?            |
+| Why (after answering)        | Bus: 8, car: 5. More come by bus.                    |
+| Mix-up if a: TABLE_WRONG_ROW | Reads the answer from the row next to the right one. |
+
+### ENGHL-G2-T4-04-06-Q6: Word bank
+
+|                               | English                                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                      | First we mix the paint. ___, we paint a picture.                                                               |
+| Option a ✔                    | Next                                                                                                           |
+| Option b                      | Once upon a time                                                                                               |
+| Option c                      | First                                                                                                          |
+| Answer                        | Next                                                                                                           |
+| Hint                          | Which word tells us what comes after?                                                                          |
+| Why (after answering)         | First we mix. Next we paint.                                                                                   |
+| Mix-up if b: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+| Mix-up if c: STORY_WORD_MIXUP | Mixes up the words for the start, the middle and the end (once upon a time, first, next, finally, in the end). |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-06-Q7: Word bank
+
+|                              | English                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Question                     | Yesterday Musa ___ a picture.                                                 |
+| Option a                     | draws                                                                         |
+| Option b ✔                   | drew                                                                          |
+| Option c                     | will draw                                                                     |
+| Answer                       | drew                                                                          |
+| Hint                         | Is it happening now, did it happen before, or will it happen later?           |
+| Why (after answering)        | Yesterday is before now: drew.                                                |
+| Mix-up if a: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+| Mix-up if c: TENSE_TIME_WORD | Does not yet use the time word (yesterday, now, tomorrow) to choose the verb. |
+
+The gap is shown as `___`.
+
+### ENGHL-G2-T4-04-06-Q8: True or false
+
+|                                | English                                                      |
+| ------------------------------ | ------------------------------------------------------------ |
+| Question                       | Questions end with a full stop.                              |
+| Answer                         | False                                                        |
+| Hint                           | Think of: Where is the cat?                                  |
+| Why (after answering)          | False. A question ends with a question mark.                 |
+| Mix-up if true: PUNCT_ASK_TELL | Mixes up a question mark (asking) and a full stop (telling). |
 
 ## Classroom only (no questions)
 
