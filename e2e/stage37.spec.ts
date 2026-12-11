@@ -1,7 +1,7 @@
 /**
- * Stage 37: the new animal drawings in the browser. The child picker, the PIN screen and the
- * buddy show our own drawings (no emoji); the buddy's face changes after an answer, and it
- * cheers after the child picks a new outfit. Screens pass the accessibility checks.
+ * Stage 37, updated 11 December 2026: the founder's ten buddy pictures in the browser. The child
+ * picker, the PIN screen and the buddy show the pictures (no emoji); the buddy's mood (and its
+ * movement) changes after an answer, and it cheers after the child picks a new outfit. Screens pass the accessibility checks.
  * Screenshots go to the test's output folder (copied into docs/screenshots by hand).
  */
 import AxeBuilder from "@axe-core/playwright";
@@ -25,16 +25,18 @@ async function accessible(page: Page, name: string) {
 const shot = (page: Page, info: TestInfo, name: string) =>
   page.screenshot({ path: info.outputPath(`stage37-${name}.png`), fullPage: true });
 
-test("the buddy is our own drawing, and its face follows what happens", async ({ page }, info) => {
+test("the buddy is the founder's picture, and its mood follows what happens", async ({
+  page,
+}, info) => {
   test.setTimeout(120_000);
   await signUpConfirmedParent(page, uniqueEmail("s37"));
   await page.goto("/account/children/new");
-  // The parent's animal choice shows the drawings too.
-  await expect(page.locator("fieldset svg[data-mood]")).toHaveCount(12);
+  // The parent's animal choice shows the ten pictures too.
+  await expect(page.locator("fieldset img[data-art]")).toHaveCount(10);
   await page.getByLabel("Nickname", { exact: true }).fill("Ayanda");
   await page.getByLabel("Grade", { exact: true }).selectOption("6");
   await page.getByRole("radio", { name: "English", exact: true }).check();
-  await page.locator("label", { hasText: "Leopard" }).click();
+  await page.locator("label", { hasText: "Fox" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("7391");
   await page.getByLabel("Type the PIN again").fill("7391");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
@@ -44,15 +46,17 @@ test("the buddy is our own drawing, and its face follows what happens", async ({
 
   // Who is learning? and the PIN screen.
   await expect(page).toHaveURL(/\/kids$/);
-  await expect(page.getByRole("link", { name: /Ayanda/ }).locator("svg[data-mood]")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /Ayanda/ }).locator("img[data-art=fox]")).toHaveCount(
+    1,
+  );
   await shot(page, info, "1-who-is-learning");
   await page.getByRole("link", { name: /Ayanda/ }).click();
   await expect(page.getByRole("heading", { name: /Ayanda/ })).toBeVisible();
-  await expect(page.locator("main svg[data-mood]").filter({ visible: true })).toHaveCount(1);
+  await expect(page.locator("main img[data-art=fox]").filter({ visible: true })).toHaveCount(1);
   await accessible(page, "PIN screen");
   for (const d of "7391") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home$/);
-  await expect(page.locator('[data-animal="leopard"]').first()).toBeVisible();
+  await expect(page.locator('[data-animal="fox"]').first()).toBeVisible();
   await shot(page, info, "2-home");
 
   // Practice: calm before answering, then happy or thinking.

@@ -1,20 +1,19 @@
 /**
  * Built-in avatars. Children pick a picture so they can find their profile without reading.
+ * The ten buddies are the founder's characters (11 December 2026); pictures in public/characters.
  * Emoji are drawn by the phone itself: no image downloads, no uploaded photos.
  */
 export const AVATARS = [
   { key: "lion", label: "Lion", emoji: "🦁" },
-  { key: "giraffe", label: "Giraffe", emoji: "🦒" },
+  { key: "owl", label: "Owl", emoji: "🦉" },
   { key: "elephant", label: "Elephant", emoji: "🐘" },
   { key: "zebra", label: "Zebra", emoji: "🦓" },
-  { key: "rhino", label: "Rhino", emoji: "🦏" },
-  { key: "hippo", label: "Hippo", emoji: "🦛" },
-  { key: "leopard", label: "Leopard", emoji: "🐆" },
+  { key: "fox", label: "Fox", emoji: "🦊" },
+  { key: "rabbit", label: "Rabbit", emoji: "🐰" },
+  { key: "giraffe", label: "Giraffe", emoji: "🦒" },
   { key: "penguin", label: "Penguin", emoji: "🐧" },
-  { key: "turtle", label: "Turtle", emoji: "🐢" },
-  { key: "owl", label: "Owl", emoji: "🦉" },
-  { key: "butterfly", label: "Butterfly", emoji: "🦋" },
-  { key: "dolphin", label: "Dolphin", emoji: "🐬" },
+  { key: "panda", label: "Panda", emoji: "🐼" },
+  { key: "rhino", label: "Rhino", emoji: "🦏" },
 ] as const;
 
 export type AvatarKey = (typeof AVATARS)[number]["key"];

@@ -34,3 +34,4 @@
 20270510090000_skill_journeys
 20270511090000_journey_sessions
 20270512090000_journey_closed_reason
+20270513090000_buddies_ten

@@ -1,6 +1,7 @@
 /**
- * Stage 37: what makes each of the 12 animals itself (colours and features), drawn on the
- * shared round body from ./kit. Coordinates are in the kit's 100 x 100 box: the body is a
+ * Stage 37: code drawings of the animals (colours and features), drawn on the shared round
+ * body from ./kit. Since 11 December 2026 the founder's pictures (public/characters) replace
+ * them; these remain only as a stand-in if a picture is ever missing. Coordinates are in the kit's 100 x 100 box: the body is a
  * circle at (50, 59) with radius 30; the eyes sit at y = 50.
  */
 import type { AvatarKey } from "@/lib/avatars";
@@ -59,18 +60,7 @@ const lionMane = Array.from({ length: 14 }, (_, i) => {
   return { x: 50 + Math.cos(a) * 31, y: 57 + Math.sin(a) * 31 };
 });
 
-const leopardSpots = [
-  [31, 70],
-  [68, 72],
-  [36, 82],
-  [63, 84],
-  [26, 58],
-  [74, 59],
-  [44, 33],
-  [58, 34],
-];
-
-export const LOOKS: Record<AvatarKey, Look> = {
+export const LOOKS: Partial<Record<AvatarKey, Look>> & { lion: Look } = {
   lion: {
     body: "#f6c453",
     line: "#c9771e",
@@ -182,34 +172,6 @@ export const LOOKS: Record<AvatarKey, Look> = {
     ),
     mouthY: 69,
   },
-  hippo: {
-    body: "#b49ccb",
-    line: "#7c6596",
-    back: <Ears fill="#b49ccb" inner="#e7a9b6" line="#7c6596" y={35} />,
-    front: (
-      <g>
-        <ellipse cx={50} cy={69} rx={19} ry={12} fill="#cdb9de" stroke="#7c6596" strokeWidth={1} />
-        <ellipse cx={44} cy={64} rx={2} ry={1.5} fill="#7c6596" />
-        <ellipse cx={56} cy={64} rx={2} ry={1.5} fill="#7c6596" />
-      </g>
-    ),
-    mouthY: 70,
-  },
-  leopard: {
-    body: "#f2c14e",
-    line: "#b5822b",
-    back: <Ears fill="#f2c14e" inner="#5a3a1e" line="#b5822b" y={34} />,
-    front: (
-      <g>
-        <g fill="none" stroke="#7a4f22" strokeWidth={2}>
-          {leopardSpots.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={3.2} />
-          ))}
-        </g>
-        <Muzzle fill="#fff4dc" nose="#7a4f22" rx={10} ry={7.5} />
-      </g>
-    ),
-  },
   penguin: {
     body: "#34405a",
     line: "#1f2738",
@@ -221,27 +183,6 @@ export const LOOKS: Record<AvatarKey, Look> = {
       <g fill="#ffb84d" stroke="#c9771e" strokeWidth={1.2}>
         <ellipse cx={39} cy={91} rx={9} ry={4} />
         <ellipse cx={61} cy={91} rx={9} ry={4} />
-      </g>
-    ),
-  },
-  turtle: {
-    body: "#86c98a",
-    line: "#4f8f53",
-    belly: "#d9efc6",
-    back: (
-      <g>
-        <ellipse
-          cx={50}
-          cy={64}
-          rx={40}
-          ry={30}
-          fill="#9c7444"
-          stroke="#6b4c2a"
-          strokeWidth={1.6}
-        />
-        <g fill="none" stroke="#6b4c2a" strokeWidth={1.4}>
-          <path d="M14 58 L22 50 M86 58 L78 50 M12 72 L21 72 M88 72 L79 72 M18 85 L25 79 M82 85 L75 79" />
-        </g>
       </g>
     ),
   },
@@ -264,45 +205,5 @@ export const LOOKS: Record<AvatarKey, Look> = {
         <path d="M43 72 l3 3 l3 -3 M51 72 l3 3 l3 -3 M47 79 l3 3 l3 -3" />
       </g>
     ),
-  },
-  butterfly: {
-    body: "#8b80e8",
-    line: "#5b51b5",
-    noArms: true,
-    back: (
-      <g stroke="#5b51b5" strokeWidth={1.4}>
-        <ellipse cx={18} cy={44} rx={17} ry={21} transform="rotate(-20 18 44)" fill="#ffb84d" />
-        <ellipse cx={82} cy={44} rx={17} ry={21} transform="rotate(20 82 44)" fill="#ffb84d" />
-        <ellipse cx={22} cy={78} rx={13} ry={14} transform="rotate(20 22 78)" fill="#e98270" />
-        <ellipse cx={78} cy={78} rx={13} ry={14} transform="rotate(-20 78 78)" fill="#e98270" />
-        <g fill="#fff7e6" stroke="none">
-          <circle cx={14} cy={40} r={4.5} />
-          <circle cx={86} cy={40} r={4.5} />
-          <circle cx={19} cy={80} r={3.5} />
-          <circle cx={81} cy={80} r={3.5} />
-        </g>
-        <g fill="none" {...round} strokeWidth={2}>
-          <path d="M43 32 Q38 20 33 16" />
-          <path d="M57 32 Q62 20 67 16" />
-        </g>
-        <circle cx={33} cy={16} r={3} fill="#5b51b5" />
-        <circle cx={67} cy={16} r={3} fill="#5b51b5" />
-      </g>
-    ),
-    belly: "#b3abf2",
-  },
-  dolphin: {
-    body: "#7db9e8",
-    line: "#3f7fb5",
-    belly: "#dcefff",
-    limb: "#5f9fd4",
-    back: (
-      <g fill="#5f9fd4" stroke="#3f7fb5" strokeWidth={1.4} strokeLinejoin="round">
-        <path d="M44 32 Q52 14 62 20 Q56 26 58 33 Z" />
-        <path d="M74 84 Q86 80 92 72 Q90 84 84 88 Q90 92 94 98 Q84 96 72 90 Z" />
-      </g>
-    ),
-    front: <ellipse cx={50} cy={66} rx={10} ry={6} fill="#a9d3f3" />,
-    mouthY: 66,
   },
 };

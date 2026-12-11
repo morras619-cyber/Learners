@@ -10,13 +10,19 @@ import { LOOKS } from "../../src/components/kids/animals/looks";
 import { AVATARS } from "../../src/lib/avatars";
 
 const out = process.argv[2] ?? "docs/screenshots/stage37-all-animals.png";
-const rows = AVATARS.map(
-  (a) =>
-    `<tr><th>${a.label}</th>${MOODS.map(
-      (m) =>
-        `<td>${renderToStaticMarkup(<AnimalSvg look={LOOKS[a.key]} mood={m} style={{ width: 120, height: 120 }} />)}</td>`,
-    ).join("")}</tr>`,
-).join("");
+// Only the animals that still have a code drawing (the stand-in for a missing picture).
+const rows = AVATARS.flatMap((a) => {
+  const look = LOOKS[a.key];
+  return look ? [{ ...a, look }] : [];
+})
+  .map(
+    (a) =>
+      `<tr><th>${a.label}</th>${MOODS.map(
+        (m) =>
+          `<td>${renderToStaticMarkup(<AnimalSvg look={a.look} mood={m} style={{ width: 120, height: 120 }} />)}</td>`,
+      ).join("")}</tr>`,
+  )
+  .join("");
 const html = `<!doctype html><html><body style="margin:0;background:#fff7e6;font:600 18px sans-serif;color:#1b2540">
 <table style="border-spacing:8px;padding:12px"><tr><th></th>${MOODS.map((m) => `<th>${m}</th>`).join("")}</tr>${rows}</table></body></html>`;
 

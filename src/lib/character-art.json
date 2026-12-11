@@ -1,4 +1,15 @@
 {
-  "note": "Stage 37: finished character artwork that replaces the code drawings. List each file in public/characters here, named <animal>-<mood>.webp or .png (moods: idle, happy, thinking, cheering). Each must have a see-through background and be at most 30 KB. Empty until the real artwork arrives.",
-  "files": []
+  "note": "Finished character pictures in public/characters, one listed here per file, named <animal>-<mood>.webp or .png (moods: idle, happy, thinking, cheering; idle stands in for any missing mood). Each must have a see-through background and be at most 30 KB. The ten buddies are the founder's characters (11 December 2026).",
+  "files": [
+    "elephant-idle.webp",
+    "fox-idle.webp",
+    "giraffe-idle.webp",
+    "lion-idle.webp",
+    "owl-idle.webp",
+    "panda-idle.webp",
+    "penguin-idle.webp",
+    "rabbit-idle.webp",
+    "rhino-idle.webp",
+    "zebra-idle.webp"
+  ]
 }

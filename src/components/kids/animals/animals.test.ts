@@ -1,13 +1,13 @@
 /**
- * Stage 37: every animal draws in every mood, the faces differ by mood, and finished artwork
- * files (public/characters) follow the rules: listed, named <animal>-<mood>, at most 30 KB,
- * with a see-through background.
+ * Stage 37, updated 11 December 2026: the ten buddies use the founder's pictures; the code
+ * drawings stay as a stand-in and still draw in every mood. Picture files (public/characters)
+ * follow the rules: listed, named <animal>-<mood>, at most 30 KB, with a see-through background.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AVATARS, AVATAR_KEYS } from "@/lib/avatars";
+import { AVATAR_KEYS } from "@/lib/avatars";
 import { ART_MAX_BYTES, ART_NAME, CHARACTER_ART, hasAlpha } from "@/lib/character-art";
 import { AnimalArt, artFileFor } from "./AnimalArt";
 import { AnimalSvg, MOODS } from "./kit";
@@ -16,14 +16,43 @@ import { LOOKS } from "./looks";
 const draw = (animal: string, mood: (typeof MOODS)[number]) =>
   renderToStaticMarkup(createElement(AnimalArt, { animal, mood, px: 80 }));
 
-describe("the code drawings", () => {
-  it("every one of the 12 animals has a look", () => {
-    expect(Object.keys(LOOKS).sort()).toEqual([...AVATAR_KEYS].sort());
+describe("the founder's buddy pictures (11 December 2026)", () => {
+  it("the ten buddies, each with its picture for every mood (idle stands in)", () => {
+    expect([...AVATAR_KEYS].sort()).toEqual([
+      "elephant",
+      "fox",
+      "giraffe",
+      "lion",
+      "owl",
+      "panda",
+      "penguin",
+      "rabbit",
+      "rhino",
+      "zebra",
+    ]);
+    for (const a of AVATAR_KEYS) {
+      for (const m of MOODS) expect(artFileFor(a, m)).toBe(`/characters/${a}-idle.webp`);
+    }
   });
 
-  it.each(AVATARS.map((a) => a.key))("%s draws in every mood, small and decorative", (key) => {
+  it("the picture is decorative and fits its square without stretching", () => {
+    const html = draw("fox", "happy");
+    expect(html).toContain('src="/characters/fox-idle.webp"');
+    expect(html).toContain('alt=""');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain("object-fit:contain");
+  });
+
+  it("an unknown animal key shows the lion, never breaks the page", () => {
+    expect(draw("unicorn", "idle")).toContain('src="/characters/lion-idle.webp"');
+  });
+});
+
+describe("the code drawings (stand-in if a picture is ever missing)", () => {
+  it.each(Object.keys(LOOKS))("%s draws in every mood, small and decorative", (key) => {
+    const look = LOOKS[key as keyof typeof LOOKS] ?? LOOKS.lion;
     const faces = MOODS.map((mood) => {
-      const svg = draw(key, mood);
+      const svg = renderToStaticMarkup(createElement(AnimalSvg, { look, mood }));
       expect(svg.startsWith("<svg")).toBe(true);
       expect(svg).toContain('aria-hidden="true"');
       expect(svg).toContain(`data-mood="${mood}"`);
@@ -48,10 +77,6 @@ describe("the code drawings", () => {
     // The thinking mouth is a small "o", not a downturned frown.
     expect(arms("thinking")).toContain('r="2.4"');
   });
-
-  it("an unknown animal key still draws (the lion), never breaks the page", () => {
-    expect(draw("unicorn", "idle")).toContain("<svg");
-  });
 });
 
 describe("finished artwork (public/characters)", () => {
@@ -68,11 +93,6 @@ describe("finished artwork (public/characters)", () => {
     expect(AVATAR_KEYS).toContain(file.split("-")[0]);
     expect(statSync(`${DIR}/${file}`).size).toBeLessThanOrEqual(ART_MAX_BYTES);
     expect(hasAlpha(new Uint8Array(readFileSync(`${DIR}/${file}`)))).toBe(true);
-  });
-
-  it("no files yet: every animal uses the code drawing", () => {
-    if (CHARACTER_ART.length) return;
-    for (const a of AVATAR_KEYS) for (const m of MOODS) expect(artFileFor(a, m)).toBeNull();
   });
 });
 

@@ -154,3 +154,24 @@ app: no hover-only actions, big touch targets, pictures sized for phone screens 
   (no glasses or hoodie) with a mane closer to the mascot's colour.
 - **Still open:** open question 131 (icon size, the welcome screen, parent-page colours) and more
   expressions of the lion (thinking, cheering, a gentle "let's try another way"): spec section 4.
+
+## The ten buddies (founder, 11 December 2026)
+
+The founder shared ten finished characters (owl, lion, elephant, zebra, fox, rabbit, giraffe,
+penguin, panda, rhino) and decided: **"We only keep the 10 mascots I shared now."** This replaces
+the 12-animal list above.
+
+- **Choice:** children choose from these ten only (`src/lib/avatars.ts`). Hippo, leopard, turtle,
+  butterfly and dolphin are gone; a child who had one of them is moved to the lion (migration
+  `20270513090000_buddies_ten`), and the parent can pick another buddy.
+- **Pictures:** each buddy shows the founder's picture on every child screen and in the parent's
+  picker (`public/characters/<animal>-idle.webp`, 384 px tall, see-through, at most 30 KB). The
+  originals, lossless, are in `docs/design/mascot/buddies/`. The pictures are taller than wide
+  and are fitted inside the round frames without stretching.
+- **Moods:** there is one picture per animal, so the buddy shows its mood by moving (jump for joy,
+  thoughtful tilt, cheer) rather than by a different face. A picture per mood can be added later
+  as `<animal>-happy.webp` and so on; the app picks it up by itself.
+- **Code drawings:** kept only as a stand-in for the seven animals that had them, in case a picture
+  is ever missing.
+- **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat
+  positions may change); picture rights for the ten (open question 133).
