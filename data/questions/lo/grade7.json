@@ -16,7 +16,7 @@
           "c": "How a person sees and thinks about themselves",
           "d": "A photo of a person"
         },
-        "hint": "Self means 'me'. Image means 'picture'.",
+        "hint": "It is about what happens inside a person's mind.",
         "why": "Self-image is the picture a person has of themselves in their mind."
       },
       "af": {
@@ -27,7 +27,7 @@
           "c": "Hoe 'n mens jouself sien en oor jouself dink",
           "d": "'n Foto van 'n mens"
         },
-        "hint": "Self beteken 'ek'. Beeld beteken 'prent'.",
+        "hint": "Dit gaan oor wat in 'n mens se gedagtes gebeur.",
         "why": "Selfbeeld is die prent wat 'n mens in jou gedagtes van jouself het."
       },
       "answer": "c"
@@ -105,6 +105,132 @@
         "why": "Vermoëns en vriendelike gewoontes is positiewe eienskappe. Om dit te ken, help 'n mens se selfbeeld."
       },
       "answer": "a"
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q5",
+      "objective": "LO-G7-T1-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Before every test, Lerato tells herself, \"I always mess up.\" Which positive action would help her self-image most?",
+        "options": {
+          "a": "Comparing her marks every day with the top learner in her class",
+          "b": "Staying away from tests so that nobody ever sees a low mark",
+          "c": "Swapping the thought for \"I prepared, so I can try\"",
+          "d": "Waiting until her friends say she is clever before she studies"
+        },
+        "hint": "Think about which action builds confidence from the inside.",
+        "why": "Positive self-talk is a positive action that shows respect for self. Staying away, comparing and waiting for praise do not build self-image from the inside."
+      },
+      "af": {
+        "prompt": "Voor elke toets sê Lerato vir haarself: \"Ek maak altyd foute.\" Watter positiewe optrede sal haar selfbeeld die meeste help?",
+        "options": {
+          "a": "Haar punte elke dag vergelyk met dié van die beste leerder in haar klas",
+          "b": "Wegbly van toetse sodat niemand ooit 'n lae punt sien nie",
+          "c": "Die gedagte vervang met: \"Ek het voorberei, so ek kan probeer\"",
+          "d": "Wag tot haar vriende sê sy is slim voordat sy leer"
+        },
+        "hint": "Dink aan watter optrede selfvertroue van binne af bou.",
+        "why": "Positiewe selfpraat is 'n positiewe optrede wat selfrespek wys. Wegbly, vergelyk en wag vir lof bou nie selfbeeld van binne af nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "LO_SELF_IMAGE_FROM_OTHERS",
+        "b": "LO_SELF_IMAGE_GAP",
+        "d": "LO_SELF_IMAGE_FROM_OTHERS"
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q6",
+      "objective": "LO-G7-T1-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Amahle sings well and practises every week. One day she could sing in a national choir. What she could grow into with practice is her ___.",
+        "options": {
+          "a": "diversity",
+          "b": "potential",
+          "c": "hygiene"
+        },
+        "hint": "Think about the future, not only about what she can do now.",
+        "why": "Potential is what a person could become if they keep developing their abilities and interests."
+      },
+      "af": {
+        "prompt": "Amahle sing goed en oefen elke week. Eendag kan sy in 'n nasionale koor sing. Wat sy met oefening kan word, is haar ___.",
+        "options": {
+          "a": "diversiteit",
+          "b": "potensiaal",
+          "c": "higiëne"
+        },
+        "hint": "Dink aan die toekoms, nie net aan wat sy nou kan doen nie.",
+        "why": "Potensiaal is wat 'n mens kan word as jy aanhou om jou vermoëns en belangstellings te ontwikkel."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_TERM_MIXUP",
+        "c": "LO_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q7",
+      "objective": "LO-G7-T1-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which actions show respect for self?",
+        "options": {
+          "a": "Washing and keeping clean every day",
+          "b": "Getting enough sleep before a school day",
+          "c": "Calling oneself names after making a mistake",
+          "d": "Learning from a mistake and trying again",
+          "e": "Copying a friend's work instead of trying"
+        },
+        "hint": "Respect for self means looking after one's body, mind and choices.",
+        "why": "Keeping clean, resting and learning from mistakes show respect for self. Name-calling and copying do not help a person grow."
+      },
+      "af": {
+        "prompt": "Watter optrede wys selfrespek?",
+        "options": {
+          "a": "Elke dag was en skoon bly",
+          "b": "Genoeg slaap voor 'n skooldag kry",
+          "c": "Ná 'n fout lelike name vir homself of haarself gebruik",
+          "d": "Uit 'n fout leer en weer probeer",
+          "e": "'n Vriend se werk afskryf in plaas daarvan om self te probeer"
+        },
+        "hint": "Selfrespek beteken om na 'n mens se liggaam, gedagtes en keuses om te sien.",
+        "why": "Skoon bly, rus en uit foute leer wys selfrespek. Name noem en afskryf help 'n mens nie om te groei nie."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "LO-G7-T1-01-01-Q8",
+      "objective": "LO-G7-T1-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why does respect for diversity in a class also help learners' self-image?",
+        "options": {
+          "a": "Because everyone in the class should try to become the same",
+          "b": "Because each learner feels accepted when differences are respected",
+          "c": "Because learners with different home languages are kept in separate groups",
+          "d": "Because self-image depends only on how a person looks to others"
+        },
+        "hint": "How does a person feel when their language or culture is respected?",
+        "why": "Respect for differences in culture, language or ability tells every learner that they belong. Feeling accepted helps a positive self-image."
+      },
+      "af": {
+        "prompt": "Hoekom help respek vir diversiteit in 'n klas ook leerders se selfbeeld?",
+        "options": {
+          "a": "Omdat almal in die klas moet probeer om dieselfde te word",
+          "b": "Omdat elke leerder aanvaar voel as verskille gerespekteer word",
+          "c": "Omdat leerders met verskillende huistale in aparte groepe gehou word",
+          "d": "Omdat selfbeeld net afhang van hoe 'n mens vir ander lyk"
+        },
+        "hint": "Hoe voel 'n mens as sy of haar taal of kultuur gerespekteer word?",
+        "why": "Respek vir verskille in kultuur, taal of vermoë sê vir elke leerder dat hy of sy behoort. Om aanvaar te voel, help 'n positiewe selfbeeld."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_DIVERSITY_MYTH",
+        "c": "LO_DIVERSITY_MYTH",
+        "d": "LO_SELF_IMAGE_FROM_OTHERS"
+      }
     },
     {
       "id": "LO-G7-T1-02-01-Q1",
@@ -207,6 +333,136 @@
         "why": "Lees vir pret bou woordeskat en spoed, wat ook help met lees op skool."
       },
       "answer": "true"
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q5",
+      "objective": "LO-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sipho reads a paragraph about the water cycle. Then he closes the book and tries to say the main points in his own words. Which skill is he practising?",
+        "options": {
+          "a": "Reading for enjoyment",
+          "b": "Recalling information from memory",
+          "c": "Copying the text word for word",
+          "d": "Speed-reading so that he finishes sooner"
+        },
+        "hint": "The book is closed. Where must the information come from?",
+        "why": "Saying the main points with the book closed trains recall: the ability to bring back what was learnt."
+      },
+      "af": {
+        "prompt": "Sipho lees 'n paragraaf oor die watersiklus. Dan maak hy die boek toe en probeer die hoofpunte in sy eie woorde sê. Watter vaardigheid oefen hy?",
+        "options": {
+          "a": "Lees vir genot",
+          "b": "Inligting uit die geheue herroep",
+          "c": "Die teks woord vir woord afskryf",
+          "d": "Spoedlees sodat hy gouer klaarkry"
+        },
+        "hint": "Die boek is toe. Waar moet die inligting vandaan kom?",
+        "why": "Om die hoofpunte met die boek toe te sê, oefen herroeping: die vermoë om terug te bring wat geleer is."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_READING_PURPOSE_MIXUP",
+        "c": "LO_STUDY_HABIT_MYTH",
+        "d": "LO_STUDY_HABIT_MYTH"
+      }
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q6",
+      "objective": "LO-G7-T1-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these is mainly reading for enjoyment?",
+        "options": {
+          "a": "Reading the safety rules before a science practical",
+          "b": "Studying a history chapter for a test",
+          "c": "Reading an adventure novel during the holidays",
+          "d": "Reading a bus timetable to plan a trip"
+        },
+        "hint": "Which reading is chosen for fun, not for a task?",
+        "why": "Reading for enjoyment is reading by choice, for pleasure. The others are reading to learn or to follow information."
+      },
+      "af": {
+        "prompt": "Watter een hiervan is hoofsaaklik lees vir genot?",
+        "options": {
+          "a": "Die veiligheidsreëls lees voor 'n wetenskappraktika",
+          "b": "'n Geskiedenishoofstuk vir 'n toets leer",
+          "c": "'n Avontuurroman in die vakansie lees",
+          "d": "'n Busrooster lees om 'n rit te beplan"
+        },
+        "hint": "Watter lees word vir pret gekies, nie vir 'n taak nie?",
+        "why": "Lees vir genot is lees uit eie keuse, vir plesier. Die ander is lees om te leer of om inligting te volg."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "LO_READING_PURPOSE_MIXUP",
+        "b": "LO_READING_PURPOSE_MIXUP",
+        "d": "LO_READING_PURPOSE_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q7",
+      "objective": "LO-G7-T1-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each memory skill to what it means.",
+        "options": {
+          "a": "Mnemonic",
+          "b": "Chunking",
+          "c": "Flash cards",
+          "d": "Self-testing"
+        },
+        "targets": {
+          "p": "Cards with a question on one side and the answer on the other",
+          "q": "Covering the notes and trying to say them from memory",
+          "r": "A memory sentence made from the first letters of a list",
+          "s": "Breaking a long list or number into small groups"
+        },
+        "hint": "Each one is a different way to help the brain recall.",
+        "why": "Mnemonics, chunking, flash cards and self-testing are all skills that help memory and recall."
+      },
+      "af": {
+        "prompt": "Pas elke geheuevaardigheid by wat dit beteken.",
+        "options": {
+          "a": "Ezelsbruggie",
+          "b": "Groepering",
+          "c": "Flitskaarte",
+          "d": "Selftoetsing"
+        },
+        "targets": {
+          "p": "Kaarte met 'n vraag aan die een kant en die antwoord aan die ander kant",
+          "q": "Die notas toemaak en probeer om dit uit die geheue te sê",
+          "r": "'n Geheuesin wat uit die eerste letters van 'n lys gemaak is",
+          "s": "'n Lang lys of getal in klein groepies opbreek"
+        },
+        "hint": "Elkeen is 'n ander manier om die brein te help onthou.",
+        "why": "Ezelsbruggies, groepering, flitskaarte en selftoetsing is almal vaardighede wat die geheue en herroeping help."
+      },
+      "answer": {
+        "a": "r",
+        "b": "s",
+        "c": "p",
+        "d": "q"
+      }
+    },
+    {
+      "id": "LO-G7-T1-02-01-Q8",
+      "objective": "LO-G7-T1-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cutting sleep to study for longer helps the brain store more facts.",
+        "hint": "Think about how a tired brain works in class the next day.",
+        "why": "Sleep helps the brain store what was learnt. A tired learner usually recalls less, so cutting sleep does not help memory."
+      },
+      "af": {
+        "prompt": "Om minder te slaap sodat 'n mens langer kan leer, help die brein om meer feite te stoor.",
+        "hint": "Dink aan hoe 'n moeë brein die volgende dag in die klas werk.",
+        "why": "Slaap help die brein om te stoor wat geleer is. 'n Moeë leerder onthou gewoonlik minder, so minder slaap help nie die geheue nie."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "LO_STUDY_HABIT_MYTH"
+      }
     },
     {
       "id": "LO-G7-T2-01-01-Q1",
@@ -326,6 +582,121 @@
       "answer": "false"
     },
     {
+      "id": "LO-G7-T2-01-01-Q5",
+      "objective": "LO-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A learner is told she may not join the school choir because of her religion. Which right is not being respected?",
+        "options": {
+          "a": "The right to equality",
+          "b": "The right to a clean environment",
+          "c": "The right to vote in elections",
+          "d": "The right to own property"
+        },
+        "hint": "Is she being treated fairly compared with the others?",
+        "why": "The Bill of Rights says everyone is equal and may not be unfairly treated because of religion, race, language and more."
+      },
+      "af": {
+        "prompt": "Daar word vir 'n leerder gesê dat sy weens haar geloof nie by die skoolkoor mag aansluit nie. Watter reg word nie gerespekteer nie?",
+        "options": {
+          "a": "Die reg op gelykheid",
+          "b": "Die reg op 'n skoon omgewing",
+          "c": "Die reg om in verkiesings te stem",
+          "d": "Die reg om eiendom te besit"
+        },
+        "hint": "Word sy regverdig behandel in vergelyking met die ander?",
+        "why": "Die Handves van Regte sê almal is gelyk en mag nie onregverdig behandel word as gevolg van geloof, ras, taal en meer nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_RIGHTS_MIXUP",
+        "c": "LO_RIGHTS_MIXUP",
+        "d": "LO_RIGHTS_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q6",
+      "objective": "LO-G7-T2-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which actions respect other people's right to human dignity?",
+        "options": {
+          "a": "Speaking to people politely",
+          "b": "Refusing to share a hurtful photo of a classmate",
+          "c": "Calling someone names because of where they come from",
+          "d": "Listening to a different opinion without mocking it",
+          "e": "Spreading a rumour about a new learner"
+        },
+        "hint": "Dignity is about every person's worth.",
+        "why": "Politeness, protecting others from hurtful photos and listening with respect treat people as valuable. Name-calling and rumours harm their dignity."
+      },
+      "af": {
+        "prompt": "Watter optrede respekteer ander mense se reg op menswaardigheid?",
+        "options": {
+          "a": "Beleefd met mense praat",
+          "b": "Weier om 'n kwetsende foto van 'n klasmaat te deel",
+          "c": "Iemand name noem oor waar hulle vandaan kom",
+          "d": "Na 'n ander mening luister sonder om dit te spot",
+          "e": "'n Gerug oor 'n nuwe leerder versprei"
+        },
+        "hint": "Menswaardigheid gaan oor elke mens se waarde.",
+        "why": "Beleefdheid, om ander teen kwetsende foto's te beskerm en om met respek te luister, behandel mense as waardevol. Name noem en gerugte doen afbreuk aan hul menswaardigheid."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q7",
+      "objective": "LO-G7-T2-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In a soccer match, a player tells the referee honestly that the ball touched her last before it went out. This shows fair play.",
+        "hint": "Fair play includes values such as honesty and trust.",
+        "why": "Being honest, even when it does not help one's own team, builds trust. That is fair play."
+      },
+      "af": {
+        "prompt": "In 'n sokkerwedstryd sê 'n speler eerlik vir die skeidsregter dat die bal haar laaste geraak het voordat dit buite die veld gegaan het. Dit wys regverdige spel.",
+        "hint": "Regverdige spel sluit waardes soos eerlikheid en vertroue in.",
+        "why": "Om eerlik te wees, selfs as dit nie die eie span help nie, bou vertroue. Dit is regverdige spel."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "LO_FAIR_PLAY_GAP"
+      }
+    },
+    {
+      "id": "LO-G7-T2-01-01-Q8",
+      "objective": "LO-G7-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Thandi has the right to freedom of speech. Which action uses this right responsibly?",
+        "options": {
+          "a": "Posting untrue stories about a teacher online",
+          "b": "Shouting over others so that nobody else can be heard",
+          "c": "Sharing her view on litter in the school newsletter",
+          "d": "Making hateful comments about people who speak another language"
+        },
+        "hint": "A right comes with the duty not to harm other people's rights.",
+        "why": "Freedom of speech lets people share their views, but not lies, hate speech or stopping others from speaking."
+      },
+      "af": {
+        "prompt": "Thandi het die reg op vryheid van spraak. Watter optrede gebruik hierdie reg verantwoordelik?",
+        "options": {
+          "a": "Onwaar stories oor 'n onderwyser aanlyn plaas",
+          "b": "Oor ander skree sodat niemand anders gehoor kan word nie",
+          "c": "Haar mening oor rommel in die skoolkoerant deel",
+          "d": "Haatlike opmerkings maak oor mense wat 'n ander taal praat"
+        },
+        "hint": "'n Reg kom met die plig om nie ander mense se regte te skaad nie.",
+        "why": "Vryheid van spraak laat mense hul menings deel, maar nie leuens, haatspraak of om ander stil te maak nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "LO_RIGHT_WITHOUT_DUTY",
+        "b": "LO_RIGHT_WITHOUT_DUTY",
+        "d": "LO_RIGHT_WITHOUT_DUTY"
+      }
+    },
+    {
       "id": "LO-G7-T2-02-01-Q1",
       "objective": "LO-G7-T2-02-01",
       "format": "match",
@@ -415,6 +786,166 @@
       "answer": "true"
     },
     {
+      "id": "LO-G7-T2-02-01-Q4",
+      "objective": "LO-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lindiwe wants to become an architect who designs buildings. Which pair of school subjects will help her most?",
+        "options": {
+          "a": "Mathematics and Technology",
+          "b": "Creative Arts: Dance and Life Orientation",
+          "c": "Social Sciences: History and a home language",
+          "d": "Creative Arts: Music and Drama"
+        },
+        "hint": "Designing buildings needs measuring, calculating and drawing plans.",
+        "why": "Architects calculate sizes and angles and make technical drawings, so Mathematics and Technology prepare them best."
+      },
+      "af": {
+        "prompt": "Lindiwe wil 'n argitek word wat geboue ontwerp. Watter twee skoolvakke sal haar die meeste help?",
+        "options": {
+          "a": "Wiskunde en Tegnologie",
+          "b": "Skeppende Kunste: Dans en Lewensoriëntering",
+          "c": "Sosiale Wetenskappe: Geskiedenis en 'n huistaal",
+          "d": "Skeppende Kunste: Musiek en Drama"
+        },
+        "hint": "Om geboue te ontwerp, moet 'n mens meet, bereken en planne teken.",
+        "why": "Argitekte bereken groottes en hoeke en maak tegniese tekeninge, so Wiskunde en Tegnologie berei hulle die beste voor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_CAREER_FIELD_MIXUP",
+        "c": "LO_CAREER_FIELD_MIXUP",
+        "d": "LO_CAREER_FIELD_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q5",
+      "objective": "LO-G7-T2-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which career field mostly works outdoors with crops, animals and soil?",
+        "options": {
+          "a": "Finance and banking",
+          "b": "Law",
+          "c": "Agriculture",
+          "d": "Information technology"
+        },
+        "hint": "Think about where food is produced.",
+        "why": "Agriculture includes farmers, farm managers and animal scientists, who often work outdoors."
+      },
+      "af": {
+        "prompt": "Watter loopbaanveld werk meestal buite met gewasse, diere en grond?",
+        "options": {
+          "a": "Finansies en bankwese",
+          "b": "Regte",
+          "c": "Landbou",
+          "d": "Inligtingstegnologie"
+        },
+        "hint": "Dink aan waar voedsel geproduseer word.",
+        "why": "Landbou sluit boere, plaasbestuurders en veekundiges in, wat dikwels buite werk."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "LO_CAREER_FIELD_MIXUP",
+        "b": "LO_CAREER_FIELD_MIXUP",
+        "d": "LO_CAREER_FIELD_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q6",
+      "objective": "LO-G7-T2-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Where can a learner find reliable information about career fields and studying?",
+        "options": {
+          "a": "The school's LO teacher or a school counsellor",
+          "b": "University and college websites or open days",
+          "c": "Career guides and books in the library",
+          "d": "A celebrity's post about which job is easiest",
+          "e": "A guess from someone who has never done that job"
+        },
+        "hint": "Reliable sources know the facts about careers and study.",
+        "why": "Teachers, counsellors, colleges, universities and career guides give checked information. Rumours and celebrity posts are not reliable."
+      },
+      "af": {
+        "prompt": "Waar kan 'n leerder betroubare inligting oor loopbaanvelde en studie kry?",
+        "options": {
+          "a": "Die skool se LO-onderwyser of 'n skoolberader",
+          "b": "Universiteits- en kollegewebwerwe of opedae",
+          "c": "Loopbaangidse en boeke in die biblioteek",
+          "d": "'n Bekende persoon se plasing oor watter werk die maklikste is",
+          "e": "'n Raaiskoot van iemand wat nog nooit daardie werk gedoen het nie"
+        },
+        "hint": "Betroubare bronne ken die feite oor beroepe en studie.",
+        "why": "Onderwysers, beraders, kolleges, universiteite en loopbaangidse gee betroubare inligting. Gerugte en plasings deur bekendes is nie betroubaar nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q7",
+      "objective": "LO-G7-T2-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "To become an electrician, a person must first study at a university for six years.",
+        "hint": "Think about where people learn a trade.",
+        "why": "Electricians usually train at a TVET college and as apprentices, then pass a trade test. Six years at university is typical for careers such as medicine."
+      },
+      "af": {
+        "prompt": "Om 'n elektrisiën te word, moet 'n mens eers ses jaar lank by 'n universiteit studeer.",
+        "hint": "Dink aan waar mense 'n ambag leer.",
+        "why": "Elektrisiëns word gewoonlik by 'n TVET-kollege en as vakleerlinge opgelei, en slaag dan 'n ambagstoets. Ses jaar by 'n universiteit is tipies vir beroepe soos medisyne."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "LO_STUDY_REQUIREMENT_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T2-02-01-Q8",
+      "objective": "LO-G7-T2-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each career field to a typical work environment.",
+        "options": {
+          "a": "Tourism",
+          "b": "Engineering and technology",
+          "c": "Health",
+          "d": "Law"
+        },
+        "targets": {
+          "p": "Courts and law offices",
+          "q": "Hotels, game parks and airports",
+          "r": "Hospitals and clinics",
+          "s": "Building sites, factories and workshops"
+        },
+        "hint": "Where does each kind of work happen?",
+        "why": "Each career field has its own work environment, from hospitals to courts to game parks."
+      },
+      "af": {
+        "prompt": "Pas elke loopbaanveld by 'n tipiese werksomgewing.",
+        "options": {
+          "a": "Toerisme",
+          "b": "Ingenieurswese en tegnologie",
+          "c": "Gesondheid",
+          "d": "Regte"
+        },
+        "targets": {
+          "p": "Howe en regskantore",
+          "q": "Hotelle, wildparke en lughawens",
+          "r": "Hospitale en klinieke",
+          "s": "Bouterreine, fabrieke en werkswinkels"
+        },
+        "hint": "Waar gebeur elke soort werk?",
+        "why": "Elke loopbaanveld het sy eie werksomgewing, van hospitale tot howe tot wildparke."
+      },
+      "answer": {
+        "a": "q",
+        "b": "s",
+        "c": "r",
+        "d": "p"
+      }
+    },
+    {
       "id": "LO-G7-T3-01-02-Q1",
       "objective": "LO-G7-T3-01-02",
       "format": "choose_all",
@@ -499,6 +1030,154 @@
         "why": "Herwinning verminder afval. Die ander besoedel lug of water of mors hulpbronne."
       },
       "answer": "b"
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q4",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Rainwater collects in old tyres and tins lying near homes. Which health problem can this cause?",
+        "options": {
+          "a": "Mosquitoes can breed in the water and spread disease",
+          "b": "The still water makes the air around the homes cleaner",
+          "c": "The tins and tyres stop the area from flooding after rain",
+          "d": "The water makes the soil around the homes more fertile"
+        },
+        "hint": "Think about what lives and breeds in still water.",
+        "why": "Mosquitoes lay eggs in still water. Some mosquitoes spread diseases such as malaria, so containers should be emptied or removed."
+      },
+      "af": {
+        "prompt": "Reënwater versamel in ou bande en blikke wat naby huise lê. Watter gesondheidsprobleem kan dit veroorsaak?",
+        "options": {
+          "a": "Muskiete kan in die water broei en siektes versprei",
+          "b": "Die stilstaande water maak die lug om die huise skoner",
+          "c": "Die blikke en bande keer dat die gebied ná reën oorstroom",
+          "d": "Die water maak die grond om die huise vrugbaarder"
+        },
+        "hint": "Dink aan wat in stilstaande water lewe en broei.",
+        "why": "Muskiete lê eiers in stilstaande water. Sommige muskiete versprei siektes soos malaria, so houers moet leeggemaak of verwyder word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_ENV_HEALTH_MIXUP",
+        "c": "LO_ENV_HEALTH_MIXUP",
+        "d": "LO_ENV_HEALTH_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q5",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which is a community project to deal with an environmental health problem?",
+        "options": {
+          "a": "A boy carries his own litter home in his bag",
+          "b": "Neighbours organise a clean-up of the stream every month",
+          "c": "A girl takes a cloth bag to the shop instead of using plastic ones",
+          "d": "A man fixes the dripping tap in his own kitchen"
+        },
+        "hint": "A community project needs many people working together.",
+        "why": "When neighbours work together on a shared problem, it is a community project. The other actions are good individual choices."
+      },
+      "af": {
+        "prompt": "Watter een is 'n gemeenskapsprojek om 'n omgewingsgesondheidsprobleem te hanteer?",
+        "options": {
+          "a": "'n Seun dra sy eie rommel in sy tas huis toe",
+          "b": "Bure reël elke maand 'n skoonmaak van die stroom",
+          "c": "'n Meisie neem 'n lapsak winkel toe in plaas daarvan om plastieksakke te gebruik",
+          "d": "'n Man herstel die drupkraan in sy eie kombuis"
+        },
+        "hint": "'n Gemeenskapsprojek het baie mense nodig wat saamwerk.",
+        "why": "Wanneer bure saam aan 'n gedeelde probleem werk, is dit 'n gemeenskapsprojek. Die ander is goeie individuele keuses."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_INDIVIDUAL_COMMUNITY_MIXUP",
+        "c": "LO_INDIVIDUAL_COMMUNITY_MIXUP",
+        "d": "LO_INDIVIDUAL_COMMUNITY_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q6",
+      "objective": "LO-G7-T3-01-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Sewage leaking into a street can spread illnesses such as diarrhoea.",
+        "hint": "Sewage carries germs from toilets.",
+        "why": "Sewage contains germs. When it leaks into streets or water, people can get ill, so leaks must be reported and fixed."
+      },
+      "af": {
+        "prompt": "Riool wat in 'n straat uitlek, kan siektes soos diarree versprei.",
+        "hint": "Riool dra kieme van toilette.",
+        "why": "Riool bevat kieme. As dit in strate of water uitlek, kan mense siek word, so lekke moet aangemeld en herstel word."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "LO_ENV_HEALTH_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q7",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A school has a litter problem at break. Which step in an action plan is fair, clear and lets the group check whether the problem is getting smaller?",
+        "options": {
+          "a": "Ask learners to try harder to be neater at break",
+          "b": "Put two bins at the tuck shop and count litter bags every Friday",
+          "c": "Make the Grade 7s pick up all the litter every day as a punishment",
+          "d": "Put up one poster that says \"Keep our school clean\""
+        },
+        "hint": "A good step says exactly what will be done and how the group will know if it is working.",
+        "why": "Adding bins and counting the litter every week is fair, clear and gives a way to measure progress. A vague request and a poster cannot be checked, and punishing one grade is not fair."
+      },
+      "af": {
+        "prompt": "'n Skool het 'n rommelprobleem met pouse. Watter stap in 'n aksieplan is regverdig en duidelik, en laat die groep nagaan of die probleem kleiner word?",
+        "options": {
+          "a": "Vra leerders om harder te probeer om met pouse netjies te wees",
+          "b": "Sit twee vullisdromme by die snoepie en tel elke Vrydag die vullissakke",
+          "c": "Laat die graad 7's elke dag as straf al die rommel op die skoolterrein optel",
+          "d": "Plak een plakkaat op wat sê: \"Hou ons skool skoon\""
+        },
+        "hint": "'n Goeie stap sê presies wat gedoen sal word en hoe die groep sal weet of dit werk.",
+        "why": "Om vullisdromme by te sit en elke week die rommel te tel, is regverdig en duidelik en gee 'n manier om vordering te meet. 'n Vae versoek en 'n plakkaat kan nie nagegaan word nie, en om een graad te straf, is nie regverdig nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_VAGUE_PLAN",
+        "c": "LO_VAGUE_PLAN",
+        "d": "LO_VAGUE_PLAN"
+      }
+    },
+    {
+      "id": "LO-G7-T3-01-02-Q8",
+      "objective": "LO-G7-T3-01-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which are environmentally sound choices for saving water?",
+        "options": {
+          "a": "Closing the tap while brushing teeth",
+          "b": "Washing a car with a bucket instead of a hosepipe",
+          "c": "Collecting rainwater in a tank for the garden",
+          "d": "Watering the garden at midday in full sun",
+          "e": "Hosing down the driveway instead of sweeping it"
+        },
+        "hint": "Which choices use less clean tap water?",
+        "why": "Closing taps, using a bucket and collecting rain save water. Watering in hot sun loses water to evaporation, and hosing down paving wastes it."
+      },
+      "af": {
+        "prompt": "Watter is omgewingsvriendelike keuses om water te spaar?",
+        "options": {
+          "a": "Die kraan toedraai terwyl 'n mens tande borsel",
+          "b": "'n Motor met 'n emmer in plaas van 'n tuinslang was",
+          "c": "Reënwater in 'n tenk vir die tuin opvang",
+          "d": "Die tuin middag in die volle son natlei",
+          "e": "Die oprit met 'n tuinslang afspuit in plaas daarvan om dit te vee"
+        },
+        "hint": "Watter keuses gebruik minder skoon kraanwater?",
+        "why": "Krane toedraai, 'n emmer gebruik en reënwater opvang spaar water. Natlei in die warm son verloor water deur verdamping, en om plaveisel af te spuit, mors dit."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "LO-G7-T3-02-01-Q1",
@@ -618,6 +1297,136 @@
       "answer": "d"
     },
     {
+      "id": "LO-G7-T3-02-01-Q5",
+      "objective": "LO-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A pharmacist prepares medicines and explains how to use them. Where would a pharmacist most likely be employed?",
+        "options": {
+          "a": "In a pharmacy or a hospital",
+          "b": "On a fishing boat",
+          "c": "In a car repair workshop",
+          "d": "In a studio where music is recorded"
+        },
+        "hint": "Where do patients and medicines meet?",
+        "why": "Pharmacists work where medicines are given out, such as pharmacies, clinics and hospitals."
+      },
+      "af": {
+        "prompt": "'n Apteker berei medisyne voor en verduidelik hoe om dit te gebruik. Waar sal 'n apteker heel waarskynlik werk?",
+        "options": {
+          "a": "In 'n apteek of 'n hospitaal",
+          "b": "Op 'n vissersboot",
+          "c": "In 'n motorherstelwerkswinkel",
+          "d": "In 'n ateljee waar musiek opgeneem word"
+        },
+        "hint": "Waar ontmoet pasiënte en medisyne mekaar?",
+        "why": "Aptekers werk waar medisyne uitgegee word, soos apteke, klinieke en hospitale."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_CAREER_DETAIL_MIXUP",
+        "c": "LO_CAREER_DETAIL_MIXUP",
+        "d": "LO_CAREER_DETAIL_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q6",
+      "objective": "LO-G7-T3-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A tour guide spends each day talking to groups of visitors. Which personality characteristic suits this career?",
+        "options": {
+          "a": "Preferring to work alone in silence",
+          "b": "Being friendly and outgoing",
+          "c": "Disliking meeting new people",
+          "d": "Getting impatient with questions"
+        },
+        "hint": "What does the guide do all day?",
+        "why": "Tour guides meet new people all the time, so being friendly, outgoing and patient helps."
+      },
+      "af": {
+        "prompt": "'n Toergids praat elke dag met groepe besoekers. Watter persoonlikheidseienskap pas by hierdie beroep?",
+        "options": {
+          "a": "Verkies om alleen in stilte te werk",
+          "b": "Vriendelik en uitgaande wees",
+          "c": "Hou nie daarvan om nuwe mense te ontmoet nie",
+          "d": "Raak ongeduldig met vrae"
+        },
+        "hint": "Wat doen die gids die hele dag?",
+        "why": "Toergidse ontmoet heeltyd nuwe mense, so om vriendelik, uitgaande en geduldig te wees, help."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_CAREER_DETAIL_MIXUP",
+        "c": "LO_CAREER_DETAIL_MIXUP",
+        "d": "LO_CAREER_DETAIL_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q7",
+      "objective": "LO-G7-T3-02-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each career to a related career.",
+        "options": {
+          "a": "Chef",
+          "b": "Pilot",
+          "c": "Dentist",
+          "d": "Veterinarian (vet)"
+        },
+        "targets": {
+          "p": "Animal nurse",
+          "q": "Baker",
+          "r": "Dental assistant",
+          "s": "Air traffic controller"
+        },
+        "hint": "Related careers work in the same area or with the same people.",
+        "why": "Related careers share a work area: food, flying, teeth or animal care."
+      },
+      "af": {
+        "prompt": "Pas elke beroep by 'n verwante beroep.",
+        "options": {
+          "a": "Sjef",
+          "b": "Vlieënier",
+          "c": "Tandarts",
+          "d": "Veearts"
+        },
+        "targets": {
+          "p": "Veterinêre verpleegkundige",
+          "q": "Bakker",
+          "r": "Tandheelkundige assistent",
+          "s": "Lugverkeerbeheerder"
+        },
+        "hint": "Verwante beroepe werk in dieselfde gebied of met dieselfde mense.",
+        "why": "Verwante beroepe deel 'n werksgebied: voedsel, vlieg, tande of diereversorging."
+      },
+      "answer": {
+        "a": "q",
+        "b": "s",
+        "c": "r",
+        "d": "p"
+      }
+    },
+    {
+      "id": "LO-G7-T3-02-01-Q8",
+      "objective": "LO-G7-T3-02-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "A hairdresser who owns her own salon and keeps the money she earns is self-employed: she is her own employer.",
+        "hint": "Who pays her?",
+        "why": "Self-employed people run their own business, so they are their own employer."
+      },
+      "af": {
+        "prompt": "'n Haarkapper wat haar eie salon besit en die geld hou wat sy verdien, is selfstandig: sy is haar eie werkgewer.",
+        "hint": "Wie betaal haar?",
+        "why": "Selfstandige mense bestuur hul eie besigheid, so hulle is hul eie werkgewer."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "LO_CAREER_DETAIL_MIXUP"
+      }
+    },
+    {
       "id": "LO-G7-T4-01-01-Q1",
       "objective": "LO-G7-T4-01-01",
       "format": "match",
@@ -641,10 +1450,10 @@
       "af": {
         "prompt": "Pas elke voorbeeld by die faktor wat voedselkeuse beïnvloed.",
         "options": {
-          "a": "'n Fees het spesiale tradisionele kos",
+          "a": "'n Fees het spesiale tradisionele voedsel",
           "b": "Mango's groei goed waar 'n gesin woon",
           "c": "Vriende koop almal skyfies met pouse",
-          "d": "Vleis kos baie hierdie maand"
+          "d": "Vleis is baie duur hierdie maand"
         },
         "targets": {
           "p": "Ekologies",
@@ -705,6 +1514,151 @@
         "why": "Gereelde maaltye, wat met ontbyt begin, is deel van gesonde eetgewoontes."
       },
       "answer": "true"
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q4",
+      "objective": "LO-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The government adds a tax to sugary drinks to protect people's health. Which kind of factor influencing diet is this law?",
+        "options": {
+          "a": "Cultural",
+          "b": "Ecological",
+          "c": "Political",
+          "d": "Social"
+        },
+        "hint": "Who made the decision?",
+        "why": "Decisions made by government, such as laws and taxes, are political factors that can change what people buy and eat."
+      },
+      "af": {
+        "prompt": "Die regering voeg 'n belasting by suikerige drankies om mense se gesondheid te beskerm. Watter soort faktor wat die dieet beïnvloed, is hierdie wet?",
+        "options": {
+          "a": "Kultureel",
+          "b": "Ekologies",
+          "c": "Polities",
+          "d": "Sosiaal"
+        },
+        "hint": "Wie het die besluit geneem?",
+        "why": "Besluite wat die regering neem, soos wette en belastings, is politieke faktore wat kan verander wat mense koop en eet."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "LO_FOOD_FACTOR_MIXUP",
+        "b": "LO_FOOD_FACTOR_MIXUP",
+        "d": "LO_FOOD_FACTOR_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q5",
+      "objective": "LO-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Rinsing hands with water alone removes germs as well as washing them with soap does.",
+        "hint": "What does soap do to dirt and germs?",
+        "why": "Soap loosens dirt and germs so that water can wash them away. Washing hands with soap before handling food is a basic hygiene principle."
+      },
+      "af": {
+        "prompt": "Om hande net met water af te spoel, verwyder kieme net so goed as om dit met seep te was.",
+        "hint": "Wat doen seep met vuil en kieme?",
+        "why": "Seep maak vuil en kieme los sodat water dit kan wegspoel. Om hande met seep te was voordat 'n mens voedsel hanteer, is 'n basiese higiëne-beginsel."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "LO_HYGIENE_MYTH"
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q6",
+      "objective": "LO-G7-T4-01-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which belong in a plan for healthy eating habits?",
+        "options": {
+          "a": "Eating meals at regular times",
+          "b": "Skipping lunch to save time",
+          "c": "Eating foods from different food groups",
+          "d": "Snacking on chips every evening in front of the TV",
+          "e": "Eating slowly and stopping when full"
+        },
+        "hint": "Healthy habits give the body steady energy and variety.",
+        "why": "Regular meals, variety and eating slowly are healthy habits. Skipping meals and eating chips every evening are not."
+      },
+      "af": {
+        "prompt": "Watter hoort in 'n plan vir gesonde eetgewoontes?",
+        "options": {
+          "a": "Maaltye op gereelde tye eet",
+          "b": "Middagete oorslaan om tyd te spaar",
+          "c": "Voedsel uit verskillende voedselgroepe eet",
+          "d": "Elke aand voor die TV aan skyfies peusel",
+          "e": "Stadig eet en ophou wanneer 'n mens versadig is"
+        },
+        "hint": "Gesonde gewoontes gee die liggaam bestendige energie en verskeidenheid.",
+        "why": "Gereelde maaltye, verskeidenheid en stadig eet is gesonde gewoontes. Maaltye oorslaan en elke aand skyfies eet is nie."
+      },
+      "answer": ["a", "c", "e"]
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q7",
+      "objective": "LO-G7-T4-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can friends influence what a teenager chooses to eat?",
+        "options": {
+          "a": "Because friends are the ones who set the prices of food in the shops",
+          "b": "Because people often eat what the group around them eats",
+          "c": "Because friends decide which crops are able to grow in the area's soil",
+          "d": "Because a law says that friends must eat the same lunch"
+        },
+        "hint": "Social factors are about the people around a person.",
+        "why": "Eating together is social. People often want to fit in, so they choose what their friends choose."
+      },
+      "af": {
+        "prompt": "Hoekom kan vriende beïnvloed wat 'n tiener kies om te eet?",
+        "options": {
+          "a": "Omdat vriende die ene is wat die pryse van voedsel in die winkels bepaal",
+          "b": "Omdat mense dikwels eet wat die groep rondom hulle eet",
+          "c": "Omdat vriende besluit watter gewasse in die gebied se grond kan groei",
+          "d": "Omdat 'n wet sê dat vriende dieselfde middagete moet eet"
+        },
+        "hint": "Sosiale faktore gaan oor die mense rondom 'n persoon.",
+        "why": "Saam eet is sosiaal. Mense wil dikwels inpas, so hulle kies wat hul vriende kies."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_FOOD_FACTOR_MIXUP",
+        "c": "LO_FOOD_FACTOR_MIXUP",
+        "d": "LO_FOOD_FACTOR_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T4-01-01-Q8",
+      "objective": "LO-G7-T4-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Mrs Dlamini buys maize meal in a big bag because it is cheaper per kilogram. Price is one of the ___ factors in food choice.",
+        "options": {
+          "a": "economic",
+          "b": "ecological",
+          "c": "cultural"
+        },
+        "hint": "Think about what a price measures.",
+        "why": "Economic factors are about money: prices, income and saving. Buying in bulk to pay less is an economic choice."
+      },
+      "af": {
+        "prompt": "Mev. Dlamini koop mieliemeel in 'n groot sak, want dit is goedkoper per kilogram. Prys is een van die ___ faktore in voedselkeuse.",
+        "options": {
+          "a": "ekonomiese",
+          "b": "ekologiese",
+          "c": "kulturele"
+        },
+        "hint": "Dink aan wat 'n prys meet.",
+        "why": "Ekonomiese faktore gaan oor geld: pryse, inkomste en spaar. Om grootmaat te koop om minder te betaal, is 'n ekonomiese keuse."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_FOOD_FACTOR_MIXUP",
+        "c": "LO_FOOD_FACTOR_MIXUP"
+      }
     },
     {
       "id": "LO-G7-T4-03-01-Q1",
@@ -807,7 +1761,7 @@
           "c": "Islam",
           "d": "Christianity"
         },
-        "hint": "The name of the religion comes from his name.",
+        "hint": "This religion began in India about 2,500 years ago.",
         "why": "Buddhism follows the teachings of the Buddha, written in texts such as the Tripitaka."
       },
       "af": {
@@ -818,10 +1772,128 @@
           "c": "Islam",
           "d": "Christendom"
         },
-        "hint": "Die geloof se naam kom van sy naam.",
+        "hint": "Hierdie geloof het sowat 2 500 jaar gelede in Indië begin.",
         "why": "Boeddhisme volg die leringe van die Boeddha, neergeskryf in tekste soos die Tripitaka."
       },
       "answer": "a"
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q5",
+      "objective": "LO-G7-T4-03-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do elders in African religion pass on stories, proverbs and praise songs to young people?",
+        "options": {
+          "a": "To pass on beliefs, values and history to the next generation",
+          "b": "Because the teachings must be kept secret from young people",
+          "c": "Only to keep children busy and entertained before they sleep at night",
+          "d": "Because the teachings are mainly found in one printed holy book"
+        },
+        "hint": "Oral traditions do the same job that written scriptures do in other religions.",
+        "why": "In African religion, oral traditions carry beliefs, values and history, much as scriptures do in religions with holy books."
+      },
+      "af": {
+        "prompt": "Hoekom dra ouer mense in Afrika-geloof stories, spreekwoorde en lofsange aan jongmense oor?",
+        "options": {
+          "a": "Om oortuigings, waardes en geskiedenis aan die volgende geslag oor te dra",
+          "b": "Omdat die leringe vir jongmense geheim gehou moet word",
+          "c": "Net om kinders besig te hou en te vermaak voordat hulle saans slaap",
+          "d": "Omdat die leringe hoofsaaklik in een gedrukte heilige boek gevind word"
+        },
+        "hint": "Mondelinge tradisies doen dieselfde werk as wat geskrewe geskrifte in ander gelowe doen.",
+        "why": "In Afrika-geloof dra mondelinge tradisies oortuigings, waardes en geskiedenis oor, net soos geskrifte in gelowe met heilige boeke."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "LO_ORAL_TRADITION_MYTH",
+        "c": "LO_ORAL_TRADITION_MYTH",
+        "d": "LO_ORAL_TRADITION_MYTH"
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q6",
+      "objective": "LO-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The Bhagavad Gita is a holy text of which religion?",
+        "options": {
+          "a": "Islam",
+          "b": "Judaism",
+          "c": "Bahá'í faith",
+          "d": "Hinduism"
+        },
+        "hint": "Think of the religion whose scriptures also include the Vedas.",
+        "why": "The Bhagavad Gita is one of the best-known Hindu scriptures, along with the Vedas."
+      },
+      "af": {
+        "prompt": "Die Bhagavad Gita is 'n heilige teks van watter geloof?",
+        "options": {
+          "a": "Islam",
+          "b": "Judaïsme",
+          "c": "Bahá'í-geloof",
+          "d": "Hindoeïsme"
+        },
+        "hint": "Dink aan die geloof wie se geskrifte ook die Vedas insluit.",
+        "why": "Die Bhagavad Gita is een van die bekendste Hindoe-geskrifte, saam met die Vedas."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "LO_RELIGION_TEXT_MIXUP",
+        "b": "LO_RELIGION_TEXT_MIXUP",
+        "c": "LO_RELIGION_TEXT_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q7",
+      "objective": "LO-G7-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In Judaism, teachings that were first passed on by word of mouth were later written down in the ...",
+        "options": {
+          "a": "Qur'an",
+          "b": "Talmud",
+          "c": "Vedas",
+          "d": "Tripitaka"
+        },
+        "hint": "This collection records discussions of Jewish law by teachers called rabbis.",
+        "why": "Jewish teachers passed on the Oral Torah by word of mouth for a long time. It was later written down in the Mishnah, which, together with later rabbis' discussions, forms the Talmud."
+      },
+      "af": {
+        "prompt": "In Judaïsme is leringe wat eers mondeling oorgedra is, later neergeskryf in die ...",
+        "options": {
+          "a": "Koran",
+          "b": "Talmoed",
+          "c": "Vedas",
+          "d": "Tripitaka"
+        },
+        "hint": "Hierdie versameling bevat besprekings van die Joodse wet deur leermeesters wat rabbi's genoem word.",
+        "why": "Joodse leermeesters het die Mondelinge Torah lank mondeling oorgedra. Dit is later in die Misjna neergeskryf, wat saam met latere rabbi's se besprekings die Talmoed vorm."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "LO_RELIGION_TEXT_MIXUP",
+        "c": "LO_RELIGION_TEXT_MIXUP",
+        "d": "LO_RELIGION_TEXT_MIXUP"
+      }
+    },
+    {
+      "id": "LO-G7-T4-03-01-Q8",
+      "objective": "LO-G7-T4-03-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "In several religions, holy teachings were passed on by word of mouth for a long time before they were written down.",
+        "hint": "Long ago, few people could read or write. How did they keep long teachings?",
+        "why": "The Vedas, the Buddha's teachings and the Oral Torah were all recited and learnt by heart for generations before they were written down."
+      },
+      "af": {
+        "prompt": "In verskeie gelowe is heilige leringe lank mondeling oorgedra voordat dit neergeskryf is.",
+        "hint": "Lank gelede kon min mense lees of skryf. Hoe het hulle lang leringe bewaar?",
+        "why": "Die Vedas, die Boeddha se leringe en die Mondelinge Torah is almal vir geslagte opgesê en uit die kop geleer voordat dit neergeskryf is."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "LO_ORAL_TRADITION_MYTH"
+      }
     }
   ],
   "classroomOnly": [
@@ -929,5 +2001,83 @@
       "objective": "LO-G7-T4-05-03",
       "why": "Physical Education: the child takes part in movement, games or athletics. Done, not tapped."
     }
-  ]
+  ],
+  "mixUps": {
+    "LO_SELF_IMAGE_GAP": {
+      "en": "Does not yet see which actions build a positive self-image, for example avoiding a challenge instead of trying.",
+      "af": "Sien nog nie watter optrede 'n positiewe selfbeeld bou nie, byvoorbeeld om 'n uitdaging te vermy in plaas daarvan om te probeer."
+    },
+    "LO_SELF_IMAGE_FROM_OTHERS": {
+      "en": "Thinks self-image should come only from other people's praise, looks or comparing with others.",
+      "af": "Dink selfbeeld moet net kom van ander mense se lof, van voorkoms of van vergelyking met ander."
+    },
+    "LO_TERM_MIXUP": {
+      "en": "Mixes up two Life Orientation terms that are taught close together, such as potential, diversity and hygiene.",
+      "af": "Verwar twee Lewensoriënteringsterme wat naby mekaar geleer word, soos potensiaal, diversiteit en higiëne."
+    },
+    "LO_DIVERSITY_MYTH": {
+      "en": "Thinks respecting diversity means everyone must become the same, or that different groups should be kept apart.",
+      "af": "Dink respek vir diversiteit beteken almal moet dieselfde word, of dat verskillende groepe uitmekaar gehou moet word."
+    },
+    "LO_READING_PURPOSE_MIXUP": {
+      "en": "Mixes up reading for enjoyment with reading to learn or to follow information.",
+      "af": "Verwar lees vir genot met lees om te leer of om inligting te volg."
+    },
+    "LO_STUDY_HABIT_MYTH": {
+      "en": "Thinks a habit that does not help memory, such as copying, rushing or cutting sleep, helps a person recall.",
+      "af": "Dink 'n gewoonte wat nie die geheue help nie, soos afskryf, jaag of minder slaap, help 'n mens om te herroep."
+    },
+    "LO_RIGHTS_MIXUP": {
+      "en": "Mixes up which human right applies to a situation.",
+      "af": "Verwar watter mensereg op 'n situasie van toepassing is."
+    },
+    "LO_RIGHT_WITHOUT_DUTY": {
+      "en": "Uses a right in a way that harms other people's rights, forgetting the responsibility that goes with it.",
+      "af": "Gebruik 'n reg op 'n manier wat ander mense se regte skaad, en vergeet die verantwoordelikheid wat daarby hoort."
+    },
+    "LO_FAIR_PLAY_GAP": {
+      "en": "Does not yet see honesty, trust and respect as part of fair play in sport.",
+      "af": "Sien nog nie eerlikheid, vertroue en respek as deel van regverdige spel in sport nie."
+    },
+    "LO_CAREER_FIELD_MIXUP": {
+      "en": "Mixes up career fields: the work they do, where they work or the school subjects they need.",
+      "af": "Verwar loopbaanvelde: die werk wat hulle doen, waar hulle werk of die skoolvakke wat hulle nodig het."
+    },
+    "LO_STUDY_REQUIREMENT_MIXUP": {
+      "en": "Mixes up the level of schooling, the place of study or the length of study that a career needs.",
+      "af": "Verwar die skoolvlak, die studieplek of die duur van studie wat 'n beroep vereis."
+    },
+    "LO_CAREER_DETAIL_MIXUP": {
+      "en": "Mixes up a career's details: who the employer is, where the work is done or the personality that suits it.",
+      "af": "Verwar 'n beroep se besonderhede: wie die werkgewer is, waar die werk gedoen word of watter persoonlikheid daarby pas."
+    },
+    "LO_ENV_HEALTH_MIXUP": {
+      "en": "Does not yet link an environmental problem to the way it affects people's health.",
+      "af": "Verbind nog nie 'n omgewingsprobleem met hoe dit mense se gesondheid raak nie."
+    },
+    "LO_INDIVIDUAL_COMMUNITY_MIXUP": {
+      "en": "Mixes up a good individual action with a community project, where many people work together.",
+      "af": "Verwar 'n goeie individuele optrede met 'n gemeenskapsprojek, waar baie mense saamwerk."
+    },
+    "LO_VAGUE_PLAN": {
+      "en": "Chooses a plan that is vague, blames people or does not solve the problem, instead of clear steps that can be checked.",
+      "af": "Kies 'n plan wat vaag is, mense blameer of nie die probleem oplos nie, in plaas van duidelike stappe wat nagegaan kan word."
+    },
+    "LO_FOOD_FACTOR_MIXUP": {
+      "en": "Mixes up the factors that influence food choice: ecological, social, economic, cultural and political.",
+      "af": "Verwar die faktore wat voedselkeuse beïnvloed: ekologies, sosiaal, ekonomies, kultureel en polities."
+    },
+    "LO_HYGIENE_MYTH": {
+      "en": "Thinks a hygiene shortcut keeps hands or food as safe as the proper habit.",
+      "af": "Dink 'n kortpad met higiëne hou hande of voedsel net so veilig as die regte gewoonte."
+    },
+    "LO_RELIGION_TEXT_MIXUP": {
+      "en": "Mixes up which religion a holy text or teaching belongs to.",
+      "af": "Verwar aan watter geloof 'n heilige teks of lering behoort."
+    },
+    "LO_ORAL_TRADITION_MYTH": {
+      "en": "Misunderstands the role of oral traditions and scriptures, for example thinks they are only entertainment or kept secret.",
+      "af": "Verstaan nie die rol van mondelinge tradisies en geskrifte nie, byvoorbeeld dink dit is net vermaak of word geheim gehou."
+    }
+  }
 }
