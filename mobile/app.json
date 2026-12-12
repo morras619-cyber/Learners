@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Learners",
+    "slug": "learners-mobile",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "za.co.learners.mobile"
+    },
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}
