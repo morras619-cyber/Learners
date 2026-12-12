@@ -1,5 +1,9 @@
 /**
  * npm run db:seed  - grades, curriculum topic maps, and (outside production) the demo family.
+ *
+ * The curriculum import is skipped when the database already holds content with the same
+ * fingerprint (scripts/db/content-fingerprint.ts), so unchanged builds do not download every
+ * question again. `npm run db:seed -- --force` imports everything regardless.
  */
 import { createDb } from "@/db/client";
 import { seedDemoCalendar } from "@/db/demo-calendar";
@@ -8,6 +12,8 @@ import { seedDemoPractice } from "@/db/demo-practice";
 import { seedCurriculum, seedDemoAdmin, seedDemoFamily } from "@/db/seed";
 import { parseConfig } from "@/lib/config";
 import { closeOutdatedJourneys } from "@/learning/engine/store";
+import { storeContentFingerprint, storedContentFingerprint } from "@/db/content-version";
+import { contentFingerprint } from "./content-fingerprint";
 
 try {
   process.loadEnvFile?.(".env");
@@ -19,18 +25,26 @@ async function main() {
   const cfg = parseConfig(process.env);
   const db = createDb(cfg.databaseUrl);
   try {
-    // Outside production, changed draft content updates in place (founder, 10 December 2026).
-    const { updated } = await seedCurriculum(db, { updateDrafts: !cfg.isProduction });
-    console.log("Curriculum seeded.");
-    if (updated.length) {
-      console.log(`Draft content updated (${updated.length}):`);
-      for (const u of updated) console.log(`  - ${u}`);
+    const fingerprint = await contentFingerprint(process.cwd(), { isProduction: cfg.isProduction });
+    const force = process.argv.includes("--force");
+    if (!force && (await storedContentFingerprint(db)) === fingerprint) {
+      console.log("Curriculum unchanged since the last import: import skipped.");
+    } else {
+      // Outside production, changed draft content updates in place (founder, 10 December 2026).
+      const { updated } = await seedCurriculum(db, { updateDrafts: !cfg.isProduction });
+      console.log("Curriculum seeded.");
+      if (updated.length) {
+        console.log(`Draft content updated (${updated.length}):`);
+        for (const u of updated) console.log(`  - ${u}`);
+      }
+      // An unfinished teaching journey from an older question set or rules is closed with a
+      // note to the parent; the child starts afresh. Nothing is removed (founder, 11 Dec 2026).
+      const closed = await closeOutdatedJourneys(db);
+      if (closed)
+        console.log(`Closed ${closed} unfinished teaching journeys: the questions changed.`);
+      // Written last, only after everything above worked.
+      await storeContentFingerprint(db, fingerprint);
     }
-    // An unfinished teaching journey from an older question set or rules is closed with a note
-    // to the parent; the child starts afresh. Nothing is removed (founder, 11 December 2026).
-    const closed = await closeOutdatedJourneys(db);
-    if (closed)
-      console.log(`Closed ${closed} unfinished teaching journeys: the questions changed.`);
     if (cfg.isProduction) {
       console.log("Production: demo family NOT created.");
     } else {

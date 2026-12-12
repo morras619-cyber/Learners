@@ -150,6 +150,28 @@ async function practiceQuestions(db: Db, learner: Learner, topicId: string, allo
   return questionsForTopics(db, learner, [topicId], allowDraft);
 }
 
+/**
+ * Which questions count as everyday practice for this learner and these topics. One rule, shared
+ * by every query below, so "is there anything?" and "give me the questions" never disagree.
+ */
+export function practiceQuestionWhere(learner: Learner, topicIds: string[], allowDraft: boolean) {
+  const statuses = visibleStatuses(allowDraft);
+  return {
+    // Made by code, or hand-written with a marking plan (Stage 25a).
+    OR: [{ source: "template" }, { source: "authored", authoredKey: { not: null } }],
+    // Written answers (Stage 46) are for practice tests only, never everyday practice.
+    type: { notIn: WRITTEN_DB_TYPES },
+    status: { in: statuses },
+    objective: {
+      status: { in: statuses },
+      topic: {
+        id: { in: topicIds },
+        ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
+      },
+    },
+  } satisfies Prisma.QuestionWhereInput;
+}
+
 /** The same, for several topics at once (practice tests, Stage 31d). */
 export async function questionsForTopics(
   db: Db,
@@ -157,22 +179,8 @@ export async function questionsForTopics(
   topicIds: string[],
   allowDraft: boolean,
 ) {
-  const statuses = visibleStatuses(allowDraft);
   return db.question.findMany({
-    where: {
-      // Made by code, or hand-written with a marking plan (Stage 25a).
-      OR: [{ source: "template" }, { source: "authored", authoredKey: { not: null } }],
-      // Written answers (Stage 46) are for practice tests only, never everyday practice.
-      type: { notIn: WRITTEN_DB_TYPES },
-      status: { in: statuses },
-      objective: {
-        status: { in: statuses },
-        topic: {
-          id: { in: topicIds },
-          ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
-        },
-      },
-    },
+    where: practiceQuestionWhere(learner, topicIds, allowDraft),
     include: {
       objective: { select: { status: true, topicId: true, topic: { select: { status: true } } } },
     },
@@ -182,6 +190,7 @@ export async function questionsForTopics(
   });
 }
 
+/** Is there anything to practise? Reads one id, not the whole question bank (Phase 0). */
 export async function hasPracticeQuestions(
   db: Db,
   learner: Learner,
@@ -189,7 +198,31 @@ export async function hasPracticeQuestions(
   allowDraft: boolean,
 ) {
   if (!z.uuid().safeParse(topicId).success) return false;
-  return (await practiceQuestions(db, learner, topicId, allowDraft)).length > 0;
+  const found = await db.question.findFirst({
+    where: practiceQuestionWhere(learner, [topicId], allowDraft),
+    select: { id: true },
+  });
+  return found !== null;
+}
+
+/**
+ * The same question for many topics in one query (the study plan, Phase 0): returns the topic
+ * ids that have something to practise. Reads at most one small row per objective.
+ */
+export async function topicsWithPracticeQuestions(
+  db: Db,
+  learner: Learner,
+  topicIds: string[],
+  allowDraft: boolean,
+) {
+  const ids = topicIds.filter((id) => z.uuid().safeParse(id).success);
+  if (ids.length === 0) return new Set<string>();
+  const rows = await db.question.findMany({
+    where: practiceQuestionWhere(learner, ids, allowDraft),
+    select: { objective: { select: { topicId: true } } },
+    distinct: ["objectiveId"],
+  });
+  return new Set(rows.map((r) => r.objective.topicId));
 }
 
 /** Start a session; returns its id, or null if there is nothing to practise. */

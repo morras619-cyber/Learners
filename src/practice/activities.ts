@@ -23,6 +23,7 @@ import {
   createSession,
   isPuzzle,
   MASTERY_MAX_WRONG,
+  practiceQuestionWhere,
   questionsForTopics,
   type PracticeQuestion,
 } from "./session";
@@ -85,7 +86,7 @@ function practised(db: Db, learnerId: string, topicIds: string[]) {
 }
 
 /** A quick question: no spelling keyboard and no long reading passage. */
-function isQuick(q: PracticeQuestion) {
+function isQuick(q: Pick<PracticeQuestion, "source" | "templateKey" | "authoredKey" | "content">) {
   if (isPuzzle(q)) return false;
   if (q.source !== "authored") return true;
   const content = q.content as StoredContent;
@@ -140,11 +141,34 @@ export async function subjectOffers(db: Db, learner: Learner, subjectCode: strin
   return {
     quick:
       quickTopics.size >= RULES.quick.minTopics &&
-      (await questionsForTopics(db, learner, [...quickTopics], opts.allowDraftContent)).some(
-        isQuick,
-      ),
+      (await hasQuickQuestion(db, learner, [...quickTopics], opts.allowDraftContent)),
     memory: memory.length >= RULES.memory.minObjectives,
   };
+}
+
+/**
+ * Is any quick question available on these topics? The same answer as loading every question and
+ * testing isQuick, but a made-by-code question is found with a one-row query, and only
+ * hand-written questions (whose wording decides it) are read in full (Phase 0).
+ */
+async function hasQuickQuestion(db: Db, learner: Learner, topicIds: string[], allowDraft: boolean) {
+  const where = practiceQuestionWhere(learner, topicIds, allowDraft);
+  const byCode = await db.question.findFirst({
+    where: {
+      AND: [
+        where,
+        { source: { not: "authored" } },
+        { OR: [{ templateKey: null }, { NOT: { templateKey: { startsWith: "puzzle." } } }] },
+      ],
+    },
+    select: { id: true },
+  });
+  if (byCode) return true;
+  const handWritten = await db.question.findMany({
+    where: { AND: [where, { source: "authored" }] },
+    select: { source: true, templateKey: true, authoredKey: true, content: true },
+  });
+  return handWritten.some(isQuick);
 }
 
 /** Subjects where a quick challenge is possible (the home screen card). */

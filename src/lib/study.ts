@@ -10,7 +10,7 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
-import { hasPracticeQuestions } from "@/practice/session";
+import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,
   addDays,
@@ -156,6 +156,14 @@ export async function planFor(
     learner.id,
     events.map((e) => e.id),
   );
+  // One grouped query for every topic of every test, instead of one whole question bank per
+  // topic (Phase 0).
+  const practiseable = await topicsWithPracticeQuestions(
+    db,
+    learner,
+    events.flatMap((e) => e.topics.map((t) => t.topicId)),
+    opts.allowDraftContent,
+  );
   for (const e of events) {
     const topics: PlanTopic[] = [];
     let subjectName = e.subject?.code ?? "";
@@ -168,7 +176,7 @@ export async function planFor(
       topics.push({
         id: topicId,
         title: topic.title,
-        practise: await hasPracticeQuestions(db, learner, topicId, opts.allowDraftContent),
+        practise: practiseable.has(topicId),
         ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
       });

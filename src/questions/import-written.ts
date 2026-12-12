@@ -130,11 +130,24 @@ export async function importWrittenFile(db: Db, parsed: ParsedWrittenFile) {
     let updated = 0;
     const conflicts: string[] = [];
     const lang = file.language ?? "en";
+    // One read for the whole file, only the columns the comparison needs (Phase 0).
+    const stored = await tx.question.findMany({
+      where: { authoredKey: { in: file.questions.map((q) => q.id) } },
+      select: {
+        id: true,
+        authoredKey: true,
+        objectiveId: true,
+        status: true,
+        type: true,
+        content: true,
+      },
+    });
+    const storedByKey = new Map(stored.map((r) => [r.authoredKey, r]));
     for (const q of file.questions) {
       const objective = byCode.get(q.objective)!;
       const content = storedWritten(q, parsed);
       const readable = { prompt: q[lang].prompt, answer: q[lang].model.slice(0, 600) };
-      const existing = await tx.question.findUnique({ where: { authoredKey: q.id } });
+      const existing = storedByKey.get(q.id);
       if (existing) {
         if (existing.objectiveId === objective.id && sameJson(existing.content, content)) continue;
         const was = existing.content as unknown as StoredWritten;

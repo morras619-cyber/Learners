@@ -36,11 +36,19 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - Builds and data currently run outside South Africa. Before storing real families' data, decide
   where data lives; POPIA has rules on cross-border transfers (lawyer question).
 
-## Preview database reset (founder, 11 December 2026)
+## No automatic database reset (founder, 12 December 2026)
 
-A preview build loads the curriculum and questions into the preview database. If that load is
-refused because stored wording changed (for example, a curriculum plan replaced by a newer DBE
-document), the build wipes the **preview** database, which holds made-up data only, and loads it
-fresh (`scripts/vercel-build.ts`, rule in `scripts/preview-reset.ts`). Any test accounts made on
-the preview are lost when this happens; the demo family is recreated. Production is never reset,
-and no other error (for example a network failure) triggers a reset.
+This replaces the preview-reset rule of 11 December 2026. **No build ever wipes, resets or
+replaces a database.** If the content import fails or is refused (for example because stored
+wording or marking would change), the build stops with the error and the database stays exactly
+as it was. A person then decides what to do, with the founder's approval.
+
+## Content fingerprint: unchanged content is not re-imported (Phase 0)
+
+The seed (`scripts/db/seed.ts`) computes one fingerprint of every content file under `data/`
+(except `data/simulation/`), the Prisma schema and migrations, and every source file the seed
+loads (`scripts/db/content-fingerprint.ts`). The database remembers the fingerprint of its last
+successful import as the description of the `curriculum` schema (`src/db/content-version.ts`;
+no table is added). If they match, the curriculum import is skipped, so the build reads almost
+nothing from the database. The fingerprint is written only after a complete import, so a failed
+import is retried next time. `npm run db:seed -- --force` imports everything regardless.
