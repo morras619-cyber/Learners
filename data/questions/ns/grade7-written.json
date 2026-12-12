@@ -596,7 +596,7 @@
         "points": ["Use a magnet", "Iron is magnetic / attracted to the magnet, sand is not"]
       },
       "af": {
-        "prompt": "Hoe kan jy ystervylsel van sand skei? Waarom werk dit?",
+        "prompt": "Hoe kan jy ystervylsel van sand skei? Hoekom werk dit?",
         "model": "Gebruik 'n magneet. Yster is magneties en word na die magneet getrek, maar sand nie.",
         "points": ["Gebruik 'n magneet", "Yster is magneties / word aangetrek, sand nie"]
       }
@@ -810,7 +810,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom het baie kookpotte plastiek- of houthandvatsels?",
+        "prompt": "Hoekom het baie kookpotte plastiek- of houthandvatsels?",
         "model": "Plastiek en hout is isolators (swak hittegeleiers), so die handvatsel bly koel en jy brand nie jou hand nie.",
         "points": [
           "Plastiek / hout is isolators (gelei nie hitte goed nie)",
@@ -854,7 +854,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom verf mense in warm plekke dikwels hulle dakke wit of silwer?",
+        "prompt": "Hoekom verf mense in warm plekke dikwels hulle dakke wit of silwer?",
         "model": "Ligte, blink oppervlakke weerkaats die Son se stralingshitte, so die huis bly koeler binne.",
         "points": [
           "Wit / blink oppervlakke weerkaats stralingshitte (absorbeer minder)",
@@ -985,7 +985,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom word steenkool, olie en gas nie-hernubare energiebronne genoem?",
+        "prompt": "Hoekom word steenkool, olie en gas nie-hernubare energiebronne genoem?",
         "model": "Hulle neem miljoene jare om te vorm, en ons gebruik hulle baie vinniger as wat hulle vorm, so hulle kan nie vervang word nie.",
         "points": [
           "Hulle neem miljoene jare om te vorm",

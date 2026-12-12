@@ -702,7 +702,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom moet 'n entrepreneur doelwitte stel? Gee een voorbeeld van 'n besigheidsdoelwit.",
+        "prompt": "Hoekom moet 'n entrepreneur doelwitte stel? Gee een voorbeeld van 'n besigheidsdoelwit.",
         "model": "Doelwitte gee rigting en help om vordering te meet. Byvoorbeeld: “om 50 muffins op Entrepreneursdag te verkoop.”",
         "points": [
           "Doelwitte gee rigting / fokus / meet vordering",
@@ -724,7 +724,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom adverteer besighede? Noem een soort media wat vir advertensies gebruik word.",
+        "prompt": "Hoekom adverteer besighede? Noem een soort media wat vir advertensies gebruik word.",
         "model": "Om mense van hul produk te vertel en hulle te oorreed om dit te koop. Media: radio, televisie, koerante, plakkate of sosiale media.",
         "points": [
           "Om kliënte in te lig / te oorreed / verkope te verhoog",
@@ -834,7 +834,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom moet besighede natuurlike hulpbronne op 'n volhoubare manier gebruik?",
+        "prompt": "Hoekom moet besighede natuurlike hulpbronne op 'n volhoubare manier gebruik?",
         "model": "Sodat die hulpbronne nie opraak nie en nog daar is vir toekomstige geslagte, en sodat die omgewing nie beskadig word nie.",
         "points": [
           "Hulpbronne moenie opraak nie / moet vir die toekoms bly",

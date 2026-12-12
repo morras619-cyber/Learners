@@ -120,7 +120,7 @@
         ]
       },
       "af": {
-        "prompt": "Die Groot Moskee in Timboektoe is meestal van modderstene gebou. Waarom moet mense dit steeds elke jaar herstel?",
+        "prompt": "Die Groot Moskee in Timboektoe is meestal van modderstene gebou. Hoekom moet mense dit steeds elke jaar herstel?",
         "model": "Reën spoel van die modderpleister weg, daarom smeer die gemeenskap elke jaar nuwe modder aan om die mure te beskerm.",
         "points": [
           "Reën / weer beskadig die moddermure",
@@ -142,7 +142,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is Leo Africanus se boek nuttig vir geskiedkundiges wat Timboektoe bestudeer?",
+        "prompt": "Hoekom is Leo Africanus se boek nuttig vir geskiedkundiges wat Timboektoe bestudeer?",
         "model": "Hy het self Timboektoe besoek, dus is sy boek 'n ooggetuie- (primêre) bron wat beskryf hoe die stad destyds gelyk het.",
         "points": [
           "Hy het dit self gesien / dit is 'n ooggetuie- of primêre bron",
@@ -208,7 +208,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is dit belangrik om die ou Timboektoe-manuskripte op te pas?",
+        "prompt": "Hoekom is dit belangrik om die ou Timboektoe-manuskripte op te pas?",
         "model": "Hulle wys dat Afrikane honderde jare gelede wetenskap, geskiedenis en godsdiens geskryf en bestudeer het. As hulle verlore gaan, gaan hierdie deel van Afrika se geskiedenis ook verlore.",
         "points": [
           "Hulle is bewys van Afrika-geleerdheid / geskrewe geskiedenis",
@@ -274,7 +274,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom wou plantasie-eienaars in Amerika slawe-arbeid hê?",
+        "prompt": "Hoekom wou plantasie-eienaars in Amerika slawe-arbeid hê?",
         "model": "Om gewasse soos katoen en suikerriet te kweek, was baie werkers nodig, en slawe is nie betaal nie, dus het die eienaars groter winste gemaak.",
         "points": [
           "Plantasies het baie werkers nodig gehad (harde werk op groot plase)",
@@ -381,7 +381,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom was liedjies en stories belangrik vir verslaafde mense op die plantasies?",
+        "prompt": "Hoekom was liedjies en stories belangrik vir verslaafde mense op die plantasies?",
         "model": "Hulle het hul Afrika-kultuur en hoop lewend gehou, en sommige liedjies het geheime boodskappe gedra, byvoorbeeld oor ontsnaproetes.",
         "points": [
           "Het kultuur / identiteit / hoop lewend gehou (troos)",
@@ -466,7 +466,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is Harriet Tubman “Moses” genoem?",
+        "prompt": "Hoekom is Harriet Tubman “Moses” genoem?",
         "model": "Soos Moses in die Bybel het sy haar mense uit slawerny na vryheid gelei. Sy het ontsnap en toe baie keer teruggegaan om ander slawe noord te lei.",
         "points": [
           "Sy het mense uit slawerny na vryheid gelei (soos Moses)",
@@ -510,7 +510,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom het die Verenigde Oos-Indiese Kompanjie (VOC) in 1652 'n stasie aan die Kaap gestig?",
+        "prompt": "Hoekom het die Verenigde Oos-Indiese Kompanjie (VOC) in 1652 'n stasie aan die Kaap gestig?",
         "model": "Om sy skepe, wat tussen Europa en die Ooste gevaar het, vars water, groente en vleis te gee, en 'n plek om skepe te herstel en siek seelui te versorg.",
         "points": [
           "'n Verversingspos vir skepe op pad na / van die Ooste",
@@ -551,7 +551,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is slawe na die Kaap gebring, en noem twee plekke waarvandaan hulle gekom het.",
+        "prompt": "Hoekom is slawe na die Kaap gebring, en noem twee plekke waarvandaan hulle gekom het.",
         "model": "Die Kaap het arbeid nodig gehad en die VOC het nie toegelaat dat die plaaslike Khoikhoi verslaaf word nie. Slawe het gekom van plekke soos Indonesië (Oos-Indië), Indië, Madagaskar en Mosambiek (Oos-Afrika).",
         "points": [
           "Daar was 'n tekort aan werkers / arbeid",
@@ -703,7 +703,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is die werk van Wilhelm Bleek en Lucy Lloyd vandag belangrik?",
+        "prompt": "Hoekom is die werk van Wilhelm Bleek en Lucy Lloyd vandag belangrik?",
         "model": "Hulle het in die 1870's die stories, gelowe en taal van die /Xam-San neergeskryf. Sonder hul notaboeke sou baie van hierdie kennis verlore gegaan het.",
         "points": [
           "Hulle het die taal en stories van die /Xam (San) aangeteken",
@@ -789,7 +789,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom het die Britse regering in 1820 setlaars na die Oos-Kaap gebring?",
+        "prompt": "Hoekom het die Britse regering in 1820 setlaars na die Oos-Kaap gebring?",
         "model": "Om die grensgebied met boere te vul as 'n buffer teen die Xhosa, en om werk te gee aan werklose mense in Brittanje.",
         "points": [
           "Om die grens veiliger te maak / as 'n buffer teen die Xhosa",
@@ -885,7 +885,7 @@
         "model": "'n Inleiding wat die onderwerp stel; waarom slawe gebring is (tekort aan arbeid, van Oos-Indië, Indië, Madagaskar, Oos-Afrika); die lewe as slaaf (harde werk, straf, geen vryheid, families geskei); verset (wegloop, opstand van 1808); 'n slot met die nalatenskap (Islam, Afrikaans).",
         "points": [
           "Inleiding wat die onderwerp stel",
-          "Waarom slawe na die Kaap gebring is",
+          "Hoekom slawe na die Kaap gebring is",
           "Waarvandaan hulle gekom het",
           "Hoe hul lewens was",
           "Een manier waarop hulle verset getoon het",

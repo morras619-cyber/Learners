@@ -322,7 +322,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 |                | English                                                                                                     | Afrikaans                                                                                                        |
 | -------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Question       | Why should an entrepreneur set goals? Give one example of a business goal.                                  | Waarom moet 'n entrepreneur doelwitte stel? Gee een voorbeeld van 'n besigheidsdoelwit.                          |
+| Question       | Why should an entrepreneur set goals? Give one example of a business goal.                                  | Hoekom moet 'n entrepreneur doelwitte stel? Gee een voorbeeld van 'n besigheidsdoelwit.                          |
 | Model answer   | Goals give direction and help to measure progress. For example: “to sell 50 muffins on Entrepreneur's Day.” | Doelwitte gee rigting en help om vordering te meet. Byvoorbeeld: “om 50 muffins op Entrepreneursdag te verkoop.” |
 | Marking points | 1. Goals give direction / focus / measure progress; 2. A clear (measurable) example of a goal               | 1. Doelwitte gee rigting / fokus / meet vordering; 2. 'n Duidelike (meetbare) voorbeeld van 'n doelwit           |
 
@@ -332,7 +332,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 |                | English                                                                                                                                        | Afrikaans                                                                                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Why do businesses advertise? Name one type of media used for advertising.                                                                      | Waarom adverteer besighede? Noem een soort media wat vir advertensies gebruik word.                                                                       |
+| Question       | Why do businesses advertise? Name one type of media used for advertising.                                                                      | Hoekom adverteer besighede? Noem een soort media wat vir advertensies gebruik word.                                                                       |
 | Model answer   | To tell people about their product and to persuade them to buy it. Media: radio, television, newspapers, posters or social media.              | Om mense van hul produk te vertel en hulle te oorreed om dit te koop. Media: radio, televisie, koerante, plakkate of sosiale media.                       |
 | Marking points | 1. To inform / persuade customers / increase sales; 2. One medium (radio, TV, newspapers, magazines, posters, flyers, internet / social media) | 1. Om kliënte in te lig / te oorreed / verkope te verhoog; 2. Een medium (radio, TV, koerante, tydskrifte, plakkate, pamflette, internet / sosiale media) |
 
@@ -380,7 +380,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 |                | English                                                                                                                      | Afrikaans                                                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Why should businesses use natural resources in a sustainable way?                                                            | Waarom moet besighede natuurlike hulpbronne op 'n volhoubare manier gebruik?                                              |
+| Question       | Why should businesses use natural resources in a sustainable way?                                                            | Hoekom moet besighede natuurlike hulpbronne op 'n volhoubare manier gebruik?                                              |
 | Model answer   | So that the resources do not run out and are still there for future generations, and so that the environment is not damaged. | Sodat die hulpbronne nie opraak nie en nog daar is vir toekomstige geslagte, en sodat die omgewing nie beskadig word nie. |
 | Marking points | 1. Resources should not run out / remain for the future; 2. Protect the environment                                          | 1. Hulpbronne moenie opraak nie / moet vir die toekoms bly; 2. Beskerm die omgewing                                       |
 

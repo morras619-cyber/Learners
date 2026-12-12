@@ -117,7 +117,7 @@
         "points": ["Maps use symbols / colours", "The key explains what the symbols mean"]
       },
       "af": {
-        "prompt": "Waarom het 'n kaart 'n sleutel nodig?",
+        "prompt": "Hoekom het 'n kaart 'n sleutel nodig?",
         "model": "'n Kaart gebruik simbole en kleure om kenmerke te wys. Die sleutel verduidelik wat elke simbool of kleur beteken sodat ons die kaart kan lees.",
         "points": [
           "Kaarte gebruik simbole / kleure",
@@ -199,7 +199,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is die afstand “soos die kraai vlieg” tussen twee dorpe gewoonlik korter as die afstand per pad?",
+        "prompt": "Hoekom is die afstand “soos die kraai vlieg” tussen twee dorpe gewoonlik korter as die afstand per pad?",
         "model": "“Soos die kraai vlieg” is 'n reguit lyn (direkte roete). Paaie draai om berge, riviere en geboue, dus is die pad ('n indirekte roete) langer.",
         "points": [
           "“Soos die kraai vlieg” is 'n reguit / direkte lyn",
@@ -259,7 +259,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom word baie vulkane rondom die rand van die Stille Oseaan gevind?",
+        "prompt": "Hoekom word baie vulkane rondom die rand van die Stille Oseaan gevind?",
         "model": "Dit is waar tektoniese plate bymekaarkom. Magma styg deur krake op waar plate uitmekaar beweeg of waar een plaat onder 'n ander insak (die “Ring van Vuur”).",
         "points": [
           "Plate kom daar bymekaar / plaatgrense (“Ring van Vuur”)",
@@ -697,7 +697,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom het Suid-Afrika mariene reservate?",
+        "prompt": "Hoekom het Suid-Afrika mariene reservate?",
         "model": "Om seelewe soos vis en koraal teen oorbevissing en besoedeling te beskerm, sodat visgetalle kan herstel.",
         "points": [
           "Om seeplante / -diere / habitatte te beskerm",
@@ -763,7 +763,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom word Suid-Afrika 'n waterskaars land genoem?",
+        "prompt": "Hoekom word Suid-Afrika 'n waterskaars land genoem?",
         "model": "Dit kry minder reën as die wêreldgemiddeld, en die reën is ongelyk versprei: die weste is baie droog. Baie water verdamp in die hitte, terwyl die vraag na water aanhou groei.",
         "points": [
           "Lae / ongelyke reënval (minder as die wêreldgemiddeld)",

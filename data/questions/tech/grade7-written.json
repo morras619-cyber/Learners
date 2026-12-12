@@ -58,7 +58,7 @@
         ]
       },
       "af": {
-        "prompt": "Jy gebruik 'n lang koevoet om 'n swaar rots op te lig. Waarom is dit makliker as jy naby die punt van die koevoet druk, ver van die steunpunt af?",
+        "prompt": "Jy gebruik 'n lang koevoet om 'n swaar rots op te lig. Hoekom is dit makliker as jy naby die punt van die koevoet druk, ver van die steunpunt af?",
         "model": "Hoe verder die krag van die steunpunt af is, hoe minder krag het jy nodig om dieselfde las op te lig. Dit gee 'n groter meganiese voordeel.",
         "points": [
           "Die krag is verder van die steunpunt af",
@@ -122,7 +122,7 @@
         ]
       },
       "af": {
-        "prompt": "Twee ewe groot spuite word met 'n buis verbind. Waarom werk die stelsel beter as dit met water gevul is as met lug?",
+        "prompt": "Twee ewe groot spuite word met 'n buis verbind. Hoekom werk die stelsel beter as dit met water gevul is as met lug?",
         "model": "Water kan nie saamgedruk word nie, so al die druk word oorgedra. Lug kan saamgedruk word, so van die druk gaan verlore.",
         "points": [
           "Water kan nie saamgedruk word nie (so die krag word ten volle oorgedra)",
@@ -264,7 +264,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom gebruik reddingspanne die “Kake van die Lewe” (Jaws of Life)? Verduidelik hoe hidroulika hulle help.",
+        "prompt": "Hoekom gebruik reddingspanne die “Kake van die Lewe” (Jaws of Life)? Verduidelik hoe hidroulika hulle help.",
         "model": "Om 'n motor wat verongeluk het oop te sny of oop te trek om vasgekeerde mense te bevry. Hidroulika gee 'n baie groot krag uit 'n klein druk, sodat die metaal gesny of gebuig kan word.",
         "points": [
           "Om 'n verongelukte motor oop te maak / vasgekeerde mense te bevry",
@@ -326,7 +326,7 @@
         ]
       },
       "af": {
-        "prompt": "Selfoontorings en kragmaste is van baie driehoeke gemaak. Waarom?",
+        "prompt": "Selfoontorings en kragmaste is van baie driehoeke gemaak. Hoekom?",
         "model": "'n Driehoek is 'n starre vorm wat nie onder krag van vorm verander nie, so driehoeke maak die raam sterk en stabiel (triangulasie).",
         "points": [
           "Driehoeke is styf / verander nie van vorm nie ('n vierkant kan skeefgedruk word)",
@@ -539,7 +539,7 @@
         ]
       },
       "af": {
-        "prompt": "Hoe maak jy 'n eenvoudige elektromagneet? Waarom is dit nuttiger op 'n kraan by 'n skrootwerf as 'n permanente magneet?",
+        "prompt": "Hoe maak jy 'n eenvoudige elektromagneet? Hoekom is dit nuttiger op 'n kraan by 'n skrootwerf as 'n permanente magneet?",
         "model": "Draai geïsoleerde draad om 'n ysterspyker en koppel dit aan 'n sel. Dit kan afgeskakel word, so die kraan kan die metaal laat val waar dit nodig is.",
         "points": [
           "Draad om 'n ysterkern (spyker) gedraai, aan 'n sel gekoppel",

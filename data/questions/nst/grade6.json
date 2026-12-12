@@ -16625,7 +16625,7 @@
         "why": "The Moon revolves around the Earth, and the Earth revolves around the Sun."
       },
       "af": {
-        "prompt": "Pas elke hemelliggaam by waarom dit wentel.",
+        "prompt": "Pas elke hemelliggaam by die hemelliggaam waar dit om wentel.",
         "options": {
           "a": "die Maan",
           "b": "die Aarde"

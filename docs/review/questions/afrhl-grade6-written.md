@@ -45,7 +45,7 @@ Reading passage: t1-koerant (Graad 6's bou 'n hotel vir bye).
 
 |                | Afrikaans                                                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Hoe kan ouers help? Waarom dink jy is dit nodig?                                                                                            |
+| Question       | Hoe kan ouers help? Hoekom dink jy is dit nodig?                                                                                            |
 | Model answer   | Ouers kan ou bamboesstokke by die skoolkantoor afgee. Die leerders het meer bamboesstokkies nodig vir die gaatjies waarin die bye eiers lê. |
 | Marking points | 1. Ou bamboesstokke by die skoolkantoor afgee; 2. 'n Sinvolle rede (bv. meer gaatjies vir bye om eiers te lê)                               |
 
@@ -71,7 +71,7 @@ Reading passage: t1-novelle (Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7).
 
 |                | Afrikaans                                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Question       | Waarom sê Nomsa die prente is "iets baie beter" as 'n skat?                                                        |
+| Question       | Hoekom sê Nomsa die prente is "iets baie beter" as 'n skat?                                                        |
 | Model answer   | Die rotskuns is baie oud en deel van ons geskiedenis. Dit is meer werd as goud, want dit kan nie vervang word nie. |
 | Marking points | 1. Die prente is baie oud / deel van die geskiedenis; 2. Dit is kosbaarder as goud / kan nie vervang word nie      |
 
@@ -216,7 +216,7 @@ Reading passage: t2-resep (Piesangbrood (8 snye)).
 
 |                | Afrikaans                                                                                             |
 | -------------- | ----------------------------------------------------------------------------------------------------- |
-| Question       | Waarom moet die brood eers in die pan afkoel? Waarom vra jy 'n grootmens om te help?                  |
+| Question       | Hoekom moet die brood eers in die pan afkoel? Hoekom vra jy 'n grootmens om te help?                  |
 | Model answer   | Warm brood breek maklik as jy dit te gou uithaal. Die oond is warm en jy kan jou brand.               |
 | Marking points | 1. Die brood kan breek / is te warm om uit te haal; 2. Veiligheid: die oond is warm, jy kan jou brand |
 
@@ -230,7 +230,7 @@ Reading passage: t2-storie (Tweede).
 
 |                | Afrikaans                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------- |
-| Question       | Waarom het Amahle se oë "gebrand" toe sy die uitslag sien?                                  |
+| Question       | Hoekom het Amahle se oë "gebrand" toe sy die uitslag sien?                                  |
 | Model answer   | Sy was teleurgesteld en wou huil, want sy het die hele jaar hard gewerk en wou eerste wees. |
 | Marking points | 1. Teleurgesteld / hartseer / wou huil; 2. Sy het hard gewerk en wou eerste wees            |
 
@@ -287,7 +287,7 @@ Reading passage: t2-weer (Weerberig vir môre, Woensdag).
 
 |                | Afrikaans                                                                                                         |
 | -------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom moet boere in die Vrystaat hul diere beskerm?                                                              |
+| Question       | Hoekom moet boere in die Vrystaat hul diere beskerm?                                                              |
 | Model answer   | Ryp word verwag, want dit word baie koud in die nag (1 °C in Bloemfontein). Die koue kan die diere skade aandoen. |
 | Marking points | 1. Daar word ryp / baie koue weer verwag; 2. Die koue kan die diere skade aandoen / siek maak                     |
 
@@ -344,7 +344,7 @@ Reading passage: t3-fabel (Die meerkat wat nie wou wag nie (fabel)).
 
 |                | Afrikaans                                                                                 |
 | -------------- | ----------------------------------------------------------------------------------------- |
-| Question       | Waarom was dit gevaarlik toe Mosa van die rots afklim?                                    |
+| Question       | Hoekom was dit gevaarlik toe Mosa van die rots afklim?                                    |
 | Model answer   | Niemand het wag gestaan nie, so niemand het die arend gesien en 'n waarskuwing gegee nie. |
 | Marking points | 1. Niemand het wag gestaan nie; 2. Niemand kon die ander waarsku toe die arend kom nie    |
 
@@ -401,7 +401,7 @@ Reading passage: t3-strokie (Strokiesprent: Net nog een video).
 
 |                | Afrikaans                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?                                       |
+| Question       | Hoekom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?                                       |
 | Model answer   | Sy het tot laat (21:30) na video's gekyk en is moeg. Sy leer om eers haar werk te doen en dan te speel. |
 | Marking points | 1. Sy het tot laat video's gekyk / is moeg; 2. Eers werk, dan speel                                     |
 

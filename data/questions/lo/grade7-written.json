@@ -216,7 +216,7 @@
         "points": ["Warms the muscles / raises heart rate / prepares the body", "Prevents injuries"]
       },
       "af": {
-        "prompt": "Waarom moet oefening met 'n opwarming begin?",
+        "prompt": "Hoekom moet oefening met 'n opwarming begin?",
         "model": "'n Opwarming verhoog stadig die hartklop en maak die spiere warm, sodat die liggaam gereed is en beserings soos verrekte spiere minder waarskynlik is.",
         "points": [
           "Maak die spiere warm / verhoog hartklop / berei die liggaam voor",
@@ -500,7 +500,7 @@
         ]
       },
       "af": {
-        "prompt": "Waarom is 'n gebalanseerde dieet belangrik? Noem twee voedselgroepe wat dit moet insluit.",
+        "prompt": "Hoekom is 'n gebalanseerde dieet belangrik? Noem twee voedselgroepe wat dit moet insluit.",
         "model": "'n Gebalanseerde dieet gee die liggaam al die voedingstowwe wat dit nodig het om te groei en gesond te bly. Dit moet stysel, vrugte en groente, en proteïene soos bone of vleis insluit.",
         "points": [
           "Gee al die voedingstowwe vir groei / gesondheid / energie",

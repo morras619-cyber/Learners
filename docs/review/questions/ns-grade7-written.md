@@ -328,7 +328,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 
 |                | English                                                                      | Afrikaans                                                                            |
 | -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Question       | How can you separate iron filings from sand? Why does this work?             | Hoe kan jy ystervylsel van sand skei? Waarom werk dit?                               |
+| Question       | How can you separate iron filings from sand? Why does this work?             | Hoe kan jy ystervylsel van sand skei? Hoekom werk dit?                               |
 | Model answer   | Use a magnet. Iron is magnetic and is pulled to the magnet, but sand is not. | Gebruik 'n magneet. Yster is magneties en word na die magneet getrek, maar sand nie. |
 | Marking points | 1. Use a magnet; 2. Iron is magnetic / attracted to the magnet, sand is not  | 1. Gebruik 'n magneet; 2. Yster is magneties / word aangetrek, sand nie              |
 
@@ -438,7 +438,7 @@ Rules: the later marks count only if the first point is right.
 
 |                | English                                                                                                            | Afrikaans                                                                                                    |
 | -------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Question       | Why do many cooking pots have plastic or wooden handles?                                                           | Waarom het baie kookpotte plastiek- of houthandvatsels?                                                      |
+| Question       | Why do many cooking pots have plastic or wooden handles?                                                           | Hoekom het baie kookpotte plastiek- of houthandvatsels?                                                      |
 | Model answer   | Plastic and wood are insulators (poor conductors of heat), so the handle stays cool and you do not burn your hand. | Plastiek en hout is isolators (swak hittegeleiers), so die handvatsel bly koel en jy brand nie jou hand nie. |
 | Marking points | 1. Plastic / wood are insulators (do not conduct heat well); 2. So the handle stays cool / you do not get burnt    | 1. Plastiek / hout is isolators (gelei nie hitte goed nie); 2. So bly die handvatsel koel / jy brand jou nie |
 
@@ -458,7 +458,7 @@ Rules: the later marks count only if the first point is right.
 
 |                | English                                                                                    | Afrikaans                                                                                         |
 | -------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question       | Why do people in hot places often paint their roofs white or silver?                       | Waarom verf mense in warm plekke dikwels hulle dakke wit of silwer?                               |
+| Question       | Why do people in hot places often paint their roofs white or silver?                       | Hoekom verf mense in warm plekke dikwels hulle dakke wit of silwer?                               |
 | Model answer   | Light, shiny surfaces reflect the Sun's radiant heat, so the house stays cooler inside.    | Ligte, blink oppervlakke weerkaats die Son se stralingshitte, so die huis bly koeler binne.       |
 | Marking points | 1. White / shiny surfaces reflect radiant heat (absorb less); 2. So the house stays cooler | 1. Wit / blink oppervlakke weerkaats stralingshitte (absorbeer minder); 2. So bly die huis koeler |
 
@@ -521,7 +521,7 @@ Rules: spelling slips go to the parent.
 
 |                | English                                                                                                      | Afrikaans                                                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Why are coal, oil and gas called non-renewable sources of energy?                                            | Waarom word steenkool, olie en gas nie-hernubare energiebronne genoem?                                                        |
+| Question       | Why are coal, oil and gas called non-renewable sources of energy?                                            | Hoekom word steenkool, olie en gas nie-hernubare energiebronne genoem?                                                        |
 | Model answer   | They take millions of years to form, and we use them much faster than they form, so they cannot be replaced. | Hulle neem miljoene jare om te vorm, en ons gebruik hulle baie vinniger as wat hulle vorm, so hulle kan nie vervang word nie. |
 | Marking points | 1. They take millions of years to form; 2. We use them faster than they form / they cannot be replaced       | 1. Hulle neem miljoene jare om te vorm; 2. Ons gebruik hulle vinniger as wat hulle vorm / hulle kan nie vervang word nie      |
 

@@ -63,7 +63,7 @@
       "marks": 2,
       "passage": "t1-koerant",
       "af": {
-        "prompt": "Hoe kan ouers help? Waarom dink jy is dit nodig?",
+        "prompt": "Hoe kan ouers help? Hoekom dink jy is dit nodig?",
         "model": "Ouers kan ou bamboesstokke by die skoolkantoor afgee. Die leerders het meer bamboesstokkies nodig vir die gaatjies waarin die bye eiers lê.",
         "points": [
           "Ou bamboesstokke by die skoolkantoor afgee",
@@ -98,7 +98,7 @@
       "marks": 2,
       "passage": "t1-novelle",
       "af": {
-        "prompt": "Waarom sê Nomsa die prente is \"iets baie beter\" as 'n skat?",
+        "prompt": "Hoekom sê Nomsa die prente is \"iets baie beter\" as 'n skat?",
         "model": "Die rotskuns is baie oud en deel van ons geskiedenis. Dit is meer werd as goud, want dit kan nie vervang word nie.",
         "points": [
           "Die prente is baie oud / deel van die geskiedenis",
@@ -247,7 +247,7 @@
       "marks": 2,
       "passage": "t2-resep",
       "af": {
-        "prompt": "Waarom moet die brood eers in die pan afkoel? Waarom vra jy 'n grootmens om te help?",
+        "prompt": "Hoekom moet die brood eers in die pan afkoel? Hoekom vra jy 'n grootmens om te help?",
         "model": "Warm brood breek maklik as jy dit te gou uithaal. Die oond is warm en jy kan jou brand.",
         "points": [
           "Die brood kan breek / is te warm om uit te haal",
@@ -266,7 +266,7 @@
       "marks": 2,
       "passage": "t2-storie",
       "af": {
-        "prompt": "Waarom het Amahle se oë \"gebrand\" toe sy die uitslag sien?",
+        "prompt": "Hoekom het Amahle se oë \"gebrand\" toe sy die uitslag sien?",
         "model": "Sy was teleurgesteld en wou huil, want sy het die hele jaar hard gewerk en wou eerste wees.",
         "points": ["Teleurgesteld / hartseer / wou huil", "Sy het hard gewerk en wou eerste wees"]
       },
@@ -333,7 +333,7 @@
       "marks": 2,
       "passage": "t2-weer",
       "af": {
-        "prompt": "Waarom moet boere in die Vrystaat hul diere beskerm?",
+        "prompt": "Hoekom moet boere in die Vrystaat hul diere beskerm?",
         "model": "Ryp word verwag, want dit word baie koud in die nag (1 °C in Bloemfontein). Die koue kan die diere skade aandoen.",
         "points": [
           "Daar word ryp / baie koue weer verwag",
@@ -395,7 +395,7 @@
       "marks": 2,
       "passage": "t3-fabel",
       "af": {
-        "prompt": "Waarom was dit gevaarlik toe Mosa van die rots afklim?",
+        "prompt": "Hoekom was dit gevaarlik toe Mosa van die rots afklim?",
         "model": "Niemand het wag gestaan nie, so niemand het die arend gesien en 'n waarskuwing gegee nie.",
         "points": [
           "Niemand het wag gestaan nie",
@@ -473,7 +473,7 @@
       "marks": 2,
       "passage": "t3-strokie",
       "af": {
-        "prompt": "Waarom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?",
+        "prompt": "Hoekom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?",
         "model": "Sy het tot laat (21:30) na video's gekyk en is moeg. Sy leer om eers haar werk te doen en dan te speel.",
         "points": ["Sy het tot laat video's gekyk / is moeg", "Eers werk, dan speel"]
       },

@@ -1,2 +1,3 @@
 # Parent Centre
+
 Weekly summaries and monthly reports: learning time, activities, independently demonstrated skills, remaining gaps, comparable assessment trends, upcoming tests and next plan. Explain what improved, what needs attention, what Learners will do and how parents can help. Label assisted vs independent evidence, uncertainty and sample size. Homework summary: assisted questions, subjects, hints, recurring difficulties and follow-up; no raw photos by default. Parents enter dates/topics and optional school marks, adjust study time. Separate school marks from in-app results. Bilingual accessible reports, account permissions and validated aggregation. All example scores discussed are illustrative.

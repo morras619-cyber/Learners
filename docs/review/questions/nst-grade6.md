@@ -7747,7 +7747,7 @@ The gap is shown as `___`.
 
 |                       | English                                                                    | Afrikaans                                                     |
 | --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Question              | Match each body to what it revolves around.                                | Pas elke hemelliggaam by waarom dit wentel.                   |
+| Question              | Match each body to what it revolves around.                                | Pas elke hemelliggaam by die hemelliggaam waar dit om wentel. |
 | Option a              | the Moon                                                                   | die Maan                                                      |
 | Option b              | the Earth                                                                  | die Aarde                                                     |
 | Partner 1             | the Earth                                                                  | die Aarde                                                     |
