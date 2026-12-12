@@ -18,7 +18,7 @@ Reading passage: t1-verhaal (Die fiets).
 
 |                | Afrikaans                                                                       |
 | -------------- | ------------------------------------------------------------------------------- |
-| Question       | Waarom was Themba woedend toe hy Kevin op die fiets sien?                       |
+| Question       | Hoekom was Themba woedend toe hy Kevin op die fiets sien?                       |
 | Model answer   | Dit was sy fiets wat hy self gebou het, en hy het gedink Kevin het dit gesteel. |
 | Marking points | 1. Dit was sy (selfgeboude) fiets; 2. Hy het gedink Kevin het dit gesteel       |
 
@@ -82,7 +82,7 @@ Reading passage: t1-roman (Uit die roman 'Die laaste span').
 
 |                | Afrikaans                                                                                                                    |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom het Jaco gedink die span gaan “pak kry”?                                                                              |
+| Question       | Hoekom het Jaco gedink die span gaan “pak kry”?                                                                              |
 | Model answer   | Rivierkant is die beste span in die provinsie: hulle het verlede jaar die beker gewen en het nuwe toerusting en 'n grasveld. |
 | Marking points | 1. Rivierkant is die beste span / het die beker gewen; 2. Hulle het beter toerusting / 'n grasveld                           |
 
@@ -108,7 +108,7 @@ Reading passage: t1-verhaal2 (Ouma se resep).
 
 |                | Afrikaans                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------- |
-| Question       | Waarom kon Lerato nie Ouma se resep volg nie?                                                |
+| Question       | Hoekom kon Lerato nie Ouma se resep volg nie?                                                |
 | Model answer   | Ouma het die resep nooit neergeskryf nie. Sy het gesê dit is “in my hande”.                  |
 | Marking points | 1. Die resep was nooit neergeskryf nie; 2. Ouma het dit uit ervaring / met haar hande gedoen |
 
@@ -249,7 +249,7 @@ Reading passage: t2-plakkaat (Advertensie: SUPERSAP).
 
 |                | Afrikaans                                                                                                                              |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom staan “Bevat suiker” in baie klein letters onderaan?                                                                            |
+| Question       | Hoekom staan “Bevat suiker” in baie klein letters onderaan?                                                                            |
 | Model answer   | Die maatskappy wil nie hê lesers moet dit maklik raaksien nie, want dit wys die sap is nie so gesond soos die advertensie voorgee nie. |
 | Marking points | 1. Sodat mense dit nie maklik raaksien nie; 2. Dit wys die sap is nie so gesond nie (die advertensie oordryf)                          |
 
@@ -263,7 +263,7 @@ Reading passage: t2-instruksie (Hoe om 'n groentetuin in 'n bak te plant).
 
 |                | Afrikaans                                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom moet daar gaatjies in die bodem van die bak wees, en waarom kom daar klippies onder in?                      |
+| Question       | Hoekom moet daar gaatjies in die bodem van die bak wees, en hoekom kom daar klippies onder in?                      |
 | Model answer   | Sodat oortollige water kan uitloop en die grond nie papnat word nie. Die klippies help dat die water goed dreineer. |
 | Marking points | 1. Oortollige water kan uitloop; 2. Die klippies help met dreinering (die wortels vrot nie)                         |
 
@@ -302,13 +302,13 @@ Marking points in English for the parent: 1. Onomatopoeia; 2. We hear the hooter
 
 Reading passage: t2-roman (Uit die roman 'Seun van die see').
 
-|                | Afrikaans                                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Question       | “Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?          |
-| Model answer   | Hy het gehuil omdat hy bang en hartseer was oor sy pa wat nie teruggekom het nie, maar hy wou dit nie erken nie. |
-| Marking points | 1. Hy was bang / hartseer oor sy pa; 2. Hy wou nie erken dat hy huil nie                                         |
+|                | Afrikaans                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question       | “Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?     |
+| Model answer   | Hy het gehuil omdat hy bang en bekommerd was oor sy pa wie se boot laat was, maar hy wou dit nie erken nie. |
+| Marking points | 1. Hy was bang / bekommerd oor sy pa; 2. Hy wou nie erken dat hy huil nie                                   |
 
-Marking points in English for the parent: 1. He was scared / sad about his father; 2. He did not want to admit he was crying
+Marking points in English for the parent: 1. He was scared / worried about his father; 2. He did not want to admit he was crying
 
 ### AFRFAL-G7-T2-02-03-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -427,13 +427,13 @@ Marking points in English for the parent: 1. Anele: brave / curious; 2. Ruan: sc
 
 Reading passage: t3-volksverhaal (Die jakkals en die wolf se stryd oor die vis).
 
-|                | Afrikaans                                                                                                                                          |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Hoe het Jakkals die vis gekry, en waarom het Wolf se plan misluk?                                                                                  |
-| Model answer   | Jakkals het gemaak asof hy dood is, en op die wa het hy die vis afgegooi. Die boer het Wolf herken as die wolf wat sy skape vang en hom weggejaag. |
-| Marking points | 1. Jakkals het gemaak of hy dood is en die vis van die wa afgegooi; 2. Die boer het Wolf herken (skape) en hom weggejaag                           |
+|                | Afrikaans                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Hoe het Jakkals die vis gekry, en hoekom het Wolf se plan misluk?                                                                                         |
+| Model answer   | Jakkals het gemaak asof hy flou geval het, en op die wa het hy die vis afgegooi. Die boer het Wolf herken as die wolf wat sy skape vang en hom weggejaag. |
+| Marking points | 1. Jakkals het gemaak of hy flou geval het en die vis van die wa afgegooi; 2. Die boer het Wolf herken (skape) en hom weggejaag                           |
 
-Marking points in English for the parent: 1. Jackal pretended to be dead and threw the fish off the wagon; 2. The farmer recognised Wolf (sheep) and chased him away
+Marking points in English for the parent: 1. Jackal pretended to have fainted and threw the fish off the wagon; 2. The farmer recognised Wolf (sheep) and chased him away
 
 ## AFRFAL-G7-T3-02-03
 
@@ -443,7 +443,7 @@ Reading passage: t3-toneel (Toneel uit 'Die erfenis').
 
 |                | Afrikaans                                                                                                                                                 |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?                                                                          |
+| Question       | Hoekom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?                                                                          |
 | Model answer   | Die kalbas is vir haar kosbaar omdat dit die familie se geskiedenis dra: haar ouma se ouma het daarmee water gedra sodat haar kinders kon skool toe gaan. |
 | Marking points | 1. Dit dra die familie se geskiedenis / herinneringe; 2. Die verhaal van die ouma wat elke dag water gedra het                                            |
 
@@ -455,7 +455,7 @@ Reading passage: t3-toneel (Toneel uit 'Die erfenis').
 
 |                | Afrikaans                                                                                                |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
-| Question       | Wat is die woorde tussen hakies in die toneel, en waarom is hulle daar?                                  |
+| Question       | Wat is die woorde tussen hakies in die toneel, en hoekom is hulle daar?                                  |
 | Model answer   | Dit is toneelaanwysings. Hulle sê vir die akteurs wat om te doen of hoe om te praat, byvoorbeeld (stil). |
 | Marking points | 1. Toneelaanwysings / verhoogaanwysings; 2. Hulle sê vir akteurs hoe om op te tree of te praat           |
 
@@ -510,11 +510,11 @@ Marking points in English for the parent: 1. East of the dining hall / next to t
 
 Reading passage: t4-notule (Notule van die leerderraadsvergadering).
 
-|                | Afrikaans                                                                                                 |
-| -------------- | --------------------------------------------------------------------------------------------------------- |
-| Question       | Watter twee sake is by die vergadering bespreek, en wie sal die saal versier?                             |
-| Model answer   | Gesonder kos by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier. |
-| Marking points | 1. Snoepiewinkel / gesonder kos en die Graad 7-afskeid; 2. Pieter en Sizwe                                |
+|                | Afrikaans                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question       | Watter twee sake is by die vergadering bespreek, en wie sal die saal versier?                                 |
+| Model answer   | Gesonder voedsel by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier. |
+| Marking points | 1. Snoepiewinkel / gesonder voedsel en die Graad 7-afskeid; 2. Pieter en Sizwe                                |
 
 Marking points in English for the parent: 1. Tuck shop / healthier food and the Grade 7 farewell; 2. Pieter and Sizwe
 
@@ -540,7 +540,7 @@ Reading passage: t4-epos (E-pos).
 
 |                | Afrikaans                                                        |
 | -------------- | ---------------------------------------------------------------- |
-| Question       | Waarom vra Lerato ekstra tyd, en watter bewys stuur sy saam?     |
+| Question       | Hoekom vra Lerato ekstra tyd, en watter bewys stuur sy saam?     |
 | Model answer   | Sy was drie dae siek met griep. Sy het 'n doktersbrief aangeheg. |
 | Marking points | 1. Sy was siek (griep, drie dae); 2. 'n Doktersbrief (aanhegsel) |
 

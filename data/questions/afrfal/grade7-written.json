@@ -8,7 +8,7 @@
     "opsom-houer": {
       "af": {
         "title": "'n Biblioteek in 'n houer",
-        "text": "Deur Lerato Dube, Skoolnuus\n\nLaerskool Rivierkant in Limpopo het nooit 'n biblioteek gehad nie. Die skool het net 'n paar ou boeke in 'n kas in die personeelkamer gehad. Nou het die leerders 'n nuwe biblioteek, en dit is in 'n ou skeepshouer!\n\n'n Plaaslike besigheid het die houer aan die skool geskenk. Ouers en onderwysers het die houer in drie naweke heeltemal verander. Hulle het vensters uitgesny, die mure geverf en rakke ingesit. Die boeke staan op die rakke volgens onderwerp. Op die dak is 'n sonpaneel wat krag vir die ligte en 'n waaier gee.\n\nMense van die dorp het meer as 2 000 boeke geskenk. Daar is storieboeke, tydskrifte en boeke oor diere, sport en die ruimte. Die boeke is in Afrikaans, Engels en Sepedi. Die leerders het self 'n naam vir die biblioteek gekies: Die Boekeboot.\n\nElke graad besoek die biblioteek een keer per week. Leerders mag twee boeke op 'n slag uitneem. Graad 7-leerders help in die pouses as biblioteekassistente.\n\nMe. Mokoena, die hoof, sê die leerders lees nou baie meer. “Kinders wat nooit 'n boek wou optel nie, staan nou in 'n ry om in te gaan,” sê sy.\n\nDie skool het nog een probleem: in die somer word die houer baie warm. Die ouers samel nou geld in om 'n ekstra dak bo-oor die houer te bou."
+        "text": "Deur Lerato Dube, Skoolnuus\n\n'n Laerskool in 'n klein dorpie in Limpopo het nooit 'n biblioteek gehad nie. Die skool het net 'n paar ou boeke in 'n kas in die personeelkamer gehad. Nou het die leerders 'n nuwe biblioteek, en dit is in 'n ou skeepshouer!\n\n'n Plaaslike besigheid het die houer aan die skool geskenk. Ouers en onderwysers het die houer in drie naweke heeltemal verander. Hulle het vensters uitgesny, die mure geverf en rakke ingesit. Die boeke staan op die rakke volgens onderwerp. Op die dak is 'n sonpaneel wat krag vir die ligte en 'n waaier gee.\n\nMense van die dorp het meer as 2 000 boeke geskenk. Daar is storieboeke, tydskrifte en boeke oor diere, sport en die ruimte. Die boeke is in Afrikaans, Engels en Sepedi. Die leerders het self 'n naam vir die biblioteek gekies: Die Boekeboot.\n\nElke graad besoek die biblioteek een keer per week. Leerders mag twee boeke op 'n slag uitneem. Graad 7-leerders help in die pouses as biblioteekassistente.\n\nMe. Mokoena, die hoof, sê die leerders lees nou baie meer. “Kinders wat nooit 'n boek wou optel nie, staan nou in 'n ry om in te gaan,” sê sy.\n\nDie skool het nog een probleem: in die somer word die houer baie warm. Die ouers samel nou geld in om 'n ekstra dak bo-oor die houer te bou."
       }
     },
     "opsom-aansluitvorm": {
@@ -32,7 +32,7 @@
       "marks": 2,
       "passage": "t1-verhaal",
       "af": {
-        "prompt": "Waarom was Themba woedend toe hy Kevin op die fiets sien?",
+        "prompt": "Hoekom was Themba woedend toe hy Kevin op die fiets sien?",
         "model": "Dit was sy fiets wat hy self gebou het, en hy het gedink Kevin het dit gesteel.",
         "points": ["Dit was sy (selfgeboude) fiets", "Hy het gedink Kevin het dit gesteel"]
       },
@@ -106,7 +106,7 @@
       "marks": 2,
       "passage": "t1-roman",
       "af": {
-        "prompt": "Waarom het Jaco gedink die span gaan “pak kry”?",
+        "prompt": "Hoekom het Jaco gedink die span gaan “pak kry”?",
         "model": "Rivierkant is die beste span in die provinsie: hulle het verlede jaar die beker gewen en het nuwe toerusting en 'n grasveld.",
         "points": [
           "Rivierkant is die beste span / het die beker gewen",
@@ -138,7 +138,7 @@
       "marks": 2,
       "passage": "t1-verhaal2",
       "af": {
-        "prompt": "Waarom kon Lerato nie Ouma se resep volg nie?",
+        "prompt": "Hoekom kon Lerato nie Ouma se resep volg nie?",
         "model": "Ouma het die resep nooit neergeskryf nie. Sy het gesê dit is “in my hande”.",
         "points": [
           "Die resep was nooit neergeskryf nie",
@@ -318,7 +318,7 @@
       "marks": 2,
       "passage": "t2-plakkaat",
       "af": {
-        "prompt": "Waarom staan “Bevat suiker” in baie klein letters onderaan?",
+        "prompt": "Hoekom staan “Bevat suiker” in baie klein letters onderaan?",
         "model": "Die maatskappy wil nie hê lesers moet dit maklik raaksien nie, want dit wys die sap is nie so gesond soos die advertensie voorgee nie.",
         "points": [
           "Sodat mense dit nie maklik raaksien nie",
@@ -337,7 +337,7 @@
       "marks": 2,
       "passage": "t2-instruksie",
       "af": {
-        "prompt": "Waarom moet daar gaatjies in die bodem van die bak wees, en waarom kom daar klippies onder in?",
+        "prompt": "Hoekom moet daar gaatjies in die bodem van die bak wees, en hoekom kom daar klippies onder in?",
         "model": "Sodat oortollige water kan uitloop en die grond nie papnat word nie. Die klippies help dat die water goed dreineer.",
         "points": [
           "Oortollige water kan uitloop",
@@ -385,10 +385,13 @@
       "passage": "t2-roman",
       "af": {
         "prompt": "“Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?",
-        "model": "Hy het gehuil omdat hy bang en hartseer was oor sy pa wat nie teruggekom het nie, maar hy wou dit nie erken nie.",
-        "points": ["Hy was bang / hartseer oor sy pa", "Hy wou nie erken dat hy huil nie"]
+        "model": "Hy het gehuil omdat hy bang en bekommerd was oor sy pa wie se boot laat was, maar hy wou dit nie erken nie.",
+        "points": ["Hy was bang / bekommerd oor sy pa", "Hy wou nie erken dat hy huil nie"]
       },
-      "pointsEn": ["He was scared / sad about his father", "He did not want to admit he was crying"]
+      "pointsEn": [
+        "He was scared / worried about his father",
+        "He did not want to admit he was crying"
+      ]
     },
     {
       "id": "AFRFAL-G7-T2-02-03-W2",
@@ -535,15 +538,15 @@
       "marks": 2,
       "passage": "t3-volksverhaal",
       "af": {
-        "prompt": "Hoe het Jakkals die vis gekry, en waarom het Wolf se plan misluk?",
-        "model": "Jakkals het gemaak asof hy dood is, en op die wa het hy die vis afgegooi. Die boer het Wolf herken as die wolf wat sy skape vang en hom weggejaag.",
+        "prompt": "Hoe het Jakkals die vis gekry, en hoekom het Wolf se plan misluk?",
+        "model": "Jakkals het gemaak asof hy flou geval het, en op die wa het hy die vis afgegooi. Die boer het Wolf herken as die wolf wat sy skape vang en hom weggejaag.",
         "points": [
-          "Jakkals het gemaak of hy dood is en die vis van die wa afgegooi",
+          "Jakkals het gemaak of hy flou geval het en die vis van die wa afgegooi",
           "Die boer het Wolf herken (skape) en hom weggejaag"
         ]
       },
       "pointsEn": [
-        "Jackal pretended to be dead and threw the fish off the wagon",
+        "Jackal pretended to have fainted and threw the fish off the wagon",
         "The farmer recognised Wolf (sheep) and chased him away"
       ]
     },
@@ -554,7 +557,7 @@
       "marks": 2,
       "passage": "t3-toneel",
       "af": {
-        "prompt": "Waarom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
+        "prompt": "Hoekom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
         "model": "Die kalbas is vir haar kosbaar omdat dit die familie se geskiedenis dra: haar ouma se ouma het daarmee water gedra sodat haar kinders kon skool toe gaan.",
         "points": [
           "Dit dra die familie se geskiedenis / herinneringe",
@@ -573,7 +576,7 @@
       "marks": 2,
       "passage": "t3-toneel",
       "af": {
-        "prompt": "Wat is die woorde tussen hakies in die toneel, en waarom is hulle daar?",
+        "prompt": "Wat is die woorde tussen hakies in die toneel, en hoekom is hulle daar?",
         "model": "Dit is toneelaanwysings. Hulle sê vir die akteurs wat om te doen of hoe om te praat, byvoorbeeld (stil).",
         "points": [
           "Toneelaanwysings / verhoogaanwysings",
@@ -643,8 +646,8 @@
       "passage": "t4-notule",
       "af": {
         "prompt": "Watter twee sake is by die vergadering bespreek, en wie sal die saal versier?",
-        "model": "Gesonder kos by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier.",
-        "points": ["Snoepiewinkel / gesonder kos en die Graad 7-afskeid", "Pieter en Sizwe"]
+        "model": "Gesonder voedsel by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier.",
+        "points": ["Snoepiewinkel / gesonder voedsel en die Graad 7-afskeid", "Pieter en Sizwe"]
       },
       "pointsEn": ["Tuck shop / healthier food and the Grade 7 farewell", "Pieter and Sizwe"]
     },
@@ -655,7 +658,7 @@
       "marks": 2,
       "passage": "t4-epos",
       "af": {
-        "prompt": "Waarom vra Lerato ekstra tyd, en watter bewys stuur sy saam?",
+        "prompt": "Hoekom vra Lerato ekstra tyd, en watter bewys stuur sy saam?",
         "model": "Sy was drie dae siek met griep. Sy het 'n doktersbrief aangeheg.",
         "points": ["Sy was siek (griep, drie dae)", "'n Doktersbrief (aanhegsel)"]
       },
