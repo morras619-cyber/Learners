@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import SubjectCarousel from './SubjectCarousel';
 import LessonScreen from './LessonScreen';
 import AdventureHeader from './AdventureHeader';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions,Image} from 'react-native';
@@ -9,10 +10,7 @@ export default function LearningCentre({lang,grade,buddy,onSample}){
  const [subject,setSubject]=useState(null),[term,setTerm]=useState(null),[topic,setTopic]=useState(null);
  const [lesson,setLesson]=useState(false);
  const {width,fontScale}=useWindowDimensions();
- const [gridWidth,setGridWidth]=useState(0);
  const responsive=require('./responsive.cjs').layout(width,fontScale);
- const columns=responsive.columns;
- const cardWidth=gridWidth?Math.max(1,(gridWidth-12*(columns-1))/columns):responsive.cardWidth;
  const t=(en,af)=>lang?af:en;
  const subjects=previewSubjects(grade),active=subjects.find(x=>x.code===subject);
  const topics=active?previewTopics(grade,active.code,term):[];
@@ -24,7 +22,7 @@ export default function LearningCentre({lang,grade,buddy,onSample}){
  {active&&<Pressable accessibilityRole="button" onPress={back} style={s.back}><Ionicons name="chevron-back" size={22} color="#105B56"/><Text style={s.label}>{t('Back','Terug')}</Text></Pressable>}
  <AdventureHeader title={heading} subtitle={t('Grade','Graad')+' '+grade+(term?' · '+t('Term','Kwartaal')+' '+term:'')} buddy={buddy}/>
  <View style={s.notice}><Text style={s.body}>{t('Design preview • sample content only. Live curriculum and progress are not connected.','Ontwerpvoorskou • slegs voorbeeldinhoud. Lewendige kurrikulum en vordering is nie gekoppel nie.')}</Text></View>
- {!active?<><View style={s.ribbon}><Text style={s.label}>{t('Choose your subject','Kies jou vak')}</Text></View><View style={s.grid} onLayout={e=>setGridWidth(e.nativeEvent.layout.width)}>{subjects.map(item=><Pressable key={item.code} accessibilityRole="button" onPress={()=>{setSubject(item.code);setTerm(null);setTopic(null)}} style={[s.tile,{width:cardWidth,backgroundColor:'#FFF7E6',borderColor:item.color}]}><Image source={art[item.code]} style={[s.art,{height:responsive.artHeight}]} resizeMode="cover"/><Text style={s.label}>{item.names[lang]}</Text></Pressable>)}</View>{!subjects.length&&<Text style={s.body}>{t('No preview subjects for this grade yet.','Nog geen voorbeeldvakke vir hierdie graad nie.')}</Text>}</>:<>
+ {!active?<><View style={s.ribbon}><Text style={s.label}>{t('Choose your subject','Kies jou vak')}</Text></View>{subjects.length>0&&<SubjectCarousel key={grade} subjects={subjects} art={art} lang={lang} onOpen={item=>{setSubject(item.code);setTerm(null);setTopic(null)}}/>}{!subjects.length&&<Text style={s.body}>{t('No preview subjects for this grade yet.','Nog geen voorbeeldvakke vir hierdie graad nie.')}</Text>}</>:<>
  <Image source={art[active.code]} style={s.hero} resizeMode="cover"/>
  {topic?<View style={s.panel}><Text style={s.label}>{t('Explore this topic','Verken hierdie onderwerp')}</Text><Text style={s.body}>{t('Lessons, worked examples and progress will be supplied by the learning system.','Lesse, uitgewerkte voorbeelde en vordering sal deur die leerstelsel verskaf word.')}</Text>{topic.id==='sample-fractions'&&<>{action(t('Learn equivalent fractions','Leer gelykwaardige breuke'),()=>setLesson(true))}{action(t('Try sample fractions activity','Probeer voorbeeldaktiwiteit oor breuke'),onSample)}</>}</View>:term?<View style={s.panel}><Text style={s.label}>{t('Topics','Onderwerpe')}</Text>{topics.map(item=><Pressable key={item.id} accessibilityRole="button" style={s.row} onPress={()=>setTopic(item)}><Text style={[s.label,{flex:1,textAlign:'left'}]}>{item.names[lang]}</Text><Ionicons name="chevron-forward" size={20} color="#105B56"/></Pressable>)}{!topics.length&&<Text style={s.body}>{t('Topics will appear when the curriculum is connected.','Onderwerpe sal verskyn wanneer die kurrikulum gekoppel is.')}</Text>}</View>:<>
  <View style={s.panel}><Text style={s.label}>{t('Continue learning','Leer verder')}</Text><Text style={s.body}>{t('Your real recommendations will appear here after connecting your account.','Jou werklike aanbevelings sal hier verskyn nadat jou rekening gekoppel is.')}</Text></View>
