@@ -9,4 +9,6 @@ const fixtures=[
 {code:'history',names:['Social Sciences (History)','Sosiale Wetenskappe (Geskiedenis)'],icon:'hourglass-outline',color:'#FFE6BB'}
 ];
 function previewSubjects(grade){return grade===6?fixtures:[]}
-module.exports={previewSubjects};
+// Navigation fixture only: term placement is illustrative, not CAPS data.
+function previewTopics(grade,code,term){return grade===6&&code==='math'&&term===1?[{id:'sample-fractions',names:['Common fractions (sample)','Gewone breuke (voorbeeld)']}]:[]}
+module.exports={previewSubjects,previewTopics};
