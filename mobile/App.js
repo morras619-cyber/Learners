@@ -4,6 +4,7 @@ import { useFonts, NunitoSans_400Regular, NunitoSans_700Bold, NunitoSans_800Extr
 // M21_LAYOUT
 import AdventureHome from './AdventureHome';
 import LearningCentre from './LearningCentre';
+import QuestionScreen from './QuestionScreen';
 import MobileAccess from './MobileAccess';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {buddies} from './mascotAssets';
@@ -32,6 +33,7 @@ const tile=(c)=><Pressable key={c[0]} accessibilityRole="button" onPress={()=>op
 const selected=centres.find(c=>c[0]===page);
 const nav=[['home','⌂','Home','Tuis'],['learn','▤','Learn','Leer'],['homework','▣','Homework','Huiswerk'],['world','◎','World','Wêreld'],['space','☆','My space','My ruimte']];
 if(access)return <MobileAccess onClose={()=>setAccess(false)}/>;
+if(page==='sample-practice')return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={()=>P('learn')}/>;
 return <SafeAreaView edges={["top","left","right"]} style={s.safe}><StatusBar barStyle="light-content" backgroundColor={C.teal}/><View style={s.header}><Image source={lion} style={s.logo}/><Text style={s.brand}>Learners</Text><Pressable accessibilityRole="button" onPress={()=>L(1-lang)} style={s.language}><Text style={s.white}>{lang?'AF':'EN'} ⇄</Text></Pressable></View>
 <ImageBackground source={page==="home"?require("./assets/adventure/landscape.webp"):page==="learn"?require("./assets/adventure/academy.webp"):undefined} style={{flex:1,backgroundColor:C.cream}} resizeMode="cover"><ScrollView key={page} contentContainerStyle={[s.content,{width:'100%',maxWidth:1100,alignSelf:'center'},page==="home"&&{padding:0,gap:0,backgroundColor:"transparent"},page==="learn"&&{padding:responsive.padding,backgroundColor:"transparent",width:"100%",maxWidth:1100,alignSelf:"center"}]}>
 <Text style={[s.preview,(page==="home"||page==="learn")&&{backgroundColor:C.teal,color:"white",paddingHorizontal:12,paddingVertical:4}]}>{t('DEVELOPMENT PREVIEW • sample learner','ONTWIKKELINGSVOORSKOU • voorbeeldleerder')}</Text>
