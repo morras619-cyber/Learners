@@ -36,8 +36,8 @@ Reading passage: opsom-bye (Bye: klein insekte met 'n groot taak).
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Question       | Skryf op papier 'n opsomming van die teks “Bye: klein insekte met 'n groot taak” in 5 genommerde sinne. Gee net die hoofgedagtes. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.                          |
 | Model answer   | 1. In 'n korf is daar een koningin en baie werkersbye. 2. Bye maak heuning van die nektar van blomme. 3. Hulle dra stuifmeel rond, sodat plante vrugte kan maak. 4. Daar is minder bye weens gif en minder blomme. 5. Ons kan help deur blomme te plant en nie gif te spuit nie. |
-| Marking points | 1. Een koningin (lê eiers) en werkersbye in 'n korf; 2. Bye maak heuning van nektar; 3. Bye dra stuifmeel: plante maak vrugte; 4. Minder bye: gif en minder blomme; 5. Help: plant blomme, spuit nie gif nie (maak nie bye dood nie)                                             |
+| Marking points | 1. Een koningin (lê eiers) en werkersbye in 'n korf; 2. Bye maak heuning van nektar; 3. Bye dra stuifmeel: plante maak vrugte; 4. Minder bye: gif en minder blomme; 5. Help: plant blomme, spuit nie gif nie (maak nie bye seer nie)                                             |
 
-Marking points in English for the parent: 1. One queen (lays eggs) and worker bees in a hive; 2. Bees make honey from nectar; 3. Bees carry pollen: plants make fruit; 4. Fewer bees: poison and fewer flowers; 5. Help: plant flowers, do not spray poison (do not kill bees)
+Marking points in English for the parent: 1. One queen (lays eggs) and worker bees in a hive; 2. Bees make honey from nectar; 3. Bees carry pollen: plants make fruit; 4. Fewer bees: poison and fewer flowers; 5. Help: plant flowers, do not spray poison (do not harm bees)
 
 Rules: this is the test's summary.
