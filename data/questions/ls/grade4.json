@@ -4989,6 +4989,72 @@
       "answer": ["a", "d"]
     },
     {
+      "id": "LS-G4-T3-01-07-Q7",
+      "objective": "LS-G4-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In some African religions, people burn impepho, a dried plant, at home. What is it used for?",
+        "options": {
+          "a": "To connect with and honour the ancestors",
+          "b": "To cook food for the family",
+          "c": "To make the house warm in winter",
+          "d": "To build the walls of a hut"
+        },
+        "hint": "Think about the quiet place at the back of the main hut.",
+        "why": "In some African religions, people burn impepho, a sweet-smelling dried plant, when they speak to and honour the ancestors. People believe the smoke helps to connect the family with the ancestors."
+      },
+      "af": {
+        "prompt": "In sommige Afrika-godsdienste brand mense impepho, 'n gedroogde plant, by die huis. Waarvoor word dit gebruik?",
+        "options": {
+          "a": "Om met die voorouers kontak te maak en hulle te eer",
+          "b": "Om voedsel vir die gesin te kook",
+          "c": "Om die huis in die winter warm te maak",
+          "d": "Om die mure van 'n hut te bou"
+        },
+        "hint": "Dink aan die stil plek agter in die hoofhut.",
+        "why": "In sommige Afrika-godsdienste brand mense impepho, 'n soetruikende gedroogde plant, wanneer hulle met die voorouers praat en hulle eer. Mense glo die rook help om die familie met die voorouers te verbind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RELIGION_FACT_GAP",
+        "c": "RELIGION_FACT_GAP",
+        "d": "RELIGION_TERM_MIXUP"
+      }
+    },
+    {
+      "id": "LS-G4-T3-01-07-Q8",
+      "objective": "LS-G4-T3-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lake Fundudzi in Limpopo is a sacred place for many Venda people. What kind of significant place is it?",
+        "options": {
+          "a": "A place in nature linked to the ancestors",
+          "b": "A building where Muslims pray",
+          "c": "A symbol that people wear around the neck",
+          "d": "A holiday resort for swimming and boating"
+        },
+        "hint": "Think about where people in African religions may worship besides buildings.",
+        "why": "Lake Fundudzi is a sacred place in nature. Many Venda people link it to the ancestors and treat it with great respect. It is not a building for worship or a holiday spot."
+      },
+      "af": {
+        "prompt": "Die Fundudzi-meer in Limpopo is vir baie Venda-mense 'n heilige plek. Watter soort belangrike plek is dit?",
+        "options": {
+          "a": "'n Plek in die natuur wat met die voorouers verbind word",
+          "b": "'n Gebou waar Moslems bid",
+          "c": "'n Simbool wat mense om die nek dra",
+          "d": "'n Vakansieoord vir swem en bootry"
+        },
+        "hint": "Dink waar mense in Afrika-godsdienste behalwe in geboue kan aanbid.",
+        "why": "Die Fundudzi-meer is 'n heilige plek in die natuur. Baie Venda-mense verbind dit met die voorouers en behandel dit met groot respek. Dit is nie 'n gebou vir aanbidding of 'n vakansieplek nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORSHIP_PLACE_MIXUP",
+        "c": "RELIGION_TERM_MIXUP",
+        "d": "RELIGION_FACT_GAP"
+      }
+    },
+    {
       "id": "LS-G4-T3-02-01-Q1",
       "objective": "LS-G4-T3-02-01",
       "format": "choose_all",

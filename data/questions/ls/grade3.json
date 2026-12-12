@@ -7909,6 +7909,39 @@
       }
     },
     {
+      "id": "LS-G3-T3-04-01-Q8",
+      "objective": "LS-G3-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In space photos, what keeps changing?",
+        "options": {
+          "a": "The clouds",
+          "b": "The shape of the land",
+          "c": "Where the sea is",
+          "d": "The size of Earth"
+        },
+        "hint": "Compare a photo of Earth from today with one from next week.",
+        "why": "Clouds move and change all the time, so every space photo shows them in new places. The land, the sea and the size of Earth stay the same."
+      },
+      "af": {
+        "prompt": "Wat verander gedurig op ruimtefoto's?",
+        "options": {
+          "a": "Die wolke",
+          "b": "Die vorm van die land",
+          "c": "Waar die see is",
+          "d": "Die grootte van die aarde"
+        },
+        "hint": "Vergelyk 'n foto van die aarde van vandag met een van volgende week.",
+        "why": "Wolke beweeg en verander heeltyd, so elke ruimtefoto wys hulle op nuwe plekke. Die land, die see en die grootte van die aarde bly dieselfde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EARTH_CHANGE_MIXED",
+        "c": "EARTH_CHANGE_MIXED",
+        "d": "EARTH_CHANGE_MIXED"
+      }
+    },
+    {
       "id": "LS-G3-T3-04-02-Q1",
       "objective": "LS-G3-T3-04-02",
       "format": "choose_one",
@@ -8091,6 +8124,36 @@
         "a": "PLANET_IS_STAR",
         "c": "SKY_IDEA_MIXED",
         "d": "PLANET_IS_STAR"
+      }
+    },
+    {
+      "id": "LS-G3-T3-04-02-Q8",
+      "objective": "LS-G3-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Why does the planet Venus shine?",
+        "options": {
+          "a": "Sunlight falls on it",
+          "b": "It burns and makes its own light",
+          "c": "It is a hole in the sky"
+        },
+        "hint": "Think about why the moon shines at night.",
+        "why": "Venus is a planet, so it does not make its own light. It shines because sunlight falls on it, just like the moon and Earth."
+      },
+      "af": {
+        "prompt": "Hoekom skyn die planeet Venus?",
+        "options": {
+          "a": "Sonlig val daarop",
+          "b": "Dit brand en maak sy eie lig",
+          "c": "Dit is 'n gat in die lug"
+        },
+        "hint": "Dink daaraan hoekom die maan snags skyn.",
+        "why": "Venus is 'n planeet, so dit maak nie sy eie lig nie. Dit skyn omdat sonlig daarop val, net soos die maan en die aarde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLANET_IS_STAR",
+        "c": "SKY_IDEA_MIXED"
       }
     },
     {
@@ -11476,6 +11539,10 @@
     "WORKING_ANIMAL_RULES_UNKNOWN": {
       "en": "Does not yet know that we leave working guide dogs alone so they can concentrate.",
       "af": "Weet nog nie dat ons werkende gidshonde uitlos sodat hulle kan konsentreer nie."
+    },
+    "EARTH_CHANGE_MIXED": {
+      "en": "Thinks the land, the sea or the size of Earth change from day to day in space photos; it is the clouds that move.",
+      "af": "Dink die land, die see of die grootte van die aarde verander van dag tot dag op ruimtefoto's; dit is die wolke wat beweeg."
     }
   }
 }

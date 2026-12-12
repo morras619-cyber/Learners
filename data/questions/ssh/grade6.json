@@ -686,7 +686,7 @@
         "why": "Living high up showed sacred leadership: the king was seen as close to the ancestors and above the people."
       },
       "af": {
-        "prompt": "Waarom was die koning se tuiste op die heuwel so belangrik?",
+        "prompt": "Hoekom was die koning se tuiste op die heuwel so belangrik?",
         "options": {
           "a": "Dit het gewys die koning was heilig en magtig, apart van gewone mense",
           "b": "Dit was nader aan die see",
@@ -900,7 +900,7 @@
         "why": "The elite lived on the hill with gold, while commoners lived in the valley, showing different classes."
       },
       "af": {
-        "prompt": "Waarom sê historici Mapungubwe het duidelike sosiale klasse gehad?",
+        "prompt": "Hoekom sê historici Mapungubwe het duidelike sosiale klasse gehad?",
         "options": {
           "a": "Die koninklike familie het apart op die heuwel gewoon, terwyl gewone mense onder gewoon het",
           "b": "Almal het presies dieselfde gewoon",
@@ -1355,7 +1355,7 @@
           "c": "beads and cloth came inland",
           "d": "goods were sent by email"
         },
-        "hint": "Which one is impossible long ago?",
+        "hint": "Think about what traders carried in both early and later times.",
         "why": "Gold, ivory, beads and cloth were traded through all these years. That is continuity."
       },
       "af": {
@@ -1366,7 +1366,7 @@
           "c": "krale en lap het binneland toe gekom",
           "d": "goedere is per e-pos gestuur"
         },
-        "hint": "Watter een is lank gelede onmoontlik?",
+        "hint": "Dink aan wat handelaars in vroeë en latere tye vervoer het.",
         "why": "Goud, ivoor, krale en lap is deur al hierdie jare verhandel. Dit is kontinuïteit."
       },
       "answer": ["a", "b", "c"]
@@ -1510,6 +1510,36 @@
       }
     },
     {
+      "id": "SSH-G6-T1-01-07-Q8",
+      "objective": "SSH-G6-T1-01-07",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Earlier settlements such as Schroda traded with the coast, but at Mapungubwe the king came to control the trade in gold and ivory. This new control of trade is an example of ___.",
+        "options": {
+          "a": "change",
+          "b": "continuity",
+          "c": "decline"
+        },
+        "hint": "Compare how trade was run before Mapungubwe and at Mapungubwe.",
+        "why": "Change: trade with the coast went on, but who controlled it became different. At Mapungubwe the king controlled the trade in gold and ivory. Decline would mean becoming smaller or less powerful."
+      },
+      "af": {
+        "prompt": "Vroeëre nedersettings soos Schroda het met die kus handel gedryf, maar by Mapungubwe het die koning beheer oor die handel in goud en ivoor gekry. Hierdie nuwe beheer oor handel is 'n voorbeeld van ___.",
+        "options": {
+          "a": "verandering",
+          "b": "kontinuïteit",
+          "c": "agteruitgang"
+        },
+        "hint": "Vergelyk hoe handel voor Mapungubwe en by Mapungubwe gedryf is.",
+        "why": "Verandering: handel met die kus het voortgegaan, maar wie dit beheer het, het anders geword. By Mapungubwe het die koning die handel in goud en ivoor beheer. Agteruitgang sou beteken om kleiner of minder magtig te word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CHANGE_CONTINUITY_MIXED",
+        "c": "TERM_MEANING_MIXED"
+      }
+    },
+    {
       "id": "SSH-G6-T2-01-02-Q1",
       "objective": "SSH-G6-T2-01-02",
       "format": "choose_one",
@@ -1568,7 +1598,7 @@
         "why": "New ideas and inventions led Europeans to explore and to see the world differently."
       },
       "af": {
-        "prompt": "Waarom word die Renaissance 'n keerpunt in die Europese geskiedenis genoem?",
+        "prompt": "Hoekom word die Renaissance 'n keerpunt in die Europese geskiedenis genoem?",
         "options": {
           "a": "Nuwe idees, wetenskap en uitvindings het verander hoe Europeërs die wêreld gesien het",
           "b": "Europa het opgehou handel dryf",
@@ -2136,6 +2166,36 @@
       }
     },
     {
+      "id": "SSH-G6-T2-01-04-Q8",
+      "objective": "SSH-G6-T2-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Gunpowder was first made in China. How did knowledge of it most likely reach Europe hundreds of years later?",
+        "options": {
+          "a": "Along trade routes, through traders and travellers",
+          "b": "On European ships that had already sailed around Africa to China",
+          "c": "Europeans read about it on the internet"
+        },
+        "hint": "Think about how goods and ideas moved between Asia and Europe before European ships sailed to the East.",
+        "why": "Knowledge of gunpowder most likely reached Europe along trade routes through Asia and the Middle East, carried by traders and travellers. This was long before European ships sailed around Africa to the East."
+      },
+      "af": {
+        "prompt": "Kruit is eerste in China gemaak. Hoe het kennis daarvan heel waarskynlik honderde jare later Europa bereik?",
+        "options": {
+          "a": "Langs handelsroetes, deur handelaars en reisigers",
+          "b": "Op Europese skepe wat reeds om Afrika na China geseil het",
+          "c": "Europeërs het op die internet daaroor gelees"
+        },
+        "hint": "Dink daaraan hoe goedere en idees tussen Asië en Europa beweeg het voordat Europese skepe na die Ooste geseil het.",
+        "why": "Kennis van kruit het heel waarskynlik Europa langs handelsroetes deur Asië en die Midde-Ooste bereik, gedra deur handelaars en reisigers. Dit was lank voordat Europese skepe om Afrika na die Ooste geseil het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DATE_ORDER_MIXED",
+        "c": "ANACHRONISM"
+      }
+    },
+    {
       "id": "SSH-G6-T2-01-05-Q1",
       "objective": "SSH-G6-T2-01-05",
       "format": "choose_all",
@@ -2151,7 +2211,7 @@
         "why": "Curiosity, trade and profit drove European exploration."
       },
       "af": {
-        "prompt": "Kies AL die redes waarom Europeërs die wêreld verken het.",
+        "prompt": "Kies AL die redes wat Europeërs gehad het om die wêreld te verken.",
         "options": {
           "a": "nuuskierigheid oor die wêreld",
           "b": "om speserye en goud te vind om te verhandel",
@@ -2178,7 +2238,7 @@
         "why": "Spices flavoured and helped preserve food, and because they came from far away they were very expensive."
       },
       "af": {
-        "prompt": "Waarom was speserye uit die Ooste so waardevol in Europa?",
+        "prompt": "Hoekom was speserye uit die Ooste so waardevol in Europa?",
         "options": {
           "a": "Hulle is gebruik om voedsel te geur en te preserveer, en was moeilik om te kry",
           "b": "Hulle het oral in Europa gegroei",
@@ -2399,7 +2459,7 @@
         "why": "Overland routes were long and controlled by other traders, so a sea route avoided those traders and let one ship carry far more goods more cheaply."
       },
       "af": {
-        "prompt": "Waarom wou Europeërs 'n seeroete na die Ooste hê?",
+        "prompt": "Hoekom wou Europeërs 'n seeroete na die Ooste hê?",
         "options": {
           "a": "Landroetes was lank, gevaarlik en deur ander beheer",
           "b": "Die Ooste het geen goedere gehad nie",
@@ -2602,7 +2662,7 @@
         "why": "The Cape was halfway, so ships stopped for fresh food and water. Sailors got sick without fresh food."
       },
       "af": {
-        "prompt": "Waarom het skepe op die roete na die Ooste by die Kaap gestop?",
+        "prompt": "Hoekom het skepe op die roete na die Ooste by die Kaap gestop?",
         "options": {
           "a": "Om vars water, vleis en groente te kry",
           "b": "Om goud te myn",
@@ -2746,6 +2806,34 @@
       }
     },
     {
+      "id": "SSH-G6-T2-01-07-Q8",
+      "objective": "SSH-G6-T2-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "By the 1600s, trading ships from several European countries sailed around the Cape to the East. Choose ALL the countries whose ships used this route.",
+        "options": {
+          "a": "Portugal",
+          "b": "the Netherlands",
+          "c": "England",
+          "d": "Switzerland"
+        },
+        "hint": "Think about the explorers who came first, and about who set up the refreshment station at the Cape.",
+        "why": "Portuguese ships used the route first, after Dias and Da Gama. By the 1600s, Dutch ships (the VOC) and English ships also sailed around the Cape to trade with the East. Switzerland has no coast and sent no trading ships."
+      },
+      "af": {
+        "prompt": "Teen die 1600's het handelskepe van verskeie Europese lande om die Kaap na die Ooste geseil. Kies AL die lande wie se skepe hierdie roete gebruik het.",
+        "options": {
+          "a": "Portugal",
+          "b": "Nederland",
+          "c": "Engeland",
+          "d": "Switserland"
+        },
+        "hint": "Dink aan die ontdekkingsreisigers wat eerste gekom het, en aan wie die verversingspos aan die Kaap gestig het.",
+        "why": "Portugese skepe het die roete eerste gebruik, ná Dias en Da Gama. Teen die 1600's het Nederlandse skepe (die VOC) en Engelse skepe ook om die Kaap geseil om met die Ooste handel te dryf. Switserland het geen kus nie en het geen handelskepe gestuur nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "SSH-G6-T2-01-08-Q1",
       "objective": "SSH-G6-T2-01-08",
       "format": "choose_one",
@@ -2790,17 +2878,17 @@
           "c": "The sailors were looking for snow"
         },
         "hint": "Who did the water belong to?",
-        "why": "The Khoikhoi saw the water as theirs; the sailors took it without asking. There was a fight and a Khoikhoi man was killed."
+        "why": "The Khoikhoi saw the water as theirs, and the sailors took it without asking. A fight broke out, and the sailors sailed away."
       },
       "af": {
-        "prompt": "Waarom het die ontmoeting by Mosselbaai in konflik geëindig?",
+        "prompt": "Hoekom het die ontmoeting by Mosselbaai in konflik geëindig?",
         "options": {
           "a": "Die seevaarders het water sonder toestemming geneem, en nie een kant het die ander verstaan nie",
           "b": "Die Khoikhoi wou na Europa seil",
           "c": "Die seevaarders het na sneeu gesoek"
         },
         "hint": "Aan wie het die water behoort?",
-        "why": "Die Khoikhoi het die water as hulle s'n beskou; die seevaarders het dit sonder vra geneem. Daar was 'n geveg en 'n Khoikhoi-man is doodgemaak."
+        "why": "Die Khoikhoi het die water as hulle s'n beskou, en die seevaarders het dit sonder vra geneem. Daar het 'n geveg uitgebreek, en die seevaarders het weggeseil."
       },
       "answer": "a",
       "mixUps": {
@@ -3850,7 +3938,7 @@
         "why": "Rules and laws protect people, keep order and make sure everyone is treated fairly."
       },
       "af": {
-        "prompt": "Waarom het ons reëls en wette nodig?",
+        "prompt": "Hoekom het ons reëls en wette nodig?",
         "options": {
           "a": "Om mense veilig te hou en almal regverdig te behandel",
           "b": "Om te keer dat mense enige pret het",
@@ -5224,20 +5312,20 @@
       "objective": "SSH-G6-T4-01-03",
       "format": "best_explanation",
       "en": {
-        "prompt": "How does a vaccine protect you?",
+        "prompt": "How does a vaccine protect a person?",
         "options": {
-          "a": "It teaches your body to fight the disease before you catch it",
-          "b": "It cures a disease you already have",
+          "a": "It teaches the body to fight the disease before the person catches it",
+          "b": "It cures a disease the person already has",
           "c": "It kills all germs in the world"
         },
         "hint": "Vaccines are given to healthy people.",
         "why": "A vaccine trains the body's defences so that it can fight off the disease later."
       },
       "af": {
-        "prompt": "Hoe beskerm 'n entstof jou?",
+        "prompt": "Hoe beskerm 'n entstof 'n mens?",
         "options": {
-          "a": "Dit leer jou liggaam om die siekte te beveg voordat jy dit kry",
-          "b": "Dit genees 'n siekte wat jy reeds het",
+          "a": "Dit leer die liggaam om die siekte te beveg voordat 'n mens dit kry",
+          "b": "Dit genees 'n siekte wat 'n mens reeds het",
           "c": "Dit maak alle kieme in die wêreld dood"
         },
         "hint": "Entstowwe word aan gesonde mense gegee.",
@@ -5392,6 +5480,36 @@
       "answer": ["a", "b", "c", "e"]
     },
     {
+      "id": "SSH-G6-T4-01-03-Q8",
+      "objective": "SSH-G6-T4-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Edward Jenner was a country ___ in England who tested his idea about cowpox in 1796.",
+        "options": {
+          "a": "doctor",
+          "b": "sailor",
+          "c": "farmer"
+        },
+        "hint": "Think about the milkmaids Jenner met through his work.",
+        "why": "Jenner was a doctor in the English countryside. His work with patients, and what he noticed about milkmaids, led to his vaccine against smallpox."
+      },
+      "af": {
+        "prompt": "Edward Jenner was 'n plattelandse ___ in Engeland wat sy idee oor koeipokke in 1796 getoets het.",
+        "options": {
+          "a": "dokter",
+          "b": "matroos",
+          "c": "boer"
+        },
+        "hint": "Dink aan die melkmeisies wat Jenner deur sy werk ontmoet het.",
+        "why": "Jenner was 'n dokter op die Engelse platteland. Sy werk met pasiënte, en wat hy by melkmeisies opgemerk het, het gelei tot sy entstof teen pokke."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PERSON_MIXED",
+        "c": "PERSON_MIXED"
+      }
+    },
+    {
       "id": "SSH-G6-T4-01-04-Q1",
       "objective": "SSH-G6-T4-01-04",
       "format": "choose_one",
@@ -5490,7 +5608,7 @@
       "objective": "SSH-G6-T4-01-04",
       "format": "choose_one",
       "en": {
-        "prompt": "Pasteur also made a vaccine against a deadly disease that people can catch from the bite of an infected dog. Which disease?",
+        "prompt": "Pasteur also made a vaccine against a dangerous disease that people can catch from the bite of an infected dog. Which disease?",
         "options": {
           "a": "rabies",
           "b": "TB",
@@ -5501,7 +5619,7 @@
         "why": "Pasteur made a vaccine against rabies in 1885. Koch found the TB germ, and Jenner made the smallpox vaccine."
       },
       "af": {
-        "prompt": "Pasteur het ook 'n entstof gemaak teen 'n dodelike siekte wat mense kan kry as 'n besmette hond hulle byt. Watter siekte?",
+        "prompt": "Pasteur het ook 'n entstof gemaak teen 'n gevaarlike siekte wat mense kan kry as 'n besmette hond hulle byt. Watter siekte?",
         "options": {
           "a": "hondsdolheid",
           "b": "TB",
@@ -5690,7 +5808,7 @@
         "why": "Once the germ was known, doctors could test for TB and later develop treatments."
       },
       "af": {
-        "prompt": "Waarom was Koch se ontdekking belangrik?",
+        "prompt": "Hoekom was Koch se ontdekking belangrik?",
         "options": {
           "a": "Om die kiem te ken het wetenskaplikes gehelp om maniere te vind om TB te toets en te behandel",
           "b": "Dit het alle siektes beëindig",
@@ -5910,7 +6028,7 @@
         "why": "Without anaesthetics patients felt everything, so surgeons operated as quickly as possible."
       },
       "af": {
-        "prompt": "Voor narkose, waarom moes chirurge baie vinnig werk?",
+        "prompt": "Hoekom moes chirurge voor narkose baie vinnig werk?",
         "options": {
           "a": "Pasiënte was wakker en in groot pyn",
           "b": "Hospitale het vroeg gesluit",
@@ -5930,12 +6048,12 @@
       "objective": "SSH-G6-T4-01-06",
       "format": "true_false",
       "en": {
-        "prompt": "Before doctors understood germs, many patients died of infections after operations.",
+        "prompt": "Before doctors understood germs, many patients became very ill with infections after operations.",
         "hint": "Instruments were not cleaned.",
         "why": "True: dirty hands and instruments caused infections until antiseptics and cleaning were used."
       },
       "af": {
-        "prompt": "Voordat dokters kieme verstaan het, het baie pasiënte ná operasies aan infeksies gesterf.",
+        "prompt": "Voordat dokters kieme verstaan het, het baie pasiënte ná operasies baie siek geword van infeksies.",
         "hint": "Instrumente is nie skoongemaak nie.",
         "why": "Waar: vuil hande en instrumente het infeksies veroorsaak totdat antiseptika en skoonmaak gebruik is."
       },
@@ -6149,12 +6267,12 @@
       "en": {
         "prompt": "The patient, Louis Washkansky, lived for 18 days after the operation.",
         "hint": "The new heart worked, but he caught an infection.",
-        "why": "True: the heart worked, but he died of pneumonia 18 days later. Later patients lived for many years."
+        "why": "True: the new heart worked, but he caught pneumonia. Later patients lived for many years."
       },
       "af": {
         "prompt": "Die pasiënt, Louis Washkansky, het 18 dae ná die operasie geleef.",
         "hint": "Die nuwe hart het gewerk, maar hy het 'n infeksie opgedoen.",
-        "why": "Waar: die hart het gewerk, maar hy is 18 dae later aan longontsteking dood. Latere pasiënte het baie jare geleef."
+        "why": "Waar: die nuwe hart het gewerk, maar hy het longontsteking opgedoen. Latere pasiënte het baie jare geleef."
       },
       "answer": "true"
     },

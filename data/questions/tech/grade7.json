@@ -2786,7 +2786,7 @@
           "c": "triangulation",
           "d": "soaking it in water"
         },
-        "hint": "Three practical activities.",
+        "hint": "Which ones would make a paper strip or a straw frame harder to bend or push out of shape?",
         "why": "Rolling into tubes, folding and triangulation all stiffen materials or frames. Soaking paper in water makes it weaker."
       },
       "af": {
@@ -2797,7 +2797,7 @@
           "c": "triangulering",
           "d": "dit in water week"
         },
-        "hint": "Drie praktiese aktiwiteite.",
+        "hint": "Watter sou 'n papierstrook of 'n strooitjieraam moeiliker maak om te buig of uit vorm te druk?",
         "why": "Om in buise te rol, te vou en triangulering verstyf almal materiale of rame. Om papier in water te week, maak dit swakker."
       },
       "answer": ["a", "b", "c"]
@@ -2837,21 +2837,21 @@
       "objective": "TECH-G7-T2-03-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Adding diagonal struts to make triangles in a frame is called ___.",
+        "prompt": "Adding diagonal struts to a frame so that it keeps its shape is called ___.",
         "options": {
           "a": "triangulation",
           "b": "insulation"
         },
-        "hint": "Tri = three.",
+        "hint": "One word is about keeping heat in; the other is about making a frame stiff.",
         "why": "Triangulation stiffens a frame structure."
       },
       "af": {
-        "prompt": "Om skuins stutte by te voeg om driehoeke in 'n raam te maak, word ___ genoem.",
+        "prompt": "Om skuins stutte by 'n raam te voeg sodat dit sy vorm behou, word ___ genoem.",
         "options": {
           "a": "triangulering",
           "b": "isolasie"
         },
-        "hint": "Tri = drie.",
+        "hint": "Een woord gaan oor hitte binnehou; die ander oor 'n raam styf maak.",
         "why": "Triangulering verstyf 'n raamstruktuur."
       },
       "answer": "a"
@@ -2973,6 +2973,36 @@
       "mixUps": {
         "a": "SQUARES_ARE_RIGID",
         "c": "STIFFNESS_FROM_MORE_MATERIAL"
+      }
+    },
+    {
+      "id": "TECH-G7-T2-03-02-Q8",
+      "objective": "TECH-G7-T2-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Some cell phone towers have legs made of hollow steel pipes. A flat steel strip with the same amount of steel would bend easily. Which stiffening method makes each pipe stiffer than the flat strip?",
+        "options": {
+          "a": "folding",
+          "b": "tubing",
+          "c": "triangulation"
+        },
+        "hint": "Look at the shape of one single leg, not at the whole tower.",
+        "why": "A pipe is a tube. Tubing gives the steel a hollow, round shape that resists bending much better than a flat strip with the same amount of steel. Triangulation stiffens the tower's frame as a whole, not each single pipe."
+      },
+      "af": {
+        "prompt": "Party selfoontorings het bene van hol staalpype. 'n Plat staalstrook met dieselfde hoeveelheid staal sou maklik buig. Watter manier van verstyf maak elke pyp stywer as die plat strook?",
+        "options": {
+          "a": "vou",
+          "b": "buise",
+          "c": "triangulering"
+        },
+        "hint": "Kyk na die vorm van een enkele been, nie na die hele toring nie.",
+        "why": "'n Pyp is 'n buis. Buise gee die staal 'n hol, ronde vorm wat baie beter as 'n plat strook met dieselfde hoeveelheid staal teen buig weerstand bied. Triangulering verstyf die toring se raam as geheel, nie elke enkele pyp nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "MIXES_UP_STIFFENING_METHODS",
+        "c": "MIXES_UP_STIFFENING_METHODS"
       }
     },
     {

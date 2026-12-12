@@ -817,6 +817,36 @@
       }
     },
     {
+      "id": "LS-G1-T1-03-03-Q7",
+      "objective": "LS-G1-T1-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What may go down the toilet?",
+        "options": {
+          "a": "Toilet paper",
+          "b": "A plastic bag",
+          "c": "A toy"
+        },
+        "hint": "Think of what can block the pipes.",
+        "why": "Toilet paper may go down the toilet. Plastic bags and toys block the pipes."
+      },
+      "af": {
+        "prompt": "Wat mag in die toilet gaan?",
+        "options": {
+          "a": "Toiletpapier",
+          "b": "'n Plastieksak",
+          "c": "'n Speelding"
+        },
+        "hint": "Dink aan wat die pype kan verstop.",
+        "why": "Toiletpapier mag in die toilet gaan. Plastieksakke en speelgoed verstop die pype."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TOILET_BLOCK_MIXUP",
+        "c": "TOILET_BLOCK_MIXUP"
+      }
+    },
+    {
       "id": "LS-G1-T1-03-04-Q1",
       "objective": "LS-G1-T1-03-04",
       "format": "choose_all",
@@ -3143,6 +3173,41 @@
       }
     },
     {
+      "id": "LS-G1-T2-02-03-Q8",
+      "objective": "LS-G1-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What comes when we call 10177?",
+        "options": {
+          "a": "ambulance",
+          "b": "police car",
+          "c": "bus"
+        },
+        "hint": "Think of the two numbers on the emergency card.",
+        "why": "10177 calls an ambulance. 10111 calls the police."
+      },
+      "af": {
+        "prompt": "Wat kom as ons 10177 bel?",
+        "options": {
+          "a": "ambulans",
+          "b": "polisiemotor",
+          "c": "bus"
+        },
+        "hint": "Dink aan die twee nommers op die noodkaart.",
+        "why": "10177 bel 'n ambulans. 10111 bel die polisie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "EMERGENCY_NUMBER_MIXUP",
+        "c": "EMERGENCY_NUMBER_MIXUP"
+      },
+      "pictures": {
+        "a": "ambulance",
+        "b": "police car",
+        "c": "bus"
+      }
+    },
+    {
       "id": "LS-G1-T2-03-01-Q1",
       "objective": "LS-G1-T2-03-01",
       "format": "choose_one",
@@ -4915,6 +4980,36 @@
       "mixUps": {
         "a": "TELL_ADULT_MISSED",
         "b": "TELL_ADULT_MISSED"
+      }
+    },
+    {
+      "id": "LS-G1-T3-01-03-Q8",
+      "objective": "LS-G1-T3-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Done with a public phone? We...",
+        "options": {
+          "a": "hang it up gently",
+          "b": "leave it hanging down",
+          "c": "bang it down hard"
+        },
+        "hint": "How will the next person find it?",
+        "why": "We hang the phone up gently, so it still works for the next person."
+      },
+      "af": {
+        "prompt": "Klaar met 'n openbare foon? Ons...",
+        "options": {
+          "a": "hang dit saggies op",
+          "b": "los dit hang",
+          "c": "slaan dit hard neer"
+        },
+        "hint": "Hoe sal die volgende persoon dit kry?",
+        "why": "Ons hang die foon saggies op, sodat dit nog vir die volgende persoon werk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUBLIC_PROPERTY_MIXUP",
+        "c": "PUBLIC_PROPERTY_MIXUP"
       }
     },
     {
@@ -7382,6 +7477,41 @@
       }
     },
     {
+      "id": "LS-G1-T3-04-01-Q8",
+      "objective": "LS-G1-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which animal eats grass?",
+        "options": {
+          "a": "zebra",
+          "b": "lion",
+          "c": "shark"
+        },
+        "hint": "Think of a cow in a field.",
+        "why": "A zebra eats grass. Plants give food to animals too. Lions and sharks eat meat."
+      },
+      "af": {
+        "prompt": "Watter dier eet gras?",
+        "options": {
+          "a": "sebra",
+          "b": "leeu",
+          "c": "haai"
+        },
+        "hint": "Dink aan 'n koei in 'n veld.",
+        "why": "'n Sebra eet gras. Plante gee ook voedsel vir diere. Leeus en haaie eet vleis."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PLANT_USE_MIXUP",
+        "c": "PLANT_USE_MIXUP"
+      },
+      "pictures": {
+        "a": "zebra",
+        "b": "lion",
+        "c": "shark"
+      }
+    },
+    {
       "id": "LS-G1-T3-04-02-Q1",
       "objective": "LS-G1-T3-04-02",
       "format": "match",
@@ -9342,6 +9472,25 @@
       }
     },
     {
+      "id": "LS-G1-T3-05-04-Q8",
+      "objective": "LS-G1-T3-05-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Dried beans keep well in cupboards.",
+        "hint": "Does dried food go off quickly?",
+        "why": "The water has been taken out of dried food, so it keeps a long time in a dry cupboard. It does not need a fridge."
+      },
+      "af": {
+        "prompt": "Droë boontjies bly goed in kaste.",
+        "hint": "Word droë voedsel gou sleg?",
+        "why": "Die water is uit droë voedsel gehaal, so dit hou lank in 'n droë kas. Dit het nie 'n yskas nodig nie."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "STORAGE_MIXUP"
+      }
+    },
+    {
       "id": "LS-G1-T4-01-01-Q1",
       "objective": "LS-G1-T4-01-01",
       "format": "choose_all",
@@ -9518,6 +9667,33 @@
         "why": "'n Tradisionele hut en 'n informele huis is wonings. 'n Skool is waar ons leer."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "LS-G1-T4-01-01-Q8",
+      "objective": "LS-G1-T4-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A home with walls of metal sheets is a ___.",
+        "options": {
+          "a": "shack",
+          "b": "flat"
+        },
+        "hint": "Think of what each kind of home is built from.",
+        "why": "A home with walls of metal sheets is a shack. A shack is a home, just like a flat or a house."
+      },
+      "af": {
+        "prompt": "'n Woning met mure van sinkplate is 'n ___.",
+        "options": {
+          "a": "informele huis",
+          "b": "woonstel"
+        },
+        "hint": "Dink waarvan elke soort huis gebou is.",
+        "why": "'n Huis met mure van sinkplate is 'n informele huis. Dit is 'n woning, net soos 'n woonstel of 'n huis."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HOME_TYPE_MIXUP"
+      }
     },
     {
       "id": "LS-G1-T4-01-02-Q1",
@@ -10320,6 +10496,36 @@
       }
     },
     {
+      "id": "LS-G1-T4-03-02-Q8",
+      "objective": "LS-G1-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Who is wasting water?",
+        "options": {
+          "a": "Lebo flushes the toilet for fun",
+          "b": "Mia turns off the tap",
+          "c": "Sam waters a dry plant"
+        },
+        "hint": "Which water does nobody need?",
+        "why": "Lebo wastes water: each flush sends clean water away that nobody needs. Mia saves water, and Sam uses water for a plant."
+      },
+      "af": {
+        "prompt": "Wie mors water?",
+        "options": {
+          "a": "Lebo trek die toilet vir die pret",
+          "b": "Mia draai die kraan toe",
+          "c": "Sam gee 'n droë plant water"
+        },
+        "hint": "Watter water het niemand nodig nie?",
+        "why": "Lebo mors water: elke keer as hy die toilet trek, loop skoon water weg wat niemand nodig het nie. Mia spaar water, en Sam gebruik water vir 'n plant."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WATER_WASTE_MISSED",
+        "c": "WATER_WASTE_MISSED"
+      }
+    },
+    {
       "id": "LS-G1-T4-03-03-Q1",
       "objective": "LS-G1-T4-03-03",
       "format": "choose_one",
@@ -10485,6 +10691,36 @@
       "answer": "true",
       "mixUps": {
         "false": "WATER_SAVING_MIXUP"
+      }
+    },
+    {
+      "id": "LS-G1-T4-03-03-Q8",
+      "objective": "LS-G1-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Dusty stoep. Which saves water?",
+        "options": {
+          "a": "Sweep it with a broom",
+          "b": "Spray it with a hose",
+          "c": "Pour buckets of water on it"
+        },
+        "hint": "Which way uses the least water?",
+        "why": "Sweeping uses no water at all. Spraying or pouring water on the stoep uses a lot."
+      },
+      "af": {
+        "prompt": "Stowwerige stoep. Wat spaar water?",
+        "options": {
+          "a": "Vee dit met 'n besem",
+          "b": "Spuit dit met 'n tuinslang",
+          "c": "Gooi emmers water daarop"
+        },
+        "hint": "Watter manier gebruik die minste water?",
+        "why": "Om te vee, gebruik glad nie water nie. Om water op die stoep te spuit of te gooi, gebruik baie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WATER_SAVING_MIXUP",
+        "c": "WATER_SAVING_MIXUP"
       }
     },
     {
@@ -10852,6 +11088,32 @@
       "mixUps": {
         "true": "WATER_STORAGE_MIXUP"
       }
+    },
+    {
+      "id": "LS-G1-T4-03-05-Q8",
+      "objective": "LS-G1-T4-03-05",
+      "format": "order",
+      "en": {
+        "prompt": "Storing water: put steps in order.",
+        "options": {
+          "a": "Fill it with clean water",
+          "b": "Wash the container",
+          "c": "Close the lid"
+        },
+        "hint": "What must be clean before the water goes in?",
+        "why": "First wash the container, then fill it with clean water, then close the lid to keep dirt out."
+      },
+      "af": {
+        "prompt": "Water bêre: sit stappe in volgorde.",
+        "options": {
+          "a": "Maak dit vol skoon water",
+          "b": "Was die houer",
+          "c": "Maak die deksel toe"
+        },
+        "hint": "Wat moet skoon wees voordat die water ingaan?",
+        "why": "Was eers die houer, maak dit dan vol skoon water, en maak dan die deksel toe om vuilheid uit te hou."
+      },
+      "answer": ["b", "a", "c"]
     },
     {
       "id": "LS-G1-T4-04-01-Q1",
@@ -11467,6 +11729,36 @@
       }
     },
     {
+      "id": "LS-G1-T4-04-03-Q8",
+      "objective": "LS-G1-T4-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "No moon tonight. Why?",
+        "options": {
+          "a": "It is there, but we cannot see it",
+          "b": "It has gone away for good",
+          "c": "It broke into stars"
+        },
+        "hint": "Think of the thin moon getting thinner.",
+        "why": "Some nights we cannot see the moon at all. It is still there, but its lit part faces away from us."
+      },
+      "af": {
+        "prompt": "Geen maan vanaand nie. Hoekom?",
+        "options": {
+          "a": "Dit is daar, maar ons kan dit nie sien nie",
+          "b": "Dit is vir altyd weg",
+          "c": "Dit het in sterre opgebreek"
+        },
+        "hint": "Dink aan die dun maan wat nog dunner word.",
+        "why": "Party aande kan ons die maan glad nie sien nie. Dit is steeds daar, maar sy verligte deel wys weg van ons af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_SHAPE_MIXUP",
+        "c": "MOON_SHAPE_MIXUP"
+      }
+    },
+    {
       "id": "LS-G1-T4-04-04-Q1",
       "objective": "LS-G1-T4-04-04",
       "format": "true_false",
@@ -11647,6 +11939,36 @@
         "why": "Sterre en die son brand albei en gee lig. Hulle is baie warm, nie koud nie."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "LS-G1-T4-04-04-Q8",
+      "objective": "LS-G1-T4-04-04",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is the sun a star?",
+        "options": {
+          "a": "It burns and gives light",
+          "b": "It is up in the sky",
+          "c": "It comes out at night"
+        },
+        "hint": "Think of what all stars have in common.",
+        "why": "The sun is a star because it burns and gives light, like all stars. Clouds and birds are in the sky too, but they are not stars."
+      },
+      "af": {
+        "prompt": "Hoekom is die son 'n ster?",
+        "options": {
+          "a": "Dit brand en gee lig",
+          "b": "Dit is bo in die lug",
+          "c": "Dit kom snags uit"
+        },
+        "hint": "Dink aan wat alle sterre gemeen het.",
+        "why": "Die son is 'n ster, want dit brand en gee lig, soos alle sterre. Wolke en voëls is ook in die lug, maar hulle is nie sterre nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "STAR_MEANING_MIXUP",
+        "c": "STAR_MEANING_MIXUP"
+      }
     }
   ],
   "classroomOnly": [
@@ -12567,6 +12889,14 @@
     "WILD_AS_PET": {
       "en": "Chose a wild or farm animal as a pet, or mixed up where wild animals live.",
       "af": "Het 'n wilde dier of 'n plaasdier as troeteldier gekies, of het deurmekaar geraak oor waar wilde diere woon."
+    },
+    "TOILET_BLOCK_MIXUP": {
+      "en": "Thinks things like plastic bags or toys may go down the toilet; they block the pipes.",
+      "af": "Dink dinge soos plastieksakke of speelgoed mag in die toilet gaan; hulle verstop die pype."
+    },
+    "STAR_MEANING_MIXUP": {
+      "en": "Thinks something is a star because it is in the sky or comes out at night, not because it burns and gives light like the sun.",
+      "af": "Dink iets is 'n ster omdat dit in die lug is of snags uitkom, en nie omdat dit brand en lig gee soos die son nie."
     }
   }
 }

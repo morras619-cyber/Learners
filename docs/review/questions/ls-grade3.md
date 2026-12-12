@@ -4,7 +4,7 @@ Made from `data/questions/ls/grade3.json` by `npm run review:questions`. Do not 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-358 questions on 45 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+360 questions on 45 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 39d draft: Life Skills Grade 3 from the CAPS (2011), Beginning Knowledge and Personal and Social Wellbeing, written for this app, not teacher-reviewed. Pictures from the phone's own emoji, instructions of at most six words, at most four choices. Questions never ask about the child's own life, feelings, family or body; they use general facts or made-up children. Keeping my body safe (abuse) and not touching other people's blood are classroom only, waiting for the founder's decision on sensitive topics (open question 77). The child's own timeline, objects, family stories and photos, drawing an insect, Creative Arts and Physical Education are classroom only.
 
@@ -3792,6 +3792,22 @@ The gap is shown as `___`.
 | Hint                  | Think about a photo of Earth from space.                                                 | Dink aan 'n foto van die aarde uit die ruimte.                                |
 | Why (after answering) | From space the sea looks blue, the clouds look white and the land looks green and brown. | Van die ruimte af lyk die see blou, die wolke wit en die land groen en bruin. |
 
+### LS-G3-T3-04-01-Q8: Choose one
+
+|                                 | English                                                                                                                                    | Afrikaans                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | In space photos, what keeps changing?                                                                                                      | Wat verander gedurig op ruimtefoto's?                                                                                                        |
+| Option a ✔                      | The clouds                                                                                                                                 | Die wolke                                                                                                                                    |
+| Option b                        | The shape of the land                                                                                                                      | Die vorm van die land                                                                                                                        |
+| Option c                        | Where the sea is                                                                                                                           | Waar die see is                                                                                                                              |
+| Option d                        | The size of Earth                                                                                                                          | Die grootte van die aarde                                                                                                                    |
+| Answer                          | The clouds                                                                                                                                 | Die wolke                                                                                                                                    |
+| Hint                            | Compare a photo of Earth from today with one from next week.                                                                               | Vergelyk 'n foto van die aarde van vandag met een van volgende week.                                                                         |
+| Why (after answering)           | Clouds move and change all the time, so every space photo shows them in new places. The land, the sea and the size of Earth stay the same. | Wolke beweeg en verander heeltyd, so elke ruimtefoto wys hulle op nuwe plekke. Die land, die see en die grootte van die aarde bly dieselfde. |
+| Mix-up if b: EARTH_CHANGE_MIXED | Thinks the land, the sea or the size of Earth change from day to day in space photos; it is the clouds that move.                          | Dink die land, die see of die grootte van die aarde verander van dag tot dag op ruimtefoto's; dit is die wolke wat beweeg.                   |
+| Mix-up if c: EARTH_CHANGE_MIXED | Thinks the land, the sea or the size of Earth change from day to day in space photos; it is the clouds that move.                          | Dink die land, die see of die grootte van die aarde verander van dag tot dag op ruimtefoto's; dit is die wolke wat beweeg.                   |
+| Mix-up if d: EARTH_CHANGE_MIXED | Thinks the land, the sea or the size of Earth change from day to day in space photos; it is the clouds that move.                          | Dink die land, die see of die grootte van die aarde verander van dag tot dag op ruimtefoto's; dit is die wolke wat beweeg.                   |
+
 ## LS-G3-T3-04-02
 
 ### LS-G3-T3-04-02-Q1: Choose one
@@ -3883,6 +3899,20 @@ The gap is shown as `___`.
 | Mix-up if a: PLANET_IS_STAR | Mixed up planets with stars.                                                                      | Het planete met sterre verwar.                                                                   |
 | Mix-up if c: SKY_IDEA_MIXED | Has a made-up idea of what stars or planets are.                                                  | Het 'n opgemaakte idee van wat sterre of planete is.                                             |
 | Mix-up if d: PLANET_IS_STAR | Mixed up planets with stars.                                                                      | Het planete met sterre verwar.                                                                   |
+
+### LS-G3-T3-04-02-Q8: Choose one
+
+|                             | English                                                                                                                     | Afrikaans                                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question                    | Why does the planet Venus shine?                                                                                            | Hoekom skyn die planeet Venus?                                                                                         |
+| Option a ✔                  | Sunlight falls on it                                                                                                        | Sonlig val daarop                                                                                                      |
+| Option b                    | It burns and makes its own light                                                                                            | Dit brand en maak sy eie lig                                                                                           |
+| Option c                    | It is a hole in the sky                                                                                                     | Dit is 'n gat in die lug                                                                                               |
+| Answer                      | Sunlight falls on it                                                                                                        | Sonlig val daarop                                                                                                      |
+| Hint                        | Think about why the moon shines at night.                                                                                   | Dink daaraan hoekom die maan snags skyn.                                                                               |
+| Why (after answering)       | Venus is a planet, so it does not make its own light. It shines because sunlight falls on it, just like the moon and Earth. | Venus is 'n planeet, so dit maak nie sy eie lig nie. Dit skyn omdat sonlig daarop val, net soos die maan en die aarde. |
+| Mix-up if b: PLANET_IS_STAR | Mixed up planets with stars.                                                                                                | Het planete met sterre verwar.                                                                                         |
+| Mix-up if c: SKY_IDEA_MIXED | Has a made-up idea of what stars or planets are.                                                                            | Het 'n opgemaakte idee van wat sterre of planete is.                                                                   |
 
 ## LS-G3-T3-04-03
 

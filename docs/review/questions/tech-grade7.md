@@ -4,7 +4,7 @@ Made from `data/questions/tech/grade7.json` by `npm run review:questions`. Do no
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-254 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+255 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Grade 7 Technology, Terms 1-4: 3 questions per objective (Stage 26e). Written by Claude from the objectives' own words. Draft, not teacher-reviewed.
 
@@ -1195,7 +1195,7 @@ The gap is shown as `___`.
 | Option c ✔            | triangulation                                                                                                          | triangulering                                                                                                              |
 | Option d              | soaking it in water                                                                                                    | dit in water week                                                                                                          |
 | Answer                | rolling into tubes, folding, triangulation                                                                             | in buise rol, vou, triangulering                                                                                           |
-| Hint                  | Three practical activities.                                                                                            | Drie praktiese aktiwiteite.                                                                                                |
+| Hint                  | Which ones would make a paper strip or a straw frame harder to bend or push out of shape?                              | Watter sou 'n papierstrook of 'n strooitjieraam moeiliker maak om te buig of uit vorm te druk?                             |
 | Why (after answering) | Rolling into tubes, folding and triangulation all stiffen materials or frames. Soaking paper in water makes it weaker. | Om in buise te rol, te vou en triangulering verstyf almal materiale of rame. Om papier in water te week, maak dit swakker. |
 
 ### TECH-G7-T2-03-02-Q2: Best explanation
@@ -1214,14 +1214,14 @@ The gap is shown as `___`.
 
 ### TECH-G7-T2-03-02-Q3: Word bank
 
-|                       | English                                                            | Afrikaans                                                                     |
-| --------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| Question              | Adding diagonal struts to make triangles in a frame is called ___. | Om skuins stutte by te voeg om driehoeke in 'n raam te maak, word ___ genoem. |
-| Option a ✔            | triangulation                                                      | triangulering                                                                 |
-| Option b              | insulation                                                         | isolasie                                                                      |
-| Answer                | triangulation                                                      | triangulering                                                                 |
-| Hint                  | Tri = three.                                                       | Tri = drie.                                                                   |
-| Why (after answering) | Triangulation stiffens a frame structure.                          | Triangulering verstyf 'n raamstruktuur.                                       |
+|                       | English                                                                     | Afrikaans                                                                     |
+| --------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Question              | Adding diagonal struts to a frame so that it keeps its shape is called ___. | Om skuins stutte by 'n raam te voeg sodat dit sy vorm behou, word ___ genoem. |
+| Option a ✔            | triangulation                                                               | triangulering                                                                 |
+| Option b              | insulation                                                                  | isolasie                                                                      |
+| Answer                | triangulation                                                               | triangulering                                                                 |
+| Hint                  | One word is about keeping heat in; the other is about making a frame stiff. | Een woord gaan oor hitte binnehou; die ander oor 'n raam styf maak.           |
+| Why (after answering) | Triangulation stiffens a frame structure.                                   | Triangulering verstyf 'n raamstruktuur.                                       |
 
 The gap is shown as `___`.
 
@@ -1277,6 +1277,20 @@ The gap is shown as `___`.
 | Why (after answering)                     | Adding one diagonal straw turns the square into two triangles, and triangles keep their shape.                     | Om een skuins strooitjie by te voeg, verander die vierkant in twee driehoeke, en driehoeke behou hul vorm.               |
 | Mix-up if a: SQUARES_ARE_RIGID            | Thinks a square frame is as stiff as a triangle; squares can be pushed out of shape.                               | Dink 'n vierkantige raam is so styf soos 'n driehoek; vierkante kan uit vorm gedruk word.                                |
 | Mix-up if c: STIFFNESS_FROM_MORE_MATERIAL | Thinks only more or heavier material makes a structure stiff; changing the shape (tube, fold, triangle) also does. | Dink net meer of swaarder materiaal maak 'n struktuur styf; om die vorm te verander (buis, vou, driehoek) doen dit ook.  |
+
+### TECH-G7-T2-03-02-Q8: Choose one
+
+|                                          | English                                                                                                                                                                                                                     | Afrikaans                                                                                                                                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                                 | Some cell phone towers have legs made of hollow steel pipes. A flat steel strip with the same amount of steel would bend easily. Which stiffening method makes each pipe stiffer than the flat strip?                       | Party selfoontorings het bene van hol staalpype. 'n Plat staalstrook met dieselfde hoeveelheid staal sou maklik buig. Watter manier van verstyf maak elke pyp stywer as die plat strook?                                          |
+| Option a                                 | folding                                                                                                                                                                                                                     | vou                                                                                                                                                                                                                               |
+| Option b ✔                               | tubing                                                                                                                                                                                                                      | buise                                                                                                                                                                                                                             |
+| Option c                                 | triangulation                                                                                                                                                                                                               | triangulering                                                                                                                                                                                                                     |
+| Answer                                   | tubing                                                                                                                                                                                                                      | buise                                                                                                                                                                                                                             |
+| Hint                                     | Look at the shape of one single leg, not at the whole tower.                                                                                                                                                                | Kyk na die vorm van een enkele been, nie na die hele toring nie.                                                                                                                                                                  |
+| Why (after answering)                    | A pipe is a tube. Tubing gives the steel a hollow, round shape that resists bending much better than a flat strip with the same amount of steel. Triangulation stiffens the tower's frame as a whole, not each single pipe. | 'n Pyp is 'n buis. Buise gee die staal 'n hol, ronde vorm wat baie beter as 'n plat strook met dieselfde hoeveelheid staal teen buig weerstand bied. Triangulering verstyf die toring se raam as geheel, nie elke enkele pyp nie. |
+| Mix-up if a: MIXES_UP_STIFFENING_METHODS | Mixes up the ways of stiffening: tubing (rolling), folding and triangulation (adding diagonals).                                                                                                                            | Verwar die maniere van verstyf: buise (rol), vou en triangulering (skuinsstukke byvoeg).                                                                                                                                          |
+| Mix-up if c: MIXES_UP_STIFFENING_METHODS | Mixes up the ways of stiffening: tubing (rolling), folding and triangulation (adding diagonals).                                                                                                                            | Verwar die maniere van verstyf: buise (rol), vou en triangulering (skuinsstukke byvoeg).                                                                                                                                          |
 
 ## TECH-G7-T2-04-01
 

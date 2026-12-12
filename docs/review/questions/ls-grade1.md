@@ -4,7 +4,7 @@ Made from `data/questions/ls/grade1.json` by `npm run review:questions`. Do not 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-437 questions on 56 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+448 questions on 56 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 39b draft: Life Skills Grade 1 from the CAPS (2011), Beginning Knowledge and Personal and Social Wellbeing, written for this app, not teacher-reviewed. For children who are only starting to read: pictures from the phone's own emoji, instructions of at most six words, at most three choices. Questions never ask about the child's own details, school, family or body; they use general facts or made-up children. Sensitive topics (keeping the body safe from people, strangers, blood) are classroom only, waiting for the founder's decision (open question 77). Picture maps, Creative Arts and Physical Education are classroom only.
 
@@ -391,6 +391,20 @@ The gap is shown as `___`.
 | Why (after answering)               | Flushing keeps the toilet clean for the next person. We clean our hands at the basin.          | Om die toilet te trek, hou dit skoon vir die volgende persoon. Ons was ons hande by die wasbak.                     |
 | Mix-up if b: HYGIENE_STEP_MIXUP     | Mixed up what each cleaning step does (for example thinking flushing cleans our hands).        | Het deurmekaar geraak oor wat elke skoonmaakstap doen (byvoorbeeld gedink dat die toilet trek ons hande skoonmaak). |
 | Mix-up if c: RULE_ONLY_WHEN_WATCHED | Thinks a good habit is only done because a grown-up is watching, not for the reason behind it. | Dink 'n goeie gewoonte word net gedoen omdat 'n grootmens kyk, nie vir die rede daaragter nie.                      |
+
+### LS-G1-T1-03-03-Q7: Choose one
+
+|                                 | English                                                                               | Afrikaans                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                        | What may go down the toilet?                                                          | Wat mag in die toilet gaan?                                                                |
+| Option a ✔                      | Toilet paper                                                                          | Toiletpapier                                                                               |
+| Option b                        | A plastic bag                                                                         | 'n Plastieksak                                                                             |
+| Option c                        | A toy                                                                                 | 'n Speelding                                                                               |
+| Answer                          | Toilet paper                                                                          | Toiletpapier                                                                               |
+| Hint                            | Think of what can block the pipes.                                                    | Dink aan wat die pype kan verstop.                                                         |
+| Why (after answering)           | Toilet paper may go down the toilet. Plastic bags and toys block the pipes.           | Toiletpapier mag in die toilet gaan. Plastieksakke en speelgoed verstop die pype.          |
+| Mix-up if b: TOILET_BLOCK_MIXUP | Thinks things like plastic bags or toys may go down the toilet; they block the pipes. | Dink dinge soos plastieksakke of speelgoed mag in die toilet gaan; hulle verstop die pype. |
+| Mix-up if c: TOILET_BLOCK_MIXUP | Thinks things like plastic bags or toys may go down the toilet; they block the pipes. | Dink dinge soos plastieksakke of speelgoed mag in die toilet gaan; hulle verstop die pype. |
 
 ## LS-G1-T1-03-04
 
@@ -1487,6 +1501,20 @@ The gap is shown as `___`.
 | Why (after answering)              | In an emergency we tell a grown-up we trust. They can call for help.            | In nood sê ons vir 'n grootmens wat ons vertrou. Hulle kan hulp ontbied.                              |
 | Mix-up if false: TELL_ADULT_MISSED | Did not think of telling a trusted grown-up when something is unsafe or broken. | Het nie daaraan gedink om vir 'n grootmens wat ons vertrou te sê as iets onveilig of stukkend is nie. |
 
+### LS-G1-T2-02-03-Q8: Choose one
+
+|                                     | English                                                                               | Afrikaans                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question                            | What comes when we call 10177?                                                        | Wat kom as ons 10177 bel?                                                                            |
+| Option a ✔                          | 🚑 ambulance                                                                          | 🚑 ambulans                                                                                          |
+| Option b                            | 🚓 police car                                                                         | 🚓 polisiemotor                                                                                      |
+| Option c                            | 🚌 bus                                                                                | 🚌 bus                                                                                               |
+| Answer                              | ambulance                                                                             | ambulans                                                                                             |
+| Hint                                | Think of the two numbers on the emergency card.                                       | Dink aan die twee nommers op die noodkaart.                                                          |
+| Why (after answering)               | 10177 calls an ambulance. 10111 calls the police.                                     | 10177 bel 'n ambulans. 10111 bel die polisie.                                                        |
+| Mix-up if b: EMERGENCY_NUMBER_MIXUP | Mixed up which emergency number reaches which helper (10111 police, 10177 ambulance). | Het deurmekaar geraak oor watter noodnommer by watter helper uitkom (10111 polisie, 10177 ambulans). |
+| Mix-up if c: EMERGENCY_NUMBER_MIXUP | Mixed up which emergency number reaches which helper (10111 police, 10177 ambulance). | Het deurmekaar geraak oor watter noodnommer by watter helper uitkom (10111 polisie, 10177 ambulans). |
+
 ## LS-G1-T2-03-01
 
 ### LS-G1-T2-03-01-Q1: Choose one
@@ -2301,6 +2329,20 @@ The gap is shown as `___`.
 | Why (after answering)          | We tell a grown-up, so the toilet can be fixed for everyone.                    | Ons sê vir 'n grootmens, sodat die toilet vir almal reggemaak kan word.                               |
 | Mix-up if a: TELL_ADULT_MISSED | Did not think of telling a trusted grown-up when something is unsafe or broken. | Het nie daaraan gedink om vir 'n grootmens wat ons vertrou te sê as iets onveilig of stukkend is nie. |
 | Mix-up if b: TELL_ADULT_MISSED | Did not think of telling a trusted grown-up when something is unsafe or broken. | Het nie daaraan gedink om vir 'n grootmens wat ons vertrou te sê as iets onveilig of stukkend is nie. |
+
+### LS-G1-T3-01-03-Q8: Choose one
+
+|                                    | English                                                                                          | Afrikaans                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Question                           | Done with a public phone? We...                                                                  | Klaar met 'n openbare foon? Ons...                                                             |
+| Option a ✔                         | hang it up gently                                                                                | hang dit saggies op                                                                            |
+| Option b                           | leave it hanging down                                                                            | los dit hang                                                                                   |
+| Option c                           | bang it down hard                                                                                | slaan dit hard neer                                                                            |
+| Answer                             | hang it up gently                                                                                | hang dit saggies op                                                                            |
+| Hint                               | How will the next person find it?                                                                | Hoe sal die volgende persoon dit kry?                                                          |
+| Why (after answering)              | We hang the phone up gently, so it still works for the next person.                              | Ons hang die foon saggies op, sodat dit nog vir die volgende persoon werk.                     |
+| Mix-up if b: PUBLIC_PROPERTY_MIXUP | Thinks public things (buses, toilets, phones, parks) do not need to be looked after by everyone. | Dink openbare goed (busse, toilette, telefone, parke) hoef nie deur almal opgepas te word nie. |
+| Mix-up if c: PUBLIC_PROPERTY_MIXUP | Thinks public things (buses, toilets, phones, parks) do not need to be looked after by everyone. | Dink openbare goed (busse, toilette, telefone, parke) hoef nie deur almal opgepas te word nie. |
 
 ## LS-G1-T3-01-04
 
@@ -3481,6 +3523,20 @@ The gap is shown as `___`.
 | Hint                  | Think about what each word means.                                                    | Dink aan wat elke woord beteken.                                                                  |
 | Why (after answering) | Shade is resting under a tree, food is eating mealies, and shelter is a bird's nest. | Skaduwee is om onder 'n boom te rus, voedsel is om mielies te eet, en skuiling is 'n voël se nes. |
 
+### LS-G1-T3-04-01-Q8: Choose one
+
+|                              | English                                                                         | Afrikaans                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Question                     | Which animal eats grass?                                                        | Watter dier eet gras?                                                                         |
+| Option a ✔                   | 🦓 zebra                                                                        | 🦓 sebra                                                                                      |
+| Option b                     | 🦁 lion                                                                         | 🦁 leeu                                                                                       |
+| Option c                     | 🦈 shark                                                                        | 🦈 haai                                                                                       |
+| Answer                       | zebra                                                                           | sebra                                                                                         |
+| Hint                         | Think of a cow in a field.                                                      | Dink aan 'n koei in 'n veld.                                                                  |
+| Why (after answering)        | A zebra eats grass. Plants give food to animals too. Lions and sharks eat meat. | 'n Sebra eet gras. Plante gee ook voedsel vir diere. Leeus en haaie eet vleis.                |
+| Mix-up if b: PLANT_USE_MIXUP | Did not link plants with what they give us and animals (food, shade, shelter).  | Het nie plante gekoppel aan wat hulle vir ons en diere gee nie (voedsel, skaduwee, skuiling). |
+| Mix-up if c: PLANT_USE_MIXUP | Did not link plants with what they give us and animals (food, shade, shelter).  | Het nie plante gekoppel aan wat hulle vir ons en diere gee nie (voedsel, skaduwee, skuiling). |
+
 ## LS-G1-T3-04-02
 
 ### LS-G1-T3-04-02-Q1: Match
@@ -4381,6 +4437,16 @@ The gap is shown as `___`.
 | Why (after answering)         | Fresh meat goes off in the heat. We keep it cold in a fridge.                  | Vars vleis word in die hitte sleg. Ons hou dit koud in 'n yskas.                                           |
 | Mix-up if true: STORAGE_MIXUP | Mixed up how food is stored (fresh, tinned, dried, frozen) or why we store it. | Het deurmekaar geraak oor hoe voedsel gebêre word (vars, geblik, gedroog, gevries) of hoekom ons dit bêre. |
 
+### LS-G1-T3-05-04-Q8: True or false
+
+|                                | English                                                                                                           | Afrikaans                                                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                       | Dried beans keep well in cupboards.                                                                               | Droë boontjies bly goed in kaste.                                                                          |
+| Answer                         | True                                                                                                              | Waar                                                                                                       |
+| Hint                           | Does dried food go off quickly?                                                                                   | Word droë voedsel gou sleg?                                                                                |
+| Why (after answering)          | The water has been taken out of dried food, so it keeps a long time in a dry cupboard. It does not need a fridge. | Die water is uit droë voedsel gehaal, so dit hou lank in 'n droë kas. Dit het nie 'n yskas nodig nie.      |
+| Mix-up if false: STORAGE_MIXUP | Mixed up how food is stored (fresh, tinned, dried, frozen) or why we store it.                                    | Het deurmekaar geraak oor hoe voedsel gebêre word (vars, geblik, gedroog, gevries) of hoekom ons dit bêre. |
+
 ## LS-G1-T4-01-01
 
 ### LS-G1-T4-01-01-Q1: Choose all that apply
@@ -4465,6 +4531,20 @@ The gap is shown as `___`.
 | Answer                | A traditional hut, A shack                                           | 'n Tradisionele hut, 'n Informele huis                                          |
 | Hint                  | Where do people sleep and live?                                      | Waar slaap en woon mense?                                                       |
 | Why (after answering) | A traditional hut and a shack are homes. A school is where we learn. | 'n Tradisionele hut en 'n informele huis is wonings. 'n Skool is waar ons leer. |
+
+### LS-G1-T4-01-01-Q8: Word bank
+
+|                              | English                                                                                       | Afrikaans                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Question                     | A home with walls of metal sheets is a ___.                                                   | 'n Woning met mure van sinkplate is 'n ___.                                                             |
+| Option a ✔                   | shack                                                                                         | informele huis                                                                                          |
+| Option b                     | flat                                                                                          | woonstel                                                                                                |
+| Answer                       | shack                                                                                         | informele huis                                                                                          |
+| Hint                         | Think of what each kind of home is built from.                                                | Dink waarvan elke soort huis gebou is.                                                                  |
+| Why (after answering)        | A home with walls of metal sheets is a shack. A shack is a home, just like a flat or a house. | 'n Huis met mure van sinkplate is 'n informele huis. Dit is 'n woning, net soos 'n woonstel of 'n huis. |
+| Mix-up if b: HOME_TYPE_MIXUP | Mixed up kinds of homes, or did not see that every kind of home is a home.                    | Het soorte wonings deurmekaar, of het nie gesien dat elke soort woning 'n huis is nie.                  |
+
+The gap is shown as `___`.
 
 ## LS-G1-T4-01-02
 
@@ -4846,6 +4926,20 @@ The gap is shown as `___`.
 | Why (after answering)               | Water that spills over the top is wasted. | Water wat oor die rand loop, word gemors.     |
 | Mix-up if false: WATER_WASTE_MISSED | Did not see that an action wastes water.  | Het nie gesien dat 'n optrede water mors nie. |
 
+### LS-G1-T4-03-02-Q8: Choose one
+
+|                                 | English                                                                                                                  | Afrikaans                                                                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | Who is wasting water?                                                                                                    | Wie mors water?                                                                                                                                       |
+| Option a ✔                      | Lebo flushes the toilet for fun                                                                                          | Lebo trek die toilet vir die pret                                                                                                                     |
+| Option b                        | Mia turns off the tap                                                                                                    | Mia draai die kraan toe                                                                                                                               |
+| Option c                        | Sam waters a dry plant                                                                                                   | Sam gee 'n droë plant water                                                                                                                           |
+| Answer                          | Lebo flushes the toilet for fun                                                                                          | Lebo trek die toilet vir die pret                                                                                                                     |
+| Hint                            | Which water does nobody need?                                                                                            | Watter water het niemand nodig nie?                                                                                                                   |
+| Why (after answering)           | Lebo wastes water: each flush sends clean water away that nobody needs. Mia saves water, and Sam uses water for a plant. | Lebo mors water: elke keer as hy die toilet trek, loop skoon water weg wat niemand nodig het nie. Mia spaar water, en Sam gebruik water vir 'n plant. |
+| Mix-up if b: WATER_WASTE_MISSED | Did not see that an action wastes water.                                                                                 | Het nie gesien dat 'n optrede water mors nie.                                                                                                         |
+| Mix-up if c: WATER_WASTE_MISSED | Did not see that an action wastes water.                                                                                 | Het nie gesien dat 'n optrede water mors nie.                                                                                                         |
+
 ## LS-G1-T4-03-03
 
 ### LS-G1-T4-03-03-Q1: Choose one
@@ -4931,6 +5025,20 @@ The gap is shown as `___`.
 | Hint                                | Think of a tank by the house.                                             | Dink aan 'n tenk langs die huis.                                                           |
 | Why (after answering)               | We can catch rainwater and use it for plants. Then we use less tap water. | Ons kan reënwater opvang en vir plante gebruik. Dan gebruik ons minder kraanwater.         |
 | Mix-up if false: WATER_SAVING_MIXUP | Did not know a way to save water (catching rainwater, using water twice). | Het nie 'n manier geken om water te spaar nie (reënwater opvang, water twee keer gebruik). |
+
+### LS-G1-T4-03-03-Q8: Choose one
+
+|                                 | English                                                                           | Afrikaans                                                                                       |
+| ------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Question                        | Dusty stoep. Which saves water?                                                   | Stowwerige stoep. Wat spaar water?                                                              |
+| Option a ✔                      | Sweep it with a broom                                                             | Vee dit met 'n besem                                                                            |
+| Option b                        | Spray it with a hose                                                              | Spuit dit met 'n tuinslang                                                                      |
+| Option c                        | Pour buckets of water on it                                                       | Gooi emmers water daarop                                                                        |
+| Answer                          | Sweep it with a broom                                                             | Vee dit met 'n besem                                                                            |
+| Hint                            | Which way uses the least water?                                                   | Watter manier gebruik die minste water?                                                         |
+| Why (after answering)           | Sweeping uses no water at all. Spraying or pouring water on the stoep uses a lot. | Om te vee, gebruik glad nie water nie. Om water op die stoep te spuit of te gooi, gebruik baie. |
+| Mix-up if b: WATER_SAVING_MIXUP | Did not know a way to save water (catching rainwater, using water twice).         | Het nie 'n manier geken om water te spaar nie (reënwater opvang, water twee keer gebruik).      |
+| Mix-up if c: WATER_SAVING_MIXUP | Did not know a way to save water (catching rainwater, using water twice).         | Het nie 'n manier geken om water te spaar nie (reënwater opvang, water twee keer gebruik).      |
 
 ## LS-G1-T4-03-04
 
@@ -5112,6 +5220,18 @@ The gap is shown as `___`.
 | Hint                                | What might be left inside?                                                              | Wat kan nog binne-in wees?                                                         |
 | Why (after answering)               | Old paint tins can have paint or poison left inside. We use clean containers for water. | Ou verfblikke kan nog verf of gif binne-in hê. Ons gebruik skoon houers vir water. |
 | Mix-up if true: WATER_STORAGE_MIXUP | Chose an unclean way to store or scoop drinking water.                                  | Het 'n onhigiëniese manier gekies om drinkwater te bêre of uit te skep.            |
+
+### LS-G1-T4-03-05-Q8: Put in order
+
+|                       | English                                                                                       | Afrikaans                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question              | Storing water: put steps in order.                                                            | Water bêre: sit stappe in volgorde.                                                                  |
+| Option a (place 2)    | Fill it with clean water                                                                      | Maak dit vol skoon water                                                                             |
+| Option b (place 1)    | Wash the container                                                                            | Was die houer                                                                                        |
+| Option c (place 3)    | Close the lid                                                                                 | Maak die deksel toe                                                                                  |
+| Answer                | Wash the container → Fill it with clean water → Close the lid                                 | Was die houer → Maak dit vol skoon water → Maak die deksel toe                                       |
+| Hint                  | What must be clean before the water goes in?                                                  | Wat moet skoon wees voordat die water ingaan?                                                        |
+| Why (after answering) | First wash the container, then fill it with clean water, then close the lid to keep dirt out. | Was eers die houer, maak dit dan vol skoon water, en maak dan die deksel toe om vuilheid uit te hou. |
 
 ## LS-G1-T4-04-01
 
@@ -5406,6 +5526,20 @@ The child sees the pictures without their words.
 
 The gap is shown as `___`.
 
+### LS-G1-T4-04-03-Q8: Choose one
+
+|                               | English                                                                                            | Afrikaans                                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Question                      | No moon tonight. Why?                                                                              | Geen maan vanaand nie. Hoekom?                                                                                |
+| Option a ✔                    | It is there, but we cannot see it                                                                  | Dit is daar, maar ons kan dit nie sien nie                                                                    |
+| Option b                      | It has gone away for good                                                                          | Dit is vir altyd weg                                                                                          |
+| Option c                      | It broke into stars                                                                                | Dit het in sterre opgebreek                                                                                   |
+| Answer                        | It is there, but we cannot see it                                                                  | Dit is daar, maar ons kan dit nie sien nie                                                                    |
+| Hint                          | Think of the thin moon getting thinner.                                                            | Dink aan die dun maan wat nog dunner word.                                                                    |
+| Why (after answering)         | Some nights we cannot see the moon at all. It is still there, but its lit part faces away from us. | Party aande kan ons die maan glad nie sien nie. Dit is steeds daar, maar sy verligte deel wys weg van ons af. |
+| Mix-up if b: MOON_SHAPE_MIXUP | Thinks the moon really changes, or mixed up its shapes.                                            | Dink die maan verander regtig, of het sy vorms deurmekaar.                                                    |
+| Mix-up if c: MOON_SHAPE_MIXUP | Thinks the moon really changes, or mixed up its shapes.                                            | Dink die maan verander regtig, of het sy vorms deurmekaar.                                                    |
+
 ## LS-G1-T4-04-04
 
 ### LS-G1-T4-04-04-Q1: True or false
@@ -5493,6 +5627,20 @@ The child sees the pictures without their words.
 | Answer                | They burn, They give light                                               | Hulle brand, Hulle gee lig                                                  |
 | Hint                  | Think of a big, hot fire far away.                                       | Dink aan 'n groot, warm vuur ver weg.                                       |
 | Why (after answering) | Stars and the sun both burn and give light. They are very hot, not cold. | Sterre en die son brand albei en gee lig. Hulle is baie warm, nie koud nie. |
+
+### LS-G1-T4-04-04-Q8: Best explanation
+
+|                                 | English                                                                                                                          | Afrikaans                                                                                                                        |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Question                        | Why is the sun a star?                                                                                                           | Hoekom is die son 'n ster?                                                                                                       |
+| Option a ✔                      | It burns and gives light                                                                                                         | Dit brand en gee lig                                                                                                             |
+| Option b                        | It is up in the sky                                                                                                              | Dit is bo in die lug                                                                                                             |
+| Option c                        | It comes out at night                                                                                                            | Dit kom snags uit                                                                                                                |
+| Answer                          | It burns and gives light                                                                                                         | Dit brand en gee lig                                                                                                             |
+| Hint                            | Think of what all stars have in common.                                                                                          | Dink aan wat alle sterre gemeen het.                                                                                             |
+| Why (after answering)           | The sun is a star because it burns and gives light, like all stars. Clouds and birds are in the sky too, but they are not stars. | Die son is 'n ster, want dit brand en gee lig, soos alle sterre. Wolke en voëls is ook in die lug, maar hulle is nie sterre nie. |
+| Mix-up if b: STAR_MEANING_MIXUP | Thinks something is a star because it is in the sky or comes out at night, not because it burns and gives light like the sun.    | Dink iets is 'n ster omdat dit in die lug is of snags uitkom, en nie omdat dit brand en lig gee soos die son nie.                |
+| Mix-up if c: STAR_MEANING_MIXUP | Thinks something is a star because it is in the sky or comes out at night, not because it burns and gives light like the sun.    | Dink iets is 'n ster omdat dit in die lug is of snags uitkom, en nie omdat dit brand en lig gee soos die son nie.                |
 
 ## Classroom only (no questions)
 
