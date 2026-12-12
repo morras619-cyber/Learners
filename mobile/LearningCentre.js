@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
 import SubjectCarousel from './SubjectCarousel';
+import {ImageBackground} from 'react-native';
 import LessonScreen from './LessonScreen';
 import AdventureHeader from './AdventureHeader';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions,Image} from 'react-native';
@@ -20,7 +21,7 @@ export default function LearningCentre({lang,grade,buddy,onSample}){
  if(lesson)return <LessonScreen lang={lang} buddy={buddy} onClose={()=>setLesson(false)}/>;
  return <View style={s.root}>
  {active&&<Pressable accessibilityRole="button" onPress={back} style={s.back}><Ionicons name="chevron-back" size={22} color="#105B56"/><Text style={s.label}>{t('Back','Terug')}</Text></Pressable>}
- <AdventureHeader title={heading} subtitle={t('Grade','Graad')+' '+grade+(term?' · '+t('Term','Kwartaal')+' '+term:'')} buddy={buddy}/>
+ {!active?<ImageBackground source={require('./assets/worlds/grade.webp')} resizeMode="contain" style={{height:112,justifyContent:'center',alignItems:'center',paddingTop:28}}><Text style={{fontFamily:'NunitoSans_800ExtraBold',fontSize:25,color:'#FFF7E6'}}>{t('Grade','Graad')} {grade}</Text></ImageBackground>:<AdventureHeader title={heading} subtitle={t('Grade','Graad')+' '+grade+(term?' · '+t('Term','Kwartaal')+' '+term:'')} buddy={buddy}/>}
  <View style={s.notice}><Text style={s.body}>{t('Design preview • sample content only. Live curriculum and progress are not connected.','Ontwerpvoorskou • slegs voorbeeldinhoud. Lewendige kurrikulum en vordering is nie gekoppel nie.')}</Text></View>
  {!active?<><View style={s.ribbon}><Text style={s.label}>{t('Choose your subject','Kies jou vak')}</Text></View>{subjects.length>0&&<SubjectCarousel key={grade} subjects={subjects} art={art} lang={lang} onOpen={item=>{setSubject(item.code);setTerm(null);setTopic(null)}}/>}{!subjects.length&&<Text style={s.body}>{t('No preview subjects for this grade yet.','Nog geen voorbeeldvakke vir hierdie graad nie.')}</Text>}</>:<>
  <Image source={art[active.code]} style={s.hero} resizeMode="cover"/>
