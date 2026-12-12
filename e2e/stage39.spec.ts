@@ -58,8 +58,10 @@ async function answer(page: Page) {
 const shot = (page: Page, info: TestInfo, name: string) =>
   page.screenshot({ path: info.outputPath(`stage39-${name}.png`), fullPage: true });
 
+// Afrikaans transport picture names, including capitalised and joined-up words
+// ("Motorfiets", "Spoedboot", "Minibustaxi", "Straalvliegtuig").
 const AF_TRANSPORT =
-  /\b(bus|trein|boot|skip|vliegtuig|motor|vragmotor|helikopter|trekker|fiets|huis|polisiemotor)\b/;
+  /(bus|trein|boot|skip|vliegtuig|motor|fiets|helikopter|trekker|kano|taxi|ballon|huis)/i;
 
 test("Grade 2 in Afrikaans: Life Skills transport questions with Afrikaans picture names", async ({
   page,
@@ -112,7 +114,10 @@ test("Grade 2 in Afrikaans: Life Skills transport questions with Afrikaans pictu
       continue;
     }
     const prompt = (await page.getByTestId("prompt").filter({ visible: true }).innerText()).trim();
-    expect(prompt.split(/\s+/).length, prompt).toBeLessThanOrEqual(6);
+    // The app's own rule (src/questions/formats.ts): a gap sentence has at most 12 words,
+    // every other Grade 1-3 instruction at most 6.
+    const max = (await card.first().getAttribute("data-format")) === "word_bank" ? 12 : 6;
+    expect(prompt.split(/\s+/).length, prompt).toBeLessThanOrEqual(max);
     expect(prompt).not.toMatch(/\b(the|which|what|tap)\b/i); // Afrikaans, not English
     if (first) {
       await accessible(page, "Life Skills question");
@@ -120,9 +125,14 @@ test("Grade 2 in Afrikaans: Life Skills transport questions with Afrikaans pictu
       first = false;
     }
     const buttons = page.getByTestId("choices").getByRole("button");
-    if ((await buttons.count()) && (await buttons.first().locator("[aria-hidden]").count())) {
-      const words = await buttons.allInnerTexts();
-      expect(words.join(" ")).toMatch(AF_TRANSPORT);
+    const words = (await buttons.count()) ? await buttons.allInnerTexts() : [];
+    // Other picture questions (people, goods, places) are fine; we wait for transport pictures.
+    if (
+      words.length &&
+      (await buttons.first().locator("[aria-hidden]").count()) &&
+      AF_TRANSPORT.test(words.join(" "))
+    ) {
+      expect(words.join(" ")).not.toMatch(/\b(car|boat|train|ship|plane|bicycle|helicopter)\b/i);
       expect(words.length).toBeLessThanOrEqual(4); // Grade 2: at most four choices
       await accessible(page, "picture question");
       await shot(page, info, "2-afrikaans-pictures");

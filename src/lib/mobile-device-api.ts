@@ -8,7 +8,8 @@ import { mobileBearer, mobileJson } from "@/lib/mobile-api";
 const Link = z.object({ code: z.string().max(40) }).strict();
 const Login = z.object({ childId: z.uuid(), pin: z.string().regex(/^\d{4}$/) }).strict();
 
-async function body(request: Request) {
+/** A small JSON body (at most 2 KB), or null. Shared by every mobile route that reads one. */
+export async function mobileBody(request: Request) {
   if (request.headers.get("content-type")?.split(";")[0]?.trim() !== "application/json")
     return null;
   // Bound the actual stream, not just the optional Content-Length header.
@@ -41,7 +42,7 @@ const invalid = () => mobileJson({ error: "invalid_request" }, 400);
 
 export async function linkMobileDevice(request: Request) {
   if (getConfig().isProduction) return unavailable();
-  const input = Link.safeParse(await body(request));
+  const input = Link.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const result = await redeemLinkCode(getDb(), input.data.code);
   if (!result.ok) return mobileJson({ error: result.reason }, result.reason === "busy" ? 429 : 400);
@@ -60,7 +61,7 @@ export async function mobileChildLogin(request: Request) {
   if (getConfig().isProduction) return unavailable();
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
-  const input = Login.safeParse(await body(request));
+  const input = Login.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const result = await childLogin(getDb(), token, input.data.childId, input.data.pin);
   if (result.ok)

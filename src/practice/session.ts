@@ -137,7 +137,8 @@ function served(item: PlanItem): Variant {
 
 type Learner = { id: string; gradeNumber: number; language?: string };
 
-const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
+/** A copy, so that changes to the plan never change the stored version read with it. */
+const readPlan = (json: Prisma.JsonValue) => structuredClone(json) as unknown as Plan;
 
 /** Mastery (topic labels) counts topic-practice answers only; check-ups have their own rules. */
 const masteryAnswers = (learnerId: string) => ({
@@ -512,6 +513,41 @@ function helpView(plan: Plan, slot: PlanItem, given: string | null): HelpView | 
   };
 }
 
+/**
+ * Two requests on one round at once (a phone retrying while another reply is on its way): each
+ * reads the round's plan, then writes it back. A plan is written only if nobody changed it in
+ * between; otherwise the whole request runs again on the fresh plan (`retryOnPlanChange`).
+ */
+class PlanChanged extends Error {}
+
+async function writePlan(
+  db: Pick<Db, "$executeRaw">,
+  sessionId: string,
+  before: Prisma.JsonValue,
+  plan: Plan,
+  counts: { answered?: boolean; correct?: boolean; completedAt?: Date } = {},
+) {
+  // jsonb "=" compares the stored plan by value (key order does not matter).
+  const changed = await db.$executeRaw`
+    UPDATE app.practice_sessions
+    SET plan = ${JSON.stringify(plan)}::jsonb,
+        "questionCount" = "questionCount" + ${counts.answered ? 1 : 0},
+        "correctCount" = "correctCount" + ${counts.correct ? 1 : 0},
+        "completedAt" = COALESCE(${counts.completedAt ?? null}::timestamp(3), "completedAt")
+    WHERE id = ${sessionId}::uuid AND plan = ${JSON.stringify(before)}::jsonb`;
+  if (changed !== 1) throw new PlanChanged();
+}
+
+async function retryOnPlanChange<T>(run: () => Promise<T>): Promise<T> {
+  for (let tries = 1; ; tries++) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!(e instanceof PlanChanged) || tries >= 5) throw e;
+    }
+  }
+}
+
 /** What the practice screen shows. Never includes the answer to the current question. */
 export async function practiceView(db: Db, learnerId: string, sessionId: string) {
   const s = await ownSession(db, learnerId, sessionId);
@@ -561,6 +597,51 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     /** The last question's help is still open: the round is over once it is done. */
     lastQuestion: index === plan.items.length - 1,
   };
+}
+
+/**
+ * The result of an answer already given, for a phone whose connection dropped after the
+ * server recorded it (mobile API). Records nothing. While help on that question is still open
+ * the answer stays secret, exactly as in submitAnswer; afterwards it is explained again.
+ * XP and "level up" are not repeated: they were given once, with the first reply.
+ */
+export async function answeredResult(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  index: number,
+  /** The answer sent again: only the same answer gets the recorded result back. */
+  answer: string,
+): Promise<AnswerResult> {
+  const s = await ownSession(db, learnerId, sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const slot = Number.isInteger(index) ? plan.items[index] : undefined;
+  if (!slot) return { ok: false, reason: "not_found" };
+  const attempt = await db.attempt.findUnique({
+    where: { practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: index } },
+    select: { isCorrect: true, answerGiven: true },
+  });
+  if (!attempt) return { ok: false, reason: "not_found" };
+  const item = served(slot);
+  // A different answer to a question already answered is refused, never re-marked.
+  const sent = markVariant(item, answer);
+  if (!sent.ok || sent.answerGiven !== attempt.answerGiven) {
+    return { ok: false, reason: "already_answered" };
+  }
+  const finished = index === plan.items.length - 1;
+  const base = { ok: true as const, correct: attempt.isCorrect, finished, levelUp: false };
+  if (plan.pending?.index === index) {
+    const given = item.type === "numeric" ? shownAnswerOf(attempt.answerGiven) : null;
+    return {
+      ...base,
+      correctAnswer: "",
+      workedStep: "",
+      tutor: null,
+      help: helpView(plan, slot, given),
+    };
+  }
+  return { ...base, ...explained(item, plan.language), help: null };
 }
 
 /** Mark an answer to a question (the same rules for practice and practice tests). */
@@ -687,6 +768,16 @@ export async function submitHelp(
   now = new Date(),
   rng: Rng = Math.random,
 ): Promise<HelpResult> {
+  return retryOnPlanChange(() => submitHelpOnce(db, learnerId, input, now, rng));
+}
+
+async function submitHelpOnce(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  now: Date,
+  rng: Rng,
+): Promise<HelpResult> {
   const s = await ownSession(db, learnerId, input.sessionId);
   if (!s) return { ok: false, reason: "not_found" };
   const plan = readPlan(s.plan);
@@ -757,10 +848,7 @@ export async function submitHelp(
           answeredAt: now,
         },
       });
-      await tx.practiceSession.update({
-        where: { id: s.id },
-        data: { plan: plan as unknown as Prisma.InputJsonValue },
-      });
+      await writePlan(tx, s.id, s.plan, plan);
     });
   } catch (e) {
     // Two taps at once: one try per step.
@@ -803,19 +891,31 @@ export type AnswerResult =
       reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" | "cannot_mark";
     };
 
+type AnswerInput = {
+  sessionId: string;
+  index: number;
+  answer: string;
+  timeTakenMs?: number;
+  /** The child opened the question's hint before answering (Stage 49a). */
+  hintShown?: boolean;
+};
+
 export async function submitAnswer(
   db: Db,
   learnerId: string,
-  input: {
-    sessionId: string;
-    index: number;
-    answer: string;
-    timeTakenMs?: number;
-    /** The child opened the question's hint before answering (Stage 49a). */
-    hintShown?: boolean;
-  },
+  input: AnswerInput,
   now = new Date(),
   rng: Rng = Math.random,
+): Promise<AnswerResult> {
+  return retryOnPlanChange(() => submitAnswerOnce(db, learnerId, input, now, rng));
+}
+
+async function submitAnswerOnce(
+  db: Db,
+  learnerId: string,
+  input: AnswerInput,
+  now: Date,
+  rng: Rng,
 ): Promise<AnswerResult> {
   const s = await ownSession(db, learnerId, input.sessionId);
   if (!s || s.completedAt) return { ok: false, reason: "not_found" };
@@ -961,14 +1061,10 @@ export async function submitAnswer(
         plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 
-      await tx.practiceSession.update({
-        where: { id: s.id },
-        data: {
-          questionCount: { increment: 1 },
-          correctCount: { increment: correct ? 1 : 0 },
-          completedAt: finished ? now : undefined,
-          plan: plan as unknown as Prisma.InputJsonValue,
-        },
+      await writePlan(tx, s.id, s.plan, plan, {
+        answered: true,
+        correct,
+        completedAt: finished ? now : undefined,
       });
 
       if (!finished) return undefined;
@@ -1058,6 +1154,15 @@ export async function tutorExample(
   sessionId: string,
   rng: Rng = Math.random,
 ): Promise<{ prompt: string; steps: Step[] } | null> {
+  return retryOnPlanChange(() => tutorExampleOnce(db, learnerId, sessionId, rng));
+}
+
+async function tutorExampleOnce(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  rng: Rng,
+): Promise<{ prompt: string; steps: Step[] } | null> {
   const s = await ownSession(db, learnerId, sessionId);
   if (!s) return null;
   const plan = readPlan(s.plan);
@@ -1081,10 +1186,7 @@ export async function tutorExample(
   if (!seen) {
     if (helping) plan.pending!.exampleShown = true;
     else plan.exampleBefore = [...(plan.exampleBefore ?? []), index];
-    await db.practiceSession.update({
-      where: { id: s.id },
-      data: { plan: plan as unknown as Prisma.InputJsonValue },
-    });
+    await writePlan(db, s.id, s.plan, plan);
   }
   const m = messagesFor(plan.language);
   const level = slot.level ?? 1;

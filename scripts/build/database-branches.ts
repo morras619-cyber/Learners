@@ -39,3 +39,38 @@ export function databaseLabel(url: string | undefined): string {
     return "unreadable address";
   }
 }
+
+/**
+ * Do the two database addresses point at the same database? (Founder, 12 December 2026: verify
+ * the mapping before any hosted import, without printing an address.) DATABASE_URL is normally
+ * Neon's pooled address ("...-pooler...") and DATABASE_URL_UNPOOLED the direct one; both must
+ * name the same endpoint and database. Only yes/no answers are logged.
+ */
+export function connectionCheck(env: Record<string, string | undefined>): {
+  ok: boolean;
+  line: string;
+} {
+  const pooled = env.DATABASE_URL;
+  const direct = env.DATABASE_URL_UNPOOLED;
+  if (!pooled || !direct) {
+    return {
+      ok: false,
+      line: `DATABASE_URL set: ${pooled ? "yes" : "no"}; DATABASE_URL_UNPOOLED set: ${direct ? "yes" : "no"}`,
+    };
+  }
+  try {
+    const a = new URL(pooled);
+    const b = new URL(direct);
+    const endpoint = (u: URL) => u.hostname.replace(/-pooler(?=\.)/, "").replace(".pooler.", ".");
+    const directIsPooled = b.hostname.includes("-pooler") || b.hostname.includes(".pooler.");
+    const same = endpoint(a) === endpoint(b) && a.pathname === b.pathname;
+    return {
+      ok: same && !directIsPooled,
+      line:
+        `same database endpoint and name in DATABASE_URL and DATABASE_URL_UNPOOLED: ${same ? "yes" : "no"}; ` +
+        `DATABASE_URL_UNPOOLED is a direct (unpooled) address: ${directIsPooled ? "no" : "yes"}`,
+    };
+  } catch {
+    return { ok: false, line: "a database address could not be read" };
+  }
+}

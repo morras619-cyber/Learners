@@ -8,6 +8,7 @@ Source files:
 - `src/lib/mobile-api.ts`: `mobileJson`, `mobileBearer`, `mobileLearner` (child session check);
 - `src/lib/mobile-device-api.ts`: phone link, children list, child login and logout;
 - `src/lib/mobile-curriculum.ts`: subjects, subject page, topic page;
+- `src/lib/mobile-practice.ts`: practice rounds, challenges, answers, help, examples;
 - `src/app/api/mobile/v1/**/route.ts`: thin route files that call the above.
 
 ### Conventions as built
@@ -57,6 +58,80 @@ Field notes:
 
 Tests: `src/lib/mobile-curriculum.db.test.ts` (equivalence with the website's rules: grades 1–7, both Home Languages, every Grade 7 art pair, Terms 1–4, drafts on and off, refusals, child switching, another family), `src/lib/mobile-api.test.ts`, `src/lib/mobile-device-api.test.ts`, and the phone-route sign-in check in `src/app/access-checks.test.ts`.
 
+### Practice (built 13 December 2026; session token)
+
+Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts` (real phone sessions through the real route files). Every route calls the website's own practice engine (`src/practice/session.ts`, `src/practice/activities.ts`): the same question choice, marking, help ladder, tutor, levels, mastery, XP and records. The phone never marks anything and never receives an answer key. All replies carry `"version": 1`. Request bodies are JSON, at most 2 KB, with `Content-Type: application/json`; unknown fields are refused (400 `invalid_request`).
+
+| Method and path | Body | Success | Errors |
+|---|---|---|---|
+| POST `practice` | `{topicId, size?}` (`size` 10 or 5) | 201 `{version, sessionId}` | 400 `invalid_request`; 404 `not_available` (nothing to practise, or a topic this child may not see) |
+| POST `practice/quick`, `practice/memory` | `{subjectCode}` | 201 `{version, sessionId}` | as above; also 404 when the activity is not offered yet (the topic page's `activities` say which buttons to show) |
+| POST `practice/mastery`, `practice/puzzles` | `{topicId}` | 201 `{version, sessionId}` | as above |
+| GET `practice/{sessionId}` | | 200 the session view (below) | 404 `not_found` (not a UUID, another child's, or not a practice session) |
+| POST `practice/{sessionId}/answer` | `{index, answer, timeTakenMs?, hintShown?}` | 200 the answer result (below) | 409 `already_answered` (a later question, or a **different** answer to a question already answered); 409 `help_open` (help on the current question must be finished first with `POST help`); 422 `not_a_number`, `bad_choice`, `cannot_mark` (not counted: ask again); 404 |
+| POST `practice/{sessionId}/help` | `{index, step: "again"\|"twin", answer?, gaveUp?}` (`answer` unless `gaveUp: true`) | 200 the help result (below) | 409 `already_answered` (this help step is no longer open: GET the session again); 422; 404 |
+| POST `practice/{sessionId}/example` | `{}` | 200 `{version, prompt, steps}` | 404 `not_available` (no example for this question, e.g. a hand-written question, or a challenge with no hints) |
+
+**Session view** (`GET practice/{sessionId}`):
+`{version, sessionId, topic: {id, title, subject: {code}}, activity, noHints, passMark, showsDraft, total, index, completed, correctCount, rightWithHelp, xpEarned, startWithTutor, current, help, lastQuestion}`.
+
+- `current` is the question to answer now, or `null` once the round is finished:
+  `{type: "numeric"|"multiple_choice"|"tap", prompt, choices?, visual, visualText?, level, tap}`.
+  It never contains the answer, the marking key, the worked step or the tutor's facts (tested).
+- `visual`: picture data (see "Visual data specification" below). `visualText`: the same picture in words, in the child's language (the website's screen-reader text): read it aloud, and show it if the phone cannot draw that `kind` yet.
+- `tap` (hand-written questions): `{format, prompt, options: [{key, text, emoji?}], targets?, passage?, picture?, showWords?, language?, hint, wordLanguage?}`. `hint` is `""` when hints are off (memory and mastery challenges).
+- `noHints: true`: no Hint and no "Show me how" before answering.
+- `startWithTutor: true`: first question of a topic the child has never practised: open the worked example (`POST example`) straight away.
+- `showsDraft: true`: show the prototype banner.
+- `help`: the help step still open after a wrong first answer (below), or `null`. While it is open, answer it with `POST help`, not `POST answer`.
+
+**How to answer.** `answer` is a string of at most 50 characters:
+- `numeric`: a whole number of up to 7 digits; spaces are ignored ("1 250" and "1250" are the same);
+- `multiple_choice`: the **position** of the chosen choice, `"0"`, `"1"`, ...;
+- `tap`, by `tap.format` (the marking code is `markAnswer` in `src/questions/formats.ts`):
+  - `choose_one`, `best_explanation`, `word_bank`, `true_false`: one option key, e.g. `"b"` (`"true"`/`"false"` for true/false);
+  - `choose_all`: the chosen keys separated by commas, e.g. `"a,c"`;
+  - `order`: every key, in the child's order, e.g. `"c,a,b"`;
+  - `match`: every option key paired with a target key, e.g. `"a:1,b:2"`;
+  - `build_word`: the keys of the tapped tiles (`tap.options`), in order, separated by commas;
+  - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
+  An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
+- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). `timeTakenMs` is stored for the parent's minutes.
+
+**Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
+- Right, or wrong with no help possible: `correctAnswer`, `workedStep` and `tutor` (the step-by-step teaching, an array of `{say, scene, mood?}`, or `null` for hand-written questions) explain the question.
+- Wrong first answer with help: `correctAnswer` and `workedStep` are `""`, `tutor` is `null`, and `help` is the open help step. The answer stays secret until help is finished.
+- `help.step: "again"`: `{step, ruledOut, hint, canShowExample, given}`: grey out the `ruledOut` choices, show `hint`, offer "Show me how" if `canShowExample`, then `POST help` with the new answer.
+- `help.step: "twin"`: `{step, first, twin}`: `first` explains the first question; `twin` is a similar question (same shape as `current`, `visualText` included) to try alone with `POST help` `step: "twin"`.
+- `finished: true` on the last question; `xp: {earned, reachedDailyCap}` comes once, with the reply that finished the round. `levelUp: true`: the child moved up a level (celebrate).
+
+**Help result** (`POST help`): `{version, outcome, explained, help, finished}`. `outcome` is `got_it`, `twin`, `explained`, `twin_right`, `twin_wrong` or `shown` (the child tapped "Show me the answer": send `{index, step, gaveUp: true}`). `explained` is `{correctAnswer, workedStep, tutor}` for the question just finished. Help tries never change the round's score, the level or XP; they are stored for the parent and the Learning Brain.
+
+**"Show me how"** (`POST example`): a worked example of the same kind with different numbers (never the child's own question). Watched before the first answer, that answer is recorded as supported.
+
+**Lost connections and repeated taps.** The database accepts one answer per question and one try per help step, so nothing is recorded or rewarded twice:
+- Sending the **same** `POST answer` again (same `index`, same answer, for example after a timeout, even after the round has finished) returns the result already recorded, with `replayed: true`, no `xp` and `levelUp: false`. While help on that question is open, the replay keeps the answer secret too. A different answer to an answered question gets 409 `already_answered` and is never re-marked.
+- Two requests on the same round at the same moment (a retry overlapping the first try, or "Show me how" tapped while an answer is on its way) never overwrite each other: the server saves the round only if nobody changed it in between, and otherwise runs the request again on the latest state.
+- A repeated `POST help` returns 409 `already_answered`: `GET practice/{sessionId}` to see where the round is.
+- Safe rule for the phone: after any network error, `GET practice/{sessionId}` and continue from `index` and `help`.
+- Starting a round twice creates two sessions; only answered questions count, so an unused session changes nothing.
+
+**What the phone gets from the ordinary engine, and what it does not (13 December 2026):**
+
+| Capability | Through these routes |
+|---|---|
+| Maths questions made by code, at the child's level, climbing and dropping | yes |
+| Hand-written questions in every tap format (choose one, choose all, best explanation, word bank, true/false, order, match, spell, build the word), reading passages, Grades 1-3 picture options | yes |
+| Question pictures | yes, as data plus `visualText`; the phone draws each `kind` |
+| Hints, "try again" with ruled-out choices, twin questions, "Show me the answer" | yes |
+| Worked steps and the tutor's step-by-step teaching; "Show me how" examples | yes (maths made by code; hand-written questions have a worked step but no tutor) |
+| Independent versus supported answers (hint, example, help) | yes, recorded by the same rule as the website (`src/learning/independence.ts`) |
+| Mastery labels, "needs practice", improved topics, XP and its daily cap | yes, the same records; the parent dashboard shows them (tested with `familyOverview` and `childProgress`) |
+| Quick, memory, mastery challenges and puzzles | yes (start routes above) |
+| Written answers marked against a memo | **no**: on the website these are for practice tests only, checked by a parent. Not part of everyday practice |
+| Fractions check-ups, skill practice, lessons and the Grade 6 fractions teaching journey (the advanced engine: misconception diagnosis, explanation A/B, retention checks) | **no**: separate engine (`src/diagnosis`, `src/learning/engine`), separate routes still to build (see "Later phases"). The journey only runs where `TEACHING_ENGINE` is on, never in production |
+| Practice tests, missions, calendar, home recommendations | not yet (later phases) |
+
 ## Principles (for routes still to build)
 
 1. **The server decides; the phone shows.** Marking, help steps, levels, the Brain, XP, missions and plans are all decided on the server by the existing services. The phone sends what the child did and draws what the server returns.
@@ -77,16 +152,9 @@ Tests: `src/lib/mobile-curriculum.db.test.ts` (equivalence with the website's ru
 
 A parent-side `devices` list and revoke belong to the native Parent Portal (Phase 2b, document 03).
 
-### Practice (first milestone)
+### Practice
 
-| Method and path | Calls | Returns |
-|---|---|---|
-| POST `practice` `{topicId}` | `startPractice` | `{sessionId}` |
-| POST `practice/quick` `{subjectCode}`, `practice/memory`, `practice/mastery`, `practice/puzzles` | `startQuick` etc. | `{sessionId}` |
-| GET `practice/{id}` | `practiceView` | Current `QuestionView` (no answer), progress, help state |
-| POST `practice/{id}/answer` `{index, answer, timeTakenMs, hintShown}` | `submitAnswer` | `{correct, correctAnswer, workedStep, tutor, finished, levelUp, xp, help}` |
-| POST `practice/{id}/help` `{index, step, answer?, gaveUp?}` | `submitHelp` | Help outcome |
-| POST `practice/{id}/example` | `tutorExample` | `{prompt, steps}`. This marks the next answer as supported |
+Built: see "Practice (built 13 December 2026)" above.
 
 ### Later phases (same pattern)
 

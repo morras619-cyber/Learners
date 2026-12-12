@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { databaseLabel, databaseWritesAllowed } from "./database-branches";
+import { connectionCheck, databaseLabel, databaseWritesAllowed } from "./database-branches";
 
 describe("which builds may change the shared database", () => {
   it("allows integration and main on Vercel", () => {
@@ -25,5 +25,32 @@ describe("which builds may change the shared database", () => {
     expect(label).toBe("host ep-abc.example.com, database neondb");
     expect(label).not.toContain("secret");
     expect(label).not.toContain("user");
+  });
+});
+
+describe("the two database addresses point at the same database", () => {
+  const pooled =
+    "postgresql://u:secret@ep-cool-river-123-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require";
+  const direct =
+    "postgresql://u:secret@ep-cool-river-123.eu-central-1.aws.neon.tech/neondb?sslmode=require";
+
+  it("yes for Neon's pooled and direct address of one database, and prints no address", () => {
+    const c = connectionCheck({ DATABASE_URL: pooled, DATABASE_URL_UNPOOLED: direct });
+    expect(c.ok).toBe(true);
+    expect(c.line).not.toMatch(/ep-|secret|neon\.tech|neondb/);
+  });
+
+  it("no for another endpoint, another database name, a pooled 'direct' address or a missing one", () => {
+    const other = direct.replace("ep-cool-river-123", "ep-other-456");
+    expect(connectionCheck({ DATABASE_URL: pooled, DATABASE_URL_UNPOOLED: other }).ok).toBe(false);
+    const otherDb = direct.replace("/neondb", "/otherdb");
+    expect(connectionCheck({ DATABASE_URL: pooled, DATABASE_URL_UNPOOLED: otherDb }).ok).toBe(
+      false,
+    );
+    expect(connectionCheck({ DATABASE_URL: pooled, DATABASE_URL_UNPOOLED: pooled }).ok).toBe(false);
+    expect(connectionCheck({ DATABASE_URL: pooled }).ok).toBe(false);
+    expect(connectionCheck({ DATABASE_URL: pooled, DATABASE_URL_UNPOOLED: "not a url" }).ok).toBe(
+      false,
+    );
   });
 });

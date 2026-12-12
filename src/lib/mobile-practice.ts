@@ -1,0 +1,245 @@
+/**
+ * The phone's practice routes (mobile API v1, first milestone). Each one is a thin door into the
+ * website's own practice engine (src/practice/session.ts, src/practice/activities.ts): the same
+ * question choice, marking, help ladder, tutor, levels, mastery, Learning Brain records and XP.
+ * Nothing here marks an answer or decides what a child sees; it checks the phone's child
+ * session, reads a small JSON body, and passes the call on with the signed-in child's id.
+ *
+ * Answers stay on the server: a question is sent without its answer or marking key
+ * (`practiceView`), and the answer is only explained once the child has finished with it.
+ *
+ * Interrupted connections: the database allows one answer per question and one try per help
+ * step, so a repeated request never records twice or gives XP twice. A repeated answer gets back
+ * the result already recorded (`replayed: true`), so a phone that lost the first reply can carry
+ * on. Contracts: docs/mobile/integration/02-mobile-api-contracts.md.
+ */
+import { z } from "zod";
+import { getDb } from "@/db/client";
+import { getConfig } from "@/lib/config";
+import { mobileJson, mobileLearner } from "@/lib/mobile-api";
+import { mobileBody } from "@/lib/mobile-device-api";
+import {
+  answeredResult,
+  practiceView,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+  tutorExample,
+  SHORT_SESSION_LENGTH,
+  SESSION_LENGTH,
+  type HelpView,
+} from "@/practice/session";
+import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
+import { describe as describeVisual } from "@/components/kids/Visual";
+import { messagesFor } from "@/i18n";
+import type { Visual } from "@/practice/visuals";
+
+const VERSION = 1;
+const invalid = () => mobileJson({ error: "invalid_request" }, 400);
+const notFound = () => mobileJson({ error: "not_found" }, 404);
+
+/** Why an answer or help try was not taken, as an HTTP status. */
+const STATUS: Record<string, number> = {
+  not_found: 404,
+  already_answered: 409,
+  help_open: 409,
+  not_a_number: 422,
+  bad_choice: 422,
+  cannot_mark: 422,
+};
+const refused = (reason: string) => mobileJson({ error: reason }, STATUS[reason] ?? 400);
+
+const TopicStart = z
+  .object({
+    topicId: z.uuid(),
+    size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
+  })
+  .strict();
+const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
+const TopicOnly = z.object({ topicId: z.uuid() }).strict();
+
+const Answer = z
+  .object({
+    index: z.number().int().min(0).max(100),
+    // A number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word (as the website).
+    answer: z.string().max(50),
+    timeTakenMs: z.number().min(0).max(86_400_000).optional(),
+    /** The child opened the question's hint before answering (makes the answer supported). */
+    hintShown: z.boolean().optional(),
+  })
+  .strict();
+
+const Help = z
+  .object({
+    index: z.number().int().min(0).max(100),
+    step: z.enum(["again", "twin"]),
+    answer: z.string().max(50).optional(),
+    gaveUp: z.boolean().optional(),
+  })
+  .strict()
+  .refine((h) => h.gaveUp === true || h.answer !== undefined);
+
+type Kind = "topic" | "quick" | "memory" | "mastery" | "puzzles";
+
+/** POST practice, practice/quick, practice/memory, practice/mastery, practice/puzzles. */
+export function mobileStart(kind: Kind) {
+  return async (request: Request) => {
+    const auth = await mobileLearner(request);
+    if (!auth.ok) return auth.response;
+    const learner = auth.session.learner;
+    const opts = { allowDraftContent: getConfig().allowDraftContent };
+    const raw = await mobileBody(request);
+    const db = getDb();
+    let sessionId: string | null = null;
+    if (kind === "topic") {
+      const input = TopicStart.safeParse(raw);
+      if (!input.success) return invalid();
+      sessionId = await startPractice(db, learner, input.data.topicId, {
+        ...opts,
+        size: input.data.size,
+      });
+    } else if (kind === "quick" || kind === "memory") {
+      const input = SubjectStart.safeParse(raw);
+      if (!input.success) return invalid();
+      const code = input.data.subjectCode;
+      sessionId =
+        kind === "quick"
+          ? await startQuick(db, learner, code, opts)
+          : await startMemory(db, learner, { subjectCode: code }, opts);
+    } else {
+      const input = TopicOnly.safeParse(raw);
+      if (!input.success) return invalid();
+      sessionId =
+        kind === "mastery"
+          ? await startMastery(db, learner, input.data.topicId, opts)
+          : await startPuzzles(db, learner, input.data.topicId, opts);
+    }
+    // Nothing to practise, a topic this child may not see, or an activity not offered now.
+    if (!sessionId) return mobileJson({ error: "not_available" }, 404);
+    return mobileJson({ version: VERSION, sessionId }, 201);
+  };
+}
+
+/** The engine's result without its internal `ok` flag (the HTTP status says it). */
+function withoutOk<T extends { ok: true }>(result: T): Omit<T, "ok"> {
+  const copy: Partial<T> = { ...result };
+  delete copy.ok;
+  return copy as Omit<T, "ok">;
+}
+
+type Ctx = { params: Promise<{ sessionId: string }> };
+
+async function sessionIdOf(ctx: Ctx) {
+  const id = z.uuid().safeParse((await ctx.params).sessionId);
+  return id.success ? id.data : null;
+}
+
+/**
+ * A question's picture also as words (the website's own screen-reader description), so the phone
+ * can read it aloud and has something to show while it learns to draw a new picture kind.
+ */
+function withVisualText<T extends { visual: Visual | null } | null>(q: T, language: unknown): T {
+  if (!q || !q.visual) return q;
+  return { ...q, visualText: describeVisual(q.visual, messagesFor(language)) };
+}
+
+/** The open help step, with the twin question's picture in words too. */
+function withTwinText(help: HelpView | null, language: unknown): HelpView | null {
+  if (help?.step !== "twin") return help;
+  return { ...help, twin: withVisualText(help.twin, language) };
+}
+
+/** GET practice/{sessionId}: the current question (never its answer), progress and help. */
+export async function mobilePracticeView(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const view = await practiceView(getDb(), auth.session.learner.id, sessionId);
+  if (!view) return notFound();
+  const language = auth.session.learner.language;
+  return mobileJson({
+    version: VERSION,
+    ...view,
+    current: withVisualText(view.current, language),
+    help: withTwinText(view.help, language),
+  });
+}
+
+/** POST practice/{sessionId}/answer. */
+export async function mobileAnswer(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const input = Answer.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const db = getDb();
+  const learner = auth.session.learner;
+  const learnerId = learner.id;
+  // While help on a question is open, the phone must finish it (POST help) before moving on.
+  // The engine would close it silently (the website never skips it), so refuse here.
+  const now = await practiceView(db, learnerId, sessionId);
+  if (!now) return notFound();
+  if (now.help && input.data.index !== now.index) return refused("help_open");
+  const result = await submitAnswer(db, learnerId, { sessionId, ...input.data });
+  if (result.ok) {
+    return mobileJson({
+      version: VERSION,
+      replayed: false,
+      ...withoutOk(result),
+      help: withTwinText(result.help, learner.language),
+    });
+  }
+  if (result.reason === "already_answered" || result.reason === "not_found") {
+    // The same answer sent again (the first reply was lost), or the round already finished:
+    // give back what was recorded. Nothing is recorded again.
+    const again = await answeredResult(
+      db,
+      learnerId,
+      sessionId,
+      input.data.index,
+      input.data.answer,
+    );
+    if (again.ok) {
+      return mobileJson({
+        version: VERSION,
+        replayed: true,
+        ...withoutOk(again),
+        help: withTwinText(again.help, learner.language),
+      });
+    }
+  }
+  return refused(result.reason);
+}
+
+/** POST practice/{sessionId}/help: a try after help, or "Show me the answer" (gaveUp). */
+export async function mobileHelp(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const input = Help.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const result = await submitHelp(getDb(), auth.session.learner.id, { sessionId, ...input.data });
+  if (!result.ok) return refused(result.reason);
+  return mobileJson({
+    version: VERSION,
+    ...withoutOk(result),
+    help: withTwinText(result.help, auth.session.learner.language),
+  });
+}
+
+/**
+ * POST practice/{sessionId}/example: "Show me how", a worked example like the current question
+ * (never the question itself). Seen before the first answer, that answer counts as supported.
+ */
+export async function mobileExample(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
+  if (!example) return mobileJson({ error: "not_available" }, 404);
+  return mobileJson({ version: VERSION, ...example });
+}

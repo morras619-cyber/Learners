@@ -23,7 +23,7 @@
 import { execSync } from "node:child_process";
 import { parseConfig } from "@/lib/config";
 import { approvalDecision, readApproval } from "./build/database-approval";
-import { databaseLabel, databaseWritesAllowed } from "./build/database-branches";
+import { connectionCheck, databaseLabel, databaseWritesAllowed } from "./build/database-branches";
 import { contentFingerprint } from "./db/content-fingerprint";
 
 const run = (cmd: string) => execSync(cmd, { stdio: "inherit" });
@@ -45,12 +45,20 @@ async function main() {
   console.log(
     `Build: Vercel environment ${process.env.VERCEL_ENV ?? "-"}, branch ${process.env.VERCEL_GIT_COMMIT_REF ?? "-"}, database ${target}.`,
   );
+  const connections = connectionCheck(process.env);
+  console.log(`Database connections: ${connections.line}.`);
   const writes = databaseWritesAllowed(process.env);
   if (!hasRealDatabase()) {
     console.log("No real database connected yet: skipping migrations and seed.");
   } else if (!writes.allowed) {
     console.log(`Database left unchanged: ${writes.reason}.`);
   } else {
+    if (!connections.ok) {
+      console.error(
+        "Stopped before any database change, and nothing is deployed: the two database addresses do not point at the same database through a direct connection. See docs/deployment-safety.md, section 6.",
+      );
+      process.exit(1);
+    }
     // Same mode and fingerprint as the seed itself uses.
     const mode = parseConfig(process.env).isProduction ? "production" : "preview";
     const version = await contentFingerprint(process.cwd(), {

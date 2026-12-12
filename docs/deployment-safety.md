@@ -277,11 +277,16 @@ live settings. Checklist (founder, iPhone, read-only):
 3. Neon -> project -> **Branches**: note each branch's name and its compute's endpoint id
    (starts with `ep-`), and the plan's branch count (no new branch without approval: it may
    cost).
-4. After the next approved `integration` build, its log line
+4. Every build now also prints one line, `Database connections: same database endpoint and name
+in DATABASE_URL and DATABASE_URL_UNPOOLED: yes/no; DATABASE_URL_UNPOOLED is a direct
+(unpooled) address: yes/no` (or which of the two is missing). It prints no address. A build
+   that is allowed to change the database stops before the approval gate, and before any
+   change, unless both answers are yes (`scripts/build/database-branches.ts`, `connectionCheck`).
+5. After the next approved `integration` build, its log line
    `Build: Vercel environment preview, branch integration, database host ep-..., database ...`
    shows the endpoint it actually used; match it to step 3.
 
-5. Vercel -> project -> **Settings** -> **Git**: confirm **Git Fork Protection** is on (a pull
+6. Vercel -> project -> **Settings** -> **Git**: confirm **Git Fork Protection** is on (a pull
    request from someone else's copy of the repository then needs your approval before it can
    build with the project's database settings).
 
