@@ -595,6 +595,46 @@
     "SHORE_ZONE_MIXED": {
       "en": "Does not yet place the shoreline ecosystem between the high and low water levels.",
       "af": "Plaas nog nie die kuslyn-ekosisteem tussen die hoog- en laagwatervlakke nie."
+    },
+    "DIFFERENT_SPECIES_BREED": {
+      "en": "Thinks living things of different species can reproduce together to make more of one species.",
+      "af": "Dink lewende dinge van verskillende spesies kan saam voortplant om meer van een spesie te maak."
+    },
+    "MIXES_UP_MENDELEEV_DATE": {
+      "en": "Is unsure when Mendeleev devised the Periodic Table (in the 1860s, about 160 years ago).",
+      "af": "Is onseker wanneer Mendelejef die Periodieke Tabel ontwerp het (in die 1860's, omtrent 160 jaar gelede)."
+    },
+    "MIXES_UP_OTHER_FACTORS": {
+      "en": "Mixes up which other factor (cost, colour or texture) decided the choice of a material.",
+      "af": "Verwar watter ander faktor (koste, kleur of tekstuur) die keuse van 'n materiaal bepaal het."
+    },
+    "ACIDS_BASES_RARE": {
+      "en": "Thinks acids and bases are rare chemicals found only in laboratories, not in foods and homes.",
+      "af": "Dink sure en basisse is skaars chemikalieë wat net in laboratoriums voorkom, nie in voedsel en huise nie."
+    },
+    "ENERGY_EFFICIENT_UNCLEAR": {
+      "en": "Is unsure what energy efficient means: staying comfortable, or doing a job, while using little energy.",
+      "af": "Is onseker wat energiedoeltreffend beteken: gemaklik bly, of 'n taak doen, terwyl min energie gebruik word."
+    },
+    "SUN_SWITCHES_OFF": {
+      "en": "Thinks the Sun stops shining at night, rather than our side of the Earth turning away from it.",
+      "af": "Dink die Son hou snags op skyn, eerder as dat ons kant van die Aarde daarvan wegdraai."
+    },
+    "SPIN_SPEED_CHANGES": {
+      "en": "Thinks the Earth spins faster or more slowly in different seasons, rather than once a day all year.",
+      "af": "Dink die Aarde draai in verskillende seisoene vinniger of stadiger, eerder as die hele jaar een keer per dag."
+    },
+    "MOON_PULLS_ONLY_WATER": {
+      "en": "Thinks the Moon's gravity pulls only on water, rather than on the whole Earth (water simply moves most easily).",
+      "af": "Dink die Maan se swaartekrag trek net aan water, eerder as aan die hele Aarde (water beweeg net die maklikste)."
+    },
+    "MOON_PULL_ONLY_WHEN_SEEN": {
+      "en": "Thinks the Moon pulls on the Earth only when it can be seen in the sky, rather than all the time.",
+      "af": "Dink die Maan trek net aan die Aarde wanneer dit in die lug gesien kan word, eerder as heeltyd."
+    },
+    "TILT_REFERENCE_MIXED": {
+      "en": "Is unsure what the 23,5° tilt is measured from: the upright (vertical) line.",
+      "af": "Is onseker waarvandaan die kanteling van 23,5° gemeet word: die regop (vertikale) lyn."
     }
   },
   "questions": [
@@ -2525,6 +2565,36 @@
       "answer": "true",
       "mixUps": {
         "false": "CLASSIFICATION_PURPOSE_UNCLEAR"
+      }
+    },
+    {
+      "id": "NS-G7-T1-02-03-Q8",
+      "objective": "NS-G7-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A scientist reads that a newly found plant has been placed in the same group as aloes. She has not seen the plant yet. What can she already expect about it?",
+        "options": {
+          "a": "It shares key characteristics with aloes.",
+          "b": "It grows in the same town as the aloes she knows.",
+          "c": "It is more important than plants in other groups."
+        },
+        "hint": "Think about how scientists decide which group an organism goes in.",
+        "why": "Scientists group organisms by the characteristics they share, so a plant placed with the aloes shares key characteristics with them. The system does not group by place or rank organisms by importance."
+      },
+      "af": {
+        "prompt": "'n Wetenskaplike lees dat 'n nuut ontdekte plant in dieselfde groep as aalwyne geplaas is. Sy het die plant nog nie gesien nie. Wat kan sy reeds daarvan verwag?",
+        "options": {
+          "a": "Dit deel belangrike eienskappe met aalwyne.",
+          "b": "Dit groei in dieselfde dorp as die aalwyne wat sy ken.",
+          "c": "Dit is belangriker as plante in ander groepe."
+        },
+        "hint": "Dink aan hoe wetenskaplikes besluit in watter groep 'n organisme hoort.",
+        "why": "Wetenskaplikes groepeer organismes volgens die eienskappe wat hulle deel, so 'n plant wat by die aalwyne geplaas is, deel belangrike eienskappe met hulle. Die stelsel groepeer nie volgens plek nie en rangskik nie organismes volgens belangrikheid nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CLASSIFIES_BY_SURFACE_FEATURES",
+        "c": "CLASSIFICATION_PURPOSE_UNCLEAR"
       }
     },
     {
@@ -5760,6 +5830,61 @@
       }
     },
     {
+      "id": "NS-G7-T1-03-03-Q7",
+      "objective": "NS-G7-T1-03-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A ripe watermelon is cut open and is full of seeds. Which of these must have happened in its flower? Tap all of them.",
+        "options": {
+          "a": "Pollen reached the stigma (pollination).",
+          "b": "A male sex cell joined with an egg (fertilisation).",
+          "c": "The flower was picked off the plant.",
+          "d": "The petals turned into seeds."
+        },
+        "hint": "A seed forms only after two processes in the flower.",
+        "why": "Seeds form only after pollination and then fertilisation. A picked flower cannot grow into a fruit, and petals do not become seeds."
+      },
+      "af": {
+        "prompt": "'n Ryp waatlemoen word oopgesny en is vol sade. Watter van hierdie moes in sy blom gebeur het? Tik almal.",
+        "options": {
+          "a": "Stuifmeel het die stempel bereik (bestuiwing).",
+          "b": "'n Manlike geslagsel het met 'n eiersel saamgesmelt (bevrugting).",
+          "c": "Die blom is van die plant afgepluk.",
+          "d": "Die blomblare het in sade verander."
+        },
+        "hint": "'n Saad vorm eers ná twee prosesse in die blom.",
+        "why": "Sade vorm eers ná bestuiwing en dan bevrugting. 'n Afgepluk blom kan nie 'n vrug word nie, en blomblare word nie sade nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NS-G7-T1-03-03-Q8",
+      "objective": "NS-G7-T1-03-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Pollination brings pollen to the stigma, but a seed can only form after ___, when a male sex cell joins with the egg.",
+        "options": {
+          "a": "fertilisation",
+          "b": "dispersal"
+        },
+        "hint": "Think about the process that comes straight after pollination.",
+        "why": "Both pollination and fertilisation are essential for seeds. Fertilisation, the joining of a male sex cell with the egg, follows pollination. Dispersal spreads seeds after they have formed."
+      },
+      "af": {
+        "prompt": "Bestuiwing bring stuifmeel na die stempel, maar 'n saad kan eers vorm ná ___, wanneer 'n manlike geslagsel met die eiersel saamsmelt.",
+        "options": {
+          "a": "bevrugting",
+          "b": "verspreiding"
+        },
+        "hint": "Dink aan die proses wat direk ná bestuiwing kom.",
+        "why": "Bestuiwing en bevrugting is albei noodsaaklik vir sade. Bevrugting, die saamsmelting van 'n manlike geslagsel met die eiersel, volg op bestuiwing. Verspreiding versprei sade nadat hulle gevorm het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_POLLINATION_AND_DISPERSAL"
+      }
+    },
+    {
       "id": "NS-G7-T1-03-04-Q1",
       "objective": "NS-G7-T1-03-04",
       "format": "choose_one",
@@ -6142,6 +6267,36 @@
       }
     },
     {
+      "id": "NS-G7-T1-03-05-Q8",
+      "objective": "NS-G7-T1-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "There is no wind at all for a whole week while three kinds of plants are flowering. Which plant is most likely to have a pollination problem?",
+        "options": {
+          "a": "a maize plant",
+          "b": "a sunflower that bees visit",
+          "c": "an aloe that sunbirds visit"
+        },
+        "hint": "Think about what carries the pollen for each plant.",
+        "why": "Maize is pollinated mainly by the wind, so a week with no wind means little pollen is carried between plants. Bees and sunbirds still carry pollen for the sunflower and the aloe."
+      },
+      "af": {
+        "prompt": "Daar is 'n hele week lank glad geen wind nie terwyl drie soorte plante blom. Watter plant sal heel waarskynlik 'n bestuiwingsprobleem hê?",
+        "options": {
+          "a": "'n mielieplant",
+          "b": "'n sonneblom wat bye besoek",
+          "c": "'n aalwyn wat suikerbekkies besoek"
+        },
+        "hint": "Dink aan wat die stuifmeel vir elke plant dra.",
+        "why": "Mielies word hoofsaaklik deur die wind bestuif, so 'n week sonder wind beteken min stuifmeel word tussen plante gedra. Bye en suikerbekkies dra steeds stuifmeel vir die sonneblom en die aalwyn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_FLOWER_ADAPTATIONS",
+        "c": "MIXES_UP_FLOWER_ADAPTATIONS"
+      }
+    },
+    {
       "id": "NS-G7-T1-03-06-Q1",
       "objective": "NS-G7-T1-03-06",
       "format": "choose_all",
@@ -6315,6 +6470,36 @@
       "answer": "false",
       "mixUps": {
         "true": "POLLINATOR_HELPS_ON_PURPOSE"
+      }
+    },
+    {
+      "id": "NS-G7-T1-03-06-Q8",
+      "objective": "NS-G7-T1-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Fruit bats visit baobab flowers at night to drink nectar, and their fur gets dusted with pollen. What role do the bats play for the baobab?",
+        "options": {
+          "a": "They are pollinators: they carry pollen to other baobab flowers.",
+          "b": "They disperse the baobab's seeds.",
+          "c": "None: only insects and birds can be pollinators."
+        },
+        "hint": "What happens to the pollen on their fur at the next flower?",
+        "why": "Bats are mammals, and mammals can be pollinators: pollen on their fur rubs off on the next baobab flower. Spreading seeds is dispersal, which happens later, from the fruit."
+      },
+      "af": {
+        "prompt": "Vrugtevlermuise besoek snags kremetartblomme om nektar te drink, en hul pels word met stuifmeel bestrooi. Watter rol speel die vlermuise vir die kremetart?",
+        "options": {
+          "a": "Hulle is bestuiwers: hulle dra stuifmeel na ander kremetartblomme.",
+          "b": "Hulle versprei die kremetart se sade.",
+          "c": "Geen: net insekte en voëls kan bestuiwers wees."
+        },
+        "hint": "Wat gebeur met die stuifmeel op hul pels by die volgende blom?",
+        "why": "Vlermuise is soogdiere, en soogdiere kan bestuiwers wees: stuifmeel op hul pels vryf af op die volgende kremetartblom. Om sade te versprei, is verspreiding, wat later uit die vrug gebeur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_POLLINATION_AND_DISPERSAL",
+        "c": "POLLINATORS_ONLY_BEES"
       }
     },
     {
@@ -6704,6 +6889,34 @@
         "b": "POLLINATORS_NOT_LINKED_TO_FOOD",
         "c": "POLLINATORS_NOT_LINKED_TO_FOOD"
       }
+    },
+    {
+      "id": "NS-G7-T1-03-08-Q8",
+      "objective": "NS-G7-T1-03-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A farm in Limpopo grows these crops. For which harvests do the farmers need pollinators to visit the flowers? Tap all of them.",
+        "options": {
+          "a": "avocados",
+          "b": "butternuts",
+          "c": "macadamia nuts",
+          "d": "potatoes (dug up from the soil)"
+        },
+        "hint": "Think about which part of each plant is harvested.",
+        "why": "Avocados, butternuts and macadamia nuts are fruits and seeds, which form only after the flowers are pollinated, and pollinators such as bees do this. Potatoes are underground stems that grow without the flowers being pollinated."
+      },
+      "af": {
+        "prompt": "'n Plaas in Limpopo kweek hierdie gewasse. Vir watter oeste het die boere bestuiwers nodig om die blomme te besoek? Tik almal.",
+        "options": {
+          "a": "avokado's",
+          "b": "botterskorsies",
+          "c": "makadamianeute",
+          "d": "aartappels (wat uit die grond gegrawe word)"
+        },
+        "hint": "Dink aan watter deel van elke plant geoes word.",
+        "why": "Avokado's, botterskorsies en makadamianeute is vrugte en sade, wat eers vorm nadat die blomme bestuif is, en bestuiwers soos bye doen dit. Aartappels is ondergrondse stingels wat groei sonder dat die blomme bestuif word."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "NS-G7-T1-03-09-Q1",
@@ -7732,6 +7945,36 @@
       }
     },
     {
+      "id": "NS-G7-T1-04-01-Q8",
+      "objective": "NS-G7-T1-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which group lists animals that all belong to one species?",
+        "options": {
+          "a": "a Potchefstroom Koekoek hen, a Venda hen and an Ovambo rooster",
+          "b": "a chicken, a duck and a goose",
+          "c": "a horse, a donkey and a zebra"
+        },
+        "hint": "Living things of the same type belong to the same species.",
+        "why": "Potchefstroom Koekoek, Venda and Ovambo are South African breeds of chicken, so all three are one species. Chickens, ducks and geese are different species, and so are horses, donkeys and zebras, even though they look alike."
+      },
+      "af": {
+        "prompt": "Watter groep noem diere wat almal aan een spesie behoort?",
+        "options": {
+          "a": "'n Potchefstroom Koekoek-hen, 'n Venda-hen en 'n Ovambo-haan",
+          "b": "'n hoender, 'n eend en 'n gans",
+          "c": "'n perd, 'n donkie en 'n sebra"
+        },
+        "hint": "Lewende dinge van dieselfde soort behoort aan dieselfde spesie.",
+        "why": "Potchefstroom Koekoek, Venda en Ovambo is Suid-Afrikaanse hoenderrasse, so al drie is een spesie. Hoenders, eende en ganse is verskillende spesies, en so ook perde, donkies en sebras, al lyk hulle eenders."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SIMILAR_LOOKS_MEANS_SAME_SPECIES",
+        "c": "SIMILAR_LOOKS_MEANS_SAME_SPECIES"
+      }
+    },
+    {
       "id": "NS-G7-T1-04-02-Q1",
       "objective": "NS-G7-T1-04-02",
       "format": "true_false",
@@ -7851,6 +8094,85 @@
       }
     },
     {
+      "id": "NS-G7-T1-04-02-Q6",
+      "objective": "NS-G7-T1-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which pair can reproduce to make more individuals of their own species?",
+        "options": {
+          "a": "a male and a female ostrich from two different farms",
+          "b": "a male goat and a female sheep, which look quite alike",
+          "c": "a dog and a cat that live in the same house"
+        },
+        "hint": "Which pair are individuals of the same species?",
+        "why": "Both ostriches are the same species, so they can reproduce to make more ostriches, even though they come from different farms. Goats and sheep are different species, and so are dogs and cats, even if they look alike or live together."
+      },
+      "af": {
+        "prompt": "Watter paar kan voortplant om meer individue van hul eie spesie te maak?",
+        "options": {
+          "a": "'n volstruismannetjie en 'n volstruiswyfie van twee verskillende plase",
+          "b": "'n bokram en 'n skaapooi, wat taamlik eenders lyk",
+          "c": "'n hond en 'n kat wat in dieselfde huis woon"
+        },
+        "hint": "Watter paar is individue van dieselfde spesie?",
+        "why": "Albei volstruise is dieselfde spesie, so hulle kan voortplant om meer volstruise te maak, al kom hulle van verskillende plase. Bokke en skape is verskillende spesies, en so ook honde en katte, selfs al lyk hulle eenders of woon hulle saam."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SIMILAR_LOOKS_MEANS_SAME_SPECIES",
+        "c": "CLASSIFIES_BY_SURFACE_FEATURES"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-02-Q7",
+      "objective": "NS-G7-T1-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A breeding centre is trying to increase the number of frogs of a rare species. Why do the scientists pair the rare frogs only with other frogs of the same species?",
+        "options": {
+          "a": "Only individuals of the same species can reproduce to make more of that species.",
+          "b": "Any two frogs can make young of the rare species, so the choice does not matter.",
+          "c": "Frogs of the same species look alike, and looking alike is what lets animals reproduce together."
+        },
+        "hint": "Think about what the scientists want the young frogs to be.",
+        "why": "Individuals of the same species can reproduce to make more individuals of that species. Frogs of other species cannot add young to the rare species, and looking alike is not what makes animals one species."
+      },
+      "af": {
+        "prompt": "'n Teelsentrum probeer om die getal paddas van 'n skaars spesie te vermeerder. Hoekom paar die wetenskaplikes die skaars paddas net met ander paddas van dieselfde spesie?",
+        "options": {
+          "a": "Net individue van dieselfde spesie kan voortplant om meer van daardie spesie te maak.",
+          "b": "Enige twee paddas kan kleintjies van die skaars spesie maak, so die keuse maak nie saak nie.",
+          "c": "Paddas van dieselfde spesie lyk eenders, en eenders lyk is wat diere in staat stel om saam voort te plant."
+        },
+        "hint": "Dink aan wat die wetenskaplikes wil hê die jong paddas moet wees.",
+        "why": "Individue van dieselfde spesie kan voortplant om meer individue van daardie spesie te maak. Paddas van ander spesies kan nie kleintjies by die skaars spesie voeg nie, en om eenders te lyk, is nie wat diere een spesie maak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DIFFERENT_SPECIES_BREED",
+        "c": "SIMILAR_LOOKS_MEANS_SAME_SPECIES"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-02-Q8",
+      "objective": "NS-G7-T1-04-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Pollen carried from one sunflower plant to another sunflower plant can lead to new sunflower seeds, but pollen from a maize plant that lands on a sunflower cannot.",
+        "hint": "Do sunflowers and maize belong to the same species?",
+        "why": "True: individuals of the same species can reproduce. Two sunflower plants are one species, so pollen from one can lead to the fertilisation of the other's flowers and new sunflower seeds. Maize is a different species."
+      },
+      "af": {
+        "prompt": "Stuifmeel wat van een sonneblomplant na 'n ander sonneblomplant gedra word, kan tot nuwe sonneblomsaad lei, maar stuifmeel van 'n mielieplant wat op 'n sonneblom beland, kan nie.",
+        "hint": "Behoort sonneblomme en mielies aan dieselfde spesie?",
+        "why": "Waar: individue van dieselfde spesie kan voortplant. Twee sonneblomplante is een spesie, so stuifmeel van die een kan tot die bevrugting van die ander se blomme en nuwe sonneblomsaad lei. Mielies is 'n ander spesie."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ANY_POLLEN_WORKS"
+      }
+    },
+    {
       "id": "NS-G7-T1-04-03-Q1",
       "objective": "NS-G7-T1-04-03",
       "format": "word_bank",
@@ -7948,6 +8270,110 @@
       "mixUps": {
         "a": "CLASSIFIES_BY_SURFACE_FEATURES",
         "c": "VARIATION_MEANS_DIFFERENT_SPECIES"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-03-Q5",
+      "objective": "NS-G7-T1-04-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which statements about all the people living in South Africa are true? Tap all of them.",
+        "options": {
+          "a": "They all belong to the species Homo sapiens.",
+          "b": "They belong to the same species as people in every other country.",
+          "c": "People who speak different languages belong to different species.",
+          "d": "People who live in cities and people who live on farms belong to different species."
+        },
+        "hint": "Think about what makes living things one species.",
+        "why": "All people are human, Homo sapiens, and belong to one species, whatever language they speak and wherever they live."
+      },
+      "af": {
+        "prompt": "Watter stellings oor al die mense wat in Suid-Afrika woon, is waar? Tik almal.",
+        "options": {
+          "a": "Hulle behoort almal aan die spesie Homo sapiens.",
+          "b": "Hulle behoort aan dieselfde spesie as mense in elke ander land.",
+          "c": "Mense wat verskillende tale praat, behoort aan verskillende spesies.",
+          "d": "Mense wat in stede woon en mense wat op plase woon, behoort aan verskillende spesies."
+        },
+        "hint": "Dink aan wat lewende dinge een spesie maak.",
+        "why": "Alle mense is menslik, Homo sapiens, en behoort aan een spesie, watter taal hulle ook al praat en waar hulle ook al woon."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NS-G7-T1-04-03-Q6",
+      "objective": "NS-G7-T1-04-03",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "People differ in height, hair type and skin colour. Why are they all still one species?",
+        "options": {
+          "a": "These are differences within one species (variation); all people are Homo sapiens.",
+          "b": "They are not one species: each different look is a separate human species.",
+          "c": "People are one species only because they all live on the same planet."
+        },
+        "hint": "Think about a family: brothers and sisters can look quite different from each other.",
+        "why": "Differences in looks between people are variation within one species. All people are human, Homo sapiens. Living on the same planet is not what makes living things one species."
+      },
+      "af": {
+        "prompt": "Mense verskil in lengte, haarsoort en velkleur. Hoekom is hulle steeds almal een spesie?",
+        "options": {
+          "a": "Dit is verskille binne een spesie (variasie); alle mense is Homo sapiens.",
+          "b": "Hulle is nie een spesie nie: elke verskillende voorkoms is 'n aparte menslike spesie.",
+          "c": "Mense is net een spesie omdat hulle almal op dieselfde planeet woon."
+        },
+        "hint": "Dink aan 'n gesin: broers en susters kan heel anders as mekaar lyk.",
+        "why": "Verskille in voorkoms tussen mense is variasie binne een spesie. Alle mense is menslik, Homo sapiens. Om op dieselfde planeet te woon, is nie wat lewende dinge een spesie maak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VARIATION_MEANS_DIFFERENT_SPECIES",
+        "c": "CLASSIFIES_BY_SURFACE_FEATURES"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-03-Q7",
+      "objective": "NS-G7-T1-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "The name Homo sapiens is used for some groups of people, while other groups of people have a different species name.",
+        "hint": "Think about what 'species' means for humans.",
+        "why": "False: all people are human, Homo sapiens. There is one human species today, and every person belongs to it."
+      },
+      "af": {
+        "prompt": "Die naam Homo sapiens word vir sommige groepe mense gebruik, terwyl ander groepe mense 'n ander spesienaam het.",
+        "hint": "Dink aan wat 'spesie' vir mense beteken.",
+        "why": "Onwaar: alle mense is menslik, Homo sapiens. Daar is vandag een menslike spesie, en elke mens behoort daaraan."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "VARIATION_MEANS_DIFFERENT_SPECIES"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-03-Q8",
+      "objective": "NS-G7-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "All people belong to one ___, Homo sapiens, so the differences between people are called variation.",
+        "options": {
+          "a": "species",
+          "b": "kingdom"
+        },
+        "hint": "Which group holds only living things of the same type?",
+        "why": "All people are one species, Homo sapiens. A kingdom is a much bigger group: people share the animal kingdom with every other animal."
+      },
+      "af": {
+        "prompt": "Alle mense behoort aan een ___, Homo sapiens, so die verskille tussen mense word variasie genoem.",
+        "options": {
+          "a": "spesie",
+          "b": "koninkryk"
+        },
+        "hint": "Watter groep bevat net lewende dinge van dieselfde soort?",
+        "why": "Alle mense is een spesie, Homo sapiens. 'n Koninkryk is 'n baie groter groep: mense deel die dierekoninkryk met elke ander dier."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_CLASSIFICATION_LEVELS"
       }
     },
     {
@@ -8115,6 +8541,41 @@
       "answer": "false",
       "mixUps": {
         "true": "VARIATION_TERM_UNCLEAR"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-04-Q8",
+      "objective": "NS-G7-T1-04-04",
+      "format": "match",
+      "en": {
+        "prompt": "Match each example to what it shows.",
+        "options": {
+          "a": "spekboom plants of different heights growing in one garden",
+          "b": "a spekboom and an aloe growing side by side"
+        },
+        "targets": {
+          "1": "variation within one species",
+          "2": "two different species"
+        },
+        "hint": "Are the plants in each example the same type of living thing?",
+        "why": "Spekboom plants of different heights are one species, so their differences are variation. A spekboom and an aloe are different species, so their differences are not variation."
+      },
+      "af": {
+        "prompt": "Pas elke voorbeeld by wat dit wys.",
+        "options": {
+          "a": "spekboomplante van verskillende hoogtes wat in een tuin groei",
+          "b": "'n spekboom en 'n aalwyn wat langs mekaar groei"
+        },
+        "targets": {
+          "1": "variasie binne een spesie",
+          "2": "twee verskillende spesies"
+        },
+        "hint": "Is die plante in elke voorbeeld dieselfde soort lewende ding?",
+        "why": "Spekboomplante van verskillende hoogtes is een spesie, so hul verskille is variasie. 'n Spekboom en 'n aalwyn is verskillende spesies, so hul verskille is nie variasie nie."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
       }
     },
     {
@@ -8289,6 +8750,36 @@
       "answer": "b",
       "mixUps": {
         "a": "INHERITED_VS_ACQUIRED"
+      }
+    },
+    {
+      "id": "NS-G7-T1-04-05-Q8",
+      "objective": "NS-G7-T1-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In the Mokoena family, the grandmother, her daughter and her grandson can all roll their tongues. Which word best describes tongue-rolling here?",
+        "options": {
+          "a": "inherited",
+          "b": "caught from each other, like a cold",
+          "c": "caused by an accident"
+        },
+        "hint": "Think about the examples of inherited characteristics you have learnt.",
+        "why": "Tongue-rolling is given as an example of an inherited characteristic: it can be passed on from parents to children, so it can show up in one generation after another."
+      },
+      "af": {
+        "prompt": "In die Mokoena-familie kan die ouma, haar dogter en haar kleinseun almal hul tonge rol. Watter woord beskryf tongrol hier die beste?",
+        "options": {
+          "a": "oorgeërf",
+          "b": "by mekaar opgedoen, soos 'n verkoue",
+          "c": "deur 'n ongeluk veroorsaak"
+        },
+        "hint": "Dink aan die voorbeelde van oorgeërfde eienskappe wat jy geleer het.",
+        "why": "Tongrol word as 'n voorbeeld van 'n oorgeërfde eienskap gegee: dit kan van ouers na kinders oorgedra word, so dit kan in een geslag na die ander voorkom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INHERITED_VS_ACQUIRED",
+        "c": "INHERITED_VS_ACQUIRED"
       }
     },
     {
@@ -8615,6 +9106,106 @@
       "mixUps": {
         "b": "ARRANGED_NOT_BY_PROPERTIES",
         "c": "ELEMENT_CAN_BE_BROKEN_DOWN"
+      }
+    },
+    {
+      "id": "NS-G7-T2-01-02-Q6",
+      "objective": "NS-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "About how long ago did Mendeleev devise the Periodic Table?",
+        "options": {
+          "a": "about 160 years ago",
+          "b": "about 60 years ago",
+          "c": "about 1 000 years ago"
+        },
+        "hint": "Count back from today to the decade when he did this work.",
+        "why": "Mendeleev devised the Periodic Table in the 1860s. From the 1860s to the 2020s is about 160 years."
+      },
+      "af": {
+        "prompt": "Omtrent hoe lank gelede het Mendelejef die Periodieke Tabel ontwerp?",
+        "options": {
+          "a": "omtrent 160 jaar gelede",
+          "b": "omtrent 60 jaar gelede",
+          "c": "omtrent 1 000 jaar gelede"
+        },
+        "hint": "Tel terug van vandag af tot die dekade waarin hy hierdie werk gedoen het.",
+        "why": "Mendelejef het die Periodieke Tabel in die 1860's ontwerp. Van die 1860's tot die 2020's is omtrent 160 jaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_MENDELEEV_DATE",
+        "c": "MIXES_UP_MENDELEEV_DATE"
+      }
+    },
+    {
+      "id": "NS-G7-T2-01-02-Q7",
+      "objective": "NS-G7-T2-01-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each question about the Periodic Table to its answer.",
+        "options": {
+          "a": "Who devised it?",
+          "b": "When was it devised?",
+          "c": "How were the elements arranged?"
+        },
+        "targets": {
+          "1": "Dmitri Mendeleev",
+          "2": "in the 1860s",
+          "3": "according to their properties, in a table"
+        },
+        "hint": "Think about the scientist, the decade and the method.",
+        "why": "Dmitri Mendeleev devised the Periodic Table in the 1860s. He arranged the elements according to their properties in a table format."
+      },
+      "af": {
+        "prompt": "Pas elke vraag oor die Periodieke Tabel by sy antwoord.",
+        "options": {
+          "a": "Wie het dit ontwerp?",
+          "b": "Wanneer is dit ontwerp?",
+          "c": "Hoe is die elemente gerangskik?"
+        },
+        "targets": {
+          "1": "Dmitri Mendelejef",
+          "2": "in die 1860's",
+          "3": "volgens hul eienskappe, in 'n tabel"
+        },
+        "hint": "Dink aan die wetenskaplike, die dekade en die metode.",
+        "why": "Dmitri Mendelejef het die Periodieke Tabel in die 1860's ontwerp. Hy het die elemente volgens hul eienskappe in 'n tabelvorm gerangskik."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NS-G7-T2-01-02-Q8",
+      "objective": "NS-G7-T2-01-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mendeleev placed lithium, sodium and potassium in the same group of his table. What does this tell you about these three elements?",
+        "options": {
+          "a": "They have similar properties.",
+          "b": "They were all discovered in the same year.",
+          "c": "They are mixtures, not elements."
+        },
+        "hint": "Think about what Mendeleev used to decide where each element goes.",
+        "why": "Mendeleev arranged the elements according to their properties, so elements in the same group behave alike. Lithium, sodium and potassium are soft, shiny metals with similar properties."
+      },
+      "af": {
+        "prompt": "Mendelejef het litium, natrium en kalium in dieselfde groep van sy tabel geplaas. Wat vertel dit jou oor hierdie drie elemente?",
+        "options": {
+          "a": "Hulle het soortgelyke eienskappe.",
+          "b": "Hulle is almal in dieselfde jaar ontdek.",
+          "c": "Hulle is mengsels, nie elemente nie."
+        },
+        "hint": "Dink aan wat Mendelejef gebruik het om te besluit waar elke element hoort.",
+        "why": "Mendelejef het die elemente volgens hul eienskappe gerangskik, so elemente in dieselfde groep tree eenders op. Litium, natrium en kalium is sagte, blink metale met soortgelyke eienskappe."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ARRANGED_NOT_BY_PROPERTIES",
+        "c": "MIXES_UP_ELEMENT_AND_MIXTURE"
       }
     },
     {
@@ -9462,6 +10053,36 @@
       }
     },
     {
+      "id": "NS-G7-T2-01-06-Q8",
+      "objective": "NS-G7-T2-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Oxygen, nitrogen and helium are non-metals that are gases at room temperature. Which property do they share?",
+        "options": {
+          "a": "They have no fixed shape and spread out to fill their container.",
+          "b": "They are shiny and can be hammered into thin sheets.",
+          "c": "They conduct electricity well, like copper."
+        },
+        "hint": "Think about how gases behave.",
+        "why": "As gases, these non-metals have no fixed shape and spread out to fill any container. Being shiny, malleable and a good conductor of electricity are properties of metals."
+      },
+      "af": {
+        "prompt": "Suurstof, stikstof en helium is nie-metale wat by kamertemperatuur gasse is. Watter eienskap deel hulle?",
+        "options": {
+          "a": "Hulle het geen vaste vorm nie en versprei om hul houer te vul.",
+          "b": "Hulle is blink en kan in dun plate geslaan word.",
+          "c": "Hulle gelei elektrisiteit goed, soos koper."
+        },
+        "hint": "Dink aan hoe gasse optree.",
+        "why": "As gasse het hierdie nie-metale geen vaste vorm nie en versprei hulle om enige houer te vul. Blink, smeebaar en 'n goeie geleier van elektrisiteit is eienskappe van metale."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ELEMENT_CATEGORIES",
+        "c": "MIXES_UP_ELECTRICAL_CONDUCTORS"
+      }
+    },
+    {
       "id": "NS-G7-T2-01-07-Q1",
       "objective": "NS-G7-T2-01-07",
       "format": "true_false",
@@ -9640,6 +10261,36 @@
         "b": "2",
         "c": "3"
       }
+    },
+    {
+      "id": "NS-G7-T2-01-07-Q8",
+      "objective": "NS-G7-T2-01-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these properties could a semi-metal have? Tap all of them.",
+        "options": {
+          "a": "solid at room temperature",
+          "b": "a shiny surface, like a metal",
+          "c": "brittle, like a non-metal",
+          "d": "a gas at room temperature",
+          "e": "a liquid at room temperature"
+        },
+        "hint": "Semi-metals have a mix of properties, but all of them are in one state.",
+        "why": "Semi-metals are solids. They have some properties of metals, such as a shiny surface, and some properties of non-metals, such as being brittle."
+      },
+      "af": {
+        "prompt": "Watter van hierdie eienskappe kan 'n semi-metaal hê? Tik almal.",
+        "options": {
+          "a": "'n vaste stof by kamertemperatuur",
+          "b": "'n blink oppervlak, soos 'n metaal",
+          "c": "bros, soos 'n nie-metaal",
+          "d": "'n gas by kamertemperatuur",
+          "e": "'n vloeistof by kamertemperatuur"
+        },
+        "hint": "Semi-metale het 'n mengsel van eienskappe, maar hulle is almal in een toestand.",
+        "why": "Semi-metale is vaste stowwe. Hulle het sommige eienskappe van metale, soos 'n blink oppervlak, en sommige eienskappe van nie-metale, soos om bros te wees."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "NS-G7-T2-02-01-Q1",
@@ -10110,7 +10761,7 @@
       "af": {
         "prompt": "Goud gelei elektrisiteit baie goed. Hoekom word koper, nie goud nie, vir huisbedrading gebruik?",
         "options": {
-          "a": "Koper gelei ook goed en kos baie minder.",
+          "a": "Koper gelei ook goed en is baie goedkoper.",
           "b": "Goud gelei nie elektrisiteit nie.",
           "c": "Koper is 'n isolator."
         },
@@ -10226,6 +10877,63 @@
         "a": "1",
         "b": "2",
         "c": "3"
+      }
+    },
+    {
+      "id": "NS-G7-T2-02-03-Q7",
+      "objective": "NS-G7-T2-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two plastics are both strong and weatherproof enough for road signs. The sign maker chooses the bright yellow one so that drivers notice the signs easily. Which factor decided the choice?",
+        "options": {
+          "a": "colour",
+          "b": "cost",
+          "c": "strength"
+        },
+        "hint": "Both plastics work equally well. What made one of them better for this job?",
+        "why": "Both plastics have the properties needed, so the choice came down to another factor: colour. Bright yellow is easy to see."
+      },
+      "af": {
+        "prompt": "Twee soorte plastiek is albei sterk en weerbestand genoeg vir padtekens. Die tekenmaker kies die helder geel een sodat bestuurders die tekens maklik raaksien. Watter faktor het die keuse bepaal?",
+        "options": {
+          "a": "kleur",
+          "b": "koste",
+          "c": "sterkte"
+        },
+        "hint": "Albei soorte plastiek werk ewe goed. Wat het een van hulle beter vir hierdie taak gemaak?",
+        "why": "Albei soorte plastiek het die nodige eienskappe, so die keuse het op 'n ander faktor neergekom: kleur. Helder geel is maklik om te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_OTHER_FACTORS",
+        "c": "CONFUSES_PROPERTY_AND_OTHER_FACTOR"
+      }
+    },
+    {
+      "id": "NS-G7-T2-02-03-Q8",
+      "objective": "NS-G7-T2-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A furniture maker covers a couch with a soft, smooth fabric instead of a rough one, although both are equally strong and have the same price. The choice is based on ___.",
+        "options": {
+          "a": "texture",
+          "b": "cost"
+        },
+        "hint": "Both fabrics are equally strong and have the same price. What is different about them?",
+        "why": "The fabrics are equally strong and have the same price, so the choice was made on texture: how the fabric feels."
+      },
+      "af": {
+        "prompt": "'n Meubelmaker oortrek 'n rusbank met 'n sagte, gladde materiaal eerder as 'n growwe een, hoewel albei ewe sterk is en dieselfde prys het. Die keuse is gebaseer op ___.",
+        "options": {
+          "a": "tekstuur",
+          "b": "koste"
+        },
+        "hint": "Albei materiale is ewe sterk en het dieselfde prys. Wat is anders aan hulle?",
+        "why": "Die materiale is ewe sterk en het dieselfde prys, so die keuse is op tekstuur gemaak: hoe die materiaal voel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_OTHER_FACTORS"
       }
     },
     {
@@ -10835,6 +11543,36 @@
       }
     },
     {
+      "id": "NS-G7-T2-03-02-Q8",
+      "objective": "NS-G7-T2-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Iron nails and copper nails of the same size are mixed in a tin. Which property can be used to separate them?",
+        "options": {
+          "a": "Iron is magnetic, but copper is not.",
+          "b": "Their size, using a sieve.",
+          "c": "None: two metals that are mixed cannot be separated."
+        },
+        "hint": "Look for a property that the two metals do not share.",
+        "why": "The nails are the same size, so a sieve will not work. Iron is magnetic and copper is not, so a magnet can lift out the iron nails. Not all metals are magnetic."
+      },
+      "af": {
+        "prompt": "Ysterspykers en koperspykers van dieselfde grootte is in 'n blik gemeng. Watter eienskap kan gebruik word om hulle te skei?",
+        "options": {
+          "a": "Yster is magneties, maar koper is nie.",
+          "b": "Hul grootte, met 'n sif.",
+          "c": "Geen: twee metale wat gemeng is, kan nie geskei word nie."
+        },
+        "hint": "Soek 'n eienskap wat die twee metale nie deel nie.",
+        "why": "Die spykers is ewe groot, so 'n sif sal nie werk nie. Yster is magneties en koper nie, so 'n magneet kan die ysterspykers uitlig. Nie alle metale is magneties nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WRONG_PROPERTY_FOR_SEPARATION",
+        "c": "MIXED_CANNOT_BE_SEPARATED"
+      }
+    },
+    {
       "id": "NS-G7-T2-03-03-Q1",
       "objective": "NS-G7-T2-03-03",
       "format": "match",
@@ -11024,6 +11762,36 @@
       "answer": "true",
       "mixUps": {
         "false": "MIXES_UP_SEPARATION_METHODS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-03-Q8",
+      "objective": "NS-G7-T2-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A sack of dry beans has a few small stones in it that are the same size as the beans. Which method should be used to remove the stones?",
+        "options": {
+          "a": "hand sorting",
+          "b": "sieving",
+          "c": "filtration"
+        },
+        "hint": "Think about what each method needs the parts of the mixture to differ in.",
+        "why": "A sieve works only when the pieces are different sizes, and filtration separates solids from liquids. Stones the same size as the beans can be seen and picked out by hand."
+      },
+      "af": {
+        "prompt": "'n Sak droë boontjies het 'n paar klein klippies in wat dieselfde grootte as die boontjies is. Watter metode moet gebruik word om die klippies te verwyder?",
+        "options": {
+          "a": "hand sorteer",
+          "b": "sif",
+          "c": "filtreer"
+        },
+        "hint": "Dink aan waarin die dele van die mengsel moet verskil vir elke metode.",
+        "why": "'n Sif werk net wanneer die stukke verskillende groottes is, en filtreer skei vastestowwe van vloeistowwe. Klippies wat ewe groot as die boontjies is, kan gesien en met die hand uitgehaal word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEPARATION_METHODS",
+        "c": "MIXES_UP_SEPARATION_METHODS"
       }
     },
     {
@@ -11400,6 +12168,66 @@
       "answer": "true",
       "mixUps": {
         "false": "WASTE_IS_SOMEONE_ELSES_JOB"
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-05-Q7",
+      "objective": "NS-G7-T2-03-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Someone says: 'The municipality cleans the streets, so it does not matter if I drop litter.' Why is this not a sound idea?",
+        "options": {
+          "a": "Everyone is responsible for their own waste, and litter can block drains and harm animals before it is cleaned up.",
+          "b": "It is a sound idea: dealing with waste is only the municipality's job.",
+          "c": "Litter is harmless, because it all rots away within a few days."
+        },
+        "hint": "Whose waste is it, and what can it do before anyone picks it up?",
+        "why": "Disposing of waste properly is every person's responsibility. Litter can block drains and harm animals before it is collected, and plastic does not rot away quickly."
+      },
+      "af": {
+        "prompt": "Iemand sê: 'Die munisipaliteit maak die strate skoon, so dit maak nie saak as ek rommel laat val nie.' Hoekom is dit nie 'n goeie idee nie?",
+        "options": {
+          "a": "Elkeen is verantwoordelik vir sy eie afval, en rommel kan driene verstop en diere skaad voordat dit opgeruim word.",
+          "b": "Dit is 'n goeie idee: afval is net die munisipaliteit se werk.",
+          "c": "Rommel is skadeloos, want dit vrot alles binne 'n paar dae weg."
+        },
+        "hint": "Wie se afval is dit, en wat kan dit doen voordat iemand dit optel?",
+        "why": "Om afval behoorlik weg te doen, is elke persoon se verantwoordelikheid. Rommel kan driene verstop en diere skaad voordat dit opgetel word, en plastiek vrot nie vinnig weg nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WASTE_IS_SOMEONE_ELSES_JOB",
+        "c": "PLASTIC_BREAKS_DOWN_QUICKLY"
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-05-Q8",
+      "objective": "NS-G7-T2-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "After a class party there are cans, food scraps and dirty paper plates. What is the most responsible way to deal with this waste?",
+        "options": {
+          "a": "Sort it: cans for recycling, food scraps for compost and the rest into a bin.",
+          "b": "Put everything in one bag and leave it on the classroom floor for the cleaners.",
+          "c": "Burn all of it in a pile in the school yard."
+        },
+        "hint": "Who made this waste, and where should each kind go?",
+        "why": "The learners who made the waste are responsible for disposing of it properly: recycle the cans, compost the food scraps and put the rest in a bin. Burning waste in the open pollutes the air."
+      },
+      "af": {
+        "prompt": "Ná 'n klaspartytjie is daar blikkies, voedselreste en vuil papierborde. Wat is die mees verantwoordelike manier om met hierdie afval te werk?",
+        "options": {
+          "a": "Sorteer dit: blikkies vir herwinning, voedselreste vir kompos en die res in 'n asblik.",
+          "b": "Sit alles in een sak en los dit op die klaskamervloer vir die skoonmakers.",
+          "c": "Brand alles in 'n hoop op die skoolterrein."
+        },
+        "hint": "Wie het hierdie afval gemaak, en waarheen moet elke soort gaan?",
+        "why": "Die leerders wat die afval gemaak het, is verantwoordelik om dit behoorlik weg te doen: herwin die blikkies, maak kompos van die voedselreste en gooi die res in 'n asblik. Om afval in die oopte te brand, besoedel die lug."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WASTE_IS_SOMEONE_ELSES_JOB",
+        "c": "NO_ENVIRONMENTAL_IMPACT"
       }
     },
     {
@@ -11800,6 +12628,46 @@
       }
     },
     {
+      "id": "NS-G7-T2-03-07-Q8",
+      "objective": "NS-G7-T2-03-07",
+      "format": "match",
+      "en": {
+        "prompt": "Match each part of a municipality's waste system to its job.",
+        "options": {
+          "a": "rubbish trucks",
+          "b": "a landfill site",
+          "c": "a recycling drop-off site"
+        },
+        "targets": {
+          "1": "collect waste from homes on set days",
+          "2": "the place where waste that cannot be used again is buried",
+          "3": "collects sorted materials so that new products can be made from them"
+        },
+        "hint": "Think about where waste goes after it leaves a home.",
+        "why": "Local authorities run systems for waste: trucks collect it, recyclable materials are collected at drop-off sites, and waste that cannot be used again is buried at a landfill site."
+      },
+      "af": {
+        "prompt": "Pas elke deel van 'n munisipaliteit se afvalstelsel by sy taak.",
+        "options": {
+          "a": "vullisvragmotors",
+          "b": "'n stortingsterrein",
+          "c": "'n herwinningspunt"
+        },
+        "targets": {
+          "1": "versamel op vaste dae afval by huise",
+          "2": "die plek waar afval wat nie weer gebruik kan word nie, begrawe word",
+          "3": "versamel gesorteerde materiale sodat nuwe produkte daarvan gemaak kan word"
+        },
+        "hint": "Dink aan waarheen afval gaan nadat dit 'n huis verlaat.",
+        "why": "Plaaslike owerhede het stelsels vir afval: vragmotors versamel dit, herwinbare materiale word by herwinningspunte versamel, en afval wat nie weer gebruik kan word nie, word by 'n stortingsterrein begrawe."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
       "id": "NS-G7-T2-03-08-Q1",
       "objective": "NS-G7-T2-03-08",
       "format": "choose_all",
@@ -11981,6 +12849,33 @@
       "answer": "false",
       "mixUps": {
         "true": "NO_ENVIRONMENTAL_IMPACT"
+      }
+    },
+    {
+      "id": "NS-G7-T2-03-08-Q8",
+      "objective": "NS-G7-T2-03-08",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Old tyres dumped in a yard fill with rainwater, and mosquitoes breed in the water. This is an example of a ___ caused by poor waste management.",
+        "options": {
+          "a": "health hazard",
+          "b": "way to save water"
+        },
+        "hint": "Think about what mosquitoes can spread.",
+        "why": "Mosquitoes can spread diseases, so dumped tyres that collect water are a health hazard. This is one of the negative consequences of poor waste management."
+      },
+      "af": {
+        "prompt": "Ou motorbande wat in 'n werf gestort is, vul met reënwater, en muskiete broei in die water. Dit is 'n voorbeeld van 'n ___ wat deur gebrekkige afvalbestuur veroorsaak word.",
+        "options": {
+          "a": "gesondheidsgevaar",
+          "b": "manier om water te bespaar"
+        },
+        "hint": "Dink aan wat muskiete kan versprei.",
+        "why": "Muskiete kan siektes versprei, so gestorte bande wat water opvang, is 'n gesondheidsgevaar. Dit is een van die negatiewe gevolge van gebrekkige afvalbestuur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NO_ENVIRONMENTAL_IMPACT"
       }
     },
     {
@@ -12187,6 +13082,36 @@
       }
     },
     {
+      "id": "NS-G7-T2-04-01-Q8",
+      "objective": "NS-G7-T2-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which taste is strongest in plain cocoa powder that has no sugar added?",
+        "options": {
+          "a": "bitter",
+          "b": "salty",
+          "c": "sweet"
+        },
+        "hint": "Think about why people usually add sugar to cocoa.",
+        "why": "Plain cocoa powder tastes bitter, which is why sugar is usually added. Bitter is one of the four tastes the tongue can sense, with salty, sweet and sour."
+      },
+      "af": {
+        "prompt": "Watter smaak is die sterkste in gewone kakaopoeier waarby geen suiker gevoeg is nie?",
+        "options": {
+          "a": "bitter",
+          "b": "sout",
+          "c": "soet"
+        },
+        "hint": "Dink aan hoekom mense gewoonlik suiker by kakao voeg.",
+        "why": "Gewone kakaopoeier proe bitter, en daarom word suiker gewoonlik bygevoeg. Bitter is een van die vier smake wat die tong kan waarneem, saam met sout, soet en suur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_TASTES",
+        "c": "MIXES_UP_TASTES"
+      }
+    },
+    {
       "id": "NS-G7-T2-04-02-Q1",
       "objective": "NS-G7-T2-04-02",
       "format": "true_false",
@@ -12255,6 +13180,154 @@
         "why": "Asyn is 'n suur; koeksoda en bleikmiddel is basisse. Suiwer water is neutraal."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NS-G7-T2-04-02-Q4",
+      "objective": "NS-G7-T2-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why is it important to learn about acids and bases?",
+        "options": {
+          "a": "Many foods and household products are acids or bases, and some are corrosive, so we must use them safely.",
+          "b": "They are found only in laboratories, so only scientists need to know about them.",
+          "c": "All acids and bases are safe, so they can be used in any way."
+        },
+        "hint": "Think about the kitchen and the cleaning cupboard.",
+        "why": "Acids and bases are an important group of chemicals: we find them in foods, cleaners and pool chemicals, and many are corrosive, so knowing about them helps us use them safely."
+      },
+      "af": {
+        "prompt": "Hoekom is dit belangrik om van sure en basisse te leer?",
+        "options": {
+          "a": "Baie voedsel en huishoudelike produkte is sure of basisse, en sommige is korrosief, so ons moet hulle veilig gebruik.",
+          "b": "Hulle word net in laboratoriums gevind, so net wetenskaplikes hoef van hulle te weet.",
+          "c": "Alle sure en basisse is veilig, so hulle kan op enige manier gebruik word."
+        },
+        "hint": "Dink aan die kombuis en die skoonmaakkas.",
+        "why": "Sure en basisse is 'n belangrike groep chemikalieë: ons vind hulle in voedsel, skoonmaakmiddels en swembadchemikalieë, en baie is korrosief, so kennis van hulle help ons om hulle veilig te gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ACIDS_BASES_RARE",
+        "c": "TASTES_UNKNOWN_CHEMICALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-02-Q5",
+      "objective": "NS-G7-T2-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these workers use chemicals from the group of acids and bases in their work? Tap all of them.",
+        "options": {
+          "a": "a baker who adds bicarbonate of soda to scones",
+          "b": "a pool cleaner who adds pool acid to a swimming pool",
+          "c": "a cleaner who uses bleach on a bathroom floor",
+          "d": "a tailor who sews a button onto a shirt"
+        },
+        "hint": "Think about which substances are acids or bases.",
+        "why": "Bicarbonate of soda and bleach are bases, and pool acid is an acid. Acids and bases are used in many jobs. Sewing on a button uses no chemical from this group."
+      },
+      "af": {
+        "prompt": "Watter van hierdie werkers gebruik chemikalieë uit die groep sure en basisse in hul werk? Tik almal.",
+        "options": {
+          "a": "'n bakker wat koeksoda by skons voeg",
+          "b": "'n swembadskoonmaker wat swembadsuur by 'n swembad voeg",
+          "c": "'n skoonmaker wat bleikmiddel op 'n badkamervloer gebruik",
+          "d": "'n kleremaker wat 'n knoop aan 'n hemp werk"
+        },
+        "hint": "Dink aan watter stowwe sure of basisse is.",
+        "why": "Koeksoda en bleikmiddel is basisse, en swembadsuur is 'n suur. Sure en basisse word in baie werke gebruik. Om 'n knoop aan te werk, gebruik geen chemikalie uit hierdie groep nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NS-G7-T2-04-02-Q6",
+      "objective": "NS-G7-T2-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Oven cleaner is a strong household cleaner. In which group of chemicals does it belong? Oven cleaner is a ___.",
+        "options": {
+          "a": "base",
+          "b": "acid",
+          "c": "neutral"
+        },
+        "hint": "Recall the examples of acids, bases and neutrals you have learnt.",
+        "why": "Household cleaners, such as oven cleaner, are bases, and many are corrosive. Acids and bases are an important group of chemicals that we meet at home, so it helps to know which is which."
+      },
+      "af": {
+        "prompt": "Oondskoonmaker is 'n sterk huishoudelike skoonmaakmiddel. In watter groep chemikalieë hoort dit? Oondskoonmaker is 'n ___.",
+        "options": {
+          "a": "basis",
+          "b": "suur",
+          "c": "neutrale stof"
+        },
+        "hint": "Onthou die voorbeelde van sure, basisse en neutrale stowwe wat jy geleer het.",
+        "why": "Huishoudelike skoonmaakmiddels, soos oondskoonmaker, is basisse, en baie is korrosief. Sure en basisse is 'n belangrike groep chemikalieë wat ons by die huis teëkom, so dit help om te weet watter is watter."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ACIDS_AND_BASES",
+        "c": "MIXES_UP_NEUTRALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-02-Q7",
+      "objective": "NS-G7-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A school science storeroom, a farm shed and a home kitchen all contain acids and bases. What does this tell you?",
+        "options": {
+          "a": "Acids and bases are an important group of chemicals that people use in many places.",
+          "b": "Acids and bases are rare and are really found only in laboratories.",
+          "c": "Because some are kept in kitchens, all acids and bases must be safe to eat."
+        },
+        "hint": "Think about how many different places these chemicals turn up.",
+        "why": "Acids and bases are found in schools, on farms and in homes, so they are an important group of chemicals. Some are foods, but many others are corrosive, so they are not all safe to eat."
+      },
+      "af": {
+        "prompt": "'n Skool se wetenskapstoorkamer, 'n plaasskuur en 'n huiskombuis bevat almal sure en basisse. Wat vertel dit jou?",
+        "options": {
+          "a": "Sure en basisse is 'n belangrike groep chemikalieë wat mense op baie plekke gebruik.",
+          "b": "Sure en basisse is skaars en word eintlik net in laboratoriums gevind.",
+          "c": "Omdat sommige in kombuise gehou word, moet alle sure en basisse veilig wees om te eet."
+        },
+        "hint": "Dink aan op hoeveel verskillende plekke hierdie chemikalieë voorkom.",
+        "why": "Sure en basisse word in skole, op plase en in huise gevind, so hulle is 'n belangrike groep chemikalieë. Sommige is voedsel, maar baie ander is korrosief, so hulle is nie almal veilig om te eet nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ACIDS_BASES_RARE",
+        "c": "TASTES_UNKNOWN_CHEMICALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-02-Q8",
+      "objective": "NS-G7-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lwazi reads the labels in a kitchen cupboard: vinegar, bicarbonate of soda, cooking oil and sugar. Which two belong to the group of acids and bases?",
+        "options": {
+          "a": "vinegar and bicarbonate of soda",
+          "b": "cooking oil and sugar",
+          "c": "sugar and vinegar"
+        },
+        "hint": "Find the ones that are neutral first.",
+        "why": "Vinegar is an acid and bicarbonate of soda is a base. Cooking oil and sugar (in solution) are neutrals, so they are not in this group."
+      },
+      "af": {
+        "prompt": "Lwazi lees die etikette in 'n kombuiskas: asyn, koeksoda, kookolie en suiker. Watter twee behoort aan die groep sure en basisse?",
+        "options": {
+          "a": "asyn en koeksoda",
+          "b": "kookolie en suiker",
+          "c": "suiker en asyn"
+        },
+        "hint": "Vind eers die neutrale stowwe.",
+        "why": "Asyn is 'n suur en koeksoda is 'n basis. Kookolie en suiker (in oplossing) is neutraal, so hulle is nie in hierdie groep nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NEUTRALS",
+        "c": "MIXES_UP_NEUTRALS"
+      }
     },
     {
       "id": "NS-G7-T2-04-03-Q1",
@@ -12456,6 +13529,36 @@
       }
     },
     {
+      "id": "NS-G7-T2-04-03-Q8",
+      "objective": "NS-G7-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Siphokazi sorts foods into acids, bases and neutrals. In which group should she put the juice of sour green apples?",
+        "options": {
+          "a": "acids",
+          "b": "bases",
+          "c": "neutrals"
+        },
+        "hint": "Think about the properties of each group.",
+        "why": "Juice from sour green apples is a fruit juice, and fruit juices are acids: acids taste sour."
+      },
+      "af": {
+        "prompt": "Siphokazi sorteer voedsel in sure, basisse en neutrale stowwe. In watter groep moet sy die sap van suur groen appels plaas?",
+        "options": {
+          "a": "sure",
+          "b": "basisse",
+          "c": "neutrale stowwe"
+        },
+        "hint": "Dink aan die eienskappe van elke groep.",
+        "why": "Sap van suur groen appels is 'n vrugtesap, en vrugtesappe is sure: sure proe suur."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ACIDS_AND_BASES",
+        "c": "MIXES_UP_NEUTRALS"
+      }
+    },
+    {
       "id": "NS-G7-T2-04-04-Q1",
       "objective": "NS-G7-T2-04-04",
       "format": "choose_all",
@@ -12619,6 +13722,55 @@
       }
     },
     {
+      "id": "NS-G7-T2-04-04-Q7",
+      "objective": "NS-G7-T2-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "A learner lists substances for a poster about acids. Which of these belong on it? Tap all of them.",
+        "options": {
+          "a": "apple juice",
+          "b": "tartaric acid",
+          "c": "grape juice",
+          "d": "bicarbonate of soda",
+          "e": "cooking oil"
+        },
+        "hint": "Check each one: acid, base or neutral?",
+        "why": "Fruit juices, such as apple juice and grape juice, and tartaric acid are acids. Bicarbonate of soda is a base and cooking oil is neutral."
+      },
+      "af": {
+        "prompt": "'n Leerder maak 'n lys stowwe vir 'n plakkaat oor sure. Watter van hierdie hoort daarop? Tik almal.",
+        "options": {
+          "a": "appelsap",
+          "b": "wynsteensuur",
+          "c": "druiwesap",
+          "d": "koeksoda",
+          "e": "kookolie"
+        },
+        "hint": "Kyk na elkeen: suur, basis of neutraal?",
+        "why": "Vrugtesappe, soos appelsap en druiwesap, en wynsteensuur is sure. Koeksoda is 'n basis en kookolie is neutraal."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NS-G7-T2-04-04-Q8",
+      "objective": "NS-G7-T2-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Orange juice tastes sweet, so it cannot be an acid.",
+        "hint": "Can a food have more than one taste at the same time?",
+        "why": "False: orange juice is a fruit juice, and fruit juices are acids. It contains sugar too, so it can taste sweet and sour at the same time."
+      },
+      "af": {
+        "prompt": "Lemoensap proe soet, so dit kan nie 'n suur wees nie.",
+        "hint": "Kan 'n voedsel meer as een smaak op dieselfde tyd hê?",
+        "why": "Onwaar: lemoensap is 'n vrugtesap, en vrugtesappe is sure. Dit bevat ook suiker, so dit kan terselfdertyd soet en suur proe."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MIXES_UP_TASTES"
+      }
+    },
+    {
       "id": "NS-G7-T2-04-05-Q1",
       "objective": "NS-G7-T2-04-05",
       "format": "choose_all",
@@ -12767,6 +13919,66 @@
         "why": "Basisse proe bitter, voel glibberig op die vel, en baie is korrosief. Sure proe suur en voel grof."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NS-G7-T2-04-05-Q7",
+      "objective": "NS-G7-T2-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Soapy water feels slippery between the fingers. This is a property of a ___.",
+        "options": {
+          "a": "base",
+          "b": "acid",
+          "c": "neutral"
+        },
+        "hint": "Recall how each group feels on the skin.",
+        "why": "Bases, such as most soaps, feel slippery on the skin. Acids feel rough, and neutrals are neither acids nor bases."
+      },
+      "af": {
+        "prompt": "Seepwater voel glibberig tussen die vingers. Dit is 'n eienskap van 'n ___.",
+        "options": {
+          "a": "basis",
+          "b": "suur",
+          "c": "neutrale stof"
+        },
+        "hint": "Onthou hoe elke groep op die vel voel.",
+        "why": "Basisse, soos die meeste soorte seep, voel glibberig op die vel. Sure voel grof, en neutrale stowwe is nie sure of basisse nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ACIDS_AND_BASES",
+        "c": "MIXES_UP_NEUTRALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-05-Q8",
+      "objective": "NS-G7-T2-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two bases are tested. Base X dissolves in water. Base Y does not dissolve in water. Which one is an alkali?",
+        "options": {
+          "a": "base X",
+          "b": "base Y",
+          "c": "both of them"
+        },
+        "hint": "What does being an alkali have to do with water?",
+        "why": "Soluble bases are called alkalis. Base X dissolves in water, so it is an alkali; base Y does not dissolve, so it is not."
+      },
+      "af": {
+        "prompt": "Twee basisse word getoets. Basis X los in water op. Basis Y los nie in water op nie. Watter een is 'n alkali?",
+        "options": {
+          "a": "basis X",
+          "b": "basis Y",
+          "c": "albei"
+        },
+        "hint": "Wat het om 'n alkali te wees met water te doen?",
+        "why": "Oplosbare basisse word alkalieë genoem. Basis X los in water op, so dit is 'n alkali; basis Y los nie op nie, so dit is nie een nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ALKALI",
+        "c": "MIXES_UP_ALKALI"
+      }
     },
     {
       "id": "NS-G7-T2-04-06-Q1",
@@ -12927,6 +14139,66 @@
         "b": "MIXES_UP_NEUTRALS",
         "c": "MIXES_UP_NEUTRALS",
         "d": "MIXES_UP_NEUTRALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-06-Q7",
+      "objective": "NS-G7-T2-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A liquid leaves red litmus red and blue litmus blue. Which of these could it be?",
+        "options": {
+          "a": "salt solution",
+          "b": "vinegar",
+          "c": "washing powder solution"
+        },
+        "hint": "Think about what each substance would do to the litmus papers.",
+        "why": "Neither paper changed, so the liquid is neutral, like salt solution. Vinegar, an acid, would turn blue litmus red; washing powder solution, a base, would turn red litmus blue."
+      },
+      "af": {
+        "prompt": "'n Vloeistof laat rooi lakmoes rooi en blou lakmoes blou. Watter van hierdie kan dit wees?",
+        "options": {
+          "a": "soutoplossing",
+          "b": "asyn",
+          "c": "waspoeieroplossing"
+        },
+        "hint": "Dink aan wat elke stof met die lakmoespapiere sou doen.",
+        "why": "Geen papier het verander nie, so die vloeistof is neutraal, soos soutoplossing. Asyn, 'n suur, sou blou lakmoes rooi maak; waspoeieroplossing, 'n basis, sou rooi lakmoes blou maak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NEUTRALS",
+        "c": "MIXES_UP_NEUTRALS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-06-Q8",
+      "objective": "NS-G7-T2-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which pair are both neutrals?",
+        "options": {
+          "a": "pure water and cooking oil",
+          "b": "vinegar and salt solution",
+          "c": "washing powder solution and sugar solution"
+        },
+        "hint": "Both substances in the pair must be neither an acid nor a base.",
+        "why": "Pure water and cooking oil are both neutrals. Vinegar is an acid and washing powder solution is a base, so each of the other pairs has one substance that is not neutral."
+      },
+      "af": {
+        "prompt": "Watter paar is albei neutrale stowwe?",
+        "options": {
+          "a": "suiwer water en kookolie",
+          "b": "asyn en soutoplossing",
+          "c": "waspoeieroplossing en suikeroplossing"
+        },
+        "hint": "Albei stowwe in die paar moet nie 'n suur of 'n basis wees nie.",
+        "why": "Suiwer water en kookolie is albei neutraal. Asyn is 'n suur en waspoeieroplossing is 'n basis, so elk van die ander pare het een stof wat nie neutraal is nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NEUTRALS",
+        "c": "MIXES_UP_NEUTRALS"
       }
     },
     {
@@ -13276,6 +14548,96 @@
       "answer": "a",
       "mixUps": {
         "b": "ONE_LITMUS_ENOUGH",
+        "c": "MIXES_UP_LITMUS_COLOURS"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-08-Q6",
+      "objective": "NS-G7-T2-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A learner records her results for liquid P: red litmus stayed red; blue litmus turned red. What is liquid P?",
+        "options": {
+          "a": "an acid",
+          "b": "a base",
+          "c": "a neutral"
+        },
+        "hint": "Look at both results, not only one.",
+        "why": "Blue litmus turning red shows an acid. If she had looked only at the red litmus, which stayed red, P could have been an acid or a neutral: that is why both papers are used."
+      },
+      "af": {
+        "prompt": "'n Leerder skryf haar resultate vir vloeistof P neer: rooi lakmoes het rooi gebly; blou lakmoes het rooi geword. Wat is vloeistof P?",
+        "options": {
+          "a": "'n suur",
+          "b": "'n basis",
+          "c": "'n neutrale stof"
+        },
+        "hint": "Kyk na albei resultate, nie net een nie.",
+        "why": "Blou lakmoes wat rooi word, wys 'n suur. As sy net na die rooi lakmoes gekyk het, wat rooi gebly het, kon P 'n suur of 'n neutrale stof wees: daarom word albei papiere gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LITMUS_COLOURS",
+        "c": "ONE_LITMUS_ENOUGH"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-08-Q7",
+      "objective": "NS-G7-T2-04-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Zola tests a liquid with red litmus only. The paper stays red, and she writes 'acid'. What is the problem with her conclusion?",
+        "options": {
+          "a": "A neutral also leaves red litmus red, so she also needed blue litmus.",
+          "b": "Red litmus turns blue in an acid, so she misread the colour.",
+          "c": "There is no problem: red litmus stays red only in acids."
+        },
+        "hint": "In which groups does red litmus stay red?",
+        "why": "Red litmus stays red in acids and in neutrals, so one paper cannot decide. Blue litmus turning red would show an acid; blue litmus staying blue would show a neutral."
+      },
+      "af": {
+        "prompt": "Zola toets 'n vloeistof net met rooi lakmoes. Die papier bly rooi, en sy skryf 'suur' neer. Wat is die probleem met haar gevolgtrekking?",
+        "options": {
+          "a": "'n Neutrale stof laat ook rooi lakmoes rooi, so sy het ook blou lakmoes nodig gehad.",
+          "b": "Rooi lakmoes word blou in 'n suur, so sy het die kleur nie reg gelees nie.",
+          "c": "Daar is geen probleem nie: rooi lakmoes bly net in sure rooi."
+        },
+        "hint": "In watter groepe bly rooi lakmoes rooi?",
+        "why": "Rooi lakmoes bly rooi in sure en in neutrale stowwe, so een papier kan nie besluit nie. As blou lakmoes rooi word, wys dit 'n suur; as blou lakmoes blou bly, wys dit 'n neutrale stof."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LITMUS_COLOURS",
+        "c": "ONE_LITMUS_ENOUGH"
+      }
+    },
+    {
+      "id": "NS-G7-T2-04-08-Q8",
+      "objective": "NS-G7-T2-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Only red litmus paper is available. Which pair of liquids can NOT be told apart with it?",
+        "options": {
+          "a": "vinegar and sugar solution",
+          "b": "washing powder solution and sugar solution",
+          "c": "washing powder solution and vinegar"
+        },
+        "hint": "Work out what red litmus does in each liquid.",
+        "why": "Red litmus stays red in vinegar (an acid) and in sugar solution (a neutral), so it cannot tell them apart: blue litmus is needed too. Red litmus turns blue in washing powder solution (a base), so the other pairs can be told apart."
+      },
+      "af": {
+        "prompt": "Net rooi lakmoespapier is beskikbaar. Watter paar vloeistowwe kan NIE daarmee van mekaar onderskei word nie?",
+        "options": {
+          "a": "asyn en suikeroplossing",
+          "b": "waspoeieroplossing en suikeroplossing",
+          "c": "waspoeieroplossing en asyn"
+        },
+        "hint": "Werk uit wat rooi lakmoes in elke vloeistof doen.",
+        "why": "Rooi lakmoes bly rooi in asyn ('n suur) en in suikeroplossing ('n neutrale stof), so dit kan hulle nie onderskei nie: blou lakmoes is ook nodig. Rooi lakmoes word blou in waspoeieroplossing ('n basis), so die ander pare kan onderskei word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_LITMUS_COLOURS",
         "c": "MIXES_UP_LITMUS_COLOURS"
       }
     },
@@ -17372,6 +18734,36 @@
       }
     },
     {
+      "id": "NS-G7-T3-03-10-Q8",
+      "objective": "NS-G7-T3-03-10",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "On a sunny day, a person standing in the shade of a tree feels cooler than in the sunshine nearby, although the air around both spots is about the same temperature. Which explanation is best?",
+        "options": {
+          "a": "The leaves block the Sun's radiation, which reaches a person without needing contact or moving air.",
+          "b": "The shade makes cold, which flows into the person.",
+          "c": "The tree stops heat from being conducted through the air."
+        },
+        "hint": "The air is about the same in both spots. What else reaches a person in the sunshine?",
+        "why": "Radiation transfers heat without contact or moving particles. In the sun, the Sun's radiation falls straight on the person; in the shade, the leaves block most of it. Cold does not flow."
+      },
+      "af": {
+        "prompt": "Op 'n sonnige dag voel iemand wat in die skaduwee van 'n boom staan, koeler as in die sonskyn naby, hoewel die lug om albei plekke omtrent ewe warm is. Watter verduideliking is die beste?",
+        "options": {
+          "a": "Die blare keer die Son se straling, wat iemand bereik sonder kontak of bewegende lug.",
+          "b": "Die skaduwee maak koue, wat na die persoon toe vloei.",
+          "c": "Die boom keer dat hitte deur die lug gelei word."
+        },
+        "hint": "Die lug is omtrent dieselfde op albei plekke. Wat bereik nog iemand in die sonskyn?",
+        "why": "Straling dra hitte oor sonder kontak of bewegende deeltjies. In die son val die Son se straling direk op die persoon; in die skaduwee keer die blare die meeste daarvan. Koue vloei nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "HEAT_FLOWS_COLD_TO_HOT",
+        "c": "MIXES_UP_HEAT_TRANSFER"
+      }
+    },
+    {
       "id": "NS-G7-T3-03-11-Q1",
       "objective": "NS-G7-T3-03-11",
       "format": "choose_one",
@@ -18366,6 +19758,46 @@
       "answer": ["a", "b", "c"]
     },
     {
+      "id": "NS-G7-T3-04-02-Q8",
+      "objective": "NS-G7-T3-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "A car is parked in the sun with its windows closed. Match each way heat moves in the car to its name.",
+        "options": {
+          "a": "sunlight shining through the windscreen onto the dashboard",
+          "b": "a hot metal seat-belt buckle warming a hand that touches it",
+          "c": "air warmed by the hot dashboard rising and moving around inside the car"
+        },
+        "targets": {
+          "1": "radiation",
+          "2": "conduction",
+          "3": "convection"
+        },
+        "hint": "Does the heat arrive without touching, by touching, or with moving air?",
+        "why": "Sunlight reaches the dashboard by radiation, the buckle heats the hand by conduction (touch), and warmed air moving around the car is convection. Heat moves in all three ways."
+      },
+      "af": {
+        "prompt": "'n Motor staan in die son met sy vensters toe. Pas elke manier waarop hitte in die motor beweeg by sy naam.",
+        "options": {
+          "a": "sonlig wat deur die voorruit op die paneelbord skyn",
+          "b": "'n warm metaalgespe van 'n veiligheidsgordel wat 'n hand wat daaraan raak, warm maak",
+          "c": "lug wat deur die warm paneelbord verhit word en binne die motor opstyg en rondbeweeg"
+        },
+        "targets": {
+          "1": "straling",
+          "2": "geleiding",
+          "3": "konveksie"
+        },
+        "hint": "Kom die hitte aan sonder aanraking, deur aanraking, of met bewegende lug?",
+        "why": "Sonlig bereik die paneelbord deur straling, die gespe verhit die hand deur geleiding (aanraking), en verhitte lug wat in die motor rondbeweeg, is konveksie. Hitte beweeg op al drie maniere."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
       "id": "NS-G7-T3-04-03-Q1",
       "objective": "NS-G7-T3-04-03",
       "format": "true_false",
@@ -18539,6 +19971,36 @@
       "answer": "true",
       "mixUps": {
         "false": "INSULATION_ONE_WAY"
+      }
+    },
+    {
+      "id": "NS-G7-T3-04-03-Q8",
+      "objective": "NS-G7-T3-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Some buildings have windows made of two sheets of glass with a layer of trapped air between them. What does this do?",
+        "options": {
+          "a": "It slows heat loss in winter and heat gain in summer.",
+          "b": "It only helps in winter, by keeping heat in.",
+          "c": "The trapped air makes heat, which warms the room."
+        },
+        "hint": "Think about what trapped air does to heat transfer.",
+        "why": "Trapped air is a good insulator. It slows heat transfer in both directions: less heat escapes in winter and less heat gets in during summer. It does not make heat."
+      },
+      "af": {
+        "prompt": "Sommige geboue het vensters van twee glasplate met 'n laag vasgevangde lug tussen hulle. Wat doen dit?",
+        "options": {
+          "a": "Dit verminder hitteverlies in die winter en hittewins in die somer.",
+          "b": "Dit help net in die winter, deur hitte binne te hou.",
+          "c": "Die vasgevangde lug maak hitte, wat die kamer verwarm."
+        },
+        "hint": "Dink aan wat vasgevangde lug aan hitte-oordrag doen.",
+        "why": "Vasgevangde lug is 'n goeie isolator. Dit vertraag hitte-oordrag in albei rigtings: minder hitte ontsnap in die winter en minder hitte kom in die somer in. Dit maak nie hitte nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INSULATION_ONE_WAY",
+        "c": "INSULATORS_MAKE_HEAT"
       }
     },
     {
@@ -19072,6 +20534,85 @@
         "why": "Waar: die matte van 'n matjieshuis kan opgelig of opgerol word sodat lug in warm weer deurbeweeg, en weer toegemaak word as dit koud is."
       },
       "answer": "true"
+    },
+    {
+      "id": "NS-G7-T3-04-06-Q6",
+      "objective": "NS-G7-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two rooms stand side by side in the hot summer sun. One has a thick thatched roof; the other has a thin metal roof and no ceiling. Which room is likely to be cooler at midday, and why?",
+        "options": {
+          "a": "The thatched room, because thatch is a good insulator that slows heat getting in.",
+          "b": "The metal-roofed room, because metal is a good insulator.",
+          "c": "The metal-roofed room, because heat cannot pass through a solid roof."
+        },
+        "hint": "Compare how well thatch and thin metal conduct heat.",
+        "why": "Thin metal conducts heat quickly into the room. Thick thatch traps air and is a good insulator, so it slows heat transfer and the room stays cooler. Traditional thatched homes use this."
+      },
+      "af": {
+        "prompt": "Twee kamers staan langs mekaar in die warm somerson. Een het 'n dik grasdak; die ander het 'n dun metaaldak en geen plafon nie. Watter kamer sal waarskynlik om middag koeler wees, en hoekom?",
+        "options": {
+          "a": "Die kamer met die grasdak, want grasdak is 'n goeie isolator wat hitte vertraag.",
+          "b": "Die kamer met die metaaldak, want metaal is 'n goeie isolator.",
+          "c": "Die kamer met die metaaldak, want hitte kan nie deur 'n soliede dak beweeg nie."
+        },
+        "hint": "Vergelyk hoe goed grasdak en dun metaal hitte gelei.",
+        "why": "Dun metaal gelei hitte vinnig die kamer in. Dik grasdak vang lug vas en is 'n goeie isolator, so dit vertraag hitte-oordrag en die kamer bly koeler. Tradisionele huise met grasdakke maak hiervan gebruik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_HEAT_CONDUCTORS",
+        "c": "HEAT_STAYS_AT_SOURCE"
+      }
+    },
+    {
+      "id": "NS-G7-T3-04-06-Q7",
+      "objective": "NS-G7-T3-04-06",
+      "format": "true_false",
+      "en": {
+        "prompt": "Traditional mud-walled, thatched homes need a lot of energy for heating and cooling, because mud and thatch let heat through easily.",
+        "hint": "Are mud and thatch conductors or insulators of heat?",
+        "why": "False: thick mud walls and thatch slow heat transfer, so these homes stay cooler in summer and warmer in winter with little extra energy. They are designed for our climate and are energy efficient."
+      },
+      "af": {
+        "prompt": "Tradisionele huise met moddermure en grasdakke het baie energie nodig vir verwarming en verkoeling, omdat modder en grasdak hitte maklik deurlaat.",
+        "hint": "Is modder en grasdak geleiers of isolators van hitte?",
+        "why": "Onwaar: dik moddermure en grasdak vertraag hitte-oordrag, so hierdie huise bly koeler in die somer en warmer in die winter met min ekstra energie. Hulle is vir ons klimaat ontwerp en is energiedoeltreffend."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MIXES_UP_HEAT_CONDUCTORS"
+      }
+    },
+    {
+      "id": "NS-G7-T3-04-06-Q8",
+      "objective": "NS-G7-T3-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A traditional home is described as 'energy efficient'. What does this mean?",
+        "options": {
+          "a": "It stays comfortable while using little energy for heating or cooling.",
+          "b": "It makes its own energy from nothing.",
+          "c": "It needs a lot of electricity to stay comfortable."
+        },
+        "hint": "Think about how much energy is needed to keep the people inside comfortable.",
+        "why": "An energy-efficient home keeps people comfortable while using little energy. Thick walls, thatch and small windows slow heat transfer, so little heating or cooling is needed. Energy is never made from nothing."
+      },
+      "af": {
+        "prompt": "'n Tradisionele huis word as 'energiedoeltreffend' beskryf. Wat beteken dit?",
+        "options": {
+          "a": "Dit bly gemaklik terwyl min energie vir verwarming of verkoeling gebruik word.",
+          "b": "Dit maak sy eie energie uit niks.",
+          "c": "Dit het baie elektrisiteit nodig om gemaklik te bly."
+        },
+        "hint": "Dink aan hoeveel energie nodig is om die mense binne gemaklik te hou.",
+        "why": "'n Energiedoeltreffende huis hou mense gemaklik terwyl min energie gebruik word. Dik mure, grasdakke en klein vensters vertraag hitte-oordrag, so min verwarming of verkoeling is nodig. Energie word nooit uit niks gemaak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ENERGY_CREATED",
+        "c": "ENERGY_EFFICIENT_UNCLEAR"
+      }
     },
     {
       "id": "NS-G7-T3-05-01-Q1",
@@ -20259,6 +21800,55 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-01-Q7",
+      "objective": "NS-G7-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Only a tiny part of the Sun's light and heat reaches the Earth. Why?",
+        "options": {
+          "a": "The Sun radiates in all directions, and the Earth is a small, far-off target, so most goes off into space.",
+          "b": "The Sun aims most of its light at the Earth, but clouds block nearly all of it.",
+          "c": "The Sun sends light only towards the planets, so the Earth must share it with them."
+        },
+        "hint": "Picture a bare light bulb in the middle of a big hall, and a small ball far away from it.",
+        "why": "The Sun radiates heat and light in all directions. The Earth is small and far away, so it catches only a tiny part; the rest travels out into space in every other direction."
+      },
+      "af": {
+        "prompt": "Net 'n baie klein deel van die Son se lig en hitte bereik die Aarde. Hoekom?",
+        "options": {
+          "a": "Die Son straal in alle rigtings uit, en die Aarde is 'n klein teiken ver weg, so die meeste gaan die ruimte in.",
+          "b": "Die Son mik die meeste van sy lig na die Aarde, maar wolke keer byna alles.",
+          "c": "Die Son stuur net lig na die planete, so die Aarde moet dit met hulle deel."
+        },
+        "hint": "Stel jou 'n kaal gloeilamp in die middel van 'n groot saal voor, en 'n klein bal ver daarvan af.",
+        "why": "Die Son straal hitte en lig in alle rigtings uit. Die Aarde is klein en ver weg, so dit vang net 'n baie klein deel op; die res beweeg in elke ander rigting die ruimte in."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUN_AIMS_AT_EARTH",
+        "c": "SUN_AIMS_AT_EARTH"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-01-Q8",
+      "objective": "NS-G7-T4-01-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "At night, the Sun stops sending out light, and it starts again in the morning.",
+        "hint": "Where is the Sun's light going while it is night in South Africa?",
+        "why": "False: the Sun radiates heat and light in all directions all the time. At night our side of the Earth faces away from the Sun, while the other side has daytime."
+      },
+      "af": {
+        "prompt": "Snags hou die Son op om lig uit te stuur, en in die oggend begin dit weer.",
+        "hint": "Waarheen gaan die Son se lig terwyl dit nag in Suid-Afrika is?",
+        "why": "Onwaar: die Son straal heeltyd hitte en lig in alle rigtings uit. Snags wys ons kant van die Aarde weg van die Son, terwyl die ander kant dag het."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "SUN_SWITCHES_OFF"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-02-Q1",
       "objective": "NS-G7-T4-01-02",
       "format": "choose_all",
@@ -20639,6 +22229,34 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-03-Q8",
+      "objective": "NS-G7-T4-01-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these happen because the Earth spins on its axis once a day? Tap all of them.",
+        "options": {
+          "a": "day and night take turns",
+          "b": "the Sun seems to rise in the morning and set in the evening",
+          "c": "the four seasons follow each other",
+          "d": "a year lasts about 365 days"
+        },
+        "hint": "Which of these repeat every 24 hours, and which take a year?",
+        "why": "One spin on the axis takes a day, so it causes day and night and the Sun's daily rising and setting. The seasons and the length of a year come from the Earth's orbit around the Sun, with its tilted axis."
+      },
+      "af": {
+        "prompt": "Watter van hierdie gebeur omdat die Aarde een keer per dag om sy as draai? Tik almal.",
+        "options": {
+          "a": "dag en nag wissel mekaar af",
+          "b": "die Son lyk of dit soggens opkom en saans ondergaan",
+          "c": "die vier seisoene volg op mekaar",
+          "d": "'n jaar duur omtrent 365 dae"
+        },
+        "hint": "Watter van hierdie herhaal elke 24 uur, en watter neem 'n jaar?",
+        "why": "Een draai om die as neem 'n dag, so dit veroorsaak dag en nag en die Son se daaglikse opkom en ondergaan. Die seisoene en die lengte van 'n jaar kom van die Aarde se wentelbaan om die Son, met sy gekantelde as."
+      },
+      "answer": ["a", "b"]
+    },
+    {
       "id": "NS-G7-T4-01-04-Q1",
       "objective": "NS-G7-T4-01-04",
       "format": "choose_one",
@@ -20822,6 +22440,36 @@
       "answer": ["a", "b", "c"]
     },
     {
+      "id": "NS-G7-T4-01-04-Q8",
+      "objective": "NS-G7-T4-01-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Imagine a straight tunnel along the Earth's axis from the north pole to the south pole. Which point inside the Earth does it pass through?",
+        "options": {
+          "a": "the centre of the Earth",
+          "b": "a point just under the equator, near the surface",
+          "c": "no point: the axis runs around the outside of the Earth"
+        },
+        "hint": "The axis is a straight line from pole to pole.",
+        "why": "The axis is an imaginary line that goes from the north pole, through the centre of the Earth, to the south pole. The equator runs around the middle of the Earth's surface."
+      },
+      "af": {
+        "prompt": "Stel jou 'n reguit tonnel langs die Aarde se as voor, van die noordpool tot by die suidpool. Deur watter punt binne-in die Aarde gaan dit?",
+        "options": {
+          "a": "die middelpunt van die Aarde",
+          "b": "'n punt net onder die ewenaar, naby die oppervlak",
+          "c": "geen punt nie: die as loop om die buitekant van die Aarde"
+        },
+        "hint": "Die as is 'n reguit lyn van pool tot pool.",
+        "why": "Die as is 'n denkbeeldige lyn wat van die noordpool, deur die middelpunt van die Aarde, na die suidpool gaan. Die ewenaar loop om die middel van die Aarde se oppervlak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AXIS_IS_REAL_OR_EQUATOR",
+        "c": "AXIS_IS_REAL_OR_EQUATOR"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-05-Q1",
       "objective": "NS-G7-T4-01-05",
       "format": "choose_one",
@@ -20992,6 +22640,36 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-05-Q8",
+      "objective": "NS-G7-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The Earth's axis is tilted by 23,5° 'from the vertical'. The 23,5° is the angle between the axis and what?",
+        "options": {
+          "a": "an upright (vertical) line",
+          "b": "the line of the equator",
+          "c": "the Earth's path around the Sun"
+        },
+        "hint": "What does 'vertical' mean?",
+        "why": "The vertical is an upright line, straight up and down. The Earth's axis leans 23,5° away from this upright line."
+      },
+      "af": {
+        "prompt": "Die Aarde se as is 23,5° 'van die vertikaal af' gekantel. Die 23,5° is die hoek tussen die as en wat?",
+        "options": {
+          "a": "'n regop (vertikale) lyn",
+          "b": "die lyn van die ewenaar",
+          "c": "die Aarde se pad om die Son"
+        },
+        "hint": "Wat beteken 'vertikaal'?",
+        "why": "Die vertikaal is 'n regop lyn, reguit op en af. Die Aarde se as leun 23,5° weg van hierdie regop lyn."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AXIS_IS_REAL_OR_EQUATOR",
+        "c": "TILT_REFERENCE_MIXED"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-06-Q1",
       "objective": "NS-G7-T4-01-06",
       "format": "true_false",
@@ -21118,6 +22796,91 @@
         "b": "TILT_CHANGES",
         "c": "TILT_CHANGES"
       }
+    },
+    {
+      "id": "NS-G7-T4-01-06-Q6",
+      "objective": "NS-G7-T4-01-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "As the Earth orbits the Sun, its axis stays tilted at 23,5° and keeps pointing in the ___ direction in space.",
+        "options": {
+          "a": "same",
+          "b": "opposite"
+        },
+        "hint": "Think of a tilted globe carried around a lamp in a model of one year.",
+        "why": "The tilt of the Earth's axis does not change as the Earth orbits the Sun: it stays at 23,5° and points the same way in space all year."
+      },
+      "af": {
+        "prompt": "Soos die Aarde om die Son wentel, bly sy as 23,5° gekantel en wys dit aanhoudend in ___ rigting in die ruimte.",
+        "options": {
+          "a": "dieselfde",
+          "b": "die teenoorgestelde"
+        },
+        "hint": "Dink aan 'n gekantelde aardbol wat in 'n model van een jaar om 'n lamp gedra word.",
+        "why": "Die kanteling van die Aarde se as verander nie soos die Aarde om die Son wentel nie: dit bly 23,5° en wys die hele jaar in dieselfde rigting in die ruimte."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TILT_CHANGES"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-06-Q7",
+      "objective": "NS-G7-T4-01-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In March the Earth's axis is tilted 23,5°. What is the tilt in September?",
+        "options": {
+          "a": "23,5°",
+          "b": "0°",
+          "c": "47°"
+        },
+        "hint": "Does the tilt change as the Earth moves around its orbit?",
+        "why": "The tilt of the Earth's axis does not change as the Earth orbits the Sun, so it is 23,5° in March, in September and in every other month."
+      },
+      "af": {
+        "prompt": "In Maart is die Aarde se as 23,5° gekantel. Wat is die kanteling in September?",
+        "options": {
+          "a": "23,5°",
+          "b": "0°",
+          "c": "47°"
+        },
+        "hint": "Verander die kanteling soos die Aarde om sy wentelbaan beweeg?",
+        "why": "Die kanteling van die Aarde se as verander nie soos die Aarde om die Son wentel nie, so dit is 23,5° in Maart, in September en in elke ander maand."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TILT_CHANGES",
+        "c": "TILT_CHANGES"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-06-Q8",
+      "objective": "NS-G7-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these stay the same all year as the Earth orbits the Sun? Tap all of them.",
+        "options": {
+          "a": "the angle of tilt of the axis (23,5°)",
+          "b": "the direction in space that the axis points",
+          "c": "which hemisphere leans towards the Sun",
+          "d": "the season in Cape Town"
+        },
+        "hint": "The tilt is fixed, but the Earth moves to different sides of the Sun.",
+        "why": "The tilt angle and the direction the axis points stay the same. Because the Earth moves to the other side of the Sun, the hemisphere leaning towards the Sun changes, and so do the seasons."
+      },
+      "af": {
+        "prompt": "Watter van hierdie bly die hele jaar dieselfde soos die Aarde om die Son wentel? Tik almal.",
+        "options": {
+          "a": "die kantelhoek van die as (23,5°)",
+          "b": "die rigting in die ruimte waarin die as wys",
+          "c": "watter halfrond na die Son toe leun",
+          "d": "die seisoen in Kaapstad"
+        },
+        "hint": "Die kanteling is vas, maar die Aarde beweeg na verskillende kante van die Son.",
+        "why": "Die kantelhoek en die rigting waarin die as wys, bly dieselfde. Omdat die Aarde na die ander kant van die Son beweeg, verander die halfrond wat na die Son toe leun, en so ook die seisoene."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NS-G7-T4-01-07-Q1",
@@ -21300,6 +23063,36 @@
       "answer": ["a", "b", "c"]
     },
     {
+      "id": "NS-G7-T4-01-07-Q8",
+      "objective": "NS-G7-T4-01-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On a clear day in December, identical sensors measure the solar energy on one square metre of flat ground at midday. One in Polokwane reads about 1 000 units; one in a northern-hemisphere town just as far north of the equator reads about 650 units. What best explains the difference?",
+        "options": {
+          "a": "In December, sunlight falls more directly on the southern hemisphere, so the intensity there is higher.",
+          "b": "Polokwane is much closer to the Sun.",
+          "c": "The Sun gives out more energy towards the south."
+        },
+        "hint": "Think about why the intensity of sunlight changes through the year.",
+        "why": "Because of the tilt of the Earth's axis, in December the southern hemisphere leans towards the Sun, so sunlight falls more directly there and more energy reaches each square metre. Both towns are about the same distance from the Sun."
+      },
+      "af": {
+        "prompt": "Op 'n helder dag in Desember meet eenderse sensors om middaguur die sonenergie op een vierkante meter plat grond. Een in Polokwane lees omtrent 1 000 eenhede; een in 'n dorp in die noordelike halfrond, ewe ver noord van die ewenaar, lees omtrent 650 eenhede. Wat verduidelik die verskil die beste?",
+        "options": {
+          "a": "In Desember val sonlig meer direk op die suidelike halfrond, so die intensiteit is daar hoër.",
+          "b": "Polokwane is baie nader aan die Son.",
+          "c": "Die Son gee meer energie na die suide toe af."
+        },
+        "hint": "Dink aan hoekom die intensiteit van sonlig deur die jaar verander.",
+        "why": "As gevolg van die kanteling van die Aarde se as leun die suidelike halfrond in Desember na die Son toe, so sonlig val meer direk daar en meer energie bereik elke vierkante meter. Albei dorpe is omtrent ewe ver van die Son af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEASONS_FROM_DISTANCE",
+        "c": "SUN_OUTPUT_CHANGES"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-08-Q1",
       "objective": "NS-G7-T4-01-08",
       "format": "best_explanation",
@@ -21452,6 +23245,81 @@
         "why": "Desember is somer, wanneer sonlig die direkste val; Maart is herfs; Junie is winter, wanneer sonlig die skuinsste val. Hierdie verskille in intensiteit gee die seisoene."
       },
       "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "NS-G7-T4-01-08-Q7",
+      "objective": "NS-G7-T4-01-08",
+      "format": "match",
+      "en": {
+        "prompt": "Match each month to its season in the northern hemisphere.",
+        "options": {
+          "a": "January",
+          "b": "April",
+          "c": "July",
+          "d": "October"
+        },
+        "targets": {
+          "1": "summer",
+          "2": "autumn",
+          "3": "winter",
+          "4": "spring"
+        },
+        "hint": "When the southern hemisphere has summer, what does the northern hemisphere have?",
+        "why": "The hemispheres have opposite seasons, because each gets its most intense sunlight at a different time of year. In the northern hemisphere, January is winter, April spring, July summer and October autumn."
+      },
+      "af": {
+        "prompt": "Pas elke maand by sy seisoen in die noordelike halfrond.",
+        "options": {
+          "a": "Januarie",
+          "b": "April",
+          "c": "Julie",
+          "d": "Oktober"
+        },
+        "targets": {
+          "1": "somer",
+          "2": "herfs",
+          "3": "winter",
+          "4": "lente"
+        },
+        "hint": "Wanneer die suidelike halfrond somer het, wat het die noordelike halfrond?",
+        "why": "Die halfronde het teenoorgestelde seisoene, omdat elkeen sy mees intense sonlig op 'n ander tyd van die jaar kry. In die noordelike halfrond is Januarie winter, April lente, Julie somer en Oktober herfs."
+      },
+      "answer": {
+        "a": "3",
+        "b": "4",
+        "c": "1",
+        "d": "2"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-08-Q8",
+      "objective": "NS-G7-T4-01-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In July it is summer in the northern hemisphere and winter in South Africa. Which explanation is correct?",
+        "options": {
+          "a": "In July, sunlight falls more directly on the northern hemisphere, so it gets more intense solar energy.",
+          "b": "In July, the northern hemisphere is much closer to the Sun.",
+          "c": "In July, the Sun gives out more energy towards the north."
+        },
+        "hint": "Think about what changes for each hemisphere during the year.",
+        "why": "Because of the tilt, in July the northern hemisphere leans towards the Sun: sunlight falls more directly there and is more intense, giving summer. The southern hemisphere gets slanting, less intense sunlight, giving winter."
+      },
+      "af": {
+        "prompt": "In Julie is dit somer in die noordelike halfrond en winter in Suid-Afrika. Watter verduideliking is korrek?",
+        "options": {
+          "a": "In Julie val sonlig meer direk op die noordelike halfrond, so dit kry meer intense sonenergie.",
+          "b": "In Julie is die noordelike halfrond baie nader aan die Son.",
+          "c": "In Julie gee die Son meer energie na die noorde toe af."
+        },
+        "hint": "Dink aan wat vir elke halfrond deur die jaar verander.",
+        "why": "As gevolg van die kanteling leun die noordelike halfrond in Julie na die Son toe: sonlig val meer direk daar en is meer intens, wat somer gee. Die suidelike halfrond kry skuins, minder intense sonlig, wat winter gee."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEASONS_FROM_DISTANCE",
+        "c": "SUN_OUTPUT_CHANGES"
+      }
     },
     {
       "id": "NS-G7-T4-01-09-Q1",
@@ -21639,6 +23507,34 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-09-Q8",
+      "objective": "NS-G7-T4-01-09",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order to explain why it is summer in the southern hemisphere in December.",
+        "options": {
+          "a": "The southern hemisphere leans towards the Sun.",
+          "b": "Sunlight falls more directly on the southern hemisphere.",
+          "c": "The solar energy is spread over a smaller area, so it is more intense.",
+          "d": "It is summer in the southern hemisphere."
+        },
+        "hint": "Start with the cause linked to the tilt and end with the season.",
+        "why": "Because of the tilt, in December the southern hemisphere leans towards the Sun. Sunlight falls more directly, the energy is spread over a smaller area and is more intense, so it is summer."
+      },
+      "af": {
+        "prompt": "Sit hierdie in volgorde om te verduidelik hoekom dit in Desember somer in die suidelike halfrond is.",
+        "options": {
+          "a": "Die suidelike halfrond leun na die Son toe.",
+          "b": "Sonlig val meer direk op die suidelike halfrond.",
+          "c": "Die sonenergie word oor 'n kleiner oppervlakte versprei, so dit is meer intens.",
+          "d": "Dit is somer in die suidelike halfrond."
+        },
+        "hint": "Begin met die oorsaak wat met die kanteling verband hou en eindig met die seisoen.",
+        "why": "As gevolg van die kanteling leun die suidelike halfrond in Desember na die Son toe. Sonlig val meer direk, die energie word oor 'n kleiner oppervlakte versprei en is meer intens, so dit is somer."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
       "id": "NS-G7-T4-01-10-Q1",
       "objective": "NS-G7-T4-01-10",
       "format": "choose_one",
@@ -21820,6 +23716,36 @@
         "why": "Lig wat reguit af val, bedek die kleinste oppervlakte en is die mees intens; baie skuins lig bedek die wydste oppervlakte en is die minste intens."
       },
       "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "NS-G7-T4-01-10-Q8",
+      "objective": "NS-G7-T4-01-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "At midday in Johannesburg, a flagpole casts a long shadow in June but a very short one in December. What does the long June shadow tell us?",
+        "options": {
+          "a": "The Sun is lower in the sky, so its rays arrive at a slant and spread over a wider area: it is winter.",
+          "b": "The Sun is much further away in June, so it is winter.",
+          "c": "The Sun gives out less light in June, so it is winter."
+        },
+        "hint": "Think about where the Sun must be in the sky to make a long shadow.",
+        "why": "A long shadow at midday means the Sun is low in the sky. Its rays arrive obliquely and the energy is spread over a wider area, so it is less intense: winter in the southern hemisphere."
+      },
+      "af": {
+        "prompt": "Om middaguur in Johannesburg gooi 'n vlagpaal in Junie 'n lang skaduwee, maar in Desember 'n baie kort een. Wat vertel die lang Junie-skaduwee ons?",
+        "options": {
+          "a": "Die Son is laer in die lug, so sy strale kom skuins aan en versprei oor 'n wyer oppervlakte: dit is winter.",
+          "b": "Die Son is in Junie baie verder weg, so dit is winter.",
+          "c": "Die Son gee in Junie minder lig af, so dit is winter."
+        },
+        "hint": "Dink aan waar die Son in die lug moet wees om 'n lang skaduwee te maak.",
+        "why": "'n Lang skaduwee om middaguur beteken die Son is laag in die lug. Sy strale kom skuins aan en die energie word oor 'n wyer oppervlakte versprei, so dit is minder intens: winter in die suidelike halfrond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SEASONS_FROM_DISTANCE",
+        "c": "SUN_OUTPUT_CHANGES"
+      }
     },
     {
       "id": "NS-G7-T4-01-11-Q1",
@@ -22005,6 +23931,36 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-11-Q8",
+      "objective": "NS-G7-T4-01-11",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why are summer days longer than winter days in South Africa?",
+        "options": {
+          "a": "In summer our hemisphere leans towards the Sun, so a place spends more of each spin of the Earth in sunlight.",
+          "b": "In summer the Earth spins more slowly, so each day lasts longer.",
+          "c": "In summer the Earth is closer to the Sun, so the Sun shines for longer."
+        },
+        "hint": "The Earth always takes the same time to spin once. What else could change how long a place is in daylight?",
+        "why": "The Earth takes the same time to spin once all year. Because of the tilt, in summer our hemisphere leans towards the Sun, so a place is in sunlight for more of each spin: days are longer and nights shorter."
+      },
+      "af": {
+        "prompt": "Hoekom is somerdae in Suid-Afrika langer as winterdae?",
+        "options": {
+          "a": "In die somer leun ons halfrond na die Son toe, so 'n plek is vir meer van elke draai van die Aarde in sonlig.",
+          "b": "In die somer draai die Aarde stadiger, so elke dag duur langer.",
+          "c": "In die somer is die Aarde nader aan die Son, so die Son skyn langer."
+        },
+        "hint": "Die Aarde neem altyd ewe lank om een keer te draai. Wat anders kan verander hoe lank 'n plek in daglig is?",
+        "why": "Die Aarde neem die hele jaar ewe lank om een keer te draai. As gevolg van die kanteling leun ons halfrond in die somer na die Son toe, so 'n plek is vir meer van elke draai in sonlig: dae is langer en nagte korter."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SPIN_SPEED_CHANGES",
+        "c": "SEASONS_FROM_DISTANCE"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-12-Q1",
       "objective": "NS-G7-T4-01-12",
       "format": "true_false",
@@ -22164,6 +24120,46 @@
       "answer": "true",
       "mixUps": {
         "false": "PLANTS_FOOD_FROM_SOIL"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-12-Q8",
+      "objective": "NS-G7-T4-01-12",
+      "format": "match",
+      "en": {
+        "prompt": "Match each part to its role in how a plant produces food.",
+        "options": {
+          "a": "the Sun",
+          "b": "a leaf",
+          "c": "the food the plant produces"
+        },
+        "targets": {
+          "1": "gives out light",
+          "2": "absorbs the light",
+          "3": "stores energy that the plant and animals can use"
+        },
+        "hint": "Follow the energy: where does it start, where is it taken in, and where is it kept?",
+        "why": "The Sun gives out light, the plant absorbs it (mainly in its leaves), and the plant uses it to produce food that contains energy."
+      },
+      "af": {
+        "prompt": "Pas elke deel by sy rol in hoe 'n plant voedsel produseer.",
+        "options": {
+          "a": "die Son",
+          "b": "'n blaar",
+          "c": "die voedsel wat die plant produseer"
+        },
+        "targets": {
+          "1": "straal lig uit",
+          "2": "absorbeer die lig",
+          "3": "berg energie wat die plant en diere kan gebruik"
+        },
+        "hint": "Volg die energie: waar begin dit, waar word dit opgeneem, en waar word dit gehou?",
+        "why": "Die Son straal lig uit, die plant absorbeer dit (hoofsaaklik in sy blare), en die plant gebruik dit om voedsel te produseer wat energie bevat."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
       }
     },
     {
@@ -22360,6 +24356,34 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-13-Q8",
+      "objective": "NS-G7-T4-01-13",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these depend on plants producing food using sunlight? Tap all of them.",
+        "options": {
+          "a": "a cow that eats grass",
+          "b": "a leopard that eats impala",
+          "c": "a person who eats maize porridge",
+          "d": "a solar panel that makes electricity"
+        },
+        "hint": "Trace each one's food back to where its energy first came from.",
+        "why": "The cow eats plants, the person eats food made from a plant, and the leopard eats impala, which eat plants. All animals depend on plants making food. A solar panel is not alive and uses sunlight directly."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is afhanklik daarvan dat plante voedsel met sonlig produseer? Tik almal.",
+        "options": {
+          "a": "'n koei wat gras eet",
+          "b": "'n luiperd wat rooibokke eet",
+          "c": "'n mens wat mieliepap eet",
+          "d": "'n sonpaneel wat elektrisiteit opwek"
+        },
+        "hint": "Volg elkeen se voedsel terug na waar sy energie eerste vandaan gekom het.",
+        "why": "Die koei eet plante, die mens eet voedsel wat van 'n plant gemaak is, en die luiperd eet rooibokke, wat plante eet. Alle diere is afhanklik van plante wat voedsel maak. 'n Sonpaneel leef nie en gebruik sonlig direk."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "NS-G7-T4-01-14-Q1",
       "objective": "NS-G7-T4-01-14",
       "format": "true_false",
@@ -22533,6 +24557,39 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-14-Q8",
+      "objective": "NS-G7-T4-01-14",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which of these living things does NOT depend on the Sun's energy?",
+        "options": {
+          "a": "an earthworm that lives in dark soil and eats dead leaves",
+          "b": "a mole that lives underground and eats earthworms",
+          "c": "a bat that rests in a dark cave by day and catches insects at night",
+          "d": "None of them: all of them depend on the Sun's energy."
+        },
+        "hint": "Follow each animal's food back to its start.",
+        "why": "Dead leaves were made by plants using sunlight; the mole eats earthworms that fed on such leaves; the insects the bat catches fed on plants. The Sun's energy sustains all life, even in the dark."
+      },
+      "af": {
+        "prompt": "Watter van hierdie lewende dinge is NIE van die Son se energie afhanklik nie?",
+        "options": {
+          "a": "'n erdwurm wat in donker grond woon en dooie blare eet",
+          "b": "'n mol wat onder die grond woon en erdwurms eet",
+          "c": "'n vlermuis wat bedags in 'n donker grot rus en snags insekte vang",
+          "d": "Nie een nie: almal is van die Son se energie afhanklik."
+        },
+        "hint": "Volg elke dier se voedsel terug na die begin.",
+        "why": "Dooie blare is deur plante met sonlig gemaak; die mol eet erdwurms wat van sulke blare gevreet het; die insekte wat die vlermuis vang, het van plante gevreet. Die Son se energie onderhou alle lewe, selfs in die donker."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "ANIMALS_DO_NOT_NEED_SUN",
+        "b": "ANIMALS_DO_NOT_NEED_SUN",
+        "c": "ANIMALS_DO_NOT_NEED_SUN"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-15-Q1",
       "objective": "NS-G7-T4-01-15",
       "format": "choose_all",
@@ -22680,6 +24737,66 @@
       "answer": "true",
       "mixUps": {
         "false": "FOSSIL_FUELS_FROM_ROCK"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-15-Q7",
+      "objective": "NS-G7-T4-01-15",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why can we not make new coal by burying wood in a garden for a few years?",
+        "options": {
+          "a": "Coal forms from buried remains only after millions of years under pressure.",
+          "b": "Coal forms from melted rock, not from plants.",
+          "c": "Wood does turn into coal in a few years, so we can."
+        },
+        "hint": "Think about how long fossil fuels take to form.",
+        "why": "Coal forms from the remains of dead plants that were buried and pressed under many layers for millions of years. A few years is far too short, so we cannot make coal this way."
+      },
+      "af": {
+        "prompt": "Hoekom kan ons nie nuwe steenkool maak deur hout vir 'n paar jaar in 'n tuin te begrawe nie?",
+        "options": {
+          "a": "Steenkool vorm eers ná miljoene jare onder druk uit begrawe oorblyfsels.",
+          "b": "Steenkool vorm uit gesmelte rots, nie uit plante nie.",
+          "c": "Hout verander wel binne 'n paar jaar in steenkool, so ons kan."
+        },
+        "hint": "Dink aan hoe lank fossielbrandstowwe neem om te vorm.",
+        "why": "Steenkool vorm uit die oorblyfsels van dooie plante wat begrawe is en vir miljoene jare onder baie lae saamgedruk is. 'n Paar jaar is heeltemal te kort, so ons kan nie op hierdie manier steenkool maak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_FUELS_FROM_ROCK",
+        "c": "FOSSIL_FUELS_FORM_QUICKLY"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-15-Q8",
+      "objective": "NS-G7-T4-01-15",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Miners sometimes find the shapes of ancient leaves and stems pressed into lumps of coal. What does this tell us?",
+        "options": {
+          "a": "The coal formed from plants that lived millions of years ago.",
+          "b": "The coal formed from melted rock from a volcano.",
+          "c": "The coal is only a few years old."
+        },
+        "hint": "What could have left the shapes of leaves and stems?",
+        "why": "Leaf and stem shapes in coal show that it formed from the remains of plants. They were buried and changed under pressure over millions of years."
+      },
+      "af": {
+        "prompt": "Mynwerkers kry soms die vorms van antieke blare en stingels wat in stukke steenkool vasgedruk is. Wat vertel dit ons?",
+        "options": {
+          "a": "Die steenkool het gevorm uit plante wat miljoene jare gelede geleef het.",
+          "b": "Die steenkool het gevorm uit gesmelte rots van 'n vulkaan.",
+          "c": "Die steenkool is net 'n paar jaar oud."
+        },
+        "hint": "Wat kon die vorms van blare en stingels gelaat het?",
+        "why": "Blaar- en stingelvorms in steenkool wys dat dit uit die oorblyfsels van plante gevorm het. Hulle is begrawe en het oor miljoene jare onder druk verander."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_FUELS_FROM_ROCK",
+        "c": "FOSSIL_FUELS_FORM_QUICKLY"
       }
     },
     {
@@ -22861,6 +24978,46 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-16-Q8",
+      "objective": "NS-G7-T4-01-16",
+      "format": "match",
+      "en": {
+        "prompt": "Match each part of the process to what it does in the forming of coal, oil or gas.",
+        "options": {
+          "a": "layers of mud and soil",
+          "b": "more and more layers on top",
+          "c": "millions of years"
+        },
+        "targets": {
+          "1": "cover the remains of dead plants and animals",
+          "2": "increase the pressure on the remains",
+          "3": "give the pressure time to change the remains into fuel"
+        },
+        "hint": "Ask what each one does to the buried remains.",
+        "why": "Layers of mud and soil cover the remains, more layers increase the pressure, and over millions of years the increased pressure changes the remains into coal, oil or gas."
+      },
+      "af": {
+        "prompt": "Pas elke deel van die proses by wat dit doen wanneer steenkool, olie of gas vorm.",
+        "options": {
+          "a": "lae modder en grond",
+          "b": "al hoe meer lae bo-op",
+          "c": "miljoene jare"
+        },
+        "targets": {
+          "1": "bedek die oorblyfsels van dooie plante en diere",
+          "2": "verhoog die druk op die oorblyfsels",
+          "3": "gee die druk tyd om die oorblyfsels in brandstof te verander"
+        },
+        "hint": "Vra wat elkeen aan die begrawe oorblyfsels doen.",
+        "why": "Lae modder en grond bedek die oorblyfsels, meer lae verhoog die druk, en oor miljoene jare verander die verhoogde druk die oorblyfsels in steenkool, olie of gas."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-17-Q1",
       "objective": "NS-G7-T4-01-17",
       "format": "best_explanation",
@@ -23012,6 +25169,66 @@
       "answer": ["a", "b", "d"]
     },
     {
+      "id": "NS-G7-T4-01-17-Q7",
+      "objective": "NS-G7-T4-01-17",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The energy stored in coal was absorbed from sunlight by ___ that existed millions of years ago.",
+        "options": {
+          "a": "plants",
+          "b": "rocks",
+          "c": "volcanoes"
+        },
+        "hint": "Think about what coal formed from.",
+        "why": "Plants absorbed energy from the Sun millions of years ago. When their remains became coal, that energy stayed stored in it."
+      },
+      "af": {
+        "prompt": "Die energie wat in steenkool geberg is, is uit sonlig geabsorbeer deur ___ wat miljoene jare gelede bestaan het.",
+        "options": {
+          "a": "plante",
+          "b": "rotse",
+          "c": "vulkane"
+        },
+        "hint": "Dink aan waaruit steenkool gevorm het.",
+        "why": "Plante het miljoene jare gelede energie van die Son geabsorbeer. Toe hul oorblyfsels steenkool geword het, het daardie energie daarin geberg gebly."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_FUELS_FROM_ROCK",
+        "c": "FOSSIL_FUELS_FROM_ROCK"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-17-Q8",
+      "objective": "NS-G7-T4-01-17",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Burning coal and drying washing on a line both use energy from the Sun. What is the difference?",
+        "options": {
+          "a": "Coal's energy was stored by plants millions of years ago; the sunlight drying the washing arrives today.",
+          "b": "There is no difference: coal soaks up sunlight underground today.",
+          "c": "Coal's energy came from the heat inside the Earth, not from the Sun."
+        },
+        "hint": "When did the Sun's energy arrive in each case?",
+        "why": "Coal holds solar energy that plants absorbed millions of years ago and that has been stored ever since. Washing on a line is dried by sunlight arriving now."
+      },
+      "af": {
+        "prompt": "Om steenkool te brand en wasgoed aan 'n draad te droog, gebruik albei energie van die Son. Wat is die verskil?",
+        "options": {
+          "a": "Steenkool se energie is miljoene jare gelede deur plante geberg; die sonlig wat die wasgoed droog, kom vandag aan.",
+          "b": "Daar is geen verskil nie: steenkool absorbeer vandag onder die grond sonlig.",
+          "c": "Steenkool se energie kom van die hitte binne-in die Aarde, nie van die Son nie."
+        },
+        "hint": "Wanneer het die Son se energie in elke geval aangekom?",
+        "why": "Steenkool bevat sonenergie wat plante miljoene jare gelede geabsorbeer het en wat sedertdien geberg is. Wasgoed aan 'n draad word deur sonlig gedroog wat nou aankom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_ENERGY_NOT_SOLAR",
+        "c": "FOSSIL_ENERGY_NOT_SOLAR"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-18-Q1",
       "objective": "NS-G7-T4-01-18",
       "format": "true_false",
@@ -23148,6 +25365,90 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-18-Q6",
+      "objective": "NS-G7-T4-01-18",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A money box gets one coin added each year, but ten coins are taken out every day. How is this like our use of coal, oil and gas?",
+        "options": {
+          "a": "The store is used much faster than it is refilled, so it will run out.",
+          "b": "The store will never run out, because something is still being added.",
+          "c": "The store refills faster than it is used."
+        },
+        "hint": "Compare how fast the coins come in with how fast they go out.",
+        "why": "Like the money box, coal, oil and gas form far more slowly than we use them, so the store is shrinking and will run out. That is why they are non-renewable."
+      },
+      "af": {
+        "prompt": "'n Spaarbussie kry elke jaar een muntstuk by, maar elke dag word tien muntstukke uitgehaal. Hoe is dit soos ons gebruik van steenkool, olie en gas?",
+        "options": {
+          "a": "Die voorraad word baie vinniger gebruik as wat dit aangevul word, so dit sal opraak.",
+          "b": "Die voorraad sal nooit opraak nie, want iets word steeds bygevoeg.",
+          "c": "Die voorraad vul vinniger aan as wat dit gebruik word."
+        },
+        "hint": "Vergelyk hoe vinnig die muntstukke inkom met hoe vinnig hulle uitgaan.",
+        "why": "Soos die spaarbussie vorm steenkool, olie en gas baie stadiger as wat ons hulle gebruik, so die voorraad word kleiner en sal opraak. Daarom is hulle nie-hernubaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_FUELS_FORM_QUICKLY",
+        "c": "FOSSIL_FUELS_FORM_QUICKLY"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-18-Q7",
+      "objective": "NS-G7-T4-01-18",
+      "format": "true_false",
+      "en": {
+        "prompt": "Even if people stopped burning coal today, the coal already burnt would take millions of years to be replaced.",
+        "hint": "How long does coal take to form?",
+        "why": "True: coal forms over millions of years, far more slowly than people use it. That is what makes it a non-renewable resource."
+      },
+      "af": {
+        "prompt": "Selfs as mense vandag ophou om steenkool te brand, sal die steenkool wat reeds gebrand is, miljoene jare neem om vervang te word.",
+        "hint": "Hoe lank neem steenkool om te vorm?",
+        "why": "Waar: steenkool vorm oor miljoene jare, baie stadiger as wat mense dit gebruik. Dit is wat dit 'n nie-hernubare hulpbron maak."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "FOSSIL_FUELS_FORM_QUICKLY"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-18-Q8",
+      "objective": "NS-G7-T4-01-18",
+      "format": "match",
+      "en": {
+        "prompt": "Match each energy resource to how it compares with our use of it.",
+        "options": {
+          "a": "natural gas",
+          "b": "wind"
+        },
+        "targets": {
+          "1": "used faster than it forms, so it is non-renewable",
+          "2": "keeps coming, so it does not run out"
+        },
+        "hint": "Think about how long each one takes to be replaced after we use it.",
+        "why": "Natural gas is a fossil fuel that forms over millions of years, so we use it faster than it forms: it is non-renewable. Wind keeps blowing, so it is renewable."
+      },
+      "af": {
+        "prompt": "Pas elke energiehulpbron by hoe dit met ons gebruik daarvan vergelyk.",
+        "options": {
+          "a": "aardgas",
+          "b": "wind"
+        },
+        "targets": {
+          "1": "word vinniger gebruik as wat dit vorm, so dit is nie-hernubaar",
+          "2": "kom aanhoudend, so dit raak nie op nie"
+        },
+        "hint": "Dink aan hoe lank elkeen neem om vervang te word nadat ons dit gebruik het.",
+        "why": "Aardgas is 'n fossielbrandstof wat oor miljoene jare vorm, so ons gebruik dit vinniger as wat dit vorm: dit is nie-hernubaar. Wind waai aanhoudend, so dit is hernubaar."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-01-Q1",
       "objective": "NS-G7-T4-02-01",
       "format": "choose_one",
@@ -23162,7 +25463,7 @@
         "why": "The Moon revolves around the Earth in its orbit."
       },
       "af": {
-        "prompt": "Waarom wentel die Maan?",
+        "prompt": "Waar wentel die Maan om?",
         "options": {
           "a": "die Aarde",
           "b": "Mars",
@@ -23287,7 +25588,7 @@
         "why": "The Moon revolves around the Earth, and the Earth revolves around the Sun."
       },
       "af": {
-        "prompt": "Pas elke hemelliggaam by die hemelliggaam waarom dit wentel.",
+        "prompt": "Pas elke hemelliggaam by die hemelliggaam waar dit om wentel.",
         "options": {
           "a": "die Maan",
           "b": "die Aarde"
@@ -23303,6 +25604,64 @@
         "a": "2",
         "b": "1"
       }
+    },
+    {
+      "id": "NS-G7-T4-02-01-Q7",
+      "objective": "NS-G7-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a class model, Ayanda plays the Earth and stands still in the middle. Bongani plays the Moon. What should Bongani do?",
+        "options": {
+          "a": "Walk in a circle around Ayanda, again and again.",
+          "b": "Stand still while Ayanda walks around him.",
+          "c": "Spin on the spot next to Ayanda, without moving around her."
+        },
+        "hint": "Think about the path the Moon follows.",
+        "why": "The Moon revolves around the Earth in its orbit, so the learner playing the Moon walks around the learner playing the Earth. Spinning on the spot is not revolving."
+      },
+      "af": {
+        "prompt": "In 'n klasmodel speel Ayanda die Aarde en staan stil in die middel. Bongani speel die Maan. Wat moet Bongani doen?",
+        "options": {
+          "a": "Telkens in 'n sirkel om Ayanda loop.",
+          "b": "Stilstaan terwyl Ayanda om hom loop.",
+          "c": "Op die plek langs Ayanda draai, sonder om om haar te beweeg."
+        },
+        "hint": "Dink aan die pad wat die Maan volg.",
+        "why": "Die Maan wentel in sy wentelbaan om die Aarde, so die leerder wat die Maan speel, loop om die leerder wat die Aarde speel. Om op die plek te draai, is nie wentel nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WHAT_MOON_ORBITS",
+        "c": "MIXES_UP_WHAT_MOON_ORBITS"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-01-Q8",
+      "objective": "NS-G7-T4-02-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are true about the Moon? Tap all of them.",
+        "options": {
+          "a": "It travels along a path called its orbit.",
+          "b": "It goes around the Earth again and again.",
+          "c": "The Earth travels around the Moon.",
+          "d": "It stays in one place above South Africa."
+        },
+        "hint": "Think about how the Moon moves compared with the Earth.",
+        "why": "The Moon revolves around the Earth in its orbit, over and over. The Earth does not travel around the Moon, and the Moon does not stay above one place."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is waar oor die Maan? Tik almal.",
+        "options": {
+          "a": "Dit beweeg langs 'n pad wat sy wentelbaan genoem word.",
+          "b": "Dit gaan oor en oor om die Aarde.",
+          "c": "Die Aarde beweeg om die Maan.",
+          "d": "Dit bly op een plek bo Suid-Afrika."
+        },
+        "hint": "Dink aan hoe die Maan beweeg in vergelyking met die Aarde.",
+        "why": "Die Maan wentel oor en oor in sy wentelbaan om die Aarde. Die Aarde beweeg nie om die Maan nie, en die Maan bly nie bo een plek nie."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NS-G7-T4-02-02-Q1",
@@ -23443,6 +25802,66 @@
       "mixUps": {
         "true": "GRAVITY_IS_MAGNETISM"
       }
+    },
+    {
+      "id": "NS-G7-T4-02-02-Q7",
+      "objective": "NS-G7-T4-02-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A learner says: 'Gravity is just the Earth pulling things down.' What is missing from this idea?",
+        "options": {
+          "a": "Gravity is a pull between all objects: a falling ball also pulls on the Earth, and two books pull on each other.",
+          "b": "Nothing is missing: only the Earth has gravity.",
+          "c": "Gravity is really the air pushing things down."
+        },
+        "hint": "Think about the Moon and the Sun, and even small objects.",
+        "why": "Gravity is the tendency of all objects to attract each other. The Earth's pull is the one we notice most, but every object pulls on every other object, even when the pull is too small to feel."
+      },
+      "af": {
+        "prompt": "'n Leerder sê: 'Swaartekrag is net die Aarde wat dinge aftrek.' Wat ontbreek in hierdie idee?",
+        "options": {
+          "a": "Swaartekrag is 'n trekkrag tussen alle voorwerpe: 'n vallende bal trek ook aan die Aarde, en twee boeke trek aan mekaar.",
+          "b": "Niks ontbreek nie: net die Aarde het swaartekrag.",
+          "c": "Swaartekrag is eintlik die lug wat dinge afdruk."
+        },
+        "hint": "Dink aan die Maan en die Son, en selfs klein voorwerpe.",
+        "why": "Swaartekrag is die neiging van alle voorwerpe om mekaar aan te trek. Die Aarde se trekkrag is die een wat ons die meeste agterkom, maar elke voorwerp trek aan elke ander voorwerp, selfs wanneer die trekkrag te klein is om te voel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRAVITY_ONLY_ON_EARTH",
+        "c": "AIR_PUSHES_DOWN"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-02-Q8",
+      "objective": "NS-G7-T4-02-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these statements about gravity are true? Tap all of them.",
+        "options": {
+          "a": "Two mountains pull on each other.",
+          "b": "The Earth and the Moon pull on each other.",
+          "c": "A learner and the Earth pull on each other.",
+          "d": "Two plastic cups attract each other only if they are magnetic.",
+          "e": "Gravity can only pull things towards the ground."
+        },
+        "hint": "Check each statement against the meaning of gravity.",
+        "why": "Gravity is the tendency of all objects to attract each other, so two mountains, the Earth and the Moon, and a learner and the Earth all pull on each other. Gravity is not magnetism, and it pulls objects towards each other in any direction."
+      },
+      "af": {
+        "prompt": "Watter van hierdie stellings oor swaartekrag is waar? Tik almal.",
+        "options": {
+          "a": "Twee berge trek aan mekaar.",
+          "b": "Die Aarde en die Maan trek aan mekaar.",
+          "c": "'n Leerder en die Aarde trek aan mekaar.",
+          "d": "Twee plastiekbekers trek mekaar net aan as hulle magneties is.",
+          "e": "Swaartekrag kan dinge net na die grond toe trek."
+        },
+        "hint": "Toets elke stelling teen die betekenis van swaartekrag.",
+        "why": "Swaartekrag is die neiging van alle voorwerpe om mekaar aan te trek, so twee berge, die Aarde en die Maan, en 'n leerder en die Aarde trek almal aan mekaar. Swaartekrag is nie magnetisme nie, en dit trek voorwerpe in enige rigting na mekaar toe."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "NS-G7-T4-02-03-Q1",
@@ -23634,6 +26053,33 @@
       }
     },
     {
+      "id": "NS-G7-T4-02-03-Q8",
+      "objective": "NS-G7-T4-02-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Jupiter has far more mass than Mars. At the same distance from each planet, a spacecraft would feel a ___ pull from Jupiter than from Mars.",
+        "options": {
+          "a": "stronger",
+          "b": "weaker"
+        },
+        "hint": "Think about how mass changes the pull of gravity when the distance stays the same.",
+        "why": "For the same distance, the object with more mass pulls more strongly. Jupiter has far more mass than Mars, so its pull on the spacecraft is stronger."
+      },
+      "af": {
+        "prompt": "Jupiter het baie meer massa as Mars. Op dieselfde afstand van elke planeet sou 'n ruimtetuig 'n ___ trekkrag van Jupiter as van Mars voel.",
+        "options": {
+          "a": "sterker",
+          "b": "swakker"
+        },
+        "hint": "Dink aan hoe massa die trekkrag van swaartekrag verander wanneer die afstand dieselfde bly.",
+        "why": "Op dieselfde afstand trek die voorwerp met meer massa sterker. Jupiter het baie meer massa as Mars, so sy trekkrag op die ruimtetuig is sterker."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_GRAVITY_FACTORS"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-04-Q1",
       "objective": "NS-G7-T4-02-04",
       "format": "choose_one",
@@ -23770,6 +26216,82 @@
       "mixUps": {
         "b": "GRAVITY_NEEDS_CONTACT",
         "c": "MIXES_UP_WHICH_PULL"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-04-Q6",
+      "objective": "NS-G7-T4-02-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The Earth keeps moving along its orbit around the Sun because the Sun's ___ pulls on it.",
+        "options": {
+          "a": "gravity",
+          "b": "magnetism"
+        },
+        "hint": "Think about the pull that also keeps the Moon near the Earth.",
+        "why": "The Earth is held in its orbit around the Sun by the pull of the Sun's gravity. Gravity is not magnetism."
+      },
+      "af": {
+        "prompt": "Die Aarde beweeg aanhoudend langs sy wentelbaan om die Son, omdat die Son se ___ aan die Aarde trek.",
+        "options": {
+          "a": "swaartekrag",
+          "b": "magnetisme"
+        },
+        "hint": "Dink aan die trekkrag wat ook die Maan naby die Aarde hou.",
+        "why": "Die Aarde word deur die trekkrag van die Son se swaartekrag in sy wentelbaan om die Son gehou. Swaartekrag is nie magnetisme nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRAVITY_IS_MAGNETISM"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-04-Q7",
+      "objective": "NS-G7-T4-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sizwe swings a ball on a string in a circle above his head. The string keeps pulling the ball towards his hand. In the Sun and Earth system, what does the job of the string?",
+        "options": {
+          "a": "the Sun's gravity",
+          "b": "the Moon's gravity",
+          "c": "nothing: the Earth needs no pull to stay in its orbit"
+        },
+        "hint": "What happens to the ball if the string breaks?",
+        "why": "Like the string, the pull of the Sun's gravity keeps pulling the Earth towards the Sun and holds it in its orbit. Without it, the Earth would move off into space, like a ball whose string breaks."
+      },
+      "af": {
+        "prompt": "Sizwe swaai 'n bal aan 'n tou in 'n sirkel bo sy kop. Die tou trek die bal aanhoudend na sy hand toe. Wat doen in die Son-en-Aarde-stelsel die werk van die tou?",
+        "options": {
+          "a": "die Son se swaartekrag",
+          "b": "die Maan se swaartekrag",
+          "c": "niks nie: die Aarde het geen trekkrag nodig om in sy wentelbaan te bly nie"
+        },
+        "hint": "Wat gebeur met die bal as die tou breek?",
+        "why": "Soos die tou trek die Son se swaartekrag die Aarde aanhoudend na die Son toe en hou dit in sy wentelbaan. Daarsonder sou die Aarde die ruimte in beweeg, soos 'n bal waarvan die tou breek."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WHICH_PULL",
+        "c": "ORBIT_NEEDS_NO_FORCE"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-04-Q8",
+      "objective": "NS-G7-T4-02-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Sun's gravity cannot reach the Earth, because the space between them has no air.",
+        "hint": "Does gravity need air to pull?",
+        "why": "False: gravity does not need air. The Sun's gravity pulls on the Earth across space and holds it in its orbit."
+      },
+      "af": {
+        "prompt": "Die Son se swaartekrag kan nie die Aarde bereik nie, omdat die ruimte tussen hulle geen lug het nie.",
+        "hint": "Het swaartekrag lug nodig om te trek?",
+        "why": "Onwaar: swaartekrag het nie lug nodig nie. Die Son se swaartekrag trek oor die ruimte heen aan die Aarde en hou dit in sy wentelbaan."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "NO_GRAVITY_IN_SPACE"
       }
     },
     {
@@ -23927,6 +26449,55 @@
       "answer": ["a", "b"]
     },
     {
+      "id": "NS-G7-T4-02-05-Q7",
+      "objective": "NS-G7-T4-02-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Imagine the Earth's gravity suddenly stopped. What would happen to the Moon?",
+        "options": {
+          "a": "It would stop circling the Earth and move away from it.",
+          "b": "It would keep circling the Earth in the same way.",
+          "c": "The Moon's own gravity would keep it circling the Earth."
+        },
+        "hint": "What keeps the Moon on its path now?",
+        "why": "The Moon is held in its orbit around the Earth by the pull of the Earth's gravity. Without that pull, nothing would keep it circling, so it would move away into space."
+      },
+      "af": {
+        "prompt": "Stel jou voor die Aarde se swaartekrag hou skielik op. Wat sal met die Maan gebeur?",
+        "options": {
+          "a": "Dit sal ophou om om die Aarde te wentel en daarvan af wegbeweeg.",
+          "b": "Dit sal aanhou om op dieselfde manier om die Aarde te wentel.",
+          "c": "Die Maan se eie swaartekrag sal dit om die Aarde laat aanhou wentel."
+        },
+        "hint": "Wat hou die Maan nou op sy pad?",
+        "why": "Die Maan word deur die trekkrag van die Aarde se swaartekrag in sy wentelbaan om die Aarde gehou. Sonder daardie trekkrag sou niks dit laat aanhou wentel nie, so dit sou die ruimte in wegbeweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ORBIT_NEEDS_NO_FORCE",
+        "c": "MIXES_UP_WHICH_PULL"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-05-Q8",
+      "objective": "NS-G7-T4-02-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "The pull of the Earth's gravity that makes an apple fall from a tree is the same kind of pull that holds the Moon in its orbit.",
+        "hint": "Does the Earth's gravity stop at the top of the sky?",
+        "why": "True: the Earth's gravity pulls on the apple and also reaches out to the Moon, where it holds the Moon in its orbit. The pull is less strong far away, but it is the same gravity."
+      },
+      "af": {
+        "prompt": "Die trekkrag van die Aarde se swaartekrag wat 'n appel van 'n boom laat val, is dieselfde soort trekkrag wat die Maan in sy wentelbaan hou.",
+        "hint": "Hou die Aarde se swaartekrag bo in die lug op?",
+        "why": "Waar: die Aarde se swaartekrag trek aan die appel en reik ook tot by die Maan, waar dit die Maan in sy wentelbaan hou. Die trekkrag is minder sterk ver weg, maar dit is dieselfde swaartekrag."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "GRAVITY_NEEDS_CONTACT"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-06-Q1",
       "objective": "NS-G7-T4-02-06",
       "format": "true_false",
@@ -24082,6 +26653,66 @@
       }
     },
     {
+      "id": "NS-G7-T4-02-06-Q7",
+      "objective": "NS-G7-T4-02-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Dust kicked up by an astronaut's boots on the Moon falls back to the surface because of the Moon's ___.",
+        "options": {
+          "a": "gravity",
+          "b": "air",
+          "c": "magnetism"
+        },
+        "hint": "Think about what the Moon has of its own.",
+        "why": "The Moon has its own gravity, which pulls the dust back down to its surface. The Moon has no air to push anything down, and gravity is not magnetism."
+      },
+      "af": {
+        "prompt": "Stof wat deur 'n ruimtevaarder se stewels op die Maan opgeskop word, val terug na die oppervlak as gevolg van die Maan se ___.",
+        "options": {
+          "a": "swaartekrag",
+          "b": "lug",
+          "c": "magnetisme"
+        },
+        "hint": "Dink aan wat die Maan self het.",
+        "why": "Die Maan het sy eie swaartekrag, wat die stof terug na sy oppervlak toe trek. Die Maan het geen lug om iets af te druk nie, en swaartekrag is nie magnetisme nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AIR_PUSHES_DOWN",
+        "c": "GRAVITY_IS_MAGNETISM"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-06-Q8",
+      "objective": "NS-G7-T4-02-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A spacecraft coming in to land on the Moon is pulled more and more strongly towards the Moon as it gets closer. What causes this pull?",
+        "options": {
+          "a": "the Moon's own gravity",
+          "b": "the Earth's gravity",
+          "c": "the Moon's magnetism"
+        },
+        "hint": "Which body is the spacecraft getting closer to?",
+        "why": "The Moon has its own gravity. The closer the spacecraft gets to the Moon, the stronger the Moon's pull on it. The Earth's pull becomes less strong as the spacecraft moves away from the Earth."
+      },
+      "af": {
+        "prompt": "'n Ruimtetuig wat op die Maan gaan land, word al hoe sterker na die Maan getrek soos dit nader kom. Wat veroorsaak hierdie trekkrag?",
+        "options": {
+          "a": "die Maan se eie swaartekrag",
+          "b": "die Aarde se swaartekrag",
+          "c": "die Maan se magnetisme"
+        },
+        "hint": "Na watter liggaam toe beweeg die ruimtetuig nader?",
+        "why": "Die Maan het sy eie swaartekrag. Hoe nader die ruimtetuig aan die Maan kom, hoe sterker trek die Maan daaraan. Die Aarde se trekkrag word minder sterk soos die ruimtetuig van die Aarde af wegbeweeg."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WHICH_PULL",
+        "c": "GRAVITY_IS_MAGNETISM"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-07-Q1",
       "objective": "NS-G7-T4-02-07",
       "format": "choose_one",
@@ -24228,6 +26859,66 @@
       "mixUps": {
         "a": "TIDES_FROM_WIND",
         "b": "TIDES_NOT_REPEATING"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-07-Q7",
+      "objective": "NS-G7-T4-02-07",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Anglers use tide tables, printed months ahead, to plan when to fish from the rocks. Why can tides be printed so far ahead?",
+        "options": {
+          "a": "Tides rise and fall in a regular pattern that repeats, so they can be predicted.",
+          "b": "Tides happen only on calm days, and calm days can be predicted months ahead.",
+          "c": "The tables are guesses, because tides happen at random times."
+        },
+        "hint": "Think about whether the rise and fall of the sea follows a pattern.",
+        "why": "Tides are the predictable, repeated rise and fall of sea levels. Because the pattern repeats, the times of high and low tide can be worked out long before."
+      },
+      "af": {
+        "prompt": "Hengelaars gebruik getytabelle, maande vooruit gedruk, om te beplan wanneer om van die rotse af te hengel. Hoekom kan getye so ver vooruit gedruk word?",
+        "options": {
+          "a": "Getye styg en daal in 'n gereelde patroon wat herhaal, so hulle kan voorspel word.",
+          "b": "Getye gebeur net op kalm dae, en kalm dae kan maande vooruit voorspel word.",
+          "c": "Die tabelle is raaiskote, omdat getye op lukrake tye gebeur."
+        },
+        "hint": "Dink daaraan of die styging en daling van die see 'n patroon volg.",
+        "why": "Getye is die voorspelbare, herhaalde styging en daling van seevlakke. Omdat die patroon herhaal, kan die tye van hoog- en laagwater lank vooruit uitgewerk word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TIDES_FROM_WIND",
+        "c": "TIDES_NOT_REPEATING"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-07-Q8",
+      "objective": "NS-G7-T4-02-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A measuring post in a harbour shows the water level every 3 hours: 1,8 m; 1,0 m; 0,3 m; 1,0 m; 1,8 m; 1,0 m; 0,3 m. What do these readings show?",
+        "options": {
+          "a": "The sea level rises and falls in a repeating pattern: the tides.",
+          "b": "A storm is passing over the harbour.",
+          "c": "The sea is slowly drying up."
+        },
+        "hint": "Look for a pattern in the numbers.",
+        "why": "The level goes down, up and down again, repeating the same values: a predictable, repeated rise and fall of sea level. These are tides."
+      },
+      "af": {
+        "prompt": "'n Meetpaal in 'n hawe wys die watervlak elke 3 uur: 1,8 m; 1,0 m; 0,3 m; 1,0 m; 1,8 m; 1,0 m; 0,3 m. Wat wys hierdie lesings?",
+        "options": {
+          "a": "Die seevlak styg en daal in 'n patroon wat herhaal: die getye.",
+          "b": "'n Storm trek oor die hawe.",
+          "c": "Die see droog stadig op."
+        },
+        "hint": "Soek 'n patroon in die getalle.",
+        "why": "Die vlak gaan af, op en weer af en herhaal dieselfde waardes: 'n voorspelbare, herhaalde styging en daling van die seevlak. Dit is getye."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TIDES_FROM_WIND",
+        "c": "TIDES_NOT_REPEATING"
       }
     },
     {
@@ -24388,6 +27079,64 @@
       }
     },
     {
+      "id": "NS-G7-T4-02-08-Q7",
+      "objective": "NS-G7-T4-02-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these help to cause the tides? Tap all of them.",
+        "options": {
+          "a": "the Moon's gravity",
+          "b": "the Sun's gravity",
+          "c": "the wind",
+          "d": "ships sailing past"
+        },
+        "hint": "Think about what causes the tides, and what only makes waves.",
+        "why": "Tides are caused mainly by the Moon's gravity, and the Sun's gravity adds a smaller pull. Wind makes waves, and ships make small waves, but neither causes the tides."
+      },
+      "af": {
+        "prompt": "Watter van hierdie help om die getye te veroorsaak? Tik almal.",
+        "options": {
+          "a": "die Maan se swaartekrag",
+          "b": "die Son se swaartekrag",
+          "c": "die wind",
+          "d": "skepe wat verbyvaar"
+        },
+        "hint": "Dink aan wat die getye veroorsaak, en wat net golwe maak.",
+        "why": "Getye word hoofsaaklik deur die Maan se swaartekrag veroorsaak, en die Son se swaartekrag voeg 'n kleiner trekkrag by. Wind maak golwe, en skepe maak klein golfies, maar nie een van hulle veroorsaak die getye nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NS-G7-T4-02-08-Q8",
+      "objective": "NS-G7-T4-02-08",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "The Sun has far more mass than the Moon, yet the Moon has the bigger effect on the tides. Which explanation is best?",
+        "options": {
+          "a": "The Moon is much closer to the Earth, and for tides that closeness matters more than the Sun's greater mass.",
+          "b": "The Sun has no gravity, so only the Moon can pull on the oceans.",
+          "c": "The Moon has more mass than the Sun."
+        },
+        "hint": "Which body is much closer to the Earth?",
+        "why": "The Sun's pull on the Earth as a whole is much stronger; it holds the Earth in orbit. Tides depend on how much harder a body pulls on the near side of the Earth than the far side. The Moon is about 400 times closer, so this difference is bigger, and its effect on tides is about twice the Sun's."
+      },
+      "af": {
+        "prompt": "Die Son het baie meer massa as die Maan, tog het die Maan die groter uitwerking op die getye. Watter verduideliking is die beste?",
+        "options": {
+          "a": "Die Maan is baie nader aan die Aarde, en vir getye tel daardie nabyheid meer as die Son se groter massa.",
+          "b": "Die Son het geen swaartekrag nie, so net die Maan kan aan die oseane trek.",
+          "c": "Die Maan het meer massa as die Son."
+        },
+        "hint": "Watter liggaam is baie nader aan die Aarde?",
+        "why": "Die Son trek baie sterker aan die hele Aarde; dit hou die Aarde in sy wentelbaan. Getye hang af van hoeveel sterker 'n liggaam aan die Aarde se nabye kant trek as aan sy verre kant. Die Maan is omtrent 400 keer nader, so dié verskil is groter, en sy uitwerking is omtrent twee keer dié van die Son."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRAVITY_ONLY_ON_EARTH",
+        "c": "MIXES_UP_GRAVITY_FACTORS"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-09-Q1",
       "objective": "NS-G7-T4-02-09",
       "format": "true_false",
@@ -24485,6 +27234,123 @@
         "a": "GRAVITY_IS_A_PUSH",
         "c": "GRAVITY_NEEDS_CONTACT"
       }
+    },
+    {
+      "id": "NS-G7-T4-02-09-Q5",
+      "objective": "NS-G7-T4-02-09",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "The Moon's gravity pulls on the whole Earth, rock and all. Why do we notice its effect mostly in the seas?",
+        "options": {
+          "a": "Water flows easily, so the pull can move it; solid ground hardly moves.",
+          "b": "The Moon's gravity pulls only on water, not on rock.",
+          "c": "Rock is too heavy for gravity to pull on."
+        },
+        "hint": "Both are pulled. What is different about the sea and the land themselves?",
+        "why": "The Moon's gravity pulls on everything on Earth, but water can flow, so the oceans are pulled into a rise and fall that we see as tides. Solid rock barely moves."
+      },
+      "af": {
+        "prompt": "Die Maan se swaartekrag trek aan die hele Aarde, rotse en al. Hoekom merk ons die uitwerking daarvan meestal in die seë op?",
+        "options": {
+          "a": "Water vloei maklik, so die trekkrag kan dit beweeg; vaste grond beweeg skaars.",
+          "b": "Die Maan se swaartekrag trek net aan water, nie aan rots nie.",
+          "c": "Rots is te swaar vir swaartekrag om aan te trek."
+        },
+        "hint": "Albei word getrek. Wat is anders aan die see en die land self?",
+        "why": "Die Maan se swaartekrag trek aan alles op Aarde, maar water kan vloei, so die oseane word in 'n styging en daling getrek wat ons as getye sien. Vaste rots beweeg skaars."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_PULLS_ONLY_WATER",
+        "c": "MIXES_UP_GRAVITY_FACTORS"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-09-Q6",
+      "objective": "NS-G7-T4-02-09",
+      "format": "match",
+      "en": {
+        "prompt": "Match each body's gravity to one job it does.",
+        "options": {
+          "a": "the Earth's gravity",
+          "b": "the Moon's gravity",
+          "c": "the Sun's gravity"
+        },
+        "targets": {
+          "1": "holds the Moon in its orbit",
+          "2": "pulls on the water in the seas and oceans, which mainly causes the tides",
+          "3": "holds the Earth in its orbit"
+        },
+        "hint": "Start with the two orbits: which body holds which?",
+        "why": "The Earth's gravity holds the Moon in its orbit, the Sun's gravity holds the Earth in its orbit, and the Moon's gravity pulls on the water in the seas and oceans, which mainly causes the tides."
+      },
+      "af": {
+        "prompt": "Pas elke liggaam se swaartekrag by een taak wat dit doen.",
+        "options": {
+          "a": "die Aarde se swaartekrag",
+          "b": "die Maan se swaartekrag",
+          "c": "die Son se swaartekrag"
+        },
+        "targets": {
+          "1": "hou die Maan in sy wentelbaan",
+          "2": "trek aan die water in die seë en oseane, wat hoofsaaklik die getye veroorsaak",
+          "3": "hou die Aarde in sy wentelbaan"
+        },
+        "hint": "Begin met die twee wentelbane: watter liggaam hou watter een?",
+        "why": "Die Aarde se swaartekrag hou die Maan in sy wentelbaan, die Son se swaartekrag hou die Aarde in sy wentelbaan, en die Maan se swaartekrag trek aan die water in die seë en oseane, wat hoofsaaklik die getye veroorsaak."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-09-Q7",
+      "objective": "NS-G7-T4-02-09",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Moon's gravity pulls on the ocean water only while the Moon can be seen in the sky.",
+        "hint": "Does gravity depend on whether we can see an object?",
+        "why": "False: the Moon's gravity pulls on the Earth's oceans all the time, by day and by night, even when the Moon is below the horizon. That is why tides keep coming in and going out around the clock."
+      },
+      "af": {
+        "prompt": "Die Maan se swaartekrag trek net aan die seewater terwyl die Maan in die lug gesien kan word.",
+        "hint": "Hang swaartekrag daarvan af of ons 'n voorwerp kan sien?",
+        "why": "Onwaar: die Maan se swaartekrag trek heeltyd aan die Aarde se oseane, bedags en snags, selfs wanneer die Maan onder die horison is. Daarom kom en gaan die getye die hele dag en nag."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MOON_PULL_ONLY_WHEN_SEEN"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-09-Q8",
+      "objective": "NS-G7-T4-02-09",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are true about the Moon's pull on the oceans? Tap all of them.",
+        "options": {
+          "a": "It is a pull of gravity.",
+          "b": "It pulls the water towards the Moon.",
+          "c": "It pushes the water away from the Moon.",
+          "d": "It works only when the wind is blowing."
+        },
+        "hint": "Think about what kind of force gravity is.",
+        "why": "The Moon's gravity is a pull: it attracts the water in the seas and oceans towards the Moon. Gravity does not push, and it does not need wind."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is waar oor die Maan se trekkrag op die oseane? Tik almal.",
+        "options": {
+          "a": "Dit is 'n trekkrag van swaartekrag.",
+          "b": "Dit trek die water na die Maan toe.",
+          "c": "Dit stoot die water weg van die Maan af.",
+          "d": "Dit werk net wanneer die wind waai."
+        },
+        "hint": "Dink aan watter soort krag swaartekrag is.",
+        "why": "Die Maan se swaartekrag is 'n trekkrag: dit trek die water in die seë en oseane na die Maan toe aan. Swaartekrag stoot nie, en dit het nie wind nodig nie."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NS-G7-T4-02-10-Q1",
@@ -24623,6 +27489,96 @@
         "a": "2",
         "b": "1"
       }
+    },
+    {
+      "id": "NS-G7-T4-02-10-Q6",
+      "objective": "NS-G7-T4-02-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "High tide at a beach is at 08:00. About 12 and a half hours later, at about 20:30, what will the tide most likely be?",
+        "options": {
+          "a": "high tide again",
+          "b": "low tide",
+          "c": "no tide: there is only one tide each day"
+        },
+        "hint": "With two high tides in a day and a night, how far apart are they?",
+        "why": "There are usually two high tides in about a day, so high tides come roughly 12 and a half hours apart. A low tide comes in between, at about 14:00."
+      },
+      "af": {
+        "prompt": "Hoogwater by 'n strand is om 08:00. Omtrent 12 en 'n half uur later, omtrent om 20:30, wat sal die gety heel waarskynlik wees?",
+        "options": {
+          "a": "weer hoogwater",
+          "b": "laagwater",
+          "c": "geen gety nie: daar is net een gety per dag"
+        },
+        "hint": "Met twee hoogwatergetye in 'n dag en 'n nag, hoe ver is hulle uitmekaar?",
+        "why": "Daar is gewoonlik twee hoogwatergetye in omtrent 'n dag, so hoogwater kom omtrent 12 en 'n half uur uitmekaar. 'n Laagwatergety kom tussenin, omtrent om 14:00."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_TIDE_PATTERN",
+        "c": "MIXES_UP_TIDE_PATTERN"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-10-Q7",
+      "objective": "NS-G7-T4-02-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A tide table lists four tides for one day. Which list makes sense?",
+        "options": {
+          "a": "High 03:00, Low 09:10, High 15:20, Low 21:30",
+          "b": "High 03:00, High 09:10, Low 15:20, Low 21:30",
+          "c": "High 03:00, High 09:10, High 15:20, High 21:30"
+        },
+        "hint": "How many of each kind are there, and in what pattern?",
+        "why": "There are usually two high tides and two low tides over a day and a night, and they take turns: high, low, high, low, about six hours apart."
+      },
+      "af": {
+        "prompt": "'n Getytabel noem vier getye vir een dag. Watter lys maak sin?",
+        "options": {
+          "a": "Hoog 03:00, Laag 09:10, Hoog 15:20, Laag 21:30",
+          "b": "Hoog 03:00, Hoog 09:10, Laag 15:20, Laag 21:30",
+          "c": "Hoog 03:00, Hoog 09:10, Hoog 15:20, Hoog 21:30"
+        },
+        "hint": "Hoeveel van elke soort is daar, en in watter patroon?",
+        "why": "Daar is gewoonlik twee hoog- en twee laagwatergetye oor 'n dag en 'n nag, en hulle wissel af: hoog, laag, hoog, laag, omtrent ses uur uitmekaar."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_TIDE_PATTERN",
+        "c": "MIXES_UP_TIDE_PATTERN"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-10-Q8",
+      "objective": "NS-G7-T4-02-10",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are usually true of the tides over one day and night? Tap all of them.",
+        "options": {
+          "a": "There are two high tides.",
+          "b": "There are two low tides.",
+          "c": "High and low tides take turns.",
+          "d": "There is only one low tide.",
+          "e": "The two high tides come straight after each other."
+        },
+        "hint": "Picture the sea rising and falling through 24 hours.",
+        "why": "The Moon's pull usually gives two high tides and two low tides over a day and a night, taking turns: high, low, high, low."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is gewoonlik waar van die getye oor een dag en nag? Tik almal.",
+        "options": {
+          "a": "Daar is twee hoogwatergetye.",
+          "b": "Daar is twee laagwatergetye.",
+          "c": "Hoog- en laagwater wissel mekaar af.",
+          "d": "Daar is net een laagwatergety.",
+          "e": "Die twee hoogwatergetye kom direk na mekaar."
+        },
+        "hint": "Stel jou voor hoe die see deur 24 uur styg en daal.",
+        "why": "Die Maan se trekkrag gee gewoonlik twee hoog- en twee laagwatergetye oor 'n dag en 'n nag, wat afwissel: hoog, laag, hoog, laag."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "NS-G7-T4-02-11-Q1",
@@ -24773,6 +27729,62 @@
       }
     },
     {
+      "id": "NS-G7-T4-02-11-Q7",
+      "objective": "NS-G7-T4-02-11",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order to explain spring tides.",
+        "options": {
+          "a": "The Moon and the Sun are in line, at Full Moon or New Moon.",
+          "b": "The Sun's gravity adds to the Moon's gravity.",
+          "c": "High tides are higher than usual and low tides are extra low."
+        },
+        "hint": "Start with where the Moon and Sun are.",
+        "why": "At Full Moon and New Moon, the Moon and Sun are in line, so the Sun's gravity adds to the Moon's. This gives higher than usual high tides and extra-low low tides: spring tides."
+      },
+      "af": {
+        "prompt": "Sit hierdie in volgorde om springgetye te verduidelik.",
+        "options": {
+          "a": "Die Maan en die Son is in lyn, by Volmaan of Nuwemaan.",
+          "b": "Die Son se swaartekrag tel by die Maan se swaartekrag.",
+          "c": "Hoogwater is hoër as gewoonlik en laagwater is ekstra laag."
+        },
+        "hint": "Begin met waar die Maan en Son is.",
+        "why": "By Volmaan en Nuwemaan is die Maan en Son in lyn, so die Son se swaartekrag tel by die Maan s'n. Dit gee hoër as gewone hoogwater en ekstra lae laagwater: springgetye."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NS-G7-T4-02-11-Q8",
+      "objective": "NS-G7-T4-02-11",
+      "format": "choose_one",
+      "en": {
+        "prompt": "There were spring tides at Full Moon. About two weeks later, the Moon is New. What tides can be expected around then?",
+        "options": {
+          "a": "spring tides again, because the Sun and Moon are in line again",
+          "b": "no spring tides until the next Full Moon",
+          "c": "no spring tides, because these happen only from September to November"
+        },
+        "hint": "Where are the Sun and Moon at New Moon?",
+        "why": "At New Moon, as at Full Moon, the Moon and Sun are in line, so the Sun's gravity adds to the Moon's. Spring tides come about twice a month, in any season."
+      },
+      "af": {
+        "prompt": "Daar was springgetye by Volmaan. Omtrent twee weke later is dit Nuwemaan. Watter getye kan omtrent dan verwag word?",
+        "options": {
+          "a": "weer springgetye, omdat die Son en Maan weer in lyn is",
+          "b": "geen springgetye tot die volgende Volmaan nie",
+          "c": "geen springgetye nie, omdat dit net van September tot November gebeur"
+        },
+        "hint": "Waar is die Son en Maan by Nuwemaan?",
+        "why": "By Nuwemaan, net soos by Volmaan, is die Maan en Son in lyn, so die Son se swaartekrag tel by die Maan s'n. Springgetye kom omtrent twee keer per maand, in enige seisoen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPRING_TIDES",
+        "c": "MIXES_UP_SPRING_TIDES"
+      }
+    },
+    {
       "id": "NS-G7-T4-02-12-Q1",
       "objective": "NS-G7-T4-02-12",
       "format": "true_false",
@@ -24919,6 +27931,76 @@
       "mixUps": {
         "a": "ECOSYSTEM_LIVING_ONLY",
         "b": "TIDES_FROM_WIND"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-12-Q7",
+      "objective": "NS-G7-T4-02-12",
+      "format": "match",
+      "en": {
+        "prompt": "Match each zone of a rocky shore to how often the sea covers it.",
+        "options": {
+          "a": "above the highest high tide",
+          "b": "between the high and low water levels",
+          "c": "below the lowest low tide"
+        },
+        "targets": {
+          "1": "reached only by spray, hardly ever covered",
+          "2": "covered and uncovered as the tide comes in and goes out",
+          "3": "always under water"
+        },
+        "hint": "Think about how far up and down the shore the sea moves with the tides.",
+        "why": "The zone between the high and low water levels is covered and uncovered by each tide. This regular change sustains the unique shoreline ecosystem there."
+      },
+      "af": {
+        "prompt": "Pas elke sone van 'n rotsagtige kus by hoe gereeld die see dit bedek.",
+        "options": {
+          "a": "bo die hoogste hoogwater",
+          "b": "tussen die hoog- en laagwatervlakke",
+          "c": "onder die laagste laagwater"
+        },
+        "targets": {
+          "1": "word net deur seesproei bereik, byna nooit bedek nie",
+          "2": "word bedek en ontbloot soos die gety inkom en uitgaan",
+          "3": "altyd onder water"
+        },
+        "hint": "Dink aan hoe ver op en af langs die kus die see met die getye beweeg.",
+        "why": "Die sone tussen die hoog- en laagwatervlakke word deur elke gety bedek en ontbloot. Hierdie gereelde verandering onderhou die unieke kuslyn-ekosisteem daar."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NS-G7-T4-02-12-Q8",
+      "objective": "NS-G7-T4-02-12",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mussels live on rocks between the high and low water levels. How do the tides help them?",
+        "options": {
+          "a": "Each high tide covers them with seawater that brings them food.",
+          "b": "The tides do not affect them; only the mussels themselves make up their ecosystem.",
+          "c": "The tides wash them out to the deep ocean, where they live."
+        },
+        "hint": "What does the sea bring each time it covers the rocks?",
+        "why": "Mussels feed by filtering tiny bits of food from seawater. Each high tide covers them with fresh seawater, so the tides help sustain this shoreline community and its interaction with the environment."
+      },
+      "af": {
+        "prompt": "Mossels leef op rotse tussen die hoog- en laagwatervlakke. Hoe help die getye hulle?",
+        "options": {
+          "a": "Elke hoogwater bedek hulle met seewater wat voedsel na hulle bring.",
+          "b": "Die getye raak hulle nie; net die mossels self vorm hul ekosisteem.",
+          "c": "Die getye spoel hulle na die diep oseaan uit, waar hulle leef."
+        },
+        "hint": "Wat bring die see elke keer as dit die rotse bedek?",
+        "why": "Mossels voed deur klein stukkies voedsel uit seewater te filtreer. Elke hoogwater bedek hulle met vars seewater, so die getye help om hierdie kuslyn-gemeenskap en sy wisselwerking met die omgewing te onderhou."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ECOSYSTEM_LIVING_ONLY",
+        "c": "SHORE_ZONE_MIXED"
       }
     }
   ],
