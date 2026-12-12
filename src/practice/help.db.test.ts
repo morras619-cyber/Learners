@@ -8,6 +8,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
+import type { ContentStatus } from "@/generated/prisma/client";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "./numbers";
 import {
@@ -370,6 +371,14 @@ describe("safety", () => {
 });
 
 describe("tap questions (every other subject)", () => {
+  /** Questions retired by tapWrong for a "no twin left" test, with their earlier status. */
+  const retired: { id: string; status: ContentStatus }[] = [];
+  async function restoreRetired() {
+    for (const o of retired.splice(0)) {
+      await db.question.update({ where: { id: o.id }, data: { status: o.status } });
+    }
+  }
+
   /** A Grade 6 science round with a wrong first answer on a question of these formats. */
   async function tapWrong(formats: string[], needTwin: boolean, minOptions = 2) {
     for (let seed = 1; seed < 200; seed++) {
@@ -399,9 +408,27 @@ describe("tap questions (every other subject)", () => {
             type: { notIn: ["written", "type_word", "type_short", "on_paper"] },
           },
         });
-        if (siblings > 0 !== needTwin) {
+        if (needTwin && siblings === 0) {
           await db.learnerProfile.delete({ where: { id: child.id } });
           continue;
+        }
+        // Every objective now has 8 or more questions (CF-5), so "no twin left" no longer
+        // happens on its own: retire the other questions here, in the test database only, and
+        // put them back with restoreRetired() when the test ends.
+        if (!needTwin && siblings > 0) {
+          const others = await db.question.findMany({
+            where: {
+              objectiveId: first.objectiveId,
+              source: "authored",
+              id: { notIn: [...inRound] },
+              type: { notIn: ["written", "type_word", "type_short", "on_paper"] },
+            },
+            select: { id: true, status: true },
+          });
+          for (const o of others) {
+            retired.push(o);
+            await db.question.update({ where: { id: o.id }, data: { status: "retired" } });
+          }
         }
         const answer = await scriptedAnswer(db, id, 0, false);
         const r = await submitAnswer(
@@ -451,18 +478,22 @@ describe("tap questions (every other subject)", () => {
   });
 
   it("no twin left on the objective: help ends with the explanation", async () => {
-    const { child, id, r } = await tapWrong(
-      ["choose_one", "best_explanation", "word_bank"],
-      false,
-      3,
-    );
-    if (!r.ok) throw new Error();
-    expect(r.help?.step).toBe("again");
-    const again = (await scriptedHelpAnswer(db, id, false))!;
-    const h = await submitHelp(db, child.id, { sessionId: id, ...again });
-    expect(h).toMatchObject({ ok: true, outcome: "explained", help: null });
-    if (!h.ok) throw new Error();
-    expect(h.explained.correctAnswer.length).toBeGreaterThan(0);
+    try {
+      const { child, id, r } = await tapWrong(
+        ["choose_one", "best_explanation", "word_bank"],
+        false,
+        3,
+      );
+      if (!r.ok) throw new Error();
+      expect(r.help?.step).toBe("again");
+      const again = (await scriptedHelpAnswer(db, id, false))!;
+      const h = await submitHelp(db, child.id, { sessionId: id, ...again });
+      expect(h).toMatchObject({ ok: true, outcome: "explained", help: null });
+      if (!h.ok) throw new Error();
+      expect(h.explained.correctAnswer.length).toBeGreaterThan(0);
+    } finally {
+      await restoreRetired();
+    }
   });
 });
 

@@ -36,6 +36,12 @@ const V2_1_CHANGED = [
   "src/i18n/dx-en.ts", // worked-step wording, singular forms
   "src/i18n/maths-af.ts", // practice step without "simplify" (Grades 5 and 6)
   "src/i18n/maths-en.ts", // practice step without "simplify" (Grades 5 and 6)
+  // Recorded with v2.1 on 12 December 2026: app changes the founder approved after 10 December
+  // that sit inside the frozen files but not in the diagnostic rules. The recorded results are
+  // still exactly v2's (checked below).
+  "src/i18n/en.ts", // the founder's ten buddy names; place-value wording keys (CF-1)
+  "src/i18n/af.ts", // the same in Afrikaans
+  "package-lock.json", // sharp, the image tool for the buddy pictures (development only)
 ];
 
 describe("frozen diagnostic system", () => {
