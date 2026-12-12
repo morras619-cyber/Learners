@@ -319,6 +319,14 @@
     "MISREADS_CRADLE": {
       "en": "Reads \"Cradle of Humankind\" word for word (a baby's cradle) instead of as the name of a fossil site. This may be a language or reading mix-up rather than a science gap.",
       "af": "Lees \"Wieg van die Mensdom\" woord vir woord ('n baba se wieg) in plaas van as die naam van 'n fossielterrein. Dit kan 'n taal- of leesverwarring wees eerder as 'n wetenskapgaping."
+    },
+    "MISREADS_RICH": {
+      "en": "Reads \"rich\" in \"rich fossil record\" as meaning money, not \"having very many\". This may be a language mix-up rather than a science gap.",
+      "af": "Lees \"ryk\" in \"ryk fossielrekord\" as geld, nie as \"baie hê\" nie. Dit kan 'n taalverwarring wees eerder as 'n wetenskapgaping."
+    },
+    "MIXES_UP_BUILDING_MATERIALS": {
+      "en": "Mixes up what building materials are made from (shale can be made into bricks; glass and steel are not made from shale).",
+      "af": "Verwar waarvan boumateriale gemaak word (skalie kan in bakstene verander word; glas en staal word nie van skalie gemaak nie)."
     }
   },
   "questions": [
@@ -9814,6 +9822,36 @@
       }
     },
     {
+      "id": "NST-G5-T3-02-04-Q8",
+      "objective": "NST-G5-T3-02-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "One power station burns coal. Another power station is at a dam and uses moving water. What do both power stations need?",
+        "options": {
+          "a": "a source of energy",
+          "b": "nothing, because power stations make energy out of nothing",
+          "c": "coal, because every power station must burn coal"
+        },
+        "hint": "Can electricity be made out of nothing?",
+        "why": "Every power station needs a source of energy. For one it is coal, and for the other it is moving water."
+      },
+      "af": {
+        "prompt": "Een kragstasie brand steenkool. 'n Ander kragstasie is by 'n dam en gebruik bewegende water. Wat het albei kragstasies nodig?",
+        "options": {
+          "a": "'n energiebron",
+          "b": "niks nie, want kragstasies maak energie uit niks",
+          "c": "steenkool, want elke kragstasie moet steenkool brand"
+        },
+        "hint": "Kan elektrisiteit uit niks opgewek word?",
+        "why": "Elke kragstasie het 'n energiebron nodig. Vir die een is dit steenkool, en vir die ander is dit bewegende water."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "POWER_STATION_NO_SOURCE",
+        "c": "ONLY_COAL_POWER"
+      }
+    },
+    {
       "id": "NST-G5-T3-02-05-Q1",
       "objective": "NST-G5-T3-02-05",
       "format": "choose_one",
@@ -10866,7 +10904,7 @@
         "why": "The Earth travels in an orbit around the Sun."
       },
       "af": {
-        "prompt": "Waarom beweeg die Aarde?",
+        "prompt": "Waar beweeg die Aarde om?",
         "options": {
           "a": "die Son",
           "b": "die Maan"
@@ -10900,7 +10938,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "MIXES_UP_DAY_AND_YEAR"
+        "b": "MIXES_UP_SPIN_AND_ORBIT"
       }
     },
     {
@@ -11013,6 +11051,36 @@
       "answer": "true",
       "mixUps": {
         "false": "MIXES_UP_SUN_EARTH_MOON"
+      }
+    },
+    {
+      "id": "NST-G5-T4-01-01-Q8",
+      "objective": "NST-G5-T4-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a class model, Ayanda holds a lamp that stands for the Sun. Musa holds a ball that stands for the Earth and walks in a big circle around Ayanda. What does Musa's path stand for?",
+        "options": {
+          "a": "the Earth's orbit",
+          "b": "the Earth's axis",
+          "c": "the Sun's path around the Earth"
+        },
+        "hint": "Musa is moving around the 'Sun'. What is that pathway called?",
+        "why": "The Earth travels around the Sun in a pathway called its orbit. Musa's circle around the 'Sun' stands for the Earth's orbit."
+      },
+      "af": {
+        "prompt": "In 'n klasmodel hou Ayanda 'n lamp vas wat die Son voorstel. Musa hou 'n bal vas wat die Aarde voorstel en loop in 'n groot sirkel om Ayanda. Wat stel Musa se pad voor?",
+        "options": {
+          "a": "die Aarde se wentelbaan",
+          "b": "die Aarde se as",
+          "c": "die Son se pad om die Aarde"
+        },
+        "hint": "Musa beweeg om die 'Son'. Wat word daardie pad genoem?",
+        "why": "Die Aarde beweeg om die Son in 'n pad wat sy wentelbaan genoem word. Musa se sirkel om die 'Son' stel die Aarde se wentelbaan voor."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPIN_AND_ORBIT",
+        "c": "MIXES_UP_SUN_EARTH_MOON"
       }
     },
     {
@@ -11248,7 +11316,7 @@
         "why": "The Earth spins on its own axis."
       },
       "af": {
-        "prompt": "Waarom draai die Aarde?",
+        "prompt": "Waar draai die Aarde om?",
         "options": {
           "a": "sy eie as",
           "b": "die Maan"
@@ -11258,7 +11326,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "MIXES_UP_DAY_AND_YEAR"
+        "b": "MIXES_UP_SUN_EARTH_MOON"
       }
     },
     {
@@ -11399,6 +11467,36 @@
         "why": "Die as is 'n denkbeeldige lyn deur die Aarde, en die Aarde draai daarom. Dit is nie 'n regte paal nie, en dit is nie die pad om die Son nie."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G5-T4-01-03-Q8",
+      "objective": "NST-G5-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A classroom globe turns around a thin rod that goes through it from the top to the bottom. On the real Earth, what does the rod stand for?",
+        "options": {
+          "a": "the Earth's axis",
+          "b": "the Earth's orbit around the Sun",
+          "c": "the path the Moon travels"
+        },
+        "hint": "The globe spins around the rod.",
+        "why": "The rod stands for the Earth's axis. The real Earth spins on its own axis, which is an imaginary line, not a real rod."
+      },
+      "af": {
+        "prompt": "'n Aardbol in die klas draai om 'n dun stang wat van bo tot onder daardeur gaan. Wat stel die stang op die regte Aarde voor?",
+        "options": {
+          "a": "die Aarde se as",
+          "b": "die Aarde se wentelbaan om die Son",
+          "c": "die pad waarlangs die Maan beweeg"
+        },
+        "hint": "Die aardbol draai om die stang.",
+        "why": "Die stang stel die Aarde se as voor. Die regte Aarde draai om sy eie as, wat 'n denkbeeldige lyn is, nie 'n regte stang nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPIN_AND_ORBIT",
+        "c": "MIXES_UP_SUN_EARTH_MOON"
+      }
     },
     {
       "id": "NST-G5-T4-01-04-Q1",
@@ -11780,6 +11878,36 @@
       }
     },
     {
+      "id": "NST-G5-T4-02-01-Q8",
+      "objective": "NST-G5-T4-02-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lindiwe digs in a vegetable garden. Is the soil she digs in part of the Earth's crust?",
+        "options": {
+          "a": "Yes: the crust consists of rocks and soil.",
+          "b": "No: the crust is made of rock only.",
+          "c": "No: soil is part of the air around the Earth."
+        },
+        "hint": "What does the Earth's crust consist of?",
+        "why": "The crust is the surface of the Earth. It consists of rocks (even under the oceans) and soil, so garden soil is part of the crust."
+      },
+      "af": {
+        "prompt": "Lindiwe grawe in 'n groentetuin. Is die grond waarin sy grawe deel van die Aarde se kors?",
+        "options": {
+          "a": "Ja: die kors bestaan uit rotse en grond.",
+          "b": "Nee: die kors bestaan net uit rots.",
+          "c": "Nee: grond is deel van die lug om die Aarde."
+        },
+        "hint": "Waaruit bestaan die Aarde se kors?",
+        "why": "Die kors is die oppervlak van die Aarde. Dit bestaan uit rotse (selfs onder die oseane) en grond, so tuingrond is deel van die kors."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CRUST_MIXED_UP",
+        "c": "CRUST_MIXED_UP"
+      }
+    },
+    {
       "id": "NST-G5-T4-02-02-Q1",
       "objective": "NST-G5-T4-02-02",
       "format": "choose_all",
@@ -12070,7 +12198,7 @@
           "a": "subsoil",
           "b": "crust"
         },
-        "hint": "'Sub' means under.",
+        "hint": "It lies between the topsoil and the rock.",
         "why": "Under the topsoil is the subsoil, and under that is rock."
       },
       "af": {
@@ -12079,7 +12207,7 @@
           "a": "ondergrond",
           "b": "kors"
         },
-        "hint": "'Onder' beteken onder.",
+        "hint": "Dit lê tussen die bogrond en die rots.",
         "why": "Onder die bogrond is die ondergrond, en daaronder is rots."
       },
       "answer": "a"
@@ -12120,12 +12248,12 @@
       "format": "true_false",
       "en": {
         "prompt": "Subsoil lies on top of the topsoil.",
-        "hint": "Look at the word \"top\".",
+        "hint": "Which layer lies on the surface?",
         "why": "False: topsoil is on top. Subsoil lies under the topsoil, and rock is under the subsoil."
       },
       "af": {
         "prompt": "Ondergrond lê bo-op die bogrond.",
-        "hint": "Kyk na die woord \"bo\".",
+        "hint": "Watter laag lê op die oppervlak?",
         "why": "Onwaar: bogrond is bo. Ondergrond lê onder die bogrond, en rots is onder die ondergrond."
       },
       "answer": "false",
@@ -12198,6 +12326,36 @@
       "answer": "a",
       "mixUps": {
         "b": "MIXES_UP_SOIL_LAYERS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-02-03-Q8",
+      "objective": "NST-G5-T4-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A new road is cut through a hill. On the side of the cutting, workers see soft soil with many grass roots at the top, harder soil with few roots under it, and solid rock at the bottom. What are these layers, from the top down?",
+        "options": {
+          "a": "topsoil, subsoil, rock",
+          "b": "subsoil, topsoil, rock",
+          "c": "rock, subsoil, topsoil"
+        },
+        "hint": "Which layer do most plant roots grow in?",
+        "why": "The land is made up of topsoil on the surface, where most roots grow, then subsoil, then rock at the bottom."
+      },
+      "af": {
+        "prompt": "'n Nuwe pad word deur 'n heuwel gesny. Aan die kant van die padsnit sien werkers sagte grond met baie graswortels bo, harder grond met min wortels daaronder, en soliede rots heel onder. Wat is hierdie lae, van bo na onder?",
+        "options": {
+          "a": "bogrond, ondergrond, rots",
+          "b": "ondergrond, bogrond, rots",
+          "c": "rots, ondergrond, bogrond"
+        },
+        "hint": "In watter laag groei die meeste plantwortels?",
+        "why": "Die land bestaan uit bogrond op die oppervlak, waar die meeste wortels groei, dan ondergrond, dan rots heel onder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SOIL_LAYERS",
+        "c": "MIXES_UP_SOIL_LAYERS"
       }
     },
     {
@@ -13584,6 +13742,93 @@
       "answer": ["a", "b"]
     },
     {
+      "id": "NST-G5-T4-03-02-Q6",
+      "objective": "NST-G5-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A piece of shale splits easily into thin, flat sheets. What does this show about shale?",
+        "options": {
+          "a": "It is made of thin layers, like other sedimentary rocks.",
+          "b": "It is a kind of metal.",
+          "c": "It formed all at once in a single day."
+        },
+        "hint": "Think about how sedimentary rock is built up.",
+        "why": "Shale is a sedimentary rock. Like all sedimentary rocks, it has layers, and it splits along them into thin, flat sheets."
+      },
+      "af": {
+        "prompt": "'n Stuk skalie breek maklik in dun, plat plate. Wat wys dit oor skalie?",
+        "options": {
+          "a": "Dit bestaan uit dun lae, soos ander sedimentêre gesteentes.",
+          "b": "Dit is 'n soort metaal.",
+          "c": "Dit het alles op een slag op een dag gevorm."
+        },
+        "hint": "Dink aan hoe sedimentêre gesteente opgebou word.",
+        "why": "Skalie is 'n sedimentêre gesteente. Soos alle sedimentêre gesteentes het dit lae, en dit breek daarlangs in dun, plat plate."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEDIMENTARY_EXAMPLES",
+        "c": "MIXES_UP_HOW_SEDIMENTARY_FORMS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-03-02-Q7",
+      "objective": "NST-G5-T4-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sandstone is a sedimentary rock, so a geologist looking at a sandstone cliff expects to see ___.",
+        "options": {
+          "a": "layers in the rock",
+          "b": "one smooth rock with no layers"
+        },
+        "hint": "What do sedimentary rocks have within them?",
+        "why": "Sedimentary rocks always have visible layers within the rock, so a sandstone cliff shows layers."
+      },
+      "af": {
+        "prompt": "Sandsteen is 'n sedimentêre gesteente, so 'n geoloog wat na 'n sandsteenkrans kyk, verwag om ___ te sien.",
+        "options": {
+          "a": "lae in die rots",
+          "b": "een gladde rots sonder lae"
+        },
+        "hint": "Wat het sedimentêre gesteentes binne-in hulle?",
+        "why": "Sedimentêre gesteentes het altyd sigbare lae binne-in die rots, so 'n sandsteenkrans wys lae."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_SEDIMENTARY_LAYERS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-03-02-Q8",
+      "objective": "NST-G5-T4-03-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Ms Mokoena makes a model of sedimentary rock. She pours thin layers of different coloured sand into a glass jar, one on top of another. Why is this a good model?",
+        "options": {
+          "a": "Sedimentary rocks have visible layers, laid down one on top of another.",
+          "b": "Sedimentary rocks are made of glass.",
+          "c": "Sedimentary rock forms in a few minutes, just like the model."
+        },
+        "hint": "What does the jar show that real sedimentary rock also has?",
+        "why": "The model shows layers laid down one on top of another, and sedimentary rocks always have visible layers. Real sedimentary rock takes a very long time to form, not a few minutes."
+      },
+      "af": {
+        "prompt": "Me. Mokoena maak 'n model van sedimentêre gesteente. Sy gooi dun lae sand van verskillende kleure in 'n glasfles, een bo-op die ander. Hoekom is dit 'n goeie model?",
+        "options": {
+          "a": "Sedimentêre gesteentes het sigbare lae wat een bo-op die ander neergelê is.",
+          "b": "Sedimentêre gesteentes is van glas gemaak.",
+          "c": "Sedimentêre gesteente vorm in 'n paar minute, net soos die model."
+        },
+        "hint": "Wat wys die fles wat regte sedimentêre gesteente ook het?",
+        "why": "Die model wys lae wat een bo-op die ander neergelê is, en sedimentêre gesteentes het altyd sigbare lae. Regte sedimentêre gesteente neem 'n baie lang tyd om te vorm, nie 'n paar minute nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEDIMENTARY_EXAMPLES",
+        "c": "MIXES_UP_HOW_SEDIMENTARY_FORMS"
+      }
+    },
+    {
       "id": "NST-G5-T4-03-03-Q1",
       "objective": "NST-G5-T4-03-03",
       "format": "choose_all",
@@ -13622,7 +13867,7 @@
           "b": "iron",
           "c": "plastic"
         },
-        "hint": "Its name has 'sand' in it.",
+        "hint": "Which one formed from small grains pressed together in layers?",
         "why": "Sandstone is a sedimentary rock."
       },
       "af": {
@@ -13632,7 +13877,7 @@
           "b": "yster",
           "c": "plastiek"
         },
-        "hint": "Sy naam het 'sand' in.",
+        "hint": "Watter een het gevorm uit klein korreltjies wat in lae saamgepers is?",
         "why": "Sandsteen is 'n sedimentêre gesteente."
       },
       "answer": "a"
@@ -13659,12 +13904,12 @@
       "format": "true_false",
       "en": {
         "prompt": "Sandstone is a kind of soil, not a rock.",
-        "hint": "Look at the end of the word.",
+        "hint": "Is sandstone loose like soil, or hard with layers?",
         "why": "False: sandstone is a sedimentary rock, like shale and limestone."
       },
       "af": {
         "prompt": "Sandsteen is 'n soort grond, nie 'n rots nie.",
-        "hint": "Kyk na die einde van die woord.",
+        "hint": "Is sandsteen los soos grond, of hard met lae?",
         "why": "Onwaar: sandsteen is 'n sedimentêre gesteente, soos skalie en kalksteen."
       },
       "answer": "false",
@@ -13682,7 +13927,7 @@
           "a": "sandstone",
           "b": "limestone"
         },
-        "hint": "Look at the name.",
+        "hint": "Which sedimentary rock is not used to make cement?",
         "why": "Sandstone is a sedimentary rock made of sand grains that were pressed together and hardened."
       },
       "af": {
@@ -13691,7 +13936,7 @@
           "a": "sandsteen",
           "b": "kalksteen"
         },
-        "hint": "Kyk na die naam.",
+        "hint": "Watter sedimentêre gesteente word nie gebruik om sement te maak nie?",
         "why": "Sandsteen is 'n sedimentêre gesteente wat bestaan uit sandkorrels wat saamgepers en verhard is."
       },
       "answer": "a",
@@ -13749,6 +13994,39 @@
       }
     },
     {
+      "id": "NST-G5-T4-03-03-Q8",
+      "objective": "NST-G5-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which list has only sedimentary rocks in it?",
+        "options": {
+          "a": "shale, sandstone, limestone",
+          "b": "shale, sandstone, iron",
+          "c": "limestone, glass, sandstone",
+          "d": "topsoil, shale, limestone"
+        },
+        "hint": "Check every word in the list, not just the first one.",
+        "why": "Shale, sandstone and limestone are all sedimentary rocks. Iron is a metal, glass is made by people, and topsoil is soil."
+      },
+      "af": {
+        "prompt": "Watter lys het net sedimentêre gesteentes daarin?",
+        "options": {
+          "a": "skalie, sandsteen, kalksteen",
+          "b": "skalie, sandsteen, yster",
+          "c": "kalksteen, glas, sandsteen",
+          "d": "bogrond, skalie, kalksteen"
+        },
+        "hint": "Kyk na elke woord in die lys, nie net na die eerste een nie.",
+        "why": "Skalie, sandsteen en kalksteen is almal sedimentêre gesteentes. Yster is 'n metaal, glas word deur mense gemaak, en bogrond is grond."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEDIMENTARY_EXAMPLES",
+        "c": "MIXES_UP_SEDIMENTARY_EXAMPLES",
+        "d": "MIXES_UP_SEDIMENTARY_EXAMPLES"
+      }
+    },
+    {
       "id": "NST-G5-T4-03-04-Q1",
       "objective": "NST-G5-T4-03-04",
       "format": "choose_one",
@@ -13756,23 +14034,27 @@
         "prompt": "Which rock is used to make cement?",
         "options": {
           "a": "limestone",
-          "b": "shale",
+          "b": "topsoil",
           "c": "sandstone"
         },
-        "hint": "It starts with 'lime'.",
+        "hint": "Which rock do cement factories need?",
         "why": "Limestone is used to make cement."
       },
       "af": {
         "prompt": "Watter rots word gebruik om sement te maak?",
         "options": {
           "a": "kalksteen",
-          "b": "skalie",
+          "b": "bogrond",
           "c": "sandsteen"
         },
-        "hint": "Dit begin met 'kalk'.",
+        "hint": "Watter rots het sementfabrieke nodig?",
         "why": "Kalksteen word gebruik om sement te maak."
       },
-      "answer": "a"
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ROCK_USES",
+        "c": "MIXES_UP_ROCK_USES"
+      }
     },
     {
       "id": "NST-G5-T4-03-04-Q2",
@@ -13819,18 +14101,18 @@
       "objective": "NST-G5-T4-03-04",
       "format": "true_false",
       "en": {
-        "prompt": "Cement is made from limestone.",
+        "prompt": "Cement is made from sandstone.",
         "hint": "Which sedimentary rock is used for cement?",
-        "why": "True: limestone is used to make cement."
+        "why": "False: cement is made from limestone. Sandstone is used as building stone."
       },
       "af": {
-        "prompt": "Sement word van kalksteen gemaak.",
+        "prompt": "Sement word van sandsteen gemaak.",
         "hint": "Watter sedimentêre gesteente word vir sement gebruik?",
-        "why": "Waar: kalksteen word gebruik om sement te maak."
+        "why": "Onwaar: sement word van kalksteen gemaak. Sandsteen word as bouklip gebruik."
       },
-      "answer": "true",
+      "answer": "false",
       "mixUps": {
-        "false": "MIXES_UP_ROCK_USES"
+        "true": "MIXES_UP_ROCK_USES"
       }
     },
     {
@@ -13890,6 +14172,55 @@
         "why": "Kalksteen word uitgegrawe, dit word gebruik om sement te maak, bouers meng die sement met sand en water, en die mengsel hou die bakstene van die muur bymekaar."
       },
       "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q7",
+      "objective": "NST-G5-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sipho says: \"Cement is made from sandstone, because many buildings are made of sandstone.\" Which answer is correct?",
+        "options": {
+          "a": "Cement is made from limestone. Sandstone is used as building stone.",
+          "b": "Sipho is right: cement is made from sandstone.",
+          "c": "Cement is made from topsoil."
+        },
+        "hint": "Two different sedimentary rocks have two different uses.",
+        "why": "Limestone is used to make cement. Sandstone is used in buildings as building stone, but it is not what cement is made from."
+      },
+      "af": {
+        "prompt": "Sipho sê: \"Sement word van sandsteen gemaak, want baie geboue is van sandsteen gemaak.\" Watter antwoord is korrek?",
+        "options": {
+          "a": "Sement word van kalksteen gemaak. Sandsteen word as bouklip gebruik.",
+          "b": "Sipho is reg: sement word van sandsteen gemaak.",
+          "c": "Sement word van bogrond gemaak."
+        },
+        "hint": "Twee verskillende sedimentêre gesteentes het twee verskillende gebruike.",
+        "why": "Kalksteen word gebruik om sement te maak. Sandsteen word as bouklip in geboue gebruik, maar sement word nie daarvan gemaak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ROCK_USES",
+        "c": "MIXES_UP_ROCK_USES"
+      }
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q8",
+      "objective": "NST-G5-T4-03-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "If no limestone could be dug up anywhere, it would be very hard to make cement.",
+        "hint": "Which sedimentary rock is used to make cement?",
+        "why": "True: limestone is used to make cement, so without limestone it would be very hard to make cement."
+      },
+      "af": {
+        "prompt": "As daar nêrens kalksteen uitgegrawe kon word nie, sou dit baie moeilik wees om sement te maak.",
+        "hint": "Watter sedimentêre gesteente word gebruik om sement te maak?",
+        "why": "Waar: kalksteen word gebruik om sement te maak, so sonder kalksteen sou dit baie moeilik wees om sement te maak."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_ROCK_USES"
+      }
     },
     {
       "id": "NST-G5-T4-03-05-Q1",
@@ -14028,7 +14359,7 @@
           "b": "making cement",
           "c": "burning as a fuel"
         },
-        "hint": "Think of walls.",
+        "hint": "Think of old buildings made of big stone blocks.",
         "why": "Sandstone is used in buildings, for example to build walls. Limestone, not sandstone, is used for cement."
       },
       "af": {
@@ -14038,7 +14369,7 @@
           "b": "om sement te maak",
           "c": "om as brandstof te brand"
         },
-        "hint": "Dink aan mure.",
+        "hint": "Dink aan ou geboue van groot klipblokke.",
         "why": "Sandsteen word in geboue gebruik, byvoorbeeld om mure te bou. Kalksteen, nie sandsteen nie, word vir sement gebruik."
       },
       "answer": "a",
@@ -14072,6 +14403,36 @@
       "answer": "a",
       "mixUps": {
         "b": "MIXES_UP_SEDIMENTARY_EXAMPLES"
+      }
+    },
+    {
+      "id": "NST-G5-T4-03-05-Q8",
+      "objective": "NST-G5-T4-03-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Shale is one of the rocks used in buildings. Which of these building materials can be made from shale?",
+        "options": {
+          "a": "bricks",
+          "b": "glass windows",
+          "c": "steel beams"
+        },
+        "hint": "Think about what each building material is made from.",
+        "why": "Shale can be ground up, shaped and baked to make bricks for buildings. Glass and steel are not made from shale."
+      },
+      "af": {
+        "prompt": "Skalie is een van die gesteentes wat in geboue gebruik word. Watter van hierdie boumateriale kan van skalie gemaak word?",
+        "options": {
+          "a": "bakstene",
+          "b": "glasvensters",
+          "c": "staalbalke"
+        },
+        "hint": "Dink aan waarvan elke boumateriaal gemaak word.",
+        "why": "Skalie kan fyngemaal, gevorm en gebak word om bakstene vir geboue te maak. Glas en staal word nie van skalie gemaak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_BUILDING_MATERIALS",
+        "c": "MIXES_UP_BUILDING_MATERIALS"
       }
     },
     {
@@ -14248,6 +14609,36 @@
       "answer": "a",
       "mixUps": {
         "b": "MISSES_WHAT_FOSSILS_TELL_US"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-01-Q8",
+      "objective": "NST-G5-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Scientists find fossils of a kind of animal that no longer lives anywhere on Earth. What do these fossils tell them?",
+        "options": {
+          "a": "That kind of animal lived on Earth long ago.",
+          "b": "That kind of animal must still be living somewhere today.",
+          "c": "Nothing, because fossils are just interesting stones."
+        },
+        "hint": "Fossils are a record of something.",
+        "why": "Fossils are the remains of ancient plants and animals. They are a record of the history of life on Earth, so they show that this animal lived long ago."
+      },
+      "af": {
+        "prompt": "Wetenskaplikes vind fossiele van 'n soort dier wat nêrens meer op Aarde lewe nie. Wat vertel hierdie fossiele hulle?",
+        "options": {
+          "a": "Daardie soort dier het lank gelede op Aarde gelewe.",
+          "b": "Daardie soort dier moet nog iewers vandag lewe.",
+          "c": "Niks nie, want fossiele is net interessante klippe."
+        },
+        "hint": "Fossiele is 'n rekord van iets.",
+        "why": "Fossiele is die oorblyfsels van antieke plante en diere. Hulle is 'n rekord van die geskiedenis van lewe op Aarde, so hulle wys dat hierdie dier lank gelede gelewe het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_WHAT_FOSSILS_TELL_US",
+        "c": "MISSES_WHAT_FOSSILS_TELL_US"
       }
     },
     {
@@ -14836,6 +15227,46 @@
       }
     },
     {
+      "id": "NST-G5-T4-04-04-Q8",
+      "objective": "NST-G5-T4-04-04",
+      "format": "match",
+      "en": {
+        "prompt": "Each trace fossil tells us something an ancient animal did. Match them.",
+        "options": {
+          "a": "fossil footprints",
+          "b": "a fossil nest",
+          "c": "fossil droppings"
+        },
+        "targets": {
+          "1": "where the animal walked",
+          "2": "where the animal laid its eggs",
+          "3": "what the animal ate"
+        },
+        "hint": "Think about what the animal was doing when it left each trace.",
+        "why": "Footprints show where an animal walked, a nest shows where it laid its eggs, and droppings can show what it ate. All of these are trace fossils: traces left by animals."
+      },
+      "af": {
+        "prompt": "Elke spoorfossiel vertel ons iets wat 'n antieke dier gedoen het. Pas hulle.",
+        "options": {
+          "a": "fossielvoetspore",
+          "b": "'n fossielnes",
+          "c": "fossielmis"
+        },
+        "targets": {
+          "1": "waar die dier geloop het",
+          "2": "waar die dier sy eiers gelê het",
+          "3": "wat die dier geëet het"
+        },
+        "hint": "Dink aan wat die dier gedoen het toe dit elke spoor gelaat het.",
+        "why": "Voetspore wys waar 'n dier geloop het, 'n nes wys waar dit sy eiers gelê het, en mis kan wys wat dit geëet het. Almal is spoorfossiele: spore wat deur diere agtergelaat is."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
       "id": "NST-G5-T4-04-05-Q1",
       "objective": "NST-G5-T4-04-05",
       "format": "true_false",
@@ -15006,6 +15437,66 @@
       }
     },
     {
+      "id": "NST-G5-T4-04-05-Q7",
+      "objective": "NST-G5-T4-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A fossil skull has long, sharp, pointed teeth, like the teeth of a lion today. What can scientists work out from this?",
+        "options": {
+          "a": "The animal probably ate meat, like animals today with teeth like these.",
+          "b": "The animal probably ate only grass.",
+          "c": "Nothing, because fossils never look like animals living today."
+        },
+        "hint": "Compare the teeth with the teeth of animals living today.",
+        "why": "Some features of fossils resemble features of animals living today. Sharp, pointed teeth like a lion's suggest the animal probably ate meat."
+      },
+      "af": {
+        "prompt": "'n Fossielskedel het lang, skerp, gepunte tande, soos die tande van 'n leeu vandag. Wat kan wetenskaplikes hieruit aflei?",
+        "options": {
+          "a": "Die dier het waarskynlik vleis geëet, soos diere vandag met sulke tande.",
+          "b": "Die dier het waarskynlik net gras geëet.",
+          "c": "Niks nie, want fossiele lyk nooit soos diere wat vandag lewe nie."
+        },
+        "hint": "Vergelyk die tande met die tande van diere wat vandag lewe.",
+        "why": "Sommige kenmerke van fossiele lyk soos kenmerke van diere wat vandag lewe. Skerp, gepunte tande soos 'n leeu s'n wys dat die dier waarskynlik vleis geëet het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_HERBIVORE_CARNIVORE",
+        "c": "MISSES_WHAT_FOSSILS_TELL_US"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-05-Q8",
+      "objective": "NST-G5-T4-04-05",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "In 1938, a strange fish caught off the coast of South Africa was recognised as a living Coelacanth. How could scientists tell what it was?",
+        "options": {
+          "a": "Its features looked like those of Coelacanth fossils they already knew.",
+          "b": "It was the biggest fish anyone had ever caught.",
+          "c": "Every fish in the sea looks exactly the same as every fossil fish."
+        },
+        "hint": "What did scientists already have to compare it with?",
+        "why": "Some features of fossils resemble those of animals living today. The living fish had features like those of Coelacanth fossils, so scientists could recognise it."
+      },
+      "af": {
+        "prompt": "In 1938 is 'n vreemde vis wat aan die kus van Suid-Afrika gevang is, as 'n lewende selakant (Coelacanth) herken. Hoe kon wetenskaplikes sê wat dit was?",
+        "options": {
+          "a": "Sy kenmerke het gelyk soos dié van selakantfossiele wat hulle reeds geken het.",
+          "b": "Dit was die grootste vis wat nog ooit gevang is.",
+          "c": "Elke vis in die see lyk presies dieselfde as elke fossielvis."
+        },
+        "hint": "Waarmee kon wetenskaplikes dit reeds vergelyk?",
+        "why": "Sommige kenmerke van fossiele lyk soos dié van diere wat vandag lewe. Die lewende vis het kenmerke gehad soos dié van selakantfossiele, so wetenskaplikes kon dit herken."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_WHAT_FOSSILS_TELL_US",
+        "c": "MISSES_WHAT_FOSSILS_TELL_US"
+      }
+    },
+    {
       "id": "NST-G5-T4-04-06-Q1",
       "objective": "NST-G5-T4-04-06",
       "format": "true_false",
@@ -15101,6 +15592,136 @@
       }
     },
     {
+      "id": "NST-G5-T4-04-06-Q5",
+      "objective": "NST-G5-T4-04-06",
+      "format": "match",
+      "en": {
+        "prompt": "Match each South African fossil to its group in the fossil record.",
+        "options": {
+          "a": "a fossil leaf of an ancient fern",
+          "b": "fossil bones of a dinosaur",
+          "c": "a fossil skull of an early human"
+        },
+        "targets": {
+          "1": "plants",
+          "2": "animals",
+          "3": "early humans"
+        },
+        "hint": "Is it from a plant, an animal or a person who lived long ago?",
+        "why": "South Africa has a rich fossil record of plants (such as ancient ferns), animals (such as dinosaurs) and early humans."
+      },
+      "af": {
+        "prompt": "Pas elke Suid-Afrikaanse fossiel by sy groep in die fossielrekord.",
+        "options": {
+          "a": "'n fossielblaar van 'n antieke varing",
+          "b": "fossielbene van 'n dinosourus",
+          "c": "'n fossielskedel van 'n vroeë mens"
+        },
+        "targets": {
+          "1": "plante",
+          "2": "diere",
+          "3": "vroeë mense"
+        },
+        "hint": "Is dit van 'n plant, 'n dier of 'n mens wat lank gelede gelewe het?",
+        "why": "Suid-Afrika het 'n ryk fossielrekord van plante (soos antieke varings), diere (soos dinosourusse) en vroeë mense."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-06-Q6",
+      "objective": "NST-G5-T4-04-06",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "A book says South Africa has a \"particularly rich fossil record\". What does \"rich\" mean here?",
+        "options": {
+          "a": "Very many different fossils have been found here.",
+          "b": "The fossils are worth a lot of money.",
+          "c": "Only a few fossils have been found here."
+        },
+        "hint": "Think of soil that is rich in humus.",
+        "why": "A rich fossil record means very many different fossils have been found: fossils of plants, animals and early humans."
+      },
+      "af": {
+        "prompt": "'n Boek sê Suid-Afrika het 'n \"besonder ryk fossielrekord\". Wat beteken \"ryk\" hier?",
+        "options": {
+          "a": "Baie verskillende fossiele is hier gevind.",
+          "b": "Die fossiele is baie geld werd.",
+          "c": "Net 'n paar fossiele is hier gevind."
+        },
+        "hint": "Dink aan grond wat ryk aan humus is.",
+        "why": "'n Ryk fossielrekord beteken baie verskillende fossiele is gevind: fossiele van plante, diere en vroeë mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISREADS_RICH",
+        "c": "MIXES_UP_SA_FOSSILS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-06-Q7",
+      "objective": "NST-G5-T4-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Nandi writes: \"South Africa has a rich fossil record of plants and animals.\" Which important group did she leave out?",
+        "options": {
+          "a": "early humans",
+          "b": "animals living in game reserves today",
+          "c": "dinosaurs"
+        },
+        "hint": "Which three groups does South Africa's fossil record include?",
+        "why": "South Africa has a rich fossil record of plants, animals and early humans. Dinosaurs are animals, so Nandi already has them. Animals living today are not fossils."
+      },
+      "af": {
+        "prompt": "Nandi skryf: \"Suid-Afrika het 'n ryk fossielrekord van plante en diere.\" Watter belangrike groep het sy uitgelaat?",
+        "options": {
+          "a": "vroeë mense",
+          "b": "diere wat vandag in wildreservate lewe",
+          "c": "dinosourusse"
+        },
+        "hint": "Watter drie groepe sluit Suid-Afrika se fossielrekord in?",
+        "why": "Suid-Afrika het 'n ryk fossielrekord van plante, diere en vroeë mense. Dinosourusse is diere, so Nandi het hulle reeds. Diere wat vandag lewe, is nie fossiele nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_WHAT_FOSSILS_TELL_US",
+        "c": "MIXES_UP_SA_FOSSILS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-06-Q8",
+      "objective": "NST-G5-T4-04-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Three scientists come to South Africa. One studies ancient plants, one studies ancient animals and one studies early humans. Who can find important fossils to study here?",
+        "options": {
+          "a": "all three of them",
+          "b": "only the two who study plants and animals",
+          "c": "only the one who studies early humans"
+        },
+        "hint": "What does South Africa's fossil record include?",
+        "why": "South Africa has a particularly rich fossil record of plants, animals and early humans, so all three scientists can find important fossils here."
+      },
+      "af": {
+        "prompt": "Drie wetenskaplikes kom na Suid-Afrika. Een bestudeer antieke plante, een bestudeer antieke diere en een bestudeer vroeë mense. Wie kan hier belangrike fossiele vind om te bestudeer?",
+        "options": {
+          "a": "al drie",
+          "b": "net die twee wat plante en diere bestudeer",
+          "c": "net die een wat vroeë mense bestudeer"
+        },
+        "hint": "Wat sluit Suid-Afrika se fossielrekord in?",
+        "why": "Suid-Afrika het 'n besonder ryk fossielrekord van plante, diere en vroeë mense, so al drie wetenskaplikes kan hier belangrike fossiele vind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SA_FOSSILS",
+        "c": "MIXES_UP_SA_FOSSILS"
+      }
+    },
+    {
       "id": "NST-G5-T4-04-07-Q1",
       "objective": "NST-G5-T4-04-07",
       "format": "choose_all",
@@ -15137,7 +15758,7 @@
           "b": "a bird",
           "c": "an insect"
         },
-        "hint": "It swims in the sea.",
+        "hint": "It was known only from fossils until a living one was caught.",
         "why": "The Coelacanth is a fish. It is one of the important fossils linked to South Africa."
       },
       "af": {
@@ -15147,7 +15768,7 @@
           "b": "'n voël",
           "c": "'n insek"
         },
-        "hint": "Dit swem in die see.",
+        "hint": "Dit was net uit fossiele bekend totdat 'n lewende een gevang is.",
         "why": "Die selakant is 'n vis. Dit is een van die belangrike fossiele wat aan Suid-Afrika gekoppel is."
       },
       "answer": "a"
@@ -15255,6 +15876,55 @@
       }
     },
     {
+      "id": "NST-G5-T4-04-07-Q7",
+      "objective": "NST-G5-T4-04-07",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Fossils of African dinosaurs have been found in rocks in South Africa. What do these fossils show?",
+        "options": {
+          "a": "Dinosaurs lived in this part of the world long ago.",
+          "b": "Dinosaurs still live in South Africa today.",
+          "c": "The dinosaur fossils were carried here from another continent by people."
+        },
+        "hint": "Fossils are a record of the history of life.",
+        "why": "Fossils are a record of the history of life on Earth. Fossils of African dinosaurs found here show that dinosaurs lived in this part of the world long ago."
+      },
+      "af": {
+        "prompt": "Fossiele van Afrika-dinosourusse is in rotse in Suid-Afrika gevind. Wat wys hierdie fossiele?",
+        "options": {
+          "a": "Dinosourusse het lank gelede in hierdie deel van die wêreld gelewe.",
+          "b": "Dinosourusse lewe vandag nog in Suid-Afrika.",
+          "c": "Mense het die dinosourusfossiele van 'n ander vasteland hierheen gebring."
+        },
+        "hint": "Fossiele is 'n rekord van die geskiedenis van lewe.",
+        "why": "Fossiele is 'n rekord van die geskiedenis van lewe op Aarde. Fossiele van Afrika-dinosourusse wat hier gevind is, wys dat dinosourusse lank gelede in hierdie deel van die wêreld gelewe het."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_WHAT_FOSSILS_TELL_US",
+        "c": "MIXES_UP_SA_FOSSILS"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-07-Q8",
+      "objective": "NST-G5-T4-04-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The Coelacanth is a kind of dinosaur.",
+        "hint": "What kind of animal is the Coelacanth?",
+        "why": "False: the Coelacanth is a fish. African dinosaurs are a different group of important South African fossils."
+      },
+      "af": {
+        "prompt": "Die selakant (Coelacanth) is 'n soort dinosourus.",
+        "hint": "Watter soort dier is die selakant?",
+        "why": "Onwaar: die selakant is 'n vis. Afrika-dinosourusse is 'n ander groep belangrike Suid-Afrikaanse fossiele."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MIXES_UP_SA_FOSSILS"
+      }
+    },
+    {
       "id": "NST-G5-T4-04-08-Q1",
       "objective": "NST-G5-T4-04-08",
       "format": "choose_one",
@@ -15265,7 +15935,7 @@
           "b": "gold coins",
           "c": "dinosaur eggs only"
         },
-        "hint": "Look at the name.",
+        "hint": "Think about why scientists from all over the world visit this site.",
         "why": "The Cradle of Humankind is one of the sites where important fossils of humankind have been found in South Africa."
       },
       "af": {
@@ -15275,7 +15945,7 @@
           "b": "goue munte",
           "c": "net dinosouruseiers"
         },
-        "hint": "Kyk na die naam.",
+        "hint": "Dink aan hoekom wetenskaplikes van oral oor die wêreld hierdie terrein besoek.",
         "why": "Die Wieg van die Mensdom is een van die terreine waar belangrike fossiele van die mensdom in Suid-Afrika gevind is."
       },
       "answer": "a"
@@ -15290,7 +15960,7 @@
           "a": "Cradle",
           "b": "Castle"
         },
-        "hint": "A baby's bed.",
+        "hint": "Its name means the place where humankind began.",
         "why": "The Cradle of Humankind is one of the sites where important fossils of humankind have been found."
       },
       "af": {
@@ -15299,7 +15969,7 @@
           "a": "Wieg",
           "b": "Kasteel"
         },
-        "hint": "'n Baba se bed.",
+        "hint": "Die naam beteken die plek waar die mensdom begin het.",
         "why": "Die Wieg van die Mensdom is een van die terreine waar belangrike fossiele van die mensdom gevind is."
       },
       "answer": "a"
@@ -15367,6 +16037,94 @@
       "mixUps": {
         "b": "MIXES_UP_SA_FOSSILS",
         "c": "MISREADS_CRADLE"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-08-Q6",
+      "objective": "NST-G5-T4-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The Cradle of Humankind is \"one of the sites\" where important fossils of humankind have been found in South Africa. What do the words \"one of the sites\" tell us?",
+        "options": {
+          "a": "Such fossils have been found at other sites in South Africa too.",
+          "b": "It is the only fossil site in the whole world.",
+          "c": "It is one of the places where babies are looked after."
+        },
+        "hint": "What would be different if it said \"the only site\"?",
+        "why": "\"One of the sites\" means the Cradle of Humankind is one site among others. Important fossils of humankind have been found at other South African sites too."
+      },
+      "af": {
+        "prompt": "Die Wieg van die Mensdom is \"een van die terreine\" waar belangrike fossiele van die mensdom in Suid-Afrika gevind is. Wat vertel die woorde \"een van die terreine\" ons?",
+        "options": {
+          "a": "Sulke fossiele is ook by ander terreine in Suid-Afrika gevind.",
+          "b": "Dit is die enigste fossielterrein in die hele wêreld.",
+          "c": "Dit is een van die plekke waar babas opgepas word."
+        },
+        "hint": "Wat sou anders wees as dit \"die enigste terrein\" gesê het?",
+        "why": "\"Een van die terreine\" beteken die Wieg van die Mensdom is een terrein tussen ander. Belangrike fossiele van die mensdom is ook by ander Suid-Afrikaanse terreine gevind."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SA_FOSSILS",
+        "c": "MISREADS_CRADLE"
+      }
+    },
+    {
+      "id": "NST-G5-T4-04-08-Q7",
+      "objective": "NST-G5-T4-04-08",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are true about the Cradle of Humankind? Tap all of them.",
+        "options": {
+          "a": "It is in South Africa.",
+          "b": "Important fossils of humankind have been found there.",
+          "c": "Only fossils of plants have been found there.",
+          "d": "It is the only place on Earth with fossils."
+        },
+        "hint": "Think about what has been found there.",
+        "why": "The Cradle of Humankind is in South Africa, and important fossils of humankind have been found there, not only fossils of plants. Fossils are found in many places on Earth."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is waar oor die Wieg van die Mensdom? Tik almal.",
+        "options": {
+          "a": "Dit is in Suid-Afrika.",
+          "b": "Belangrike fossiele van die mensdom is daar gevind.",
+          "c": "Net fossiele van plante is daar gevind.",
+          "d": "Dit is die enigste plek op Aarde met fossiele."
+        },
+        "hint": "Dink aan wat daar gevind is.",
+        "why": "Die Wieg van die Mensdom is in Suid-Afrika, en belangrike fossiele van die mensdom is daar gevind, nie net fossiele van plante nie. Fossiele word op baie plekke op Aarde gevind."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G5-T4-04-08-Q8",
+      "objective": "NST-G5-T4-04-08",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A scientist wants to study fossils of early humans in South Africa. Which of these places would be a good place to visit?",
+        "options": {
+          "a": "the Cradle of Humankind",
+          "b": "the sea where a living Coelacanth was caught",
+          "c": "a zoo with animals that are alive today"
+        },
+        "hint": "Where have important fossils of humankind been found?",
+        "why": "The Cradle of Humankind is one of the sites where important fossils of humankind have been found in South Africa."
+      },
+      "af": {
+        "prompt": "'n Wetenskaplike wil fossiele van vroeë mense in Suid-Afrika bestudeer. Watter van hierdie plekke sal 'n goeie plek wees om te besoek?",
+        "options": {
+          "a": "die Wieg van die Mensdom",
+          "b": "die see waar 'n lewende selakant gevang is",
+          "c": "'n dieretuin met diere wat vandag lewe"
+        },
+        "hint": "Waar is belangrike fossiele van die mensdom gevind?",
+        "why": "Die Wieg van die Mensdom is een van die terreine waar belangrike fossiele van die mensdom in Suid-Afrika gevind is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SA_FOSSILS",
+        "c": "MISSES_WHAT_FOSSILS_TELL_US"
       }
     }
   ],

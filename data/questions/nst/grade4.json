@@ -359,6 +359,26 @@
     "EARTH_NOT_IN_SPACE": {
       "en": "Thinks space is somewhere else and the Earth is not in it.",
       "af": "Dink die ruimte is iewers anders en die Aarde is nie daarin nie."
+    },
+    "WATER_LAND_EQUAL": {
+      "en": "Thinks water and land cover about the same amount of the Earth's surface (water covers most of it).",
+      "af": "Dink water en land bedek omtrent ewe veel van die Aarde se oppervlak (water bedek die grootste deel daarvan)."
+    },
+    "MORE_SUN_IS_BETTER": {
+      "en": "Thinks more heat from the Sun is always better for living things (too much heat makes a place too hot for life).",
+      "af": "Dink meer hitte van die Son is altyd beter vir lewende dinge (te veel hitte maak 'n plek te warm vir lewe)."
+    },
+    "AIR_VEHICLES_REACH_SPACE": {
+      "en": "Thinks a vehicle that flies in the air, such as a helicopter, could carry people into space (people have used rockets).",
+      "af": "Dink 'n voertuig wat in die lug vlieg, soos 'n helikopter, kan mense die ruimte in neem (mense het vuurpyle gebruik)."
+    },
+    "VEHICLE_NEEDS_NO_ROCKET": {
+      "en": "Thinks a space vehicle can get into space by itself, without a rocket to propel it.",
+      "af": "Dink 'n ruimtevoertuig kan self die ruimte in kom, sonder 'n vuurpyl om dit te dryf."
+    },
+    "SYSTEMS_SAME_JOB": {
+      "en": "Thinks all systems do the same job. A system is a set of parts that work together to do its own job.",
+      "af": "Dink alle stelsels doen dieselfde werk. 'n Stelsel is 'n stel dele wat saamwerk om sy eie werk te doen."
     }
   },
   "questions": [
@@ -9846,12 +9866,12 @@
       "format": "true_false",
       "en": {
         "prompt": "Hearing that is damaged by very loud noise always gets better by itself.",
-        "hint": "Think of the word 'permanent'.",
+        "hint": "What can very loud noise over a long time do to hearing?",
         "why": "False: noise pollution can cause permanent damage to hearing. It does not always get better."
       },
       "af": {
         "prompt": "Gehoor wat deur baie harde geraas beskadig is, word altyd vanself beter.",
-        "hint": "Dink aan die woord 'permanent'.",
+        "hint": "Wat kan baie harde geraas oor 'n lang tyd aan gehoor doen?",
         "why": "Onwaar: geraasbesoedeling kan gehoor permanent beskadig. Dit word nie altyd beter nie."
       },
       "answer": "false",
@@ -9941,6 +9961,46 @@
       "mixUps": {
         "a": "MIXES_UP_VOLUME_AND_PITCH",
         "c": "NOISE_HARMLESS"
+      }
+    },
+    {
+      "id": "NST-G4-T3-04-05-Q8",
+      "objective": "NST-G4-T3-04-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each one to what it can do to hearing.",
+        "options": {
+          "a": "a hearing aid",
+          "b": "earmuffs worn near loud machines",
+          "c": "very loud noise that goes on for a long time"
+        },
+        "targets": {
+          "1": "helps a person who is hearing-impaired to hear",
+          "2": "protects the ears from loud noise",
+          "3": "can damage hearing permanently"
+        },
+        "hint": "One helps, one protects, and one can harm.",
+        "why": "A hearing aid can help a person who is hearing-impaired. Earmuffs keep loud noise out of the ears. Very loud noise for a long time can damage hearing permanently."
+      },
+      "af": {
+        "prompt": "Pas elkeen by wat dit aan gehoor kan doen.",
+        "options": {
+          "a": "'n gehoorapparaat",
+          "b": "oorkappe wat naby harde masjiene gedra word",
+          "c": "baie harde geraas wat lank aanhou"
+        },
+        "targets": {
+          "1": "help 'n gehoorgestremde persoon om te hoor",
+          "2": "beskerm die ore teen harde geraas",
+          "3": "kan gehoor permanent beskadig"
+        },
+        "hint": "Een help, een beskerm, en een kan skade doen.",
+        "why": "'n Gehoorapparaat kan 'n gehoorgestremde persoon help. Oorkappe hou harde geraas uit die ore. Baie harde geraas vir 'n lang tyd kan gehoor permanent beskadig."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
       }
     },
     {
@@ -10473,7 +10533,7 @@
           "b": "more than half",
           "c": "none of it"
         },
-        "hint": "'Most' means more than half.",
+        "hint": "Think of all the blue on a globe.",
         "why": "Most of the Earth's surface, more than half, is covered with water (oceans and seas)."
       },
       "af": {
@@ -10483,7 +10543,7 @@
           "b": "meer as die helfte",
           "c": "niks daarvan nie"
         },
-        "hint": "'Die grootste deel' beteken meer as die helfte.",
+        "hint": "Dink aan al die blou op 'n aardbol.",
         "why": "Die grootste deel van die Aarde se oppervlak, meer as die helfte, is met water bedek (oseane en seë)."
       },
       "answer": "b",
@@ -10573,6 +10633,36 @@
       "answer": "b",
       "mixUps": {
         "a": "MOSTLY_LAND"
+      }
+    },
+    {
+      "id": "NST-G4-T4-01-03-Q8",
+      "objective": "NST-G4-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Kagiso colours a circle to show how much of the Earth's surface is water (blue) and how much is land (green). Which colouring is closest to the real Earth?",
+        "options": {
+          "a": "mostly blue, with a smaller part green",
+          "b": "mostly green, with a smaller part blue",
+          "c": "exactly half blue and half green"
+        },
+        "hint": "Think about the oceans and seas on a globe.",
+        "why": "Most of the Earth's surface is covered with water (oceans and seas), so most of the circle should be blue and a smaller part green."
+      },
+      "af": {
+        "prompt": "Kagiso kleur 'n sirkel in om te wys hoeveel van die Aarde se oppervlak water (blou) is en hoeveel land (groen) is. Watter inkleuring is die naaste aan die regte Aarde?",
+        "options": {
+          "a": "meestal blou, met 'n kleiner deel groen",
+          "b": "meestal groen, met 'n kleiner deel blou",
+          "c": "presies die helfte blou en die helfte groen"
+        },
+        "hint": "Dink aan die oseane en seë op 'n aardbol.",
+        "why": "Die grootste deel van die Aarde se oppervlak is met water bedek (oseane en seë), so die grootste deel van die sirkel moet blou wees en 'n kleiner deel groen."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOSTLY_LAND",
+        "c": "WATER_LAND_EQUAL"
       }
     },
     {
@@ -12367,6 +12457,64 @@
       "answer": "a"
     },
     {
+      "id": "NST-G4-T4-03-02-Q7",
+      "objective": "NST-G4-T4-03-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "The Earth gets the right amount of light and heat from the Sun. What does this make possible? Tap all of them.",
+        "options": {
+          "a": "Plants get enough light to grow.",
+          "b": "Many animals can live in places that are not too hot and not too cold.",
+          "c": "All the water on Earth stays frozen.",
+          "d": "The rocks on the surface melt."
+        },
+        "hint": "Think about what living things need from the Sun.",
+        "why": "With the right amount of light and heat, plants get enough light to grow and many animals can live where it is not too hot and not too cold. The water is not all frozen and the rocks do not melt."
+      },
+      "af": {
+        "prompt": "Die Aarde kry die regte hoeveelheid lig en hitte van die Son. Wat maak dit moontlik? Tik almal.",
+        "options": {
+          "a": "Plante kry genoeg lig om te groei.",
+          "b": "Baie diere kan lewe op plekke wat nie te warm en nie te koud is nie.",
+          "c": "Al die water op Aarde bly gevries.",
+          "d": "Die rotse op die oppervlak smelt."
+        },
+        "hint": "Dink aan wat lewende dinge van die Son nodig het.",
+        "why": "Met die regte hoeveelheid lig en hitte kry plante genoeg lig om te groei, en baie diere kan lewe waar dit nie te warm en nie te koud is nie. Die water is nie alles gevries nie en die rotse smelt nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G4-T4-03-02-Q8",
+      "objective": "NST-G4-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Planet A is much closer to the Sun than the Earth is, and gets far more heat. Planet B is much further away, and gets far less heat. Which one gets the right amount of heat for life like ours?",
+        "options": {
+          "a": "Planet A",
+          "b": "Planet B",
+          "c": "the Earth"
+        },
+        "hint": "Too much heat and too little heat are both a problem.",
+        "why": "The Earth gets the right amount of light and heat from the Sun to support life. Planet A would be too hot and Planet B would be too cold for life like ours."
+      },
+      "af": {
+        "prompt": "Planeet A is baie nader aan die Son as die Aarde, en kry baie meer hitte. Planeet B is baie verder weg, en kry baie minder hitte. Watter een kry die regte hoeveelheid hitte vir lewe soos ons s'n?",
+        "options": {
+          "a": "Planeet A",
+          "b": "Planeet B",
+          "c": "die Aarde"
+        },
+        "hint": "Te veel hitte en te min hitte is albei 'n probleem.",
+        "why": "Die Aarde kry die regte hoeveelheid lig en hitte van die Son om lewe te onderhou. Planeet A sou te warm en Planeet B te koud wees vir lewe soos ons s'n."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "MORE_SUN_IS_BETTER",
+        "b": "SUN_NOT_NEEDED_FOR_LIFE"
+      }
+    },
+    {
       "id": "NST-G4-T4-04-01-Q1",
       "objective": "NST-G4-T4-04-01",
       "format": "choose_all",
@@ -12545,6 +12693,36 @@
         "why": "Daar is geen lug, geen riviere van water en geen reën op die Maan nie. Die Maan is van rots gemaak."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G4-T4-04-01-Q8",
+      "objective": "NST-G4-T4-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lindiwe wonders if a bean plant could grow outside on the Moon's surface, the way it grows in a garden on Earth. Which of these is a reason it could not?",
+        "options": {
+          "a": "There is no air and water on the Moon.",
+          "b": "The Moon is much bigger than the Earth.",
+          "c": "The Moon is covered with deep, cold oceans."
+        },
+        "hint": "Think about what plants need, and what the Moon is like.",
+        "why": "Plants need air and water, and there is no air and water on the Moon. The Moon is a ball of rock, and it is smaller than the Earth."
+      },
+      "af": {
+        "prompt": "Lindiwe wonder of 'n boontjieplant buite op die Maan se oppervlak sou kon groei, soos dit in 'n tuin op Aarde groei. Watter van hierdie is 'n rede hoekom dit nie sou kon nie?",
+        "options": {
+          "a": "Daar is geen lug en water op die Maan nie.",
+          "b": "Die Maan is baie groter as die Aarde.",
+          "c": "Die Maan is met diep, koue oseane bedek."
+        },
+        "hint": "Dink aan wat plante nodig het, en hoe die Maan is.",
+        "why": "Plante het lug en water nodig, en daar is geen lug en water op die Maan nie. Die Maan is 'n bal van rots, en dit is kleiner as die Aarde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_SIZE_DISTANCE_MIX",
+        "c": "MOON_HAS_AIR_WATER"
+      }
     },
     {
       "id": "NST-G4-T4-04-02-Q1",
@@ -12894,6 +13072,64 @@
       }
     },
     {
+      "id": "NST-G4-T4-05-01-Q7",
+      "objective": "NST-G4-T4-05-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put the steps of a trip to the Moon in order.",
+        "options": {
+          "a": "The astronauts climb into the vehicle on top of the rocket.",
+          "b": "The rocket blasts off and pushes the vehicle into space.",
+          "c": "The vehicle travels through space for a few days.",
+          "d": "The astronauts land on the Moon."
+        },
+        "hint": "The trip starts on the Earth and ends on the Moon.",
+        "why": "The astronauts climb in, the rocket pushes the vehicle into space, the vehicle travels through space for a few days, and then the astronauts land on the Moon."
+      },
+      "af": {
+        "prompt": "Sit die stappe van 'n reis na die Maan in volgorde.",
+        "options": {
+          "a": "Die ruimtevaarders klim in die voertuig bo-op die vuurpyl.",
+          "b": "Die vuurpyl skiet op en stoot die voertuig die ruimte in.",
+          "c": "Die voertuig reis 'n paar dae lank deur die ruimte.",
+          "d": "Die ruimtevaarders land op die Maan."
+        },
+        "hint": "Die reis begin op die Aarde en eindig op die Maan.",
+        "why": "Die ruimtevaarders klim in, die vuurpyl stoot die voertuig die ruimte in, die voertuig reis 'n paar dae lank deur die ruimte, en dan land die ruimtevaarders op die Maan."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G4-T4-05-01-Q8",
+      "objective": "NST-G4-T4-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Some astronauts live and work for months on a space station high above the Earth. How did they get up into space?",
+        "options": {
+          "a": "A rocket took them.",
+          "b": "A helicopter flew them there.",
+          "c": "A very fast aeroplane flew them there."
+        },
+        "hint": "What have people used to go into space?",
+        "why": "People have used rockets to go into space. Helicopters and aeroplanes fly in the air, but they cannot carry people into space."
+      },
+      "af": {
+        "prompt": "Party ruimtevaarders woon en werk maande lank op 'n ruimtestasie hoog bo die Aarde. Hoe het hulle die ruimte in gekom?",
+        "options": {
+          "a": "'n Vuurpyl het hulle daarheen geneem.",
+          "b": "'n Helikopter het hulle daarheen gevlieg.",
+          "c": "'n Baie vinnige vliegtuig het hulle daarheen gevlieg."
+        },
+        "hint": "Wat het mense gebruik om die ruimte in te gaan?",
+        "why": "Mense het vuurpyle gebruik om die ruimte in te gaan. Helikopters en vliegtuie vlieg in die lug, maar hulle kan nie mense die ruimte in neem nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AIR_VEHICLES_REACH_SPACE",
+        "c": "PLANES_REACH_SPACE"
+      }
+    },
+    {
       "id": "NST-G4-T4-05-02-Q1",
       "objective": "NST-G4-T4-05-02",
       "format": "choose_one",
@@ -13003,6 +13239,85 @@
       "mixUps": {
         "a": "ROCKET_NOT_A_SYSTEM",
         "c": "ROCKET_PUSHES_ON_AIR"
+      }
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q6",
+      "objective": "NST-G4-T4-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "On launch day, the engines of a rocket do not start. What happens?",
+        "options": {
+          "a": "The rocket cannot propel the vehicle into space.",
+          "b": "The vehicle goes up into space by itself anyway.",
+          "c": "The other parts of the rocket do the engines' job instead."
+        },
+        "hint": "Think about what a system needs to do its job.",
+        "why": "A rocket is a system: its parts work together to propel a vehicle into space. If an important part such as the engines does not work, the system cannot do its job."
+      },
+      "af": {
+        "prompt": "Op lanseerdag begin 'n vuurpyl se enjins nie. Wat gebeur?",
+        "options": {
+          "a": "Die vuurpyl kan nie die voertuig die ruimte in dryf nie.",
+          "b": "Die voertuig gaan in elk geval self die ruimte in.",
+          "c": "Die ander dele van die vuurpyl doen eerder die enjins se werk."
+        },
+        "hint": "Dink aan wat 'n stelsel nodig het om sy werk te doen.",
+        "why": "'n Vuurpyl is 'n stelsel: sy dele werk saam om 'n voertuig die ruimte in te dryf. As 'n belangrike deel soos die enjins nie werk nie, kan die stelsel nie sy werk doen nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "VEHICLE_NEEDS_NO_ROCKET",
+        "c": "ROCKET_NOT_A_SYSTEM"
+      }
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q7",
+      "objective": "NST-G4-T4-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A drum and a rocket are both called systems. What do they have in common?",
+        "options": {
+          "a": "Each is made of parts that work together to do a job.",
+          "b": "Each is one single part that works by itself.",
+          "c": "Each is used to propel vehicles into space."
+        },
+        "hint": "Think about what makes something a system.",
+        "why": "A system is made of parts that work together to do a job. A drum's parts work together to make sound. A rocket's parts work together to propel a vehicle into space."
+      },
+      "af": {
+        "prompt": "'n Drom en 'n vuurpyl word albei stelsels genoem. Wat het hulle in gemeen?",
+        "options": {
+          "a": "Elkeen bestaan uit dele wat saamwerk om 'n werk te doen.",
+          "b": "Elkeen is een enkele deel wat self werk.",
+          "c": "Elkeen word gebruik om voertuie die ruimte in te dryf."
+        },
+        "hint": "Dink aan wat iets 'n stelsel maak.",
+        "why": "'n Stelsel bestaan uit dele wat saamwerk om 'n werk te doen. 'n Drom se dele werk saam om klank te maak. 'n Vuurpyl se dele werk saam om 'n voertuig die ruimte in te dryf."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "ROCKET_NOT_A_SYSTEM",
+        "c": "SYSTEMS_SAME_JOB"
+      }
+    },
+    {
+      "id": "NST-G4-T4-05-02-Q8",
+      "objective": "NST-G4-T4-05-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "A space vehicle that carries astronauts can get into space by itself, without a rocket.",
+        "hint": "What is a rocket used for?",
+        "why": "False: a rocket is the system used to propel vehicles into space. The vehicle needs the rocket to push it up."
+      },
+      "af": {
+        "prompt": "'n Ruimtevoertuig wat ruimtevaarders dra, kan self die ruimte in kom, sonder 'n vuurpyl.",
+        "hint": "Waarvoor word 'n vuurpyl gebruik?",
+        "why": "Onwaar: 'n vuurpyl is die stelsel wat gebruik word om voertuie die ruimte in te dryf. Die voertuig het die vuurpyl nodig om dit op te stoot."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "VEHICLE_NEEDS_NO_ROCKET"
       }
     },
     {
