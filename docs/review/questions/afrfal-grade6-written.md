@@ -14,7 +14,7 @@ Note: Stage 46: written answers for practice tests only (Grades 4-7). Drafted by
 
 ### AFRFAL-G6-T1-02-01-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-Reading passage: t1-koerant (Erfenisdag: leerders deel hul kos en kultuur).
+Reading passage: t1-koerant (Erfenisdag: leerders deel hul voedsel en kultuur).
 
 |                        | Afrikaans                                                                                                                                           |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,19 +29,19 @@ Rules: spelling slips go to the parent.
 
 ### AFRFAL-G6-T1-02-01-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
-Reading passage: t1-koerant (Erfenisdag: leerders deel hul kos en kultuur).
+Reading passage: t1-koerant (Erfenisdag: leerders deel hul voedsel en kultuur).
 
-|                | Afrikaans                                                                                                                               |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Noem twee dinge wat die leerders op Erfenisdag gedoen het.                                                                              |
-| Model answer   | Hulle het tradisionele kos geëet (soos pap en sous of vetkoek) en tradisionele klere gedra. (Ook reg: liedjies in hul huistale gesing.) |
-| Marking points | 1. Een aktiwiteit (tradisionele kos, klere of liedjies); 2. 'n Tweede, ander aktiwiteit                                                 |
+|                | Afrikaans                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Noem twee dinge wat die leerders op Erfenisdag gedoen het.                                                                                  |
+| Model answer   | Hulle het tradisionele voedsel geëet (soos pap en sous of vetkoek) en tradisionele klere gedra. (Ook reg: liedjies in hul huistale gesing.) |
+| Marking points | 1. Een aktiwiteit (tradisionele voedsel, klere of liedjies); 2. 'n Tweede, ander aktiwiteit                                                 |
 
 Marking points in English for the parent: 1. One activity (traditional food, clothes or songs); 2. A second, different activity
 
 ### AFRFAL-G6-T1-02-01-W3: Written answer, typed (the parent marks it with the memo), 2 marks
 
-Reading passage: t1-koerant (Erfenisdag: leerders deel hul kos en kultuur).
+Reading passage: t1-koerant (Erfenisdag: leerders deel hul voedsel en kultuur).
 
 |                | Afrikaans                                                                                                    |
 | -------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -71,7 +71,7 @@ Reading passage: t1-novelle (Uit 'Die geheim van die ou myn' - Hoofstuk 5).
 
 |                        | Afrikaans                                                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question               | Waarom ken Oupa Daniel elke tonnel?                                                                                                                                               |
+| Question               | Hoekom ken Oupa Daniel elke tonnel?                                                                                                                                               |
 | Model answer           | hy het vroeër in die myn gewerk                                                                                                                                                   |
 | Marking points         | 1. Hy het vroeër in die myn gewerk                                                                                                                                                |
 | Accepted typed answers | hy het vroeër in die myn gewerk; hy het in die myn gewerk; omdat hy in die myn gewerk het; want hy het vroeër in die myn gewerk; hy het daar gewerk; hy het in hierdie myn gewerk |
@@ -114,7 +114,7 @@ Reading passage: t1-drama (Die antwoorde (toneel)).
 
 |                | Afrikaans                                                                        |
 | -------------- | -------------------------------------------------------------------------------- |
-| Question       | Waarom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?   |
+| Question       | Hoekom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?   |
 | Model answer   | As hy kul, weet hy nie of hy die werk regtig verstaan nie. Dit wys hy is eerlik. |
 | Marking points | 1. Hy wil weet of hy die werk regtig verstaan; 2. Dit wys hy is eerlik           |
 
@@ -246,7 +246,7 @@ Reading passage: t2-storie (Die nuwe tekkies).
 
 |                | Afrikaans                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------------- |
-| Question       | Wat het Ayanda die trotsste gemaak? Waarom?                                                   |
+| Question       | Wat het Ayanda die trotsste gemaak? Hoekom?                                                   |
 | Model answer   | Dat sy die tekkies self verdien het, want sy het drie maande lank hard gewerk en self betaal. |
 | Marking points | 1. Dat sy die tekkies self verdien / betaal het; 2. Sy het lank / hard daarvoor gewerk        |
 
@@ -407,11 +407,11 @@ Rules: spelling slips go to the parent.
 
 Reading passage: t3-resensie (Resensie: 'Koning Kobus van die Klein-Karoo').
 
-|                | Afrikaans                                                                                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Noem een goeie ding en een swak ding van die toneelstuk volgens die resensie. Hoeveel sterre gee Zanele?                                                    |
-| Model answer   | Goed: Thabo Ngema was uitstekend as Koning Kobus (of die kostuums). Swak: die musiek was te hard (of die tweede toneel was te lank). Sy gee 4 uit 5 sterre. |
-| Marking points | 1. Goed: Thabo se spel of die kostuums; 2. Swak: die musiek te hard of die tweede toneel te lank; 3. 4 uit 5 sterre                                         |
+|                | Afrikaans                                                                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Noem volgens die resensie een goeie ding van die toneelstuk en een ding wat nie so goed was nie. Hoeveel sterre gee Zanele?                                            |
+| Model answer   | Goed: Thabo Ngema was uitstekend as Koning Kobus (of die kostuums). Nie so goed nie: die musiek was te hard (of die tweede toneel was te lank). Sy gee 4 uit 5 sterre. |
+| Marking points | 1. Goed: Thabo se spel of die kostuums; 2. Nie so goed nie: die musiek te hard of die tweede toneel te lank; 3. 4 uit 5 sterre                                         |
 
 Marking points in English for the parent: 1. Good: Thabo's acting or the costumes; 2. Weak: music too loud or the second scene too long; 3. 4 out of 5 stars
 
@@ -480,7 +480,7 @@ Reading passage: t4-legende (Die Huilende Rots).
 
 |                | Afrikaans                                                                                                                           |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Waarom het die broers opgehou om met mekaar te praat?                                                                               |
+| Question       | Hoekom het die broers opgehou om met mekaar te praat?                                                                               |
 | Model answer   | Hulle het oor 'n mooi bees gestry, want elkeen het gesê die bees is syne. Hulle het so kwaad geword dat hulle uitmekaar getrek het. |
 | Marking points | 1. Hulle het oor 'n bees gestry; 2. Hulle het kwaad geword / uitmekaar getrek                                                       |
 
@@ -493,8 +493,8 @@ Reading passage: t4-legende (Die Huilende Rots).
 |                | Afrikaans                                                                                                                        |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Question       | Wat verduidelik hierdie legende? Wat is die les?                                                                                 |
-| Model answer   | Dit verduidelik waarom water altyd oor Die Huilende Rots drup. Die les is dat 'n rusie oor besittings nie familie moet skei nie. |
-| Marking points | 1. Waarom die rots altyd drup; 2. Les: moenie dat besittings / 'n rusie familie skei nie                                         |
+| Model answer   | Dit verduidelik hoekom water altyd oor Die Huilende Rots drup. Die les is dat 'n rusie oor besittings nie familie moet skei nie. |
+| Marking points | 1. Hoekom die rots altyd drup; 2. Les: moenie dat besittings / 'n rusie familie skei nie                                         |
 
 Marking points in English for the parent: 1. Why the rock always drips; 2. Lesson: don't let possessions / a quarrel split a family
 

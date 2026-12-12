@@ -44,9 +44,9 @@
       "passage": "t1-koerant",
       "af": {
         "prompt": "Noem twee dinge wat die leerders op Erfenisdag gedoen het.",
-        "model": "Hulle het tradisionele kos geëet (soos pap en sous of vetkoek) en tradisionele klere gedra. (Ook reg: liedjies in hul huistale gesing.)",
+        "model": "Hulle het tradisionele voedsel geëet (soos pap en sous of vetkoek) en tradisionele klere gedra. (Ook reg: liedjies in hul huistale gesing.)",
         "points": [
-          "Een aktiwiteit (tradisionele kos, klere of liedjies)",
+          "Een aktiwiteit (tradisionele voedsel, klere of liedjies)",
           "'n Tweede, ander aktiwiteit"
         ]
       },
@@ -101,7 +101,7 @@
       "passage": "t1-novelle",
       "spellingCounts": false,
       "af": {
-        "prompt": "Waarom ken Oupa Daniel elke tonnel?",
+        "prompt": "Hoekom ken Oupa Daniel elke tonnel?",
         "model": "hy het vroeër in die myn gewerk",
         "points": ["Hy het vroeër in die myn gewerk"],
         "accept": [
@@ -154,7 +154,7 @@
       "marks": 2,
       "passage": "t1-drama",
       "af": {
-        "prompt": "Waarom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?",
+        "prompt": "Hoekom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?",
         "model": "As hy kul, weet hy nie of hy die werk regtig verstaan nie. Dit wys hy is eerlik.",
         "points": ["Hy wil weet of hy die werk regtig verstaan", "Dit wys hy is eerlik"]
       },
@@ -306,7 +306,7 @@
       "marks": 2,
       "passage": "t2-storie",
       "af": {
-        "prompt": "Wat het Ayanda die trotsste gemaak? Waarom?",
+        "prompt": "Wat het Ayanda die trotsste gemaak? Hoekom?",
         "model": "Dat sy die tekkies self verdien het, want sy het drie maande lank hard gewerk en self betaal.",
         "points": [
           "Dat sy die tekkies self verdien / betaal het",
@@ -487,11 +487,11 @@
       "marks": 3,
       "passage": "t3-resensie",
       "af": {
-        "prompt": "Noem een goeie ding en een swak ding van die toneelstuk volgens die resensie. Hoeveel sterre gee Zanele?",
-        "model": "Goed: Thabo Ngema was uitstekend as Koning Kobus (of die kostuums). Swak: die musiek was te hard (of die tweede toneel was te lank). Sy gee 4 uit 5 sterre.",
+        "prompt": "Noem volgens die resensie een goeie ding van die toneelstuk en een ding wat nie so goed was nie. Hoeveel sterre gee Zanele?",
+        "model": "Goed: Thabo Ngema was uitstekend as Koning Kobus (of die kostuums). Nie so goed nie: die musiek was te hard (of die tweede toneel was te lank). Sy gee 4 uit 5 sterre.",
         "points": [
           "Goed: Thabo se spel of die kostuums",
-          "Swak: die musiek te hard of die tweede toneel te lank",
+          "Nie so goed nie: die musiek te hard of die tweede toneel te lank",
           "4 uit 5 sterre"
         ]
       },
@@ -567,7 +567,7 @@
       "marks": 2,
       "passage": "t4-legende",
       "af": {
-        "prompt": "Waarom het die broers opgehou om met mekaar te praat?",
+        "prompt": "Hoekom het die broers opgehou om met mekaar te praat?",
         "model": "Hulle het oor 'n mooi bees gestry, want elkeen het gesê die bees is syne. Hulle het so kwaad geword dat hulle uitmekaar getrek het.",
         "points": ["Hulle het oor 'n bees gestry", "Hulle het kwaad geword / uitmekaar getrek"]
       },
@@ -581,9 +581,9 @@
       "passage": "t4-legende",
       "af": {
         "prompt": "Wat verduidelik hierdie legende? Wat is die les?",
-        "model": "Dit verduidelik waarom water altyd oor Die Huilende Rots drup. Die les is dat 'n rusie oor besittings nie familie moet skei nie.",
+        "model": "Dit verduidelik hoekom water altyd oor Die Huilende Rots drup. Die les is dat 'n rusie oor besittings nie familie moet skei nie.",
         "points": [
-          "Waarom die rots altyd drup",
+          "Hoekom die rots altyd drup",
           "Les: moenie dat besittings / 'n rusie familie skei nie"
         ]
       },
