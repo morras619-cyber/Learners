@@ -34,7 +34,7 @@ jobs:
     environment: preflight
     env:
       # Only whether the secret exists; the secret itself goes to the one step that needs it.
-      HAS_PREFLIGHT: ${{ secrets.PREFLIGHT_DATABASE_URL != '' }}
+      HAS_PREFLIGHT: ${{ secrets.PREFLIGHT_PASSWORD != '' || secrets.PREFLIGHT_DATABASE_URL != '' }}
     steps:
       - name: Not set up yet
         if: ${{ env.HAS_PREFLIGHT != 'true' }}
@@ -59,6 +59,7 @@ jobs:
         if: ${{ env.HAS_PREFLIGHT == 'true' }}
         env:
           PREFLIGHT_DATABASE_URL: ${{ secrets.PREFLIGHT_DATABASE_URL }}
+          PREFLIGHT_PASSWORD: ${{ secrets.PREFLIGHT_PASSWORD }}
           PREFLIGHT_EXPECT_HOST: ${{ secrets.PREFLIGHT_EXPECT_HOST }}
         # --coarse: the log says only whether a replaced question has answers, never how many.
         run: npx tsx scripts/db/preflight-questions.ts --coarse

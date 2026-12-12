@@ -32,6 +32,7 @@ import {
   preflightQuestions,
   type PendingObjective,
 } from "@/questions/preflight";
+import { PREFLIGHT_LOGIN, preflightAddress } from "./preflight-address";
 
 /** Objectives in the topic map files. A real import adds these before the questions, so a
  *  question on a brand-new objective is not reported as "unknown objective". */
@@ -52,13 +53,17 @@ async function topicMapObjectives(): Promise<PendingObjective[]> {
 
 async function main() {
   // Only the dedicated variable: never fall back to the app's own (writing) DATABASE_URL.
-  const url = process.env.PREFLIGHT_DATABASE_URL;
+  const url = preflightAddress(process.env);
   if (!url) {
-    console.log("PREFLIGHT_DATABASE_URL is not set: nothing checked.");
+    console.log("Neither PREFLIGHT_PASSWORD nor PREFLIGHT_DATABASE_URL is set: nothing checked.");
     return 2;
   }
-  const host = new URL(url).hostname;
-  if (!process.env.PREFLIGHT_EXPECT_HOST || process.env.PREFLIGHT_EXPECT_HOST !== host) {
+  const parsed = new URL(url);
+  const host = parsed.hostname;
+  console.log(
+    `Login name in the address is ${PREFLIGHT_LOGIN}: ${decodeURIComponent(parsed.username) === PREFLIGHT_LOGIN ? "yes" : "no"}; a password is present: ${parsed.password ? "yes" : "no"}.`,
+  );
+  if (!process.env.PREFLIGHT_EXPECT_HOST || process.env.PREFLIGHT_EXPECT_HOST.trim() !== host) {
     console.log("PREFLIGHT_EXPECT_HOST does not match the database host: stopped, nothing read.");
     return 2;
   }

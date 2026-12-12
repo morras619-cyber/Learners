@@ -222,7 +222,9 @@ approval commit builds exactly what was checked.
 3. **Add it to GitHub only as an environment secret**: github.com, repository **Settings** ->
    **Environments** -> **New environment** named `preflight` -> **Deployment branches and tags**:
    "Selected branches", add `integration` -> **Add environment secret**:
-   - `PREFLIGHT_DATABASE_URL` = the address from step 2;
+   - `PREFLIGHT_PASSWORD` = the bare password, pasted as it is (preferred: the check builds the
+     address itself, so nothing is edited by hand); or `PREFLIGHT_DATABASE_URL` = the whole address
+     from step 2;
    - `PREFLIGHT_EXPECT_HOST` = only the host part (between `@` and the next `/` or `:`).
      An environment secret limited to `integration` cannot be read by a workflow on any other
      branch, including the phone branch.
