@@ -27,6 +27,28 @@ Status: The current state is [CONFIRMED]. The proposals are [PROPOSED].
    - Link codes: 10 per hour per parent; 120 redemptions per 10 minutes globally.
 6. **Body size.** Mobile request bodies are already capped at 2 KB on the mobile branch. Keep this, and set a separate cap for the sync batch.
 
+## Shared preview protection: Vercel bypass key (founder decision A, 13 December 2026)
+
+Preview links stay behind Vercel Authentication. The phone gets through with Vercel's **protection bypass for automation** key, sent as the request header `x-vercel-protection-bypass`. Vercel checks the key **before** the request reaches Learners. After that, every existing check still applies unchanged:
+- child session token;
+- `mobileLearner`;
+- family-scoped queries;
+- PIN limits;
+- the 404 in production.
+
+The key opens the door to the preview site only. It never signs anyone in.
+
+**Rules (non-negotiable):**
+1. **Never in GitHub.** Not in code, configuration, `.env.example`, workflow files, GitHub Actions secrets that feed the app build, issues or pull requests. `scripts/preview-secret.test.ts` fails the check if the key, a bypass variable with a value, or an `EXPO_PUBLIC_…BYPASS` variable appears in any committed file.
+2. **Never in the app bundle.** `EXPO_PUBLIC_` variables, `app.json`, `app.config.*` and `eas.json` are readable inside the app, so the key goes in none of them. The tester types it into a **developer-only "Preview connection" screen** in the preview app. The app keeps it in the phone's secure storage (Keychain or Keystore, via `expo-secure-store`) and adds the header to each request. This screen does not exist in store builds.
+3. **Never in logs or chat.**
+   - The app never logs request headers, and its errors never include them.
+   - The server never reads or logs the key (the guard test checks that `src/` and `scripts/` never mention it).
+   - Nobody pastes the key into a chat with Claude or ChatGPT.
+4. **Only the founder handles it.** The founder creates it in Vercel (project `learners` → Settings → Deployment Protection → Protection Bypass for Automation). If that option is not offered on the free plan, stop and tell Claude. Do not upgrade. The founder types it into the phone. If it is ever exposed, regenerate it in Vercel: the old key stops working at once.
+5. **Preview only.** Production keeps returning 404 for every phone route until mobile production is approved.
+6. **Only made-up data** on the shared preview (the Neon database is outside South Africa).
+
 ## Security review items for the existing mobile-branch routes
 
 Each must be closed before the routes are used against shared data:

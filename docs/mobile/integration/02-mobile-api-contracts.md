@@ -26,11 +26,8 @@ Source files:
 The phone reads the server address from `EXPO_PUBLIC_LEARNERS_API_URL` and calls `<address>/api/mobile/v1/...`. The intended address is the Vercel **branch link of `integration`**. That link stays the same across pushes. The founder can copy it from Vercel → project `learners` → Deployments → branch `integration` → "Domains". It is not written in the repository. Three things block it today:
 
 1. **No working preview database.** The Neon free database is suspended (document 07), so preview builds of `integration` cannot connect. Fix: the founder creates the new free database (document 07, steps table).
-2. **Vercel Authentication.** Preview links open only for people signed in to the Vercel account. The phone cannot sign in, and the app refuses redirects (`redirect: 'error'`), so every call would fail. Options, for the founder to decide:
-   - (a) Vercel's protection bypass for automation. This is a secret header value. It must not be put in an `EXPO_PUBLIC_` variable or in git, because those are readable inside the app.
-   - (b) Turn protection off for preview links. Then anyone with the link can open the made-up-data preview.
-   - (c) Develop against a backend run locally until (a) or (b) is decided.
-3. **Second sync not done.** `integration` (42045e4) has the curriculum routes. The mobile branch (84588d1) does not have them, and `integration` does not have 84588d1. The procedure is in document 09 and waits for the founder's approval.
+2. **Vercel Authentication: decided, option A (13 December 2026).** The phone sends Vercel's bypass key in the header `x-vercel-protection-bypass`. The key is typed into a developer-only screen and kept in the phone's secure storage. It is never in the bundle, GitHub or logs. Rules and steps: document 03, "Shared preview protection". The founder still has to create the key in Vercel.
+3. **Second sync:** prepared under document 09 (founder asked for it on 13 December 2026); the push waits for the founder's approval of the sync report.
 
 Until then, ChatGPT can build screens against the exact response shapes below. The tests in `src/lib/mobile-curriculum.db.test.ts` show real requests and answers.
 

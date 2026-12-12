@@ -53,6 +53,13 @@ Status: [PROPOSED], following your section on roles.
 6. Replace the 1-second date timer with an app-foreground check.
 7. Translate the "~1 min" text; add `accessibilityState` for disabled buttons.
 8. Keep the preview tunnel on-demand only. It shows a public development build for about 60 minutes, so never point it at a database with anything but made-up data.
+9. **Preview bypass key (founder decision A, 13 December 2026; rules in document 03):**
+   - add a developer-only "Preview connection" screen where the tester types the server address and the key;
+   - keep the key in `expo-secure-store` and add `x-vercel-protection-bypass` to every request in `mobileApi.cjs`;
+   - never put the key in `EXPO_PUBLIC_*`, `app.json`, `app.config.*`, `eas.json`, GitHub secrets for app builds or logs;
+   - error messages must not include headers;
+   - leave the screen out of store builds;
+   - add a test that the request carries the header only when a key is stored, and that no key appears in the source.
 
 ## Immediate items for Claude (after approval)
 
