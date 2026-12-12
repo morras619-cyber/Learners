@@ -29,7 +29,9 @@ export default defineConfig({
           env: { MAIL_TRANSPORT: "memory" },
           fileParallelism: false,
           testTimeout: 30_000,
-          hookTimeout: 60_000,
+          // Seeding the whole curriculum and every question file takes about a minute on a
+          // slow machine, and grows as content is added.
+          hookTimeout: 180_000,
         },
       },
     ],

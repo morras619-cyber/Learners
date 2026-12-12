@@ -495,6 +495,34 @@
     "MIXES_UP_MOON_AND_MARS_ROVERS": {
       "en": "Mixes up the Moon Rover (driven by the few people who visited the Moon) and Mars Rovers (robots; no people have been to Mars).",
       "af": "Verwar die maanvoertuig (bestuur deur die paar mense wat die Maan besoek het) en Marsvoertuie (robotte; geen mense was al op Mars nie)."
+    },
+    "GRAIN_IS_A_PARTICLE": {
+      "en": "Thinks a grain or crumb we can see is one single particle, rather than a huge number of tiny particles.",
+      "af": "Dink 'n korrel of krummel wat ons kan sien, is een enkele deeltjie, eerder as 'n groot aantal piepklein deeltjies."
+    },
+    "INVISIBLE_MEANS_NO_PARTICLES": {
+      "en": "Thinks something we cannot see, such as air, is not made of particles.",
+      "af": "Dink iets wat ons nie kan sien nie, soos lug, bestaan nie uit deeltjies nie."
+    },
+    "SOLUTE_STILL_VISIBLE": {
+      "en": "Thinks the grains of a dissolved solid can still be seen in a solution.",
+      "af": "Dink die korrels van 'n opgeloste vaste stof kan steeds in 'n oplossing gesien word."
+    },
+    "MISSES_RECOVERED_SOLUTE": {
+      "en": "Does not yet see that a dissolved solid is left behind, and can be recovered, when the water evaporates.",
+      "af": "Sien nog nie dat 'n opgeloste vaste stof agterbly, en herwin kan word, wanneer die water verdamp nie."
+    },
+    "MIXES_UP_WATER_BORNE_ILLNESS": {
+      "en": "Does not yet link germs in polluted water to water-borne illnesses such as diarrhoea.",
+      "af": "Koppel nog nie kieme in besoedelde water aan watergedraagde siektes soos diarree nie."
+    },
+    "WETLAND_FLOW_MIXED": {
+      "en": "Does not yet see that a wetland slows water down: it soaks water up and lets it out slowly.",
+      "af": "Sien nog nie dat 'n vleiland water vertraag nie: dit suig water op en laat dit stadig uit."
+    },
+    "MOON_VISITS_MIXED": {
+      "en": "Mixes up who has visited the Moon: only a few people have, and some of them drove a Moon Rover there.",
+      "af": "Verwar wie die Maan al besoek het: net 'n paar mense het, en sommige van hulle het daar met 'n maanvoertuig gery."
     }
   },
   "questions": [
@@ -509,7 +537,7 @@
           "b": "They take it from the soil.",
           "c": "They catch small insects."
         },
-        "hint": "Think of the word that means 'making with light'.",
+        "hint": "Think about what plants need sunlight for.",
         "why": "Plants make their own food (glucose sugar) by a process called photosynthesis."
       },
       "af": {
@@ -519,7 +547,7 @@
           "b": "Hulle haal dit uit die grond.",
           "c": "Hulle vang klein insekte."
         },
-        "hint": "Dink aan die woord wat 'maak met lig' beteken.",
+        "hint": "Dink aan waarvoor plante sonlig nodig het.",
         "why": "Plante maak hul eie voedsel (glukosesuiker) deur 'n proses wat fotosintese genoem word."
       },
       "answer": "a",
@@ -557,7 +585,7 @@
           "b": "digestion",
           "c": "breathing"
         },
-        "hint": "The word starts with 'photo', which means light.",
+        "hint": "Which process needs sunlight?",
         "why": "Plants make their own food (glucose sugar) by photosynthesis."
       },
       "af": {
@@ -567,7 +595,7 @@
           "b": "spysvertering",
           "c": "asemhaling"
         },
-        "hint": "Die woord begin met 'foto', wat lig beteken.",
+        "hint": "Watter proses het sonlig nodig?",
         "why": "Plante maak hul eie voedsel (glukosesuiker) deur fotosintese."
       },
       "answer": "a",
@@ -1356,6 +1384,34 @@
       }
     },
     {
+      "id": "NST-G6-T1-01-04-Q8",
+      "objective": "NST-G6-T1-01-04",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order to show what happens to the gases when a leaf makes food in sunlight.",
+        "options": {
+          "a": "Carbon dioxide is in the air around the leaf.",
+          "b": "The leaf takes in carbon dioxide from the air.",
+          "c": "The plant uses the carbon dioxide, water and sunlight to make glucose.",
+          "d": "The plant gives off oxygen into the air."
+        },
+        "hint": "Start with the gas the plant needs, and end with the gas it no longer needs.",
+        "why": "The leaf takes in carbon dioxide from the air, uses it with water and sunlight to make glucose, and gives off oxygen into the air."
+      },
+      "af": {
+        "prompt": "Sit hierdie in volgorde om te wys wat met die gasse gebeur wanneer 'n blaar in sonlig voedsel maak.",
+        "options": {
+          "a": "Koolstofdioksied is in die lug rondom die blaar.",
+          "b": "Die blaar neem koolstofdioksied uit die lug in.",
+          "c": "Die plant gebruik die koolstofdioksied, water en sonlig om glukose te maak.",
+          "d": "Die plant gee suurstof in die lug af."
+        },
+        "hint": "Begin met die gas wat die plant nodig het, en eindig met die gas wat dit nie meer nodig het nie.",
+        "why": "Die blaar neem koolstofdioksied uit die lug in, gebruik dit saam met water en sonlig om glukose te maak, en gee suurstof in die lug af."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
       "id": "NST-G6-T1-01-05-Q1",
       "objective": "NST-G6-T1-01-05",
       "format": "choose_one",
@@ -2119,7 +2175,7 @@
           "2": "give the food colour",
           "3": "give the food more taste"
         },
-        "hint": "Look at the start of each word: preserve, colour, flavour.",
+        "hint": "Think about the job each one does in the food.",
         "why": "Preservatives make food last longer, colourings give it colour, and flavourings give it more taste."
       },
       "af": {
@@ -2134,7 +2190,7 @@
           "2": "gee die voedsel kleur",
           "3": "gee die voedsel meer smaak"
         },
-        "hint": "Kyk na die begin van elke woord: preserveer, kleur, geur.",
+        "hint": "Dink aan die werk wat elkeen in die voedsel doen.",
         "why": "Preserveermiddels laat voedsel langer hou, kleurmiddels gee dit kleur, en geurmiddels gee dit meer smaak."
       },
       "answer": {
@@ -2250,6 +2306,36 @@
       }
     },
     {
+      "id": "NST-G6-T1-02-03-Q8",
+      "objective": "NST-G6-T1-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "At the shop, Thabo sees fresh peaches and tinned peaches in syrup. Which of these most likely has added sugar?",
+        "options": {
+          "a": "the tinned peaches in syrup",
+          "b": "the fresh peaches",
+          "c": "neither: processed food has nothing added"
+        },
+        "hint": "Think about what usually happens to food when it is processed in a factory.",
+        "why": "Tinned peaches in syrup are a processed food: sugar is added to make the syrup. Fresh peaches have nothing added."
+      },
+      "af": {
+        "prompt": "By die winkel sien Thabo vars perskes en ingemaakte perskes in stroop. Watter een het heel waarskynlik bygevoegde suiker?",
+        "options": {
+          "a": "die ingemaakte perskes in stroop",
+          "b": "die vars perskes",
+          "c": "nie een nie: geprosesseerde voedsel het niks bygevoeg nie"
+        },
+        "hint": "Dink aan wat gewoonlik met voedsel gebeur wanneer dit in 'n fabriek geprosesseer word.",
+        "why": "Ingemaakte perskes in stroop is geprosesseerde voedsel: suiker word bygevoeg om die stroop te maak. Vars perskes het niks bygevoeg nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_NATURAL_AND_PROCESSED",
+        "c": "PROCESSED_HAS_NOTHING_ADDED"
+      }
+    },
+    {
       "id": "NST-G6-T1-03-01-Q1",
       "objective": "NST-G6-T1-03-01",
       "format": "word_bank",
@@ -2260,7 +2346,7 @@
           "b": "ecosystem",
           "c": "nutrient"
         },
-        "hint": "It is a short word that starts with d.",
+        "hint": "Which word names all the foods together, not one nutrient or a place?",
         "why": "A diet is the selection of foods we eat every day."
       },
       "af": {
@@ -2270,7 +2356,7 @@
           "b": "ekosisteem",
           "c": "voedingstof"
         },
-        "hint": "Dit is 'n kort woord wat met d begin.",
+        "hint": "Watter woord noem al die voedsel saam, nie een voedingstof of 'n plek nie?",
         "why": "'n Dieet is die keuse van voedsel wat ons elke dag eet."
       },
       "answer": "a"
@@ -2425,6 +2511,36 @@
       "mixUps": {
         "b": "DIET_NOT_FOOD"
       }
+    },
+    {
+      "id": "NST-G6-T1-03-01-Q8",
+      "objective": "NST-G6-T1-03-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are part of Ayanda's diet? Tap all of them.",
+        "options": {
+          "a": "the porridge she eats for breakfast",
+          "b": "the fruit she eats at break",
+          "c": "the stew she eats for supper",
+          "d": "the netball she plays after school",
+          "e": "the jersey she wears to school"
+        },
+        "hint": "A diet is about food. Check each one: is it something she eats?",
+        "why": "A diet is the selection of foods we eat every day: her porridge, fruit and stew. Netball and a jersey are not food."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is deel van Ayanda se dieet? Tik almal.",
+        "options": {
+          "a": "die pap wat sy vir ontbyt eet",
+          "b": "die vrugte wat sy met pouse eet",
+          "c": "die bredie wat sy vir aandete eet",
+          "d": "die netbal wat sy ná skool speel",
+          "e": "die trui wat sy skool toe dra"
+        },
+        "hint": "'n Dieet gaan oor voedsel. Kyk na elkeen: is dit iets wat sy eet?",
+        "why": "'n Dieet is die keuse van voedsel wat ons elke dag eet: haar pap, vrugte en bredie. Netbal en 'n trui is nie voedsel nie."
+      },
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "NST-G6-T1-03-02-Q1",
@@ -2836,6 +2952,36 @@
         },
         "hint": "Watter voedsel hou verband met tandbederf?",
         "why": "Te veel suiker hou verband met tandbederf, so om minder lekkers en soet drankies te eet en te drink, verminder die kans daarop."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DIET_DISEASES",
+        "c": "MIXES_UP_DIET_DISEASES"
+      }
+    },
+    {
+      "id": "NST-G6-T1-03-03-Q8",
+      "objective": "NST-G6-T1-03-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Eating a lot of sugary food and drinks for many years can be related to ___.",
+        "options": {
+          "a": "diabetes",
+          "b": "scurvy",
+          "c": "kwashiorkor"
+        },
+        "hint": "Some diseases are related to too much of a food, and some to too little of a nutrient.",
+        "why": "Too much sugary food and drink over many years can be related to diabetes (type 2). Some people get diabetes for other reasons that have nothing to do with what they ate. Scurvy and kwashiorkor are related to too little of a nutrient."
+      },
+      "af": {
+        "prompt": "Om baie jare lank baie soet voedsel en drankies te eet, kan met ___ verband hou.",
+        "options": {
+          "a": "suikersiekte",
+          "b": "skeurbuik",
+          "c": "kwashiorkor"
+        },
+        "hint": "Sommige siektes hou verband met te veel van 'n voedsel, en sommige met te min van 'n voedingstof.",
+        "why": "Te veel soet voedsel en drankies oor baie jare kan met suikersiekte (tipe 2-diabetes) verband hou. Sommige mense kry suikersiekte om ander redes wat niks te doen het met wat hulle geëet het nie. Skeurbuik en kwashiorkor hou verband met te min van 'n voedingstof."
       },
       "answer": "a",
       "mixUps": {
@@ -4349,6 +4495,63 @@
       }
     },
     {
+      "id": "NST-G6-T2-01-01-Q7",
+      "objective": "NST-G6-T2-01-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sipho looks at one grain of salt with a magnifying glass. He says, 'This grain is one particle.' Which answer is correct?",
+        "options": {
+          "a": "No: one grain is made of a huge number of particles, far too small to see.",
+          "b": "Yes: each grain of salt is one particle."
+        },
+        "hint": "Particles are far too small to see, even with a magnifying glass.",
+        "why": "One grain of salt is made of a huge number of particles. Each particle is far too small to see, even with a magnifying glass."
+      },
+      "af": {
+        "prompt": "Sipho kyk met 'n vergrootglas na een soutkorrel. Hy sê: 'Hierdie korrel is een deeltjie.' Watter antwoord is korrek?",
+        "options": {
+          "a": "Nee: een korrel bestaan uit 'n groot aantal deeltjies wat te klein is om te sien.",
+          "b": "Ja: elke soutkorrel is een deeltjie."
+        },
+        "hint": "Deeltjies is heeltemal te klein om te sien, selfs met 'n vergrootglas.",
+        "why": "Een soutkorrel bestaan uit 'n groot aantal deeltjies. Elke deeltjie is heeltemal te klein om te sien, selfs met 'n vergrootglas."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "GRAIN_IS_A_PARTICLE"
+      }
+    },
+    {
+      "id": "NST-G6-T2-01-01-Q8",
+      "objective": "NST-G6-T2-01-01",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Thabo says, 'Juice is made of particles, but the air inside a soccer ball is not, because I cannot see the air.' Which answer is best?",
+        "options": {
+          "a": "Both are made of particles; all particles are far too small to see.",
+          "b": "Thabo is right: things we cannot see are not made of particles.",
+          "c": "Neither is made of particles: only solids are."
+        },
+        "hint": "Can you see the particles in juice either?",
+        "why": "Juice (a liquid) and air (a gas) are both matter, so both are made of particles. All particles are far too small to see."
+      },
+      "af": {
+        "prompt": "Thabo sê: 'Sap bestaan uit deeltjies, maar die lug in 'n sokkerbal nie, want ek kan nie die lug sien nie.' Watter antwoord is die beste?",
+        "options": {
+          "a": "Albei bestaan uit deeltjies; alle deeltjies is te klein om te sien.",
+          "b": "Thabo is reg: dinge wat ons nie kan sien nie, bestaan nie uit deeltjies nie.",
+          "c": "Nie een nie: net vaste stowwe bestaan uit deeltjies."
+        },
+        "hint": "Kan jy die deeltjies in sap sien?",
+        "why": "Sap ('n vloeistof) en lug ('n gas) is albei materie, so albei bestaan uit deeltjies. Alle deeltjies is heeltemal te klein om te sien."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "INVISIBLE_MEANS_NO_PARTICLES",
+        "c": "ONLY_SOLIDS_HAVE_PARTICLES"
+      }
+    },
+    {
       "id": "NST-G6-T2-01-02-Q1",
       "objective": "NST-G6-T2-01-02",
       "format": "match",
@@ -5180,6 +5383,41 @@
       }
     },
     {
+      "id": "NST-G6-T2-02-02-Q8",
+      "objective": "NST-G6-T2-02-02",
+      "format": "match",
+      "en": {
+        "prompt": "Match each mixture to what you see after mixing.",
+        "options": {
+          "a": "popcorn mixed with peanuts",
+          "b": "sugar stirred into water until it dissolves"
+        },
+        "targets": {
+          "1": "you can still clearly see each substance",
+          "2": "you can no longer see the solid"
+        },
+        "hint": "Does the solid dissolve, or do the pieces stay as they are?",
+        "why": "In popcorn and peanuts you can still clearly see each substance. Sugar dissolves in water, so you can no longer see it."
+      },
+      "af": {
+        "prompt": "Pas elke mengsel by wat jy ná die meng sien.",
+        "options": {
+          "a": "springmielies gemeng met grondboontjies",
+          "b": "suiker wat in water geroer word totdat dit oplos"
+        },
+        "targets": {
+          "1": "jy kan steeds elke stof duidelik sien",
+          "2": "jy kan nie meer die vaste stof sien nie"
+        },
+        "hint": "Los die vaste stof op, of bly die stukke soos hulle is?",
+        "why": "In springmielies en grondboontjies kan jy steeds elke stof duidelik sien. Suiker los in water op, so jy kan dit nie meer sien nie."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
       "id": "NST-G6-T2-02-03-Q1",
       "objective": "NST-G6-T2-02-03",
       "format": "match",
@@ -5588,6 +5826,71 @@
       }
     },
     {
+      "id": "NST-G6-T2-03-01-Q7",
+      "objective": "NST-G6-T2-03-01",
+      "format": "match",
+      "en": {
+        "prompt": "Both of these are mixtures. Match each one to the kind of mixture it is.",
+        "options": {
+          "a": "salt water",
+          "b": "sand stirred into water"
+        },
+        "targets": {
+          "1": "a mixture that is also a solution",
+          "2": "a mixture that is not a solution"
+        },
+        "hint": "Does the solid dissolve in the water?",
+        "why": "Salt dissolves, so salt water is a mixture that is also a solution. Sand does not dissolve, so sand in water is a mixture but not a solution."
+      },
+      "af": {
+        "prompt": "Albei hierdie is mengsels. Pas elkeen by die soort mengsel wat dit is.",
+        "options": {
+          "a": "soutwater",
+          "b": "sand wat in water geroer is"
+        },
+        "targets": {
+          "1": "'n mengsel wat ook 'n oplossing is",
+          "2": "'n mengsel wat nie 'n oplossing is nie"
+        },
+        "hint": "Los die vaste stof in die water op?",
+        "why": "Sout los op, so soutwater is 'n mengsel wat ook 'n oplossing is. Sand los nie op nie, so sand in water is 'n mengsel, maar nie 'n oplossing nie."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-01-Q8",
+      "objective": "NST-G6-T2-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mr Dlamini stirs honey into his rooibos tea until it dissolves. Pieter says it is a solution. Naledi says it is a mixture. Who is right?",
+        "options": {
+          "a": "Both: a solution is a special kind of mixture.",
+          "b": "Only Pieter: a solution cannot be a mixture.",
+          "c": "Neither: the honey has disappeared, so it is just tea."
+        },
+        "hint": "Can something be a solution and a mixture at the same time?",
+        "why": "Both are right. The honey has dissolved, so the tea is a solution, and every solution is also a mixture."
+      },
+      "af": {
+        "prompt": "Mnr. Dlamini roer heuning in sy rooibostee totdat dit oplos. Pieter sê dit is 'n oplossing. Naledi sê dit is 'n mengsel. Wie is reg?",
+        "options": {
+          "a": "Albei: 'n oplossing is 'n spesiale soort mengsel.",
+          "b": "Net Pieter: 'n oplossing kan nie 'n mengsel wees nie.",
+          "c": "Nie een nie: die heuning het verdwyn, so dit is net tee."
+        },
+        "hint": "Kan iets terselfdertyd 'n oplossing en 'n mengsel wees?",
+        "why": "Albei is reg. Die heuning het opgelos, so die tee is 'n oplossing, en elke oplossing is ook 'n mengsel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOLUTION_NOT_A_MIXTURE",
+        "c": "DISSOLVED_MEANS_GONE"
+      }
+    },
+    {
       "id": "NST-G6-T2-03-02-Q1",
       "objective": "NST-G6-T2-03-02",
       "format": "choose_all",
@@ -5641,7 +5944,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "MIXES_UP_SEPARATING_METHODS"
+        "b": "MIXES_UP_SOLUBLE_AND_INSOLUBLE"
       }
     },
     {
@@ -5736,6 +6039,68 @@
         "why": "Kitskoffiepoeier en sout los in water op om oplossings te maak. Albasters en saagsel los nie op nie."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T2-03-02-Q7",
+      "objective": "NST-G6-T2-03-02",
+      "format": "match",
+      "en": {
+        "prompt": "Lerato stirs each solid into a glass of cold water. Match each solid to what happens.",
+        "options": {
+          "a": "brown sugar",
+          "b": "mealie meal"
+        },
+        "targets": {
+          "1": "it dissolves and makes a solution",
+          "2": "it does not dissolve; the bits can still be seen"
+        },
+        "hint": "Which solid is soluble?",
+        "why": "Brown sugar dissolves in water and makes a solution. Mealie meal does not dissolve, so its bits can still be seen."
+      },
+      "af": {
+        "prompt": "Lerato roer elke vaste stof in 'n glas koue water. Pas elke vaste stof by wat gebeur.",
+        "options": {
+          "a": "bruinsuiker",
+          "b": "mieliemeel"
+        },
+        "targets": {
+          "1": "dit los op en maak 'n oplossing",
+          "2": "dit los nie op nie; die stukkies kan steeds gesien word"
+        },
+        "hint": "Watter vaste stof is oplosbaar?",
+        "why": "Bruinsuiker los in water op en maak 'n oplossing. Mieliemeel los nie op nie, so die stukkies kan steeds gesien word."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-02-Q8",
+      "objective": "NST-G6-T2-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Sugar water and salt water are solutions made by mixing a ___ with a liquid.",
+        "options": {
+          "a": "solid",
+          "b": "second liquid"
+        },
+        "hint": "Is sugar or salt a solid, a liquid or a gas before it is mixed?",
+        "why": "Sugar and salt are solids. Some solutions, such as sugar water and salt water, are made by mixing a solid with a liquid."
+      },
+      "af": {
+        "prompt": "Suikerwater en soutwater is oplossings wat gemaak word deur 'n ___ met 'n vloeistof te meng.",
+        "options": {
+          "a": "vaste stof",
+          "b": "tweede vloeistof"
+        },
+        "hint": "Is suiker of sout 'n vaste stof, 'n vloeistof of 'n gas voordat dit gemeng word?",
+        "why": "Suiker en sout is vaste stowwe. Sommige oplossings, soos suikerwater en soutwater, word gemaak deur 'n vaste stof met 'n vloeistof te meng."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SOLUTION_NEEDS_TWO_LIQUIDS"
+      }
     },
     {
       "id": "NST-G6-T2-03-03-Q1",
@@ -5911,6 +6276,36 @@
       "answer": "a",
       "mixUps": {
         "b": "DISSOLVED_MEANS_GONE"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-03-Q8",
+      "objective": "NST-G6-T2-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Kagiso stirs a spoon of instant coffee powder into hot water until it all dissolves. What does the coffee look like?",
+        "options": {
+          "a": "evenly brown all through, with no grains to be seen",
+          "b": "brown at the bottom and clear at the top",
+          "c": "clear water with brown grains floating in it"
+        },
+        "hint": "A solution is uniform in appearance.",
+        "why": "The coffee has dissolved, so it forms a solution. A solution looks the same all the way through, and the solid cannot be seen."
+      },
+      "af": {
+        "prompt": "Kagiso roer 'n lepel kitskoffiepoeier in warm water totdat alles oplos. Hoe lyk die koffie?",
+        "options": {
+          "a": "eweredig bruin deurgaans, sonder korrels wat jy kan sien",
+          "b": "bruin onder en helder bo",
+          "c": "helder water met bruin korrels wat daarin dryf"
+        },
+        "hint": "'n Oplossing is eenvormig in voorkoms.",
+        "why": "Die koffie het opgelos, so dit vorm 'n oplossing. 'n Oplossing lyk deurgaans dieselfde, en die vaste stof kan nie gesien word nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "DISSOLVED_SINKS",
+        "c": "SOLUTE_STILL_VISIBLE"
       }
     },
     {
@@ -6125,6 +6520,36 @@
       }
     },
     {
+      "id": "NST-G6-T2-03-04-Q8",
+      "objective": "NST-G6-T2-03-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Bongani stirs a teaspoon of salt into warm water, and it dissolves. Which sentences are true? Tap all of them.",
+        "options": {
+          "a": "The salt is the solute.",
+          "b": "The water is the solvent.",
+          "c": "The salt is soluble.",
+          "d": "The water is the solute.",
+          "e": "The salt is the solvent."
+        },
+        "hint": "The solute is what dissolves; the solvent is what it dissolves in.",
+        "why": "The salt dissolves, so it is soluble and it is the solute. The water is the solvent, the liquid the salt dissolves in."
+      },
+      "af": {
+        "prompt": "Bongani roer 'n teelepel sout in warm water, en dit los op. Watter sinne is waar? Tik almal.",
+        "options": {
+          "a": "Die sout is die opgeloste stof.",
+          "b": "Die water is die oplosmiddel.",
+          "c": "Die sout is oplosbaar.",
+          "d": "Die water is die opgeloste stof.",
+          "e": "Die sout is die oplosmiddel."
+        },
+        "hint": "Die opgeloste stof is wat oplos; die oplosmiddel is waarin dit oplos.",
+        "why": "Die sout los op, so dit is oplosbaar en dit is die opgeloste stof. Die water is die oplosmiddel, die vloeistof waarin die sout oplos."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "NST-G6-T2-03-05-Q1",
       "objective": "NST-G6-T2-03-05",
       "format": "true_false",
@@ -6277,6 +6702,73 @@
       }
     },
     {
+      "id": "NST-G6-T2-03-05-Q7",
+      "objective": "NST-G6-T2-03-05",
+      "format": "match",
+      "en": {
+        "prompt": "Match each mixture to a method that CAN separate it.",
+        "options": {
+          "a": "sand and water",
+          "b": "salt water",
+          "c": "small stones and sand"
+        },
+        "targets": {
+          "1": "filtering",
+          "2": "evaporating the water",
+          "3": "sieving"
+        },
+        "hint": "Which mixture is a solution? Only one of these methods works for a solution.",
+        "why": "Filtering catches sand, and sieving separates stones from sand. Salt water is a solution, so only evaporating the water gets the salt back."
+      },
+      "af": {
+        "prompt": "Pas elke mengsel by 'n metode wat dit WEL kan skei.",
+        "options": {
+          "a": "sand en water",
+          "b": "soutwater",
+          "c": "klein klippies en sand"
+        },
+        "targets": {
+          "1": "filtreer",
+          "2": "die water laat verdamp",
+          "3": "sif"
+        },
+        "hint": "Watter mengsel is 'n oplossing? Net een van hierdie metodes werk vir 'n oplossing.",
+        "why": "Filtreer vang sand, en sif skei klippies van sand. Soutwater is 'n oplossing, so jy kry die sout net terug as jy die water laat verdamp."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-05-Q8",
+      "objective": "NST-G6-T2-03-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Salt water poured through a clean cloth still tastes salty, because the dissolved salt particles are much ___ than the holes in the cloth.",
+        "options": {
+          "a": "smaller",
+          "b": "bigger"
+        },
+        "hint": "Compare the size of a particle with the size of the holes in a cloth.",
+        "why": "Dissolved particles are much smaller than the holes in a cloth, so they pass through with the water. Sieving through a cloth cannot separate a solution."
+      },
+      "af": {
+        "prompt": "Soutwater wat deur 'n skoon lap gegooi word, proe steeds sout, want die opgeloste soutdeeltjies is baie ___ as die gaatjies in die lap.",
+        "options": {
+          "a": "kleiner",
+          "b": "groter"
+        },
+        "hint": "Vergelyk die grootte van 'n deeltjie met die grootte van die gaatjies in 'n lap.",
+        "why": "Opgeloste deeltjies is baie kleiner as die gaatjies in 'n lap, so hulle gaan saam met die water deur. Om deur 'n lap te sif, kan nie 'n oplossing skei nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FILTER_SEPARATES_SOLUTIONS"
+      }
+    },
+    {
       "id": "NST-G6-T2-03-06-Q1",
       "objective": "NST-G6-T2-03-06",
       "format": "order",
@@ -6405,6 +6897,88 @@
       "answer": "a",
       "mixUps": {
         "b": "SOLUTE_EVAPORATES"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-06-Q6",
+      "objective": "NST-G6-T2-03-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Nomsa leaves a dish of salt water in the sun until it is completely dry. Which sentences are true? Tap all of them.",
+        "options": {
+          "a": "The water evaporated into the air.",
+          "b": "Salt crystals are left in the dish.",
+          "c": "The salt evaporated with the water.",
+          "d": "The dish is completely empty."
+        },
+        "hint": "Which part of salt water can go into the air?",
+        "why": "The water (the solvent) evaporated into the air. The salt (the solute) does not evaporate, so salt crystals are left in the dish."
+      },
+      "af": {
+        "prompt": "Nomsa los 'n bakkie soutwater in die son totdat dit heeltemal droog is. Watter sinne is waar? Tik almal.",
+        "options": {
+          "a": "Die water het in die lug in verdamp.",
+          "b": "Soutkristalle bly in die bakkie agter.",
+          "c": "Die sout het saam met die water verdamp.",
+          "d": "Die bakkie is heeltemal leeg."
+        },
+        "hint": "Watter deel van soutwater kan die lug in gaan?",
+        "why": "Die water (die oplosmiddel) het in die lug in verdamp. Die sout (die opgeloste stof) verdamp nie, so soutkristalle bly in die bakkie agter."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T2-03-06-Q7",
+      "objective": "NST-G6-T2-03-06",
+      "format": "word_bank",
+      "en": {
+        "prompt": "To recover salt from sea water, we let the ___ evaporate, and the salt stays behind.",
+        "options": {
+          "a": "solvent",
+          "b": "solute"
+        },
+        "hint": "Which word names the liquid that the salt is dissolved in?",
+        "why": "The water is the solvent. When the solvent evaporates, the solute (the salt) is left behind and can be recovered."
+      },
+      "af": {
+        "prompt": "Om sout uit seewater te herwin, laat ons die ___ verdamp, en die sout bly agter.",
+        "options": {
+          "a": "oplosmiddel",
+          "b": "opgeloste stof"
+        },
+        "hint": "Watter woord noem die vloeistof waarin die sout opgelos is?",
+        "why": "Die water is die oplosmiddel. Wanneer die oplosmiddel verdamp, bly die opgeloste stof (die sout) agter en kan dit herwin word."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SOLUTE_AND_SOLVENT"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-06-Q8",
+      "objective": "NST-G6-T2-03-06",
+      "format": "choose_one",
+      "en": {
+        "prompt": "After a swim in the sea, Sipho dries off in the sun on a wooden bench, away from the sand. He sees a thin white powder on his arms. What is it most likely?",
+        "options": {
+          "a": "salt that was dissolved in the sea water, left behind when the water evaporated",
+          "b": "tiny grains of beach sand"
+        },
+        "hint": "Sea water has something dissolved in it. What happens when the water evaporates?",
+        "why": "Sea water is a solution of salt in water. The sun evaporated the water on his skin, and the dissolved salt was left behind as a white powder."
+      },
+      "af": {
+        "prompt": "Ná 'n swem in die see droog Sipho in die son op 'n houtbank af, weg van die sand af. Hy sien 'n dun wit poeier op sy arms. Wat is dit heel waarskynlik?",
+        "options": {
+          "a": "sout wat in die seewater opgelos was en agtergebly het toe die water verdamp het",
+          "b": "piepklein korreltjies strandsand"
+        },
+        "hint": "Seewater het iets daarin opgelos. Wat gebeur wanneer die water verdamp?",
+        "why": "Seewater is 'n oplossing van sout in water. Die son het die water op sy vel laat verdamp, en die opgeloste sout het as 'n wit poeier agtergebly."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MISSES_RECOVERED_SOLUTE"
       }
     },
     {
@@ -6588,6 +7162,34 @@
         "why": "Suikerdeeltjies breek van die korrel los en versprei in die spasies tussen die waterdeeltjies, totdat die korrel nie meer gesien kan word nie."
       },
       "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "NST-G6-T2-03-07-Q8",
+      "objective": "NST-G6-T2-03-07",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Salt has dissolved in a glass of water. Which sentences describe the particles correctly? Tap all of them.",
+        "options": {
+          "a": "The salt particles are spread out between the water particles.",
+          "b": "The salt particles are still in the glass.",
+          "c": "The salt particles have turned into water particles.",
+          "d": "The salt particles are piled up at the bottom of the glass."
+        },
+        "hint": "Is the salt still there? Where are its particles?",
+        "why": "The salt particles are still there. They have spread out into the spaces between the water particles, so the salt cannot be seen."
+      },
+      "af": {
+        "prompt": "Sout het in 'n glas water opgelos. Watter sinne beskryf die deeltjies korrek? Tik almal.",
+        "options": {
+          "a": "Die soutdeeltjies is tussen die waterdeeltjies versprei.",
+          "b": "Die soutdeeltjies is nog in die glas.",
+          "c": "Die soutdeeltjies het in waterdeeltjies verander.",
+          "d": "Die soutdeeltjies lê op 'n hoop onder in die glas."
+        },
+        "hint": "Is die sout nog daar? Waar is sy deeltjies?",
+        "why": "Die soutdeeltjies is nog daar. Hulle het in die ruimtes tussen die waterdeeltjies versprei, so die sout kan nie gesien word nie."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NST-G6-T2-03-08-Q1",
@@ -6776,6 +7378,32 @@
       }
     },
     {
+      "id": "NST-G6-T2-03-08-Q8",
+      "objective": "NST-G6-T2-03-08",
+      "format": "order",
+      "en": {
+        "prompt": "Sizwe adds salt to one cup of water, one spoon at a time, and stirs well each time. Put what he sees in order.",
+        "options": {
+          "a": "The first spoons of salt dissolve and cannot be seen.",
+          "b": "One spoon only partly dissolves: the solution is now saturated.",
+          "c": "Any extra salt stays at the bottom, however much he stirs."
+        },
+        "hint": "There is a limit to how much salt one cup of water can dissolve.",
+        "why": "At first the salt dissolves. When no more salt can dissolve in that amount of water, the solution is saturated, and any extra salt stays at the bottom."
+      },
+      "af": {
+        "prompt": "Sizwe gooi sout in een koppie water, een lepel op 'n slag, en roer elke keer goed. Sit wat hy sien in volgorde.",
+        "options": {
+          "a": "Die eerste lepels sout los op en kan nie gesien word nie.",
+          "b": "Een lepel los net gedeeltelik op: die oplossing is nou versadig.",
+          "c": "Enige ekstra sout bly onder lê, hoeveel hy ook al roer."
+        },
+        "hint": "Daar is 'n grens aan hoeveel sout een koppie water kan oplos.",
+        "why": "Eers los die sout op. Wanneer geen sout meer in daardie hoeveelheid water kan oplos nie, is die oplossing versadig, en enige ekstra sout bly onder lê."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
       "id": "NST-G6-T2-03-09-Q1",
       "objective": "NST-G6-T2-03-09",
       "format": "choose_all",
@@ -6814,7 +7442,7 @@
           "b": "soluble",
           "c": "saturated"
         },
-        "hint": "'In-' at the start means 'not'.",
+        "hint": "Think of sand stirred into water.",
         "why": "Some solids will not form a solution in water: they are insoluble."
       },
       "af": {
@@ -6824,7 +7452,7 @@
           "b": "oplosbaar",
           "c": "versadig"
         },
-        "hint": "'On-' aan die begin beteken 'nie'.",
+        "hint": "Dink aan sand wat in water geroer word.",
         "why": "Sommige vaste stowwe vorm nie 'n oplossing in water nie: hulle is onoplosbaar."
       },
       "answer": "a"
@@ -6957,6 +7585,36 @@
       "answer": "true",
       "mixUps": {
         "false": "MIXES_UP_SEPARATING_METHODS"
+      }
+    },
+    {
+      "id": "NST-G6-T2-03-09-Q8",
+      "objective": "NST-G6-T2-03-09",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Zola stirs flour into cold water. The water turns cloudy white. What does this show?",
+        "options": {
+          "a": "Flour is insoluble: its tiny bits make the water cloudy.",
+          "b": "The flour dissolved, because it is spread all through the water.",
+          "c": "The water became saturated with flour."
+        },
+        "hint": "Can you see through a solution?",
+        "why": "Flour is insoluble in cold water. It does not dissolve, so its tiny bits stay mixed in the water and make it cloudy. A solution is clear."
+      },
+      "af": {
+        "prompt": "Zola roer koekmeel in koue water. Die water word troebel wit. Wat wys dit?",
+        "options": {
+          "a": "Koekmeel is onoplosbaar: sy klein stukkies maak die water troebel.",
+          "b": "Die koekmeel het opgelos, want dit is oral in die water versprei.",
+          "c": "Die water het versadig geraak met koekmeel."
+        },
+        "hint": "Kan jy deur 'n oplossing sien?",
+        "why": "Koekmeel is onoplosbaar in koue water. Dit los nie op nie, so sy klein stukkies bly in die water gemeng en maak dit troebel. 'n Oplossing is helder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SOLUBLE_AND_INSOLUBLE",
+        "c": "MIXES_UP_SATURATED_AND_INSOLUBLE"
       }
     },
     {
@@ -7304,6 +7962,93 @@
       "answer": ["a", "b", "c", "d"]
     },
     {
+      "id": "NST-G6-T2-04-02-Q6",
+      "objective": "NST-G6-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Lindiwe wants to make salt water quickly, without stirring. She has fine salt and coarse salt. Which should she use?",
+        "options": {
+          "a": "fine salt",
+          "b": "coarse salt",
+          "c": "Either one: grain size makes no difference."
+        },
+        "hint": "Does grain size change how fast a solute dissolves?",
+        "why": "Fine salt has smaller grains, and smaller grains dissolve faster than bigger grains."
+      },
+      "af": {
+        "prompt": "Lindiwe wil vinnig soutwater maak, sonder om te roer. Sy het fyn sout en growwe sout. Watter een moet sy gebruik?",
+        "options": {
+          "a": "fyn sout",
+          "b": "growwe sout",
+          "c": "Enige een: korrelgrootte maak geen verskil nie."
+        },
+        "hint": "Verander korrelgrootte hoe vinnig 'n opgeloste stof oplos?",
+        "why": "Fyn sout het kleiner korrels, en kleiner korrels los vinniger op as groter korrels."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DISSOLVING_FACTORS",
+        "c": "MIXES_UP_DISSOLVING_FACTORS"
+      }
+    },
+    {
+      "id": "NST-G6-T2-04-02-Q7",
+      "objective": "NST-G6-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a fair test, salt A dissolved in 3 minutes and salt B took 9 minutes. Only the grain size was different. Which salt most likely had smaller grains?",
+        "options": {
+          "a": "salt A",
+          "b": "salt B"
+        },
+        "hint": "Which salt dissolved faster?",
+        "why": "Salt A dissolved faster. In a fair test where only grain size changes, the salt with smaller grains dissolves faster."
+      },
+      "af": {
+        "prompt": "In 'n regverdige toets het sout A in 3 minute opgelos en sout B het 9 minute geneem. Net die korrelgrootte was anders. Watter sout het heel waarskynlik kleiner korrels gehad?",
+        "options": {
+          "a": "sout A",
+          "b": "sout B"
+        },
+        "hint": "Watter sout het vinniger opgelos?",
+        "why": "Sout A het vinniger opgelos. In 'n regverdige toets waar net die korrelgrootte verander, los die sout met kleiner korrels vinniger op."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DISSOLVING_FACTORS"
+      }
+    },
+    {
+      "id": "NST-G6-T2-04-02-Q8",
+      "objective": "NST-G6-T2-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Sipho puts fine salt in hot water and coarse salt in cold water. The fine salt dissolves first. Can he say this was because of grain size?",
+        "options": {
+          "a": "No: he changed both grain size and temperature, so it is not a fair test.",
+          "b": "Yes: the fine salt dissolved first, so grain size was the reason.",
+          "c": "Yes: the temperature of the water never changes how fast salt dissolves."
+        },
+        "hint": "How many things did Sipho change?",
+        "why": "No. He changed both the grain size and the water temperature, so it is not a fair test. To test grain size, only the grain size may change."
+      },
+      "af": {
+        "prompt": "Sipho sit fyn sout in warm water en growwe sout in koue water. Die fyn sout los eerste op. Kan hy sê dit was as gevolg van korrelgrootte?",
+        "options": {
+          "a": "Nee: hy het korrelgrootte en temperatuur albei verander, so dit is nie 'n regverdige toets nie.",
+          "b": "Ja: die fyn sout het eerste opgelos, so korrelgrootte was die rede.",
+          "c": "Ja: die temperatuur van die water verander nooit hoe vinnig sout oplos nie."
+        },
+        "hint": "Hoeveel dinge het Sipho verander?",
+        "why": "Nee. Hy het die korrelgrootte en die watertemperatuur albei verander, so dit is nie 'n regverdige toets nie. Om korrelgrootte te toets, mag net die korrelgrootte verander."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "UNFAIR_TEST",
+        "c": "MIXES_UP_DISSOLVING_FACTORS"
+      }
+    },
+    {
       "id": "NST-G6-T2-05-01-Q1",
       "objective": "NST-G6-T2-05-01",
       "format": "true_false",
@@ -7450,6 +8195,68 @@
       "mixUps": {
         "b": "THINGS_STAY_PUT",
         "c": "DISSOLVED_MEANS_GONE"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-01-Q7",
+      "objective": "NST-G6-T2-05-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each thing that gets into a river to what happens to it in the water.",
+        "options": {
+          "a": "mud washed off a dirt road",
+          "b": "soap from washing clothes in the river"
+        },
+        "targets": {
+          "1": "it mixes with the water but does not dissolve",
+          "2": "it dissolves in the water"
+        },
+        "hint": "Which one is soluble?",
+        "why": "Mud mixes with the water but does not dissolve, so the water looks brown. Soap dissolves in the water."
+      },
+      "af": {
+        "prompt": "Pas elke ding wat in 'n rivier beland by wat in die water daarmee gebeur.",
+        "options": {
+          "a": "modder wat van 'n grondpad afspoel",
+          "b": "seep van klere wat in die rivier gewas word"
+        },
+        "targets": {
+          "1": "dit meng met die water, maar los nie op nie",
+          "2": "dit los in die water op"
+        },
+        "hint": "Watter een is oplosbaar?",
+        "why": "Modder meng met die water, maar los nie op nie, so die water lyk bruin. Seep los in die water op."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-01-Q8",
+      "objective": "NST-G6-T2-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "After a heavy storm, the river near Kagiso's school looks brown. Why?",
+        "options": {
+          "a": "Rainwater carried soil into the river, and the soil is mixed in the water.",
+          "b": "Nothing is mixed in it: the brown is only the colour of the riverbed."
+        },
+        "hint": "Where did the rainwater flow before it reached the river?",
+        "why": "Rainwater flowing over the land carried soil into the river. The soil is mixed in the water, so the river looks brown."
+      },
+      "af": {
+        "prompt": "Ná 'n swaar storm lyk die rivier naby Kagiso se skool bruin. Hoekom?",
+        "options": {
+          "a": "Reënwater het grond na die rivier gedra, en die grond is in die water gemeng.",
+          "b": "Niks is daarin gemeng nie: die bruin is net die kleur van die rivierbedding."
+        },
+        "hint": "Waaroor het die reënwater gevloei voordat dit die rivier bereik het?",
+        "why": "Reënwater wat oor die land gevloei het, het grond na die rivier gedra. Die grond is in die water gemeng, so die rivier lyk bruin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "THINGS_STAY_PUT"
       }
     },
     {
@@ -7645,6 +8452,55 @@
       }
     },
     {
+      "id": "NST-G6-T2-05-02-Q7",
+      "objective": "NST-G6-T2-05-02",
+      "format": "true_false",
+      "en": {
+        "prompt": "Acid that leaks into a stream floats on top of the water, where it can easily be seen, like oil.",
+        "hint": "Is acid a soluble or an insoluble pollutant?",
+        "why": "False. Acids are soluble: they dissolve in the water and cannot be seen. Oil is insoluble, so it floats on top."
+      },
+      "af": {
+        "prompt": "Suur wat in 'n stroom inlek, dryf bo-op die water, waar dit maklik gesien kan word, soos olie.",
+        "hint": "Is suur 'n oplosbare of 'n onoplosbare besoedelstof?",
+        "why": "Onwaar. Sure is oplosbaar: hulle los in die water op en kan nie gesien word nie. Olie is onoplosbaar, so dit dryf bo-op."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MIXES_UP_POLLUTION_KINDS"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-02-Q8",
+      "objective": "NST-G6-T2-05-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Toilet waste that reaches a river can carry germs that cause water-borne illnesses, such as ___.",
+        "options": {
+          "a": "diarrhoea",
+          "b": "scurvy",
+          "c": "tooth decay"
+        },
+        "hint": "Which illness can people get from germs in the water they drink?",
+        "why": "Germs from toilet waste can cause water-borne illnesses such as diarrhoea. Scurvy and tooth decay are related to diet, not to germs in water."
+      },
+      "af": {
+        "prompt": "Toiletafval wat 'n rivier bereik, kan kieme dra wat watergedraagde siektes veroorsaak, soos ___.",
+        "options": {
+          "a": "diarree",
+          "b": "skeurbuik",
+          "c": "tandbederf"
+        },
+        "hint": "Watter siekte kan mense kry van kieme in die water wat hulle drink?",
+        "why": "Kieme uit toiletafval kan watergedraagde siektes soos diarree veroorsaak. Skeurbuik en tandbederf hou verband met dieet, nie met kieme in water nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WATER_BORNE_ILLNESS",
+        "c": "MIXES_UP_WATER_BORNE_ILLNESS"
+      }
+    },
+    {
       "id": "NST-G6-T2-05-03-Q1",
       "objective": "NST-G6-T2-05-03",
       "format": "true_false",
@@ -7768,6 +8624,97 @@
       }
     },
     {
+      "id": "NST-G6-T2-05-03-Q6",
+      "objective": "NST-G6-T2-05-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Water from farms flows slowly through a healthy natural wetland. What can the wetland help to remove from the water? Tap all of them.",
+        "options": {
+          "a": "mud and soil carried by the water",
+          "b": "some dissolved substances, such as fertiliser",
+          "c": "every germ, so the water is safe to drink straight away"
+        },
+        "hint": "Think about what slow water and wetland plants each do.",
+        "why": "A wetland can remove insoluble substances, such as mud and soil, and some soluble substances, such as fertiliser. It does not make water safe to drink: that water must still be cleaned."
+      },
+      "af": {
+        "prompt": "Water van plase vloei stadig deur 'n gesonde natuurlike vleiland. Wat kan die vleiland help om uit die water te verwyder? Tik almal.",
+        "options": {
+          "a": "modder en grond wat die water saamdra",
+          "b": "sommige opgeloste stowwe, soos kunsmis",
+          "c": "elke kiem, sodat die water dadelik veilig is om te drink"
+        },
+        "hint": "Dink aan wat stadige water en vleilandplante elkeen doen.",
+        "why": "'n Vleiland kan onoplosbare stowwe, soos modder en grond, en sommige oplosbare stowwe, soos kunsmis, verwyder. Dit maak water nie veilig om te drink nie: daardie water moet steeds skoongemaak word."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T2-05-03-Q7",
+      "objective": "NST-G6-T2-05-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each thing that happens in a wetland to how it helps to clean the water.",
+        "options": {
+          "a": "The water slows down among the reeds.",
+          "b": "Wetland plants grow in the water."
+        },
+        "targets": {
+          "1": "Mud and soil settle out of the water.",
+          "2": "Some dissolved substances, such as fertiliser, are taken in by the plants."
+        },
+        "hint": "One removes things that do not dissolve; one removes things that do.",
+        "why": "When water slows down among the reeds, insoluble mud and soil settle out. Wetland plants take in some soluble substances, such as fertiliser."
+      },
+      "af": {
+        "prompt": "Pas elke ding wat in 'n vleiland gebeur by hoe dit help om die water skoon te maak.",
+        "options": {
+          "a": "Die water vloei stadiger tussen die riete.",
+          "b": "Vleilandplante groei in die water."
+        },
+        "targets": {
+          "1": "Modder en grond sak uit die water uit.",
+          "2": "Sommige opgeloste stowwe, soos kunsmis, word deur die plante ingeneem."
+        },
+        "hint": "Een verwyder dinge wat nie oplos nie; een verwyder dinge wat wel oplos.",
+        "why": "Wanneer die water tussen die riete stadiger vloei, sak onoplosbare modder en grond uit. Vleilandplante neem sommige oplosbare stowwe, soos kunsmis, in."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-03-Q8",
+      "objective": "NST-G6-T2-05-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "River A flows through a large natural wetland before it reaches Dam A. River B flows straight into Dam B. Both carry mud and fertiliser from farms. Which dam's water is likely cleaner?",
+        "options": {
+          "a": "Dam A",
+          "b": "Dam B",
+          "c": "Both will be just as clean."
+        },
+        "hint": "What does a wetland do to the water that flows through it?",
+        "why": "Dam A. The wetland removes some of the mud and dissolved fertiliser before the water reaches the dam. River B has no wetland to do this."
+      },
+      "af": {
+        "prompt": "Rivier A vloei deur 'n groot natuurlike vleiland voordat dit Dam A bereik. Rivier B vloei reguit in Dam B in. Albei dra modder en kunsmis van plase. Watter dam se water is waarskynlik skoner?",
+        "options": {
+          "a": "Dam A",
+          "b": "Dam B",
+          "c": "Albei sal ewe skoon wees."
+        },
+        "hint": "Wat doen 'n vleiland aan die water wat daardeur vloei?",
+        "why": "Dam A. Die vleiland verwyder van die modder en opgeloste kunsmis voordat die water die dam bereik. Rivier B het geen vleiland om dit te doen nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WETLANDS_ARE_WASTELAND",
+        "c": "WETLANDS_ARE_WASTELAND"
+      }
+    },
+    {
       "id": "NST-G6-T2-05-04-Q1",
       "objective": "NST-G6-T2-05-04",
       "format": "best_explanation",
@@ -7872,6 +8819,129 @@
       }
     },
     {
+      "id": "NST-G6-T2-05-04-Q5",
+      "objective": "NST-G6-T2-05-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "By soaking up water when there is a lot and letting it out slowly, a wetland ___ the flow of water.",
+        "options": {
+          "a": "regulates",
+          "b": "speeds up",
+          "c": "stops for ever"
+        },
+        "hint": "Think about what a wetland does to the speed and amount of water reaching a river.",
+        "why": "A wetland regulates the flow of water: it holds water back after rain and lets it out slowly, so the river does not flood as easily or dry up as quickly."
+      },
+      "af": {
+        "prompt": "Deur water op te suig wanneer daar baie is en dit stadig uit te laat, ___ 'n vleiland die vloei van water.",
+        "options": {
+          "a": "reguleer",
+          "b": "versnel",
+          "c": "stop vir altyd"
+        },
+        "hint": "Dink aan wat 'n vleiland doen aan die spoed en hoeveelheid water wat 'n rivier bereik.",
+        "why": "'n Vleiland reguleer die vloei van water: dit hou water ná reën terug en laat dit stadig uit, so die rivier oorstroom nie so maklik nie en droog nie so gou op nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WETLAND_FLOW_MIXED",
+        "c": "WETLAND_FLOW_MIXED"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-04-Q6",
+      "objective": "NST-G6-T2-05-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A wetland next to a town was covered with roads and buildings. Since then, the river floods more often after heavy rain. What is the best reason?",
+        "options": {
+          "a": "The wetland no longer soaks up the rain and lets it out slowly, so the water rushes into the river.",
+          "b": "Wetlands only clean water; they have nothing to do with floods.",
+          "c": "Wetlands cause floods, so covering it should have stopped them."
+        },
+        "hint": "What did the wetland do with heavy rain before it was covered?",
+        "why": "The wetland used to soak up rain like a sponge and let it out slowly. Without it, the rainwater rushes into the river all at once, so it floods more easily."
+      },
+      "af": {
+        "prompt": "'n Vleiland langs 'n dorp is met paaie en geboue bedek. Sedertdien oorstroom die rivier meer dikwels ná swaar reën. Wat is die beste rede?",
+        "options": {
+          "a": "Die vleiland suig nie meer die reën op en laat dit stadig uit nie, so die water stroom die rivier in.",
+          "b": "Vleilande maak net water skoon; hulle het niks met vloede te doen nie.",
+          "c": "Vleilande veroorsaak vloede, so om dit te bedek, moes hulle gestop het."
+        },
+        "hint": "Wat het die vleiland met swaar reën gedoen voordat dit bedek is?",
+        "why": "Die vleiland het reën soos 'n spons opgesuig en dit stadig uitgelaat. Daarsonder stroom die reënwater alles op een slag die rivier in, so dit oorstroom makliker."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WETLAND_FLOW_MIXED",
+        "c": "WETLANDS_ARE_WASTELAND"
+      }
+    },
+    {
+      "id": "NST-G6-T2-05-04-Q7",
+      "objective": "NST-G6-T2-05-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these are ways a wetland helps to regulate the flow of water? Tap all of them.",
+        "options": {
+          "a": "It soaks up water after heavy rain.",
+          "b": "It slowly lets water out in the dry season.",
+          "c": "It makes rivers flow faster after a storm.",
+          "d": "It holds water for a while, which can reduce flooding downstream."
+        },
+        "hint": "A wetland acts like a sponge.",
+        "why": "A wetland soaks up water after heavy rain, holds it for a while, and lets it out slowly in the dry season. It slows water down; it does not make rivers flow faster."
+      },
+      "af": {
+        "prompt": "Watter van hierdie is maniere waarop 'n vleiland help om die vloei van water te reguleer? Tik almal.",
+        "options": {
+          "a": "Dit suig water ná swaar reën op.",
+          "b": "Dit laat water in die droë seisoen stadig uit.",
+          "c": "Dit laat riviere ná 'n storm vinniger vloei.",
+          "d": "Dit hou water 'n ruk lank vas, wat oorstromings stroomaf kan verminder."
+        },
+        "hint": "'n Vleiland werk soos 'n spons.",
+        "why": "'n Vleiland suig water ná swaar reën op, hou dit 'n ruk lank vas en laat dit in die droë seisoen stadig uit. Dit vertraag water; dit laat riviere nie vinniger vloei nie."
+      },
+      "answer": ["a", "b", "d"]
+    },
+    {
+      "id": "NST-G6-T2-05-04-Q8",
+      "objective": "NST-G6-T2-05-04",
+      "format": "match",
+      "en": {
+        "prompt": "A wetland acts like a sponge. Match each thing a sponge does to what a wetland does.",
+        "options": {
+          "a": "A dry sponge put into water soaks it up.",
+          "b": "A wet sponge on a dish rack slowly drips water out."
+        },
+        "targets": {
+          "1": "A wetland soaks up water after heavy rain.",
+          "2": "A wetland slowly lets water out in the dry season."
+        },
+        "hint": "One is about filling up; one is about letting go slowly.",
+        "why": "A dry sponge in water soaks it up, like a wetland after heavy rain. A wet sponge on a rack drips slowly, like a wetland letting water out in the dry season."
+      },
+      "af": {
+        "prompt": "'n Vleiland werk soos 'n spons. Pas elke ding wat 'n spons doen by wat 'n vleiland doen.",
+        "options": {
+          "a": "'n Droë spons wat in water gesit word, suig dit op.",
+          "b": "'n Nat spons op 'n afdroograk drup stadig water uit."
+        },
+        "targets": {
+          "1": "'n Vleiland suig water ná swaar reën op.",
+          "2": "'n Vleiland laat water in die droë seisoen stadig uit."
+        },
+        "hint": "Een gaan oor vol word; een gaan oor stadig laat los.",
+        "why": "'n Droë spons in water suig dit op, soos 'n vleiland ná swaar reën. 'n Nat spons op 'n afdroograk drup stadig, soos 'n vleiland wat in die droë seisoen water uitlaat."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
       "id": "NST-G6-T2-06-01-Q1",
       "objective": "NST-G6-T2-06-01",
       "format": "choose_all",
@@ -7972,6 +9042,125 @@
       "mixUps": {
         "b": "CLEAN_WATER_ONLY_FOR_PEOPLE",
         "c": "CLEAN_WATER_ONLY_FOR_PEOPLE"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-01-Q5",
+      "objective": "NST-G6-T2-06-01",
+      "format": "match",
+      "en": {
+        "prompt": "Match each user to how it uses a clean supply of water.",
+        "options": {
+          "a": "people",
+          "b": "cattle on a farm",
+          "c": "vegetables in a garden"
+        },
+        "targets": {
+          "1": "drink it, and use it to cook and wash",
+          "2": "drink it from a trough or a dam",
+          "3": "take it up through their roots to grow"
+        },
+        "hint": "Think about how each one takes in water.",
+        "why": "People drink water and use it to cook and wash. Cattle drink it. Vegetables take it up through their roots to grow. All of them need it clean to stay healthy."
+      },
+      "af": {
+        "prompt": "Pas elke gebruiker by hoe dit 'n skoon watervoorraad gebruik.",
+        "options": {
+          "a": "mense",
+          "b": "beeste op 'n plaas",
+          "c": "groente in 'n tuin"
+        },
+        "targets": {
+          "1": "drink dit, en gebruik dit om te kook en te was",
+          "2": "drink dit uit 'n drinkbak of 'n dam",
+          "3": "neem dit deur hul wortels op om te groei"
+        },
+        "hint": "Dink aan hoe elkeen water inneem.",
+        "why": "Mense drink water en gebruik dit om te kook en te was. Beeste drink dit. Groente neem dit deur hul wortels op om te groei. Almal het dit skoon nodig om gesond te bly."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2",
+        "c": "3"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-01-Q6",
+      "objective": "NST-G6-T2-06-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A farmer waters vegetables with water from a stream that has toilet waste in it. Why is this a problem?",
+        "options": {
+          "a": "Germs from the water can get onto the vegetables and make people who eat them ill.",
+          "b": "It is not a problem: only people need clean water, not plants.",
+          "c": "It is only a problem if the water looks dirty."
+        },
+        "hint": "What can toilet waste carry, even when you cannot see it?",
+        "why": "Toilet waste carries germs. The germs can get onto the vegetables and make the people who eat them ill, even if the water looks clear."
+      },
+      "af": {
+        "prompt": "'n Boer gee groente water uit 'n stroom met toiletafval daarin. Hoekom is dit 'n probleem?",
+        "options": {
+          "a": "Kieme uit die water kan op die groente beland en mense wat dit eet siek maak.",
+          "b": "Dit is nie 'n probleem nie: net mense het skoon water nodig, nie plante nie.",
+          "c": "Dit is net 'n probleem as die water vuil lyk."
+        },
+        "hint": "Wat kan toiletafval dra, selfs as jy dit nie kan sien nie?",
+        "why": "Toiletafval dra kieme. Die kieme kan op die groente beland en die mense wat dit eet siek maak, selfs al lyk die water helder."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CLEAN_WATER_ONLY_FOR_PEOPLE",
+        "c": "CLEAR_MEANS_CLEAN"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-01-Q7",
+      "objective": "NST-G6-T2-06-01",
+      "format": "true_false",
+      "en": {
+        "prompt": "Insecticide that washes into a farm dam can harm the fish and frogs in the dam, and the cattle that drink from it.",
+        "hint": "Who else, besides people, depends on the water in a dam?",
+        "why": "True. Insecticide is a poison. The fish and frogs in the dam, and the animals that drink from it, all need clean water too."
+      },
+      "af": {
+        "prompt": "Insekdoder wat in 'n plaasdam inspoel, kan die visse en paddas in die dam skaad, en ook die beeste wat daaruit drink.",
+        "hint": "Wie anders, behalwe mense, is van die water in 'n dam afhanklik?",
+        "why": "Waar. Insekdoder is 'n gif. Die visse en paddas in die dam, en die diere wat daaruit drink, het almal ook skoon water nodig."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "CLEAN_WATER_ONLY_FOR_PEOPLE"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-01-Q8",
+      "objective": "NST-G6-T2-06-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Oil spills into a river where hippos, fish and water birds live. Why do game rangers worry?",
+        "options": {
+          "a": "The animals depend on the river, and the oil makes the water harmful for them.",
+          "b": "Oil only matters if people drink the water.",
+          "c": "Oil dissolves and disappears, so it cannot do any harm."
+        },
+        "hint": "Who depends on the river water?",
+        "why": "The hippos, fish and birds depend on the river water. Oil makes the water harmful for them, so a clean supply of water matters for animals too."
+      },
+      "af": {
+        "prompt": "Olie stort in 'n rivier waar seekoeie, visse en watervoëls lewe. Hoekom is die natuurbewaarders bekommerd?",
+        "options": {
+          "a": "Die diere is van die rivier afhanklik, en die olie maak die water skadelik vir hulle.",
+          "b": "Olie maak net saak as mense die water drink.",
+          "c": "Olie los op en verdwyn, so dit kan geen skade doen nie."
+        },
+        "hint": "Wie is van die rivierwater afhanklik?",
+        "why": "Die seekoeie, visse en voëls is van die rivierwater afhanklik. Olie maak die water skadelik vir hulle, so 'n skoon watervoorraad is ook vir diere belangrik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CLEAN_WATER_ONLY_FOR_PEOPLE",
+        "c": "MIXES_UP_SOLUBLE_AND_INSOLUBLE"
       }
     },
     {
@@ -8150,6 +9339,63 @@
       }
     },
     {
+      "id": "NST-G6-T2-06-02-Q7",
+      "objective": "NST-G6-T2-06-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "After the mud has settled, Thandi carefully pours the clearer water off the top into another container. This is called ___.",
+        "options": {
+          "a": "decanting",
+          "b": "filtering",
+          "c": "boiling"
+        },
+        "hint": "Which method means pouring a liquid off the solid that has settled?",
+        "why": "Pouring the clearer water off the settled mud is called decanting. It usually follows settling."
+      },
+      "af": {
+        "prompt": "Nadat die modder uitgesak het, giet Thandi die helderder water versigtig bo-af in 'n ander houer. Dit word ___ genoem.",
+        "options": {
+          "a": "afgiet",
+          "b": "filtreer",
+          "c": "kook"
+        },
+        "hint": "Watter metode beteken om 'n vloeistof van die uitgesakte vaste stof af te giet?",
+        "why": "Om die helderder water van die uitgesakte modder af te giet, word afgiet genoem. Dit volg gewoonlik op uitsak."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEPARATING_METHODS",
+        "c": "MIXES_UP_SEPARATING_METHODS"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-02-Q8",
+      "objective": "NST-G6-T2-06-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A health worker gives a family tablets to drop into their container of clear river water. What do the tablets do?",
+        "options": {
+          "a": "They kill germs in the water.",
+          "b": "They take the mud and dirt out of the water."
+        },
+        "hint": "One way to clean water is to add chemicals. What is that way for?",
+        "why": "Water purification tablets are chemicals that kill germs. They do not take mud or dirt out of the water."
+      },
+      "af": {
+        "prompt": "'n Gesondheidswerker gee vir 'n gesin tablette om in hul houer helder rivierwater te gooi. Wat doen die tablette?",
+        "options": {
+          "a": "Hulle maak kieme in die water dood.",
+          "b": "Hulle haal die modder en vuilgoed uit die water."
+        },
+        "hint": "Een manier om water skoon te maak, is om chemikalieë by te voeg. Waarvoor is dit?",
+        "why": "Watersuiweringstablette is chemikalieë wat kieme doodmaak. Hulle haal nie modder of vuilgoed uit die water nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEPARATING_METHODS"
+      }
+    },
+    {
       "id": "NST-G6-T2-06-03-Q1",
       "objective": "NST-G6-T2-06-03",
       "format": "true_false",
@@ -8274,6 +9520,98 @@
         "why": "Munisipale water word skoongemaak voordat dit ons krane bereik, en weer nadat ons dit gebruik het. Reën wat op oop veld val, word nie deur die munisipaliteit skoongemaak nie."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T2-06-03-Q6",
+      "objective": "NST-G6-T2-06-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each place to what it does with municipal water.",
+        "options": {
+          "a": "the water treatment works",
+          "b": "the sewage works"
+        },
+        "targets": {
+          "1": "cleans water before it reaches our taps",
+          "2": "cleans used water before it goes back into a river"
+        },
+        "hint": "Municipal water is cleaned at two different times.",
+        "why": "The water treatment works cleans water before it reaches our taps. The sewage works cleans used water before it goes back into a river."
+      },
+      "af": {
+        "prompt": "Pas elke plek by wat dit met munisipale water doen.",
+        "options": {
+          "a": "die watersuiweringswerke",
+          "b": "die rioolwerke"
+        },
+        "targets": {
+          "1": "maak water skoon voordat dit by ons krane kom",
+          "2": "maak gebruikte water skoon voordat dit terug in 'n rivier gaan"
+        },
+        "hint": "Munisipale water word op twee verskillende tye skoongemaak.",
+        "why": "Die watersuiweringswerke maak water skoon voordat dit by ons krane kom. Die rioolwerke maak gebruikte water skoon voordat dit terug in 'n rivier gaan."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-03-Q7",
+      "objective": "NST-G6-T2-06-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "In a town with sewers, used water from toilets, baths and sinks flows through pipes to the ___, where it is cleaned.",
+        "options": {
+          "a": "sewage works",
+          "b": "nearest river, without being cleaned"
+        },
+        "hint": "Think about the two times municipal water is cleaned.",
+        "why": "Used water flows through sewer pipes to the sewage works, where it is cleaned before it goes back into a river."
+      },
+      "af": {
+        "prompt": "In 'n dorp met riool, vloei gebruikte water uit toilette, baddens en wasbakke deur pype na die ___, waar dit skoongemaak word.",
+        "options": {
+          "a": "rioolwerke",
+          "b": "naaste rivier, sonder om skoongemaak te word"
+        },
+        "hint": "Dink aan die twee kere wat munisipale water skoongemaak word.",
+        "why": "Gebruikte water vloei deur rioolpype na die rioolwerke, waar dit skoongemaak word voordat dit terug in 'n rivier gaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUNICIPAL_WATER_NOT_CLEANED"
+      }
+    },
+    {
+      "id": "NST-G6-T2-06-03-Q8",
+      "objective": "NST-G6-T2-06-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Town A and Town B are on the same river. Town B is downstream of Town A. How can Town B safely use river water that Town A has already used?",
+        "options": {
+          "a": "Town A cleans its used water before it returns to the river, and Town B cleans it again before use.",
+          "b": "Used water is already clean, so neither town needs to clean it.",
+          "c": "If the river water looks clear, Town B can use it without cleaning it."
+        },
+        "hint": "Think about what happens to used water before it goes back into the river, and before Town B uses it.",
+        "why": "Town A cleans its used water at a sewage works before it goes back into the river. Town B then cleans the river water again before it reaches its taps."
+      },
+      "af": {
+        "prompt": "Dorp A en Dorp B lê aan dieselfde rivier. Dorp B is stroomaf van Dorp A. Hoe kan Dorp B rivierwater wat Dorp A reeds gebruik het, veilig gebruik?",
+        "options": {
+          "a": "Dorp A maak sy gebruikte water skoon voordat dit na die rivier teruggaan, en Dorp B maak dit weer skoon voor gebruik.",
+          "b": "Gebruikte water is reeds skoon, so nie een van die dorpe hoef dit skoon te maak nie.",
+          "c": "As die rivierwater helder lyk, kan Dorp B dit gebruik sonder om dit skoon te maak."
+        },
+        "hint": "Dink aan wat met gebruikte water gebeur voordat dit terug in die rivier gaan, en voordat Dorp B dit gebruik.",
+        "why": "Dorp A maak sy gebruikte water by 'n rioolwerke skoon voordat dit terug in die rivier gaan. Dorp B maak die rivierwater dan weer skoon voordat dit by sy krane kom."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MUNICIPAL_WATER_NOT_CLEANED",
+        "c": "CLEAR_MEANS_CLEAN"
+      }
     },
     {
       "id": "NST-G6-T3-01-01-Q1",
@@ -9329,6 +10667,33 @@
       "answer": ["a", "b", "d"]
     },
     {
+      "id": "NST-G6-T3-01-05-Q8",
+      "objective": "NST-G6-T3-01-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "In a circuit diagram, a switch is drawn with no gap: its moving end lies down and touches the other side. This shows a ___ switch.",
+        "options": {
+          "a": "closed",
+          "b": "open"
+        },
+        "hint": "Can electricity get across this switch?",
+        "why": "With no gap, the pathway is complete, so the symbol shows a closed switch. An open switch is drawn with one end lifted up, leaving a gap."
+      },
+      "af": {
+        "prompt": "In 'n stroombaandiagram is 'n skakelaar sonder 'n gaping geteken: sy beweegbare punt lê plat en raak aan die ander kant. Dit wys 'n ___ skakelaar.",
+        "options": {
+          "a": "toe",
+          "b": "oop"
+        },
+        "hint": "Kan elektrisiteit oor hierdie skakelaar gaan?",
+        "why": "Sonder 'n gaping is die pad volledig, so die simbool wys 'n toe skakelaar. 'n Oop skakelaar word met een punt opgelig geteken, met 'n gaping."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_OPEN_AND_CLOSED_SWITCH"
+      }
+    },
+    {
       "id": "NST-G6-T3-02-01-Q1",
       "objective": "NST-G6-T3-02-01",
       "format": "choose_one",
@@ -9951,6 +11316,36 @@
       "answer": "true",
       "mixUps": {
         "false": "MIXES_UP_METALS_AND_NON_METALS"
+      }
+    },
+    {
+      "id": "NST-G6-T3-02-03-Q8",
+      "objective": "NST-G6-T3-02-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A bulb, a cell and wires make a circuit with a gap in it. Which of these, put across the gap, would keep the bulb OFF?",
+        "options": {
+          "a": "a wooden ice-cream stick",
+          "b": "a steel paper clip",
+          "c": "a strip of aluminium foil"
+        },
+        "hint": "Is it a metal or a non-metal?",
+        "why": "A wooden ice-cream stick is a non-metal, so it does not conduct electricity and the bulb stays off. Steel and aluminium are metals that conduct."
+      },
+      "af": {
+        "prompt": "'n Gloeilamp, 'n sel en drade maak 'n stroombaan met 'n gaping daarin. Watter een hiervan, oor die gaping gesit, sal die gloeilamp AF hou?",
+        "options": {
+          "a": "'n roomysstokkie van hout",
+          "b": "'n skuifspeld van staal",
+          "c": "'n strook aluminiumfoelie"
+        },
+        "hint": "Is dit 'n metaal of 'n nie-metaal?",
+        "why": "'n Roomysstokkie van hout is 'n nie-metaal, so dit gelei nie elektrisiteit nie en die gloeilamp bly af. Staal en aluminium is metale wat gelei."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_CONDUCTORS_AND_INSULATORS",
+        "c": "MIXES_UP_CONDUCTORS_AND_INSULATORS"
       }
     },
     {
@@ -10824,6 +12219,36 @@
       }
     },
     {
+      "id": "NST-G6-T3-04-02-Q8",
+      "objective": "NST-G6-T3-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Coal is a solid, oil is a liquid and natural gas is a gas. Why are all three called fossil fuels?",
+        "options": {
+          "a": "They all formed over millions of years from the remains of plants and animals that lived long ago.",
+          "b": "They were all made in factories a few years ago.",
+          "c": "They all come from the wind and the Sun every day."
+        },
+        "hint": "Think about what all three formed from, and when.",
+        "why": "Coal, oil and natural gas all formed in the Earth's crust, over millions of years, from the remains of plants and animals that lived long ago. We burn them for energy."
+      },
+      "af": {
+        "prompt": "Steenkool is 'n vaste stof, olie is 'n vloeistof en aardgas is 'n gas. Hoekom word al drie fossielbrandstowwe genoem?",
+        "options": {
+          "a": "Hulle het almal oor miljoene jare gevorm uit die oorblyfsels van plante en diere wat lank gelede gelewe het.",
+          "b": "Hulle is almal 'n paar jaar gelede in fabrieke gemaak.",
+          "c": "Hulle kom almal elke dag van die wind en die Son."
+        },
+        "hint": "Dink aan waaruit al drie gevorm het, en wanneer.",
+        "why": "Steenkool, olie en aardgas het almal oor miljoene jare in die aardkors gevorm uit die oorblyfsels van plante en diere wat lank gelede gelewe het. Ons brand hulle vir energie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FOSSIL_FUELS_FORMED_RECENTLY",
+        "c": "MIXES_UP_ENERGY_RESOURCES"
+      }
+    },
+    {
       "id": "NST-G6-T3-04-03-Q1",
       "objective": "NST-G6-T3-04-03",
       "format": "choose_one",
@@ -10969,6 +12394,62 @@
         "a": "MIXES_UP_COAL_USE",
         "c": "MIXES_UP_ENERGY_RESOURCES"
       }
+    },
+    {
+      "id": "NST-G6-T3-04-03-Q7",
+      "objective": "NST-G6-T3-04-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which sentences about coal in South Africa are true? Tap all of them.",
+        "options": {
+          "a": "Most of it is burned as a fuel in power stations.",
+          "b": "Burning it in power stations makes much of our electricity.",
+          "c": "Most of it is used to cook food at home.",
+          "d": "Most of it is used to build roads."
+        },
+        "hint": "What is most of our coal burned for?",
+        "why": "In South Africa, coal is mostly used as a fuel in power stations, and burning it there makes much of our electricity. Most of it is not used for cooking or for roads."
+      },
+      "af": {
+        "prompt": "Watter sinne oor steenkool in Suid-Afrika is waar? Tik almal.",
+        "options": {
+          "a": "Die meeste daarvan word as brandstof in kragstasies gebrand.",
+          "b": "Om dit in kragstasies te brand, maak baie van ons elektrisiteit.",
+          "c": "Die meeste daarvan word gebruik om voedsel by die huis te kook.",
+          "d": "Die meeste daarvan word gebruik om paaie te bou."
+        },
+        "hint": "Waarvoor word die meeste van ons steenkool gebrand?",
+        "why": "In Suid-Afrika word steenkool meestal as brandstof in kragstasies gebruik, en om dit daar te brand, maak baie van ons elektrisiteit. Die meeste daarvan word nie vir kook of vir paaie gebruik nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T3-04-03-Q8",
+      "objective": "NST-G6-T3-04-03",
+      "format": "order",
+      "en": {
+        "prompt": "Put the journey of most South African coal in order, from the mine to a home.",
+        "options": {
+          "a": "Coal is dug out of a mine.",
+          "b": "The coal is carried by conveyor belt, train or truck to a power station.",
+          "c": "The coal is burned as a fuel in the power station.",
+          "d": "Electricity travels along power lines to homes."
+        },
+        "hint": "Where is most of our coal used?",
+        "why": "Coal is mined, carried to a power station, and burned there as a fuel. The electricity it helps to make travels along power lines to homes."
+      },
+      "af": {
+        "prompt": "Sit die reis van die meeste Suid-Afrikaanse steenkool in volgorde, van die myn tot by 'n huis.",
+        "options": {
+          "a": "Steenkool word uit 'n myn gegrawe.",
+          "b": "Die steenkool word per vervoerband, trein of vragmotor na 'n kragstasie geneem.",
+          "c": "Die steenkool word as brandstof in die kragstasie gebrand.",
+          "d": "Elektrisiteit beweeg langs kraglyne na huise."
+        },
+        "hint": "Waar word die meeste van ons steenkool gebruik?",
+        "why": "Steenkool word gemyn, na 'n kragstasie vervoer en daar as brandstof gebrand. Die elektrisiteit wat dit help maak, beweeg langs kraglyne na huise."
+      },
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "NST-G6-T3-04-04-Q1",
@@ -11166,6 +12647,34 @@
         "why": "Sonlig het lank gelede aan plante energie gegee, die plante het steenkool geword, die steenkool word in 'n kragstasie gebrand, en die elektrisiteit laat die gloeilamp brand."
       },
       "answer": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "id": "NST-G6-T3-04-04-Q8",
+      "objective": "NST-G6-T3-04-04",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which sentences about the energy stored in coal are true? Tap all of them.",
+        "options": {
+          "a": "It came from the Sun originally.",
+          "b": "Plants long ago got it from sunlight when they made food.",
+          "c": "It was made inside the power station.",
+          "d": "It came from the soil, not from sunlight."
+        },
+        "hint": "What did coal form from, and how did those living things get their energy?",
+        "why": "Coal formed from plants that lived long ago. Those plants used sunlight to make food, so the energy in coal came from the Sun originally."
+      },
+      "af": {
+        "prompt": "Watter sinne oor die energie wat in steenkool gestoor is, is waar? Tik almal.",
+        "options": {
+          "a": "Dit het oorspronklik van die Son gekom.",
+          "b": "Plante het dit lank gelede uit sonlig gekry toe hulle voedsel gemaak het.",
+          "c": "Dit is binne-in die kragstasie gemaak.",
+          "d": "Dit het van die grond gekom, nie van sonlig nie."
+        },
+        "hint": "Waaruit het steenkool gevorm, en hoe het daardie lewende dinge hul energie gekry?",
+        "why": "Steenkool het gevorm uit plante wat lank gelede gelewe het. Daardie plante het sonlig gebruik om voedsel te maak, so die energie in steenkool het oorspronklik van die Son gekom."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NST-G6-T3-04-05-Q1",
@@ -12365,7 +13874,7 @@
           "b": "solar panels",
           "c": "a natural gas power station"
         },
-        "hint": "Which one uses sunshine?",
+        "hint": "Which way does not burn a fuel?",
         "why": "Solar panels use sunlight, which is renewable and plentiful in the Northern Cape."
       },
       "af": {
@@ -12375,7 +13884,7 @@
           "b": "sonpanele",
           "c": "'n aardgaskragstasie"
         },
-        "hint": "Watter een gebruik sonskyn?",
+        "hint": "Watter manier brand nie 'n brandstof nie?",
         "why": "Sonpanele gebruik sonlig, wat hernubaar is en baie in die Noord-Kaap is."
       },
       "answer": "b",
@@ -12468,6 +13977,36 @@
       "answer": "b",
       "mixUps": {
         "a": "RENEWABLES_WILL_RUN_OUT"
+      }
+    },
+    {
+      "id": "NST-G6-T3-04-10-Q8",
+      "objective": "NST-G6-T3-04-10",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Coal will run out one day. What is another reason people are looking for renewable ways to generate electricity?",
+        "options": {
+          "a": "Burning coal pollutes the air, but solar panels and wind turbines do not burn anything.",
+          "b": "Wind and sunlight will run out sooner than coal.",
+          "c": "Coal forms again quickly, so it will never run out."
+        },
+        "hint": "Compare what happens when coal is used with what happens when sunlight or wind is used.",
+        "why": "Burning coal gives off smoke and gases that pollute the air. Solar panels and wind turbines generate electricity without burning anything, and sunlight and wind will not run out."
+      },
+      "af": {
+        "prompt": "Steenkool sal eendag opraak. Wat is nog 'n rede hoekom mense na hernubare maniere soek om elektrisiteit op te wek?",
+        "options": {
+          "a": "Om steenkool te brand, besoedel die lug, maar sonpanele en windturbines brand niks nie.",
+          "b": "Wind en sonlig sal gouer as steenkool opraak.",
+          "c": "Steenkool vorm vinnig weer, so dit sal nooit opraak nie."
+        },
+        "hint": "Vergelyk wat gebeur wanneer steenkool gebruik word met wat gebeur wanneer sonlig of wind gebruik word.",
+        "why": "Om steenkool te brand, gee rook en gasse af wat die lug besoedel. Sonpanele en windturbines wek elektrisiteit op sonder om iets te brand, en sonlig en wind sal nie opraak nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "RENEWABLES_WILL_RUN_OUT",
+        "c": "FOSSIL_FUELS_ARE_RENEWABLE"
       }
     },
     {
@@ -13071,6 +14610,63 @@
       }
     },
     {
+      "id": "NST-G6-T4-01-03-Q7",
+      "objective": "NST-G6-T4-01-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neptune is far from the Sun and, like Jupiter and Saturn, it is a ___ planet.",
+        "options": {
+          "a": "gas",
+          "b": "rocky"
+        },
+        "hint": "Which planets are rocky: the ones near the Sun, or the ones far away?",
+        "why": "The four planets closest to the Sun are rocky. Jupiter, Saturn, Uranus and Neptune, farther out, are gas planets."
+      },
+      "af": {
+        "prompt": "Neptunus is ver van die Son af en, soos Jupiter en Saturnus, is dit 'n ___.",
+        "options": {
+          "a": "gasplaneet",
+          "b": "rotsplaneet"
+        },
+        "hint": "Watter planete is rotsagtig: dié naby die Son, of dié ver weg?",
+        "why": "Die vier planete naaste aan die Son is rotsplanete. Jupiter, Saturnus, Uranus en Neptunus, verder weg, is gasplanete."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_PLANET_FEATURES"
+      }
+    },
+    {
+      "id": "NST-G6-T4-01-03-Q8",
+      "objective": "NST-G6-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Kagiso describes a planet: it is rocky, it is the closest planet to the Sun, and it has no moons. Which planet is it?",
+        "options": {
+          "a": "Mercury",
+          "b": "Earth",
+          "c": "Jupiter"
+        },
+        "hint": "Check every clue, not only one.",
+        "why": "Mercury is a rocky planet, it is the closest planet to the Sun, and it has no moons. Earth has one moon, and Jupiter is a gas planet with many moons."
+      },
+      "af": {
+        "prompt": "Kagiso beskryf 'n planeet: dit is rotsagtig, dit is die planeet naaste aan die Son, en dit het geen mane nie. Watter planeet is dit?",
+        "options": {
+          "a": "Mercurius",
+          "b": "die Aarde",
+          "c": "Jupiter"
+        },
+        "hint": "Kyk na elke leidraad, nie net een nie.",
+        "why": "Mercurius is 'n rotsplaneet, dit is die planeet naaste aan die Son, en dit het geen mane nie. Die Aarde het een maan, en Jupiter is 'n gasplaneet met baie mane."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_PLANET_FEATURES",
+        "c": "MIXES_UP_PLANET_FEATURES"
+      }
+    },
+    {
       "id": "NST-G6-T4-01-04-Q1",
       "objective": "NST-G6-T4-01-04",
       "format": "best_explanation",
@@ -13461,6 +15057,36 @@
       }
     },
     {
+      "id": "NST-G6-T4-01-05-Q8",
+      "objective": "NST-G6-T4-01-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The side of the Moon facing the Sun gets very hot, but the side facing away from the Sun gets very cold. What does this show?",
+        "options": {
+          "a": "The Moon is warmed by the Sun; it does not give out its own heat.",
+          "b": "The Moon makes its own heat, but only on one side.",
+          "c": "The Moon is a star that is cooling down."
+        },
+        "hint": "Where does the Moon's warmth come from?",
+        "why": "The Moon does not give out its own heat. Only the side the Sun shines on is warmed, so the side facing away stays very cold."
+      },
+      "af": {
+        "prompt": "Die kant van die Maan wat na die Son kyk, word baie warm, maar die kant wat van die Son af wegkyk, word baie koud. Wat wys dit?",
+        "options": {
+          "a": "Die Maan word deur die Son verwarm; dit gee nie sy eie hitte af nie.",
+          "b": "Die Maan maak sy eie hitte, maar net aan een kant.",
+          "c": "Die Maan is 'n ster wat besig is om af te koel."
+        },
+        "hint": "Waar kom die Maan se warmte vandaan?",
+        "why": "Die Maan gee nie sy eie hitte af nie. Net die kant waarop die Son skyn, word warm, so die kant wat wegkyk, bly baie koud."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOONS_GIVE_OWN_HEAT",
+        "c": "MIXES_UP_MOONS_PLANETS_STARS"
+      }
+    },
+    {
       "id": "NST-G6-T4-01-06-Q1",
       "objective": "NST-G6-T4-01-06",
       "format": "best_explanation",
@@ -13648,6 +15274,34 @@
         "a": "1",
         "b": "2"
       }
+    },
+    {
+      "id": "NST-G6-T4-01-06-Q8",
+      "objective": "NST-G6-T4-01-06",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Naledi looks at a bright full Moon. Which sentences are true? Tap all of them.",
+        "options": {
+          "a": "The light she sees started at the Sun.",
+          "b": "The sunlight shone onto the Moon's surface before it reached her eyes.",
+          "c": "The Moon made this light itself.",
+          "d": "The Moon is a star."
+        },
+        "hint": "Where was the light made, and where did it shine before it reached her eyes?",
+        "why": "The light started at the Sun. It shone onto the Moon's surface and then reached Naledi's eyes. The Moon does not make its own light, and it is not a star."
+      },
+      "af": {
+        "prompt": "Naledi kyk na 'n helder volmaan. Watter sinne is waar? Tik almal.",
+        "options": {
+          "a": "Die lig wat sy sien, het by die Son begin.",
+          "b": "Die sonlig het op die Maan se oppervlak geskyn voordat dit haar oë bereik het.",
+          "c": "Die Maan het hierdie lig self gemaak.",
+          "d": "Die Maan is 'n ster."
+        },
+        "hint": "Waar is die lig gemaak, en waarop het dit geskyn voordat dit haar oë bereik het?",
+        "why": "Die lig het by die Son begin. Dit het op die Maan se oppervlak geskyn en toe Naledi se oë bereik. Die Maan maak nie sy eie lig nie, en dit is nie 'n ster nie."
+      },
+      "answer": ["a", "b"]
     },
     {
       "id": "NST-G6-T4-01-07-Q1",
@@ -13847,6 +15501,25 @@
       "mixUps": {
         "a": "MOON_MAKES_ITS_OWN_LIGHT",
         "c": "MIXES_UP_MOON_FEATURES"
+      }
+    },
+    {
+      "id": "NST-G6-T4-01-07-Q8",
+      "objective": "NST-G6-T4-01-07",
+      "format": "true_false",
+      "en": {
+        "prompt": "The darker patches we see on the Moon are shadows of clouds.",
+        "hint": "Think about what the darker areas on the Moon really are.",
+        "why": "False. The Moon has no clouds. The darker areas are flat plains, and the lighter areas are mountains."
+      },
+      "af": {
+        "prompt": "Die donkerder kolle wat ons op die Maan sien, is skaduwees van wolke.",
+        "hint": "Dink aan wat die donkerder gebiede op die Maan werklik is.",
+        "why": "Onwaar. Die Maan het geen wolke nie. Die donkerder gebiede is plat vlaktes, en die ligter gebiede is berge."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "MIXES_UP_MOON_FEATURES"
       }
     },
     {
@@ -14121,7 +15794,7 @@
           "b": "an axis",
           "c": "a crater"
         },
-        "hint": "It starts with 'or'.",
+        "hint": "Which word names a pathway, not a spin or a hole?",
         "why": "The path a planet follows around the Sun is its orbit."
       },
       "af": {
@@ -14131,7 +15804,7 @@
           "b": "'n as",
           "c": "'n krater"
         },
-        "hint": "Dit begin met 'wentel'.",
+        "hint": "Watter woord noem 'n pad, nie 'n draai of 'n gat nie?",
         "why": "Die pad wat 'n planeet om die Son volg, is sy wentelbaan."
       },
       "answer": "a",
@@ -14502,7 +16175,7 @@
           "b": "1",
           "c": "365"
         },
-        "hint": "About a month.",
+        "hint": "Is the Moon's spin fast like the Earth's, or very slow?",
         "why": "The Moon spins, and one complete rotation takes about 28 days."
       },
       "af": {
@@ -14512,13 +16185,13 @@
           "b": "1",
           "c": "365"
         },
-        "hint": "Omtrent 'n maand.",
+        "hint": "Draai die Maan so vinnig soos die Aarde, of baie stadig?",
         "why": "Die Maan draai, en een volledige rotasie neem omtrent 28 dae."
       },
       "answer": "a",
       "mixUps": {
-        "b": "MIXES_UP_ROTATION_AND_REVOLUTION",
-        "c": "MIXES_UP_ROTATION_AND_REVOLUTION"
+        "b": "MIXES_UP_MOON_AND_EARTH_TIMES",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
       }
     },
     {
@@ -14547,7 +16220,7 @@
           "a": "the Moon's",
           "b": "the Earth's"
         },
-        "hint": "Compare 24 hours and 28 days.",
+        "hint": "Think about how long one day and night lasts on Earth.",
         "why": "The Moon's rotation takes about 28 days; the Earth's takes about 24 hours."
       },
       "af": {
@@ -14556,7 +16229,7 @@
           "a": "die Maan s'n",
           "b": "die Aarde s'n"
         },
-        "hint": "Vergelyk 24 uur en 28 dae.",
+        "hint": "Dink aan hoe lank een dag en nag op die Aarde duur.",
         "why": "Die Maan se rotasie neem omtrent 28 dae; die Aarde s'n omtrent 24 uur."
       },
       "answer": "a"
@@ -14646,6 +16319,66 @@
       }
     },
     {
+      "id": "NST-G6-T4-03-01-Q7",
+      "objective": "NST-G6-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Suppose the Moon starts one complete rotation on 1 March. About when will it finish that rotation?",
+        "options": {
+          "a": "about 29 March",
+          "b": "2 March",
+          "c": "1 March of the next year"
+        },
+        "hint": "Think about how slowly the Moon spins compared with the Earth.",
+        "why": "One complete rotation of the Moon takes about 28 days. 1 March plus 28 days is 29 March."
+      },
+      "af": {
+        "prompt": "Gestel die Maan begin een volledige rotasie op 1 Maart. Omtrent wanneer sal dit daardie rotasie voltooi?",
+        "options": {
+          "a": "omtrent 29 Maart",
+          "b": "2 Maart",
+          "c": "1 Maart van die volgende jaar"
+        },
+        "hint": "Dink aan hoe stadig die Maan draai in vergelyking met die Aarde.",
+        "why": "Een volledige rotasie van die Maan neem omtrent 28 dae. 1 Maart plus 28 dae is 29 Maart."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_MOON_AND_EARTH_TIMES",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-01-Q8",
+      "objective": "NST-G6-T4-03-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "To model the Moon, Sipho walks once around a chair (the Earth), always keeping his face towards the chair. How many times has his body turned around?",
+        "options": {
+          "a": "once",
+          "b": "not at all",
+          "c": "28 times"
+        },
+        "hint": "Did he face every wall of the room during the walk?",
+        "why": "His body turned around once. The Moon is the same: it spins once on its axis in about 28 days, the same time it takes to go once around the Earth."
+      },
+      "af": {
+        "prompt": "Om die Maan na te boots, loop Sipho een keer om 'n stoel (die Aarde) en hou sy gesig heeltyd na die stoel gedraai. Hoeveel keer het sy liggaam omgedraai?",
+        "options": {
+          "a": "een keer",
+          "b": "glad nie",
+          "c": "28 keer"
+        },
+        "hint": "Het hy tydens die loop na elke muur van die kamer gekyk?",
+        "why": "Sy liggaam het een keer omgedraai. Die Maan is dieselfde: dit draai een keer om sy as in omtrent 28 dae, dieselfde tyd wat dit neem om een keer om die Aarde te gaan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_DOES_NOT_SPIN",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
+      }
+    },
+    {
       "id": "NST-G6-T4-03-02-Q1",
       "objective": "NST-G6-T4-03-02",
       "format": "choose_one",
@@ -14660,7 +16393,7 @@
         "why": "The Moon revolves around the Earth."
       },
       "af": {
-        "prompt": "Waarom wentel die Maan?",
+        "prompt": "Waar wentel die Maan om?",
         "options": {
           "a": "die Aarde",
           "b": "Mars",
@@ -14682,7 +16415,7 @@
           "b": "day",
           "c": "year"
         },
-        "hint": "About 28 days.",
+        "hint": "The Moon's trip around the Earth takes as long as one spin of the Moon.",
         "why": "The Moon revolves around the Earth, and one revolution takes about a month (about 28 days)."
       },
       "af": {
@@ -14692,13 +16425,13 @@
           "b": "dag",
           "c": "jaar"
         },
-        "hint": "Omtrent 28 dae.",
+        "hint": "Die Maan se reis om die Aarde neem net so lank as een draai van die Maan.",
         "why": "Die Maan wentel om die Aarde, en een omwenteling neem omtrent 'n maand (omtrent 28 dae)."
       },
       "answer": "a",
       "mixUps": {
-        "b": "MIXES_UP_ROTATION_AND_REVOLUTION",
-        "c": "MIXES_UP_ROTATION_AND_REVOLUTION"
+        "b": "MIXES_UP_MOON_AND_EARTH_TIMES",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
       }
     },
     {
@@ -14707,12 +16440,12 @@
       "format": "true_false",
       "en": {
         "prompt": "The Moon takes about 28 days to revolve once around the Earth.",
-        "hint": "About a month.",
+        "hint": "Is the Moon's trip closer to a day, a month or a year?",
         "why": "True: one revolution of the Moon around the Earth takes about a month (about 28 days)."
       },
       "af": {
         "prompt": "Die Maan neem omtrent 28 dae om een keer om die Aarde te wentel.",
-        "hint": "Omtrent 'n maand.",
+        "hint": "Is die Maan se reis nader aan 'n dag, 'n maand of 'n jaar?",
         "why": "Waar: een omwenteling van die Maan om die Aarde neem omtrent 'n maand (omtrent 28 dae)."
       },
       "answer": "true"
@@ -14793,6 +16526,66 @@
       "answer": "false",
       "mixUps": {
         "true": "MIXES_UP_WHAT_ORBITS_WHAT"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-02-Q7",
+      "objective": "NST-G6-T4-03-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Thandi says, 'The Moon's trip around the Earth, which takes about 28 days, is a rotation.' Which answer is best?",
+        "options": {
+          "a": "It is a revolution: a revolution is a trip around another body, and a rotation is a spin on its own axis.",
+          "b": "She is right: rotation and revolution mean the same thing.",
+          "c": "It is a revolution, and it takes about a year."
+        },
+        "hint": "One word means spinning on its own axis; the other means travelling around something else.",
+        "why": "A trip around another body is a revolution. A rotation is a spin on its own axis. The Moon revolves around the Earth once in about 28 days."
+      },
+      "af": {
+        "prompt": "Thandi sê: 'Die Maan se reis om die Aarde, wat omtrent 28 dae neem, is 'n rotasie.' Watter antwoord is die beste?",
+        "options": {
+          "a": "Dit is 'n omwenteling: 'n omwenteling is 'n reis om 'n ander liggaam, en 'n rotasie is 'n draai om sy eie as.",
+          "b": "Sy is reg: rotasie en omwenteling beteken dieselfde.",
+          "c": "Dit is 'n omwenteling, en dit neem omtrent 'n jaar."
+        },
+        "hint": "Een woord beteken om op sy eie as te draai; die ander beteken om om iets anders te beweeg.",
+        "why": "'n Reis om 'n ander liggaam is 'n omwenteling. 'n Rotasie is 'n draai om sy eie as. Die Maan wentel een keer in omtrent 28 dae om die Aarde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ROTATION_AND_REVOLUTION",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-02-Q8",
+      "objective": "NST-G6-T4-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "One revolution of the Moon around the Earth takes about 28 days. About how many times does the Moon revolve around the Earth in one year (365 days)?",
+        "options": {
+          "a": "about 13 times",
+          "b": "once",
+          "c": "365 times"
+        },
+        "hint": "How many lots of 28 days fit into 365 days?",
+        "why": "One revolution takes about 28 days, and 13 × 28 = 364, so the Moon revolves around the Earth about 13 times in a year."
+      },
+      "af": {
+        "prompt": "Een omwenteling van die Maan om die Aarde neem omtrent 28 dae. Omtrent hoeveel keer wentel die Maan in een jaar (365 dae) om die Aarde?",
+        "options": {
+          "a": "omtrent 13 keer",
+          "b": "een keer",
+          "c": "365 keer"
+        },
+        "hint": "Hoeveel keer pas 28 dae in 365 dae?",
+        "why": "Een omwenteling neem omtrent 28 dae, en 13 × 28 = 364, so die Maan wentel omtrent 13 keer in 'n jaar om die Aarde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_MOON_AND_EARTH_TIMES",
+        "c": "MIXES_UP_MOON_AND_EARTH_TIMES"
       }
     },
     {
@@ -14955,6 +16748,66 @@
         "why": "Die Aarde en Mars wentel om die Son, en die Maan gaan saam met die Aarde om die Son. Die Son is in die middel."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T4-03-03-Q7",
+      "objective": "NST-G6-T4-03-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a class model, Lerato is the Sun, Sipho is the Earth and Naledi is the Moon. What should Naledi do?",
+        "options": {
+          "a": "Walk around Sipho, while Sipho walks around Lerato.",
+          "b": "Walk around Lerato, while Sipho stands still.",
+          "c": "Stand still, while Lerato and Sipho walk around her."
+        },
+        "hint": "What does the Moon go around, and where does the Earth go at the same time?",
+        "why": "The Moon goes around the Earth, and together the Earth and the Moon go around the Sun. So Naledi walks around Sipho while Sipho walks around Lerato."
+      },
+      "af": {
+        "prompt": "In 'n klasmodel is Lerato die Son, Sipho die Aarde en Naledi die Maan. Wat moet Naledi doen?",
+        "options": {
+          "a": "Om Sipho loop, terwyl Sipho om Lerato loop.",
+          "b": "Om Lerato loop, terwyl Sipho stilstaan.",
+          "c": "Stilstaan, terwyl Lerato en Sipho om haar loop."
+        },
+        "hint": "Om watter liggaam gaan die Maan, en waarheen beweeg die Aarde terselfdertyd?",
+        "why": "Die Maan gaan om die Aarde, en saam gaan die Aarde en die Maan om die Son. Dus loop Naledi om Sipho terwyl Sipho om Lerato loop."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WHAT_ORBITS_WHAT",
+        "c": "MIXES_UP_WHAT_ORBITS_WHAT"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-03-Q8",
+      "objective": "NST-G6-T4-03-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "In one year the Earth travels once around the Sun, and the Moon travels around the Sun ___.",
+        "options": {
+          "a": "once, together with the Earth",
+          "b": "not at all",
+          "c": "about 13 times"
+        },
+        "hint": "Does the Moon stay with the Earth on its trip around the Sun?",
+        "why": "The Moon goes around the Earth, and it travels with the Earth around the Sun. So in one year the Moon also goes once around the Sun."
+      },
+      "af": {
+        "prompt": "In een jaar beweeg die Aarde een keer om die Son, en die Maan beweeg ___.",
+        "options": {
+          "a": "een keer om die Son, saam met die Aarde",
+          "b": "glad nie om die Son nie",
+          "c": "omtrent 13 keer om die Son"
+        },
+        "hint": "Bly die Maan by die Aarde op sy reis om die Son?",
+        "why": "Die Maan gaan om die Aarde, en dit reis saam met die Aarde om die Son. Dus gaan die Maan in een jaar ook een keer om die Son."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_WHAT_ORBITS_WHAT",
+        "c": "MIXES_UP_WHAT_ORBITS_WHAT"
+      }
     },
     {
       "id": "NST-G6-T4-04-01-Q1",
@@ -15129,6 +16982,34 @@
       }
     },
     {
+      "id": "NST-G6-T4-04-01-Q8",
+      "objective": "NST-G6-T4-04-01",
+      "format": "order",
+      "en": {
+        "prompt": "Put these in order to show how scientists gather information with a telescope.",
+        "options": {
+          "a": "The telescope is pointed at an object in space.",
+          "b": "The telescope collects light from the object.",
+          "c": "A camera records a picture of the object.",
+          "d": "Scientists study the picture to learn about the object."
+        },
+        "hint": "Start with where the telescope is aimed.",
+        "why": "The telescope is pointed at an object, collects its light, and a camera records a picture. Scientists then study the picture to learn about the object."
+      },
+      "af": {
+        "prompt": "Sit hierdie in volgorde om te wys hoe wetenskaplikes met 'n teleskoop inligting insamel.",
+        "options": {
+          "a": "Die teleskoop word op 'n voorwerp in die ruimte gerig.",
+          "b": "Die teleskoop versamel lig van die voorwerp.",
+          "c": "'n Kamera neem 'n foto van die voorwerp.",
+          "d": "Wetenskaplikes bestudeer die foto om meer oor die voorwerp te leer."
+        },
+        "hint": "Begin by waarheen die teleskoop gerig word.",
+        "why": "Die teleskoop word op 'n voorwerp gerig, versamel sy lig, en 'n kamera neem 'n foto. Wetenskaplikes bestudeer dan die foto om meer oor die voorwerp te leer."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
       "id": "NST-G6-T4-04-02-Q1",
       "objective": "NST-G6-T4-04-02",
       "format": "true_false",
@@ -15196,7 +17077,7 @@
       },
       "answer": "a",
       "mixUps": {
-        "b": "MOON_MAKES_ITS_OWN_LIGHT",
+        "b": "SA_HAS_NO_BIG_TELESCOPES",
         "c": "MOON_MAKES_ITS_OWN_LIGHT"
       }
     },
@@ -15278,6 +17159,68 @@
       "answer": ["a", "b"]
     },
     {
+      "id": "NST-G6-T4-04-02-Q7",
+      "objective": "NST-G6-T4-04-02",
+      "format": "match",
+      "en": {
+        "prompt": "South Africa has built and uses some of the largest telescopes. Match each one to what it is like.",
+        "options": {
+          "a": "SALT",
+          "b": "MeerKAT"
+        },
+        "targets": {
+          "1": "one very large mirror, made of many smaller pieces, that collects light from space",
+          "2": "many large dishes that collect radio waves from space"
+        },
+        "hint": "One telescope has many dishes.",
+        "why": "SALT, near Sutherland, collects light with one very large mirror made of many smaller pieces. MeerKAT, in the Karoo, has many large dishes that collect radio waves from space."
+      },
+      "af": {
+        "prompt": "Suid-Afrika het van die grootste teleskope gebou en gebruik hulle. Pas elkeen by hoe dit lyk.",
+        "options": {
+          "a": "SALT",
+          "b": "MeerKAT"
+        },
+        "targets": {
+          "1": "een baie groot spieël, uit baie kleiner stukke gemaak, wat lig uit die ruimte versamel",
+          "2": "baie groot skottels wat radiogolwe uit die ruimte opvang"
+        },
+        "hint": "Een teleskoop het baie skottels.",
+        "why": "SALT, naby Sutherland, versamel lig met een baie groot spieël wat uit baie kleiner stukke gemaak is. MeerKAT, in die Karoo, het baie groot skottels wat radiogolwe uit die ruimte opvang."
+      },
+      "answer": {
+        "a": "1",
+        "b": "2"
+      }
+    },
+    {
+      "id": "NST-G6-T4-04-02-Q8",
+      "objective": "NST-G6-T4-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "SALT and MeerKAT are two very large telescopes in South Africa. Scientists use them to ___.",
+        "options": {
+          "a": "study space",
+          "b": "explore the surface of Mars"
+        },
+        "hint": "Does a telescope travel, or does it look from far away?",
+        "why": "Telescopes such as SALT and MeerKAT stay on Earth and are used to look into space and study it. Robots called Mars Rovers explore the surface of Mars."
+      },
+      "af": {
+        "prompt": "SALT en MeerKAT is twee baie groot teleskope in Suid-Afrika. Wetenskaplikes gebruik hulle om ___.",
+        "options": {
+          "a": "die ruimte te bestudeer",
+          "b": "die oppervlak van Mars te verken"
+        },
+        "hint": "Reis 'n teleskoop, of kyk dit van ver af?",
+        "why": "Teleskope soos SALT en MeerKAT bly op die Aarde en word gebruik om die ruimte in te kyk en dit te bestudeer. Robotte genaamd Marsvoertuie verken die oppervlak van Mars."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPACE_TOOLS"
+      }
+    },
+    {
       "id": "NST-G6-T4-05-01-Q1",
       "objective": "NST-G6-T4-05-01",
       "format": "choose_one",
@@ -15288,7 +17231,7 @@
           "b": "a bicycle",
           "c": "a telescope"
         },
-        "hint": "Its name has 'Moon' in it.",
+        "hint": "Which one was built to carry astronauts across the Moon's dusty ground?",
         "why": "A few people have visited the Moon and explored it using a vehicle called a Moon Rover."
       },
       "af": {
@@ -15298,7 +17241,7 @@
           "b": "'n fiets",
           "c": "'n teleskoop"
         },
-        "hint": "Sy naam het 'Maan' in.",
+        "hint": "Watter een is gebou om ruimtevaarders oor die Maan se stowwerige grond te dra?",
         "why": "'n Paar mense het die Maan besoek en dit met 'n voertuig genaamd 'n maanvoertuig verken."
       },
       "answer": "a"
@@ -15333,7 +17276,7 @@
           "1": "the Moon",
           "2": "Mars"
         },
-        "hint": "The name tells you.",
+        "hint": "Which vehicle carried people, and which one is a robot?",
         "why": "People drove a Moon Rover on the Moon. Robot Mars Rovers explored Mars."
       },
       "af": {
@@ -15346,7 +17289,7 @@
           "1": "die Maan",
           "2": "Mars"
         },
-        "hint": "Die naam vertel jou.",
+        "hint": "Watter voertuig het mense gedra, en watter een is 'n robot?",
         "why": "Mense het 'n maanvoertuig op die Maan bestuur. Robot-Marsvoertuie het Mars verken."
       },
       "answer": {
@@ -15401,6 +17344,88 @@
       "mixUps": {
         "a": "MIXES_UP_SPACE_TOOLS",
         "c": "MIXES_UP_SPACE_TOOLS"
+      }
+    },
+    {
+      "id": "NST-G6-T4-05-01-Q6",
+      "objective": "NST-G6-T4-05-01",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which sentences about people and the Moon are true? Tap all of them.",
+        "options": {
+          "a": "A few people have walked on the surface of the Moon.",
+          "b": "Some of them explored it by driving a Moon Rover.",
+          "c": "Thousands of people have visited the Moon.",
+          "d": "People live on the Moon today."
+        },
+        "hint": "Think about who has visited the Moon, and how they explored it.",
+        "why": "Only a few people have visited the surface of the Moon, and some of them explored it in a Moon Rover. Nobody lives on the Moon."
+      },
+      "af": {
+        "prompt": "Watter sinne oor mense en die Maan is waar? Tik almal.",
+        "options": {
+          "a": "'n Paar mense het op die Maan se oppervlak geloop.",
+          "b": "Sommige van hulle het dit verken deur 'n maanvoertuig te bestuur.",
+          "c": "Duisende mense het die Maan al besoek.",
+          "d": "Mense woon vandag op die Maan."
+        },
+        "hint": "Dink aan wie die Maan al besoek het, en hoe hulle dit verken het.",
+        "why": "Net 'n paar mense het die Maan se oppervlak besoek, en sommige van hulle het dit in 'n maanvoertuig verken. Niemand woon op die Maan nie."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T4-05-01-Q7",
+      "objective": "NST-G6-T4-05-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "A ___ people have visited the surface of the Moon.",
+        "options": {
+          "a": "few",
+          "b": "thousand"
+        },
+        "hint": "Has a trip to the Moon been common or rare?",
+        "why": "Only a few people have visited the surface of the Moon. Some of them explored it using a Moon Rover."
+      },
+      "af": {
+        "prompt": "'n ___ mense het al die Maan se oppervlak besoek.",
+        "options": {
+          "a": "paar",
+          "b": "duisend"
+        },
+        "hint": "Was 'n reis na die Maan algemeen of skaars?",
+        "why": "Net 'n paar mense het die Maan se oppervlak besoek. Sommige van hulle het dit met 'n maanvoertuig verken."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_VISITS_MIXED"
+      }
+    },
+    {
+      "id": "NST-G6-T4-05-01-Q8",
+      "objective": "NST-G6-T4-05-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What could the people who visited the Moon do that a telescope on Earth cannot do?",
+        "options": {
+          "a": "Pick up Moon rocks and bring them back to Earth to study.",
+          "b": "Nothing: a telescope can also pick up Moon rocks."
+        },
+        "hint": "Think about the difference between looking at something and visiting it.",
+        "why": "The visitors explored the surface up close and picked up Moon rocks to bring back to Earth. A telescope can only look at the Moon from far away."
+      },
+      "af": {
+        "prompt": "Wat kon die mense wat die Maan besoek het, doen wat 'n teleskoop op die Aarde nie kan doen nie?",
+        "options": {
+          "a": "Maanklippe optel en na die Aarde terugbring om te bestudeer.",
+          "b": "Niks nie: 'n teleskoop kan ook maanklippe optel."
+        },
+        "hint": "Dink aan die verskil tussen om na iets te kyk en om dit te besoek.",
+        "why": "Die besoekers het die oppervlak van naby verken en maanklippe opgetel om na die Aarde terug te bring. 'n Teleskoop kan net van ver af na die Maan kyk."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPACE_TOOLS"
       }
     },
     {
@@ -15560,6 +17585,61 @@
         "why": "Marsvoertuie is robotte wat die oppervlak van Mars verken. Niemand ry daarin nie, want mense was nog nie op Mars nie, en hulle is nie teleskope nie."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "NST-G6-T4-05-02-Q7",
+      "objective": "NST-G6-T4-05-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Which of these can a Mars Rover do? Tap all of them.",
+        "options": {
+          "a": "take photographs of the surface of Mars",
+          "b": "test rocks and soil on Mars",
+          "c": "send information back to scientists on Earth",
+          "d": "carry astronauts across Mars"
+        },
+        "hint": "What would scientists want to find out about Mars?",
+        "why": "Mars Rovers are robots. They take photographs, test rocks and soil, and send the information back to scientists on Earth. No people have been to Mars."
+      },
+      "af": {
+        "prompt": "Watter van hierdie kan 'n Marsvoertuig doen? Tik almal.",
+        "options": {
+          "a": "foto's van Mars se oppervlak neem",
+          "b": "rotse en grond op Mars toets",
+          "c": "inligting terugstuur na wetenskaplikes op die Aarde",
+          "d": "ruimtevaarders oor Mars dra"
+        },
+        "hint": "Wat sou wetenskaplikes oor Mars wil uitvind?",
+        "why": "Marsvoertuie is robotte. Hulle neem foto's, toets rotse en grond, en stuur die inligting terug na wetenskaplikes op die Aarde. Geen mense was al op Mars nie."
+      },
+      "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "NST-G6-T4-05-02-Q8",
+      "objective": "NST-G6-T4-05-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How does a Mars Rover know where to go on Mars?",
+        "options": {
+          "a": "Scientists on Earth send it instructions.",
+          "b": "Astronauts sitting inside it on Mars drive it."
+        },
+        "hint": "Think about where the people who work with Mars Rovers are.",
+        "why": "No people have been to Mars. Scientists on Earth send the robot instructions, and it carries them out on Mars."
+      },
+      "af": {
+        "prompt": "Hoe weet 'n Marsvoertuig waarheen om op Mars te gaan?",
+        "options": {
+          "a": "Wetenskaplikes op die Aarde stuur instruksies daarheen.",
+          "b": "Ruimtevaarders wat op Mars daarin sit, bestuur dit."
+        },
+        "hint": "Dink aan waar die mense is wat met Marsvoertuie werk.",
+        "why": "Geen mense was al op Mars nie. Wetenskaplikes op die Aarde stuur instruksies na die robot, en dit voer hulle op Mars uit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PEOPLE_HAVE_BEEN_TO_MARS"
+      }
     }
   ],
   "classroomOnly": []
