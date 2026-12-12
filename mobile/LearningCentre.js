@@ -1,0 +1,30 @@
+import React,{useState} from 'react';
+import {View,Text,Pressable,StyleSheet,useWindowDimensions,Image} from 'react-native';
+import {Ionicons} from '@expo/vector-icons';
+const {previewSubjects,previewTopics}=require('./learningPreview.cjs');
+const art={math:require('./assets/adventure/pizza.webp'),english:require('./assets/adventure/practice.webp'),afrikaans:require('./assets/adventure/practice.webp'),science:require('./assets/adventure/world.webp'),geography:require('./assets/adventure/landscape.webp'),history:require('./assets/adventure/plan.webp'),life:require('./assets/adventure/club.webp')};
+export default function LearningCentre({lang,grade,onSample}){
+ const [subject,setSubject]=useState(null),[term,setTerm]=useState(null),[topic,setTopic]=useState(null);
+ const {width,fontScale}=useWindowDimensions();
+ const t=(en,af)=>lang?af:en;
+ const subjects=previewSubjects(grade),active=subjects.find(x=>x.code===subject);
+ const topics=active?previewTopics(grade,active.code,term):[];
+ const back=()=>{if(topic)setTopic(null);else if(term)setTerm(null);else setSubject(null)};
+ const heading=topic?topic.names[lang]:active?active.names[lang]:t('Learning Centre','Leersentrum');
+ const action=(label,fn)=><Pressable accessibilityRole="button" style={s.action} onPress={fn}><Text style={s.label}>{label}</Text></Pressable>;
+ return <View style={s.root}>
+ {active&&<Pressable accessibilityRole="button" onPress={back} style={s.back}><Ionicons name="chevron-back" size={22} color="#105B56"/><Text style={s.label}>{t('Back','Terug')}</Text></Pressable>}
+ <Text accessibilityRole="header" style={s.title}>{heading}</Text>
+ <Text style={s.body}>{t('Grade','Graad')} {grade}{term?' · '+t('Term','Kwartaal')+' '+term:''}</Text>
+ <View style={s.notice}><Text style={s.body}>{t('Design preview • sample content only. Live curriculum and progress are not connected.','Ontwerpvoorskou • slegs voorbeeldinhoud. Lewendige kurrikulum en vordering is nie gekoppel nie.')}</Text></View>
+ {!active?<><Text style={s.label}>{t('Choose your subject','Kies jou vak')}</Text><View style={s.grid}>{subjects.map(item=><Pressable key={item.code} accessibilityRole="button" onPress={()=>{setSubject(item.code);setTerm(null);setTopic(null)}} style={[s.tile,{width:width<340||fontScale>1.35?'100%':'48%',backgroundColor:item.color}]}><Image source={art[item.code]} style={s.art} resizeMode="cover"/><Text style={s.label}>{item.names[lang]}</Text></Pressable>)}</View>{!subjects.length&&<Text style={s.body}>{t('No preview subjects for this grade yet.','Nog geen voorbeeldvakke vir hierdie graad nie.')}</Text>}</>:<>
+ <Image source={art[active.code]} style={s.hero} resizeMode="cover"/>
+ {topic?<View style={s.panel}><Text style={s.label}>{t('Explore this topic','Verken hierdie onderwerp')}</Text><Text style={s.body}>{t('Lessons, worked examples and progress will be supplied by the learning system.','Lesse, uitgewerkte voorbeelde en vordering sal deur die leerstelsel verskaf word.')}</Text>{topic.id==='sample-fractions'&&action(t('Try sample fractions activity','Probeer voorbeeldaktiwiteit oor breuke'),onSample)}</View>:term?<View style={s.panel}><Text style={s.label}>{t('Topics','Onderwerpe')}</Text>{topics.map(item=><Pressable key={item.id} accessibilityRole="button" style={s.row} onPress={()=>setTopic(item)}><Text style={[s.label,{flex:1,textAlign:'left'}]}>{item.names[lang]}</Text><Ionicons name="chevron-forward" size={20} color="#105B56"/></Pressable>)}{!topics.length&&<Text style={s.body}>{t('Topics will appear when the curriculum is connected.','Onderwerpe sal verskyn wanneer die kurrikulum gekoppel is.')}</Text>}</View>:<>
+ <View style={s.panel}><Text style={s.label}>{t('Continue learning','Leer verder')}</Text><Text style={s.body}>{t('Your real recommendations will appear here after connecting your account.','Jou werklike aanbevelings sal hier verskyn nadat jou rekening gekoppel is.')}</Text></View>
+ <Text style={s.label}>{t('Explore your curriculum','Verken jou kurrikulum')}</Text><View style={s.grid}>{[1,2,3,4].map(n=><Pressable key={n} accessibilityRole="button" style={[s.term,{backgroundColor:['#DCECE5','#FFE8B9','#E5DFFA','#DCEAF9'][n-1]}]} onPress={()=>setTerm(n)}><Ionicons name="book-outline" size={30} color="#105B56"/><Text style={s.label}>{t('Term','Kwartaal')} {n}</Text></Pressable>)}</View>
+ <View style={s.panel}><Text style={s.label}>{t('More ways to learn','Meer maniere om te leer')}</Text>{[[t('Quick Challenge','Vinnige uitdaging'),'flash-outline'],[t('Memory Challenge','Geheue-uitdaging'),'bulb-outline'],[t('Mastery Challenge','Bemeesteringsuitdaging'),'trophy-outline'],[t('Classroom topics','Klasonderwerpe'),'school-outline']].map(([label,icon])=><View key={icon} style={s.row}><Ionicons name={icon} size={23} color="#526D67"/><View style={{flex:1}}><Text style={s.label}>{label}</Text><Text style={s.body}>{t('Not connected yet','Nog nie gekoppel nie')}</Text></View></View>)}</View>
+ </>}
+ </>}
+ </View>
+}
+const s=StyleSheet.create({root:{gap:14},title:{fontSize:28,fontFamily:'NunitoSans_800ExtraBold',color:'#105B56'},body:{fontSize:14,lineHeight:21,color:'#526D67',fontFamily:'NunitoSans_400Regular'},notice:{padding:12,borderRadius:14,backgroundColor:'#FFF0CC'},grid:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:12},tile:{borderRadius:20,overflow:'hidden',paddingBottom:12,gap:10,borderWidth:2,borderColor:'white'},art:{width:'100%',height:112},hero:{width:'100%',height:150,borderRadius:20},label:{fontSize:16,fontFamily:'NunitoSans_800ExtraBold',color:'#193C38',textAlign:'center',paddingHorizontal:6},panel:{padding:16,borderRadius:20,backgroundColor:'white',gap:12},action:{padding:14,minHeight:48,borderRadius:14,backgroundColor:'#FFB84D'},back:{flexDirection:'row',alignItems:'center',alignSelf:'flex-start',minHeight:44},term:{width:'48%',minHeight:100,borderRadius:18,alignItems:'center',justifyContent:'center',gap:8},row:{flexDirection:'row',alignItems:'center',gap:10,padding:12,borderRadius:12,backgroundColor:'#F2F4EF'}});
