@@ -1,8 +1,8 @@
-name: Temporary Expo Go preview
+name: Learners mobile preview
 on:
   push:
     branches: [learners-mobile-development]
-    paths: ['.github/workflows/mobile-preview.yml']
+    paths: ['.github/workflows/mobile-preview.yml', 'mobile/.preview-request']
 permissions:
   contents: read
 concurrency:
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: mobile
@@ -37,18 +37,18 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 90); do
             if ! kill -0 "$pid" 2>/dev/null; then cat /tmp/expo-preview.log; exit 1; fi
-            url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const j=JSON.parse(s);const u=new URL(j.launchAsset.url);if(u.hostname.endsWith(".on.expo.app") || u.hostname.endsWith(".exp.direct"))console.log("exp://"+u.host)}catch{}})' || true)
+            url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const j=JSON.parse(s);const u=new URL(j.launchAsset.url);if(u.hostname.endsWith(".on.expo.app") || u.hostname.endsWith(".exp.direct"))console.log((u.protocol==="https:"?"exps://":"exp://")+u.host)}catch{}})' || true)
             if [ -n "$url" ]; then
               echo "Expo Go preview: $url"
-              echo "Expo Go preview: $url" >> "$GITHUB_STEP_SUMMARY"
+              printf "## Open Learners in Expo Go\n\nCopy this address into Safari:\n\n\x60%s\x60\n\nCommit: %s\n" "$url" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
               break
             fi
             sleep 2
           done
           cat /tmp/expo-preview.log
           test -n "$url"
-          echo "Preview available for up to 25 minutes."
-          for i in $(seq 1 150); do
+          echo "Preview available for up to 60 minutes."
+          for i in $(seq 1 360); do
             kill -0 "$pid"
             sleep 10
           done
