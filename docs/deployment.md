@@ -36,6 +36,13 @@ Hosting for **preview/test links only** while we build. No real family data goes
 - Builds and data currently run outside South Africa. Before storing real families' data, decide
   where data lives; POPIA has rules on cross-border transfers (lawyer question).
 
+## Deployment safety (founder, 12 December 2026)
+
+All safeguards, procedures and founder steps for builds and the shared preview database are in
+**`docs/deployment-safety.md`**: the marking lock, the question preflight before any question is
+written, one import at a time, only `integration` and `main` may change the shared database, no
+website builds from the phone branch, and the read-only hosted preflight.
+
 ## No automatic database reset (founder, 12 December 2026)
 
 This replaces the preview-reset rule of 11 December 2026. **No build ever wipes, resets or

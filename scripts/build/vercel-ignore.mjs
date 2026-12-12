@@ -2,8 +2,8 @@
  * Vercel "Ignored Build Step" (vercel.json ignoreCommand). Exit 0 = skip this build,
  * exit 1 = build. Phase 0, founder approval 12 December 2026.
  *
- * A build is skipped only when every changed file is documentation or belongs to the native
- * phone app, which Vercel does not build. When in doubt (no previous commit to compare with,
+ * A build is skipped when the branch is one the website is never built from, or when every
+ * changed file is documentation or belongs to the native phone app, which Vercel does not build. When in doubt (no previous commit to compare with,
  * any git error), it builds. Plain Node with no packages: it runs before npm install.
  */
 import { execFileSync } from "node:child_process";
@@ -19,6 +19,17 @@ export function isBuildIrrelevant(file) {
   );
 }
 
+/**
+ * Branches the website is never built from (founder, 12 December 2026). The native phone app's
+ * branch is built by its own workflows; a website build from it used to import its older
+ * question files into the shared database.
+ */
+export const NEVER_BUILD_BRANCHES = ["learners-mobile-development"];
+
+export function isNeverBuiltBranch(branch) {
+  return NEVER_BUILD_BRANCHES.includes(branch ?? "");
+}
+
 export function shouldBuild(changedFiles) {
   if (changedFiles.length === 0) return true; // nothing to compare: build to be safe
   return !changedFiles.every(isBuildIrrelevant);
@@ -30,6 +41,11 @@ function changedSince(base) {
 }
 
 function main() {
+  const branch = process.env.VERCEL_GIT_COMMIT_REF;
+  if (isNeverBuiltBranch(branch)) {
+    console.log(`The website is never built from ${branch}: build skipped.`);
+    process.exit(0);
+  }
   const previous = process.env.VERCEL_GIT_PREVIOUS_SHA;
   let files;
   try {

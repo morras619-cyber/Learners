@@ -188,3 +188,101 @@ describe("superseded questions", () => {
     expect((await rows([OLD[0]]))[0].status).toBe("draft");
   });
 });
+
+/**
+ * Grade 6 (founder, 12 December 2026): four NST questions whose misconception labels were
+ * corrected (a3bfe7d) after the hosted preview database stored them. Same mechanism: the old
+ * rows, their old labels and every answer stay exactly as they were; only new ids carry the
+ * corrected labels.
+ */
+describe("superseded Grade 6 questions (corrected misconception labels)", () => {
+  const G6 = "data/questions/nst/grade6.json";
+  const g6Originals = (
+    JSON.parse(readFileSync("src/questions/fixtures/nst-g6-superseded-originals.json", "utf8")) as {
+      questions: QuestionDef[];
+    }
+  ).questions;
+  const G6_OLD = g6Originals.map((q) => q.id);
+  const G6_NEW = G6_OLD.map((id) => `${id}v2`);
+  const g6Now = () => readQuestionFile(G6);
+  const g6Before = (): QuestionFile => ({
+    ...g6Now(),
+    questions: g6Now().questions.map((q) => g6Originals.find((o) => `${o.id}v2` === q.id) ?? q),
+    superseded: [],
+  });
+
+  it("the file lists exactly the four corrected questions, each replaced by its v2", () => {
+    expect(g6Now().superseded.map((s) => [s.id, s.by])).toEqual(
+      G6_OLD.map((id) => [id, `${id}v2`]),
+    );
+    // Only the labels (and two hints) changed: same prompt, options and answer.
+    for (const o of g6Originals) {
+      const n = g6Now().questions.find((q) => q.id === `${o.id}v2`)!;
+      expect(n.answer).toBe(o.answer);
+      expect(n.en!.prompt).toBe(o.en!.prompt);
+      expect(n.en!.options).toEqual(o.en!.options);
+      expect(n.af!.options).toEqual(o.af!.options);
+      expect(n.mixUps).not.toEqual(o.mixUps);
+    }
+  });
+
+  it("retires the stored originals, keeps their answers and old labels, adds the corrections", async () => {
+    await db.question.deleteMany({ where: { authoredKey: { in: [...G6_OLD, ...G6_NEW] } } });
+    await importQuestionFile(db, g6Before());
+    const originals = await rows(G6_OLD);
+    expect(originals.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+
+    const child = await db.learnerProfile.create({
+      data: { nickname: "Sipho", gradeNumber: 6, avatarKey: "lion", pinHash: "x" },
+    });
+    const topic = await db.objective.findUniqueOrThrow({
+      where: { id: originals[0].objectiveId },
+      select: { topicId: true },
+    });
+    const session = await db.practiceSession.create({
+      data: { learnerProfileId: child.id, topicId: topic.topicId },
+    });
+    // A wrong answer to each, recorded with the label the question had at the time.
+    await db.attempt.createMany({
+      data: originals.map((q, i) => ({
+        practiceSessionId: session.id,
+        learnerProfileId: child.id,
+        objectiveId: q.objectiveId,
+        questionId: q.id,
+        questionIndex: i,
+        shown: { authoredKey: q.authoredKey },
+        answerGiven: "b",
+        isCorrect: false,
+        misconceptionCode: g6Originals.find((o) => o.id === q.authoredKey)!.mixUps!.b,
+      })),
+    });
+    const logBefore = await supersededLog();
+
+    expect(await importQuestionFile(db, g6Now())).toEqual({ created: 4, reworded: 0, retired: 4 });
+
+    const after = await rows(G6_OLD);
+    expect(after.map((r) => r.status)).toEqual(["retired", "retired", "retired", "retired"]);
+    for (const r of after) expect(r.content).toEqual(originals.find((o) => o.id === r.id)!.content);
+    // History is never rewritten: the answers keep their question and the label of that time.
+    const answers = await db.attempt.findMany({
+      where: { learnerProfileId: child.id },
+      select: { questionId: true, misconceptionCode: true },
+    });
+    expect(answers.map((a) => a.questionId).sort()).toEqual(originals.map((o) => o.id).sort());
+    expect(answers.map((a) => a.misconceptionCode).sort()).toEqual(
+      g6Originals.map((o) => o.mixUps!.b).sort(),
+    );
+    const fresh = await db.question.findMany({
+      where: { authoredKey: { in: G6_NEW } },
+      select: { status: true },
+    });
+    expect(fresh.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect(await supersededLog()).toBe(logBefore + 4);
+
+    // And again: nothing more changes.
+    expect(await importQuestionFile(db, g6Now())).toEqual({ created: 0, reworded: 0, retired: 0 });
+
+    // The made-up learner goes again (its session and answers go with it).
+    await db.learnerProfile.delete({ where: { id: child.id } });
+  });
+});

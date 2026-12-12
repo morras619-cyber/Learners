@@ -2600,7 +2600,7 @@ The gap is shown as `___`.
 | Hint                  | Which ones dissolve and cannot be seen after stirring?                      | Watter een los op en kan nie gesien word ná roer nie?                         |
 | Why (after answering) | Sugar and salt dissolve in water to make solutions. Sand does not dissolve. | Suiker en sout los in water op om oplossings te maak. Sand los nie op nie.    |
 
-### NST-G6-T2-03-02-Q2: Choose one
+### NST-G6-T2-03-02-Q2v2: Choose one
 
 |                                             | English                                                                              | Afrikaans                                                                                        |
 | ------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
@@ -7528,7 +7528,7 @@ The gap is shown as `___`.
 
 ## NST-G6-T4-03-01
 
-### NST-G6-T4-03-01-Q1: Word bank
+### NST-G6-T4-03-01-Q1v2: Word bank
 
 |                                            | English                                                                                                                            | Afrikaans                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7643,7 +7643,7 @@ The gap is shown as `___`.
 | Hint                  | It is our Moon.                     | Dit is ons Maan.              |
 | Why (after answering) | The Moon revolves around the Earth. | Die Maan wentel om die Aarde. |
 
-### NST-G6-T4-03-02-Q2: Word bank
+### NST-G6-T4-03-02-Q2v2: Word bank
 
 |                                            | English                                                                                                                            | Afrikaans                                                                                                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7959,7 +7959,7 @@ The gap is shown as `___`.
 | Hint                  | It is used to look into space.                                                                           | Dit word gebruik om die ruimte in te kyk.                                                                     |
 | Why (after answering) | SALT (the Southern African Large Telescope) is one of the largest telescopes, and South Africa built it. | SALT (die Suider-Afrikaanse Groot Teleskoop) is een van die grootste teleskope, en Suid-Afrika het dit gebou. |
 
-### NST-G6-T4-04-02-Q3: Best explanation
+### NST-G6-T4-04-02-Q3v2: Best explanation
 
 |                                       | English                                                                                                                    | Afrikaans                                                                                                                                  |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |

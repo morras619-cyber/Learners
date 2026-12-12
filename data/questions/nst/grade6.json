@@ -5919,7 +5919,7 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "NST-G6-T2-03-02-Q2",
+      "id": "NST-G6-T2-03-02-Q2v2",
       "objective": "NST-G6-T2-03-02",
       "format": "choose_one",
       "en": {
@@ -16165,7 +16165,7 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "NST-G6-T4-03-01-Q1",
+      "id": "NST-G6-T4-03-01-Q1v2",
       "objective": "NST-G6-T4-03-01",
       "format": "word_bank",
       "en": {
@@ -16405,7 +16405,7 @@
       "answer": "a"
     },
     {
-      "id": "NST-G6-T4-03-02-Q2",
+      "id": "NST-G6-T4-03-02-Q2v2",
       "objective": "NST-G6-T4-03-02",
       "format": "word_bank",
       "en": {
@@ -17052,7 +17052,7 @@
       "answer": "a"
     },
     {
-      "id": "NST-G6-T4-04-02-Q3",
+      "id": "NST-G6-T4-04-02-Q3v2",
       "objective": "NST-G6-T4-04-02",
       "format": "best_explanation",
       "en": {
@@ -17642,5 +17642,27 @@
       }
     }
   ],
-  "classroomOnly": []
+  "classroomOnly": [],
+  "superseded": [
+    {
+      "id": "NST-G6-T2-03-02-Q2",
+      "by": "NST-G6-T2-03-02-Q2v2",
+      "why": "Misconception label changed in the depth top-up (a3bfe7d): option b now shows MIXES_UP_SOLUBLE_AND_INSOLUBLE (was MIXES_UP_SEPARATING_METHODS). Prompt, options and answer unchanged."
+    },
+    {
+      "id": "NST-G6-T4-03-01-Q1",
+      "by": "NST-G6-T4-03-01-Q1v2",
+      "why": "Misconception label changed in the depth top-up (a3bfe7d): options b and c now show MIXES_UP_MOON_AND_EARTH_TIMES (was MIXES_UP_ROTATION_AND_REVOLUTION); hint reworded. Prompt, options and answer unchanged."
+    },
+    {
+      "id": "NST-G6-T4-03-02-Q2",
+      "by": "NST-G6-T4-03-02-Q2v2",
+      "why": "Misconception label changed in the depth top-up (a3bfe7d): options b and c now show MIXES_UP_MOON_AND_EARTH_TIMES (was MIXES_UP_ROTATION_AND_REVOLUTION); hint reworded. Prompt, options and answer unchanged."
+    },
+    {
+      "id": "NST-G6-T4-04-02-Q3",
+      "by": "NST-G6-T4-04-02-Q3v2",
+      "why": "Misconception label changed in the depth top-up (a3bfe7d): option b now shows SA_HAS_NO_BIG_TELESCOPES (was MOON_MAKES_ITS_OWN_LIGHT); option c unchanged. Prompt, options and answer unchanged."
+    }
+  ]
 }

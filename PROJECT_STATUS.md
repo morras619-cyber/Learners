@@ -21,6 +21,10 @@ experimental, and what is waiting for the founder. Last updated: 10 December 202
 - No external AI, APIs or API keys in the product or the simulations.
 - Commit only on the development branch; no merge, deploy or production change without approval.
 - The three known browser-test failures are not to be fixed in this milestone (founder).
+- **Deployment and database safety** (12 December 2026, `docs/deployment-safety.md`): no build
+  ever resets a database; a published question id's marking never changes (marking lock); a
+  correction gets a new id and a `superseded` entry; only `integration` and `main` may change
+  the shared preview database.
 
 ## Current milestone
 
@@ -193,6 +197,9 @@ released. And yes also do I4."
 ## Waiting for the founder
 
 See `docs/open-questions.md`, especially:
+
+- 180-186 and the approval list in `docs/deployment-safety.md`: deployment safety, the hosted
+  read-only preflight, the Grade 6 replacement and the evidence-integrity proposal;
 
 - 107: version 4: refer after 'forgotten twice', or plan spaced revision first;
 - 108: approve committing the teach-4 stage; recount teach-3 or leave it (106 answered by the

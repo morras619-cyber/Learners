@@ -262,7 +262,16 @@ Audit actions so far: sign-up, email confirmed, log in, failed log in (reason on
 or password), log out, consent given, consent withdrawn; child added, child details changed
 (field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
 log out; family device set up, family device removed; admin granted / removed, content status changed
-(item code, old and new status); child's data downloaded, child deleted, whole account deleted.
+(item code, old and new status); child's data downloaded, child deleted, whole account deleted;
+a draft question replaced by a corrected one (`content.question_superseded`: old and new
+question code and the reason; curriculum only, nothing about any child).
+
+**Read-only checking login (`learners_preflight`, `scripts/db/read-only-role.sql`; created only
+with founder approval).** Used by the deployment-safety preflight (`docs/deployment-safety.md`).
+It can read the curriculum, two columns of the migration list and **only the question-id
+column** of `attempts`, `help_tries` and `practice_test_answers`, to count how many answers a
+question has. It cannot read which child answered, what they answered or when, nor any other
+learner, parent or audit table, and it cannot change anything. No new field is stored.
 
 ## Download and delete (parents' rights)
 

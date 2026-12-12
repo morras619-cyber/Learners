@@ -26,6 +26,7 @@
     "db:seed": "tsx scripts/db/seed.ts",
     "review:sheet": "tsx scripts/review/fractions-review-sheet.ts",
     "review:questions": "tsx scripts/review/question-sheets.ts",
+    "questions:lock": "tsx scripts/review/marking-lock.ts",
     "review:word": "tsx scripts/review/word-documents.ts",
     "review:ideas": "tsx scripts/review/ideas-review.ts",
     "sim:report": "tsx scripts/review/simulation-report.ts",

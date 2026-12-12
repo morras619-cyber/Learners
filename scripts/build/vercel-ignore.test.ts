@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isBuildIrrelevant, shouldBuild } from "./vercel-ignore.mjs";
+import { isBuildIrrelevant, isNeverBuiltBranch, shouldBuild } from "./vercel-ignore.mjs";
 
 describe("Vercel ignored build step", () => {
   it("skips builds for documentation and phone-app changes only", () => {
@@ -28,5 +29,22 @@ describe("Vercel ignored build step", () => {
 
   it("builds when there is nothing to compare", () => {
     expect(shouldBuild([])).toBe(true);
+  });
+
+  it("never builds the website from the phone app's branch, whatever changed", () => {
+    expect(isNeverBuiltBranch("learners-mobile-development")).toBe(true);
+    for (const b of ["integration", "main", "claude/hopeful-planck-40qwru", "", undefined]) {
+      expect(isNeverBuiltBranch(b)).toBe(false);
+    }
+  });
+
+  it("vercel.json switches off deployments from the phone branch, and keeps this skip rule", () => {
+    const config = JSON.parse(readFileSync("vercel.json", "utf8"));
+    expect(config.git.deploymentEnabled["learners-mobile-development"]).toBe(false);
+    expect(config.ignoreCommand).toBe("node scripts/build/vercel-ignore.mjs");
+  });
+
+  it("builds when only the database approval changes (so an approval takes effect)", () => {
+    expect(shouldBuild(["deploy/database-approval.json"])).toBe(true);
   });
 });

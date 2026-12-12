@@ -167,7 +167,17 @@ export const DEMO_DOCUMENT_VERSION = "demo-placeholder-not-a-real-notice";
  * production) lets changed draft maths settings and check-up content update in place; the
  * returned list names every row that changed, so the build log shows it.
  */
-export async function seedCurriculum(db: Db, opts: { updateDrafts?: boolean } = {}) {
+export async function seedCurriculum(
+  db: Db,
+  opts: {
+    updateDrafts?: boolean;
+    /**
+     * Runs after the topic maps, templates and diagnostics, before the FIRST question file is
+     * written (the build's question preflight). If it throws, no question changes.
+     */
+    beforeQuestions?: () => Promise<void>;
+  } = {},
+) {
   const updated: string[] = [];
   for (let n = 1; n <= 7; n++) {
     await db.grade.upsert({
@@ -188,6 +198,7 @@ export async function seedCurriculum(db: Db, opts: { updateDrafts?: boolean } = 
   for (const file of DIAGNOSTIC_FILES) {
     updated.push(...(await importDiagnostics(db, readDiagnosticFile(file), opts)).updated);
   }
+  await opts.beforeQuestions?.();
   for (const file of questionFiles()) {
     await importQuestionFile(db, readQuestionFile(file));
   }

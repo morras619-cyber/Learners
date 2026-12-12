@@ -25,6 +25,12 @@ export type AppConfig = {
   appEnv: AppEnv;
   isProduction: boolean;
   databaseUrl: string;
+  /**
+   * A direct (not pooled) address of the same database, for work that must keep one connection:
+   * migrations and the curriculum import lock. Neon provides it as DATABASE_URL_UNPOOLED;
+   * locally it is DATABASE_URL itself.
+   */
+  databaseUrlDirect: string;
   appUrl: string;
   authSecret: string;
   smtp: { host: string; port: number; from: string; user?: string; pass?: string; secure: boolean };
@@ -76,6 +82,9 @@ const envSchema = z.object({
   APP_ENV: z.enum(["development", "test", "preview", "production"]).optional(),
   NODE_ENV: z.string().optional(),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/, error: "must be a postgresql:// URL" }),
+  DATABASE_URL_UNPOOLED: z
+    .url({ protocol: /^postgres(ql)?$/, error: "must be a postgresql:// URL" })
+    .optional(),
   APP_URL: z.url({ protocol: /^https?$/, error: "must be an http(s):// URL" }),
   AUTH_SECRET: z.string().min(32, { error: "must be at least 32 characters" }),
   SMTP_HOST: z.string().min(1).default("localhost"),
@@ -176,6 +185,7 @@ export function parseConfig(env: Env): AppConfig {
     appEnv,
     isProduction,
     databaseUrl: e.DATABASE_URL,
+    databaseUrlDirect: e.DATABASE_URL_UNPOOLED ?? e.DATABASE_URL,
     appUrl: e.APP_URL.replace(/\/+$/, ""),
     authSecret: e.AUTH_SECRET,
     smtp: {

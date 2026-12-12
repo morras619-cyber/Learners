@@ -1,0 +1,64 @@
+# Read-only question preflight against the preview database (founder request, 12 December 2026).
+# See docs/deployment-safety.md sections 2 (S6) and 4. It never writes: the login is read-only
+# (checked by the script itself) and everything runs in a READ ONLY transaction.
+#
+# The two secrets live in the GitHub environment "preflight", which the founder limits to the
+# integration branch, so no workflow on another branch can read them. Until they are added,
+# the check step is skipped and the job passes.
+name: Question preflight
+
+on:
+  push:
+    branches: [integration]
+    paths:
+      - "data/questions/**"
+      - "src/questions/**"
+      - "src/db/**"
+      - "scripts/db/**"
+      - "prisma/**"
+      - ".github/workflows/question-preflight.yml"
+  # Usable from the Actions tab once this file is also on the default branch (main).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: question-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: preflight
+    env:
+      # Only whether the secret exists; the secret itself goes to the one step that needs it.
+      HAS_PREFLIGHT: ${{ secrets.PREFLIGHT_DATABASE_URL != '' }}
+    steps:
+      - name: Not set up yet
+        if: ${{ env.HAS_PREFLIGHT != 'true' }}
+        run: echo "The preflight secrets are not set up yet (docs/deployment-safety.md, section 4); nothing checked."
+      # Actions pinned to exact commits (v4.4.0 of each), so a changed tag cannot run new code
+      # next to the database secret.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: ${{ env.HAS_PREFLIGHT == 'true' }}
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: ${{ env.HAS_PREFLIGHT == 'true' }}
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # --ignore-scripts: no package install script runs on this job.
+      - if: ${{ env.HAS_PREFLIGHT == 'true' }}
+        run: npm ci --ignore-scripts
+      - if: ${{ env.HAS_PREFLIGHT == 'true' }}
+        run: npx prisma generate
+      - name: Check every question file against the preview database (read only)
+        if: ${{ env.HAS_PREFLIGHT == 'true' }}
+        env:
+          PREFLIGHT_DATABASE_URL: ${{ secrets.PREFLIGHT_DATABASE_URL }}
+          PREFLIGHT_EXPECT_HOST: ${{ secrets.PREFLIGHT_EXPECT_HOST }}
+        # --coarse: the log says only whether a replaced question has answers, never how many.
+        run: npx tsx scripts/db/preflight-questions.ts --coarse

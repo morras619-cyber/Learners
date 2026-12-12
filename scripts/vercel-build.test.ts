@@ -15,4 +15,21 @@ describe("the Vercel build script", () => {
     expect(source).toMatch(/run\("tsx scripts\/db\/seed\.ts"\)/);
     expect(source).toMatch(/execSync\(cmd, \{ stdio: "inherit" \}\)/);
   });
+
+  it("changes the database only when the branch is allowed to", () => {
+    expect(source).toMatch(/databaseWritesAllowed\(process\.env\)/);
+    const guard = source.indexOf("!writes.allowed");
+    expect(guard).toBeGreaterThan(-1);
+    expect(source.indexOf('run("prisma migrate deploy")')).toBeGreaterThan(guard);
+  });
+
+  it("changes the database only after the approval gate passed", () => {
+    const gate = source.indexOf("approvalDecision(readApproval(), mode, version)");
+    const stop = source.indexOf("if (!gate.approved)");
+    expect(gate).toBeGreaterThan(-1);
+    expect(stop).toBeGreaterThan(gate);
+    expect(source.slice(stop, stop + 300)).toMatch(/process\.exit\(1\)/);
+    expect(source.indexOf('run("prisma migrate deploy")')).toBeGreaterThan(stop);
+    expect(source.indexOf('run("tsx scripts/db/seed.ts")')).toBeGreaterThan(stop);
+  });
 });

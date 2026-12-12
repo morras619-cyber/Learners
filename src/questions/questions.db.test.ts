@@ -154,7 +154,8 @@ describe("importing question files", () => {
       ["NST-G5-T1-01-01", /not a NST Grade 6 objective/],
       ["ENGHL-G6-T1-04-01", /not a NST Grade 6 objective/],
     ] as const) {
-      const f = parseQuestionFile({ ...file(), questions: [{ ...q, objective }] });
+      // One question only, so no replacement ("superseded") entries from the real file.
+      const f = parseQuestionFile({ ...file(), questions: [{ ...q, objective }], superseded: [] });
       await expect(importQuestionFile(db, f)).rejects.toThrow(problem);
     }
     expect(await db.question.count()).toBe(before);

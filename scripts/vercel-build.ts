@@ -7,10 +7,24 @@
  * wipes, resets or replaces a database (founder, 12 December 2026). If stored wording must
  * change, a person decides how, by hand.
  *
+ * Only integration and main may change the shared database (scripts/build/database-branches.ts);
+ * other previews build against it as it is. Imports run one at a time and check every question
+ * file before writing any (scripts/db/seed.ts, docs/deployment-safety.md).
+ *
+ * Approval gate (founder, 12 December 2026): even on integration or main, the database is changed
+ * only when deploy/database-approval.json names the exact content version this build would
+ * import, verified first with the read-only preflight against the hosted database. Otherwise
+ * the build stops before any database step and nothing is deployed
+ * (scripts/build/database-approval.ts).
+ *
  * Unchanged content is not re-imported: the seed compares a content fingerprint first
  * (scripts/db/content-fingerprint.ts), so most builds read almost nothing from the database.
  */
 import { execSync } from "node:child_process";
+import { parseConfig } from "@/lib/config";
+import { approvalDecision, readApproval } from "./build/database-approval";
+import { databaseLabel, databaseWritesAllowed } from "./build/database-branches";
+import { contentFingerprint } from "./db/content-fingerprint";
 
 const run = (cmd: string) => execSync(cmd, { stdio: "inherit" });
 
@@ -25,11 +39,39 @@ function hasRealDatabase(): boolean {
   }
 }
 
-run("prisma generate");
-if (hasRealDatabase()) {
-  run("prisma migrate deploy");
-  run("tsx scripts/db/seed.ts");
-} else {
-  console.log("No real database connected yet: skipping migrations and seed.");
+async function main() {
+  run("prisma generate");
+  const target = databaseLabel(process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL);
+  console.log(
+    `Build: Vercel environment ${process.env.VERCEL_ENV ?? "-"}, branch ${process.env.VERCEL_GIT_COMMIT_REF ?? "-"}, database ${target}.`,
+  );
+  const writes = databaseWritesAllowed(process.env);
+  if (!hasRealDatabase()) {
+    console.log("No real database connected yet: skipping migrations and seed.");
+  } else if (!writes.allowed) {
+    console.log(`Database left unchanged: ${writes.reason}.`);
+  } else {
+    // Same mode and fingerprint as the seed itself uses.
+    const mode = parseConfig(process.env).isProduction ? "production" : "preview";
+    const version = await contentFingerprint(process.cwd(), {
+      isProduction: mode === "production",
+    });
+    console.log(`Content version (${mode}): ${version}`);
+    const gate = approvalDecision(readApproval(), mode, version);
+    if (!gate.approved) {
+      console.error(
+        `Stopped before any database change, and nothing is deployed: ${gate.reason}. See docs/deployment-safety.md, section 4.`,
+      );
+      process.exit(1);
+    }
+    console.log(`Database changes approved: ${gate.reason}.`);
+    run("prisma migrate deploy");
+    run("tsx scripts/db/seed.ts");
+  }
+  run("next build");
 }
-run("next build");
+
+main().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});
