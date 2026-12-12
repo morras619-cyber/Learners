@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions,Image} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 const {previewSubjects,previewTopics}=require('./learningPreview.cjs');
-const art={math:require('./assets/adventure/pizza.webp'),english:require('./assets/adventure/practice.webp'),afrikaans:require('./assets/adventure/practice.webp'),science:require('./assets/adventure/world.webp'),geography:require('./assets/adventure/landscape.webp'),history:require('./assets/adventure/plan.webp'),life:require('./assets/adventure/club.webp')};
+const art={math:require('./assets/subjects/math.webp'),english:require('./assets/subjects/english.webp'),afrikaans:require('./assets/subjects/afrikaans.webp'),science:require('./assets/subjects/science.webp'),geography:require('./assets/subjects/geography.webp'),history:require('./assets/subjects/geography.webp'),life:require('./assets/adventure/club.webp'),creative:require('./assets/subjects/creative.webp')};
 export default function LearningCentre({lang,grade,onSample}){
  const [subject,setSubject]=useState(null),[term,setTerm]=useState(null),[topic,setTopic]=useState(null);
  const {width,fontScale}=useWindowDimensions();
