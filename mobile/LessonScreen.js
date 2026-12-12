@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {View,Text,Pressable,StyleSheet,useWindowDimensions} from 'react-native';
 import Mascot from './Mascot';
+import FractionExplorer from './FractionExplorer';
 const {getLesson,visualSupported}=require('./lessonPreview.cjs');
 export default function LessonScreen({lang,buddy,onClose}){
  const [method,M]=useState(1),[index,I]=useState(0),[done,D]=useState(false);
@@ -19,6 +20,7 @@ export default function LessonScreen({lang,buddy,onClose}){
  <View accessibilityRole="progressbar" accessibilityValue={{min:0,max:lesson.steps.length,now:index+1}} style={s.track}><View style={[s.fill,{width:((index+1)/lesson.steps.length*100)+'%'}]}/></View>
  <View style={{flexDirection:width<340||fontScale>1.3?'column':'row',alignItems:'center',gap:10}}><Mascot source={buddy} style={{width:82,height:105}}/><View style={[s.bubble,{flex:width<340||fontScale>1.3?0:1,width:width<340||fontScale>1.3?'100%':undefined}]}><Text style={s.body}>{step.text}</Text></View></View>
  {step.visual&&<Visual visual={step.visual} lang={lang}/>}
+ {step.visual&&<FractionExplorer key={method+':'+index+':'+lang} visual={step.visual} lang={lang} method={method} index={index}/>}
  {button(index===lesson.steps.length-1?t('Finish lesson','Voltooi les'):t('Next step','Volgende stap'),()=>index===lesson.steps.length-1?D(true):I(index+1))}
  {index>0&&button(t('Previous step','Vorige stap'),()=>I(index-1),true)}
  </>}
