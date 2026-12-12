@@ -85,3 +85,35 @@ describe("every private page and data route checks who is signed in", () => {
     });
   }
 });
+
+/**
+ * The native app's routes (Phase 4, founder 12 December 2026). Every child data route must find
+ * the signed-in child with mobileLearner (bearer session, refused in production). The four
+ * device and sign-in routes are handled by mobile-device-api.ts, which has its own tests.
+ */
+const MOBILE_DEVICE_ROUTES: Record<string, RegExp> = {
+  "api/mobile/v1/device/link/route.ts": /\blinkMobileDevice\b/,
+  "api/mobile/v1/device/children/route.ts": /\bmobileDeviceChildren\b/,
+  "api/mobile/v1/session/login/route.ts": /\bmobileChildLogin\b/,
+  "api/mobile/v1/session/logout/route.ts": /\bmobileChildLogout\b/,
+};
+
+describe("every phone route checks who is signed in", () => {
+  const mobileRoutes = all.filter((f) => /^api\/mobile\/.*route\.ts$/.test(rel(f)));
+  it("finds the phone routes", () => expect(mobileRoutes.length).toBeGreaterThanOrEqual(7));
+  for (const f of mobileRoutes) {
+    it(rel(f), () => {
+      const src = readFileSync(f, "utf8");
+      const device = MOBILE_DEVICE_ROUTES[rel(f)];
+      if (device) {
+        expect(src).toMatch(device);
+        return;
+      }
+      // Each exported handler must check the child before doing anything else.
+      for (const handler of src.split(/^export async function /m).slice(1))
+        expect(handler, "phone data routes must call mobileLearner").toMatch(
+          /const auth = await mobileLearner\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
+        );
+    });
+  }
+});
