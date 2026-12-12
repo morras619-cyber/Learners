@@ -301,6 +301,7 @@ describe("the checks refuse a badly made question", () => {
     passages: {},
     questions,
     classroomOnly: [],
+    superseded: [],
     ...extra,
   });
 
@@ -321,6 +322,42 @@ describe("the checks refuse a badly made question", () => {
         file([QUESTIONS.choose_one], { classroomOnly: [{ objective: "X", why: "Dancing." }] }),
       ),
     ).toEqual(["X has questions and is classroom only"]);
+  });
+
+  it("a file: a superseded question is replaced by a question of the same objective in the file", () => {
+    const q = QUESTIONS.choose_one;
+    const old = `${q.objective}-Q9`;
+    const ok = { id: old, by: q.id, why: "Marking corrected." };
+    expect(fileProblems(file([q], { superseded: [ok] }))).toEqual([]);
+    const problems = fileProblems(
+      file([q], {
+        superseded: [
+          { id: q.id, by: q.id, why: "x" },
+          ok,
+          ok,
+          { id: "OTHER-Q1", by: "MISSING-Q1", why: "x" },
+        ],
+      }),
+    ).join("\n");
+    expect(problems).toMatch(/still a question in this file/);
+    expect(problems).toMatch(/listed twice/);
+    expect(problems).toMatch(/MISSING-Q1 is not a question in this file/);
+    const otherObjective = fileProblems(
+      file(
+        [
+          q,
+          {
+            ...q,
+            id: "Z-OTHER-Q1",
+            objective: "Z-OTHER",
+          },
+        ],
+        {
+          superseded: [{ id: old, by: "Z-OTHER-Q1", why: "x" }],
+        },
+      ),
+    ).join("\n");
+    expect(otherObjective).toMatch(/must belong to the same objective/);
   });
 
   it("parsing refuses unknown fields and bad keys, with a readable message", () => {

@@ -106,7 +106,7 @@ describe("importing question files", () => {
       mixUpText: { PLANTS_FEED_FROM_SOIL: { en: expect.any(String), af: expect.any(String) } },
     });
     // Importing again changes nothing.
-    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 0 });
+    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 0, retired: 0 });
   });
 
   it("keeps the status of a stored question (a reviewer's decision stays)", async () => {
@@ -124,12 +124,12 @@ describe("importing question files", () => {
     const f = file();
     const q0 = f.questions[0];
     f.questions[0] = { ...q0, af: { ...q0.af, prompt: `${q0.af.prompt} (reworded)` } };
-    expect(await importQuestionFile(db, f)).toEqual({ created: 0, reworded: 1 });
+    expect(await importQuestionFile(db, f)).toEqual({ created: 0, reworded: 1, retired: 0 });
     const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: q0.id } });
     expect(stored.content).toMatchObject({ af: { prompt: `${q0.af.prompt} (reworded)` } });
     expect(stored.status).toBe("draft");
     // Back to the file's wording.
-    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 1 });
+    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 1, retired: 0 });
   });
 
   it("never rewords a reviewed question, and never changes how a question is marked", async () => {

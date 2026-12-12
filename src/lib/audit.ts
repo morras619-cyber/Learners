@@ -31,7 +31,8 @@ export type AuditAction =
   | "notifications.off"
   | "admin.granted"
   | "admin.revoked"
-  | "admin.content_status_changed";
+  | "admin.content_status_changed"
+  | "content.question_superseded";
 
 export async function audit(
   db: Pick<Db, "auditLog">, // the main client or a transaction

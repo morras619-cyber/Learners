@@ -6,6 +6,8 @@
  *  - new questions start as "draft"; existing ones keep their status;
  *  - a stored question keeps how it is marked: if the file changes the format, the answer, the
  *    option keys or the mix-ups, the whole import is refused (that becomes a new question);
+ *  - a corrected question gets a new id; the file lists the old id under "superseded" and the
+ *    import retires the old (draft) question, keeping its row and answers (13 December 2026);
  *  - only the WORDING of a question that is still "draft" (not yet reviewed by a teacher) may be
  *    corrected by an import (Stage 27b: official Afrikaans terms). A reviewed question is never
  *    changed.
@@ -13,6 +15,7 @@
 import { readFileSync } from "node:fs";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
+import { audit } from "@/lib/audit";
 import { sameJson } from "@/practice/import-templates";
 import {
   DB_TYPE,
@@ -137,6 +140,56 @@ export async function importQuestionFile(db: Db, file: QuestionFile) {
       }
     }
 
+    // Superseded questions (founder, 13 December 2026): retire the old one so it is never
+    // chosen again. Only a "draft" question is retired here; a question a teacher has reviewed
+    // is retired by an admin. The row and every answer given to it stay (learning history).
+    let retired = 0;
+    if (file.superseded.length) {
+      const old = await tx.question.findMany({
+        where: { authoredKey: { in: file.superseded.map((r) => r.id) } },
+        select: {
+          id: true,
+          authoredKey: true,
+          status: true,
+          objective: {
+            select: {
+              topic: {
+                select: {
+                  grade: { select: { number: true } },
+                  subject: { select: { code: true } },
+                },
+              },
+            },
+          },
+        },
+      });
+      const oldByKey = new Map(old.map((r) => [r.authoredKey, r]));
+      for (const r of file.superseded) {
+        const row = oldByKey.get(r.id);
+        if (!row || row.status === "retired") continue; // fresh database, or already done
+        const topic = row.objective.topic;
+        if (topic.subject.code !== file.subject || topic.grade.number !== file.grade) {
+          throw new QuestionImportError(
+            `${r.id} is not a ${file.subject} Grade ${file.grade} question; it cannot be retired here.`,
+          );
+        }
+        if (row.status !== "draft") {
+          throw new QuestionImportError(
+            `${r.id} has been reviewed (${row.status}); an admin must retire it, not an import.`,
+          );
+        }
+        await tx.question.update({ where: { id: row.id }, data: { status: "retired" } });
+        await audit(tx, {
+          action: "content.question_superseded",
+          actorType: "system",
+          targetType: "question",
+          targetId: row.id,
+          metadata: { authoredKey: r.id, replacedBy: r.by, why: r.why },
+        });
+        retired++;
+      }
+    }
+
     let created = 0;
     let reworded = 0;
     const conflicts: string[] = [];
@@ -194,6 +247,6 @@ export async function importQuestionFile(db: Db, file: QuestionFile) {
           "change to how a question is marked, is never changed by an import: add a new question instead.",
       );
     }
-    return { created, reworded };
+    return { created, reworded, retired };
   }, BIG_IMPORT_TX);
 }

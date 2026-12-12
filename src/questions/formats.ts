@@ -173,6 +173,23 @@ export const QuestionFileSchema = z.preprocess(
       classroomOnly: z
         .array(z.object({ objective: z.string().min(1), why: Text(300) }).strict())
         .default([]),
+      /**
+       * Questions taken out of use because a corrected question replaced them (founder,
+       * 13 December 2026). A stored question's marking is never changed: the correction gets a
+       * new id (`by`), and the import retires the old one so it is never chosen again. Its row
+       * and every answer a child gave to it stay, so learning history is kept.
+       */
+      superseded: z
+        .array(
+          z
+            .object({
+              id: z.string().regex(/^[A-Z0-9][A-Za-z0-9-]{2,59}$/),
+              by: z.string().min(1),
+              why: Text(300),
+            })
+            .strict(),
+        )
+        .default([]),
     })
     .strict(),
 );
@@ -398,6 +415,18 @@ export function fileProblems(file: QuestionFile): string[] {
     );
   }
   if (!own && file.language) p.push(`only language subjects set "language"`);
+  const byId = new Map(file.questions.map((q) => [q.id, q]));
+  const retiredIds = new Set<string>();
+  for (const r of file.superseded) {
+    const replacement = byId.get(r.by);
+    if (byId.has(r.id)) p.push(`superseded ${r.id} is still a question in this file`);
+    if (retiredIds.has(r.id)) p.push(`superseded ${r.id} is listed twice`);
+    retiredIds.add(r.id);
+    if (!replacement)
+      p.push(`superseded ${r.id}: replacement ${r.by} is not a question in this file`);
+    else if (!r.id.startsWith(`${replacement.objective}-Q`))
+      p.push(`superseded ${r.id} must belong to the same objective as ${r.by}`);
+  }
   const ownOnly = (x: { en: unknown; af: unknown }) =>
     !own || JSON.stringify(x.en) === JSON.stringify(x.af);
   for (const [code, text] of Object.entries(file.mixUps)) {

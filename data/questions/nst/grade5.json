@@ -10915,7 +10915,7 @@
       "answer": "a"
     },
     {
-      "id": "NST-G5-T4-01-01-Q2",
+      "id": "NST-G5-T4-01-01-Q2v2",
       "objective": "NST-G5-T4-01-01",
       "format": "word_bank",
       "en": {
@@ -11303,7 +11303,7 @@
       "answer": "true"
     },
     {
-      "id": "NST-G5-T4-01-03-Q2",
+      "id": "NST-G5-T4-01-03-Q2v2",
       "objective": "NST-G5-T4-01-03",
       "format": "choose_one",
       "en": {
@@ -14027,7 +14027,7 @@
       }
     },
     {
-      "id": "NST-G5-T4-03-04-Q1",
+      "id": "NST-G5-T4-03-04-Q1v2",
       "objective": "NST-G5-T4-03-04",
       "format": "choose_one",
       "en": {
@@ -14097,7 +14097,7 @@
       "answer": "a"
     },
     {
-      "id": "NST-G5-T4-03-04-Q4",
+      "id": "NST-G5-T4-03-04-Q4v2",
       "objective": "NST-G5-T4-03-04",
       "format": "true_false",
       "en": {
@@ -16128,5 +16128,27 @@
       }
     }
   ],
-  "classroomOnly": []
+  "classroomOnly": [],
+  "superseded": [
+    {
+      "id": "NST-G5-T4-01-01-Q2",
+      "by": "NST-G5-T4-01-01-Q2v2",
+      "why": "Marking changed in the depth top-up (f7ee310): the mix-up for option b is now MIXES_UP_SPIN_AND_ORBIT (was MIXES_UP_DAY_AND_YEAR)."
+    },
+    {
+      "id": "NST-G5-T4-01-03-Q2",
+      "by": "NST-G5-T4-01-03-Q2v2",
+      "why": "Marking changed in the depth top-up (f7ee310): the mix-up for option b is now MIXES_UP_SUN_EARTH_MOON (was MIXES_UP_DAY_AND_YEAR); Afrikaans prompt reworded."
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q1",
+      "by": "NST-G5-T4-03-04-Q1v2",
+      "why": "Marking changed in the depth top-up (f7ee310): option b is now topsoil (was shale), mix-ups added for b and c, hint reworded."
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q4",
+      "by": "NST-G5-T4-03-04-Q4v2",
+      "why": "Marking changed in the depth top-up (f7ee310): the statement now names sandstone and the answer is false (was limestone, true)."
+    }
+  ]
 }
