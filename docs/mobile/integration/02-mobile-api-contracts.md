@@ -1,70 +1,84 @@
 # 02 · Mobile API contracts
 
-Status: **[PROPOSED].** Nothing here is built, except the five mobile-branch routes marked "exists".
+Status (13 December 2026): **the routes in "Implemented routes" below exist on the `integration` branch (commit 42045e4) and are the authoritative contract.** The handler files are the final word: where this document and a handler disagree, the handler is right and this document is corrected. Everything under "Proposed" is not built.
 
-## Principles
+## Implemented routes: the real contract
+
+Source files:
+- `src/lib/mobile-api.ts`: `mobileJson`, `mobileBearer`, `mobileLearner` (child session check);
+- `src/lib/mobile-device-api.ts`: phone link, children list, child login and logout;
+- `src/lib/mobile-curriculum.ts`: subjects, subject page, topic page;
+- `src/app/api/mobile/v1/**/route.ts`: thin route files that call the above.
+
+### Conventions as built
+
+- **No envelope.** Success bodies are plain JSON objects with the fields listed below. There is no `"v"` or `"data"` wrapper (an earlier draft of this document proposed one; it was not built and is dropped).
+- **Version field.** The child data routes (`profile`, `subjects`, `subjects/{code}`, `topics/{id}`) include `"version": 1`. The phone link and login routes do not. Additive fields may appear within version 1; the phone must ignore fields it does not know.
+- **Errors:** `{"error": "<reason>"}`, sometimes with extra fields (`triesLeft`, `until`). Status codes are listed per route.
+- **Every response:** `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`.
+- **Credentials:** `Authorization: Bearer <token>`, 32 to 256 characters of `A-Z a-z 0-9 _ -`. Never in the URL.
+- **Production:** every route answers 404 `{"error":"not_found"}` in production until the founder approves mobile production.
+- **Drafts:** `showsDraft: true` means the phone **must** show "Prototype – content not yet teacher-reviewed".
+- **Not built yet** (from the earlier proposal): `X-Learners-App` / 426 `update_required`, `ETag`, paging.
+
+### Shared preview backend address: **not ready yet**
+
+The phone reads the server address from `EXPO_PUBLIC_LEARNERS_API_URL` and calls `<address>/api/mobile/v1/...`. The intended address is the Vercel **branch link of `integration`**. That link stays the same across pushes. The founder can copy it from Vercel → project `learners` → Deployments → branch `integration` → "Domains". It is not written in the repository. Three things block it today:
+
+1. **No working preview database.** The Neon free database is suspended (document 07), so preview builds of `integration` cannot connect. Fix: the founder creates the new free database (document 07, steps table).
+2. **Vercel Authentication.** Preview links open only for people signed in to the Vercel account. The phone cannot sign in, and the app refuses redirects (`redirect: 'error'`), so every call would fail. Options, for the founder to decide:
+   - (a) Vercel's protection bypass for automation. This is a secret header value. It must not be put in an `EXPO_PUBLIC_` variable or in git, because those are readable inside the app.
+   - (b) Turn protection off for preview links. Then anyone with the link can open the made-up-data preview.
+   - (c) Develop against a backend run locally until (a) or (b) is decided.
+3. **Second sync not done.** `integration` (42045e4) has the curriculum routes. The mobile branch (84588d1) does not have them, and `integration` does not have 84588d1. The procedure is in document 09 and waits for the founder's approval.
+
+Until then, ChatGPT can build screens against the exact response shapes below. The tests in `src/lib/mobile-curriculum.db.test.ts` show real requests and answers.
+
+### Phone link and child sign-in (device token)
+
+| Method and path | Body | Success | Errors |
+|---|---|---|---|
+| POST `device/link` | `{"code": "..."}` (JSON, at most 2 KB) | 200 `{deviceToken}` | 400 `invalid_request`, 400 `bad_code`, 429 `busy` |
+| GET `device/children` | (device token) | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized` |
+| POST `session/login` | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}` | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until`; 429 `device_busy`; 401 `unauthorized` |
+| POST `session/logout` | (session token) | 200 `{ok: true}` | 401 `unauthorized` |
+
+### Child data (session token; 401 `unauthorized` if missing, expired or revoked)
+
+| Method and path | Same services as the website page | Success (200) | Other answers |
+|---|---|---|---|
+| GET `profile` | `findLearnerSession` | `{version: 1, profile: {id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground}, expiresAt}` | |
+| GET `subjects` | `subjectsForGrade` (`/kids/home`) | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}` | |
+| GET `subjects/{code}` | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (`/kids/subjects/[code]`) | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}` | 404 `not_found`: unknown code, malformed code, or a subject this child does not take |
+| GET `topics/{topicId}` | `topicForLearner`, `hasPracticeQuestions`, `topicContent`, `classTopicIds`, `topicOffers` (`/kids/topics/[topicId]`) | `{version: 1, topic: {id, title, subject: {code, name}, term}, objectives: [{id, concept, text, shownInEnglish, afrikaans}], activities: {practice, checkup, mastery, masteryTriedToday, puzzles}, star, inClass, showsDraft}` | 404 `not_found`: not a UUID, another grade's topic, a subject not taken, or not visible |
+
+Field notes:
+- `name`, `title`, `concept`, `text` are already in the child's language where an official translation exists. The phone never translates curriculum text.
+- `shownInEnglish: true`: no official Afrikaans wording yet, so the English is shown. `afrikaans: true`: the text is Afrikaans (for the screen reader's language).
+- `activities` say which buttons to show. Starting an activity needs the practice routes (not built yet).
+- Subject illustrations are chosen by the app from `code`; `name` is always text from the server (document 12).
+
+Tests: `src/lib/mobile-curriculum.db.test.ts` (equivalence with the website's rules: grades 1–7, both Home Languages, every Grade 7 art pair, Terms 1–4, drafts on and off, refusals, child switching, another family), `src/lib/mobile-api.test.ts`, `src/lib/mobile-device-api.test.ts`, and the phone-route sign-in check in `src/app/access-checks.test.ts`.
+
+## Principles (for routes still to build)
 
 1. **The server decides; the phone shows.** Marking, help steps, levels, the Brain, XP, missions and plans are all decided on the server by the existing services. The phone sends what the child did and draws what the server returns.
 2. **No answer keys on the phone.** A question payload never contains the right answer, accepted spellings or mix-up codes. Answers are revealed only in the response after the child answers, exactly as the web does today.
-3. **One adapter layer.** Each route:
-   1. reads identity from the `Authorization` header;
-   2. checks the body with Zod;
-   3. calls the **existing** service;
-   4. turns the result into JSON.
+3. **One adapter layer.** Each route reads identity from the `Authorization` header, checks the body with Zod, calls the **existing** service and turns the result into JSON. No educational logic in route files.
+4. **Same conventions as the implemented routes above** (no envelope, `version: 1`, `{error}` bodies). Breaking changes need `/v2/`.
+5. **Small and cheap.** One question at a time; no whole banks.
 
-   No educational logic is allowed in route files. A test enforces this (document 08).
-4. **Versioned.** Every path starts with `/api/mobile/v1/`, and every response carries `"v": 1`. Breaking changes need `/v2/`; v1 keeps working until the store app that uses it is retired.
-5. **Additive changes are allowed within v1.** The phone must ignore fields it does not know.
-6. **Visual formats are versioned separately** (`visualSpec`, see below). A new picture kind is then not a breaking API change: older apps show a fallback.
-7. **Production gate.** As today, every mobile route returns 404 in production until you approve mobile production.
-8. **Small and cheap.** Responses are compressed. One question is sent at a time. There are no whole banks. Lists are paged. `ETag` is used on content that rarely changes, such as the subject list and topics.
+## Proposed (not built)
 
-## Common shapes
-
-```jsonc
-// every success
-{ "v": 1, "data": { ... }, "showsDraft": true }
-// every error (HTTP 4xx)
-{ "v": 1, "error": "wrong_pin", "detail": { "triesLeft": 3 } }
-```
-
-**Headers:**
-- `Authorization: Bearer <token>` (a device token or a child session token, depending on the route).
-- `X-Learners-App: <version>`, so the server can tell a too-old app to update (HTTP 426 `update_required`).
-
-**Error codes** reuse the services' existing reason strings, for example `not_found`, `already_answered`, `wrong_pin`, `locked`, `device_busy`, `bad_code`, `not_available` and `done_today`.
-
-`showsDraft: true` means the phone **must** show "Prototype – content not yet teacher-reviewed".
-
-## Endpoints
-
-### Phone and child login (exists on mobile branch; needs review)
+### Curriculum and home
 
 | Method and path | Calls | Returns |
 |---|---|---|
-| POST `device/link` `{code}` | `redeemLinkCode` | `{deviceToken}` |
-| GET `device/children` (device token) | `childrenForDevice` | `[{id, nickname, avatarKey, language}]` |
-| POST `session/login` `{childId, pin}` (device token) | `childLogin` | `{sessionToken, expiresAt}` or `wrong_pin`, `locked`, `device_busy` |
-| POST `session/logout` (session token) | `endLearnerSession` | `{}` |
-| GET `profile` (session token) | `findLearnerSession` | `{id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground, expiresAt}` |
-
-To add [PROPOSED]:
-- POST `device/unlink` (the phone forgets itself);
-- a parent-side `devices` list and revoke for the native Parent Portal (Phase 2b, document 03).
-
-### Curriculum and learning home (first milestone; Phase 4 is the immediate priority)
-
-**Rule:** each route calls exactly the services the website's child pages call, with the same `learnerOptions(learner, allowDraftContent)`. So grade, Home Language and First Additional Language, Grade 7 Creative Arts choices, the active curriculum version, approval status and the screen language are decided **once, on the server**. The app never filters curriculum itself.
-
-| Method and path | Calls (same as the website page) | Returns |
-|---|---|---|
-| GET `subjects` | `subjectsForGrade` (website: `/kids/home`) | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}` in the child's language. **Built locally (12 Dec), not committed.** |
-| GET `subjects/{code}` | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (website: `/kids/subjects/[code]`) | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}`; 404 if the child does not take the subject. **Built locally, not committed.** |
-| GET `topics/{id}` | `topicForLearner`, `hasPracticeQuestions`, `topicContent`, `classTopicIds`, `topicOffers` (website: `/kids/topics/[topicId]`) | `{version: 1, topic: {id, title, subject: {code, name}, term}, objectives: [{id, concept, text, shownInEnglish, afrikaans}], activities: {practice, checkup, mastery, masteryTriedToday, puzzles}, star, inClass, showsDraft}`; 404 if another grade's, a subject not taken, or not visible. **Built locally, not committed.** |
-| PUT / DELETE `topics/{id}/in-class` | the website's mark / unmark action service | `{}` |
+| PUT / DELETE `topics/{id}/in-class` | the website's mark / unmark action service | `{ok: true}` |
 | GET `home` | `todaysMission`, `journeyCards` (only if the engine is on), `totalXp`, `classTopicsForLearner`, `quickSubjects` | Mission steps, XP total and next unlock, in-class topics, recommendations. **Required before the first milestone is complete** |
+| POST `device/unlink` | | The phone forgets itself |
 
-Subject illustrations are chosen by the app from `code`; `name` is always text from the server (document 12).
+A parent-side `devices` list and revoke belong to the native Parent Portal (Phase 2b, document 03).
 
 ### Practice (first milestone)
 

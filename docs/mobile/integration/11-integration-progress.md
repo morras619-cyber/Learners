@@ -1,6 +1,6 @@
 # 11 · Phased implementation plan and progress tracker
 
-Status: **Roadmap approved in principle by the founder (12 December 2026), with the amendments below incorporated.** Phase 0 is approved and implemented locally (not yet committed). Each phase:
+Status: **Roadmap approved in principle by the founder (12 December 2026), with the amendments below incorporated.** Phase 0 is approved and committed on `integration` (8e534fc). Each phase:
 1. ends with checks and a report (designed / implemented / tested / integrated);
 2. then **stops for your approval**.
 
@@ -57,7 +57,7 @@ Each phase below lists:
 - **Done when**
 - **Owner**
 
-### Phase 0: Backend readiness  — **approved; implemented locally on `integration`, awaiting commit approval**
+### Phase 0: Backend readiness  — **approved; committed on `integration` (8e534fc)**
 
 - **Exists:** All services (document 01); 5 mobile routes on the mobile branch.
 - **Adapt:**
@@ -512,12 +512,12 @@ The app already has a Homework tab, with camera and text recognition switched of
 
 | Phase | Designed | Implemented | Tested | Integrated | Notes |
 |---|---|---|---|---|---|
-| 0 Backend readiness | ✓ | ✓ locally (not committed) | Targeted tests ✓; full CI: see report | ☐ | Awaiting commit approval |
+| 0 Backend readiness | ✓ | ✓ on `integration` (8e534fc) | Targeted tests ✓; full CI re-run in progress | ☐ | Waits for the new free database to run on a preview |
 | 1 DB/environments | ✓ | ☐ | ☐ | ☐ | New free database after Phase 0 (founder) |
 | 2 Auth | ✓ | Partly (5 routes from the mobile branch) | Partly | On `integration` | Security checklist open (MI-3) |
 | 2b Parent Portal accounts | Outline | ☐ | ☐ | ☐ | Website covers this temporarily in milestone 1 |
 | 3 Profiles | ✓ | Partly (`/profile`) | ☐ | ☐ | |
-| 4 Curriculum | ✓ | Partly: `subjects`, `subjects/{code}`, `topics/{id}` locally (not committed) | Equivalence tests ✓ (grades 1–7, both Home Languages, all six Grade 7 art pairs, Terms 1–4, drafts on/off, refusals, child switching, other family) | ☐ | Still to build: `in-class` mark/unmark; phone screens to use these routes (ChatGPT) |
+| 4 Curriculum | ✓ | Partly: `subjects`, `subjects/{code}`, `topics/{id}` on `integration` (42045e4); contract in document 02 | Equivalence tests ✓ (grades 1–7, both Home Languages, all six Grade 7 art pairs, Terms 1–4, drafts on/off, refusals, child switching, other family) | ☐ | Still to build: `in-class` mark/unmark; phone screens to use these routes (ChatGPT) |
 | 5 Practice | ✓ | ☐ (services exist) | ☐ | ☐ | Phone has demo marking to remove |
 | 6 Brain, progress, home | ✓ | ☐ | ☐ | ☐ | `/home` required for the milestone |
 | 7–17 (incl. 11, 13, 14, 14b, 15b) | Outline | ☐ | ☐ | ☐ | 15b waits for your provider, pricing and legal decisions |

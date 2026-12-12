@@ -1,6 +1,6 @@
 # 01 · Backend inventory: what already exists
 
-Status: **AUDIT.** This document describes Claude's branch `claude/hopeful-planck-40qwru` at 0f39c7b, updated 12 December 2026 for the `integration` branch (d001ca4) and the Phase 0 changes made locally (not yet committed): content fingerprint skip, no automatic database reset, bulk import reads, exists queries.
+Status: **AUDIT.** This document describes Claude's branch `claude/hopeful-planck-40qwru` at 0f39c7b, updated 12 December 2026 for the `integration` branch (d001ca4) and the Phase 0 changes committed on `integration` as 8e534fc (13 December 2026): content fingerprint skip, no automatic database reset, bulk import reads, exists queries.
 Labels: [CONFIRMED] I checked it in code. [REPORTED] from a research agent, spot-checked.
 
 ## How the backend is built (why a mobile API is mostly an adapter)

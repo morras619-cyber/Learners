@@ -57,7 +57,7 @@ Status: [PROPOSED], following your section on roles.
 ## Immediate items for Claude (after approval)
 
 1. ~~Test fixes~~ (done, e1a66ed). ~~`integration` branch~~ (done, d001ca4).
-2. Phase 0 database efficiency fixes (document 07): implemented locally, awaiting commit approval.
+2. Phase 0 database efficiency fixes (document 07): committed on `integration` (8e534fc).
 3. **Curriculum API for the Learning Centre** with equivalence tests (Phase 4): immediate priority.
 4. Review and harden the 5 existing mobile routes (document 03 checklist).
 5. Write `docs/mobile/api-v1.md` and the visual specification v1 with golden examples.

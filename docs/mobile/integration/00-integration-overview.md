@@ -73,7 +73,7 @@ Learners already has one complete educational backend. It holds the curriculum, 
 | Backend readiness | Nearly every service is a plain function that takes the database and an ID. A mobile API is mostly a thin adapter, not new logic. | [CONFIRMED] |
 | Learning Brain | Mastery, recommendations, help and spaced review work for **all grades and subjects**; detailed diagnosis and the teaching engine are **Grade 6 fractions**; the teaching engine is preview/development only (document 05). | [CONFIRMED] |
 | Pictures | All 29 question picture types are already sent as data, not images. | [REPORTED] |
-| Database | Neon Free is suspended (transfer used up by builds re-reading every question). Phase 0 fixes are implemented locally; a new free database follows. | [CONFIRMED] |
+| Database | Neon Free is suspended (transfer used up by builds re-reading every question). Phase 0 fixes are committed on `integration` (8e534fc); a new free database follows. | [CONFIRMED] |
 
 ## The plan in one paragraph
 

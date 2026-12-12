@@ -51,7 +51,7 @@ Prices are [FROM SEARCH]. Confirm them on the provider's own billing page before
 
 | # | Step | Who | Status |
 |---|---|---|---|
-| 1 | Phase 0 build fixes: content fingerprint, no automatic reset, docs-only build skip, bulk import reads, exists queries | Claude | Implemented locally, awaiting commit approval |
+| 1 | Phase 0 build fixes: content fingerprint, no automatic reset, docs-only build skip, bulk import reads, exists queries | Claude | Committed on `integration` (8e534fc) |
 | 2 | Choose a free provider. Candidates: a new **Neon Free** project (check first whether the 5 GB transfer limit is per project or per account), **Supabase Free**, **Aiven Free**. Each is plain PostgreSQL; check its free-tier limits and region on its own website | You | Open |
 | 3 | Create the database yourself in the provider's dashboard | You | Open |
 | 4 | Paste its connection address into **Vercel → Settings → Environment Variables** for the **Preview** environment only (`DATABASE_URL`, and `DATABASE_URL_UNPOOLED` if the provider gives a direct address). **Never paste it in chat or in a file** | You | Open |
@@ -83,7 +83,7 @@ Prices are [FROM SEARCH]. Confirm them on the provider's own billing page before
 
 **The automatic preview reset has been removed (Phase 0, founder decision 12 December 2026).** A failed or refused content import now stops the build and changes nothing; no build ever wipes, resets or replaces a database. A test guards this (`scripts/vercel-build.test.ts`).
 
-## Efficiency fixes that reduce transfer on any provider (Phase 0, implemented locally)
+## Efficiency fixes that reduce transfer on any provider (Phase 0, committed on `integration`)
 
 - 4a: Content fingerprint: the seed skips the import when nothing changed. Stored as the description of the `curriculum` schema, so **no schema change**.
 - 4b: Bulk reads in the question and written-answer importers: one query per file, only the columns needed.
