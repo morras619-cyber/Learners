@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {createMobileApi}=require('../mobileApi.cjs');
+test('rejects insecure and missing backend URLs',()=>{for(const u of [undefined,'http://example.com','https://example.com/path'])assert.throws(()=>createMobileApi(u))});
+test('uses bearer header and never URL credentials',async()=>{const api=createMobileApi('https://example.com',async(url,opts)=>{assert.equal(url,'https://example.com/api/mobile/v1/profile');assert.equal(opts.headers.Authorization,'Bearer token');assert.equal(opts.redirect,'error');return {ok:true,json:async()=>({profile:{nickname:'Test'}})}});assert.equal((await api.profile('token')).profile.nickname,'Test')});
+test('logout is POST',async()=>{const api=createMobileApi('https://example.com',async(url,opts)=>{assert.equal(opts.method,'POST');return {ok:true,json:async()=>({ok:true})}});await api.logout('token')});
