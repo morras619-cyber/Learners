@@ -1,0 +1,8 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "learners-mobile-development": false
+    }
+  },
+  "ignoreCommand": "exit 0"
+}
