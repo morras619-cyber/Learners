@@ -116,10 +116,23 @@ main().then(
   (code) => process.exit(code),
   (e) => {
     // Name, code and first line only: a driver error could otherwise print connection details.
-    const err = e as { name?: string; code?: string; message?: string };
+    const err = e as {
+      name?: string;
+      code?: string;
+      message?: string;
+      meta?: { driverAdapterError?: { cause?: { kind?: string; originalCode?: string } } };
+    };
     const first =
       (err.message ?? "").split("\n")[0] || "no message (often a wrong login or password)";
-    console.error(`Preflight could not run: ${err.name ?? "Error"} ${err.code ?? ""} ${first}`);
+    // The kind of failure only (for example AuthenticationFailed or DatabaseNotReachable), and
+    // PostgreSQL's error code: never the host, login or message text.
+    const cause = err.meta?.driverAdapterError?.cause;
+    const kind = cause
+      ? ` [${cause.kind ?? "?"}${cause.originalCode ? ` ${cause.originalCode}` : ""}]`
+      : "";
+    console.error(
+      `Preflight could not run: ${err.name ?? "Error"} ${err.code ?? ""} ${first}${kind}`,
+    );
     process.exit(2);
   },
 );
