@@ -1,19 +1,33 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 vi.mock("@/lib/config", () => ({ getConfig: vi.fn() }));
 vi.mock("@/db/client", () => ({ getDb: vi.fn() }));
-vi.mock("@/lib/family-device", () => ({ childrenForDevice: vi.fn(), childLogin: vi.fn(), endLearnerSession: vi.fn(), findLearnerSession: vi.fn() }));
+vi.mock("@/lib/family-device", () => ({
+  childrenForDevice: vi.fn(),
+  childLogin: vi.fn(),
+  endLearnerSession: vi.fn(),
+  findLearnerSession: vi.fn(),
+}));
 vi.mock("@/lib/phone-link", () => ({ redeemLinkCode: vi.fn() }));
 import { getConfig } from "@/lib/config";
 import { childLogin, childrenForDevice } from "@/lib/family-device";
 import { redeemLinkCode } from "@/lib/phone-link";
-import { linkMobileDevice, mobileDeviceChildren, mobileChildLogin, mobileChildLogout } from "./mobile-device-api";
+import {
+  linkMobileDevice,
+  mobileDeviceChildren,
+  mobileChildLogin,
+  mobileChildLogout,
+} from "./mobile-device-api";
 const token = "a".repeat(43);
 const childId = "123e4567-e89b-42d3-a456-426614174000";
-const req = (data?: unknown, auth = true) => new Request("https://example.test", {
-  method: data === undefined ? "GET" : "POST",
-  headers: { "content-type": "application/json", ...(auth ? { authorization: "Bearer " + token } : {}) },
-  ...(data === undefined ? {} : { body: JSON.stringify(data) }),
-});
+const req = (data?: unknown, auth = true) =>
+  new Request("https://example.test", {
+    method: data === undefined ? "GET" : "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(auth ? { authorization: "Bearer " + token } : {}),
+    },
+    ...(data === undefined ? {} : { body: JSON.stringify(data) }),
+  });
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(getConfig).mockReturnValue({ isProduction: false } as ReturnType<typeof getConfig>);
@@ -21,7 +35,13 @@ beforeEach(() => {
 describe("mobile device boundary", () => {
   it("blocks every endpoint in production", async () => {
     vi.mocked(getConfig).mockReturnValue({ isProduction: true } as ReturnType<typeof getConfig>);
-    for (const handler of [linkMobileDevice, mobileDeviceChildren, mobileChildLogin, mobileChildLogout]) expect((await handler(req())).status).toBe(404);
+    for (const handler of [
+      linkMobileDevice,
+      mobileDeviceChildren,
+      mobileChildLogin,
+      mobileChildLogout,
+    ])
+      expect((await handler(req())).status).toBe(404);
     expect(redeemLinkCode).not.toHaveBeenCalled();
     expect(childLogin).not.toHaveBeenCalled();
   });
@@ -43,7 +63,11 @@ describe("mobile device boundary", () => {
     expect((await mobileDeviceChildren(req())).status).toBe(401);
   });
   it("preserves PIN lockout", async () => {
-    vi.mocked(childLogin).mockResolvedValue({ ok: false, reason: "locked", until: new Date("2026-12-12T12:00:00Z") });
+    vi.mocked(childLogin).mockResolvedValue({
+      ok: false,
+      reason: "locked",
+      until: new Date("2026-12-12T12:00:00Z"),
+    });
     const response = await mobileChildLogin(req({ childId, pin: "1234" }));
     expect(response.status).toBe(429);
     expect((await response.json()).error).toBe("locked");

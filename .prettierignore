@@ -12,3 +12,7 @@ data/simulation/hidden/set-*.json
 !data/simulation/hidden/set-*.seal.json
 data/simulation/hidden/teach-*.json
 !data/simulation/hidden/teach-*.seal.json
+
+# The native app has its own checks (mobile/package.json, .github/workflows/mobile-ci.yml).
+mobile/
+.github/workflows/mobile-*.yml

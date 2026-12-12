@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "src/generated/**",
+    // The native app has its own checks (mobile/package.json, mobile-ci.yml).
+    "mobile/**",
   ]),
 ]);
 

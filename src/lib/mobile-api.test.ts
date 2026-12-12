@@ -8,7 +8,14 @@ import { mobileBearer, mobileJson, mobileLearner } from "./mobile-api";
 
 describe("mobile API boundary", () => {
   it("rejects missing and malformed credentials", () => {
-    for (const value of [null, "", "Bearer short", "Basic " + "a".repeat(40), "Bearer " + "a".repeat(257)]) expect(mobileBearer(value)).toBeUndefined();
+    for (const value of [
+      null,
+      "",
+      "Bearer short",
+      "Basic " + "a".repeat(40),
+      "Bearer " + "a".repeat(257),
+    ])
+      expect(mobileBearer(value)).toBeUndefined();
     expect(mobileBearer("Bearer " + "a".repeat(43))).toBe("a".repeat(43));
   });
   it("never caches responses", () => {
@@ -25,7 +32,11 @@ describe("mobile API boundary", () => {
   it("rejects unknown or expired sessions", async () => {
     vi.mocked(getConfig).mockReturnValue({ isProduction: false } as ReturnType<typeof getConfig>);
     vi.mocked(findLearnerSession).mockResolvedValue(null);
-    const result = await mobileLearner(new Request("https://example.test", { headers: { authorization: "Bearer " + "a".repeat(43) } }));
+    const result = await mobileLearner(
+      new Request("https://example.test", {
+        headers: { authorization: "Bearer " + "a".repeat(43) },
+      }),
+    );
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.response.status).toBe(401);
   });
