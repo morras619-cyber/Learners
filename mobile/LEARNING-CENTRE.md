@@ -1,0 +1,4 @@
+# Learning Centre LC1–LC3
+LC1 initial source review: curriculum/browse.ts uses learnerOptions, subjectsForGrade, topicsForSubject, topicForLearner. Preserve active version, grade, HL/FAL, art forms, visibility and translated names. Website subject page uses classTopicIds, subjectOffers, masteryStars; topic page uses hasPracticeQuestions, topicContent, topicOffers, class pin actions, objectives. Preserve these in subsequent API integration. 
+LC2: temporary vector icons, not final custom artwork. Replace independently of labels.
+LC3: native subject screen with Grade 6 visual fixtures only. Other grades intentionally have no fixtures. Both Learn and Practice Centre route here. Existing sample practice remains explicitly separate. No live data or marking changes. Future API must supply subject IDs/codes/names and eligibility; no client curriculum filtering. Native parent and future web share backend. Device verification pending.
