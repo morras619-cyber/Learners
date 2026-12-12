@@ -13,6 +13,12 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "owner": "morras619s-team",
+    "extra": {
+      "eas": {
+        "projectId": "fb1ccc87-179d-4796-aa85-8ad85c687d3e"
+      }
+    }
   }
 }
