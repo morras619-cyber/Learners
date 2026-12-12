@@ -175,8 +175,9 @@ PREFLIGHT_EXPECT_HOST=<host> PREFLIGHT_DATABASE_URL=<read-only login address> \
 ```
 
 From GitHub (no laptop needed): the job `.github/workflows/question-preflight.yml` runs on every
-push to `integration` that touches questions or the import code. It is silent (skipped) until
-the founder adds the two secrets below. Its log is public (the repository is public): GitHub
+push to `integration` except documentation-only ones (the content version covers every code
+file the import loads, so a narrower list missed version changes). It is silent (skipped) until
+the founder adds the two secrets below (done 12 December 2026). Its log is public (the repository is public): GitHub
 hides the secret values, so the host appears as `***`. It runs with `--coarse`, so it shows
 question ids and only whether a question has answers ("has answers: yes/no"), never how many.
 The secret is given only to the one step that reads the database; the actions it uses are

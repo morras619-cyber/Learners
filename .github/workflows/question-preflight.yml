@@ -10,13 +10,13 @@ name: Question preflight
 on:
   push:
     branches: [integration]
-    paths:
-      - "data/questions/**"
-      - "src/questions/**"
-      - "src/db/**"
-      - "scripts/db/**"
-      - "prisma/**"
-      - ".github/workflows/question-preflight.yml"
+    # Every push except documentation-only ones: the content version covers every code file the
+    # import loads (scripts/db/content-fingerprint.ts), so a narrower list missed version changes
+    # (for example commit d2a05d4, which changed the shared practice code).
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "mobile/**"
   # Usable from the Actions tab once this file is also on the default branch (main).
   workflow_dispatch:
 
