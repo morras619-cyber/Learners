@@ -3,9 +3,9 @@ import {ImageBackground,View,Text,StyleSheet,useWindowDimensions} from 'react-na
 import Mascot from './Mascot';
 export default function AdventureHeader({title,subtitle,buddy}){
  const {width,fontScale}=useWindowDimensions();
- const stacked=width<340||fontScale>1.3;
+ const {stacked,mascotHeight}=require('./responsive.cjs').layout(width,fontScale);
  return <View style={[s.row,stacked&&{flexDirection:'column'}]}>
- <View style={[s.buddyStage,stacked&&{width:110,height:120}]}>
+ <View style={[s.buddyStage,{height:mascotHeight},stacked&&{width:110,height:120,alignSelf:'center'}]}>
  <Mascot source={buddy} style={s.buddy}/>
  <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.fence}>
  <ImageBackground source={require('./assets/adventure/wood.webp')} imageStyle={{borderRadius:4}} style={s.rail}/>
