@@ -44,6 +44,8 @@ test("unsupported pictures cannot silently become text-only questions", () => {
   assert.equal(supported(q), true);
   assert.equal(supported({ ...q, tap: { ...q.tap, showWords: false } }), false);
   assert.equal(supported({ ...q, tap: { ...q.tap, picture: "cat" } }), false);
+  assert.equal(supported({ ...q, tap: { ...q.tap, picture: { emoji: "🐈", word: "cat" } } }), true);
+  assert.equal(supported({ ...q, tap: { ...q.tap, showWords: false, options: [{ key: "a", emoji: "🐈" }] } }), true);
   assert.equal(supported({ type: "numeric", visual: { kind: "unknown" } }), false);
   assert.equal(supported({ type: "numeric", visual: {}, visualText: "Three groups" }), true);
 });
