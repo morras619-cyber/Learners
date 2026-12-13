@@ -187,11 +187,100 @@ function Picture({ v, lang }) {
         </View>
       );
     }
+    case "clock": {
+      if (!integer(v.hour, 23) || !integer(v.minute, 59)) return null;
+      const point = (turns, radius) => ({
+        left: 100 + radius * Math.sin(2 * Math.PI * turns),
+        top: 100 - radius * Math.cos(2 * Math.PI * turns),
+      });
+      const hand = (turns, length, width, colour) => (
+        <View style={{ position: "absolute", left: 100 - width / 2, top: 100 - length, width, height: length, borderRadius: width / 2, backgroundColor: colour, transformOrigin: "center bottom", transform: [{ rotate: turns * 360 + "deg" }] }} />
+      );
+      return (
+        <View style={s.clock}>
+          {range(60).map((i) => (
+            <View key={i} style={{ position: "absolute", ...point(i / 60, 87), width: i % 5 === 0 ? 4 : 2, height: i % 5 === 0 ? 4 : 2, backgroundColor: "#193C38", borderRadius: 2 }} />
+          ))}
+          {range(12).map((i) => (
+            <Text key={i} style={[s.label, { position: "absolute", ...point((i + 1) / 12, 68), width: 28, marginLeft: -14, marginTop: -10 }]}>{i + 1}</Text>
+          ))}
+          {hand(((v.hour % 12) + v.minute / 60) / 12, 46, 7, "#193C38")}
+          {hand(v.minute / 60, 70, 4, "#E98270")}
+          <View style={{ position: "absolute", left: 96, top: 96, width: 8, height: 8, borderRadius: 4, backgroundColor: "#193C38" }} />
+        </View>
+      );
+    }
+    case "pictograph":
+      if (!things[v.thing] || !Number.isFinite(v.per) || v.per <= 0 || !Array.isArray(v.rows) || !v.rows.every((r) => integer(r.count / v.per, 30))) return null;
+      return (
+        <>
+          <Text style={s.label}>{things[v.thing]} = {v.per}</Text>
+          {v.rows.map((r, i) => (
+            <View key={i} style={s.graphRow}>
+              <Text style={[s.label, { width: 75 }]}>{r.label}</Text>
+              <View style={{ flex: 1, flexDirection: "row", flexWrap: "wrap" }}>
+                {range(r.count / v.per).map((k) => <Text key={k} style={s.thing}>{things[v.thing]}</Text>)}
+              </View>
+            </View>
+          ))}
+        </>
+      );
+    case "tally":
+      if (!Array.isArray(v.rows) || !v.rows.every((r) => integer(r.count, 50))) return null;
+      return v.rows.map((r, i) => (
+        <View key={i} style={s.graphRow}>
+          <Text style={[s.label, { width: 75 }]}>{r.label}</Text>
+          <View style={{ flex: 1, flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+            {range(Math.ceil(r.count / 5)).map((g) => {
+              const count = Math.min(5, r.count - 5 * g);
+              return (
+                <View key={g} style={{ width: 30, height: 28, justifyContent: "space-evenly", flexDirection: "row" }}>
+                  {range(Math.min(count, 4)).map((k) => <View key={k} style={{ width: 2, height: 25, backgroundColor: "#193C38" }} />)}
+                  {count === 5 && <View style={{ position: "absolute", top: 12, left: -1, width: 32, height: 2, backgroundColor: "#193C38", transform: [{ rotate: "-28deg" }] }} />}
+                </View>
+              );
+            })}
+          </View>
+        </View>
+      ));
+    case "barGraph": {
+      if (!Array.isArray(v.bars) || !v.bars.length || v.bars.length > 8 || !Number.isFinite(v.step) || v.step <= 0 || !v.bars.every((b) => Number.isFinite(b.value) && b.value >= 0 && (b.value2 === undefined || (Number.isFinite(b.value2) && b.value2 >= 0)))) return null;
+      const steps = Math.max(1, Math.ceil(Math.max(...v.bars.map((b) => Math.max(b.value, b.value2 ?? 0))) / v.step));
+      if (steps > 100) return null;
+      const top = steps * v.step;
+      const tickEvery = Math.ceil(steps / 10);
+      const ticks = range(steps + 1).filter((i) => i % tickEvery === 0 || i === steps);
+      const height = 150;
+      return (
+        <>
+          <View style={{ flexDirection: "row", paddingTop: 10 }}>
+            <View style={{ width: 38, height }}>
+              {ticks.map((i) => <Text key={i} style={{ position: "absolute", right: 4, bottom: i / steps * height - 7, fontSize: 10, color: "#193C38" }}>{i * v.step}</Text>)}
+            </View>
+            <View style={{ flex: 1, height, borderLeftWidth: 1, borderBottomWidth: 1, borderColor: "#193C38" }}>
+              {ticks.map((i) => <View key={i} style={{ position: "absolute", left: 0, right: 0, bottom: i / steps * height, height: 1, backgroundColor: "#CBD5D1" }} />)}
+              <View style={{ flex: 1, flexDirection: "row" }}>
+                {v.bars.map((b, i) => (
+                  <View key={i} style={{ flex: 1, flexDirection: "row", justifyContent: "center", alignItems: "flex-end", gap: 2 }}>
+                    <View style={{ width: b.value2 === undefined ? "60%" : "35%", height: b.value / top * height, backgroundColor: colours[0] }} />
+                    {b.value2 !== undefined && <View style={{ width: "35%", height: b.value2 / top * height, backgroundColor: colours[1] }} />}
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+          <View style={{ flexDirection: "row", paddingLeft: 38 }}>
+            {v.bars.map((b, i) => <Text key={i} style={{ flex: 1, fontSize: 11, textAlign: "center", color: "#193C38" }}>{b.label}</Text>)}
+          </View>
+          {v.legend && <View style={s.wrap}>{v.legend.map((label, i) => <View key={i} style={s.row}><View style={{ width: 12, height: 12, backgroundColor: colours[i] }} /><Text style={s.label}>{label}</Text></View>)}</View>}
+        </>
+      );
+    }
     default:
       return null;
   }
 }
-export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine"];
+export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph"];
 export default function PracticeVisual({ visual, description, lang }) {
   const picture = visual && Picture({ v: visual, lang });
   if (!picture) return description ? <Text style={s.label}>{description}</Text> : null;
@@ -202,6 +291,8 @@ export default function PracticeVisual({ visual, description, lang }) {
   );
 }
 const s = StyleSheet.create({
+  clock: { width: 204, height: 204, borderRadius: 102, borderWidth: 2, borderColor: "#193C38", backgroundColor: "white", alignSelf: "center" },
+  graphRow: { flexDirection: "row", alignItems: "center", gap: 8, borderBottomWidth: 1, borderColor: "#DCECE5", paddingVertical: 6 },
   cell: { flex: 1, borderWidth: 0.5, borderColor: "#193C38", paddingVertical: 6, justifyContent: "center" },
   canvas: { padding: 12, borderRadius: 16, backgroundColor: "#FFF7E6", gap: 10 },
   group: { gap: 4 },
