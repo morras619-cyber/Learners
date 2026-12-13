@@ -21,7 +21,23 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
-export default function AdventureHome({ lang, grade, name, profileId, buddy, centres, open }) {
+export default function AdventureHome({
+  lang,
+  grade,
+  name,
+  profileId,
+  buddy,
+  centres,
+  open,
+  live = false,
+}) {
+  return live ? (
+    <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }} />
+  ) : (
+    <SampleAdventureHome {...{ lang, grade, name, profileId, buddy, centres, open }} />
+  );
+}
+function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, open }) {
   const [date, SD] = useState(() => dayKey()),
     [active, A] = useState(null),
     [answer, B] = useState(null),
@@ -81,40 +97,7 @@ export default function AdventureHome({ lang, grade, name, profileId, buddy, cen
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
   return (
-    <View style={[s.landscape, { width: "100%", maxWidth: 1100, alignSelf: "center" }]}>
-      <View
-        style={[
-          s.greeting,
-          responsive.stacked && {
-            height: undefined,
-            flexDirection: "column",
-            alignItems: "center",
-          },
-          responsive.wide && !responsive.stacked && { height: 180 },
-        ]}
-      >
-        <Mascot
-          source={buddy}
-          style={[
-            s.buddy,
-            responsive.stacked && { width: 120, height: 130, marginBottom: 0 },
-            responsive.wide && !responsive.stacked && { height: 210 },
-          ]}
-        />
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          imageStyle={{ borderRadius: 12 }}
-          style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}
-        >
-          <Text style={s.greetingText}>
-            {t("Hi, ", "Hallo, ")}
-            {name}!
-          </Text>
-          <Text style={s.grade}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-        </ImageBackground>
-      </View>
+    <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }}>
       <View style={s.mission}>
         <View style={s.ribbon}>
           <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
@@ -199,6 +182,61 @@ export default function AdventureHome({ lang, grade, name, profileId, buddy, cen
           )}
           <Pressable onPress={() => A(null)} style={s.start}>
             <Text style={s.startText}>{t("Close challenge", "Sluit uitdaging")}</Text>
+          </Pressable>
+        </View>
+      )}
+    </AdventureDashboard>
+  );
+}
+function AdventureDashboard({ lang, grade, name, buddy, centres, open, children }) {
+  const { width, fontScale } = useWindowDimensions();
+  const t = (a, b) => (lang ? b : a);
+  const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
+  return (
+    <View style={[s.landscape, { width: "100%", maxWidth: 1100, alignSelf: "center" }]}>
+      <View
+        style={[
+          s.greeting,
+          responsive.stacked && {
+            height: undefined,
+            flexDirection: "column",
+            alignItems: "center",
+          },
+          responsive.wide && !responsive.stacked && { height: 180 },
+        ]}
+      >
+        <Mascot
+          source={buddy}
+          style={[
+            s.buddy,
+            responsive.stacked && { width: 120, height: 130, marginBottom: 0 },
+            responsive.wide && !responsive.stacked && { height: 210 },
+          ]}
+        />
+        <ImageBackground
+          source={require("./assets/adventure/wood.webp")}
+          imageStyle={{ borderRadius: 12 }}
+          style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}
+        >
+          <Text style={s.greetingText}>
+            {t("Hi, ", "Hallo, ")}
+            {name}!
+          </Text>
+          <Text style={s.grade}>
+            {t("Grade", "Graad")} {grade}
+          </Text>
+        </ImageBackground>
+      </View>
+      {children || (
+        <View style={s.mission}>
+          <View style={s.ribbon}>
+            <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
+          </View>
+          <Text style={s.missionBody}>
+            {t("Daily missions are not connected yet.", "Daaglikse missies is nog nie gekoppel nie.")}
+          </Text>
+          <Pressable accessibilityRole="button" onPress={() => open("practice")} style={s.start}>
+            <Text style={s.startText}>{t("Explore your subjects", "Verken jou vakke")}</Text>
           </Pressable>
         </View>
       )}
