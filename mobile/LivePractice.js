@@ -4,16 +4,18 @@ import Mascot from "./Mascot";
 import * as SecureStore from "expo-secure-store";
 const { answerFor, supported } = require("./livePractice.cjs");
 
-function Button({ label, onPress, disabled, selected = false }) {
+function Button({ label, onPress, disabled, selected = false, emoji, hideWord = false }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled, selected }}
       disabled={disabled}
       onPress={onPress}
       style={[s.button, selected && s.selected, disabled && s.disabled]}
     >
-      <Text style={s.label}>{label}</Text>
+      {emoji && <Text style={s.picture}>{emoji}</Text>}
+      {!hideWord && <Text style={s.label}>{label}</Text>}
     </Pressable>
   );
 }
@@ -65,6 +67,11 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
         </View>
       )}
       <Text style={s.heading}>{question.prompt}</Text>
+      {tap?.picture && (
+        <Text accessible accessibilityLabel={tap.picture.word} style={s.picture}>
+          {tap.picture.emoji}
+        </Text>
+      )}
       {!!question.visualText && <Text style={s.body}>{question.visualText}</Text>}
       {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
       {question.type === "numeric" || format === "spell" ? (
@@ -102,6 +109,8 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
             <Button
               key={option.key}
               label={option.text}
+              emoji={option.emoji}
+              hideWord={tap?.showWords === false}
               selected={keys.includes(option.key)}
               disabled={busy || (help?.step === "again" && help.ruledOut?.includes(option.key))}
               onPress={() => select(option.key)}
@@ -276,5 +285,6 @@ const s = StyleSheet.create({
   disabled: { opacity: 0.5 },
   input: { borderColor: "#105B56", borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 22, color: "#193C38" },
   notice: { backgroundColor: "#FFF0CC", padding: 10, borderRadius: 12, color: "#526D67" },
+  picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
 });
