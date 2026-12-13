@@ -63,7 +63,7 @@ function Picture({ v, lang }) {
       if (!Array.isArray(v.things) || !v.things.every((x) => things[x])) return null;
       return (
         <View style={s.wrap}>
-          {v.things.map((x, i) => <Text key={i} style={[s.thing, i === v.marked && s.marked]}>{things[x]}</Text>)}
+          {v.things.map((x, i) => <Text key={i} style={[s.thing, i + 1 === v.marked && s.marked]}>{things[x]}</Text>)}
         </View>
       );
     case "barModel":
@@ -97,11 +97,101 @@ function Picture({ v, lang }) {
           <View style={s.rule} />
         </View>
       );
+    case "grid": {
+      if (!integer(v.width, 20) || !integer(v.height, 20) || !v.width || !v.height || !Array.isArray(v.cells)) return null;
+      const marked = new Set(v.cells.map(([x, y]) => x + ":" + y));
+      return (
+        <View style={{ width: "100%", maxWidth: 260, alignSelf: "center" }}>
+          {range(v.height).map((y) => (
+            <View key={y} style={{ flexDirection: "row" }}>
+              {range(v.width).map((x) => (
+                <View key={x} style={{ flex: 1, aspectRatio: 1, borderWidth: 0.5, borderColor: "#193C38", backgroundColor: marked.has(x + ":" + y) ? "#8B80E8" : "white" }} />
+              ))}
+            </View>
+          ))}
+        </View>
+      );
+    }
+    case "bars": {
+      if (!Array.isArray(v.bars) || !v.bars.length || !v.bars.every((b) => Number.isFinite(b.length) && b.length > 0)) return null;
+      const max = Math.max(...v.bars.map((b) => b.length));
+      return v.bars.map((b, i) => (
+        <View key={i} style={s.row}>
+          <View style={{ flex: 1 }}>
+            <View style={{ width: (b.length / max * 100) + "%", height: 24, backgroundColor: colours[0], borderRadius: 4 }} />
+          </View>
+          <Text style={s.label}>{b.label}</Text>
+        </View>
+      ));
+    }
+    case "flow":
+      if (!Array.isArray(v.ops)) return null;
+      return (
+        <View style={s.wrap}>
+          <View style={s.known}><Text style={s.label}>{v.input ?? "?"}</Text></View>
+          {v.ops.map((op, i) => (
+            <View key={i} style={s.row}>
+              <Text style={s.label}>→</Text>
+              <View style={s.known}><Text style={s.label}>{op}</Text></View>
+            </View>
+          ))}
+          <Text style={s.label}>→</Text>
+          <View style={v.output === null ? s.missing : s.known}><Text style={s.label}>{v.output ?? "?"}</Text></View>
+        </View>
+      );
+    case "table":
+      if (!Array.isArray(v.columns) || !v.columns.length) return null;
+      return [v.top, v.bottom].map((label, r) => (
+        <View key={r} style={{ flexDirection: "row" }}>
+          <View style={[s.cell, { flex: 2, backgroundColor: "#DCECE5" }]}><Text style={s.label}>{label}</Text></View>
+          {v.columns.map((column, i) => (
+            <View key={i} style={[s.cell, column[r] === null && { backgroundColor: "#FFF0CC" }]}><Text style={s.label}>{column[r] ?? "?"}</Text></View>
+          ))}
+        </View>
+      ));
+    case "placeValue": {
+      if (!Array.isArray(v.numbers) || !v.numbers.length || !v.numbers.every((n) => Number.isSafeInteger(n) && n >= 0)) return null;
+      const places = Math.max(...v.numbers.map((n) => String(n).length));
+      const headers = lang ? ["E", "T", "H", "D", "TD", "HD", "M", "TM", "HM"] : ["U", "T", "H", "Th", "TTh", "HTh", "M", "TM", "HM"];
+      if (places > headers.length) return null;
+      return (
+        <View>
+          {[range(places).map((i) => headers[places - 1 - i]), ...v.numbers.map((n) => String(n).padStart(places, " ").split(""))].map((row, r) => (
+            <View key={r} style={{ flexDirection: "row" }}>
+              {row.map((digit, i) => (
+                <View key={i} style={[s.cell, places - 1 - i === v.highlightPlace && { backgroundColor: "#FFDC9C" }]}>
+                  <Text style={s.label}>{digit}</Text>
+                </View>
+              ))}
+            </View>
+          ))}
+        </View>
+      );
+    }
+    case "roundLine": {
+      if (![v.below, v.above, v.value].every(Number.isFinite) || v.above <= v.below || v.value < v.below || v.value > v.above) return null;
+      const position = (v.value - v.below) / (v.above - v.below) * 100;
+      return (
+        <View style={{ paddingHorizontal: 20, gap: 4 }}>
+          <View style={{ height: 38 }}>
+            <View style={{ position: "absolute", left: position + "%", width: 80, marginLeft: -40 }}>
+              <Text style={s.label}>{v.value}</Text><Text style={s.label}>▼</Text>
+            </View>
+          </View>
+          <View style={{ height: 4, backgroundColor: "#193C38" }}>
+            <View style={{ position: "absolute", left: "50%", height: 12, width: 2, top: -4, backgroundColor: "#193C38" }} />
+          </View>
+          <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+            <Text style={s.label}>{v.below}</Text><Text style={s.label}>{v.above}</Text>
+          </View>
+        </View>
+      );
+    }
     default:
       return null;
   }
 }
-export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns"];
+export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine"];
 export default function PracticeVisual({ visual, description, lang }) {
   const picture = visual && Picture({ v: visual, lang });
   if (!picture) return description ? <Text style={s.label}>{description}</Text> : null;
@@ -112,6 +202,7 @@ export default function PracticeVisual({ visual, description, lang }) {
   );
 }
 const s = StyleSheet.create({
+  cell: { flex: 1, borderWidth: 0.5, borderColor: "#193C38", paddingVertical: 6, justifyContent: "center" },
   canvas: { padding: 12, borderRadius: 16, backgroundColor: "#FFF7E6", gap: 10 },
   group: { gap: 4 },
   strip: { flexDirection: "row", height: 42, borderRadius: 8, borderWidth: 2, borderColor: "#193C38", overflow: "hidden" },
