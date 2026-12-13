@@ -426,6 +426,59 @@ Recommendation: option 1 after a timing test; option 2 only if 1 is too slow.
   it went on to the migration step (which then failed, as expected, on the made-up host). The
   file was restored to approve nothing.
 
+## 11. The preview test family (founder, 12 December 2026)
+
+One made-up parent and one made-up Grade 6 child on the shared preview database, so the founder
+can use Learners as a customer would, with the real curriculum. Code: `src/db/test-family.ts`
+(logic) and `scripts/db/test-family.ts` (build step), tests in `src/db/test-family.db.test.ts`.
+
+- **Same code as a real family.** The parent is created through the real sign-up endpoint
+  (Terms and Privacy Notice consent recorded, password hashed by the auth library), the email is
+  confirmed through the real confirmation link (kept in memory: previews have no email service),
+  and the child is added with `createChild` (child-data consent, PIN hash, audit log).
+- **Behind every database safeguard.** It runs in the build only after the approval gate has
+  passed, on a branch that may change the database, and only in preview mode.
+- **Production refuses**, twice: the step stops if the build is a production build, and
+  `MAIL_TRANSPORT=memory` (which it needs) is itself refused in production.
+- **Repeat builds change nothing.** If the parent exists, nothing about them changes (password,
+  consent, PIN, learning progress); a child is added only if the parent has none.
+- **No consent in someone else's name.** If a parent with that email already exists and has no
+  child, a child is added only after a real sign-in with the configured password succeeds.
+- **Marked as made by the build.** Besides the normal sign-up, consent and child entries, the
+  audit log gets one `test_family.created` entry with actor `system`.
+- **Made-up only.** The email must use example.com, example.org, example.net or a `.test`
+  domain. The log says only what happened ("parent and child created", "already present:
+  nothing changed"), never the email, password or PIN.
+
+**Founder steps (Vercel, iPhone Safari):**
+
+1. Vercel -> project `learners` -> **Settings** -> **Environment Variables** -> **Add New**.
+2. Add each of these with **Environments: Preview only** (untick Production and Development),
+   marked **Sensitive**:
+   - `TEST_FAMILY_PARENT_EMAIL`: a made-up address such as `parent@learners-test.example.com`
+   - `TEST_FAMILY_PARENT_PASSWORD`: at least 10 characters, from the Passwords app
+   - `TEST_FAMILY_CHILD_PIN`: 4 digits
+   - `TEST_FAMILY_CHILD_NICKNAME` (optional): letters only; default "Tester"
+3. The next integration build creates the family; its log shows `Test family: parent and child
+created.`
+4. **Then delete all four variables** in Vercel. Later builds print `Test family: no settings,
+step skipped.` The family and its progress stay; nothing removes them.
+
+If the build stops with `Test family settings are incomplete or invalid: <names>`, only the named
+settings need fixing (values are never shown). Nothing was changed.
+
+If the build stops with "exists but never confirmed it" (a run was interrupted between sign-up and
+confirmation, or two builds ran at once), **delete the four variables to unblock builds**. The
+unconfirmed test parent can stay or be removed by hand; then choose a new made-up email and add
+the variables again.
+
+Accepted exception (reviewed 12 December 2026): these build-only `TEST_FAMILY_*` values are read
+by the build step itself, not through `getConfig()`, like the database addresses the build already
+reads. The app never sees them.
+
+Open question (before any real family data): delete the test family with the parent's own
+delete-account flow, or start the live database fresh. Listed in `docs/open-questions.md`.
+
 ## Approval list
 
 1. Done (approved 12 December 2026): commit and push the safeguards, the approval gate, the

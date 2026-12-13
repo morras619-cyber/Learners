@@ -78,7 +78,7 @@ test("a Grade 1 English FAL child practises, and the parent is asked to read alo
   await expect(page).toHaveTitle(/\S/);
   await accessible(page, "English FAL question");
   const format = (await card.getAttribute("data-format"))!;
-  expect(["choose_one", "build_word", "word_bank"]).toContain(format);
+  expect(["choose_one", "build_word", "word_bank", "true_false"]).toContain(format);
   if (format === "build_word") {
     await page.getByTestId("tiles").getByRole("button").first().click();
     await page.getByRole("button", { name: "Check answer" }).click();

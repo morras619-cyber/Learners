@@ -162,9 +162,18 @@ export function makePlan(input: PlanInput): PlanDay[] {
 export function shareTopics(topics: PlanTopic[], days: number): PlanTopic[][] {
   if (days <= 0 || topics.length === 0) return [];
   if (days < topics.length) {
+    // Every day gets a session: two topics on the first days, one on the rest (at most two a
+    // session; with twice as many topics as days the rest is left for the review). Before
+    // 12 December 2026 the last days could be left empty, which broke the parent's page.
+    const doubles = Math.min(days, topics.length - days);
     const out: PlanTopic[][] = [];
-    for (let i = 0; i < days; i++) out.push(topics.slice(i * 2, i * 2 + 2).filter(Boolean));
-    return out.filter((s) => s.length > 0);
+    let next = 0;
+    for (let i = 0; i < days; i++) {
+      const size = i < doubles ? 2 : 1;
+      out.push(topics.slice(next, next + size));
+      next += size;
+    }
+    return out;
   }
   // At least one session each; the rest go where the share is furthest ahead of the count.
   const total = topics.reduce((s, t) => s + shares(t), 0);

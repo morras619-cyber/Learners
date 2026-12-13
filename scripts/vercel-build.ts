@@ -75,6 +75,14 @@ async function main() {
     console.log(`Database changes approved: ${gate.reason}.`);
     run("prisma migrate deploy");
     run("tsx scripts/db/seed.ts");
+    // Preview-only made-up test family, when the founder has set its settings (section 11 of
+    // docs/deployment-safety.md). It refuses production and never changes an existing family.
+    // No email service on previews: the confirmation link stays in memory.
+    if (mode === "preview")
+      execSync("tsx scripts/db/test-family.ts", {
+        stdio: "inherit",
+        env: { ...process.env, MAIL_TRANSPORT: "memory" },
+      });
   }
   run("next build");
 }
