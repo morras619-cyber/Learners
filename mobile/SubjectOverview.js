@@ -85,8 +85,9 @@ export default function SubjectOverview({
         </View>
         <View style={[s.heroCopy, stacked && s.copyStacked]}>
           <ImageBackground
-            source={require("./assets/adventure/wood.webp")}
-            imageStyle={s.wood}
+            source={require("./assets/subject-sign.webp")}
+            resizeMode="stretch"
+            imageStyle={s.signImage}
             style={s.frame}
           >
             <View style={s.sign}>
@@ -209,21 +210,22 @@ const s = StyleSheet.create({
   mascot: { width: "100%", height: "100%" },
   heroCopy: { flex: 1, minWidth: 0, alignItems: "stretch" },
   copyStacked: { flex: 0 },
-  frame: { padding: 5, borderRadius: 21, borderWidth: 1, borderColor: "#E9BD7F" },
-  wood: { borderRadius: 20 },
+  frame: { minHeight: 106, paddingTop: 36, paddingBottom: 13, paddingHorizontal: 16 },
+  signImage: { opacity: 1 },
   sign: {
-    backgroundColor: "#105B56",
-    borderRadius: 16,
-    minHeight: 68,
-    paddingHorizontal: 9,
-    paddingVertical: 12,
+    minHeight: 57,
+    paddingHorizontal: 3,
+    paddingVertical: 8,
     justifyContent: "center",
   },
   title: {
     color: "#FFF7E6",
     fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 23,
+    fontSize: 21,
     textAlign: "center",
+    textShadowColor: "#083A37",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   grade: {
     alignSelf: "center",
