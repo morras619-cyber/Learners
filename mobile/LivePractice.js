@@ -6,7 +6,7 @@ import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 const { answerFor, supported } = require("./livePractice.cjs");
 
-function Button({ label, onPress, disabled, selected = false, emoji, hideWord = false, variant = "option" }) {
+function Button({ label, onPress, disabled, selected = false, emoji, hideWord = false, variant = "option", horizontal = false }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -14,7 +14,7 @@ function Button({ label, onPress, disabled, selected = false, emoji, hideWord = 
       accessibilityState={{ disabled: !!disabled, selected }}
       disabled={disabled}
       onPress={onPress}
-      style={[s.button, variant === "primary" && s.primary, variant === "link" && s.link, selected && s.selected, disabled && s.disabled]}
+      style={[s.button, horizontal && s.horizontalButton, variant === "primary" && s.primary, variant === "link" && s.link, selected && s.selected, disabled && s.disabled]}
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
       {!hideWord && <Text style={[s.label, variant === "primary" && s.primaryLabel]}>{label}</Text>}
@@ -22,12 +22,12 @@ function Button({ label, onPress, disabled, selected = false, emoji, hideWord = 
   );
 }
 function Explanation({ value }) {
+  const lines = [...new Set([value?.workedStep, ...(value?.tutor || []).map((step) => step.say)].filter(Boolean).map((line) => line.trim()))];
   return value ? (
     <View style={s.card}>
       {!!value.correctAnswer && <Text style={s.label}>{value.correctAnswer}</Text>}
-      {!!value.workedStep && <Text style={s.body}>{value.workedStep}</Text>}
-      {value.tutor?.map((step, i) => (
-        <Text key={i} style={s.body}>{step.say}</Text>
+      {lines.map((line, i) => (
+        <Text key={i} style={s.body}>{line}</Text>
       ))}
     </View>
   ) : null;
@@ -85,11 +85,13 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
       ) : format === "match" ? (
         options.map((option) => (
           <View key={option.key} style={s.card}>
-            <Text style={s.label}>{option.text}</Text>
+            {option.emoji && <Text style={s.picture}>{option.emoji}</Text>}
+            {tap.showWords !== false && <Text style={s.label}>{option.text}</Text>}
             {(tap.targets || []).map((target) => (
               <Button
                 key={target.key}
                 label={target.text}
+                emoji={target.emoji}
                 selected={pairs[option.key] === target.key}
                 disabled={busy || Object.entries(pairs).some(([k, v]) => k !== option.key && v === target.key)}
                 onPress={() => setPairs((old) => ({ ...old, [option.key]: target.key }))}
@@ -99,16 +101,17 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
         ))
       ) : (
         <>
-          {multi && <Text style={s.body}>{keys.map((k) => options.find((o) => o.key === k)?.text).join(" · ")}</Text>}
+          {multi && <Text style={s.body}>{keys.map((k) => { const option = options.find((o) => o.key === k); return tap?.showWords === false ? option?.emoji : option?.text; }).join(" · ")}</Text>}
           <View style={options.every(o => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
           {options.map((option) => (
             <Button
               key={option.key}
               label={option.text}
               emoji={option.emoji}
+              horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
               hideWord={tap?.showWords === false}
               selected={keys.includes(option.key)}
-              disabled={busy || (help?.step === "again" && help.ruledOut?.includes(option.key))}
+              disabled={busy || (help?.step === "again" && (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))}
               onPress={() => select(option.key)}
             />
           ))}
@@ -265,7 +268,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          {!example && view.help?.step === "twin" && !feedback?.explained && <Explanation value={view.help.first} />}
+          {!example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && <View style={s.teaching}>
             <Mascot source={buddy} style={s.mascot} />
             <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
@@ -305,7 +308,8 @@ const s = StyleSheet.create({
   heading: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 23, textAlign: "center" },
   label: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 17, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 17, lineHeight: 24 },
-  button: { backgroundColor: "white", borderWidth: 1, borderColor: "#DADFD7", borderRadius: 14, minHeight: 48, padding: 12, justifyContent: "center", flexGrow: 1 },
+  button: { backgroundColor: "white", borderWidth: 1, borderColor: "#DADFD7", borderRadius: 14, minHeight: 48, padding: 12, justifyContent: "center", flexGrow: 0, flexShrink: 0 },
+  horizontalButton: { flex: 1 },
   primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
   primaryLabel: { color: "white" },
   link: { backgroundColor: "transparent", borderWidth: 0 },
