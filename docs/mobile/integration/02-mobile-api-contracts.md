@@ -9,6 +9,9 @@ Source files:
 - `src/lib/mobile-device-api.ts`: phone link, children list, child login and logout;
 - `src/lib/mobile-curriculum.ts`: subjects, subject page, topic page;
 - `src/lib/mobile-practice.ts`: practice rounds, challenges, answers, help, examples;
+- `src/lib/mobile-tests.ts`: practice tests and written answers;
+- `src/lib/mobile-checkups.ts`, `src/lib/mobile-journeys.ts`: check-ups, next steps, lessons, teaching journeys;
+- `src/lib/mobile-parent-insights.ts`: parent learning insights (no route yet);
 - `src/app/api/mobile/v1/**/route.ts`: thin route files that call the above.
 
 ### Conventions as built
@@ -312,6 +315,133 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 **Authorisation (all practice and test routes).** `Authorization: Bearer <child session token>` from `POST session`. Every query is limited to the signed-in child: another child's session, test or event, even a brother's or sister's in the same family, is answered with 404 as if it did not exist (tested for a sibling and for another family on every test route, including replaying the owner's exact answer). No token, or an expired one: 401 `unauthorized`. These routes return 404 in production until the phone app is approved for production use.
 
+### Check-ups, next steps and lessons (built 13 December 2026, Priority 2; session token)
+
+Source: `src/lib/mobile-checkups.ts`; tests: `src/lib/mobile-p2.db.test.ts` (real phone sessions through the real route files, made-up families only). Each route calls the website's own diagnosis engine (`src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, as `src/app/kids/checkup/actions.ts` and the child's topic, check-up and lesson pages use it): the same question choice, follow-up questions, marking, mix-up detection, help ladder, evidence rules, step order, stickers and XP. The phone marks nothing and decides nothing. Today only Grade 6 Common Fractions has a check-up; every other topic answers 404 `not_available` (the topic page simply shows no check-up). The content is a draft: `showsDraft` is `true`, so show the prototype banner, and with drafts switched off (the production rule) none of it is offered (tested).
+
+| Method and path | Body | Success | Errors |
+|---|---|---|---|
+| GET `topics/{topicId}/steps` | | 200 the topic's check-up button, journey cards and next steps (below) | 404 `not_available` (no check-up for this child, or drafts off) |
+| POST `checkups` | `{topicId}` | 201 `{version, sessionId, resumed: false}`; 200 `resumed: true` for today's unfinished check-up (a repeated start never makes a second one) | 409 `done_today` (one check-up a day per topic), `not_unlocked`; 404 `not_available` |
+| POST `topics/{topicId}/steps` | `{skillId, kind}`, `kind` = `lesson`\|`guided`\|`independent`\|`retest` | lesson: 200 `{version, kind: "lesson", skillId, explanation}` (then GET the lesson); practice: 201 `{version, kind: "session", sessionId}` (an unfinished one is carried on) | 409 `not_next` (only the step the plan offers as `next` can start), 409 `in_journey` (this skill is taught by a teaching journey: use its card); 404 `not_available` |
+| GET `checkups/{sessionId}` | | 200 the session view (below) | 404 `not_found` |
+| POST `checkups/{sessionId}/answer` | `{index, answer, notSure?, hintShown?}` | 200 the answer result (below) | 409 `already_answered` (a different answer to an answered question, or a later question), 409 `help_open`; 422 `not_a_number`, `not_a_fraction`, `bad_choice` (not counted); 404 |
+| POST `checkups/{sessionId}/help` | `{index, step: "again"\|"twin", answer?, gaveUp?}` | 200 `{version, outcome, explained, help, finished, sticker}` | 409 `already_answered` (this help step is no longer open: GET the view again); 422; 404 |
+| GET `lessons/{skillId}?way=1\|2` | | 200 the lesson (below); `way=2` is "Learn it another way" | 409 `in_journey` (a teaching journey teaches this skill: its lessons come only through the journey, when the engine asks); 404 |
+| POST `lessons/{skillId}/complete` | `{explanation: 1\|2}` | 200 `{version, done: true, replayed}` (`replayed: true`: the same lesson "finished" sent again within 2 minutes; nothing recorded twice. The lesson compared is the one really shown, so `2` for a skill with only one explanation counts as explanation 1) | 409 `in_journey`; 404 |
+
+The same session view and answer routes serve the check-up and the three practice steps (`kind` in the view: `checkup`, `guided` = "practise with hints", `independent` = "practise on my own", `retest` = "show what you learnt").
+
+**Topic steps** (real reply after two days of check-ups, child in English; the skill names come in the child's language):
+
+```json
+{ "version": 1, "topicId": "f7057455-…", "showsDraft": true,
+  "checkup": { "doneToday": true, "unfinished": false, "firstTime": false },
+  "journeys": [],
+  "steps": [ { "skillId": "c23676ca-…", "name": "Which fraction is bigger?", "why": null, "whyText": null,
+      "explanation": 1,
+      "steps": [ { "kind": "lesson", "status": "next" }, { "kind": "guided", "status": "later" },
+                 { "kind": "independent", "status": "later" }, { "kind": "retest", "status": "later" } ] } ] }
+```
+
+- `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction.
+- `steps`: what the website's topic panel lists under "Next steps". `status` is `done`, `next` (the only one with a button), `later` or `tomorrow` ("show what you learnt" never on the day of practising). `why` is `once_more`, `another_way`, `fell_back`, `go_back` or `null`; `whyText` is the website's kind sentence for it, already in the child's language (show it as a note). `explanation: 2` means the lesson button reads "Learn it another way".
+- The child never sees a label such as "needs help", a score or the parent's findings: those are parent-only (tested: no `findings`, `evidence`, `overall` or `parentText` in any child reply).
+- Next steps appear only after enough check-up evidence over more than one day: one session never decides (the rule "never flag a child from one session").
+- `journeys`: teaching-journey cards (see the next section); empty where the teaching engine is off.
+
+**Session view** (`GET checkups/{sessionId}`, real reply):
+
+```json
+{ "version": 1, "sessionId": "d03de928-…", "kind": "checkup", "topicId": "f7057455-…", "skillId": null,
+  "skillName": null, "showsDraft": true, "total": 12, "index": 0, "completed": false, "xpEarned": 0,
+  "current": { "type": "multiple_choice", "prompt": "Annelie says:\n\"1/5 is the same as 20%.\"\nIs that right?",
+    "choices": [ { "key": "yes", "label": "Yes, that's right" }, { "key": "no", "label": "No, that's not right" } ],
+    "visual": null, "allowWhole": false, "hint": null, "visualText": null },
+  "help": null, "rightWithHelp": 0 }
+```
+
+- `current`: the question now, or `null` when finished. `type` is `numeric`, `fraction` or `multiple_choice`. Never its answer, worked step or mix-up codes (tested). `total` can grow during a check-up: a wrong answer may bring a follow-up question that digs deeper.
+- `hint`: only in "practise with hints" (`null` otherwise). If the child opens it before answering, send `hintShown: true`: that answer is then stored as **supported**, never as independent evidence (tested).
+- `allowWhole: true` (fraction questions): a whole number such as `2` is accepted.
+- `help`: the open help step after a wrong first answer in practice (shape as in Practice: `again` `{step, ruledOut, hint, given}` or `twin` `{step, first, twin}`), or `null`.
+
+**How to answer.** `answer` at most 50 characters: `numeric` digits; `fraction` like `3/4`, `2 3/4` or (when `allowWhole`) `2`; `multiple_choice` the choice's **`key`** (not its position: these questions carry keys). `notSure: true` (with `answer: ""`) is the "I'm not sure" button. Free text never reaches the engine.
+
+**Answer result** (`POST answer`): `{version, replayed, finished, feedback, help, xp, sticker}`.
+- **Check-ups and "show what you learnt" say nothing about right or wrong**: `feedback` is always `null` (they find out rather than teach). Real reply: `{"version":1,"replayed":false,"finished":false,"feedback":null,"help":null,"xp":null,"sticker":null}`.
+- Practice, wrong first try: help opens and the answer stays secret. Real reply:
+  `{"version":1,"replayed":false,"finished":false,"feedback":{"correct":false,"correctAnswer":"","workedStep":"","mixUp":null},"help":{"step":"again","ruledOut":["1/10, 1/12, 1/6"],"hint":"Picture two bars the same size. Which one is cut into bigger pieces?","given":"1/10, 1/12, 1/6"},"xp":null,"sticker":null}`.
+  Finish it with `POST help` before the next question (another answer gets 409 `help_open`).
+- Practice, right (or wrong with no help left): `feedback: {correct, correctAnswer, workedStep, mixUp}`. Real reply:
+  `{"version":1,"replayed":false,"finished":false,"feedback":{"correct":true,"correctAnswer":"1/3","workedStep":"Make the bottom numbers the same: 1/3 = 3/9. Now compare the top numbers: 1/3 is bigger.","mixUp":null},"help":null,"xp":null,"sticker":null}`.
+  `mixUp` (only in "practise with hints", only when wrong): why this kind of wrong answer is wrong, in the child's words.
+- `finished: true` on the last answer: `xp: {earned, reachedDailyCap}` once (real: `{"earned":10,"reachedDailyCap":false}`), and `sticker` may be `"kept_going"`, `"came_back"` or `"finished_hard_one"` ("Never gave up", cosmetic; practice steps only), else `null`.
+- **Lost reply:** the same answer sent again gets `replayed: true` with what was recorded (no XP, nothing stored twice; while help is still open, only the help). A different answer: 409. Once help on a question has ended, a replay of its first answer carries the full explanation (the child has already seen it): if `index` is below the view's current `index`, ignore the replay's `feedback` and show the current question.
+
+**Help result** (`POST help`, real reply after "Show me the answer"): `{"version":1,"outcome":"shown","explained":{"correctAnswer":"1/12, 1/10, 1/6","workedStep":"From smallest to biggest: 1/12, 1/10, 1/6.","mixUp":null},"help":null,"finished":false,"sticker":null}`. `outcome` as in Practice. Answers in "practise with hints" are never evidence. In "practise on my own" only the first try counts; help tries are kept for the parent and the Learning Brain. A lost help reply cannot be asked for again (409): `GET` the view and carry on.
+
+**Lesson** (`GET lessons/{skillId}`, real reply, shortened):
+
+```json
+{ "version": 1, "skillId": "c23676ca-…", "topicId": "f7057455-…", "title": "Which fraction is bigger?",
+  "explanation": 1, "hasOtherWay": true, "english": false, "showsDraft": true,
+  "steps": [ { "text": "To compare 3/4 and 5/8, the pieces must be the same size first. Quarters are bigger than eighths.",
+      "visual": { "kind": "fractionStrips", "strips": [ { "d": 4, "n": 3, "label": "3/4" }, { "d": 8, "n": 5, "label": "5/8" } ] },
+      "visualText": "A bar cut into 4 equal parts, with 3 coloured in; A bar cut into 8 equal parts, with 5 coloured in" } ] }
+```
+
+Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` with the same `explanation`. `english: true`: no lesson in the child's language yet, shown in English (mark the text `lang="en"`). A skill with no second explanation answers `way=2` with explanation 1.
+
+### Teaching journeys (built 13 December 2026, Priority 2; only where `TEACHING_ENGINE` is on, never in production)
+
+Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).
+
+| Method and path | Body | Success | Errors |
+|---|---|---|---|
+| POST `journeys` | `{skillId}` | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on) | 409 `{error: "wait", on}` (come back on that day); 404 `not_available` |
+| POST `journeys/extra` | `{skillId}` | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404 |
+| GET `journeys/{sessionId}` | | 200 the sitting view (below) | 404 |
+| POST `journeys/{sessionId}/answer` | `{index, answer, notSure?, hintShown?}` | 200 `{version, replayed, finished, feedback, help, xp}` | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404 |
+| POST `journeys/{sessionId}/help` | `{index, step, answer?, gaveUp?}` | 200 `{version, outcome, explained, help, finished}` | 409 `already_answered`; 422; 404 |
+| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}` | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read) | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson) |
+
+**Journey card** (in `GET topics/{topicId}/steps` → `journeys`, real):
+`{"skillId":"c9f25457-…","name":"Adding and taking away fractions","state":"start","on":null,"memoryCheck":false,"finished":null}`.
+`state`: `start` (a journey can begin), `resume` (a sitting is under way), `ready` (today's sitting), `wait` (come back on `on`; `memoryCheck: true` means it is a memory check), `finished` (`finished`: `alone` = can do it alone now, `grown-up` = a grown-up's help is suggested, `not-yet`). Never "mastered" or "struggling". A skill with a journey card has no separate steps (409 `in_journey`).
+
+**Sitting view** (real reply at the start: the lesson comes first, with its content):
+
+```json
+{ "version": 1, "sessionId": "19fe604b-…", "skillId": "c9f25457-…", "topicId": "f7057455-…",
+  "skillName": "Adding and taking away fractions", "showsDraft": true, "index": 0, "completed": false, "xpEarned": 0,
+  "lessonExplanation": 1,
+  "lesson": { "title": "Adding and taking away fractions", "explanation": 1, "hasOtherWay": true, "english": false,
+    "steps": [ { "text": "1/2 + 1/4: the pieces are different sizes, so we cannot count them together yet.", "visual": { "kind": "fractionStrips", "…": "…" }, "visualText": "A bar cut into 2 equal parts, with 1 coloured in; …" } ], "…": "…" },
+  "current": null, "mode": null, "feedback": false, "example": null, "help": null, "extra": false, "answered": 0, "end": null }
+```
+
+After `POST lesson-done {explanation: 1}` (real reply): `{"version":1,"done":true,"replayed":false}`; sent again: `replayed: true`, nothing changes. Then the view has a question:
+`{"lessonExplanation":null,"lesson":null,"current":{"type":"fraction","prompt":"1/12 + 2/4 = ?","choices":null,"visual":null,"allowWhole":true,"hint":null,"visualText":null},"mode":"lesson-check","feedback":false,"example":null,"help":null,"extra":false,"answered":0,"end":null, …}`.
+
+- `mode`: the short line above the question: `lesson-check` (just after the lesson), `example` (a worked example is on screen: `example` `{prompt, visual, visualText, answer, workedStep}`, it is an example so it carries its answer), `hint` (a hint before the first try), `try-first`, `alone` (an independent check: no help), `memory` (a memory check, 7 or 21 days later), `extra` (practise more).
+- `feedback: false`: this question finds out; the reply will not say right or wrong (real: `{"version":1,"replayed":false,"finished":false,"feedback":null,"help":null,"xp":null}`). `feedback: true`: right or wrong comes after it, as in practice.
+- The lesson is only ever the explanation the engine asked for (never a quiet fall-back to the other one: "explanation B helped" must rest on B). If `lessonExplanation` is set but `lesson` is `null`, that explanation is missing: show "not available" (the website shows "not found").
+- **End of a sitting** (real): `"completed":true,"answered":2,"xpEarned":10,"end":{"finished":null,"nextOn":"2026-12-14T00:00:00.000Z","memoryCheck":false}`: come back on `nextOn` (never an extra engine sitting the same day); `end.finished` is set when the journey ends.
+- **Lost reply:** the same answer again gets `replayed: true` (nothing counted twice; the engine checks every change against the journey's own count).
+
+### Parent learning insights (adapter built; **no route yet**)
+
+`src/lib/mobile-parent-insights.ts` → `parentLearningInsights(db, parentId, childId, {allowDraftContent, teachingEngine})`. It is ready and tested (the parent's own child only; another family's child gives `null`), but **no phone route calls it**, because the phone has no parent sign-in yet (founder decision D2). When D2 is decided it becomes GET `parent/children/{childId}/learning`. It returns, from the website's own engines (never worked out again):
+
+- `checkups[]` per check-up topic: `overall`, `sure {word, answers, days}` ("how sure we are"), `workOnNext {skillName, text, mixUp, tryTogether}`, `resting` (skills where a teacher could help), `findings[]` (mix-ups rated `likely` or grown out of, with `parentText` and `doTogether`; never from one answer or one day), `wordProblems`, `notSure` (how many "not sure yet" answers), `plans[]` (the child's next steps: `skillId`, `name`, `steps[] {kind, status}`), and per skill `word`, `change`, `history`, `laterRecheck` and `evidence {answers, days}` (the website's "Based on N answers on D days": how thin the evidence still is);
+- `learningBrain[]` (Grade 6 fractions): per skill `activity` (what the child did), `evidence` (independent vs supported answers, kept apart), `understanding` (`level` `not_enough_evidence`|`getting_it`|`can_do_alone`|`remembers_it`, `missing` = what is still needed, `pattern`, `sure`, `laterCheck`) and `next` (the next step);
+- `journeys[]` (only with the engine on): `mixUpText`, `doTogether`, and `view` = the website's plain sentences (`label`, `status`, `next`, `parentAsked`, `practice`, `timeline`, `seenElsewhere`). Real example: `"status":"Lindi is learning this: a short lesson, then a few questions to try alone. If one way doesn't help, we try another."`.
+
+Codes such as `overall`, `word` and `level` are worded on the phone exactly as the website's parent pages word them (`src/app/account/children/[childId]/checkup/page.tsx` and `/learning/page.tsx`).
+
+**Authorisation (check-up, lesson and journey routes).** As for practice: the signed-in child only. Another family's child and a brother or sister get 404 on every check-up, help, lesson and journey route, and nothing is stored (tested); no token or a made-up one gets 401.
+
 ## Principles (for routes still to build)
 
 1. **The server decides; the phone shows.** Marking, help steps, levels, the Brain, XP, missions and plans are all decided on the server by the existing services. The phone sends what the child did and draws what the server returns.
@@ -338,8 +468,7 @@ Built: see "Practice (built 13 December 2026)" above.
 
 ### Later phases (same pattern)
 
-- **Check-ups and lessons:** `checkups`, `checkups/{id}`, `/answer`, `/help`, `lessons/{skillId}`. They call `startCheckup`, `dxView`, `submitDx`, `submitDxHelp`, `lessonFor`, `completeLesson`, `startPlannedStep`.
-- **Journeys:** `journeys/...` calls `startSkillSitting`, `sittingView`, `submitJourneyAnswer`. They are **only active where `TEACHING_ENGINE` is on, which is never in production.**
+- **Check-ups, lessons and journeys:** built (Priority 2), see above.
 - **Calendar and plans (child view):** `calendar?from&to`, `calendar/{id}/done`, `study/today`, `study/book-done`. They call `childCalendar`, `setDoneByChild`, `todaysSession`, `markBookDayDone`.
 - **Missions:** `mission`, `mission/steps/{i}/start`, `/swap`, `/book-done`, `mission/end`.
 - **Rewards:** `outfit` (GET/PUT), `stickers`. They call `chooseOutfit` and `stickerCount`.

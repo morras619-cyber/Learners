@@ -110,10 +110,44 @@ describe("every phone route checks who is signed in", () => {
         return;
       }
       // Each exported handler must check the child before doing anything else.
-      for (const handler of src.split(/^export async function /m).slice(1))
-        expect(handler, "phone data routes must call mobileLearner").toMatch(
-          /const auth = await mobileLearner\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
+      const handlers = [
+        ...src.split(/^export async function /m).slice(1),
+        ...reExportedHandlers(src).map(({ name, body }) => {
+          expect(body, `${rel(f)}: ${name} must be found in its library file`).not.toBeNull();
+          return body ?? "";
+        }),
+      ];
+      expect(handlers.length, "a phone route must export a handler").toBeGreaterThan(0);
+      for (const handler of handlers)
+        expect(handler, "phone data routes must call mobileLearner (or journeyLearner)").toMatch(
+          /^[^{]*\{\s*const auth = await (mobileLearner|journeyLearner)\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
         );
     });
   }
 });
+
+/**
+ * A route file that only hands its work to a library function (`import { fn } from "@/lib/x";
+ * export const GET = fn;`): each such function's body, read from the library file, so the check
+ * above sees the real handler rather than nothing.
+ */
+function reExportedHandlers(src: string) {
+  const from = new Map<string, string>();
+  for (const m of src.matchAll(/import \{([^}]+)\} from "@\/([^"]+)";/g))
+    for (const name of m[1].split(",").map((n) => n.trim())) if (name) from.set(name, m[2]);
+  const exports = /^export const (?:GET|POST|PUT|PATCH|DELETE) = (\w+)(\(.*\))?;/gm;
+  return [...src.matchAll(exports)].map((m) => {
+    const [name, factory] = [m[1], !!m[2]];
+    const mod = from.get(name);
+    if (!mod) return { name, body: null };
+    const lib = readFileSync(path.join(APP, "..", `${mod}.ts`), "utf8");
+    if (!factory) {
+      const body = lib.split(/^export async function /m).find((b) => b.startsWith(`${name}(`));
+      return { name, body: body ?? null };
+    }
+    // `export const POST = mobileStart("topic")`: the handler is the function it returns.
+    const maker = lib.split(/^export function /m).find((b) => b.startsWith(`${name}(`));
+    const inner = maker?.split(/return async \(request: Request[^)]*\) => /)[1];
+    return { name, body: inner ? `handler() ${inner}` : null };
+  });
+}

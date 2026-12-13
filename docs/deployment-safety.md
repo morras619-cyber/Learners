@@ -183,6 +183,14 @@ question ids and only whether a question has answers ("has answers: yes/no"), ne
 The secret is given only to the one step that reads the database; the actions it uses are
 pinned to exact versions, and packages are installed without running their install scripts.
 
+After the migrations line, the report also says what the last complete import left behind
+(founder-approved addition, 13 December 2026): the content version stored in the database
+(`Imported content version in the database: <fingerprint>`, or `none`), and how many questions
+the database holds by kind and status (for example `authored draft 22348, template draft 1093`).
+Both are plain read-only counts on the read-only login: they change nothing, are not part of the
+content fingerprint, and do not affect the approval gate. They let anyone confirm after a
+deployment that the import finished and that no questions were lost.
+
 ### The approval gate (S9): how a hosted import is authorised
 
 An `integration` or `main` build changes the database only if `deploy/database-approval.json`

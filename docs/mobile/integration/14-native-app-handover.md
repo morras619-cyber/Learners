@@ -1,7 +1,7 @@
 # 14 · Native app handover: building the complete, standalone Learners phone app
 
 For: the native app developer (ChatGPT), branch `learners-mobile-development`.
-From: the backend work on `integration`. Date: 12 December 2026; Priority 1 update 13 December 2026 (section 0).
+From: the backend work on `integration`. Date: 12 December 2026; Priority 1 update 13 December 2026 (section 0); Priority 2 update 13 December 2026 (section 0b).
 Based on: `integration` (this document's commit) and `origin/learners-mobile-development` at **682b4c1** (read only, never checked out or changed).
 
 > **How to read this document.** Every item is labelled with exactly one of:
@@ -36,7 +36,29 @@ Based on: `integration` (this document's commit) and `origin/learners-mobile-dev
 
 **What the phone should do now (App work needed):** use routes 9–24 for all practice and tests; delete the phone's own answer keys and local marking (section 13); show "Carry on" from `GET practice/open` and from `openTestId`; on a start timeout, resend the same start (it is now safe); after any error during a round or test, GET the round or test and continue from `index`.
 
-**Not in Priority 1 (next):** check-ups, lessons, journeys and the Learning Brain (sections 6, 7 and 9: Priority 2); home, missions, calendar, study plans, rewards and parent routes (Priority 3).
+**Not in Priority 1 (next):** check-ups, lessons, journeys and the Learning Brain (sections 6, 7 and 9: Priority 2, now built, see 0b); home, missions, calendar, study plans, rewards and parent routes (Priority 3).
+
+---
+
+## 0b. Priority 2 update (13 December 2026): adaptive teaching is ready for the phone
+
+*In plain English: the phone can now run the Grade 6 fractions check-up, show the child's next steps, open lessons and practice with hints, and (on preview only) run the step-by-step teaching journeys with their memory checks. All of it is decided and marked on the server by the same code as the website. The parent's "What Learners knows" view is ready on the server but waits for parent sign-in on the phone.*
+
+| Need | Status | Where |
+|---|---|---|
+| A topic's check-up button, next steps and journey cards (what the website's child topic panel shows; no labels, scores or parent findings) | **Supported now** | route 25 `GET topics/{topicId}/steps` |
+| Check-ups: start or carry on, one a day, follow-up questions, "I'm not sure", **no right/wrong shown** | **Supported now** | routes 26, 28–30 |
+| Next steps in order (lesson → practise with hints → practise on my own → show what you learnt), only the step that is `next` | **Supported now** | route 27 `POST topics/{topicId}/steps` |
+| Lessons (explanation 1, or 2 = "Learn it another way") with pictures and picture words | **Supported now** | routes 31–32 |
+| Misconception detection and confirmation ("likely" only after several sightings over more than one day and kinds of question; never from one answer or one session) | **Supported now**: the website's own rules, unchanged | check-up answers; shown to children only as next steps |
+| Help ladder in practice steps (try again with a hint, then a twin, or "Show me the answer"); a hint opened first makes that answer supported, never independent | **Supported now** (tested) | routes 29–30 |
+| Independent understanding checks ("practise on my own", "show what you learnt", journey `alone` checks) | **Supported now**: the engine decides; the phone sends `hintShown` honestly | |
+| Seven-day and 21-day memory checks; mastery progression; teaching journeys with persistence and resumption | **Supported now on preview only** (`TEACHING_ENGINE`; every journey route is 404 where it is off, and it is never on in production) | routes 33–38 |
+| Lost replies (same answer, same "lesson finished", same start) | **Supported now**: nothing recorded twice, `replayed: true` | all |
+| Parent-facing insights (check-up report, Learning Brain, journeys in plain words) | **Adapter ready and tested; no route yet**: needs parent sign-in on the phone (decision D2) | `src/lib/mobile-parent-insights.ts`; document 02 "Parent learning insights" |
+| Afrikaans; drafts off; another family or a sibling refused | **Supported now** (tested) | `src/lib/mobile-p2.db.test.ts` |
+
+**What the phone should do now (App work needed):** on a topic page call route 25: show the check-up button (or "Done for today"), the journey cards and the next steps exactly as listed; build the check-up / practice-step screen (fraction keypad with whole numbers, "I'm not sure", no right/wrong in check-ups, help ladder in practice, sticker moment at the end); the lesson screen (one step at a time, `lesson-done`/`complete` on the last); the journey screen (lesson first, `mode` line above each question, "come back on …" at the end, "Practise more" when the card says `wait`). Replace `mobile/lessonFixture.json` and any local check-up logic. After any error, GET the session or sitting again and continue from `index`. The full contract with real replies is in document 02.
 
 ---
 
@@ -131,6 +153,20 @@ A complete, standalone, customer-ready native app for **both parents and childre
 | 22 | GET | `tests/{testId}` | session | `mobileTestView` → `testView` | Current question, including written questions (new) |
 | 23 | POST | `tests/{testId}/answer` | session | `mobileTestAnswer` → `submitTestAnswer` | Store an answer, no right/wrong yet; idempotent replay (new) |
 | 24 | GET | `tests/{testId}/result` | session | `mobileTestResult` → `testResult` | Marks and answers after the last question; written answers may be "waiting" for a parent (new) |
+| 25 | GET | `topics/{topicId}/steps` | session | `mobileTopicSteps` (`src/lib/mobile-checkups.ts`) → `topicDiagnosis`, `journeyCards` | Check-up button, next steps, journey cards (Priority 2) |
+| 26 | POST | `checkups` | session | `mobileStartCheckup` → `startCheckup` | Start or carry on today's check-up `{topicId}` |
+| 27 | POST | `topics/{topicId}/steps` | session | `mobileStartStep` → `startPlannedStep` | Open the next step `{skillId, kind}` (lesson or practice session) |
+| 28 | GET | `checkups/{sessionId}` | session | `mobileCheckupView` → `dxView` | Check-up or practice-step question (never its answer), help |
+| 29 | POST | `checkups/{sessionId}/answer` | session | `mobileCheckupAnswer` → `submitDx`, `awardSticker` | First try; no right/wrong in check-ups; idempotent replay |
+| 30 | POST | `checkups/{sessionId}/help` | session | `mobileCheckupHelp` → `submitDxHelp` | Try after help, or "Show me the answer" |
+| 31 | GET | `lessons/{skillId}?way=1\|2` | session | `mobileLesson` → `lessonFor` | Lesson steps with pictures and picture words |
+| 32 | POST | `lessons/{skillId}/complete` | session | `mobileLessonDone` → `completeLesson` | Lesson read to the end `{explanation}`; repeat-safe |
+| 33 | POST | `journeys` | session | `mobileStartJourney` (`src/lib/mobile-journeys.ts`) → `startSkillSitting` | Teaching journey: today's sitting or carry on (`TEACHING_ENGINE` only) |
+| 34 | POST | `journeys/extra` | session | `mobileStartExtraPractice` → `startExtraPractice` | "Practise more" (never evidence) |
+| 35 | GET | `journeys/{sessionId}` | session | `mobileJourneyView` → `sittingView`, `lessonFor` | Sitting: lesson, question, help, end |
+| 36 | POST | `journeys/{sessionId}/answer` | session | `mobileJourneyAnswer` → `submitJourneyAnswer` | First try; idempotent replay |
+| 37 | POST | `journeys/{sessionId}/help` | session | `mobileJourneyHelp` → `submitJourneyHelp` | Try after help |
+| 38 | POST | `journeys/{sessionId}/lesson-done` | session | `mobileJourneyLessonDone` → `finishJourneyLesson` | Sitting's lesson read `{explanation}`; repeat-safe |
 
 Other HTTP routes on `integration` (not mobile): `src/app/api/auth/[...all]/route.ts` (Better Auth, website cookies), `src/app/api/health/route.ts`, `src/app/account/children/[childId]/export/route.ts` (POST, same-origin check, parent cookie), `src/app/kids/app.webmanifest/route.ts`.
 
@@ -223,7 +259,7 @@ The authoritative contract is **document 02, "Practice (built 13 December 2026)"
 
 ## 6. Diagnostic evidence and misconception identification (check-ups)
 
-*In plain English: for Grade 6 fractions the server can find which "mix-up" a child has and plan lessons and checks; none of this is reachable from the phone yet.*
+*In plain English: for Grade 6 fractions the server finds which "mix-up" a child has and plans lessons and checks; since 13 December 2026 the phone can reach all of it (document 02, "Check-ups, next steps and lessons").*
 
 What the server does (all **existing** logic):
 - `startCheckup` (`src/diagnosis/checkup.ts`): today's check-up for a topic; an unfinished one is resumed; refuses `done_today`, `not_unlocked`, `not_available`.
@@ -234,35 +270,35 @@ What the server does (all **existing** logic):
 
 | Item | Status | Proposed route (session token) | Wraps |
 |---|---|---|---|
-| Topic diagnosis panel (what's next per skill, plan steps, journey cards, week-later re-check) | **Backend work needed** | `GET topics/{topicId}/diagnosis` → `{version, checkup:{status, canStart}, skills:[{skillId, name, plan:[{kind, status}], recheck}], journeys:[JourneyCard], showsDraft}` | `topicDiagnosis` (`src/diagnosis/report.ts`), `journeyCards` (`src/learning/engine/sitting.ts`), as `src/app/kids/checkup/CheckupPanel.tsx` |
-| Start check-up | **Backend work needed** | `POST checkups {topicId}` → 201 `{version, sessionId}` / 404 `{error: "not_available"|"done_today"|"not_unlocked"}` | `startCheckup` |
-| Start a plan step (lesson, guided, independent, retest) | **Backend work needed** | `POST topics/{topicId}/steps {skillId, kind}` → `{version, to: "lesson", skillId, explanation: 1|2}` or `{version, to: "session", sessionId}`; refuse when the skill is taught by a journey (`journeySkillIds`) | `startPlannedStep` (`src/diagnosis/report.ts`) |
-| Check-up / skill session view | **Backend work needed** | `GET checkups/{sessionId}` → `dxView` output (+ `visualText`) | `dxView` |
-| Answer | **Backend work needed** | `POST checkups/{sessionId}/answer {index, answer, notSure?, hintShown?}` → `DxAnswerResult` minus `ok` (+ `sticker` when awarded); errors 409 `already_answered`, 422 `not_a_number`/`not_a_fraction`/`bad_choice` | `submitDx` then `awardSticker` exactly as `src/app/kids/checkup/actions.ts` |
-| Help | **Backend work needed** | `POST checkups/{sessionId}/help {index, step, answer?, gaveUp?}` | `submitDxHelp` |
-| Lesson (explanation 1 or 2) | **Backend work needed** | `GET lessons/{skillId}?way=1|2` → `{version, title, steps:[{text, visual}], showsDraft}`; `POST lessons/{skillId}/complete {explanation}` | `lessonFor`, `completeLesson` (`src/diagnosis/checkup.ts`) |
-| Idempotent replay for check-up answers | **Backend work needed** | A repeated identical answer must return the stored result (`replayed: true`), like the practice route. `submitDx` today returns `already_answered`; a replay helper equivalent to `answeredResult` must be added in `src/diagnosis/checkup.ts` (**Not verified** whether one exists) | — |
+| Topic check-up button, next steps, journey cards | **Supported now** (13 Dec) | route 25 `GET topics/{topicId}/steps` (named `steps`, not `diagnosis`: it carries only what the child's panel shows; the full diagnosis is parent-only) | `topicDiagnosis`, `journeyCards`, as `CheckupPanel.tsx` |
+| Start check-up | **Supported now** | route 26 `POST checkups {topicId}` → 201, or 200 `resumed: true`; 409 `done_today`/`not_unlocked`; 404 `not_available` | `startCheckup` |
+| Start a plan step | **Supported now** | route 27 `POST topics/{topicId}/steps {skillId, kind}` → `{kind: "lesson", skillId, explanation}` or 201 `{kind: "session", sessionId}`; 409 `not_next`, 409 `in_journey` | `startPlannedStep`, `journeySkillIds` |
+| Session view | **Supported now** | route 28 `GET checkups/{sessionId}` (+ `visualText`) | `dxView` |
+| Answer (+ sticker) | **Supported now** | route 29 `POST checkups/{sessionId}/answer`; 409 `help_open` while help is open | `submitDx`, `awardSticker` |
+| Help | **Supported now** | route 30 `POST checkups/{sessionId}/help` | `submitDxHelp` |
+| Lesson | **Supported now** | routes 31–32 `GET lessons/{skillId}?way=1\|2`, `POST lessons/{skillId}/complete {explanation}` | `lessonFor`, `completeLesson` |
+| Replay of a lost answer | **Supported now** | the same answer again → `replayed: true` with what was recorded; built in the mobile adapter (`replayedCheckupAnswer` in `src/lib/mobile-checkups.ts`), read-only, so the engine is unchanged | — |
 
-**App work needed** once these exist: check-up screens with "I'm not sure yet", fraction keypad (whole + fraction), no right/wrong in check-ups, kind end words, sticker moment; replace `mobile/lessonFixture.json`.
+**App work needed** (routes exist now): check-up screens with "I'm not sure yet", fraction keypad (whole + fraction), no right/wrong in check-ups, kind end words, sticker moment; replace `mobile/lessonFixture.json`.
 
 ---
 
 ## 7. Adaptive teaching engine: journeys, re-checks and extra practice
 
-*In plain English: the step-by-step Grade 6 fractions teacher works on the website preview; the phone needs new doors to it, and it must stay switched off for real families until the founder approves.*
+*In plain English: the step-by-step Grade 6 fractions teacher works on the website preview, and since 13 December 2026 on the phone too (document 02, "Teaching journeys"); it stays switched off for real families until the founder approves.*
 
 Key behaviours (verified in the header of `src/learning/engine/sitting.ts`): one journey per mix-up; one engine sitting per day per journey (otherwise "come back tomorrow" or on the memory check's day); right/wrong shown only on practice questions, "thanks" on finding-out questions; memory (retention) checks at about 1 and 3 weeks (`src/learning/engine/rules.ts` `retention`); finished journeys show `alone` / `grown-up` / `not-yet`, never "mastered"; the visit day is the server's South African date, never the phone's; extra practice is never evidence.
 
 | Item | Status | Proposed route (session token; every handler returns 404 unless `getConfig().teachingEngine`) | Wraps |
 |---|---|---|---|
-| Journey cards (home and topic) | **Backend work needed** | in `GET home` and `GET topics/{id}/diagnosis` | `journeyCards` |
-| Start / continue today's sitting | **Backend work needed** | `POST journeys {topicId, skillId}` → 201 `{version, sessionId}` / 409 `{error:"wait", on}` / 404 | `startSkillSitting` |
-| Extra practice sitting | **Backend work needed** | `POST journeys/extra {topicId, skillId}` | `startExtraPractice` |
-| Sitting view (lesson, question, help, done, wait) | **Backend work needed** | `GET journeys/{sessionId}` → `sittingView` output (+ `visualText`) | `sittingView` |
-| Answer | **Backend work needed** | `POST journeys/{sessionId}/answer {index, answer, notSure?, hintShown?}` | `submitJourneyAnswer` |
-| Help | **Backend work needed** | `POST journeys/{sessionId}/help {index, step, answer?, gaveUp?}` | `submitJourneyHelp` |
-| Lesson finished | **Backend work needed** | `POST journeys/{sessionId}/lesson-done {explanation}` | `finishJourneyLesson` |
-| Replay safety | **Backend work needed** | Same replay rule as practice (answers saved in one transaction with journey events; a retry must not create a second event). **Not verified** what a duplicate currently returns | `src/learning/engine/sitting.ts` |
+| Journey cards (topic) | **Supported now** (13 Dec); home still needs `GET home` | in route 25 `GET topics/{topicId}/steps` → `journeys` | `journeyCards` |
+| Start / continue today's sitting | **Supported now** | route 33 `POST journeys {skillId}` → 200 `{version, sessionId}` / 409 `{error:"wait", on}` / 404 | `startSkillSitting` |
+| Extra practice sitting | **Supported now** | route 34 `POST journeys/extra {skillId}` (never evidence) | `startExtraPractice` |
+| Sitting view (lesson content, question, help, end) | **Supported now** | route 35 `GET journeys/{sessionId}` (lesson content included when the engine asks for it; + `visualText`) | `sittingView`, `lessonFor` |
+| Answer | **Supported now** | route 36 `POST journeys/{sessionId}/answer`; 409 `lesson_first`, `help_open` | `submitJourneyAnswer` |
+| Help | **Supported now** | route 37 `POST journeys/{sessionId}/help` | `submitJourneyHelp` |
+| Lesson finished | **Supported now** | route 38 `POST journeys/{sessionId}/lesson-done {explanation}` (only the explanation the engine asked for) | `finishJourneyLesson` |
+| Replay safety | **Supported now** (tested): the same answer again → `replayed: true`; a repeated `lesson-done` → `replayed: true`; the engine checks every change against the journey's own event count, so nothing is counted twice | `src/learning/engine/sitting.ts` |
 | Ordinary delayed review for all subjects | **Supported now** — `POST practice/memory` | Review only, never "remembers it" |
 
 ---
@@ -297,8 +333,7 @@ All proposed parent routes live under `/api/mobile/v1/parent/…`, use a **paren
 |---|---|---|---|
 | Family dashboard (children, minutes, last active, XP, upcoming tests, consents, devices) | **Backend work needed** | `GET parent/overview` | `familyOverview` (`src/dashboard/dashboard.ts`), `familyCalendar`, `listAccountConsents`, `listDevices`, `upcomingReady` |
 | Child progress report (topics, levels, recent activity, worth practising, answers to check) | **Backend work needed** | `GET parent/children/{id}/progress` | `childProgress`, `answersToCheck`, `checkupTopicIds`, `classTopicsForLearner`, `missionsOn` |
-| "What Learners knows" (Brain) + journeys | **Backend work needed** | `GET parent/children/{id}/learning` | `parentFractionsBrain` (`src/learning/fractions-brain.ts`); journeys only if `teachingEngine`: `parentJourneys` + `journeyForParent` |
-| Check-up report | **Backend work needed** | `GET parent/children/{id}/checkups` | `parentDiagnosis` (`src/diagnosis/report.ts`) |
+| "What Learners knows" (Brain) + journeys + check-up report | **Adapter ready and tested (13 Dec); route waits for parent sign-in (D2)** | `GET parent/children/{id}/learning` (one route for all three) | `parentLearningInsights` (`src/lib/mobile-parent-insights.ts`) over `parentDiagnosis`, `parentFractionsBrain`, and (only if `teachingEngine`) `parentJourneys` + `journeyForParent` |
 | Practice tests list / report | **Backend work needed** | `GET parent/children/{id}/tests`, `GET …/tests/{testId}`, `DELETE …/tests/{testId}` | `practiceTestsForParent`, `practiceTestReport`, `deletePracticeTest` (`src/exams/practice-test.ts`) |
 | Mark written answers (parent ticks memo points) | **Backend work needed** | `POST parent/children/{id}/tests/{testId}/check {index, ticked:[…]}` | `checkTestAnswer` |
 | Calendar (family) | **Backend work needed** | `GET parent/calendar?from&to`; `POST parent/children/{id}/events`; `PUT/DELETE parent/events/{eventId}`; `PUT parent/events/{eventId}/done {done}`; `GET parent/children/{id}/event-choices` | `familyCalendar`, `createEvent`, `updateEvent`, `deleteEvent`, `setDoneByParent`, `getEvent`, `eventFormChoices` (`src/lib/calendar.ts`) |
@@ -469,11 +504,11 @@ Of the 14 supported rows, 9 are **App work needed** (route exists, phone does no
 |---|---|---|
 | Home | `GET home` | `src/app/kids/home/page.tsx` services (section 8) |
 | Curriculum | `PUT/DELETE topics/{id}/in-class` | `src/lib/class-topics.ts` |
-| Check-ups and lessons | `GET topics/{id}/diagnosis`, `POST checkups`, `POST topics/{id}/steps`, `GET checkups/{id}`, `POST checkups/{id}/answer`, `POST checkups/{id}/help`, `GET lessons/{skillId}`, `POST lessons/{skillId}/complete` (+ replay helper) | `src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, `src/learning/stickers.ts` |
-| Journeys (preview only) | `POST journeys`, `POST journeys/extra`, `GET journeys/{id}`, `POST journeys/{id}/answer`, `POST journeys/{id}/help`, `POST journeys/{id}/lesson-done` | `src/learning/engine/sitting.ts` |
+| ~~Check-ups and lessons~~ | **Built 13 December 2026** (routes 25–32) | `src/lib/mobile-checkups.ts` |
+| ~~Journeys (preview only)~~ | **Built 13 December 2026** (routes 33–38) | `src/lib/mobile-journeys.ts` |
 | Parent auth | `POST parent/auth/sign-in`, `POST parent/auth/sign-out`, `POST parent/reauth`; `POST parent/auth/register` + `verify` (blocked by email decision) | `src/lib/auth.ts` (Better Auth) |
 | Parent onboarding | `POST parent/children`, `POST parent/link-codes`, `POST parent/devices/this` | `src/lib/learners.ts`, `src/lib/phone-link.ts`, `src/lib/family-device.ts` |
-| Parent progress | `GET parent/overview`, `GET parent/children/{id}/progress`, `GET parent/children/{id}/learning`, `GET parent/children/{id}/checkups` | `src/dashboard/dashboard.ts`, `src/learning/fractions-brain.ts`, `src/learning/engine/store.ts`, `src/diagnosis/report.ts` |
+| Parent progress | `GET parent/overview`, `GET parent/children/{id}/progress`, `GET parent/children/{id}/learning` (adapter built: `src/lib/mobile-parent-insights.ts`; also covers check-ups) | `src/dashboard/dashboard.ts`, `src/learning/fractions-brain.ts`, `src/learning/engine/store.ts`, `src/diagnosis/report.ts` |
 | Device | `POST device/unlink` | `src/lib/family-device.ts` |
 
 **P1 — full parity for everyday family use**
@@ -589,7 +624,7 @@ Pre-conditions: preview database and bypass key set up by the founder (D6); the 
 | B. Learning Centre real | Subjects, subject, topic screens on the existing routes; prototype banner; art by code | `PUT/DELETE topics/{id}/in-class` |
 | C. Real practice | Question, feedback, help ladder, twin, "Show me how", tutor scenes, all tap formats, visuals + `visualText` fallback, replay handling; delete `QuestionScreen` local marking | — (routes exist) |
 | D. Home and rewards | Home from `GET home`; XP, next unlock; dress-up; quick/memory/mastery/puzzles | `GET home`, `GET/PUT outfit`, `GET stickers` |
-| E. Check-ups, lessons, journeys | Check-up, lesson, journey and extra-practice screens (journeys only when offered) | Section 6–7 routes + replay helpers |
+| E. Check-ups, lessons, journeys | Check-up, lesson, journey and extra-practice screens (journeys only when offered) | — (routes exist since 13 December 2026) |
 | F. Parent Portal P0 | Parent sign-in, re-auth, overview, child progress, learning, check-up report, add child, link code, shared device | Parent P0 routes (needs D2; register/verify need D1) |
 | G. Parity P1 | Missions, study, calendar, practice tests, parent reports/marking, settings, consent, export, deletes, devices | P1 routes |
 | H. Later | Native push (D3), offline (document 06), store release (D4, D5, D8, D9) | P2 routes |

@@ -78,9 +78,13 @@ test("a Grade 1 English FAL child practises, and the parent is asked to read alo
   await expect(page).toHaveTitle(/\S/);
   await accessible(page, "English FAL question");
   const format = (await card.getAttribute("data-format"))!;
-  expect(["choose_one", "build_word", "word_bank", "true_false"]).toContain(format);
+  // Phonics also has "choose all that apply" questions (depth top-up, 30f47b8).
+  expect(["choose_one", "build_word", "word_bank", "true_false", "choose_all"]).toContain(format);
   if (format === "build_word") {
     await page.getByTestId("tiles").getByRole("button").first().click();
+    await page.getByRole("button", { name: "Check answer" }).click();
+  } else if (format === "choose_all") {
+    await page.getByTestId("choices").getByRole("button").first().click();
     await page.getByRole("button", { name: "Check answer" }).click();
   } else {
     await page.getByTestId("choices").getByRole("button").first().click();

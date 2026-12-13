@@ -22,6 +22,7 @@
  */
 import { readTopicMap } from "@/curriculum/topic-map";
 import { createDb } from "@/db/client";
+import { storedContentFingerprint } from "@/db/content-version";
 import { TOPIC_MAPS } from "@/db/seed";
 import { contentFingerprint } from "./content-fingerprint";
 import {
@@ -83,6 +84,22 @@ async function main() {
     const m = await migrationHistory(db);
     console.log(
       `Migrations applied: ${m.applied}, first ${m.first?.toISOString() ?? "-"}, last ${m.last?.toISOString() ?? "-"}.`,
+    );
+    // What the last complete import left behind (read only): the content version it stored and
+    // how many questions the database holds, by status. Confirms a deployment after the fact.
+    console.log(
+      `Imported content version in the database: ${(await storedContentFingerprint(db)) ?? "none"}.`,
+    );
+    const rows = await db.question.groupBy({
+      by: ["source", "status"],
+      _count: { _all: true },
+    });
+    const total = rows.reduce((n, r) => n + r._count._all, 0);
+    console.log(
+      `Questions in the database: ${total} (${rows
+        .map((r) => `${r.source} ${r.status} ${r._count._all}`)
+        .sort()
+        .join(", ")}).`,
     );
 
     const report = await preflightQuestions(db, {

@@ -96,6 +96,18 @@ test("children's pages", async ({ page }) => {
   // A first practice on a topic opens with the tutor's example.
   const tutor = page.getByRole("dialog", { name: "Let's learn!" });
   await expect(tutor).toBeVisible();
+  // The tutor pops in (.tutor-pop, 0.45 s). Mid-animation its colours are part-faded, so a
+  // contrast scan then measures a frame the child never rests on: wait for every animation in
+  // the dialog to finish, then run the same full check. (Looping animations never finish and
+  // do not fade the text, so they are not waited for.)
+  await tutor.evaluate((el) =>
+    Promise.all(
+      el
+        .getAnimations({ subtree: true })
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished),
+    ),
+  );
   await check(page, "tutor");
   await bigTargets(page, "tutor");
   await tutor.getByRole("button", { name: "Close" }).click();
