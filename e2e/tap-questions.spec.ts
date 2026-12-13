@@ -105,15 +105,11 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
     "word_bank",
   ];
   const seen = new Set<string>();
-  // A session picks up to 10 of a topic's questions at random, so keep going through the
-  // Term 1 topics until every format has come up (at most 8 sessions).
-  const topics = [
-    /photosynthesis/i,
-    /nutrients in food/i,
-    /nutrition/i,
-    /ecosystems and food webs/i,
-  ];
-  for (let n = 0; n < 8 && seen.size < ALL.length; n++) {
+  // A session picks up to 10 of a topic's questions at random, so keep going until every
+  // format has come up. Since the depth top-up only these two Term 1 topics hold all seven
+  // formats ("order" is rare: 3 of 40 and 2 of 48), so alternate them, at most 12 sessions.
+  const topics = [/photosynthesis/i, /ecosystems and food webs/i];
+  for (let n = 0; n < 12 && seen.size < ALL.length; n++) {
     await startTopic(page, "NST", topics[n % topics.length]);
     for (;;) {
       const card = page.locator("[data-format]");
@@ -138,7 +134,9 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
 
 /** Answer questions (by tapping) until one of this format is shown (Stage 28a: topics are bigger). */
 async function practiseUntil(page: Page, format: string, restart: () => Promise<void>) {
-  for (let n = 0; n < 60; n++) {
+  // Since the depth top-up a topic can hold a single question of a format (1 spell question
+  // among 40, 10 per session), so allow about 20 sessions before giving up.
+  for (let n = 0; n < 200; n++) {
     const card = page.locator("[data-format]");
     const finish = page.getByRole("button", { name: "Practise again" });
     await expect(card.or(finish).first()).toBeVisible();
@@ -158,7 +156,7 @@ async function practiseUntil(page: Page, format: string, restart: () => Promise<
 
 test("spelling: one word on the letter keyboard, right and not yet", async ({ page }) => {
   // The topic has more questions than a session asks, so it may take a few sessions.
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   await gradeSixChild(page);
   const letters = page.getByTestId("letters");
   const type = async (word: string) => {

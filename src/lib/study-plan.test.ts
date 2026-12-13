@@ -128,6 +128,18 @@ describe("topics", () => {
     ]);
   });
 
+  it("gives every day a session when there are a few more topics than days", () => {
+    const sessions = shareTopics([topic("a"), topic("b"), topic("c"), topic("d"), topic("e")], 4);
+    expect(sessions.map((s) => s.map((t) => t.id))).toEqual([["a", "b"], ["c"], ["d"], ["e"]]);
+    for (let n = 2; n <= 12; n++)
+      for (let days = 1; days < n; days++) {
+        const topics = Array.from({ length: n }, (_, i) => topic(`t${i}`));
+        const out = shareTopics(topics, days);
+        expect(out).toHaveLength(days);
+        expect(out.every((s) => s.length >= 1 && s.length <= 2)).toBe(true);
+      }
+  });
+
   it("puts the most needed and least recently practised first", () => {
     const old = { ...topic("old", "in_progress"), lastPractised: "2027-01-01" };
     const recent = { ...topic("recent", "in_progress"), lastPractised: "2027-02-28" };
