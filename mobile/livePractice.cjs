@@ -4,7 +4,7 @@ function answerFor(question, selection) {
   const { text = "", keys = [], pairs = {} } = selection;
   if (question.type === "numeric") return /^\d{1,7}$/.test(text) ? text : null;
   if (question.type === "multiple_choice")
-    return keys.length === 1 && question.choices?.[Number(keys[0])] !== undefined
+    return keys.length === 1 && typeof keys[0] === "string" && /^(0|[1-9]\d*)$/.test(keys[0]) && question.choices?.[Number(keys[0])] !== undefined
       ? keys[0]
       : null;
   if (question.type !== "tap") return null;
@@ -35,7 +35,7 @@ function supported(question) {
   if (question.type !== "tap" || !tap) return false;
   // Only allow picture-only options if the server supplies the actual picture for each.
   if (tap.picture && (typeof tap.picture.emoji !== "string" || !tap.picture.emoji)) return false;
-  if (tap.showWords === false && tap.options?.some((o) => !o.emoji)) return false;
+  if (tap.showWords === false && (!tap.options?.length || tap.options.some((o) => typeof o.emoji !== "string" || !o.emoji))) return false;
   return single.has(tap.format) || ["choose_all", "order", "match", "spell", "build_word"].includes(tap.format);
 }
 module.exports = { answerFor, supported };
