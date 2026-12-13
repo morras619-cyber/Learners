@@ -7,12 +7,17 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
   const t = (en, af) => (lang ? af : en);
   useEffect(() => {
     let live = true;
-    api.openPractice(token).then((data) => {
-      if (live && data.version === 1 && Array.isArray(data.open)) setResult(data.open);
-    }).catch((e) => {
-      if (live && e.message === "unauthorized") expired();
-    });
-    return () => { live = false; };
+    api
+      .openPractice(token)
+      .then((data) => {
+        if (live && data.version === 1 && Array.isArray(data.open)) setResult(data.open);
+      })
+      .catch((e) => {
+        if (live && e.message === "unauthorized") expired();
+      });
+    return () => {
+      live = false;
+    };
   }, [api, token]);
   if (!result?.length) return null;
   return (
@@ -21,8 +26,15 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
         {t("Carry on", "Gaan voort")}
       </Text>
       {result.map((round) => (
-        <Pressable key={round.sessionId} accessibilityRole="button" onPress={() => onOpen(round.sessionId)} style={{ padding: 12, borderRadius: 12, backgroundColor: "#DCECE5" }}>
-          <Text style={{ fontFamily: "NunitoSans_700Bold", color: "#193C38" }}>{round.topic.title} · {round.index}/{round.total}</Text>
+        <Pressable
+          key={round.sessionId}
+          accessibilityRole="button"
+          onPress={() => onOpen(round.sessionId)}
+          style={{ padding: 12, borderRadius: 12, backgroundColor: "#DCECE5" }}
+        >
+          <Text style={{ fontFamily: "NunitoSans_700Bold", color: "#193C38" }}>
+            {round.topic.title} · {round.index}/{round.total}
+          </Text>
         </Pressable>
       ))}
     </View>

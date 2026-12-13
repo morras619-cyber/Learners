@@ -1,6 +1,14 @@
 import React, { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { Image, ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  ImageBackground,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AdventureHome from "./AdventureHome";
 import LiveLearningCentre from "./LiveLearningCentre";
@@ -15,23 +23,25 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   const selected = centres.find((item) => item[0] === page);
   return (
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
-      {!practice && <View style={s.header}>
-        <Image source={require("./assets/lion.webp")} style={s.logo} />
-        <Text style={s.brand}>Learners</Text>
-        {page !== "home" && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("Home", "Tuis")}
-            onPress={() => setPage("home")}
-            style={s.homeButton}
-          >
-            <Ionicons name="home-outline" size={23} color="#FFF7E6" />
+      {!practice && (
+        <View style={s.header}>
+          <Image source={require("./assets/lion.webp")} style={s.logo} />
+          <Text style={s.brand}>Learners</Text>
+          {page !== "home" && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t("Home", "Tuis")}
+              onPress={() => setPage("home")}
+              style={s.homeButton}
+            >
+              <Ionicons name="home-outline" size={23} color="#FFF7E6" />
+            </Pressable>
+          )}
+          <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
+            <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
           </Pressable>
-        )}
-        <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
-          <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
-        </Pressable>
-      </View>}
+        </View>
+      )}
       <ImageBackground
         source={
           page === "learn"
@@ -42,7 +52,11 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
         imageStyle={practice ? { opacity: 0 } : undefined}
         resizeMode="cover"
       >
-        <ScrollView key={page} contentContainerStyle={[s.content, practice && s.practiceContent]} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          key={page}
+          contentContainerStyle={[s.content, practice && s.practiceContent]}
+          keyboardShouldPersistTaps="handled"
+        >
           {page === "home" ? (
             <AdventureHome
               live
@@ -54,7 +68,9 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
               open={open}
             />
           ) : (
-            <View style={[s.panel, page === "learn" && s.learningPanel, practice && s.practicePanel]}>
+            <View
+              style={[s.panel, page === "learn" && s.learningPanel, practice && s.practicePanel]}
+            >
               {page === "learn" ? (
                 <LiveLearningCentre
                   api={api}

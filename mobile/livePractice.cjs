@@ -4,7 +4,10 @@ function answerFor(question, selection) {
   const { text = "", keys = [], pairs = {} } = selection;
   if (question.type === "numeric") return /^\d{1,7}$/.test(text) ? text : null;
   if (question.type === "multiple_choice")
-    return keys.length === 1 && typeof keys[0] === "string" && /^(0|[1-9]\d*)$/.test(keys[0]) && question.choices?.[Number(keys[0])] !== undefined
+    return keys.length === 1 &&
+      typeof keys[0] === "string" &&
+      /^(0|[1-9]\d*)$/.test(keys[0]) &&
+      question.choices?.[Number(keys[0])] !== undefined
       ? keys[0]
       : null;
   if (question.type !== "tap") return null;
@@ -13,11 +16,16 @@ function answerFor(question, selection) {
   const options = (tap.options || []).map((o) => o.key);
   const valid = keys.every((k) => options.includes(k)) && new Set(keys).size === keys.length;
   if (single.has(tap.format)) return valid && keys.length === 1 ? keys[0] : null;
-  if (tap.format === "spell") return /^\p{L}{1,20}$/u.test(text.normalize("NFC")) ? text.normalize("NFC") : null;
+  if (tap.format === "spell")
+    return /^\p{L}{1,20}$/u.test(text.normalize("NFC")) ? text.normalize("NFC") : null;
   if (tap.format === "match") {
     const targets = (tap.targets || []).map((o) => o.key);
     const chosen = options.map((k) => pairs[k]);
-    if (!options.length || chosen.some((k) => !targets.includes(k)) || new Set(chosen).size !== chosen.length)
+    if (
+      !options.length ||
+      chosen.some((k) => !targets.includes(k)) ||
+      new Set(chosen).size !== chosen.length
+    )
       return null;
     const encoded = options.map((k) => k + ":" + pairs[k]).join(",");
     return encoded.length <= 50 ? encoded : null;
@@ -35,7 +43,14 @@ function supported(question) {
   if (question.type !== "tap" || !tap) return false;
   // Only allow picture-only options if the server supplies the actual picture for each.
   if (tap.picture && (typeof tap.picture.emoji !== "string" || !tap.picture.emoji)) return false;
-  if (tap.showWords === false && (!tap.options?.length || tap.options.some((o) => typeof o.emoji !== "string" || !o.emoji))) return false;
-  return single.has(tap.format) || ["choose_all", "order", "match", "spell", "build_word"].includes(tap.format);
+  if (
+    tap.showWords === false &&
+    (!tap.options?.length || tap.options.some((o) => typeof o.emoji !== "string" || !o.emoji))
+  )
+    return false;
+  return (
+    single.has(tap.format) ||
+    ["choose_all", "order", "match", "spell", "build_word"].includes(tap.format)
+  );
 }
 module.exports = { answerFor, supported };

@@ -24,7 +24,14 @@ const art = {
   life: require("./assets/subjects/life.webp"),
   creative: require("./assets/subjects/creative.webp"),
 };
-export default function LiveLearningCentre({ api, token, profile, buddy, onExpired, onPracticeChange }) {
+export default function LiveLearningCentre({
+  api,
+  token,
+  profile,
+  buddy,
+  onExpired,
+  onPracticeChange,
+}) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const [subject, S] = useState(null),
@@ -32,7 +39,10 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
   const [sessionId, setSessionId] = useState(null);
-  const openSession = (id) => { setSessionId(id); onPracticeChange?.(true); };
+  const openSession = (id) => {
+    setSessionId(id);
+    onPracticeChange?.(true);
+  };
   const [starting, setStarting] = useState(false);
   const startLock = useRef(false);
   const [startError, setStartError] = useState(false);
@@ -95,7 +105,8 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     setStartError(false);
     try {
       const round = await api.startPractice(token, topic);
-      if (round.version !== 1 || typeof round.sessionId !== "string") throw Error("invalid_response");
+      if (round.version !== 1 || typeof round.sessionId !== "string")
+        throw Error("invalid_response");
       openSession(round.sessionId);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
@@ -174,7 +185,13 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
           )}
           {!subject ? (
             <>
-              <OpenPractice api={api} token={token} lang={lang} onOpen={openSession} onExpired={onExpired} />
+              <OpenPractice
+                api={api}
+                token={token}
+                lang={lang}
+                onOpen={openSession}
+                onExpired={onExpired}
+              />
               <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
               {subjects.length ? (
                 <SubjectCarousel
@@ -206,12 +223,31 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
                 </Text>
               )}
               {data.activities?.practice && (
-                <Pressable accessibilityRole="button" disabled={starting} onPress={start} style={s.button}>
-                  <Text style={s.label}>{starting ? t("Opening…", "Maak oop…") : t("Start practice", "Begin oefening")}</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={starting}
+                  onPress={start}
+                  style={s.button}
+                >
+                  <Text style={s.label}>
+                    {starting ? t("Opening…", "Maak oop…") : t("Start practice", "Begin oefening")}
+                  </Text>
                 </Pressable>
               )}
-              {startError && <Text accessibilityRole="alert" style={s.body}>{t("Could not open the round. Try again or return to your subjects to carry on.", "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.")}</Text>}
-              <Text style={s.body}>{t("Interactive lessons are not connected yet.", "Interaktiewe lesse is nog nie gekoppel nie.")}</Text>
+              {startError && (
+                <Text accessibilityRole="alert" style={s.body}>
+                  {t(
+                    "Could not open the round. Try again or return to your subjects to carry on.",
+                    "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.",
+                  )}
+                </Text>
+              )}
+              <Text style={s.body}>
+                {t(
+                  "Interactive lessons are not connected yet.",
+                  "Interaktiewe lesse is nog nie gekoppel nie.",
+                )}
+              </Text>
             </View>
           ) : term ? (
             <View style={s.panel}>

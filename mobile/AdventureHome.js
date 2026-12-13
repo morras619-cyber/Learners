@@ -233,7 +233,10 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
           </View>
           <Text style={s.missionBody}>
-            {t("Daily missions are not connected yet.", "Daaglikse missies is nog nie gekoppel nie.")}
+            {t(
+              "Daily missions are not connected yet.",
+              "Daaglikse missies is nog nie gekoppel nie.",
+            )}
           </Text>
           <Pressable accessibilityRole="button" onPress={() => open("practice")} style={s.start}>
             <Text style={s.startText}>{t("Explore your subjects", "Verken jou vakke")}</Text>

@@ -45,15 +45,25 @@ test("unsupported pictures cannot silently become text-only questions", () => {
   assert.equal(supported({ ...q, tap: { ...q.tap, showWords: false } }), false);
   assert.equal(supported({ ...q, tap: { ...q.tap, picture: "cat" } }), false);
   assert.equal(supported({ ...q, tap: { ...q.tap, picture: { emoji: "🐈", word: "cat" } } }), true);
-  assert.equal(supported({ ...q, tap: { ...q.tap, showWords: false, options: [{ key: "a", emoji: "🐈" }] } }), true);
+  assert.equal(
+    supported({ ...q, tap: { ...q.tap, showWords: false, options: [{ key: "a", emoji: "🐈" }] } }),
+    true,
+  );
   assert.equal(supported({ type: "numeric", visual: { kind: "unknown" } }), false);
   assert.equal(supported({ type: "numeric", visual: {}, visualText: "Three groups" }), true);
 });
 test("live subject codes resolve to the existing artwork keys", () => {
   for (const [code, key] of Object.entries({
-    MATH: "math", ENGHL: "english", AFRFAL: "afrikaans", NST: "science",
-    SSG: "geography", SSH: "history", LS: "life", CADRAMA: "creative",
-  })) assert.equal(subjectArtKey(code), key);
+    MATH: "math",
+    ENGHL: "english",
+    AFRFAL: "afrikaans",
+    NST: "science",
+    SSG: "geography",
+    SSH: "history",
+    LS: "life",
+    CADRAMA: "creative",
+  }))
+    assert.equal(subjectArtKey(code), key);
 });
 
 test("multiple-choice positions must be canonical strings", () => {
@@ -64,5 +74,8 @@ test("multiple-choice positions must be canonical strings", () => {
 });
 test("picture-only options require a nonempty image for each option", () => {
   for (const options of [undefined, [], [{ key: "a", emoji: "" }], [{ key: "a", emoji: 123 }]])
-    assert.equal(supported({ type: "tap", tap: { format: "choose_one", showWords: false, options } }), false);
+    assert.equal(
+      supported({ type: "tap", tap: { format: "choose_one", showWords: false, options } }),
+      false,
+    );
 });
