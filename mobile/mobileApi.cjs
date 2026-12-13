@@ -18,6 +18,12 @@ const knownErrors = new Set([
   "unauthorized",
   "rate_limited",
   "forbidden",
+  "not_available",
+  "already_answered",
+  "help_open",
+  "not_a_number",
+  "bad_choice",
+  "cannot_mark",
 ]);
 function createMobileApi(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
@@ -84,6 +90,15 @@ function createMobileApi(base, fetcher = fetch) {
     subjects: (token) => call("/subjects", token),
     subject: (token, code) => call("/subjects/" + encodeURIComponent(code), token),
     topic: (token, id) => call("/topics/" + encodeURIComponent(id), token),
+    startPractice: (token, topicId) => call("/practice", token, { topicId }),
+    openPractice: (token) => call("/practice/open", token),
+    practice: (token, id) => call("/practice/" + encodeURIComponent(id), token),
+    answerPractice: (token, id, body) =>
+      call("/practice/" + encodeURIComponent(id) + "/answer", token, body),
+    helpPractice: (token, id, body) =>
+      call("/practice/" + encodeURIComponent(id) + "/help", token, body),
+    examplePractice: (token, id) =>
+      call("/practice/" + encodeURIComponent(id) + "/example", token, {}),
   };
 }
 module.exports = { createMobileApi, MobileApiError };
