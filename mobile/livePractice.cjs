@@ -33,8 +33,9 @@ function supported(question) {
   if (question.type === "numeric" || question.type === "multiple_choice") return true;
   const tap = question.tap;
   if (question.type !== "tap" || !tap) return false;
-  // Picture-only questions cannot be replaced by visible answer words.
-  if (tap.picture || tap.showWords === false || tap.options?.some((o) => o.emoji)) return false;
+  // Only allow picture-only options if the server supplies the actual picture for each.
+  if (tap.picture && (typeof tap.picture.emoji !== "string" || !tap.picture.emoji)) return false;
+  if (tap.showWords === false && tap.options?.some((o) => !o.emoji)) return false;
   return single.has(tap.format) || ["choose_all", "order", "match", "spell", "build_word"].includes(tap.format);
 }
 module.exports = { answerFor, supported };
