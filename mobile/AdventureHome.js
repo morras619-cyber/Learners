@@ -119,7 +119,13 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             </Text>
           </View>
           <Image
-            source={completed ? mascotExpression(buddy, "excited") : mission[8] === "pizza" ? pizza : art[mission[8]]}
+            source={
+              completed
+                ? mascotExpression(buddy, "excited")
+                : mission[8] === "pizza"
+                  ? pizza
+                  : art[mission[8]]
+            }
             style={[
               s.pizza,
               responsive.stacked && { width: 56, height: 56 },
@@ -145,7 +151,13 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
       </View>
       {active && (
         <View style={s.calendar}>
-          <Mascot source={mascotExpression(buddy, answer !== null && answer === active[5] ? "excited" : "neutral")} style={{ width: 80, height: 90, alignSelf: "center" }} />
+          <Mascot
+            source={mascotExpression(
+              buddy,
+              answer !== null && answer === active[5] ? "excited" : "neutral",
+            )}
+            style={{ width: 80, height: 90, alignSelf: "center" }}
+          />
           <Text style={s.label}>{active[lang ? 3 : 2]}</Text>
           {active[4].map((v, i) => (
             <Pressable

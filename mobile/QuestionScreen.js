@@ -216,7 +216,10 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
               {state.done ? (
                 <>
                   <Text style={s.question}>{t("Activity complete!", "Aktiwiteit voltooi!")}</Text>
-                  <Mascot source={mascotExpression(buddy, "excited")} style={{ width: 130, height: 150, alignSelf: "center" }} />
+                  <Mascot
+                    source={mascotExpression(buddy, "excited")}
+                    style={{ width: 130, height: 150, alignSelf: "center" }}
+                  />
                   <Text style={s.body}>
                     {t("You explored equivalent fractions.", "Jy het gelykwaardige breuke verken.")}
                   </Text>
@@ -254,7 +257,15 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                           ],
                         }}
                       >
-                        <Mascot source={mascotExpression(buddy, state.checked && state.selected === item.correct ? "excited" : "neutral")} style={{ width: "100%", height: "100%" }} />
+                        <Mascot
+                          source={mascotExpression(
+                            buddy,
+                            state.checked && state.selected === item.correct
+                              ? "excited"
+                              : "neutral",
+                          )}
+                          style={{ width: "100%", height: "100%" }}
+                        />
                       </Animated.View>
                       <ImageBackground
                         source={require("./assets/adventure/wood.webp")}

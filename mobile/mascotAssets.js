@@ -50,7 +50,9 @@ const poses = {
     excited: require("./assets/mascots/optimised/zebra-excited.webp"),
   },
 };
-export const buddies = Object.fromEntries(Object.entries(poses).map(([id, pose]) => [id, pose.full]));
+export const buddies = Object.fromEntries(
+  Object.entries(poses).map(([id, pose]) => [id, pose.full]),
+);
 
 // Resolve by the existing full-body image source, preserving the selected companion.
 export function mascotExpression(source, expression = "full") {

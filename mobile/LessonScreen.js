@@ -91,7 +91,10 @@ export default function LessonScreen({ lang, buddy, onClose }) {
                 gap: 10,
               }}
             >
-              <Mascot source={mascotExpression(buddy, "neutral")} style={{ width: 82, height: 105 }} />
+              <Mascot
+                source={mascotExpression(buddy, "neutral")}
+                style={{ width: 82, height: 105 }}
+              />
               <View
                 style={[
                   s.bubble,

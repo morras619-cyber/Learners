@@ -2,7 +2,12 @@ name: Mascot asset inventory
 on:
   push:
     branches: [learners-mobile-development]
-    paths: [".github/workflows/mascot-inventory.yml", "mobile/assets/mascots/**/*.png", "mobile/assets/mascots/inventory.json"]
+    paths:
+      [
+        ".github/workflows/mascot-inventory.yml",
+        "mobile/assets/mascots/**/*.png",
+        "mobile/assets/mascots/inventory.json",
+      ]
 permissions:
   contents: write
 jobs:

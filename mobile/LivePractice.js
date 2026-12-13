@@ -467,7 +467,15 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           )}
           {feedback && !feedback.help ? (
             <View style={s.card}>
-              <Mascot source={mascotExpression(buddy, feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome) ? "excited" : "neutral")} style={s.mascot} />
+              <Mascot
+                source={mascotExpression(
+                  buddy,
+                  feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)
+                    ? "excited"
+                    : "neutral",
+                )}
+                style={s.mascot}
+              />
               <Text style={s.heading}>
                 {feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)
                   ? t("Well done!", "Mooi so!")
