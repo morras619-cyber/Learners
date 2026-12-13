@@ -1,2 +1,3 @@
 # Learners World
+
 Meaningful educational gameplay, not reskinned quizzes. First candidate Pizza Shop Grade 6 fractions: read orders, manipulate mathematically accurate equal portions, compare/equate/add within curriculum, feedback and reduced assistance. Other candidates Supermarket Manager, Word Detective, Science Lab, Power the Town, Time Travellers, Treasure Island, Bridge Builder, Story Builder, Grow Your Garden. Reusable mechanics, bilingual instructions, accessible alternatives. Separate game evidence from mastery. React/SVG/CSS/Canvas/TypeScript first; assess Phaser if useful. Stages: architecture audit, separate assets, playable environment, teaching mechanics, Brain integration, polish and tests; approval between stages.

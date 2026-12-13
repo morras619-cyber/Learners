@@ -1,2 +1,3 @@
 # Decision log — 12 December 2026
+
 Founder direction: educational accuracy first, engaging app, organised dashboard with practice and exams, photo homework assistance without external AI APIs. Documentation-only commit to development branch authorised. Proposed, not final: five tabs, eight experiences, monthly reports, R69/month, local OCR candidates, printed maths first, Android/PWA first, roadmap and visual specs. Open: brand clearance, final navigation/mockups, existing feature audit, OCR feasibility, privacy, curriculum validation, pricing and real-user evidence. Existing repo rules remain binding; no implementation authorised.

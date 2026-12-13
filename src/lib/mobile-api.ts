@@ -3,7 +3,10 @@ import { getDb } from "@/db/client";
 import { findLearnerSession } from "@/lib/family-device";
 
 export function mobileJson(body: unknown, status = 200) {
-  return Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+  return Response.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+  });
 }
 
 export function mobileBearer(header: string | null): string | undefined {
@@ -13,7 +16,8 @@ export function mobileBearer(header: string | null): string | undefined {
 
 export async function mobileLearner(request: Request) {
   const cfg = getConfig();
-  if (cfg.isProduction) return { ok: false as const, response: mobileJson({ error: "not_found" }, 404) };
+  if (cfg.isProduction)
+    return { ok: false as const, response: mobileJson({ error: "not_found" }, 404) };
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return { ok: false as const, response: mobileJson({ error: "unauthorized" }, 401) };
   const session = await findLearnerSession(getDb(), token);

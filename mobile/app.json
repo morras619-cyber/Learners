@@ -11,10 +11,7 @@
     "ios": {
       "supportsTablet": true
     },
-    "plugins": [
-      "expo-font",
-      "expo-secure-store"
-    ],
+    "plugins": ["expo-font", "expo-secure-store"],
     "owner": "morras619s-team",
     "extra": {
       "eas": {
