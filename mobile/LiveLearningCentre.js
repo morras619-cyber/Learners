@@ -43,9 +43,14 @@ export default function LiveLearningCentre({
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticError, setDiagnosticError] = useState(null);
   const diagnosticRequest = useRef(0);
-  const currentDiagnostic = diagnostic?.topic === topic && diagnostic?.token === token && diagnostic?.retry === retry
-    ? diagnostic.data : null;
-  const currentDiagnosticError = diagnosticError?.topic === topic && diagnosticError?.token === token && diagnosticError?.retry === retry;
+  const currentDiagnostic =
+    diagnostic?.topic === topic && diagnostic?.token === token && diagnostic?.retry === retry
+      ? diagnostic.data
+      : null;
+  const currentDiagnosticError =
+    diagnosticError?.topic === topic &&
+    diagnosticError?.token === token &&
+    diagnosticError?.retry === retry;
 
   const openSession = (id) => {
     setSessionId(id);
@@ -88,17 +93,27 @@ export default function LiveLearningCentre({
     if (!topic || profile.gradeNumber !== 6) return;
     let live = true;
     const request = ++diagnosticRequest.current;
-    api.topicSteps(token, topic).then((data) => {
-      if (!live || request !== diagnosticRequest.current) return;
-      if (data.version !== 1 || data.topicId !== topic || !data.checkup || !Array.isArray(data.steps))
-        throw Error("invalid_response");
-      setDiagnostic({ topic, token, retry, data });
-    }).catch((e) => {
-      if (!live || request !== diagnosticRequest.current) return;
-      if (e.message === "unauthorized") expired();
-      else if (e.message !== "not_available") setDiagnosticError({ topic, token, retry });
-    });
-    return () => { live = false; };
+    api
+      .topicSteps(token, topic)
+      .then((data) => {
+        if (!live || request !== diagnosticRequest.current) return;
+        if (
+          data.version !== 1 ||
+          data.topicId !== topic ||
+          !data.checkup ||
+          !Array.isArray(data.steps)
+        )
+          throw Error("invalid_response");
+        setDiagnostic({ topic, token, retry, data });
+      })
+      .catch((e) => {
+        if (!live || request !== diagnosticRequest.current) return;
+        if (e.message === "unauthorized") expired();
+        else if (e.message !== "not_available") setDiagnosticError({ topic, token, retry });
+      });
+    return () => {
+      live = false;
+    };
   }, [api, token, topic, retry, profile.gradeNumber]);
   const data = isCurrent(result) ? result.data : null;
   const error = isCurrent(failure);
@@ -147,7 +162,8 @@ export default function LiveLearningCentre({
     setStartError(false);
     try {
       const result = await api.startCheckup(token, topic);
-      if (result.version !== 1 || typeof result.sessionId !== "string") throw Error("invalid_response");
+      if (result.version !== 1 || typeof result.sessionId !== "string")
+        throw Error("invalid_response");
       setCheckupId(result.sessionId);
       onPracticeChange?.(true);
     } catch (e) {
@@ -161,13 +177,21 @@ export default function LiveLearningCentre({
   };
   if (checkupId)
     return (
-      <LiveCheckup key={checkupId} api={api} token={token} topicId={topic} sessionId={checkupId}
-        lang={lang} buddy={buddy} onExpired={onExpired}
+      <LiveCheckup
+        key={checkupId}
+        api={api}
+        token={token}
+        topicId={topic}
+        sessionId={checkupId}
+        lang={lang}
+        buddy={buddy}
+        onExpired={onExpired}
         onClose={() => {
           setCheckupId(null);
           onPracticeChange?.(false);
           R((n) => n + 1);
-        }} />
+        }}
+      />
     );
   if (sessionId)
     return (
@@ -296,12 +320,31 @@ export default function LiveLearningCentre({
               {currentDiagnostic && (
                 <View style={s.diagnostic}>
                   <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
-                  <Text style={s.body}>{t("Try a few questions on your own. It helps us choose what to learn next.", "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.")}</Text>
+                  <Text style={s.body}>
+                    {t(
+                      "Try a few questions on your own. It helps us choose what to learn next.",
+                      "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
+                    )}
+                  </Text>
                   {currentDiagnostic.checkup.doneToday ? (
-                    <Text style={s.body}>{t("Done for today. Come back tomorrow.", "Klaar vir vandag. Kom môre terug.")}</Text>
+                    <Text style={s.body}>
+                      {t(
+                        "Done for today. Come back tomorrow.",
+                        "Klaar vir vandag. Kom môre terug.",
+                      )}
+                    </Text>
                   ) : (
-                    <Pressable accessibilityRole="button" disabled={starting} onPress={startDiagnostic} style={s.button}>
-                      <Text style={s.label}>{currentDiagnostic.checkup.unfinished ? t("Carry on check-up", "Gaan voort met kontrole") : t("Start check-up", "Begin kontrole")}</Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      disabled={starting}
+                      onPress={startDiagnostic}
+                      style={s.button}
+                    >
+                      <Text style={s.label}>
+                        {currentDiagnostic.checkup.unfinished
+                          ? t("Carry on check-up", "Gaan voort met kontrole")
+                          : t("Start check-up", "Begin kontrole")}
+                      </Text>
                     </Pressable>
                   )}
                   {currentDiagnostic.steps.length > 0 && (
@@ -313,15 +356,29 @@ export default function LiveLearningCentre({
                           {!!skill.whyText && <Text style={s.body}>{skill.whyText}</Text>}
                         </View>
                       ))}
-                      <Text style={s.body}>{t("Personalised lesson activities are not connected yet.", "Persoonlike lesaktiwiteite is nog nie gekoppel nie.")}</Text>
+                      <Text style={s.body}>
+                        {t(
+                          "Personalised lesson activities are not connected yet.",
+                          "Persoonlike lesaktiwiteite is nog nie gekoppel nie.",
+                        )}
+                      </Text>
                     </View>
                   )}
-                  {!!currentDiagnostic.journeys?.length && <Text style={s.body}>{t("Your teaching journey is available on the website. Mobile journeys are coming later.", "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.")}</Text>}
+                  {!!currentDiagnostic.journeys?.length && (
+                    <Text style={s.body}>
+                      {t(
+                        "Your teaching journey is available on the website. Mobile journeys are coming later.",
+                        "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
+                      )}
+                    </Text>
+                  )}
                 </View>
               )}
               {currentDiagnosticError && (
                 <View style={s.diagnostic}>
-                  <Text accessibilityRole="alert" style={s.body}>{t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}</Text>
+                  <Text accessibilityRole="alert" style={s.body}>
+                    {t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}
+                  </Text>
                   {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                 </View>
               )}

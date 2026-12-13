@@ -8,9 +8,13 @@ const { diagnosticAnswer, checkupView } = require("./liveCheckup.cjs");
 
 function Action({ label, onPress, disabled, selected, primary }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled, selected: !!selected }}
-      disabled={disabled} onPress={onPress}
-      style={[s.button, primary && s.primary, selected && s.selected, disabled && s.disabled]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled, selected: !!selected }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.button, primary && s.primary, selected && s.selected, disabled && s.disabled]}
+    >
       <Text style={[s.label, primary && s.white]}>{label}</Text>
     </Pressable>
   );
@@ -18,45 +22,87 @@ function Action({ label, onPress, disabled, selected, primary }) {
 
 function Question({ question, lang, busy, submit }) {
   const [value, setValue] = useState("");
-  const t = (en, af) => lang ? af : en;
+  const t = (en, af) => (lang ? af : en);
   const answer = diagnosticAnswer(question, value);
   return (
     <View style={s.stack}>
       <Text style={s.heading}>{question.prompt}</Text>
-      {question.visual && <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />}
+      {question.visual && (
+        <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
+      )}
       {question.type === "multiple_choice" ? (
         (question.choices || []).map((choice) => (
-          <Action key={choice.key} label={choice.label} selected={value === choice.key}
-            disabled={busy} onPress={() => setValue(choice.key)} />
+          <Action
+            key={choice.key}
+            label={choice.label}
+            selected={value === choice.key}
+            disabled={busy}
+            onPress={() => setValue(choice.key)}
+          />
         ))
       ) : (
         <>
-          <TextInput style={s.input} value={value} onChangeText={setValue}
-            editable={!busy} maxLength={50} autoCorrect={false} autoCapitalize="none"
-            accessibilityLabel={t("Your answer", "Jou antwoord")} keyboardType="number-pad"
-            showSoftInputOnFocus={false} />
+          <TextInput
+            style={s.input}
+            value={value}
+            onChangeText={setValue}
+            editable={!busy}
+            maxLength={50}
+            autoCorrect={false}
+            autoCapitalize="none"
+            accessibilityLabel={t("Your answer", "Jou antwoord")}
+            keyboardType="number-pad"
+            showSoftInputOnFocus={false}
+          />
           <View style={s.keys}>
-            {[..."123456789", "/", "0", " "].filter((k) => question.type === "fraction" || /^\d$/.test(k)).map((k) => (
-              <Pressable key={k} accessibilityRole="button" accessibilityLabel={k === " " ? t("Space", "Spasie") : k}
-                disabled={busy} style={s.key} onPress={() => setValue((old) => (old + k).slice(0, 50))}>
-                <Text style={s.label}>{k === " " ? t("Space", "Spasie") : k}</Text>
-              </Pressable>
-            ))}
+            {[..."123456789", "/", "0", " "]
+              .filter((k) => question.type === "fraction" || /^\d$/.test(k))
+              .map((k) => (
+                <Pressable
+                  key={k}
+                  accessibilityRole="button"
+                  accessibilityLabel={k === " " ? t("Space", "Spasie") : k}
+                  disabled={busy}
+                  style={s.key}
+                  onPress={() => setValue((old) => (old + k).slice(0, 50))}
+                >
+                  <Text style={s.label}>{k === " " ? t("Space", "Spasie") : k}</Text>
+                </Pressable>
+              ))}
           </View>
-          <Action label={t("Delete last character", "Vee laaste karakter uit")} disabled={busy}
-            onPress={() => setValue((old) => old.slice(0, -1))} />
+          <Action
+            label={t("Delete last character", "Vee laaste karakter uit")}
+            disabled={busy}
+            onPress={() => setValue((old) => old.slice(0, -1))}
+          />
         </>
       )}
-      <Action primary label={t("Continue", "Gaan voort")} disabled={busy || !answer}
-        onPress={() => submit(answer)} />
-      <Action label={t("I'm not sure", "Ek is nie seker nie")} disabled={busy}
-        onPress={() => submit(diagnosticAnswer(question, "", true))} />
+      <Action
+        primary
+        label={t("Continue", "Gaan voort")}
+        disabled={busy || !answer}
+        onPress={() => submit(answer)}
+      />
+      <Action
+        label={t("I'm not sure", "Ek is nie seker nie")}
+        disabled={busy}
+        onPress={() => submit(diagnosticAnswer(question, "", true))}
+      />
     </View>
   );
 }
 
-export default function LiveCheckup({ api, token, topicId, sessionId, lang, buddy, onClose, onExpired }) {
-  const t = (en, af) => lang ? af : en;
+export default function LiveCheckup({
+  api,
+  token,
+  topicId,
+  sessionId,
+  lang,
+  buddy,
+  onClose,
+  onExpired,
+}) {
+  const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -67,15 +113,21 @@ export default function LiveCheckup({ api, token, topicId, sessionId, lang, budd
   useEffect(() => {
     alive.current = true;
     let live = true;
-    api.checkup(token, sessionId).then((data) => {
-      if (live) setView(checkupView(data, sessionId, topicId));
-    }).catch((e) => {
-      if (live) {
-        if (e.message === "unauthorized") expired();
-        else setError(e.message);
-      }
-    });
-    return () => { live = false; alive.current = false; };
+    api
+      .checkup(token, sessionId)
+      .then((data) => {
+        if (live) setView(checkupView(data, sessionId, topicId));
+      })
+      .catch((e) => {
+        if (live) {
+          if (e.message === "unauthorized") expired();
+          else setError(e.message);
+        }
+      });
+    return () => {
+      live = false;
+      alive.current = false;
+    };
   }, [api, token, sessionId, topicId, reload]);
   const refresh = () => {
     setView(null);
@@ -105,29 +157,67 @@ export default function LiveCheckup({ api, token, topicId, sessionId, lang, budd
   return (
     <View style={s.root}>
       <View style={s.top}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t("Leave check-up", "Verlaat kontrole")}
-          disabled={busy} onPress={onClose} style={s.close}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("Leave check-up", "Verlaat kontrole")}
+          disabled={busy}
+          onPress={onClose}
+          style={s.close}
+        >
           <Ionicons name="close" size={27} color="#105B56" />
         </Pressable>
         <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
       </View>
-      {view?.showsDraft && <Text style={s.notice}>{t("Prototype - content not yet teacher-reviewed", "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}</Text>}
+      {view?.showsDraft && (
+        <Text style={s.notice}>
+          {t(
+            "Prototype - content not yet teacher-reviewed",
+            "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+          )}
+        </Text>
+      )}
       {error ? (
         <View style={s.card}>
-          <Text accessibilityRole="alert" style={s.body}>{t("Could not continue. Reload your saved check-up.", "Kon nie voortgaan nie. Herlaai jou gestoorde kontrole.")}</Text>
-          <Action label={t("Reload check-up", "Herlaai kontrole")} disabled={busy} onPress={refresh} />
+          <Text accessibilityRole="alert" style={s.body}>
+            {t(
+              "Could not continue. Reload your saved check-up.",
+              "Kon nie voortgaan nie. Herlaai jou gestoorde kontrole.",
+            )}
+          </Text>
+          <Action
+            label={t("Reload check-up", "Herlaai kontrole")}
+            disabled={busy}
+            onPress={refresh}
+          />
         </View>
-      ) : !view ? <ActivityIndicator color="#105B56" /> : view.completed ? (
+      ) : !view ? (
+        <ActivityIndicator color="#105B56" />
+      ) : view.completed ? (
         <View style={s.card}>
           <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-          <Text style={s.heading}>{t("Well done! Check-up complete.", "Mooi so! Kontrole voltooi.")}</Text>
-          <Text style={s.body}>{t("Thank you for trying your best. Come back to see your next steps.", "Dankie dat jy jou bes probeer het. Kom terug om jou volgende stappe te sien.")}</Text>
+          <Text style={s.heading}>
+            {t("Well done! Check-up complete.", "Mooi so! Kontrole voltooi.")}
+          </Text>
+          <Text style={s.body}>
+            {t(
+              "Thank you for trying your best. Come back to see your next steps.",
+              "Dankie dat jy jou bes probeer het. Kom terug om jou volgende stappe te sien.",
+            )}
+          </Text>
           <Action primary label={t("Finish", "Klaar")} onPress={onClose} disabled={busy} />
         </View>
       ) : (
         <>
-          <Text style={s.body}>{t("Question", "Vraag")} {view.index + 1}</Text>
-          <Question key={view.index} question={view.current} lang={lang} busy={busy} submit={submit} />
+          <Text style={s.body}>
+            {t("Question", "Vraag")} {view.index + 1}
+          </Text>
+          <Question
+            key={view.index}
+            question={view.current}
+            lang={lang}
+            busy={busy}
+            submit={submit}
+          />
         </>
       )}
     </View>
@@ -139,17 +229,56 @@ const s = StyleSheet.create({
   close: { minWidth: 44, minHeight: 44, justifyContent: "center", alignItems: "center" },
   stack: { gap: 14 },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 16 },
-  heading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 24, color: "#193C38", textAlign: "center" },
-  label: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: "#193C38", textAlign: "center" },
-  body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, color: "#526D67", textAlign: "center" },
+  heading: {
+    fontFamily: "NunitoSans_800ExtraBold",
+    fontSize: 24,
+    color: "#193C38",
+    textAlign: "center",
+  },
+  label: {
+    fontFamily: "NunitoSans_800ExtraBold",
+    fontSize: 17,
+    color: "#193C38",
+    textAlign: "center",
+  },
+  body: {
+    fontFamily: "NunitoSans_400Regular",
+    fontSize: 16,
+    color: "#526D67",
+    textAlign: "center",
+  },
   notice: { color: "#526D67", textAlign: "center", fontSize: 14 },
-  button: { minHeight: 48, padding: 14, borderRadius: 14, backgroundColor: "white", borderWidth: 1, borderColor: "#CAD9D4", justifyContent: "center" },
+  button: {
+    minHeight: 48,
+    padding: 14,
+    borderRadius: 14,
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderColor: "#CAD9D4",
+    justifyContent: "center",
+  },
   primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
   white: { color: "white" },
   selected: { backgroundColor: "#D9ECE6", borderColor: "#105B56", borderWidth: 2 },
   disabled: { opacity: 0.45 },
-  input: { borderWidth: 1, borderColor: "#105B56", borderRadius: 14, backgroundColor: "white", padding: 14, fontSize: 25, color: "#193C38", textAlign: "center" },
+  input: {
+    borderWidth: 1,
+    borderColor: "#105B56",
+    borderRadius: 14,
+    backgroundColor: "white",
+    padding: 14,
+    fontSize: 25,
+    color: "#193C38",
+    textAlign: "center",
+  },
   keys: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
-  key: { width: "29%", minHeight: 46, padding: 10, backgroundColor: "white", borderRadius: 12, justifyContent: "center" },
+  key: {
+    width: "29%",
+    minHeight: 46,
+    padding: 10,
+    backgroundColor: "white",
+    borderRadius: 12,
+    justifyContent: "center",
+  },
   mascot: { height: 125, width: 125, alignSelf: "center" },
 });

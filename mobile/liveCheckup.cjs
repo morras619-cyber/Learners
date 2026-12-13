@@ -15,13 +15,23 @@ function diagnosticAnswer(question, value, notSure = false) {
   return null;
 }
 function checkupView(data, sessionId, topicId) {
-  if (data?.version !== 1 || data.sessionId !== sessionId || data.topicId !== topicId ||
-      data.kind !== "checkup" || data.help !== null ||
-      !Number.isInteger(data.index) || !Number.isInteger(data.total) ||
-      data.index < 0 || data.total < 1 || data.index > data.total ||
-      typeof data.completed !== "boolean" ||
-      (!data.completed && (!data.current || data.index >= data.total ||
-        !["numeric", "fraction", "multiple_choice"].includes(data.current.type))))
+  if (
+    data?.version !== 1 ||
+    data.sessionId !== sessionId ||
+    data.topicId !== topicId ||
+    data.kind !== "checkup" ||
+    data.help !== null ||
+    !Number.isInteger(data.index) ||
+    !Number.isInteger(data.total) ||
+    data.index < 0 ||
+    data.total < 1 ||
+    data.index > data.total ||
+    typeof data.completed !== "boolean" ||
+    (!data.completed &&
+      (!data.current ||
+        data.index >= data.total ||
+        !["numeric", "fraction", "multiple_choice"].includes(data.current.type)))
+  )
     throw Error("invalid_response");
   return data;
 }

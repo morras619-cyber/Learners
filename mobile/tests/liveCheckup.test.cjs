@@ -17,11 +17,23 @@ test("numeric and fraction inputs keep the server marking contract", () => {
   assert.deepEqual(diagnosticAnswer({ type: "fraction", allowWhole: true }, "2"), { answer: "2" });
 });
 test("check-up view accepts server follow-ups and rejects foreign or teaching sessions", () => {
-  const data = { version: 1, sessionId: "s", topicId: "t", kind: "checkup", help: null,
-    index: 12, total: 14, completed: false, current: { type: "numeric" } };
+  const data = {
+    version: 1,
+    sessionId: "s",
+    topicId: "t",
+    kind: "checkup",
+    help: null,
+    index: 12,
+    total: 14,
+    completed: false,
+    current: { type: "numeric" },
+  };
   assert.equal(checkupView(data, "s", "t"), data);
   assert.throws(() => checkupView(data, "other", "t"));
   assert.throws(() => checkupView({ ...data, kind: "guided" }, "s", "t"));
   assert.throws(() => checkupView({ ...data, help: {} }, "s", "t"));
-  assert.equal(checkupView({ ...data, completed: true, index: 14, current: null }, "s", "t").completed, true);
+  assert.equal(
+    checkupView({ ...data, completed: true, index: 14, current: null }, "s", "t").completed,
+    true,
+  );
 });
