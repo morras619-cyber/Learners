@@ -55,6 +55,15 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
       )}
+      {example && (
+        <View style={s.card}>
+          <Text style={s.label}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
+          <Text style={s.label}>{example.prompt}</Text>
+          {example.steps?.map((step, i) => (
+            <Text key={i} style={s.body}>{typeof step === "string" ? step : step.say}</Text>
+          ))}
+        </View>
+      )}
       <Text style={s.heading}>{question.prompt}</Text>
       {!!question.visualText && <Text style={s.body}>{question.visualText}</Text>}
       {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
@@ -110,12 +119,6 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button label={t("Show me how", "Wys my hoe")} disabled={busy} onPress={onExample} />
       )}
-      {example && (
-        <View style={s.card}>
-          <Text style={s.label}>{example.prompt}</Text>
-          {example.steps?.map((step, i) => <Text key={i} style={s.body}>{typeof step === "string" ? step : step.say}</Text>)}
-        </View>
-      )}
       <Button label={t("Check answer", "Kontroleer antwoord")} disabled={busy || encoded === null} onPress={() => onAnswer(encoded, hint)} />
       {help && <Button label={t("Show me the answer", "Wys my die antwoord")} disabled={busy} onPress={onGiveUp} />}
     </View>
@@ -138,12 +141,26 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const expired = useEffectEvent(() => onExpired());
   useEffect(() => {
     let live = true;
-    Promise.all([api.practice(token, sessionId), SecureStore.getItemAsync(hintKey)]).then(([data, saved]) => {
+    Promise.all([api.practice(token, sessionId), SecureStore.getItemAsync(hintKey)]).then(async ([data, saved]) => {
       if (!live) return;
       if (data.version !== 1 || data.sessionId !== sessionId) throw Error("invalid_response");
       const indices = saved ? JSON.parse(saved) : [];
       if (!Array.isArray(indices) || indices.some((i) => !Number.isInteger(i) || i < 0)) throw Error("invalid_hint_state");
       hinted.current = new Set([...hinted.current, ...indices]);
+      // The server decides when a new topic needs an introductory example.
+      if (data.startWithTutor && !data.noHints && !data.help && !data.completed) {
+        try {
+          const intro = await api.examplePractice(token, sessionId);
+          if (intro.version !== 1 || !Array.isArray(intro.steps))
+            throw Error("invalid_response");
+          if (live) setExample(intro);
+        } catch (e) {
+          // Some templates cannot produce a distinct example. The server explicitly
+          // permits continuing in that case; other failures require a reload.
+          if (e.message !== "not_available") throw e;
+        }
+      }
+      if (!live) return;
       setView(data);
       setReady(true);
     }).catch((e) => {
@@ -190,7 +207,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   });
   const showExample = () => run(async () => {
     const data = await api.examplePractice(token, sessionId);
-    if (data.version !== 1) throw Error("invalid_response");
+    if (data.version !== 1 || !Array.isArray(data.steps)) throw Error("invalid_response");
     setExample(data);
   });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
