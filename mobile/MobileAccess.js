@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
-import LiveLearningCentre from "./LiveLearningCentre";
+import LiveLearner from "./LiveLearner";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
@@ -181,6 +181,19 @@ export default function MobileAccess({
     busy: t("Try again later.", "Probeer later weer."),
     device_busy: t("Try again later.", "Probeer later weer."),
   };
+  if (stage === "profile" && profile && sessionToken) {
+    return (
+      <LiveLearner
+        api={api}
+        token={sessionToken}
+        profile={profile}
+        buddy={buddies[profile.avatarKey] || buddies.lion}
+        onExpired={expire}
+        onLogout={logout}
+        busy={busy}
+      />
+    );
+  }
   return (
     <SafeAreaView style={s.safe}>
       <ImageBackground source={require("./assets/adventure/landscape.webp")} style={{ flex: 1 }}>
@@ -271,23 +284,7 @@ export default function MobileAccess({
                   disabled={busy}
                 />
               </>
-            ) : (
-              <>
-                <Image source={buddies[profile.avatarKey] || buddies.lion} style={s.buddy} />
-                <Text style={s.title}>{profile.nickname}</Text>
-                <Text style={s.body}>
-                  {t("Grade", "Graad")} {profile.gradeNumber}
-                </Text>
-                <LiveLearningCentre
-                  api={api}
-                  token={sessionToken}
-                  profile={profile}
-                  buddy={buddies[profile.avatarKey] || buddies.lion}
-                  onExpired={expire}
-                />
-                <ActionButton label={t("Sign out", "Meld af")} onPress={logout} disabled={busy} />
-              </>
-            )}
+            ) : null}
             {error && (
               <Text accessibilityRole="alert" style={s.body}>
                 {messages[error] ||
@@ -359,5 +356,4 @@ const s = StyleSheet.create({
     padding: 10,
     borderRadius: 14,
   },
-  buddy: { width: 160, height: 180, resizeMode: "contain", alignSelf: "center" },
 });
