@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
 import { Image, ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AdventureHome from "./AdventureHome";
@@ -16,6 +17,16 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
       <View style={s.header}>
         <Image source={require("./assets/lion.webp")} style={s.logo} />
         <Text style={s.brand}>Learners</Text>
+        {page !== "home" && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Home", "Tuis")}
+            onPress={() => setPage("home")}
+            style={s.homeButton}
+          >
+            <Ionicons name="home-outline" size={23} color="#FFF7E6" />
+          </Pressable>
+        )}
         <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
           <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
         </Pressable>
@@ -41,14 +52,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
               open={open}
             />
           ) : (
-            <View style={s.panel}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => setPage("home")}
-                style={s.button}
-              >
-                <Text style={s.label}>{t("Home", "Tuis")}</Text>
-              </Pressable>
+            <View style={[s.panel, page === "learn" && s.learningPanel]}>
               {page === "learn" ? (
                 <LiveLearningCentre
                   api={api}
@@ -78,6 +82,8 @@ const s = StyleSheet.create({
   background: { flex: 1, backgroundColor: "#FFF7E6" },
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
+  learningPanel: { paddingTop: 0 },
+  homeButton: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
   button: {
     minHeight: 48,
     justifyContent: "center",
