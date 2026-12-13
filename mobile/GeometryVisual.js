@@ -62,5 +62,65 @@ export default function GeometryVisual({ v }) {
     if(!["segment","ray","line"].includes(v.lines))return null;
     return <Frame width={200} height={80}><Segment a={[30,40]} b={[170,40]}/>{v.lines==="line"?arrow(30,40,-1):<Mark x={30} y={40}/>} {v.lines==="segment"?<Mark x={170} y={40}/>:arrow(170,40,1)}</Frame>;
   }
+  if (v.kind === "solid" || v.kind === "cuboid") {
+    const solid = v.kind === "cuboid" ? "rectangularPrism" : v.solid;
+    const box = (l,w,h,cubes) => {
+      if (![l,w,h].every(n=>Number.isFinite(n)&&n>0&&n<=1000)) return null;
+      if(cubes && ![l,w,h].every(n=>Number.isInteger(n)&&n<=20)) return null;
+      const unit=Math.min(130/(l+w*0.5),100/(h+w*0.5),30);
+      const L=l*unit,H=h*unit,dx=w*unit/2,dy=w*unit/2;
+      const x=25,y=15+dy;
+      const a=[x,y],b=[x+L,y],c=[x+L,y+H],d=[x,y+H];
+      const shift=([px,py])=>[px+dx,py-dy];
+      return <Frame width={240} height={175}>
+        <Outline points={[a,b,c,d]} color={teal}/>
+        <Outline points={[a,shift(a),shift(b),b]} color={teal}/>
+        <Outline points={[b,shift(b),shift(c),c]} color={teal}/>
+        {cubes&&Array.from({length:l-1},(_,i)=>{const p=[x+(i+1)*unit,y];return <React.Fragment key={"l"+i}><Segment a={p} b={[p[0],y+H]} color={teal}/><Segment a={p} b={shift(p)} color={teal}/></React.Fragment>;})}
+        {cubes&&Array.from({length:h-1},(_,i)=>{const p=[x+L,y+(i+1)*unit];return <React.Fragment key={"h"+i}><Segment a={[x,p[1]]} b={p} color={teal}/><Segment a={p} b={shift(p)} color={teal}/></React.Fragment>;})}
+        {cubes&&Array.from({length:w-1},(_,i)=>{const offset=(i+1)*unit/2;return <React.Fragment key={"w"+i}><Segment a={[x+offset,y-offset]} b={[x+L+offset,y-offset]} color={teal}/><Segment a={[x+L+offset,y-offset]} b={[x+L+offset,y+H-offset]} color={teal}/></React.Fragment>;})}
+        {v.kind==="cuboid"&&!cubes&&<>
+          <Text style={{position:"absolute",left:x,top:y+H+4,width:L,textAlign:"center",color:ink,fontSize:12}}>{l} cm</Text>
+          <Text style={{position:"absolute",left:x+L+dx+4,top:y+H/2-dy/2-8,color:ink,fontSize:12}}>{h} cm</Text>
+          <Text style={{position:"absolute",left:x+L+dx/2,top:y+H-dy/2+5,color:ink,fontSize:12}}>{w} cm</Text>
+        </>}
+      </Frame>;
+    };
+    if(v.kind==="cuboid")return box(v.l,v.w,v.h,v.cubes);
+    if(solid==="cube")return box(3,3,3,false);
+    if(solid==="rectangularPrism")return box(5,2,3,false);
+    if(solid==="sphere")return <Frame width={200} height={160}><Ring color={teal}/><View style={{position:"absolute",left:35,top:62,width:130,height:36,borderRadius:65,borderWidth:1,borderColor:teal}}/></Frame>;
+    if(solid==="cylinder"||solid==="cone"){
+      const cone=solid==="cone";
+      return <Frame width={200} height={160}>
+        {cone?<><Segment a={[100,15]} b={[40,128]} color={teal}/><Segment a={[100,15]} b={[160,128]} color={teal}/></>:<>
+          <View style={{position:"absolute",left:40,top:17,width:120,height:30,borderRadius:60,borderWidth:2,borderColor:teal}}/>
+          <Segment a={[40,32]} b={[40,128]} color={teal}/><Segment a={[160,32]} b={[160,128]} color={teal}/>
+        </>}
+        <View style={{position:"absolute",left:40,top:113,width:120,height:30,borderRadius:60,borderWidth:2,borderColor:teal}}/>
+      </Frame>;
+    }
+    if(solid==="triangularPrism")return <Frame width={200} height={160}><Outline points={[[20,140],[80,140],[50,80]]} color={teal}/><Outline points={[[50,80],[150,40],[180,100],[80,140]]} color={teal}/><Segment a={[20,140]} b={[120,100]} color={teal}/><Segment a={[120,100]} b={[180,100]} color={teal}/><Segment a={[120,100]} b={[150,40]} color={teal}/></Frame>;
+    if(solid==="squarePyramid")return <Frame width={200} height={160}><Outline points={[[30,135],[130,135],[170,108],[70,108]]} color={teal}/>{[[30,135],[130,135],[170,108],[70,108]].map((p,i)=><Segment key={i} a={[100,15]} b={p} color={teal}/>)}</Frame>;
+    if(solid==="tetrahedron")return <Frame width={200} height={160}><Outline points={[[25,135],[150,140],[175,100]]} color={teal}/>{[[25,135],[150,140],[175,100]].map((p,i)=><Segment key={i} a={[95,15]} b={p} color={teal}/>)}</Frame>;
+    return null;
+  }
+  if(v.kind==="stickPattern"){
+    if(!Array.isArray(v.stages)||!v.stages.every(n=>Number.isInteger(n)&&n>0&&n<=10)||!["squares","triangles","dotSquares"].includes(v.pattern))return null;
+    return <View style={{flexDirection:"row",flexWrap:"wrap",justifyContent:"center",gap:12}}>
+      {v.stages.map((n,i)=>{
+        const u=20;
+        return <View key={i} style={{alignItems:"center",gap:4}}>
+          <Frame width={v.pattern==="triangles"?(n+1)*u/2+4:n*u+4} height={v.pattern==="dotSquares"?n*u+4:u+4}>
+            {v.pattern==="dotSquares"?Array.from({length:n*n},(_,j)=><Mark key={j} x={(j%n)*u+u/2} y={Math.floor(j/n)*u+u/2} color={teal}/>):
+            Array.from({length:n},(_,j)=>v.pattern==="squares"?
+              <Outline key={j} points={[[j*u+2,2],[(j+1)*u+2,2],[(j+1)*u+2,u+2],[j*u+2,u+2]]} color={teal}/>:
+              <Outline key={j} points={[[j*u/2+2,j%2?2:u+2],[(j+1)*u/2+2,j%2?u+2:2],[(j+2)*u/2+2,j%2?2:u+2]]} color={teal}/>)}
+          </Frame>
+          <Text style={{color:ink,fontSize:14}}>{n}</Text>
+        </View>;
+      })}
+    </View>;
+  }
   return null;
 }
