@@ -24,11 +24,24 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
       - run: npm test
-      - run: npx expo export --platform ios --output-dir dist-ios
+      - name: Verify production export excludes preview access
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: '0'
+        run: |
+          set -euo pipefail
+          npx expo export --platform ios --output-dir dist-ios
+          if grep -aR -l -E 'x-vercel-protection-bypass|learners\.preview\.connection\.v1' dist-ios/_expo/static/js; then
+            echo 'Preview-only code found in production export'; exit 1
+          fi
+      - name: Verify preview export
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: '1'
+        run: npx expo export --platform ios --output-dir dist-preview-ios
       - name: Start temporary Expo Go tunnel
         env:
           EXPO_TOKEN: ${{ secrets.Expo }}
           EXPO_UNSTABLE_TUNNEL_V2: '1'
+          EXPO_PUBLIC_PREVIEW_TOOLS: '1'
           CI: '1'
         run: |
           set -euo pipefail
