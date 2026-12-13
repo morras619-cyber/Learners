@@ -11,6 +11,8 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import SubjectCarousel from "./SubjectCarousel";
 import AdventureHeader from "./AdventureHeader";
+import LivePractice from "./LivePractice";
+import OpenPractice from "./OpenPractice";
 const { subjectArtKey } = require("./subjectCarousel.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
@@ -29,6 +31,9 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     [term, T] = useState(null),
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
+  const [sessionId, setSessionId] = useState(null);
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState(false);
   // The loaded data and any error belong to one request; a new request shows "loading" without
   // resetting state inside the effect.
   const [result, D] = useState(null),
@@ -63,6 +68,8 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
   const error = isCurrent(failure);
   const back = () => {
     E(null);
+    if (starting) return;
+    setStartError(false);
     if (topic) Q(null);
     else if (term) T(null);
     else S(null);
@@ -79,6 +86,37 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     </Pressable>
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
+  const start = async () => {
+    if (starting || !data?.activities?.practice) return;
+    setStarting(true);
+    setStartError(false);
+    try {
+      const round = await api.startPractice(token, topic);
+      if (round.version !== 1 || typeof round.sessionId !== "string") throw Error("invalid_response");
+      setSessionId(round.sessionId);
+    } catch (e) {
+      if (e.message === "unauthorized") onExpired();
+      else setStartError(true);
+    } finally {
+      setStarting(false);
+    }
+  };
+  if (sessionId)
+    return (
+      <LivePractice
+        key={sessionId}
+        api={api}
+        token={token}
+        sessionId={sessionId}
+        lang={lang}
+        buddy={buddy}
+        onExpired={onExpired}
+        onClose={() => {
+          setSessionId(null);
+          R((n) => n + 1);
+        }}
+      />
+    );
   return (
     <View style={s.root}>
       {subject && button(t("Back", "Terug"), back)}
@@ -131,6 +169,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
           )}
           {!subject ? (
             <>
+              <OpenPractice api={api} token={token} lang={lang} onOpen={setSessionId} onExpired={onExpired} />
               <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
               {subjects.length ? (
                 <SubjectCarousel
@@ -161,12 +200,13 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
                   {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
                 </Text>
               )}
-              <Text style={s.body}>
-                {t(
-                  "Practice and lessons are not connected in this build.",
-                  "Oefening en lesse is nog nie in hierdie weergawe gekoppel nie.",
-                )}
-              </Text>
+              {data.activities?.practice && (
+                <Pressable accessibilityRole="button" disabled={starting} onPress={start} style={s.button}>
+                  <Text style={s.label}>{starting ? t("Opening…", "Maak oop…") : t("Start practice", "Begin oefening")}</Text>
+                </Pressable>
+              )}
+              {startError && <Text accessibilityRole="alert" style={s.body}>{t("Could not open the round. Try again or return to your subjects to carry on.", "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.")}</Text>}
+              <Text style={s.body}>{t("Interactive lessons are not connected yet.", "Interaktiewe lesse is nog nie gekoppel nie.")}</Text>
             </View>
           ) : term ? (
             <View style={s.panel}>
