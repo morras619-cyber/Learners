@@ -5,6 +5,7 @@ class MobileApiError extends Error {
     this.status = status;
     if (Number.isInteger(details.triesLeft)) this.triesLeft = details.triesLeft;
     if (typeof details.until === "string") this.until = details.until;
+    if (typeof details.on === "string") this.on = details.on;
   }
 }
 const knownErrors = new Set([
@@ -24,6 +25,14 @@ const knownErrors = new Set([
   "not_a_number",
   "bad_choice",
   "cannot_mark",
+  "done_today",
+  "not_unlocked",
+  "not_next",
+  "in_journey",
+  "not_a_fraction",
+  "wait",
+  "lesson_first",
+  "no_lesson",
 ]);
 function createMobileApi(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
@@ -99,6 +108,28 @@ function createMobileApi(base, fetcher = fetch) {
       call("/practice/" + encodeURIComponent(id) + "/help", token, body),
     examplePractice: (token, id) =>
       call("/practice/" + encodeURIComponent(id) + "/example", token, {}),
+    topicSteps: (token, id) => call("/topics/" + encodeURIComponent(id) + "/steps", token),
+    startCheckup: (token, topicId) => call("/checkups", token, { topicId }),
+    startLearningStep: (token, topicId, skillId, kind) =>
+      call("/topics/" + encodeURIComponent(topicId) + "/steps", token, { skillId, kind }),
+    checkup: (token, id) => call("/checkups/" + encodeURIComponent(id), token),
+    answerCheckup: (token, id, body) =>
+      call("/checkups/" + encodeURIComponent(id) + "/answer", token, body),
+    helpCheckup: (token, id, body) =>
+      call("/checkups/" + encodeURIComponent(id) + "/help", token, body),
+    lesson: (token, skillId, way = 1) =>
+      call("/lessons/" + encodeURIComponent(skillId) + "?way=" + encodeURIComponent(way), token),
+    completeLesson: (token, skillId, explanation) =>
+      call("/lessons/" + encodeURIComponent(skillId) + "/complete", token, { explanation }),
+    startJourney: (token, skillId) => call("/journeys", token, { skillId }),
+    extraJourney: (token, skillId) => call("/journeys/extra", token, { skillId }),
+    journey: (token, id) => call("/journeys/" + encodeURIComponent(id), token),
+    answerJourney: (token, id, body) =>
+      call("/journeys/" + encodeURIComponent(id) + "/answer", token, body),
+    helpJourney: (token, id, body) =>
+      call("/journeys/" + encodeURIComponent(id) + "/help", token, body),
+    completeJourneyLesson: (token, id, explanation) =>
+      call("/journeys/" + encodeURIComponent(id) + "/lesson-done", token, { explanation }),
   };
 }
 module.exports = { createMobileApi, MobileApiError };
