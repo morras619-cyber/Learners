@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
-const { geometry, indexAt } = require("./subjectCarousel.cjs");
+const { geometry, indexAt, subjectArtKey } = require("./subjectCarousel.cjs");
 const worlds = {
   math: require("./assets/worlds/math.webp"),
   english: require("./assets/worlds/english.webp"),
@@ -146,7 +146,7 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
                     >
                       <Image
                         fadeDuration={0}
-                        source={worlds[item.code] || art[item.code]}
+                        source={worlds[subjectArtKey(item.code)] || art[subjectArtKey(item.code)]}
                         resizeMode="contain"
                         style={{ width: card - 12, height: artHeight }}
                       />
