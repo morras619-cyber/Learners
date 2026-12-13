@@ -16,7 +16,10 @@
  *        files are reproducible at commit V2_COMMIT.
  *   v2.1 "curriculum corrections" (founder approval, 10 December 2026; CAPS review in
  *        docs/review/integration/i3-teacher-review.md): corrected worked-step wording, Afrikaans
- *        KABV terms and the coin explanation. The recorded results are unchanged.
+ *        KABV terms and the coin explanation. The recorded results are unchanged. Recorded on
+ *        12 December 2026, so it also holds later approved app changes inside the frozen files
+ *        (buddy names, place-value wording keys, the image tool in package-lock.json); the list
+ *        is in frozen.test.ts.
  *
  * Internal development and testing only. Reads files; changes nothing.
  */
