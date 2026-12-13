@@ -1,0 +1,57 @@
+name: M2 exact formatting repair
+on:
+  push:
+    branches: [learners-m2-reconciliation]
+    paths: [".github/workflows/m2-format-repair.yml"]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        file:
+          - "docs/mobile/integration/00-integration-overview.md"
+          - "docs/mobile/integration/01-backend-inventory.md"
+          - "docs/mobile/integration/02-mobile-api-contracts.md"
+          - "docs/mobile/integration/03-authentication-and-security.md"
+          - "docs/mobile/integration/04-curriculum-and-content-packs.md"
+          - "docs/mobile/integration/05-learning-brain-integration.md"
+          - "docs/mobile/integration/06-offline-learning-and-sync.md"
+          - "docs/mobile/integration/07-database-migration.md"
+          - "docs/mobile/integration/08-regression-testing.md"
+          - "docs/mobile/integration/09-branch-synchronisation.md"
+          - "docs/mobile/integration/10-development-responsibilities.md"
+          - "docs/mobile/integration/11-integration-progress.md"
+          - "docs/mobile/integration/12-graphics-needed.md"
+          - "docs/mobile/integration/14-native-app-handover.md"
+          - "src/app/api/mobile/v1/topics/[topicId]/route.ts"
+    env:
+      TARGET: ${{ matrix.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validate formatting preserves parsed content
+        run: npx --no-install prettier --debug-check "$TARGET"
+      - run: npx --no-install prettier --write "$TARGET"
+      - run: npx --no-install prettier --check "$TARGET"
+      - name: Verify only the requested file changed and export the result
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const { execFileSync } = require("node:child_process");
+          const path = process.env.TARGET;
+          const changed = execFileSync("git", ["diff", "--name-only", "-z"]).toString().split("\0").filter(Boolean);
+          if (changed.length !== 1 || changed[0] !== path) throw Error("Unexpected changed files");
+          const encoded = fs.readFileSync(path).toString("base64");
+          console.log("FORMAT_PATH " + path);
+          console.log("FORMAT_BLOB " + execFileSync("git", ["hash-object", path]).toString().trim());
+          for (let i = 0; i < encoded.length; i += 3000)
+            console.log("FORMAT_RESULT " + encoded.slice(i, i + 3000));
+          NODE
