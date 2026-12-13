@@ -97,6 +97,30 @@
     "rhino-excited": {
       "source": "E7312593-9229-43FD-A088-C83C667E99D8.png",
       "sha": "43387aba8d019e4db40ca897b40a530822cd2340"
+    },
+    "elephant-neutral": {
+      "source": "043769C7-C55F-49A6-A904-8A3EFC05B034.png",
+      "sha": "bc3be6c822499ee2447d39014e7383b3039fda7a"
+    },
+    "owl-neutral": {
+      "source": "2368B504-75F3-4318-A602-FD4462E4499C.png",
+      "sha": "5459edaf88c6fd98d225d5e77e1b624c75ff84a8"
+    },
+    "owl-excited": {
+      "source": "345C1A84-3035-4CFA-B0B3-371DE0C6A56F.png",
+      "sha": "3c9fadb4fa8fec414fe12fbdaf364db185b1c430"
+    },
+    "lion-neutral": {
+      "source": "7B52E9BD-D50C-40BC-A171-B5EBA90A1879.png",
+      "sha": "9931368fd8b3511a90b26407e1b5d2ae239878e0"
+    },
+    "lion-excited": {
+      "source": "B9CE0C4A-3F25-46F3-B003-141278093942.png",
+      "sha": "ff57fdfaf1da2d58d8b973a8c055dec957ec8aaa"
+    },
+    "elephant-excited": {
+      "source": "E1D2970F-19CB-407C-AA7B-D3C54E2AB3CF.png",
+      "sha": "cc027a1b8c2ccda76b39aad11748a12fc42cf4c8"
     }
   }
 }
