@@ -67,10 +67,7 @@ const cases = [
 ];
 
 test("every public client method has a contract case", () => {
-  assert.deepEqual(
-    Object.keys(createMobileApi(base)).sort(),
-    cases.map(([name]) => name).sort(),
-  );
+  assert.deepEqual(Object.keys(createMobileApi(base)).sort(), cases.map(([name]) => name).sort());
 });
 
 for (const [name, args, method, path, token, body] of cases) {
