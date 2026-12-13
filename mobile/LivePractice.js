@@ -1,6 +1,7 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Mascot from "./Mascot";
+import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 const { answerFor, supported } = require("./livePractice.cjs");
 
@@ -72,7 +73,9 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
           {tap.picture.emoji}
         </Text>
       )}
-      {!!question.visualText && <Text style={s.body}>{question.visualText}</Text>}
+      {question.visual && (
+        <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
+      )}
       {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
       {question.type === "numeric" || format === "spell" ? (
         <TextInput
