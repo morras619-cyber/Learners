@@ -1,6 +1,7 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Mascot from "./Mascot";
+import * as SecureStore from "expo-secure-store";
 const { answerFor, supported } = require("./livePractice.cjs");
 
 function Button({ label, onPress, disabled, selected = false }) {
@@ -103,7 +104,7 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
         <Button label={t("Clear", "Maak skoon")} disabled={busy} onPress={() => { setKeys([]); setPairs({}); }} />
       ) : null}
       {!noHints && !help && !!tap?.hint && (
-        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={() => { onHint(); setHint(true); }} />
+        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={async () => { if (await onHint()) setHint(true); }} />
       )}
       {hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
@@ -132,19 +133,24 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const [ready, setReady] = useState(false);
   const inFlight = useRef(false);
   const hinted = useRef(new Set());
+  const hintKey = "learners.practice.hints." + sessionId;
+  const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
   const expired = useEffectEvent(() => onExpired());
   useEffect(() => {
     let live = true;
-    api.practice(token, sessionId).then((data) => {
+    Promise.all([api.practice(token, sessionId), SecureStore.getItemAsync(hintKey)]).then(([data, saved]) => {
       if (!live) return;
       if (data.version !== 1 || data.sessionId !== sessionId) throw Error("invalid_response");
+      const indices = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(indices) || indices.some((i) => !Number.isInteger(i) || i < 0)) throw Error("invalid_hint_state");
+      hinted.current = new Set([...hinted.current, ...indices]);
       setView(data);
       setReady(true);
     }).catch((e) => {
       if (live) setError(e.message);
     });
     return () => { live = false; };
-  }, [api, token, sessionId, reload]);
+  }, [api, token, sessionId, reload, hintKey]);
   useEffect(() => {
     if (error === "unauthorized") expired();
   }, [error]);
@@ -157,7 +163,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     setReload((n) => n + 1);
   };
   const run = async (action) => {
-    if (inFlight.current || !ready) return;
+    if (inFlight.current || !ready || (feedback && !feedback.help)) return;
     inFlight.current = true;
     setBusy(true);
     setError("");
@@ -170,7 +176,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     }
   };
   const submit = (answer, hintShown, gaveUp = false) => run(async () => {
-    if (hintShown) hinted.current.add(view.index);
+    if (hintShown && !hinted.current.has(view.index)) throw Error("invalid_hint_state");
     const result = view.help
       ? await api.helpPractice(token, sessionId, { index: view.index, step: view.help.step, ...(gaveUp ? { gaveUp: true } : { answer }) })
       : await api.answerPractice(token, sessionId, { index: view.index, answer, hintShown: hinted.current.has(view.index) });
@@ -188,7 +194,24 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     setExample(data);
   });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
-  const rememberHint = () => hinted.current.add(view.index);
+  const rememberHint = async () => {
+    if (inFlight.current || !ready || view.noHints || view.help) return false;
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      const next = new Set([...hinted.current, view.index]);
+      await SecureStore.setItemAsync(hintKey, JSON.stringify([...next]), storageOptions);
+      hinted.current = next;
+      return true;
+    } catch {
+      setError("hint_storage_failed");
+      setReady(false);
+      return false;
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  };
   return (
     <View style={s.root}>
       <Button label={t("Leave practice", "Verlaat oefening")} disabled={busy} onPress={onClose} />
