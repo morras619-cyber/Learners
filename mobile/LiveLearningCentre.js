@@ -24,7 +24,7 @@ const art = {
   life: require("./assets/subjects/life.webp"),
   creative: require("./assets/subjects/creative.webp"),
 };
-export default function LiveLearningCentre({ api, token, profile, buddy, onExpired }) {
+export default function LiveLearningCentre({ api, token, profile, buddy, onExpired, onPracticeChange }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const [subject, S] = useState(null),
@@ -32,6 +32,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
   const [sessionId, setSessionId] = useState(null);
+  const openSession = (id) => { setSessionId(id); onPracticeChange?.(true); };
   const [starting, setStarting] = useState(false);
   const startLock = useRef(false);
   const [startError, setStartError] = useState(false);
@@ -95,7 +96,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     try {
       const round = await api.startPractice(token, topic);
       if (round.version !== 1 || typeof round.sessionId !== "string") throw Error("invalid_response");
-      setSessionId(round.sessionId);
+      openSession(round.sessionId);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
       else setStartError(true);
@@ -116,6 +117,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
         onExpired={onExpired}
         onClose={() => {
           setSessionId(null);
+          onPracticeChange?.(false);
           R((n) => n + 1);
         }}
       />
@@ -172,7 +174,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
           )}
           {!subject ? (
             <>
-              <OpenPractice api={api} token={token} lang={lang} onOpen={setSessionId} onExpired={onExpired} />
+              <OpenPractice api={api} token={token} lang={lang} onOpen={openSession} onExpired={onExpired} />
               <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
               {subjects.length ? (
                 <SubjectCarousel
