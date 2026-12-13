@@ -6,7 +6,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@expo-google-fonts/nunito-sans": "^0.4.2",
@@ -18,5 +19,11 @@
     "react": "19.3.0",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.4.0"
   }
 }

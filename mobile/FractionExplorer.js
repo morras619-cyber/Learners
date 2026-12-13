@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, View, Text, Pressable, StyleSheet } from "react-native";
 const { subdivide, dotCounts } = require("./fractionExplore.cjs");
 export default function FractionExplorer({ visual, lang, method, index }) {
@@ -7,7 +7,7 @@ export default function FractionExplorer({ visual, lang, method, index }) {
       method === 2 && [1, 2].includes(index) ? 3 : method === 2 && index === 6 ? 2 : 1,
     );
   const [reduce, S] = useState(true);
-  const opacity = useRef(new Animated.Value(1)).current;
+  const opacity = useState(() => new Animated.Value(1))[0];
   useEffect(() => {
     let live = true,
       changed = false;

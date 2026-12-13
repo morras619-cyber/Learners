@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Animated,
   View,
@@ -25,8 +25,8 @@ const worlds = {
 export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
   const [width, setWidth] = useState(0),
     [index, setIndex] = useState(0);
-  const offset = useRef(new Animated.Value(0)).current;
-  const float = useRef(new Animated.Value(0)).current;
+  const offset = useState(() => new Animated.Value(0))[0];
+  const float = useState(() => new Animated.Value(0))[0];
   const list = useRef(null);
   const motion = useLearningMotion();
   const { fontScale, height } = useWindowDimensions();
@@ -58,11 +58,16 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
       float.setValue(0);
     };
   }, [motion, float]);
-  useEffect(() => {
+  // When the layout changes, line the carousel up with the card already chosen. Reading the card
+  // through an effect event keeps this from re-running (and jumping) on every swipe.
+  const alignToCard = useEffectEvent(() => {
     if (width) {
       list.current?.scrollTo({ x: index * step, animated: false });
       offset.setValue(index * step);
     }
+  });
+  useEffect(() => {
+    alignToCard();
   }, [width, step, subjects.length]);
   const go = (i) => {
     const next = Math.max(0, Math.min(subjects.length - 1, i));

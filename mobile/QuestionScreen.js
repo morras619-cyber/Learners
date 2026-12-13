@@ -8,8 +8,6 @@ import {
   StyleSheet,
   useWindowDimensions,
   Animated,
-  AccessibilityInfo,
-  AppState,
   Vibration,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -50,7 +48,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
   const [vibrate, setVibrate] = useState(false);
   const [split, setSplit] = useState(false);
   const [request, setRequest] = useState(null);
-  const bubble = useRef(new Animated.Value(1)).current;
+  const bubble = useState(() => new Animated.Value(1))[0];
   const scrollOffset = useRef(0);
   const bubbleRef = useRef(null);
   const scrollFrame = useRef(null);
@@ -62,10 +60,11 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
   );
   const scroll = useRef(null);
   const motion = useLearningMotion();
-  const reaction = useRef(new Animated.Value(0)).current;
-  const fade = useRef(new Animated.Value(1)).current;
+  const reaction = useState(() => new Animated.Value(0))[0];
+  const fade = useState(() => new Animated.Value(1))[0];
+  // A new question starts with the split view closed: send() resets it on "next" and "restart",
+  // the only actions that change the question.
   useEffect(() => {
-    setSplit(false);
     scroll.current?.scrollTo({ y: 0, animated: false });
     fade.setValue(motion ? 0 : 1);
     const a = Animated.timing(fade, { toValue: 1, duration: 220, useNativeDriver: true });
@@ -123,7 +122,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
       const node = bubbleRef.current;
       const host = scroll.current;
       if (!node || !host) return;
-      node.measureInWindow((x, y, w, h) => {
+      node.measureInWindow((x, y) => {
         host.measureInWindow((sx, sy) => {
           if (bubbleRef.current === node)
             host.scrollTo({ y: Math.max(0, scrollOffset.current + y - sy - 12), animated: motion });
@@ -142,18 +141,6 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
     setState((old) => transition(old, { type, value }));
   };
   const stacked = width < 360 || fontScale > 1.3;
-  const action = (label, icon, fn, style, disabled = false) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={fn}
-      style={[s.action, style, disabled && { opacity: 0.5 }]}
-    >
-      <Ionicons name={icon} size={20} color={C.ink} />
-      <Text style={s.actionText}>{label}</Text>
-    </Pressable>
-  );
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
@@ -232,8 +219,18 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                   <Text style={s.body}>
                     {t("You explored equivalent fractions.", "Jy het gelykwaardige breuke verken.")}
                   </Text>
-                  {action(t("Try again", "Probeer weer"), "refresh", () => send("restart"), s.gold)}
-                  {action(t("Back to learning", "Terug na leer"), "arrow-back", onClose, s.help)}
+                  <ActionButton
+                    label={t("Try again", "Probeer weer")}
+                    icon="refresh"
+                    onPress={() => send("restart")}
+                    style={s.gold}
+                  />
+                  <ActionButton
+                    label={t("Back to learning", "Terug na leer")}
+                    icon="arrow-back"
+                    onPress={onClose}
+                    style={s.help}
+                  />
                 </>
               ) : (
                 <>
@@ -363,38 +360,60 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
             <>
               {!state.checked && (
                 <View style={s.tools}>
-                  {action(
-                    t("Not sure", "Nie seker nie"),
-                    "help-circle-outline",
-                    () => send("unsure"),
-                    s.help,
-                  )}
-                  {action(t("Hint", "Wenk"), "bulb-outline", () => send("hint"), s.hint)}
-                  {action(
-                    t("Show me how", "Wys my hoe"),
-                    "book-outline",
-                    () => send("show"),
-                    s.help,
-                  )}
+                  <ActionButton
+                    label={t("Not sure", "Nie seker nie")}
+                    icon="help-circle-outline"
+                    onPress={() => send("unsure")}
+                    style={s.help}
+                  />
+                  <ActionButton
+                    label={t("Hint", "Wenk")}
+                    icon="bulb-outline"
+                    onPress={() => send("hint")}
+                    style={s.hint}
+                  />
+                  <ActionButton
+                    label={t("Show me how", "Wys my hoe")}
+                    icon="book-outline"
+                    onPress={() => send("show")}
+                    style={s.help}
+                  />
                 </View>
               )}
             </>
           )}
         </ScrollView>
         <View style={s.footer}>
-          {!state.done &&
-            action(
-              state.checked
-                ? t("Continue", "Gaan voort")
-                : t("Check answer", "Kontroleer antwoord"),
-              state.checked ? "arrow-forward" : "checkmark",
-              () => send(state.checked ? "next" : "check"),
-              s.gold,
-              !state.checked && state.selected === null,
-            )}
+          {!state.done && (
+            <ActionButton
+              label={
+                state.checked
+                  ? t("Continue", "Gaan voort")
+                  : t("Check answer", "Kontroleer antwoord")
+              }
+              icon={state.checked ? "arrow-forward" : "checkmark"}
+              onPress={() => send(state.checked ? "next" : "check")}
+              style={s.gold}
+              disabled={!state.checked && state.selected === null}
+            />
+          )}
         </View>
       </ImageBackground>
     </SafeAreaView>
+  );
+}
+function ActionButton({ label, icon, onPress, style, disabled = false }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.action, style, disabled && { opacity: 0.5 }]}
+    >
+      <Ionicons name={icon} size={20} color={C.ink} />
+      <Text style={s.actionText}>{label}</Text>
+    </Pressable>
   );
 }
 const s = StyleSheet.create({

@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, AppState, Easing } from "react-native";
 export default function Mascot({ source, style }) {
-  const motion = useRef(new Animated.Value(0)).current;
+  const motion = useState(() => new Animated.Value(0))[0];
   const [active, setActive] = useState(AppState.currentState === "active");
   const [reduce, setReduce] = useState(true);
   useEffect(() => {

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
 import {
   View,
   Text,
@@ -30,6 +30,9 @@ export default function MobileAccess({
     [profile, F] = useState(null),
     [busy, B] = useState(false),
     [error, E] = useState("");
+  // The session token lives only in memory: the ref is for the async handlers, and this copy is
+  // what the screen renders from (React does not re-render when a ref changes).
+  const [sessionToken, setSessionToken] = useState(null);
   const device = useRef(null),
     session = useRef(null),
     active = useRef(true),
@@ -59,6 +62,7 @@ export default function MobileAccess({
   const resetDevice = async () => {
     device.current = null;
     session.current = null;
+    setSessionToken(null);
     F(null);
     K([]);
     H(null);
@@ -92,9 +96,10 @@ export default function MobileAccess({
       }
       await refreshChildren(api);
     });
+  const restoreOnStart = useEffectEvent(() => restore());
   useEffect(() => {
     active.current = true;
-    if (api) restore();
+    if (api) restoreOnStart();
     return () => {
       active.current = false;
       device.current = null;
@@ -103,6 +108,7 @@ export default function MobileAccess({
   }, [api]);
   const expire = () => {
     session.current = null;
+    setSessionToken(null);
     F(null);
     P("");
     S("restore");
@@ -130,7 +136,7 @@ export default function MobileAccess({
       } catch (e) {
         if (e.message === "unauthorized") await resetDevice();
         if (e.message === "wrong_pin" && Number.isInteger(e.triesLeft))
-          throw Error("wrong_pin:" + e.triesLeft);
+          throw Error("wrong_pin:" + e.triesLeft, { cause: e });
         throw e;
       } finally {
         P("");
@@ -139,13 +145,17 @@ export default function MobileAccess({
         const p = await api.profile(r.sessionToken);
         if (!active.current) return;
         session.current = r.sessionToken;
+        setSessionToken(r.sessionToken);
         F(p.profile);
         L(p.profile.language === "af");
         S("profile");
       } catch (e) {
         try {
           await api.logout(r.sessionToken);
-        } catch {}
+        } catch {
+          // Best effort only: the session ends on the server anyway; the profile error below is
+          // the one to report.
+        }
         throw e;
       }
     });
@@ -153,6 +163,7 @@ export default function MobileAccess({
     run(async (api) => {
       const token = session.current;
       session.current = null;
+      setSessionToken(null);
       F(null);
       P("");
       S("restore");
@@ -163,16 +174,6 @@ export default function MobileAccess({
       }
       await refreshChildren(api);
     });
-  const button = (label, fn, disabled = false) => (
-    <Pressable
-      accessibilityRole="button"
-      disabled={busy || disabled}
-      onPress={fn}
-      style={[s.button, (busy || disabled) && { opacity: 0.5 }]}
-    >
-      <Text style={s.label}>{label}</Text>
-    </Pressable>
-  );
   const messages = {
     bad_code: t("Invalid or expired code.", "Ongeldige of verstreke kode."),
     wrong_pin: t("Incorrect PIN.", "Verkeerde PIN."),
@@ -187,7 +188,7 @@ export default function MobileAccess({
           <View style={s.top}>
             <Image source={buddies.lion} style={s.logo} />
             <Text style={s.brand}>Learners</Text>
-            {button(lang ? "AF" : "EN", () => L(!lang))}
+            <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
           </View>
           <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
@@ -199,7 +200,11 @@ export default function MobileAccess({
                 )}
               </Text>
             ) : stage === "restore" ? (
-              <>{button(t("Retry connection", "Probeer weer koppel"), restore)}</>
+              <ActionButton
+                label={t("Retry connection", "Probeer weer koppel")}
+                onPress={restore}
+                disabled={busy}
+              />
             ) : stage === "link" ? (
               <>
                 <Text style={s.body}>
@@ -214,7 +219,11 @@ export default function MobileAccess({
                   maxLength={40}
                   accessibilityLabel={t("Linking code", "Koppelkode")}
                 />
-                {button(t("Connect", "Koppel"), link, !code.trim())}
+                <ActionButton
+                  label={t("Connect", "Koppel")}
+                  onPress={link}
+                  disabled={busy || !code.trim()}
+                />
               </>
             ) : stage === "children" ? (
               <>
@@ -248,11 +257,19 @@ export default function MobileAccess({
                   maxLength={4}
                   accessibilityLabel="PIN"
                 />
-                {button(t("Sign in", "Meld aan"), login, !/^\d{4}$/.test(pin))}
-                {button(t("Back", "Terug"), () => {
-                  P("");
-                  S("children");
-                })}
+                <ActionButton
+                  label={t("Sign in", "Meld aan")}
+                  onPress={login}
+                  disabled={busy || !/^\d{4}$/.test(pin)}
+                />
+                <ActionButton
+                  label={t("Back", "Terug")}
+                  onPress={() => {
+                    P("");
+                    S("children");
+                  }}
+                  disabled={busy}
+                />
               </>
             ) : (
               <>
@@ -263,12 +280,12 @@ export default function MobileAccess({
                 </Text>
                 <LiveLearningCentre
                   api={api}
-                  token={session.current}
+                  token={sessionToken}
                   profile={profile}
                   buddy={buddies[profile.avatarKey] || buddies.lion}
                   onExpired={expire}
                 />
-                {button(t("Sign out", "Meld af"), logout)}
+                <ActionButton label={t("Sign out", "Meld af")} onPress={logout} disabled={busy} />
               </>
             )}
             {error && (
@@ -283,7 +300,9 @@ export default function MobileAccess({
                   t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
               </Text>
             )}
-            {onClose && stage !== "profile" && button(t("Back", "Terug"), onClose)}
+            {onClose && stage !== "profile" && (
+              <ActionButton label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
+            )}
             <Text style={s.body}>
               {t(
                 "Preview only. The device connection is stored securely; your PIN is not saved.",
@@ -294,6 +313,18 @@ export default function MobileAccess({
         </ScrollView>
       </ImageBackground>
     </SafeAreaView>
+  );
+}
+function ActionButton({ label, onPress, disabled }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.button, disabled && { opacity: 0.5 }]}
+    >
+      <Text style={s.label}>{label}</Text>
+    </Pressable>
   );
 }
 const s = StyleSheet.create({

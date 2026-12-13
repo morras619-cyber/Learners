@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useEffectEvent, useState } from "react";
 import {
   View,
   Text,
@@ -28,31 +28,40 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     [term, T] = useState(null),
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
+  // The loaded data and any error belong to one request; a new request shows "loading" without
+  // resetting state inside the effect.
   const [result, D] = useState(null),
-    [error, E] = useState(false);
-  const key = JSON.stringify([subject, topic, retry]);
+    [failure, E] = useState(null);
+  const isCurrent = (r) =>
+    r !== null &&
+    r.api === api &&
+    r.token === token &&
+    r.subject === subject &&
+    r.topic === topic &&
+    r.retry === retry;
+  const expired = useEffectEvent(() => onExpired());
   useEffect(() => {
     let live = true;
-    D(null);
-    E(false);
+    const request = { api, token, subject, topic, retry };
     (topic ? api.topic(token, topic) : subject ? api.subject(token, subject) : api.subjects(token))
       .then((data) => {
         if (!live) return;
         if (data.version !== 1) throw Error("invalid_response");
-        D({ key, data });
+        D({ ...request, data });
       })
       .catch((e) => {
         if (!live) return;
-        if (e.message === "unauthorized") onExpired();
-        else E(true);
+        if (e.message === "unauthorized") expired();
+        else E(request);
       });
     return () => {
       live = false;
     };
   }, [api, token, subject, topic, retry]);
-  const data = result?.key === key ? result.data : null;
+  const data = isCurrent(result) ? result.data : null;
+  const error = isCurrent(failure);
   const back = () => {
-    E(false);
+    E(null);
     if (topic) Q(null);
     else if (term) T(null);
     else S(null);
@@ -100,7 +109,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
             {t("Could not load the curriculum.", "Kon nie die kurrikulum laai nie.")}
           </Text>
           {button(t("Try again", "Probeer weer"), () => {
-            E(false);
+            E(null);
             R((x) => x + 1);
           })}
         </View>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AccessibilityInfo,
   AppState,
@@ -54,8 +54,8 @@ export function AnswerCard({
   style,
   children,
 }) {
-  const scale = useRef(new Animated.Value(1)).current,
-    shake = useRef(new Animated.Value(0)).current;
+  const scale = useState(() => new Animated.Value(1))[0],
+    shake = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     scale.setValue(1);
     shake.setValue(0);
@@ -112,7 +112,7 @@ export function AnswerCard({
   );
 }
 export function FeedbackBurst({ motion, correct }) {
-  const v = useRef(new Animated.Value(0)).current;
+  const v = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     v.setValue(motion ? 0 : 1);
     if (!motion) return;
@@ -168,7 +168,7 @@ export function FeedbackBurst({ motion, correct }) {
   );
 }
 export function SplitLesson({ item, lang, motion, split, onSplit }) {
-  const v = useRef(new Animated.Value(0)).current;
+  const v = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     const a = Animated.timing(v, {
       toValue: split ? 1 : 0,

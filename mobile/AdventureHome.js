@@ -17,7 +17,6 @@ const art = {
   plan: require("./assets/adventure/plan.webp"),
   club: require("./assets/adventure/club.webp"),
 };
-const landscape = require("./assets/adventure/landscape.webp");
 import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
@@ -35,12 +34,18 @@ export default function AdventureHome({ lang, grade, name, profileId, buddy, cen
     const id = setInterval(() => SD(dayKey()), 1000);
     return () => clearInterval(id);
   }, []);
-  useEffect(() => {
-    let live = true;
+  // A new mission key (new day or child) starts with a clean mission card. Reset during render,
+  // as React recommends, rather than in an effect.
+  const [shownKey, setShownKey] = useState(key);
+  if (shownKey !== key) {
+    setShownKey(key);
     SC(null);
     A(null);
     B(null);
     setSaveError(false);
+  }
+  useEffect(() => {
+    let live = true;
     AsyncStorage.getItem(key)
       .then((v) => {
         if (live) SC(v === "done");
@@ -53,7 +58,9 @@ export default function AdventureHome({ lang, grade, name, profileId, buddy, cen
     };
   }, [key]);
   const currentKey = useRef(key);
-  currentKey.current = key;
+  useEffect(() => {
+    currentKey.current = key;
+  }, [key]);
   const finish = async () => {
     if (answer === null || saving) return;
     setSaving(true);
