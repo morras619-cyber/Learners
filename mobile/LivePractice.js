@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Mascot from "./Mascot";
 const { answerFor, supported } = require("./livePractice.cjs");
@@ -27,7 +27,7 @@ function Explanation({ value }) {
     </View>
   ) : null;
 }
-function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, example }) {
+function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, example, onHint }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
@@ -93,7 +93,7 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
               key={option.key}
               label={option.text}
               selected={keys.includes(option.key)}
-              disabled={busy || (help?.step === "again" && help.ruledOut?.includes(Number(option.key)))}
+              disabled={busy || (help?.step === "again" && help.ruledOut?.includes(option.key))}
               onPress={() => select(option.key)}
             />
           ))}
@@ -103,7 +103,7 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
         <Button label={t("Clear", "Maak skoon")} disabled={busy} onPress={() => { setKeys([]); setPairs({}); }} />
       ) : null}
       {!noHints && !help && !!tap?.hint && (
-        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={() => setHint(true)} />
+        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={() => { onHint(); setHint(true); }} />
       )}
       {hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
@@ -130,6 +130,9 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
+  const inFlight = useRef(false);
+  const hinted = useRef(new Set());
+  const expired = useEffectEvent(() => onExpired());
   useEffect(() => {
     let live = true;
     api.practice(token, sessionId).then((data) => {
@@ -143,8 +146,8 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     return () => { live = false; };
   }, [api, token, sessionId, reload]);
   useEffect(() => {
-    if (error === "unauthorized") onExpired();
-  }, [error, onExpired]);
+    if (error === "unauthorized") expired();
+  }, [error]);
   const refresh = () => {
     setReady(false);
     setError("");
@@ -154,18 +157,23 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     setReload((n) => n + 1);
   };
   const run = async (action) => {
-    if (busy || !ready) return;
+    if (inFlight.current || !ready) return;
+    inFlight.current = true;
     setBusy(true);
     setError("");
     try { await action(); } catch (e) {
       setError(e.message);
       setReady(false);
-    } finally { setBusy(false); }
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
   };
   const submit = (answer, hintShown, gaveUp = false) => run(async () => {
+    if (hintShown) hinted.current.add(view.index);
     const result = view.help
       ? await api.helpPractice(token, sessionId, { index: view.index, step: view.help.step, ...(gaveUp ? { gaveUp: true } : { answer }) })
-      : await api.answerPractice(token, sessionId, { index: view.index, answer, hintShown });
+      : await api.answerPractice(token, sessionId, { index: view.index, answer, hintShown: hinted.current.has(view.index) });
     if (result.version !== 1) throw Error("invalid_response");
     setExample(null);
     setFeedback(result);
@@ -180,6 +188,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     setExample(data);
   });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
+  const rememberHint = () => hinted.current.add(view.index);
   return (
     <View style={s.root}>
       <Button label={t("Leave practice", "Verlaat oefening")} disabled={busy} onPress={onClose} />
@@ -191,14 +200,14 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
         <Button label={t("Reload round", "Herlaai rondte")} onPress={refresh} disabled={busy} />
       </View>}
       {!ready && !error && <ActivityIndicator color="#105B56" />}
-      {ready && view.completed && (
+      {ready && view.completed && !view.help && (
         <View style={s.card}>
           <Text style={s.heading}>{t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}</Text>
           <Text style={s.label}>{view.xpEarned} XP</Text>
           <Button label={t("Finish", "Voltooi")} onPress={onClose} />
         </View>
       )}
-      {ready && !view.completed && (
+      {ready && (!view.completed || view.help) && (
         <>
           <Text style={s.label}>{Math.min(view.index + 1, view.total)} / {view.total}</Text>
           {view.help?.step === "twin" && <Explanation value={view.help.first} />}
@@ -209,7 +218,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               <Button label={t("Continue", "Gaan voort")} onPress={refresh} disabled={busy} />
             </View>
           ) : question ? (
-            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} example={example} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
+            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} example={example} onHint={rememberHint} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
           ) : null}
         </>
       )}
