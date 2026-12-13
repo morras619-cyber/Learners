@@ -1,0 +1,36 @@
+name: M3.2 exact formatting
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/m32-format-once.yml"]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        file: [mobile/liveCheckup.cjs, mobile/LiveCheckup.js, mobile/LiveLearningCentre.js, mobile/tests/liveCheckup.test.cjs]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Format and verify unchanged syntax
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          npx --no-install prettier --debug-check "$FILE"
+          npx --no-install prettier --write "$FILE"
+          npx --no-install prettier --check "$FILE"
+          echo "FORMATTED_PATH=$FILE"
+          echo "FORMATTED_SHA=$(git hash-object "$FILE")"
+          echo "FORMATTED_BEGIN"
+          cat "$FILE"
+          echo "FORMATTED_END"
