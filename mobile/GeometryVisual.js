@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-const { shapes, anglePoint, edges, sideLabels, transformPoints } = require("./visualGeometry.cjs");
+const { shapes, anglePoint, edges, sideLabels, transformPoints, pieSectors } = require("./visualGeometry.cjs");
 const ink = "#193C38";
 const teal = "#105B56";
 const coral = "#E98270";
@@ -20,7 +20,32 @@ function Frame({ children, width=240, height=190 }) {
 function Ring({ color=ink, thickness=2 }) {
   return <View style={{position:"absolute",left:35,top:15,width:130,height:130,borderRadius:65,borderWidth:thickness,borderColor:color}} />;
 }
+// A wedge is the intersection of two rotated semicircles. Split larger wedges at 180 degrees.
+// The visible radius is 85, with the sector starting at twelve o'clock.
+function PieWedge({ start, sweep, color }) {
+  const half = (a, angle, key) => (
+    <View key={key} pointerEvents="none" style={{position:"absolute",left:15,top:15,width:170,height:170,transform:[{rotate:a+"deg"}]}}>
+      <View style={{position:"absolute",left:85,top:0,width:85,height:170,overflow:"hidden"}}>
+        <View style={{position:"absolute",left:-85,top:0,width:170,height:170,transform:[{rotate:(angle-180)+"deg"}]}}>
+          <View style={{position:"absolute",left:85,top:0,width:85,height:170,borderTopRightRadius:85,borderBottomRightRadius:85,backgroundColor:color}}/>
+        </View>
+      </View>
+    </View>
+  );
+  return sweep<=180?half(start,sweep,0):<>{half(start,180,0)}{half(start+180,sweep-180,1)}</>;
+}
 export default function GeometryVisual({ v }) {
+  if(v.kind==="pie"){
+    const sectors=pieSectors(v.slices);
+    if(!sectors)return null;
+    const palette=["#105B56","#FFB84D","#8B80E8","#E98270"];
+    const point=(degrees,r)=>[100+r*Math.sin(degrees*Math.PI/180),100-r*Math.cos(degrees*Math.PI/180)];
+    return <Frame width={200} height={200}>
+      {sectors.map(s=><PieWedge key={s.index} start={s.start} sweep={s.sweep} color={palette[s.index%4]}/>)}
+      {sectors.flatMap(s=>Array.from({length:s.parts},(_,i)=><Segment key={s.index+":"+i} a={[100,100]} b={point(s.start+i*s.unit,85)} color="white" thickness={1}/>))}
+      {sectors.map(s=>{const [x,y]=point(s.start+s.sweep/2,52);return <Text key={s.index} style={{position:"absolute",left:x-27,top:y-10,width:54,textAlign:"center",fontSize:12,fontWeight:"bold",color:s.index%4===0?"white":ink}}>{s.label}</Text>;})}
+    </Frame>;
+  }
   if(v.kind==="shape"){
     if(v.shape==="circle")return <Frame width={200} height={160}><Ring color={teal}/></Frame>;
     const points=shapes[v.shape];
