@@ -32,12 +32,12 @@ function Explanation({ value }) {
     </View>
   ) : null;
 }
-function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, onHint, hidden }) {
+function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, onHint, hidden, previouslyHinted }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
   const [pairs, setPairs] = useState({});
-  const [hint, setHint] = useState(false);
+  const [hint, setHint] = useState(!!previouslyHinted && !noHints && !help);
   const tap = question.tap;
   const format = tap?.format;
   const multi = ["choose_all", "order", "build_word"].includes(format);
@@ -124,7 +124,7 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
       {!noHints && !help && !!tap?.hint && (
         <Button label={t("Hint", "Wenk")} variant="link" disabled={busy || hint} onPress={async () => { if (await onHint()) setHint(true); }} />
       )}
-      {hint && <Text style={s.body}>{tap.hint}</Text>}
+      {hint && !noHints && !help && !!tap?.hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button label={t("Show me how", "Wys my hoe")} variant="link" disabled={busy} onPress={onExample} />
       )}
@@ -161,7 +161,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       if (data.startWithTutor && !data.noHints && !data.help && !data.completed) {
         try {
           const intro = await api.examplePractice(token, sessionId);
-          if (intro.version !== 1 || !Array.isArray(intro.steps))
+          if (intro.version !== 1 || !Array.isArray(intro.steps) || !intro.steps.length)
             throw Error("invalid_response");
           if (live) { setExampleStep(0); setExample(intro); }
         } catch (e) {
@@ -217,7 +217,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   });
   const showExample = () => run(async () => {
     const data = await api.examplePractice(token, sessionId);
-    if (data.version !== 1 || !Array.isArray(data.steps)) throw Error("invalid_response");
+    if (data.version !== 1 || !Array.isArray(data.steps) || !data.steps.length) throw Error("invalid_response");
     setExampleStep(0);
     setExample(data);
   });
@@ -285,7 +285,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               <Button variant="primary" label={t("Continue", "Gaan voort")} onPress={refresh} disabled={busy} />
             </View>
           ) : question ? (
-            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} hidden={!!example} onHint={rememberHint} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
+            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} hidden={!!example} previouslyHinted={hinted.current.has(view.index)} onHint={rememberHint} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
           ) : null}
         </>
       )}
