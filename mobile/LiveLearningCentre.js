@@ -84,9 +84,10 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
       {subject && button(t("Back", "Terug"), back)}
       {!subject ? (
         <ImageBackground
-          source={require("./assets/worlds/grade.webp")}
-          resizeMode="contain"
-          style={{ height: 90, justifyContent: "center", alignItems: "center", paddingTop: 20 }}
+          source={require("./assets/adventure/wood.webp")}
+          resizeMode="cover"
+          imageStyle={s.gradeBoardImage}
+          style={s.gradeBoard}
         >
           <Text style={[s.label, { color: "#FFF7E6", fontSize: 25 }]}>
             {t("Grade", "Graad")} {profile.gradeNumber}
@@ -211,6 +212,20 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
 }
 const s = StyleSheet.create({
   root: { gap: 12 },
+  gradeBoard: {
+    alignSelf: "center",
+    minWidth: 150,
+    minHeight: 56,
+    marginTop: 10,
+    paddingHorizontal: 24,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: "#D9A364",
+    overflow: "hidden",
+  },
+  gradeBoardImage: { borderRadius: 12 },
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",
