@@ -1,0 +1,31 @@
+name: M3 formatting repair
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/m3-format-repair.yml"]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Format only seven reported files
+        run: npx --no-install prettier --write .github/workflows/mascot-inventory.yml mobile/AdventureHome.js mobile/LessonScreen.js mobile/LivePractice.js mobile/mascotAssets.js mobile/QuestionScreen.js mobile/tests/mascot-assets.test.cjs
+      - name: Export formatted source for review
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          for (const path of [".github/workflows/mascot-inventory.yml","mobile/AdventureHome.js","mobile/LessonScreen.js","mobile/LivePractice.js","mobile/mascotAssets.js","mobile/QuestionScreen.js","mobile/tests/mascot-assets.test.cjs"]) {
+            const encoded = fs.readFileSync(path).toString("base64");
+            for (let i = 0; i < encoded.length; i += 3000)
+              console.log("FORMAT_RESULT " + path + " " + encoded.slice(i, i + 3000));
+          }
+          NODE
+      - run: npx --no-install prettier --check .github/workflows/mascot-inventory.yml mobile/AdventureHome.js mobile/LessonScreen.js mobile/LivePractice.js mobile/mascotAssets.js mobile/QuestionScreen.js mobile/tests/mascot-assets.test.cjs
