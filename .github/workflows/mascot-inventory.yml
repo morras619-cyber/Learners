@@ -1,0 +1,50 @@
+name: Mascot asset inventory
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/mascot-inventory.yml"]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Inspect and optimise original images without overwriting
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const sharp = require("sharp");
+          (async () => {
+            const root = "mobile/assets/mascots";
+            const inventory = [];
+            for (const folder of ["full-body", "front-facing"]) {
+              for (const name of fs.readdirSync(path.join(root, folder)).filter(n => n.endsWith(".png")).sort()) {
+                const source = path.join(root, folder, name);
+                const meta = await sharp(source).metadata();
+                const stats = await sharp(source).stats();
+                const output = path.join("mascot-review", folder, name.replace(/\.png$/, ".webp"));
+                fs.mkdirSync(path.dirname(output), { recursive: true });
+                await sharp(source).resize({ width: 768, height: 768, fit: "inside", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toFile(output);
+                const thumbnail = await sharp(source).resize(180, 180, { fit: "contain", background: "#FFF7E6" }).flatten({ background: "#FFF7E6" }).png().toBuffer();
+                inventory.push({ folder, name, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha, transparent: !stats.isOpaque, originalBytes: fs.statSync(source).size, webpBytes: fs.statSync(output).size });
+                const encoded = thumbnail.toString("base64");
+                for (let i = 0; i < encoded.length; i += 3000) console.log("MASCOT_THUMB " + name + " " + encoded.slice(i, i + 3000));
+              }
+            }
+            fs.writeFileSync("mascot-review/inventory.json", JSON.stringify(inventory, null, 2));
+            console.log("MASCOT_INVENTORY " + JSON.stringify(inventory));
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mascot-review
+          path: mascot-review/
+          retention-days: 7
