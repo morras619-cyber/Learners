@@ -25,7 +25,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
       {!practice && (
         <View style={s.header}>
-          <Image source={require("./assets/lion.webp")} style={s.logo} />
+          <Image source={require("./assets/mascots/optimised/lion.webp")} style={s.logo} />
           <Text style={s.brand}>Learners</Text>
           {page !== "home" && (
             <Pressable

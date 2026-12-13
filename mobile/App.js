@@ -41,7 +41,7 @@ const C = {
   ink: "#193C38",
   muted: "#526D67",
 };
-const lion = require("./assets/lion.webp");
+const lion = require("./assets/mascots/optimised/lion.webp");
 export default function App() {
   const [loaded, error] = useFonts({
     NunitoSans_400Regular,

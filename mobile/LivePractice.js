@@ -1,3 +1,4 @@
+import { mascotExpression } from "./mascotAssets";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Mascot from "./Mascot";
@@ -423,7 +424,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       {!ready && !error && <ActivityIndicator color="#105B56" />}
       {ready && view.completed && !view.help && (
         <View style={s.card}>
-          <Mascot source={buddy} style={s.mascot} />
+          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
           <Text style={s.heading}>
             {t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
           </Text>
@@ -436,7 +437,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           {!example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && (
             <View style={s.teaching}>
-              <Mascot source={buddy} style={s.mascot} />
+              <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
               <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
               <Text style={s.heading}>{example.prompt}</Text>
               <View style={s.card}>
@@ -466,7 +467,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           )}
           {feedback && !feedback.help ? (
             <View style={s.card}>
-              <Mascot source={buddy} style={s.mascot} />
+              <Mascot source={mascotExpression(buddy, feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome) ? "excited" : "neutral")} style={s.mascot} />
               <Text style={s.heading}>
                 {feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)
                   ? t("Well done!", "Mooi so!")

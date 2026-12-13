@@ -1,3 +1,4 @@
+import { mascotExpression } from "./mascotAssets";
 import React, { useState } from "react";
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from "react-native";
 import Mascot from "./Mascot";
@@ -90,7 +91,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
                 gap: 10,
               }}
             >
-              <Mascot source={buddy} style={{ width: 82, height: 105 }} />
+              <Mascot source={mascotExpression(buddy, "neutral")} style={{ width: 82, height: 105 }} />
               <View
                 style={[
                   s.bubble,
