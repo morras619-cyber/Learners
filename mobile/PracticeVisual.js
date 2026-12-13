@@ -277,6 +277,24 @@ function Picture({ v, lang }) {
         </>
       );
     }
+    case "bundles":
+      if (![v.hundreds ?? 0, v.tens, v.ones].every((n) => integer(n, 20))) return null;
+      return (
+        <View style={s.wrap}>
+          {range(v.hundreds ?? 0).map((i) => (
+            <View key={"h" + i} style={{ width: 56, height: 56, borderWidth: 1, borderColor: "#105B56", backgroundColor: "#DCECE5" }}>
+              {range(10).map((r) => <View key={r} style={{ flex: 1, flexDirection: "row" }}>{range(10).map((c) => <View key={c} style={{ flex: 1, borderWidth: 0.25, borderColor: "#105B56" }} />)}</View>)}
+            </View>
+          ))}
+          {range(v.tens).map((i) => (
+            <View key={"t" + i} style={{ flexDirection: "row", gap: 1, padding: 2 }}>
+              {range(10).map((j) => <View key={j} style={{ width: 3, height: 42, backgroundColor: "#B66B22" }} />)}
+              <View style={{ position: "absolute", top: 18, left: 0, right: 0, height: 5, backgroundColor: "#E98270" }} />
+            </View>
+          ))}
+          {range(v.ones).map((i) => <View key={"o" + i} style={{ width: 3, height: 42, backgroundColor: "#B66B22" }} />)}
+        </View>
+      );
     case "shape":
     case "angle":
     case "circle":
@@ -287,7 +305,7 @@ function Picture({ v, lang }) {
       return null;
   }
 }
-export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph", "shape", "angle", "circle", "transform", "lines"];
+export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph", "shape", "angle", "circle", "transform", "lines", "bundles"];
 export default function PracticeVisual({ visual, description, lang }) {
   const picture = visual && Picture({ v: visual, lang });
   if (!picture) return description ? <Text style={s.label}>{description}</Text> : null;
