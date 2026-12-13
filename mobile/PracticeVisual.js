@@ -1,4 +1,5 @@
 import React from "react";
+import GeometryVisual from "./GeometryVisual";
 import { View, Text, StyleSheet } from "react-native";
 
 const colours = ["#105B56", "#FFB84D", "#8B80E8", "#E98270"];
@@ -276,11 +277,17 @@ function Picture({ v, lang }) {
         </>
       );
     }
+    case "shape":
+    case "angle":
+    case "circle":
+    case "transform":
+    case "lines":
+      return GeometryVisual({ v });
     default:
       return null;
   }
 }
-export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph"];
+export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph", "shape", "angle", "circle", "transform", "lines"];
 export default function PracticeVisual({ visual, description, lang }) {
   const picture = visual && Picture({ v: visual, lang });
   if (!picture) return description ? <Text style={s.label}>{description}</Text> : null;
