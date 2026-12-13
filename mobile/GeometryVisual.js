@@ -55,5 +55,12 @@ export default function GeometryVisual({ v }) {
       {v.move==="translation"&&<><Segment a={[80,60]} b={[128,80]} color={coral}/><Segment a={[128,80]} b={[118,68]} color={coral}/><Segment a={[128,80]} b={[113,82]} color={coral}/></>}
     </Frame>;
   }
+  if(v.kind==="lines"){
+    const arrow=(x,y,dir)=><><Segment a={[x,y]} b={[x-12*dir,y-7]}/><Segment a={[x,y]} b={[x-12*dir,y+7]}/></>;
+    if(v.lines==="parallel")return <Frame width={200} height={120}>{[35,90].map(y=><React.Fragment key={y}><Segment a={[20,y]} b={[180,y]}/>{arrow(180,y,1)}{arrow(20,y,-1)}</React.Fragment>)}</Frame>;
+    if(v.lines==="perpendicular")return <Frame width={200} height={150}><Segment a={[20,120]} b={[180,120]}/><Segment a={[100,15]} b={[100,120]}/><Segment a={[100,104]} b={[116,104]} color={coral}/><Segment a={[116,104]} b={[116,120]} color={coral}/></Frame>;
+    if(!["segment","ray","line"].includes(v.lines))return null;
+    return <Frame width={200} height={80}><Segment a={[30,40]} b={[170,40]}/>{v.lines==="line"?arrow(30,40,-1):<Mark x={30} y={40}/>} {v.lines==="segment"?<Mark x={170} y={40}/>:arrow(170,40,1)}</Frame>;
+  }
   return null;
 }
