@@ -106,7 +106,14 @@ test("alternate lesson explanation and encoded path segments", async () => {
 });
 
 test("server replay and learning evidence fields survive transport unchanged", async () => {
-  const reply = { version: 1, replayed: true, finished: false, feedback: null, help: null, xp: null };
+  const reply = {
+    version: 1,
+    replayed: true,
+    finished: false,
+    feedback: null,
+    help: null,
+    xp: null,
+  };
   const api = createMobileApi(base, async () => ({ ok: true, json: async () => reply }));
   assert.deepEqual(await api.answerCheckup(child, id, unsure), reply);
   assert.deepEqual(await api.answerJourney(child, id, fraction), reply);
