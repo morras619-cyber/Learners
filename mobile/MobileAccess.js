@@ -300,8 +300,12 @@ export default function MobileAccess({
                   t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
               </Text>
             )}
-            {onClose && stage !== "profile" && (
-              <ActionButton label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
+            {onClose && stage !== "profile" && stage !== "pin" && (
+              <ActionButton
+                label={t("Connection settings", "Verbindinginstellings")}
+                onPress={onClose}
+                disabled={busy}
+              />
             )}
             <Text style={s.body}>
               {t(
