@@ -1,7 +1,7 @@
 name: M2 isolated reconciliation validation
 on:
   push:
-    branches: [learners-m2-reconciliation]
+    branches: [learners-m2-reconciliation, integration]
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,9 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+      - name: Confirm automatic deployment is disabled for synchronisation
+        run: |
+          node -e 'const c=require("../vercel.json"); for(const b of ["integration","learners-m2-reconciliation","learners-mobile-development"]) if(c.git.deploymentEnabled[b]!==false) throw Error("Deployment not disabled: "+b)'
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
