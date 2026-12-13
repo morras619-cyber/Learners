@@ -238,6 +238,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const [ready, setReady] = useState(false);
   const inFlight = useRef(false);
   const hinted = useRef(new Set());
+  const [visibleHints, setVisibleHints] = useState([]);
   const hintKey = "learners.practice.hints." + sessionId;
   const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
   const expired = useEffectEvent(() => onExpired());
@@ -251,6 +252,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
         if (!Array.isArray(indices) || indices.some((i) => !Number.isInteger(i) || i < 0))
           throw Error("invalid_hint_state");
         hinted.current = new Set([...hinted.current, ...indices]);
+        setVisibleHints([...hinted.current]);
         // The server decides when a new topic needs an introductory example.
         if (data.startWithTutor && !data.noHints && !data.help && !data.completed) {
           try {
@@ -343,6 +345,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       const next = new Set([...hinted.current, view.index]);
       await SecureStore.setItemAsync(hintKey, JSON.stringify([...next]), storageOptions);
       hinted.current = next;
+      setVisibleHints([...next]);
       return true;
     } catch {
       setError("hint_storage_failed");
@@ -486,7 +489,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               busy={busy}
               lang={lang}
               hidden={!!example}
-              previouslyHinted={hinted.current.has(view.index)}
+              previouslyHinted={visibleHints.includes(view.index)}
               onHint={rememberHint}
               onAnswer={submit}
               onExample={showExample}
