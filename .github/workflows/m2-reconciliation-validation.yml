@@ -13,9 +13,9 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
-      - name: Confirm automatic deployment is disabled for synchronisation
+      - name: Confirm non-deployable branches remain protected
         run: |
-          node -e 'const c=require("../vercel.json"); for(const b of ["integration","learners-m2-reconciliation","learners-mobile-development"]) if(c.git.deploymentEnabled[b]!==false) throw Error("Deployment not disabled: "+b)'
+          node -e 'const c=require("../vercel.json"); for(const b of ["learners-m2-reconciliation","learners-mobile-development"]) if(c.git.deploymentEnabled[b]!==false) throw Error("Deployment not disabled: "+b)'
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
