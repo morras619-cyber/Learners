@@ -14,7 +14,7 @@ const { subjectArtKey } = require("./subjectCarousel.cjs");
 const { termArt, resumeForSubject } = require("./subjectOverview.cjs");
 
 const worlds = {
-  math: require("./assets/worlds/math.webp"),
+  math: require("./assets/math.webp"),
   english: require("./assets/worlds/english.webp"),
   afrikaans: require("./assets/worlds/afrikaans.webp"),
   science: require("./assets/worlds/science.webp"),
@@ -23,6 +23,13 @@ const worlds = {
   life: require("./assets/worlds/life.webp"),
   creative: require("./assets/worlds/creative.webp"),
   technology: require("./assets/worlds/technology.webp"),
+};
+
+const mathTerms = {
+  1: require("./assets/term-1.webp"),
+  2: require("./assets/term-2.webp"),
+  3: require("./assets/term-3.webp"),
+  4: require("./assets/term-4.webp"),
 };
 
 export default function SubjectOverview({
@@ -93,7 +100,10 @@ export default function SubjectOverview({
           </Text>
           <Text style={s.intro}>
             {key === "math"
-              ? t("Build strong maths skills step by step.", "Bou sterk wiskundevaardighede stap vir stap.")
+              ? t(
+                  "Build strong maths skills step by step.",
+                  "Bou sterk wiskundevaardighede stap vir stap.",
+                )
               : t("Discover and learn step by step.", "Ontdek en leer stap vir stap.")}
           </Text>
           {worlds[key] && (
@@ -123,21 +133,27 @@ export default function SubjectOverview({
       <View style={s.grid}>
         {terms.map((term) => {
           const art = termArt(term.number);
+          const illustration = key === "math" ? mathTerms[term.number] : null;
           return (
             <Pressable
               key={term.number}
               accessibilityRole="button"
               onPress={() => onTerm(term.number)}
-              style={({ pressed }) => [
-                s.card,
-                stacked && s.cardWide,
-                pressed && s.pressed,
-              ]}
+              style={({ pressed }) => [s.card, stacked && s.cardWide, pressed && s.pressed]}
             >
               <View style={[s.artOval, { backgroundColor: art.tint }]}>
-                <View style={[s.iconTile, { backgroundColor: art.color }]}>
-                  <Ionicons name={art.icon} size={39} color="#FFFFFF" />
-                </View>
+                {illustration ? (
+                  <Image
+                    accessible={false}
+                    source={illustration}
+                    resizeMode="contain"
+                    style={s.termIllustration}
+                  />
+                ) : (
+                  <View style={[s.iconTile, { backgroundColor: art.color }]}>
+                    <Ionicons name={art.icon} size={39} color="#FFFFFF" />
+                  </View>
+                )}
               </View>
               <View style={[s.cardWave, { backgroundColor: art.tint }]} />
               <View style={s.cardFooter}>
@@ -231,7 +247,7 @@ const s = StyleSheet.create({
     marginTop: 8,
     textAlign: "center",
   },
-  subjectArt: { width: "100%", height: 94 },
+  subjectArt: { width: "100%", height: 104 },
   notice: {
     flexDirection: "row",
     alignItems: "center",
@@ -271,12 +287,13 @@ const s = StyleSheet.create({
   pressed: { opacity: 0.78 },
   artOval: {
     alignSelf: "center",
-    width: 100,
-    height: 65,
+    width: 110,
+    height: 76,
     borderRadius: 45,
     alignItems: "center",
     justifyContent: "center",
   },
+  termIllustration: { width: 100, height: 83 },
   iconTile: {
     width: 57,
     height: 57,
