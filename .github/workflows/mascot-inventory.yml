@@ -2,9 +2,9 @@ name: Mascot asset inventory
 on:
   push:
     branches: [learners-mobile-development]
-    paths: [".github/workflows/mascot-inventory.yml", "mobile/assets/mascots/**/*.png"]
+    paths: [".github/workflows/mascot-inventory.yml", "mobile/assets/mascots/**/*.png", "mobile/assets/mascots/inventory.json"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   inventory:
     runs-on: ubuntu-latest
@@ -48,3 +48,47 @@ jobs:
           name: mascot-review
           path: mascot-review/
           retention-days: 7
+      - name: Validate mapping and save named WebP assets
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+          const sharp = require("sharp");
+          const root = "mobile/assets/mascots";
+          const mapping = JSON.parse(fs.readFileSync(path.join(root, "inventory.json"), "utf8"));
+          const names = ["lion","rhino","elephant","fox","giraffe","owl","panda","penguin","rabbit","zebra"];
+          (async () => {
+            const seen = new Set();
+            const staged = [];
+            for (const [folder, keys] of [["full-body", names], ["front-facing", names.flatMap(n => [n+"-neutral", n+"-excited"])]]) {
+              if (Object.keys(mapping[folder]).length !== keys.length) throw Error("Unexpected mapping count");
+              for (const key of keys) {
+                const entry = mapping[folder][key];
+                if (!entry || !/^[0-9A-F-]+\.png$/i.test(entry.source) || seen.has(entry.source)) throw Error("Invalid mapping: "+key);
+                seen.add(entry.source);
+                const source = fs.readFileSync(path.join(root, folder, entry.source));
+                const sha = crypto.createHash("sha1").update("blob "+source.length+"\0").update(source).digest("hex");
+                if (sha !== entry.sha) throw Error("Source mismatch: "+key);
+                const file = path.join("mascot-review", folder, entry.source.replace(/\.png$/, ".webp"));
+                const meta = await sharp(file).metadata();
+                const stats = await sharp(file).stats();
+                if (meta.format !== "webp" || !meta.hasAlpha || stats.isOpaque || Math.max(meta.width,meta.height)>768) throw Error("Invalid WebP: "+key);
+                staged.push([file, path.join(root,"optimised",key+".webp")]);
+              }
+            }
+            if (staged.length !== 30) throw Error("Incomplete collection");
+            fs.mkdirSync(path.join(root,"optimised"), {recursive:true});
+            for (const [source,dest] of staged) fs.copyFileSync(source,dest);
+            console.log("Validated and saved 30 named assets");
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+      - name: Commit validated assets to mobile development only
+        run: |
+          test "$GITHUB_REF" = "refs/heads/learners-mobile-development"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- mobile/assets/mascots/optimised/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "M4: save 30 validated optimised mascot assets"
+          git push origin HEAD:learners-mobile-development
