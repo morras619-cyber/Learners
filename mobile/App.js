@@ -6,6 +6,7 @@ import AdventureHome from './AdventureHome';
 import LearningCentre from './LearningCentre';
 import QuestionScreen from './QuestionScreen';
 import MobileAccess from './MobileAccess';
+const AccountAccess=process.env.EXPO_PUBLIC_PREVIEW_TOOLS==='1'?require('./PreviewConnection').default:MobileAccess;
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {buddies} from './mascotAssets';
 const {ids,labels,af,mascotId}=require('./previewProfile.cjs');
@@ -19,7 +20,7 @@ const C={teal:'#105B56',cream:'#FFF7E6',yellow:'#FFB84D',ink:'#193C38',muted:'#5
 const lion=require('./assets/lion.webp'),rhino=require('./assets/rhino.webp');
 export default function App(){const [loaded,error]=useFonts({NunitoSans_400Regular,NunitoSans_700Bold,NunitoSans_800ExtraBold});if(!loaded&&!error)return null;return <SafeAreaProvider><Learner/></SafeAreaProvider>}
 function Learner(){
-const [access,setAccess]=useState(false);
+const [access,setAccess]=useState(process.env.EXPO_PUBLIC_PREVIEW_TOOLS==='1');
 
 const [lang,L]=useState(0),[page,P]=useState('home'),[grade,G]=useState(6),[q,Q]=useState(0),[answer,A]=useState(null),[done,D]=useState(false),[score,S]=useState(0);
 const [buddyId,setBuddyId]=useState('rhino'),[ready,setReady]=useState(false),[saveError,setSaveError]=useState(false);
@@ -32,7 +33,7 @@ const card=(title,body)=><View style={s.card}><Text style={s.h2}>{title}</Text><
 const tile=(c)=><Pressable key={c[0]} accessibilityRole="button" onPress={()=>open(c[0])} style={[s.tile,{backgroundColor:c[6],width:width>700?'31%':'48%'}]}><Text style={s.emoji}>{c[1]}</Text><Text style={s.tileTitle}>{c[lang?3:2]}</Text><Text style={s.small}>{c[lang?5:4]}</Text></Pressable>;
 const selected=centres.find(c=>c[0]===page);
 const nav=[['home','⌂','Home','Tuis'],['learn','▤','Learn','Leer'],['homework','▣','Homework','Huiswerk'],['world','◎','World','Wêreld'],['space','☆','My space','My ruimte']];
-if(access)return <MobileAccess onClose={()=>setAccess(false)}/>;
+if(access)return <AccountAccess onClose={()=>setAccess(false)}/>;
 if(page==='sample-practice')return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={()=>P('learn')}/>;
 return <SafeAreaView edges={["top","left","right"]} style={s.safe}><StatusBar barStyle="light-content" backgroundColor={C.teal}/><View style={s.header}><Image source={lion} style={s.logo}/><Text style={s.brand}>Learners</Text><Pressable accessibilityRole="button" onPress={()=>L(1-lang)} style={s.language}><Text style={s.white}>{lang?'AF':'EN'} ⇄</Text></Pressable></View>
 <ImageBackground source={page==="home"?require("./assets/adventure/landscape.webp"):page==="learn"?require("./assets/adventure/academy.webp"):undefined} style={{flex:1,backgroundColor:C.cream}} resizeMode="cover"><ScrollView key={page} contentContainerStyle={[s.content,{width:'100%',maxWidth:1100,alignSelf:'center'},page==="home"&&{padding:0,gap:0,backgroundColor:"transparent"},page==="learn"&&{padding:responsive.padding,backgroundColor:"transparent",width:"100%",maxWidth:1100,alignSelf:"center"}]}>
