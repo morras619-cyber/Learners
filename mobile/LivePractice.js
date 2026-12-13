@@ -1,11 +1,12 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Mascot from "./Mascot";
+import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 const { answerFor, supported } = require("./livePractice.cjs");
 
-function Button({ label, onPress, disabled, selected = false, emoji, hideWord = false }) {
+function Button({ label, onPress, disabled, selected = false, emoji, hideWord = false, variant = "option" }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -13,10 +14,10 @@ function Button({ label, onPress, disabled, selected = false, emoji, hideWord = 
       accessibilityState={{ disabled: !!disabled, selected }}
       disabled={disabled}
       onPress={onPress}
-      style={[s.button, selected && s.selected, disabled && s.disabled]}
+      style={[s.button, variant === "primary" && s.primary, variant === "link" && s.link, selected && s.selected, disabled && s.disabled]}
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
-      {!hideWord && <Text style={s.label}>{label}</Text>}
+      {!hideWord && <Text style={[s.label, variant === "primary" && s.primaryLabel]}>{label}</Text>}
     </Pressable>
   );
 }
@@ -31,7 +32,7 @@ function Explanation({ value }) {
     </View>
   ) : null;
 }
-function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, example, onHint }) {
+function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, onHint, hidden }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
@@ -51,21 +52,12 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
     return <Text style={s.body}>{t("This question needs a visual or interaction not yet available on this phone. Your progress is saved.", "Hierdie vraag benodig 'n prent of interaksie wat nog nie op hierdie foon beskikbaar is nie. Jou vordering is gestoor.")}</Text>;
   }
   return (
-    <View style={s.card}>
+    <View style={[s.question, hidden && { display: "none" }]}>
       {!!tap?.passage && (
         <>
           <Text style={s.label}>{tap.passage.title}</Text>
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
-      )}
-      {example && (
-        <View style={s.card}>
-          <Text style={s.label}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
-          <Text style={s.label}>{example.prompt}</Text>
-          {example.steps?.map((step, i) => (
-            <Text key={i} style={s.body}>{typeof step === "string" ? step : step.say}</Text>
-          ))}
-        </View>
       )}
       <Text style={s.heading}>{question.prompt}</Text>
       {tap?.picture && (
@@ -108,6 +100,7 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
       ) : (
         <>
           {multi && <Text style={s.body}>{keys.map((k) => options.find((o) => o.key === k)?.text).join(" · ")}</Text>}
+          <View style={options.every(o => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
           {options.map((option) => (
             <Button
               key={option.key}
@@ -119,20 +112,21 @@ function Question({ question, help, noHints, busy, lang, onAnswer, onExample, on
               onPress={() => select(option.key)}
             />
           ))}
+          </View>
         </>
       )}
       {multi || format === "match" ? (
         <Button label={t("Clear", "Maak skoon")} disabled={busy} onPress={() => { setKeys([]); setPairs({}); }} />
       ) : null}
       {!noHints && !help && !!tap?.hint && (
-        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={async () => { if (await onHint()) setHint(true); }} />
+        <Button label={t("Hint", "Wenk")} variant="link" disabled={busy || hint} onPress={async () => { if (await onHint()) setHint(true); }} />
       )}
       {hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
-        <Button label={t("Show me how", "Wys my hoe")} disabled={busy} onPress={onExample} />
+        <Button label={t("Show me how", "Wys my hoe")} variant="link" disabled={busy} onPress={onExample} />
       )}
-      <Button label={t("Check answer", "Kontroleer antwoord")} disabled={busy || encoded === null} onPress={() => onAnswer(encoded, hint)} />
-      {help && <Button label={t("Show me the answer", "Wys my die antwoord")} disabled={busy} onPress={onGiveUp} />}
+      <Button label={t("Check answer", "Kontroleer antwoord")} variant="primary" disabled={busy || encoded === null} onPress={() => onAnswer(encoded, hint)} />
+      {help && <Button label={t("Show me the answer", "Wys my die antwoord")} variant="link" disabled={busy} onPress={onGiveUp} />}
     </View>
   );
 }
@@ -143,6 +137,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [example, setExample] = useState(null);
+  const [exampleStep, setExampleStep] = useState(0);
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
@@ -165,7 +160,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           const intro = await api.examplePractice(token, sessionId);
           if (intro.version !== 1 || !Array.isArray(intro.steps))
             throw Error("invalid_response");
-          if (live) setExample(intro);
+          if (live) { setExampleStep(0); setExample(intro); }
         } catch (e) {
           // Some templates cannot produce a distinct example. The server explicitly
           // permits continuing in that case; other failures require a reload.
@@ -220,6 +215,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const showExample = () => run(async () => {
     const data = await api.examplePractice(token, sessionId);
     if (data.version !== 1 || !Array.isArray(data.steps)) throw Error("invalid_response");
+    setExampleStep(0);
     setExample(data);
   });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
@@ -243,9 +239,16 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   };
   return (
     <View style={s.root}>
-      <Button label={t("Leave practice", "Verlaat oefening")} disabled={busy} onPress={onClose} />
-      <Mascot source={buddy} style={s.mascot} />
-      <Text style={s.heading}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
+      <View style={s.progressHeader}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Leave practice", "Verlaat oefening")} disabled={busy} onPress={onClose} style={s.close}>
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={s.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: view?.total || 10, now: view ? Math.min(view.completed && !view.help ? view.total : view.index + 1, view.total) : 0 }}>
+          <View style={[s.fill, { width: (view ? Math.min(view.completed && !view.help ? view.total : view.index + 1, view.total) / Math.max(1, view.total) * 100 : 0) + "%" }]} />
+        </View>
+        <Text style={s.counter}>{view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}</Text>
+      </View>
+      <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
       {view?.showsDraft && <Text style={s.notice}>{t("Prototype - content not yet teacher-reviewed", "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}</Text>}
       {!!error && <View style={s.card}>
         <Text accessibilityRole="alert" style={s.body}>{t("Could not continue. Reload your saved round.", "Kon nie voortgaan nie. Herlaai jou gestoorde rondte.")}</Text>
@@ -254,23 +257,32 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       {!ready && !error && <ActivityIndicator color="#105B56" />}
       {ready && view.completed && !view.help && (
         <View style={s.card}>
+          <Mascot source={buddy} style={s.mascot} />
           <Text style={s.heading}>{t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}</Text>
           <Text style={s.label}>{view.xpEarned} XP</Text>
-          <Button label={t("Finish", "Voltooi")} onPress={onClose} />
+          <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
         </View>
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          <Text style={s.label}>{Math.min(view.index + 1, view.total)} / {view.total}</Text>
-          {view.help?.step === "twin" && <Explanation value={view.help.first} />}
+          {!example && view.help?.step === "twin" && !feedback?.explained && <Explanation value={view.help.first} />}
+          {example && <View style={s.teaching}>
+            <Mascot source={buddy} style={s.mascot} />
+            <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
+            <Text style={s.heading}>{example.prompt}</Text>
+            <View style={s.card}><Text style={s.body}>{typeof example.steps[exampleStep] === "string" ? example.steps[exampleStep] : example.steps[exampleStep]?.say}</Text></View>
+            <Text style={s.counter}>{Math.min(exampleStep + 1, example.steps.length)} / {example.steps.length}</Text>
+            <Button variant="primary" label={exampleStep + 1 < example.steps.length ? t("Next step", "Volgende stap") : t("My turn", "My beurt")} onPress={() => exampleStep + 1 < example.steps.length ? setExampleStep(n => n + 1) : setExample(null)} />
+          </View>}
           {feedback && !feedback.help ? (
             <View style={s.card}>
+              <Mascot source={buddy} style={s.mascot} />
               <Text style={s.heading}>{feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome) ? t("Well done!", "Mooi so!") : t("Here is how.", "Hier is hoe.")}</Text>
               <Explanation value={feedback.explained || feedback} />
-              <Button label={t("Continue", "Gaan voort")} onPress={refresh} disabled={busy} />
+              <Button variant="primary" label={t("Continue", "Gaan voort")} onPress={refresh} disabled={busy} />
             </View>
           ) : question ? (
-            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} example={example} onHint={rememberHint} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
+            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} hidden={!!example} onHint={rememberHint} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
           ) : null}
         </>
       )}
@@ -278,16 +290,29 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   );
 }
 const s = StyleSheet.create({
-  root: { gap: 12, padding: 12 },
+  root: { flex: 1, gap: 12, padding: 16 },
+  progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
+  close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  track: { flex: 1, height: 10, borderRadius: 6, backgroundColor: "#DCECE5", overflow: "hidden" },
+  fill: { height: 10, backgroundColor: "#105B56", borderRadius: 6 },
+  counter: { color: "#105B56", fontFamily: "NunitoSans_800ExtraBold", textAlign: "center", fontSize: 14 },
+  topic: { color: "#526D67", fontSize: 13, fontFamily: "NunitoSans_800ExtraBold", textAlign: "center" },
+  question: { flex: 1, gap: 12, paddingTop: 12 },
+  teaching: { flex: 1, gap: 16, justifyContent: "center" },
+  options: { gap: 8 },
+  symbolRow: { flexDirection: "row", gap: 8 },
   card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 },
   heading: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 23, textAlign: "center" },
   label: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 17, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 17, lineHeight: 24 },
-  button: { backgroundColor: "#FFDC9C", borderRadius: 14, minHeight: 48, padding: 12, justifyContent: "center" },
+  button: { backgroundColor: "white", borderWidth: 1, borderColor: "#DADFD7", borderRadius: 14, minHeight: 48, padding: 12, justifyContent: "center", flexGrow: 1 },
+  primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  primaryLabel: { color: "white" },
+  link: { backgroundColor: "transparent", borderWidth: 0 },
   selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: "#105B56" },
   disabled: { opacity: 0.5 },
   input: { borderColor: "#105B56", borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 22, color: "#193C38" },
-  notice: { backgroundColor: "#FFF0CC", padding: 10, borderRadius: 12, color: "#526D67" },
+  notice: { color: "#526D67", fontSize: 11, textAlign: "center" },
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
 });
