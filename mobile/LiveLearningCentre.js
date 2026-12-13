@@ -11,6 +11,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import SubjectCarousel from "./SubjectCarousel";
 import AdventureHeader from "./AdventureHeader";
+const { subjectArtKey } = require("./subjectCarousel.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -182,7 +183,9 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
             </View>
           ) : (
             <>
-              {art[subject] && <Image source={art[subject]} style={s.hero} />}
+              {art[subjectArtKey(subject)] && (
+                <Image source={art[subjectArtKey(subject)]} style={s.hero} />
+              )}
               <Text style={s.label}>{t("Explore your curriculum", "Verken jou kurrikulum")}</Text>
               <View style={s.grid}>
                 {(data.terms || []).map((x) => (
