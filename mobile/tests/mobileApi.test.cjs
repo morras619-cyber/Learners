@@ -79,3 +79,36 @@ test("redirected responses are rejected", async () => {
   }));
   await assert.rejects(api.profile("token"), { message: "unexpected_redirect" });
 });
+
+test("practice calls preserve server ids, answer strings and help evidence", async () => {
+  const calls = [];
+  const api = createMobileApi("https://example.com", async (url, opts) => {
+    assert.equal(opts.headers.Authorization, "Bearer child-token");
+    calls.push([url.split("/v1")[1], opts.method, opts.body && JSON.parse(opts.body)]);
+    return { ok: true, json: async () => ({ version: 1 }) };
+  });
+  await api.startPractice("child-token", "topic");
+  await api.openPractice("child-token");
+  await api.practice("child-token", "round");
+  await api.answerPractice("child-token", "round", { index: 0, answer: "a,c", hintShown: true });
+  await api.helpPractice("child-token", "round", { index: 0, step: "twin", gaveUp: true });
+  await api.examplePractice("child-token", "round");
+  assert.deepEqual(calls, [
+    ["/practice", "POST", { topicId: "topic" }],
+    ["/practice/open", "GET", undefined],
+    ["/practice/round", "GET", undefined],
+    ["/practice/round/answer", "POST", { index: 0, answer: "a,c", hintShown: true }],
+    ["/practice/round/help", "POST", { index: 0, step: "twin", gaveUp: true }],
+    ["/practice/round/example", "POST", {}],
+  ]);
+});
+test("practice validation and replay errors retain their codes", async () => {
+  for (const error of ["cannot_mark", "already_answered", "help_open", "not_available"]) {
+    const api = createMobileApi("https://example.com", async () => ({
+      ok: false,
+      status: 409,
+      json: async () => ({ error }),
+    }));
+    await assert.rejects(api.answerPractice("token", "round", {}), { message: error });
+  }
+});
