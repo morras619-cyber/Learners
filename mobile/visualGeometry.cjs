@@ -2,7 +2,7 @@
 const regular = (n) => Array.from({length:n}, (_,i) => [100+65*Math.cos(-Math.PI/2+2*Math.PI*i/n), 80+65*Math.sin(-Math.PI/2+2*Math.PI*i/n)]);
 const shapes = {
   triangle:[[100,20],[180,145],[20,145]],
-  equilateralTriangle:[[100,15],[175,145],[25,145]],
+  equilateralTriangle:[[100,145-75*Math.sqrt(3)],[175,145],[25,145]],
   isoscelesTriangle:[[100,12],[145,148],[55,148]],
   scaleneTriangle:[[65,20],[190,145],[15,145]],
   rightTriangle:[[40,145],[180,145],[40,20]],
@@ -46,4 +46,16 @@ function transformPoints(move) {
   const after=before.map(([x,y])=>move==="translation"?[x+105,y+25]:move==="reflection"?[230-x,y]:[95-(y-120),120+(x-95)]);
   return {before,after};
 }
-module.exports={shapes,anglePoint,edges,sideLabels,transformPoints};
+// A sector uses two clipped half-discs; no per-degree views or image requests.
+function pieSectors(slices) {
+  if (!Array.isArray(slices) || !slices.length || !slices.every(s => s && typeof s.label === "string" && Number.isInteger(s.parts) && s.parts > 0)) return null;
+  const total = slices.reduce((n,s) => n+s.parts,0);
+  if (total > 100) return null;
+  let start = 0;
+  return slices.map((s,i) => {
+    const sector = { start: start * 360 / total, sweep: s.parts * 360 / total, label: s.label, parts: s.parts, index: i, unit: 360 / total };
+    start += s.parts;
+    return sector;
+  });
+}
+module.exports={shapes,anglePoint,edges,sideLabels,transformPoints,pieSectors};
