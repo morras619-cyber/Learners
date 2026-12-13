@@ -1,0 +1,90 @@
+import React, { useState } from "react";
+import { Image, ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import AdventureHome from "./AdventureHome";
+import LiveLearningCentre from "./LiveLearningCentre";
+const { centres } = require("./model.cjs");
+
+export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
+  const [page, setPage] = useState("home");
+  const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
+  const t = (en, af) => (lang ? af : en);
+  const open = (id) => setPage(id === "practice" ? "learn" : id);
+  const selected = centres.find((item) => item[0] === page);
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={s.header}>
+        <Image source={require("./assets/lion.webp")} style={s.logo} />
+        <Text style={s.brand}>Learners</Text>
+        <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
+          <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
+        </Pressable>
+      </View>
+      <ImageBackground
+        source={
+          page === "learn"
+            ? require("./assets/adventure/academy.webp")
+            : require("./assets/adventure/landscape.webp")
+        }
+        style={s.background}
+        resizeMode="cover"
+      >
+        <ScrollView key={page} contentContainerStyle={s.content}>
+          {page === "home" ? (
+            <AdventureHome
+              live
+              lang={lang}
+              grade={profile.gradeNumber}
+              name={profile.nickname}
+              buddy={buddy}
+              centres={centres}
+              open={open}
+            />
+          ) : (
+            <View style={s.panel}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setPage("home")}
+                style={s.button}
+              >
+                <Text style={s.label}>{t("Home", "Tuis")}</Text>
+              </Pressable>
+              {page === "learn" ? (
+                <LiveLearningCentre
+                  api={api}
+                  token={token}
+                  profile={profile}
+                  buddy={buddy}
+                  onExpired={onExpired}
+                />
+              ) : (
+                <>
+                  <Text style={s.label}>{selected?.[lang ? 3 : 2]}</Text>
+                  <Text style={s.body}>{t("Not connected yet.", "Nog nie gekoppel nie.")}</Text>
+                </>
+              )}
+            </View>
+          )}
+        </ScrollView>
+      </ImageBackground>
+    </SafeAreaView>
+  );
+}
+const s = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: "#105B56" },
+  header: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
+  logo: { width: 42, height: 48, resizeMode: "contain" },
+  brand: { flex: 1, color: "white", fontSize: 24, fontFamily: "NunitoSans_800ExtraBold" },
+  background: { flex: 1, backgroundColor: "#FFF7E6" },
+  content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
+  panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
+  button: {
+    minHeight: 48,
+    justifyContent: "center",
+    padding: 12,
+    borderRadius: 14,
+    backgroundColor: "#FFB84D",
+  },
+  label: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", textAlign: "center" },
+  body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 16 },
+});
