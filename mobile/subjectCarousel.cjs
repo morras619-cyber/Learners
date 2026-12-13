@@ -6,4 +6,26 @@ function geometry(width) {
 function indexAt(offset, step, count) {
   return Math.max(0, Math.min(Math.max(0, count - 1), Math.round(offset / step)));
 }
-module.exports = { geometry, indexAt };
+// Artwork keys are presentation only. Never change a server subject code used in an API call.
+const liveArt = {
+  MATH: "math",
+  ENGHL: "english",
+  ENGFAL: "english",
+  AFRHL: "afrikaans",
+  AFRFAL: "afrikaans",
+  NST: "science",
+  NS: "science",
+  SSG: "geography",
+  SSH: "history",
+  LS: "life",
+  LO: "life",
+  CADANCE: "creative",
+  CADRAMA: "creative",
+  CAMUSIC: "creative",
+  CAVISUAL: "creative",
+  TECH: "technology",
+};
+function subjectArtKey(code) {
+  return Object.hasOwn(liveArt, code) ? liveArt[code] : code;
+}
+module.exports = { geometry, indexAt, subjectArtKey };
