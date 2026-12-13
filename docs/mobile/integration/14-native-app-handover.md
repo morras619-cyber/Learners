@@ -1,7 +1,7 @@
 # 14 · Native app handover: building the complete, standalone Learners phone app
 
 For: the native app developer (ChatGPT), branch `learners-mobile-development`.
-From: the backend work on `integration`. Date: 12 December 2026.
+From: the backend work on `integration`. Date: 12 December 2026; Priority 1 update 13 December 2026 (section 0).
 Based on: `integration` (this document's commit) and `origin/learners-mobile-development` at **682b4c1** (read only, never checked out or changed).
 
 > **How to read this document.** Every item is labelled with exactly one of:
@@ -10,6 +10,33 @@ Based on: `integration` (this document's commit) and `origin/learners-mobile-dev
 > - **App work needed**: the route exists but the phone does not use it yet (or uses it incompletely).
 >
 > "Not verified" means this document could not confirm the point from code. Where the earlier documents (00–13) and the code disagree, the code wins and the discrepancy is listed in section 1.4.
+
+---
+
+## 0. Priority 1 update (13 December 2026): real questions are ready for the phone
+
+*In plain English: everything the phone needs to run real practice with the real question bank now exists on `integration`, including written answers, carrying on an unfinished round and the Quick picker. Nothing is marked on the phone and no answer is sent before the child answers.*
+
+| Need | Status | Where |
+|---|---|---|
+| The real question bank (about 22,350 authored questions in every format, plus maths questions made by code), filtered by the same status and eligibility rule as the website (`practiceQuestionWhere`: the child's own grade, Home Language and art choices; drafts only where draft content is allowed) | **Supported now** | routes 9–17; document 02 "Practice" |
+| Topic practice, Quick, Memory, Mastery challenges, Puzzles | **Supported now** | routes 9–13 |
+| Quick picker: which subjects Quick is offered for | **Supported now** (new) | route 18 `GET practice/quick` |
+| Every question format (multiple choice, number, and the 9 tap formats) | **Supported now**; tested format by format for leaks and marking | `src/lib/mobile-p1.db.test.ts` |
+| Marking on the server only; no answer, accepted answers, memo, worked step, tutor facts or mix-up codes before answering | **Supported now**; tested for every format and for tests | same |
+| Hints, "Show me how" worked examples, help ladder, explanations after a wrong answer | **Supported now** | routes 15–17 |
+| Written answers (typed words, sentences, on paper) | **Supported now** (new), in practice tests, as on the website: short answers marked by the app against the memo, longer ones wait for a parent. No AI | routes 20–24; document 02 "Practice tests and written answers" |
+| Practice tests and the "Where are we?" check | **Supported now** (new) | routes 20–24 |
+| Carry on an unfinished round | **Supported now** (new) | route 19 `GET practice/open` |
+| A start sent twice (lost reply) gives the same round | **Supported now** (new): 200 `resumed: true` within 2 minutes while untouched; 201 `resumed: false` for a new round | routes 9–13, `POST tests` |
+| Learning evidence: independent versus supported answers, mastery, XP with the daily cap, help tries, test marks | **Supported now**: the same records as the website, written by the same code | `src/practice/session.ts`, `src/exams/practice-test.ts` |
+| English and Afrikaans | **Supported now**: questions in the child's language where an Afrikaans version exists; language subjects in their own language (tested) | |
+| Child and family authorisation | **Supported now**: bearer child session token; every query limited to the signed-in child; another family's ids answer 404 on every route (tested) | |
+| Draft content off (production today) | Starts answer 404 `not_available`, Quick list empty (tested). Questions are not teacher-approved yet, so real practice works only on development and preview | |
+
+**What the phone should do now (App work needed):** use routes 9–24 for all practice and tests; delete the phone's own answer keys and local marking (section 13); show "Carry on" from `GET practice/open` and from `openTestId`; on a start timeout, resend the same start (it is now safe); after any error during a round or test, GET the round or test and continue from `index`.
+
+**Not in Priority 1 (next):** check-ups, lessons, journeys and the Learning Brain (sections 6, 7 and 9: Priority 2); home, missions, calendar, study plans, rewards and parent routes (Priority 3).
 
 ---
 
@@ -97,10 +124,17 @@ A complete, standalone, customer-ready native app for **both parents and childre
 | 15 | POST | `practice/{sessionId}/answer` | session | `mobileAnswer` | Submit an answer; idempotent replay |
 | 16 | POST | `practice/{sessionId}/help` | session | `mobileHelp` | Try after help, or "Show me the answer" |
 | 17 | POST | `practice/{sessionId}/example` | session | `mobileExample` | "Show me how" worked example |
+| 18 | GET | `practice/quick` | session | `mobileQuickSubjects` | Subjects Quick is offered for (new, 13 Dec) |
+| 19 | GET | `practice/open` | session | `mobileOpenPractice` | Unfinished rounds to carry on (new, 13 Dec) |
+| 20 | GET | `tests` | session | `mobileTests` (`src/lib/mobile-tests.ts`) | The child's tests and exams for 8 weeks, what can be practised (new, 13 Dec) |
+| 21 | POST | `tests` | session | `mobileStartTest` → `startPracticeTest`, `checkOffer` | Start a practice test or "Where are we?" check `{eventId, kind?}` (new) |
+| 22 | GET | `tests/{testId}` | session | `mobileTestView` → `testView` | Current question, including written questions (new) |
+| 23 | POST | `tests/{testId}/answer` | session | `mobileTestAnswer` → `submitTestAnswer` | Store an answer, no right/wrong yet; idempotent replay (new) |
+| 24 | GET | `tests/{testId}/result` | session | `mobileTestResult` → `testResult` | Marks and answers after the last question; written answers may be "waiting" for a parent (new) |
 
 Other HTTP routes on `integration` (not mobile): `src/app/api/auth/[...all]/route.ts` (Better Auth, website cookies), `src/app/api/health/route.ts`, `src/app/account/children/[childId]/export/route.ts` (POST, same-origin check, parent cookie), `src/app/kids/app.webmanifest/route.ts`.
 
-Tests that already cover the mobile routes (not re-run for this document): `src/lib/mobile-api.test.ts`, `src/lib/mobile-device-api.test.ts`, `src/lib/mobile-curriculum.db.test.ts`, `src/lib/mobile-practice.db.test.ts` (includes "another family's child cannot see or answer it"), `src/app/access-checks.test.ts`.
+Tests that already cover the mobile routes (not re-run for this document): `src/lib/mobile-api.test.ts`, `src/lib/mobile-device-api.test.ts`, `src/lib/mobile-curriculum.db.test.ts`, `src/lib/mobile-practice.db.test.ts` (includes "another family's child cannot see or answer it"), `src/lib/mobile-p1.db.test.ts` (Priority 1: every format, no leaks, Afrikaans, drafts off, carrying on, safe starts, practice tests and written answers, another family on every route), `src/app/access-checks.test.ts`.
 
 ---
 
@@ -168,7 +202,7 @@ The authoritative contract is **document 02, "Practice (built 13 December 2026)"
 
 | Item | Status | Detail |
 |---|---|---|
-| Start a round / quick / memory / mastery / puzzles | **Supported now** — routes 9–13, `mobileStart` | 201 `{version, sessionId}`; 404 `not_available`. **Not idempotent:** a retried start creates a second session (harmless: only answered questions count). Check-up and journey starts (future) do resume an unfinished session (`startCheckup`, `startSkillSitting`) |
+| Start a round / quick / memory / mastery / puzzles | **Supported now** — routes 9–13, `mobileStart` | 201 `{version, sessionId, resumed: false}`; 404 `not_available`. **Safe to retry:** the same start within 2 minutes, while the round is untouched, returns that round (200, `resumed: true`). Unfinished rounds: `GET practice/open` |
 | Current question | **Supported now** — `GET practice/{id}` | `current: {type: "numeric"|"multiple_choice"|"tap", prompt, choices?, visual, visualText?, level, tap}`; `noHints`, `startWithTutor`, `passMark`, `help`, `xpEarned`, `showsDraft` |
 | Multiple choice | **Supported now** | Answer = position `"0"`, `"1"`… |
 | Numeric (typed) | **Supported now** | Whole number up to 7 digits, spaces ignored |
@@ -180,7 +214,8 @@ The authoritative contract is **document 02, "Practice (built 13 December 2026)"
 | Answer reveal timing | **Supported now** | Right, or wrong with no help possible: `correctAnswer`, `workedStep`, `tutor`. Wrong with help open: those are `""`/`null` until help is finished |
 | Visuals | **Supported now** (data) / **App work needed** (drawing) | `visual` is data with a `kind` (29 kinds, document 12-A); `visualText` is the server's spoken description in the child's language: read it aloud and show it when a kind cannot be drawn yet |
 | Idempotent replay | **Supported now** | Same `POST answer` (same `index` and `answer`) → stored result with `replayed: true`, no `xp`, `levelUp: false`. Different answer → 409 `already_answered`. Repeated `POST help` → 409: then `GET practice/{id}`. Concurrent requests are serialised (`writePlan`/`retryOnPlanChange` in `src/practice/session.ts`) |
-| Written answers (typed sentences) | **Backend work needed** | Only in practice tests (Stage 46), marked by a parent with a memo (`checkTestAnswer`). Not in everyday practice (section 9) |
+| Written answers (typed words and sentences) | **Supported now** (13 Dec) — routes 20–24 | Only in practice tests, as on the website (Stage 46). `current.written: {format, prompt, marks, language, maxLength}`; refusals 422 `empty`, `too_long`, `not_allowed`, `long_number`. Short answers marked by the app against the memo; others `markedBy: "waiting"` until a parent checks them (parent route: section 9). Never AI |
+| Practice tests and "Where are we?" check | **Supported now** (13 Dec) — routes 20–24 | No right/wrong until the end; result shows given, right answer, worked step, marks. Document 02 |
 | Check-up / lesson / journey questions | **Backend work needed** | Separate engine (sections 6–7). Fraction answers like "2 3/4" and "I'm not sure yet" (`notSure`) exist only there |
 | Phone uses these routes | **App work needed** | 682b4c1's `mobile/QuestionScreen.js` + `mobile/questionPreview.cjs` and `mobile/model.cjs` hold answer keys and mark on the phone: **delete**, do not connect |
 
@@ -246,7 +281,7 @@ Key behaviours (verified in the header of `src/learning/engine/sitting.ts`): one
 | "Never gave up" sticker | **Backend work needed** | returned by `POST checkups/{id}/answer` when awarded; `GET stickers` → `stickerCount` (`src/learning/stickers.ts`). Cosmetic, no XP, not in reports |
 | Today's adventure (missions) | **Backend work needed** | `GET mission` → `todaysMission` (`src/missions/mission.ts`) (null when the parent turned missions off); `POST mission/steps/{index}/start` → `startStep` → `{to:"session", sessionId}` / `{to:"topic", topicId}` / `{to:"study"}`; `POST mission/steps/{index}/swap` → `swapStep`; `POST mission/steps/{index}/book-done` → `markBookStepDone`; `GET mission/end` → `missionEnd`; step reactions via `roundInMission`/`stepReaction` |
 | Home screen | **Backend work needed (P0)** | `GET home` → `{version, xp, nextUnlock, subjects, inClass, carryOn, nextSteps, journeys, mission|null, todaySession|null, calendarSoon, showsDraft}` wrapping exactly what `src/app/kids/home/page.tsx` calls: `totalXp`, `subjectsForGrade`, `classTopicsForLearner`, `checkupTopicIds`+`topicDiagnosis`, `journeyCards`, `childCalendar`+`isReminderDue`, `todaysSession`, `todaysMission` |
-| Quick challenge picker | **Supported now** (start) / **Backend work needed** (list) | `GET quick` → `quickSubjects` (`src/practice/activities.ts`), as `src/app/kids/quick/page.tsx` |
+| Quick challenge picker | **Supported now** (13 Dec) | `GET practice/quick` → `{version, subjects:[{code, name}], showsDraft}` from `quickSubjects` (`src/practice/activities.ts`), as `src/app/kids/quick/page.tsx`; start with `POST practice/quick` |
 | Memory, mastery, puzzles | **Supported now** (start routes) | Show only when `offers`/`activities` say so |
 | Learners World, Homework Helper | Not built on the server | Phases 14/14b (document 11); camera/photos need a lawyer decision. Keep placeholders honest |
 
@@ -302,7 +337,8 @@ POPIA on the phone: no third-party analytics, trackers or crash reporters; fonts
 | 429 `locked` → show `until`; `device_busy`/`busy` → "try again later" | **App work needed** (messages partly exist in `mobile/MobileAccess.js`) |
 | Answer retries: resend the **same** body; `replayed: true` is success | **Supported now** |
 | After any network error during practice: `GET practice/{sessionId}`, continue from `index` and `help` | **Supported now** |
-| `Idempotency-Key` header for start routes | **Backend work needed (P1)**: optional `clientRequestId` in `POST practice*` bodies, stored with the session so a retried start returns the same `sessionId`. Until then: on a start timeout, do not auto-retry; let the child tap again (an extra empty session changes nothing) |
+| Safe retry of start routes | **Supported now** (13 Dec), without a header or schema change: a start repeated within 2 minutes while the round (or practice test) is untouched returns the same id with 200 and `resumed: true`. On a start timeout, resend the same start once |
+| Carry on after the app was closed | **Supported now**: `GET practice/open` (unfinished rounds, last 7 days) and `openTestId` / `check.continueTestId` in `GET tests` |
 | Persist on device | **App work needed**: device token (SecureStore), current child session token + `expiresAt` (memory or SecureStore), open `sessionId` (non-secret, may be AsyncStorage), nothing else about the child |
 | Offline practice | Not built: **Backend work needed (P2)**, document 06 (provisional marking, `sync/batch`, offline answers never independent evidence; needs a schema decision) |
 | Loading/empty states | **App work needed**: skeletons; honest empty states when `subjects` is empty or `not_available` |
@@ -348,7 +384,7 @@ Method: every `page.tsx` under `src/app` (44 files) and every server action / ro
 | C11 | Mark/unmark in class | `kids/topics/actions.ts` (`setClassTopic`, `clearClassTopic`) | Child | **B** `PUT/DELETE topics/{id}/in-class` | Missing | |
 | C12 | Check-up panel on topic (plan steps, journey cards, re-check) | `kids/checkup/CheckupPanel.tsx` (`topicDiagnosis`, `journeyCards`) | Child | **B** `GET topics/{id}/diagnosis` | Missing | Grade 6 fractions |
 | C13 | Practice round | `src/app/kids/practice/[sessionId]/page.tsx`, `kids/practice/actions.ts` (`startPractice`, `submitAnswer`, `submitHelp`, `tutorExample`) | Child | **S** `POST practice`, `GET practice/{id}`, `/answer`, `/help`, `/example` | Sample only | Local marking in `QuestionScreen.js` to delete |
-| C14 | Quick challenge picker | `src/app/kids/quick/page.tsx` (`quickSubjects`) | Child | **B** `GET quick` (start is **S** `POST practice/quick`) | Missing | |
+| C14 | Quick challenge picker | `src/app/kids/quick/page.tsx` (`quickSubjects`) | Child | **S** `GET practice/quick`, `POST practice/quick` (13 Dec) | Missing | |
 | C15 | Memory challenge | `kids/practice/actions.ts` (`startMemory`) | Child | **S** `POST practice/memory` | Missing | |
 | C16 | Mastery challenge | `kids/practice/actions.ts` (`startMastery`) | Child | **S** `POST practice/mastery` | Missing | |
 | C17 | Puzzles | `kids/practice/actions.ts` (`startPuzzles`) | Child | **S** `POST practice/puzzles` | Missing | |
@@ -360,7 +396,7 @@ Method: every `page.tsx` under `src/app` (44 files) and every server action / ro
 | C23 | Today's adventure (mission) | `src/app/kids/mission/page.tsx`, `kids/mission/actions.ts` (`startStep`, `swapStep`, `markBookStepDone`) | Child | **B** `GET mission`, `POST mission/steps/{i}/start|swap|book-done`, `GET mission/end` | Sample only | `daily.cjs` holds answers: delete |
 | C24 | Today's study session | `src/app/kids/study/page.tsx`, `kids/study/actions.ts` (`todaysSession`, `markBookDayDone`) | Child | **B** `GET study/today`, `POST study/book-done` | Missing | Placeholder tile |
 | C25 | Child calendar | `src/app/kids/calendar/page.tsx`, `kids/calendar/actions.ts` (`childCalendar`, `setDoneByChild`) | Child | **B** `GET calendar?from&to`, `PUT calendar/{eventId}/done` | Missing | |
-| C26 | Practice test and "Where are we?" check | `src/app/kids/test/[testId]/page.tsx`, `kids/test/actions.ts` (`startPracticeTest`, `checkOffer`, `testView`, `submitTestAnswer`, `testResult`) | Child | **B** `POST tests {eventId, kind?}`, `GET tests/{id}`, `POST tests/{id}/answer`, `GET tests/{id}/result` | Missing | Exam Centre placeholder; written answers ≤300 chars |
+| C26 | Practice test and "Where are we?" check | `src/app/kids/test/[testId]/page.tsx`, `kids/test/actions.ts` (`startPracticeTest`, `checkOffer`, `testView`, `submitTestAnswer`, `testResult`) | Child | **S** `GET/POST tests`, `GET tests/{id}`, `POST tests/{id}/answer`, `GET tests/{id}/result` (13 Dec) | Missing | Exam Centre placeholder; written answers ≤300 chars |
 | C27 | Dress-up (hats, backgrounds) | `src/app/kids/dress-up/page.tsx`, `kids/dress-up/actions.ts` (`chooseOutfit`) | Child | **B** `GET/PUT outfit` | Sample only | Local companion picker conflicts with server `avatarKey` |
 | C28 | PWA manifest | `src/app/kids/app.webmanifest/route.ts` | — | Not needed | n/a | |
 
@@ -415,15 +451,15 @@ Method: every `page.tsx` under `src/app` (44 files) and every server action / ro
 
 | Measure | Child | Parent/public | Total | Rows |
 |---|---|---|---|---|
-| Backend: **Supported now** | 12 | 0 | **12** | C1–C6, C9, C10, C13, C15, C16, C17 |
-| Backend: **Backend work needed** | 15 | 29 | **44** | C7, C8, C11, C12, C14, C18–C27; P2–P30 |
+| Backend: **Supported now** | 14 | 0 | **14** | C1–C6, C9, C10, C13–C17, C26 |
+| Backend: **Backend work needed** | 13 | 29 | **42** | C7, C8, C11, C12, C18–C25, C27; P2–P30 |
 | App work only (no route needed) | 0 | 2 | **2** | P31, P32 |
 | Not needed on the phone | 1 | 1 | **2** | C28, P1 |
 | Phone 682b4c1: **Done** | 5 | 0 | **5** | C1–C5 |
 | Phone 682b4c1: **Sample only** | 8 | 0 | **8** | C6, C7, C9, C10, C13, C20, C23, C27 |
 | Phone 682b4c1: **Missing** | 14 | 32 | **46** | all other rows except C28 (n/a) |
 
-Of the 12 supported rows, 7 are **App work needed** (route exists, phone does not use it yet): C6, C9, C10, C13, C15, C16, C17. Every parent feature needs new backend routes: **no parent feature can be done natively today.**
+Of the 14 supported rows, 9 are **App work needed** (route exists, phone does not use it yet): C6, C9, C10, C13–C17, C26. Every parent feature needs new backend routes: **no parent feature can be done natively today.**
 
 ### 12.5 Consolidated list of NEW endpoints (prefix `/api/mobile/v1/`)
 
@@ -442,7 +478,7 @@ Of the 12 supported rows, 7 are **App work needed** (route exists, phone does no
 
 **P1 — full parity for everyday family use**
 
-Child: `GET quick`; `GET/PUT outfit`; `GET stickers`; `GET mission`, `POST mission/steps/{i}/start|swap|book-done`, `GET mission/end`; `GET study/today`, `POST study/book-done`; `GET calendar`, `PUT calendar/{id}/done`; `POST tests`, `GET tests/{id}`, `POST tests/{id}/answer`, `GET tests/{id}/result`; `clientRequestId` on practice starts.
+Child: `GET/PUT outfit`; `GET stickers`; `GET mission`, `POST mission/steps/{i}/start|swap|book-done`, `GET mission/end`; `GET study/today`, `POST study/book-done`; `GET calendar`, `PUT calendar/{id}/done`; (practice tests, the Quick list and safe starts were built on 13 December 2026).
 Parent: `PUT parent/children/{id}`, `POST …/pin`, `DELETE parent/children/{id}`, `POST …/export`; `GET/PUT …/class-topics`; `GET/PUT …/missions`; `GET …/tests`, `GET/DELETE …/tests/{testId}`, `POST …/check`; `GET parent/calendar`, event create/update/delete/done, `GET parent/events/{id}/ready`; study plan routes; `GET parent/devices`, `DELETE parent/devices/{id}`; `GET parent/consents`, `POST parent/consent`, `POST parent/consent/withdraw`; `POST parent/account/delete`; `GET/PUT parent/notifications` (settings only); password reset (needs email).
 
 **P2 — later**
@@ -552,7 +588,7 @@ Pre-conditions: preview database and bypass key set up by the founder (D6); the 
 | A. Foundations | SecureStore tokens; timeouts; status-before-JSON; Preview connection screen (dev builds only); remove sample answer keys from shipped paths | `POST device/unlink` |
 | B. Learning Centre real | Subjects, subject, topic screens on the existing routes; prototype banner; art by code | `PUT/DELETE topics/{id}/in-class` |
 | C. Real practice | Question, feedback, help ladder, twin, "Show me how", tutor scenes, all tap formats, visuals + `visualText` fallback, replay handling; delete `QuestionScreen` local marking | — (routes exist) |
-| D. Home and rewards | Home from `GET home`; XP, next unlock; dress-up; quick/memory/mastery/puzzles | `GET home`, `GET quick`, `GET/PUT outfit`, `GET stickers` |
+| D. Home and rewards | Home from `GET home`; XP, next unlock; dress-up; quick/memory/mastery/puzzles | `GET home`, `GET/PUT outfit`, `GET stickers` |
 | E. Check-ups, lessons, journeys | Check-up, lesson, journey and extra-practice screens (journeys only when offered) | Section 6–7 routes + replay helpers |
 | F. Parent Portal P0 | Parent sign-in, re-auth, overview, child progress, learning, check-up report, add child, link code, shared device | Parent P0 routes (needs D2; register/verify need D1) |
 | G. Parity P1 | Missions, study, calendar, practice tests, parent reports/marking, settings, consent, export, deletes, devices | P1 routes |

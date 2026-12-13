@@ -53,7 +53,7 @@ Until then, ChatGPT can build screens against the exact response shapes below. T
 Field notes:
 - `name`, `title`, `concept`, `text` are already in the child's language where an official translation exists. The phone never translates curriculum text.
 - `shownInEnglish: true`: no official Afrikaans wording yet, so the English is shown. `afrikaans: true`: the text is Afrikaans (for the screen reader's language).
-- `activities` say which buttons to show. Starting an activity needs the practice routes (not built yet).
+- `activities` say which buttons to show. Each button starts through the practice routes below.
 - Subject illustrations are chosen by the app from `code`; `name` is always text from the server (document 12).
 
 Tests: `src/lib/mobile-curriculum.db.test.ts` (equivalence with the website's rules: grades 1–7, both Home Languages, every Grade 7 art pair, Terms 1–4, drafts on and off, refusals, child switching, another family), `src/lib/mobile-api.test.ts`, `src/lib/mobile-device-api.test.ts`, and the phone-route sign-in check in `src/app/access-checks.test.ts`.
@@ -64,9 +64,11 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 
 | Method and path | Body | Success | Errors |
 |---|---|---|---|
-| POST `practice` | `{topicId, size?}` (`size` 10 or 5) | 201 `{version, sessionId}` | 400 `invalid_request`; 404 `not_available` (nothing to practise, or a topic this child may not see) |
-| POST `practice/quick`, `practice/memory` | `{subjectCode}` | 201 `{version, sessionId}` | as above; also 404 when the activity is not offered yet (the topic page's `activities` say which buttons to show) |
-| POST `practice/mastery`, `practice/puzzles` | `{topicId}` | 201 `{version, sessionId}` | as above |
+| POST `practice` | `{topicId, size?}` (`size` 10 or 5) | 201 `{version, sessionId, resumed: false}`, or 200 `{version, sessionId, resumed: true}` (see "Starting twice") | 400 `invalid_request`; 404 `not_available` (nothing to practise, or a topic this child may not see) |
+| POST `practice/quick`, `practice/memory` | `{subjectCode}` | as above | as above; also 404 when the activity is not offered yet (the topic page's `activities` say which buttons to show) |
+| POST `practice/mastery`, `practice/puzzles` | `{topicId}` | as above | as above |
+| GET `practice/quick` | | 200 `{version, subjects: [{code, name}], showsDraft}`: the subjects Quick practice is offered for now (the website's rule: at least 2 practised topics in the subject) | 401 |
+| GET `practice/open` | | 200 `{version, open: [...]}`: unfinished rounds to carry on (see "Carrying on") | 401 |
 | GET `practice/{sessionId}` | | 200 the session view (below) | 404 `not_found` (not a UUID, another child's, or not a practice session) |
 | POST `practice/{sessionId}/answer` | `{index, answer, timeTakenMs?, hintShown?}` | 200 the answer result (below) | 409 `already_answered` (a later question, or a **different** answer to a question already answered); 409 `help_open` (help on the current question must be finished first with `POST help`); 422 `not_a_number`, `bad_choice`, `cannot_mark` (not counted: ask again); 404 |
 | POST `practice/{sessionId}/help` | `{index, step: "again"\|"twin", answer?, gaveUp?}` (`answer` unless `gaveUp: true`) | 200 the help result (below) | 409 `already_answered` (this help step is no longer open: GET the session again); 422; 404 |
@@ -114,7 +116,87 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - Two requests on the same round at the same moment (a retry overlapping the first try, or "Show me how" tapped while an answer is on its way) never overwrite each other: the server saves the round only if nobody changed it in between, and otherwise runs the request again on the latest state.
 - A repeated `POST help` returns 409 `already_answered`: `GET practice/{sessionId}` to see where the round is.
 - Safe rule for the phone: after any network error, `GET practice/{sessionId}` and continue from `index` and `help`.
-- Starting a round twice creates two sessions; only answered questions count, so an unused session changes nothing.
+- **Starting twice.** A start sent again within 2 minutes (same activity, same topic or subject, same `size`) while the first round is still untouched (no answer yet) returns that round: 200 with `resumed: true` and the same `sessionId`. A fresh round returns 201 with `resumed: false`. Once a question has been answered, a new start makes a new round. Only answered questions ever count, so a round that is never used changes nothing.
+
+**Carrying on** (`GET practice/open`). Up to 5 unfinished rounds started in the last 7 days, newest first, for the signed-in child only. Rounds with nothing left to answer are left out. Show "Carry on" for these and open one with `GET practice/{sessionId}`:
+
+```json
+{
+  "version": 1,
+  "open": [
+    {
+      "sessionId": "d82fec18-1c46-4e86-a7ba-615cbb0ee806",
+      "activity": "round",
+      "topic": { "id": "fb5f8c41-…", "title": "Photosynthesis", "subject": { "code": "NST" } },
+      "startedAt": "2026-12-13T12:22:52.354Z",
+      "index": 1,
+      "total": 10,
+      "helpOpen": true,
+      "showsDraft": true
+    }
+  ]
+}
+```
+
+`activity` is `round` (topic practice), `quick`, `memory`, `mastery` or `puzzle`. `helpOpen: true`: the child left during a help step; the session view's `help` says which.
+
+**Examples** (real replies from the test database, ids shortened):
+
+`POST practice` `{"topicId": "fb5f8c41-…"}` → 201 `{"version": 1, "sessionId": "d82fec18-…", "resumed": false}`; the same again a moment later → 200 `{"version": 1, "sessionId": "d82fec18-…", "resumed": true}`.
+
+`GET practice/d82fec18-…` (a true/false question):
+
+```json
+{
+  "version": 1, "sessionId": "d82fec18-…",
+  "topic": { "id": "fb5f8c41-…", "title": "Photosynthesis", "subject": { "code": "NST" } },
+  "activity": "round", "noHints": false, "passMark": null, "showsDraft": true,
+  "total": 10, "index": 0, "completed": false, "correctCount": 0, "rightWithHelp": 0, "xpEarned": 0,
+  "startWithTutor": false,
+  "current": {
+    "type": "tap",
+    "prompt": "During photosynthesis, a plant gives off oxygen into the air.",
+    "visual": null, "level": null,
+    "tap": {
+      "format": "true_false",
+      "prompt": "During photosynthesis, a plant gives off oxygen into the air.",
+      "options": [{ "key": "true", "text": "True" }, { "key": "false", "text": "False" }],
+      "hint": "The plant takes in carbon dioxide. What does it give off?",
+      "language": "en"
+    }
+  },
+  "help": null, "lastQuestion": false
+}
+```
+
+`POST practice/d82fec18-…/answer` `{"index": 0, "answer": "true"}` →
+
+```json
+{ "version": 1, "replayed": false, "correct": true, "correctAnswer": "True",
+  "workedStep": "True: the plant uses carbon dioxide from the air and gives off oxygen.",
+  "tutor": null, "finished": false, "levelUp": false, "help": null }
+```
+
+A wrong first answer keeps the answer secret and opens help (here a twin question):
+
+```json
+{ "version": 1, "replayed": false, "correct": false, "correctAnswer": "", "workedStep": "",
+  "tutor": null, "finished": false, "levelUp": false,
+  "help": {
+    "step": "twin",
+    "first": { "correctAnswer": "a cow breathing – oxygen; a mealie plant making food – carbon dioxide",
+               "workedStep": "A cow uses oxygen from the air for breathing. …", "tutor": null },
+    "twin": { "type": "tap", "prompt": "Thirty learners sit in a classroom … Which gas builds up …?",
+              "visual": null, "level": null,
+              "tap": { "format": "choose_one", "prompt": "…",
+                       "options": [{ "key": "a", "text": "carbon dioxide" }, { "key": "b", "text": "oxygen" }],
+                       "hint": "What do people give out when they breathe out?", "language": "en" } }
+  } }
+```
+
+**English and Afrikaans.** Questions come in the child's language: an Afrikaans-speaking child gets the Afrikaans wording wherever the question has one (`tap.language: "af"`), and language subjects (English or Afrikaans as a subject) are always in their own language. Tested for an Afrikaans child in Natural Sciences and for Afrikaans Home Language and English FAL.
+
+**Draft content.** Questions are not yet teacher-approved, so they are only served where draft content is allowed (development and preview). With draft content off (production today), every start returns 404 `not_available` and the Quick list is empty. `showsDraft: true` means: show the prototype banner. Tested both ways.
 
 **What the phone gets from the ordinary engine, and what it does not (13 December 2026):**
 
@@ -128,9 +210,107 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 | Independent versus supported answers (hint, example, help) | yes, recorded by the same rule as the website (`src/learning/independence.ts`) |
 | Mastery labels, "needs practice", improved topics, XP and its daily cap | yes, the same records; the parent dashboard shows them (tested with `familyOverview` and `childProgress`) |
 | Quick, memory, mastery challenges and puzzles | yes (start routes above) |
-| Written answers marked against a memo | **no**: on the website these are for practice tests only, checked by a parent. Not part of everyday practice |
+| Written answers marked against a memo | yes, inside **practice tests** (below), exactly as on the website. Everyday practice has no written questions on either platform |
 | Fractions check-ups, skill practice, lessons and the Grade 6 fractions teaching journey (the advanced engine: misconception diagnosis, explanation A/B, retention checks) | **no**: separate engine (`src/diagnosis`, `src/learning/engine`), separate routes still to build (see "Later phases"). The journey only runs where `TEACHING_ENGINE` is on, never in production |
-| Practice tests, missions, calendar, home recommendations | not yet (later phases) |
+| Practice tests and the "Where are we?" check, with written answers | yes (routes below) |
+| Missions, calendar, study plans, home recommendations | not yet (later phases) |
+
+### Practice tests and written answers (built 13 December 2026; session token)
+
+Source: `src/lib/mobile-tests.ts`; tests: `src/lib/mobile-p1.db.test.ts`. Each route calls the website's own practice-test code (`src/exams/practice-test.ts`, as the child's calendar and test pages use it): the same question choice from the test's topics and blueprint, the same marking, the same XP, and the same rule that nothing is said about right or wrong until the end. This is where **written answers** live, as on the website: short typed answers are marked by the app against the memo's accepted answers; longer answers (and answers the code is not sure about) **wait for a parent** to tick the memo's points on the website. Nothing is marked by AI.
+
+| Method and path | Body | Success | Errors |
+|---|---|---|---|
+| GET `tests` | | 200 the child's tests and exams for the next 8 weeks (below) | 401 |
+| POST `tests` | `{eventId, kind?}` (`kind` `"full"` (default) or `"check"`, the short "Where are we?" check) | 201 `{version, testId, kind, resumed: false}`, or 200 `{..., resumed: true}` | 400 `invalid_request`; 404 `not_available` (not this child's event, nothing to practise yet, or no check offered) |
+| GET `tests/{testId}` | | 200 the test view (below) | 404 `not_found` |
+| POST `tests/{testId}/answer` | `{index, answer, timeTakenMs?}` | 200 `{version, finished, replayed}` | 409 `already_answered` (not the next question, or a **different** answer to one already stored); 422 (below); 404 `not_found` |
+| GET `tests/{testId}/result` | | 200 the result (below) | 404 `not_finished` (answer every question first); 404 `not_found` |
+
+**The test list** (`GET tests`):
+
+```json
+{
+  "version": 1,
+  "tests": [
+    {
+      "eventId": "b985a325-…", "kind": "test", "title": "NS test", "day": "2026-12-23",
+      "subjectCode": "NST", "subjectName": "Natural Sciences and Technology",
+      "canPractise": true, "openTestId": null,
+      "check": { "offered": true, "continueTestId": null }
+    }
+  ],
+  "showsDraft": true
+}
+```
+
+- `kind` is `test` or `exam` (the calendar entry a parent added). `canPractise: false`: there are no questions for it yet; show the entry without a button.
+- `openTestId`: a full practice test the child started and did not finish: offer "Carry on" (`GET tests/{openTestId}`).
+- `check`: `null`, or the "Where are we?" check is offered (`continueTestId` is an unfinished one to carry on).
+- Starting: `POST tests` `{"eventId": "b985a325-…"}` → 201 `{"version": 1, "testId": "a473cf79-…", "kind": "full", "resumed": false}`. A start sent again within 2 minutes while that test has no answers returns it again with 200 and `resumed: true`. A check start returns the check already in progress, if there is one.
+
+**The test view** (`GET tests/{testId}`): `{version, id, subjectCode, title, total, index, completed, kind, minutes, startedAt, showsDraft, onPaper, current}`.
+
+- `minutes`: the suggested time (a guide shown to the child, not enforced).
+- `onPaper`: short instructions for questions to do on paper (a list of strings, often empty).
+- `current` (or `null` when finished): `{type, prompt, choices, visual, tap, written, visualText}`. `type` is `numeric`, `multiple_choice`, `tap` (same `tap` object as practice) or `written`. No answers, accepted answers or memo are ever included (tested).
+- `written` (only for `type: "written"`): `{format, prompt, marks, language, maxLength}`:
+
+```json
+"current": {
+  "type": "written",
+  "prompt": "In which part of a plant does most photosynthesis take place?",
+  "choices": null, "visual": null, "tap": null, "visualText": null,
+  "written": { "marks": 1, "format": "type_word",
+               "prompt": "In which part of a plant does most photosynthesis take place?",
+               "language": "en", "maxLength": 30 }
+}
+```
+
+Written formats: `type_word` (one word, at most 30 characters), `type_short` (one line, at most 120), `written` (a few lines, at most 300; line breaks allowed) and `on_paper` (`maxLength: 0`: the child writes on paper; send `answer: ""` to go on, and a parent checks the paper).
+
+**How to answer** (`POST tests/{testId}/answer`): `index` must be the next unanswered question. `answer` uses the same forms as practice (number, choice position, tap keys) or, for written questions, the typed text. Typed text is checked before anything is stored, and refused with 422:
+
+| Error | Meaning |
+|---|---|
+| `empty` | nothing typed |
+| `too_long` | longer than `maxLength` |
+| `not_allowed` | a character that is not allowed (only letters, digits, spaces and ordinary punctuation; no emoji or `@`), or a line break in a one-line answer |
+| `long_number` | 5 or more digits in a row (so a phone number cannot be typed by accident) |
+| `not_a_number`, `bad_choice`, `cannot_mark` | as in practice |
+
+The reply says only `{"version": 1, "finished": false, "replayed": false}`: no right or wrong until the end, as on the website. `finished: true` comes with the last answer; the small XP for finishing is given once.
+
+**Lost connections.** Sending the same answer to the same question again (even after the test has finished) returns `replayed: true` and stores nothing. A different answer to a stored question gets 409 `already_answered`. Safe rule: after a network error, `GET tests/{testId}` and continue from `index`.
+
+**The result** (`GET tests/{testId}/result`), once every question is answered. It holds only what the website's child result page shows:
+
+```json
+{
+  "version": 1, "id": "a473cf79-…", "subjectCode": "NST", "title": "NS test", "kind": "full",
+  "correct": 10, "total": 20, "marksAwarded": 10, "marksTotal": 27, "waitingCount": 6,
+  "previous": null, "eventId": "b985a325-…", "xpEarned": 10, "showsDraft": true, "onPaper": [],
+  "answers": [
+    { "index": 0, "prompt": "The food a plant makes for itself by photosynthesis is ___.",
+      "given": "fertiliser from the shop", "correct": false, "right": "glucose sugar",
+      "workedStep": "Plants make their own food, glucose sugar, by photosynthesis. …",
+      "marks": 1, "marksAwarded": 0, "markedBy": "app", "writtenFormat": null },
+    { "index": 2, "prompt": "In which part of a plant does most photosynthesis take place?",
+      "given": "leaves", "correct": true, "right": null, "workedStep": null,
+      "marks": 1, "marksAwarded": 1, "markedBy": "app", "writtenFormat": "type_word" },
+    { "index": 3, "prompt": "Name the three things a plant needs to make food during photosynthesis.",
+      "given": "…", "correct": false, "right": "sunlight, carbon dioxide and water", "workedStep": null,
+      "marks": 1, "marksAwarded": null, "markedBy": "waiting", "writtenFormat": "type_short" }
+  ]
+}
+```
+
+- `markedBy: "waiting"` (`marksAwarded: null`): a parent still has to check this answer. Show "Waiting for a grown-up to check", not wrong. `waitingCount` counts them; `marksAwarded` grows when the parent checks.
+- `right` is the right answer (for written questions, the memo's model answer), sent only where the website shows it: when the answer did not get full marks or is still waiting; otherwise `null`. The memo's marking points, the accepted answers and mix-up codes are never sent (tested).
+- **"Where are we?" check:** no score and no answers, as on the website (it only shapes the study plan). The result is just `{version, id, subjectCode, title, kind: "check", eventId, xpEarned, showsDraft}` (tested).
+- `previous`: the child's last finished test of the same kind in the same subject, `{correctCount, questionCount, marksAwarded, marksTotal}`, for "last time you got …", or `null`.
+
+**Authorisation (all practice and test routes).** `Authorization: Bearer <child session token>` from `POST session`. Every query is limited to the signed-in child: another child's session, test or event, even a brother's or sister's in the same family, is answered with 404 as if it did not exist (tested for a sibling and for another family on every test route, including replaying the owner's exact answer). No token, or an expired one: 401 `unauthorized`. These routes return 404 in production until the phone app is approved for production use.
 
 ## Principles (for routes still to build)
 
@@ -160,7 +340,6 @@ Built: see "Practice (built 13 December 2026)" above.
 
 - **Check-ups and lessons:** `checkups`, `checkups/{id}`, `/answer`, `/help`, `lessons/{skillId}`. They call `startCheckup`, `dxView`, `submitDx`, `submitDxHelp`, `lessonFor`, `completeLesson`, `startPlannedStep`.
 - **Journeys:** `journeys/...` calls `startSkillSitting`, `sittingView`, `submitJourneyAnswer`. They are **only active where `TEACHING_ENGINE` is on, which is never in production.**
-- **Practice tests:** `tests`, `tests/{id}`, `/answer`, `/result`. They call `startPracticeTest`, `testView`, `submitTestAnswer`, `testResult`.
 - **Calendar and plans (child view):** `calendar?from&to`, `calendar/{id}/done`, `study/today`, `study/book-done`. They call `childCalendar`, `setDoneByChild`, `todaysSession`, `markBookDayDone`.
 - **Missions:** `mission`, `mission/steps/{i}/start`, `/swap`, `/book-done`, `mission/end`.
 - **Rewards:** `outfit` (GET/PUT), `stickers`. They call `chooseOutfit` and `stickerCount`.

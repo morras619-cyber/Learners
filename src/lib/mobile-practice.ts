@@ -29,7 +29,16 @@ import {
   SESSION_LENGTH,
   type HelpView,
 } from "@/practice/session";
-import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
+import {
+  quickSubjects,
+  startMastery,
+  startMemory,
+  startPuzzles,
+  startQuick,
+} from "@/practice/activities";
+import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import type { Db } from "@/db/client";
+import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { messagesFor } from "@/i18n";
 import type { Visual } from "@/practice/visuals";
@@ -81,6 +90,57 @@ const Help = z
 
 type Kind = "topic" | "quick" | "memory" | "mastery" | "puzzles";
 
+/** The stored activity of each kind of start. */
+const ACTIVITY: Record<Kind, ActivityKind> = {
+  topic: "round",
+  quick: "quick",
+  memory: "memory",
+  mastery: "mastery",
+  puzzles: "puzzle",
+};
+
+/**
+ * How long a start that nothing has been answered in yet is given back to the same request again.
+ * A phone that lost the reply to a start and sends it again gets the same round back instead of a
+ * second, empty one (no schema change: the round itself is the record).
+ */
+export const START_REUSE_MS = 2 * 60_000;
+
+/**
+ * An untouched round of the same kind, for the same topic or subject and size, started by this
+ * child in the last two minutes: no answer, no help try (help needs an answer first). Null if none.
+ */
+async function untouchedStart(
+  db: Db,
+  learnerId: string,
+  kind: Kind,
+  match: { topicId: string; size?: number } | { subjectCode: string },
+  now = new Date(),
+) {
+  const where: Prisma.PracticeSessionWhereInput = {
+    learnerProfileId: learnerId,
+    kind: "practice",
+    activity: ACTIVITY[kind],
+    completedAt: null,
+    startedAt: { gte: new Date(now.getTime() - START_REUSE_MS) },
+    attempts: { none: {} },
+    ...("topicId" in match
+      ? { topicId: match.topicId }
+      : { topic: { subject: { code: match.subjectCode } } }),
+  };
+  const rows = await db.practiceSession.findMany({
+    where,
+    orderBy: { startedAt: "desc" },
+    select: { id: true, plan: true },
+    take: 3,
+  });
+  const wanted = "size" in match && match.size ? match.size : SESSION_LENGTH;
+  const same = rows.find(
+    (r) => kind !== "topic" || ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted,
+  );
+  return same?.id ?? null;
+}
+
 /** POST practice, practice/quick, practice/memory, practice/mastery, practice/puzzles. */
 export function mobileStart(kind: Kind) {
   return async (request: Request) => {
@@ -91,33 +151,103 @@ export function mobileStart(kind: Kind) {
     const raw = await mobileBody(request);
     const db = getDb();
     let sessionId: string | null = null;
+    let match: Parameters<typeof untouchedStart>[3];
+    let begin: () => Promise<string | null>;
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      sessionId = await startPractice(db, learner, input.data.topicId, {
-        ...opts,
-        size: input.data.size,
-      });
+      const { topicId, size } = input.data;
+      match = { topicId, size };
+      begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
       if (!input.success) return invalid();
       const code = input.data.subjectCode;
-      sessionId =
+      match = { subjectCode: code };
+      begin = () =>
         kind === "quick"
-          ? await startQuick(db, learner, code, opts)
-          : await startMemory(db, learner, { subjectCode: code }, opts);
+          ? startQuick(db, learner, code, opts)
+          : startMemory(db, learner, { subjectCode: code }, opts);
     } else {
       const input = TopicOnly.safeParse(raw);
       if (!input.success) return invalid();
-      sessionId =
+      const { topicId } = input.data;
+      match = { topicId };
+      begin = () =>
         kind === "mastery"
-          ? await startMastery(db, learner, input.data.topicId, opts)
-          : await startPuzzles(db, learner, input.data.topicId, opts);
+          ? startMastery(db, learner, topicId, opts)
+          : startPuzzles(db, learner, topicId, opts);
     }
+    // The same start sent again after a lost reply: the round it already made.
+    const again = await untouchedStart(db, learner.id, kind, match);
+    if (again) return mobileJson({ version: VERSION, sessionId: again, resumed: true }, 200);
+    sessionId = await begin();
     // Nothing to practise, a topic this child may not see, or an activity not offered now.
     if (!sessionId) return mobileJson({ error: "not_available" }, 404);
-    return mobileJson({ version: VERSION, sessionId }, 201);
+    return mobileJson({ version: VERSION, sessionId, resumed: false }, 201);
   };
+}
+
+/** How far back unfinished rounds are offered to carry on with. */
+export const OPEN_DAYS = 7;
+
+/**
+ * GET practice/open: this child's unfinished practice rounds from the last week, newest first
+ * (at most 5), so the phone can carry on after a restart, a new PIN sign-in or a lost reply.
+ * Only rounds of the child's own (check-ups, lessons and journeys have their own doors).
+ */
+export async function mobileOpenPractice(request: Request) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const db = getDb();
+  const learnerId = auth.session.learner.id;
+  const rows = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "practice",
+      completedAt: null,
+      startedAt: { gte: new Date(Date.now() - OPEN_DAYS * 86_400_000) },
+    },
+    orderBy: { startedAt: "desc" },
+    select: { id: true, startedAt: true },
+    take: 5,
+  });
+  const open = [];
+  for (const r of rows) {
+    const v = await practiceView(db, learnerId, r.id);
+    if (!v || v.completed || !v.current) continue;
+    open.push({
+      sessionId: v.sessionId,
+      activity: v.activity,
+      topic: v.topic,
+      startedAt: r.startedAt,
+      index: v.index,
+      total: v.total,
+      helpOpen: v.help !== null,
+      showsDraft: v.showsDraft,
+    });
+  }
+  return mobileJson({ version: VERSION, open });
+}
+
+/** GET practice/quick: the subjects where a quick challenge can start now (website home card). */
+export async function mobileQuickSubjects(request: Request) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const learner = auth.session.learner;
+  const allowDraftContent = getConfig().allowDraftContent;
+  const db = getDb();
+  const { subjects, showsDraft } = await subjectsForGrade(
+    db,
+    learnerOptions(learner, allowDraftContent),
+  );
+  const quick = await quickSubjects(
+    db,
+    learner,
+    subjects.map((s) => ({ code: s.code, name: s.name })),
+    { allowDraftContent },
+  );
+  return mobileJson({ version: VERSION, subjects: quick, showsDraft });
 }
 
 /** The engine's result without its internal `ok` flag (the HTTP status says it). */

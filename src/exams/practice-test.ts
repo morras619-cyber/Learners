@@ -642,6 +642,44 @@ export async function submitTestAnswer(
   return { ok: true, finished };
 }
 
+/**
+ * The phone's lost-reply check: was exactly this answer already stored for this question of the
+ * child's own test? The answer is tidied by the same marking as submitTestAnswer (nothing is
+ * marked or stored again). Returns whether that answer finished the test, or null when the
+ * stored answer is different or there is none.
+ */
+export async function sameStoredTestAnswer(
+  db: Db,
+  learnerId: string,
+  input: { testId: string; index: number; answer: string },
+): Promise<{ finished: boolean } | null> {
+  if (!z.uuid().safeParse(input.testId).success) return null;
+  const t = await db.practiceTest.findFirst({
+    where: { id: input.testId, learnerProfileId: learnerId },
+    select: { id: true, plan: true },
+  });
+  if (!t) return null;
+  const plan = readPlan(t.plan);
+  const item = plan.items[input.index];
+  if (!item) return null;
+  const row = await db.practiceTestAnswer.findUnique({
+    where: { practiceTestId_questionIndex: { practiceTestId: t.id, questionIndex: input.index } },
+    select: { answerGiven: true },
+  });
+  if (!row) return null;
+  let given: string;
+  if (item.written) {
+    const marked = markWritten(item.written.key, input.answer);
+    if (marked.status === "refused") return null;
+    given = marked.given;
+  } else {
+    const marked = markVariant(item.variant!, input.answer);
+    if (!marked.ok) return null;
+    given = marked.answerGiven;
+  }
+  return given === row.answerGiven ? { finished: input.index === plan.items.length - 1 } : null;
+}
+
 /** A tapped answer ("b", "a,c", "a:1,b:2") in words, using the options as shown. */
 export function givenInWords(shown: Prisma.JsonValue, given: string) {
   const s = shown as {
