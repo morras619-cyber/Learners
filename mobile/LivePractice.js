@@ -1,0 +1,231 @@
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import Mascot from "./Mascot";
+const { answerFor, supported } = require("./livePractice.cjs");
+
+function Button({ label, onPress, disabled, selected = false }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled, selected }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.button, selected && s.selected, disabled && s.disabled]}
+    >
+      <Text style={s.label}>{label}</Text>
+    </Pressable>
+  );
+}
+function Explanation({ value }) {
+  return value ? (
+    <View style={s.card}>
+      {!!value.correctAnswer && <Text style={s.label}>{value.correctAnswer}</Text>}
+      {!!value.workedStep && <Text style={s.body}>{value.workedStep}</Text>}
+      {value.tutor?.map((step, i) => (
+        <Text key={i} style={s.body}>{step.say}</Text>
+      ))}
+    </View>
+  ) : null;
+}
+function Question({ question, help, noHints, busy, lang, onAnswer, onExample, onGiveUp, example }) {
+  const t = (en, af) => (lang ? af : en);
+  const [keys, setKeys] = useState([]);
+  const [text, setText] = useState("");
+  const [pairs, setPairs] = useState({});
+  const [hint, setHint] = useState(false);
+  const tap = question.tap;
+  const format = tap?.format;
+  const multi = ["choose_all", "order", "build_word"].includes(format);
+  const options = question.type === "multiple_choice"
+    ? (question.choices || []).map((value, i) => ({ key: String(i), text: value }))
+    : tap?.options || [];
+  const encoded = answerFor(question, { keys, text, pairs });
+  const select = (key) => setKeys((old) =>
+    multi ? (old.includes(key) ? old.filter((k) => k !== key) : [...old, key]) : [key],
+  );
+  if (!supported(question)) {
+    return <Text style={s.body}>{t("This question needs a visual or interaction not yet available on this phone. Your progress is saved.", "Hierdie vraag benodig 'n prent of interaksie wat nog nie op hierdie foon beskikbaar is nie. Jou vordering is gestoor.")}</Text>;
+  }
+  return (
+    <View style={s.card}>
+      {!!tap?.passage && (
+        <>
+          <Text style={s.label}>{tap.passage.title}</Text>
+          <Text style={s.body}>{tap.passage.text}</Text>
+        </>
+      )}
+      <Text style={s.heading}>{question.prompt}</Text>
+      {!!question.visualText && <Text style={s.body}>{question.visualText}</Text>}
+      {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
+      {question.type === "numeric" || format === "spell" ? (
+        <TextInput
+          accessibilityLabel={t("Your answer", "Jou antwoord")}
+          style={s.input}
+          value={text}
+          editable={!busy}
+          onChangeText={setText}
+          maxLength={question.type === "numeric" ? 7 : 20}
+          keyboardType={question.type === "numeric" ? "number-pad" : "default"}
+          autoCorrect={false}
+          autoCapitalize="none"
+          spellCheck={false}
+        />
+      ) : format === "match" ? (
+        options.map((option) => (
+          <View key={option.key} style={s.card}>
+            <Text style={s.label}>{option.text}</Text>
+            {(tap.targets || []).map((target) => (
+              <Button
+                key={target.key}
+                label={target.text}
+                selected={pairs[option.key] === target.key}
+                disabled={busy || Object.entries(pairs).some(([k, v]) => k !== option.key && v === target.key)}
+                onPress={() => setPairs((old) => ({ ...old, [option.key]: target.key }))}
+              />
+            ))}
+          </View>
+        ))
+      ) : (
+        <>
+          {multi && <Text style={s.body}>{keys.map((k) => options.find((o) => o.key === k)?.text).join(" · ")}</Text>}
+          {options.map((option) => (
+            <Button
+              key={option.key}
+              label={option.text}
+              selected={keys.includes(option.key)}
+              disabled={busy || (help?.step === "again" && help.ruledOut?.includes(Number(option.key)))}
+              onPress={() => select(option.key)}
+            />
+          ))}
+        </>
+      )}
+      {multi || format === "match" ? (
+        <Button label={t("Clear", "Maak skoon")} disabled={busy} onPress={() => { setKeys([]); setPairs({}); }} />
+      ) : null}
+      {!noHints && !help && !!tap?.hint && (
+        <Button label={t("Hint", "Wenk")} disabled={busy || hint} onPress={() => setHint(true)} />
+      )}
+      {hint && <Text style={s.body}>{tap.hint}</Text>}
+      {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
+        <Button label={t("Show me how", "Wys my hoe")} disabled={busy} onPress={onExample} />
+      )}
+      {example && (
+        <View style={s.card}>
+          <Text style={s.label}>{example.prompt}</Text>
+          {example.steps?.map((step, i) => <Text key={i} style={s.body}>{typeof step === "string" ? step : step.say}</Text>)}
+        </View>
+      )}
+      <Button label={t("Check answer", "Kontroleer antwoord")} disabled={busy || encoded === null} onPress={() => onAnswer(encoded, hint)} />
+      {help && <Button label={t("Show me the answer", "Wys my die antwoord")} disabled={busy} onPress={onGiveUp} />}
+    </View>
+  );
+}
+export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
+  const t = (en, af) => (lang ? af : en);
+  const [view, setView] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+  const [example, setExample] = useState(null);
+  const [revision, setRevision] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    api.practice(token, sessionId).then((data) => {
+      if (!live) return;
+      if (data.version !== 1 || data.sessionId !== sessionId) throw Error("invalid_response");
+      setView(data);
+      setReady(true);
+    }).catch((e) => {
+      if (live) setError(e.message);
+    });
+    return () => { live = false; };
+  }, [api, token, sessionId, reload]);
+  useEffect(() => {
+    if (error === "unauthorized") onExpired();
+  }, [error, onExpired]);
+  const refresh = () => {
+    setReady(false);
+    setError("");
+    setFeedback(null);
+    setExample(null);
+    setRevision((n) => n + 1);
+    setReload((n) => n + 1);
+  };
+  const run = async (action) => {
+    if (busy || !ready) return;
+    setBusy(true);
+    setError("");
+    try { await action(); } catch (e) {
+      setError(e.message);
+      setReady(false);
+    } finally { setBusy(false); }
+  };
+  const submit = (answer, hintShown, gaveUp = false) => run(async () => {
+    const result = view.help
+      ? await api.helpPractice(token, sessionId, { index: view.index, step: view.help.step, ...(gaveUp ? { gaveUp: true } : { answer }) })
+      : await api.answerPractice(token, sessionId, { index: view.index, answer, hintShown });
+    if (result.version !== 1) throw Error("invalid_response");
+    setExample(null);
+    setFeedback(result);
+    if (result.help) {
+      setView((old) => ({ ...old, help: result.help }));
+      setRevision((n) => n + 1);
+    }
+  });
+  const showExample = () => run(async () => {
+    const data = await api.examplePractice(token, sessionId);
+    if (data.version !== 1) throw Error("invalid_response");
+    setExample(data);
+  });
+  const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
+  return (
+    <View style={s.root}>
+      <Button label={t("Leave practice", "Verlaat oefening")} disabled={busy} onPress={onClose} />
+      <Mascot source={buddy} style={s.mascot} />
+      <Text style={s.heading}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
+      {view?.showsDraft && <Text style={s.notice}>{t("Prototype - content not yet teacher-reviewed", "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}</Text>}
+      {!!error && <View style={s.card}>
+        <Text accessibilityRole="alert" style={s.body}>{t("Could not continue. Reload your saved round.", "Kon nie voortgaan nie. Herlaai jou gestoorde rondte.")}</Text>
+        <Button label={t("Reload round", "Herlaai rondte")} onPress={refresh} disabled={busy} />
+      </View>}
+      {!ready && !error && <ActivityIndicator color="#105B56" />}
+      {ready && view.completed && (
+        <View style={s.card}>
+          <Text style={s.heading}>{t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}</Text>
+          <Text style={s.label}>{view.xpEarned} XP</Text>
+          <Button label={t("Finish", "Voltooi")} onPress={onClose} />
+        </View>
+      )}
+      {ready && !view.completed && (
+        <>
+          <Text style={s.label}>{Math.min(view.index + 1, view.total)} / {view.total}</Text>
+          {view.help?.step === "twin" && <Explanation value={view.help.first} />}
+          {feedback && !feedback.help ? (
+            <View style={s.card}>
+              <Text style={s.heading}>{feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome) ? t("Well done!", "Mooi so!") : t("Here is how.", "Hier is hoe.")}</Text>
+              <Explanation value={feedback.explained || feedback} />
+              <Button label={t("Continue", "Gaan voort")} onPress={refresh} disabled={busy} />
+            </View>
+          ) : question ? (
+            <Question key={revision} question={question} help={view.help} noHints={view.noHints} busy={busy} lang={lang} example={example} onAnswer={submit} onExample={showExample} onGiveUp={() => submit("", false, true)} />
+          ) : null}
+        </>
+      )}
+    </View>
+  );
+}
+const s = StyleSheet.create({
+  root: { gap: 12, padding: 12 },
+  card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 },
+  heading: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 23, textAlign: "center" },
+  label: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", fontSize: 17, textAlign: "center" },
+  body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 17, lineHeight: 24 },
+  button: { backgroundColor: "#FFDC9C", borderRadius: 14, minHeight: 48, padding: 12, justifyContent: "center" },
+  selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: "#105B56" },
+  disabled: { opacity: 0.5 },
+  input: { borderColor: "#105B56", borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 22, color: "#193C38" },
+  notice: { backgroundColor: "#FFF0CC", padding: 10, borderRadius: 12, color: "#526D67" },
+  mascot: { alignSelf: "center", width: 90, height: 100 },
+});
