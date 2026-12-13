@@ -8,13 +8,14 @@ const { centres } = require("./model.cjs");
 
 export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
   const [page, setPage] = useState("home");
+  const [practice, setPractice] = useState(false);
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const open = (id) => setPage(id === "practice" ? "learn" : id);
   const selected = centres.find((item) => item[0] === page);
   return (
-    <SafeAreaView style={s.safe}>
-      <View style={s.header}>
+    <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
+      {!practice && <View style={s.header}>
         <Image source={require("./assets/lion.webp")} style={s.logo} />
         <Text style={s.brand}>Learners</Text>
         {page !== "home" && (
@@ -30,7 +31,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
         <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
           <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
         </Pressable>
-      </View>
+      </View>}
       <ImageBackground
         source={
           page === "learn"
@@ -38,9 +39,10 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             : require("./assets/adventure/landscape.webp")
         }
         style={s.background}
+        imageStyle={practice ? { opacity: 0 } : undefined}
         resizeMode="cover"
       >
-        <ScrollView key={page} contentContainerStyle={s.content}>
+        <ScrollView key={page} contentContainerStyle={[s.content, practice && s.practiceContent]} keyboardShouldPersistTaps="handled">
           {page === "home" ? (
             <AdventureHome
               live
@@ -52,7 +54,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
               open={open}
             />
           ) : (
-            <View style={[s.panel, page === "learn" && s.learningPanel]}>
+            <View style={[s.panel, page === "learn" && s.learningPanel, practice && s.practicePanel]}>
               {page === "learn" ? (
                 <LiveLearningCentre
                   api={api}
@@ -60,6 +62,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                   profile={profile}
                   buddy={buddy}
                   onExpired={onExpired}
+                  onPracticeChange={setPractice}
                 />
               ) : (
                 <>
@@ -75,6 +78,9 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   );
 }
 const s = StyleSheet.create({
+  practiceSafe: { backgroundColor: "#FFF7E6" },
+  practiceContent: { flexGrow: 1 },
+  practicePanel: { flex: 1, padding: 0 },
   safe: { flex: 1, backgroundColor: "#105B56" },
   header: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
   logo: { width: 42, height: 48, resizeMode: "contain" },
