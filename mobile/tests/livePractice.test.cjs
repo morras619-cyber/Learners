@@ -55,3 +55,14 @@ test("live subject codes resolve to the existing artwork keys", () => {
     SSG: "geography", SSH: "history", LS: "life", CADRAMA: "creative",
   })) assert.equal(subjectArtKey(code), key);
 });
+
+test("multiple-choice positions must be canonical strings", () => {
+  const q = { type: "multiple_choice", choices: ["A", "B"] };
+  for (const key of ["", " ", "00", "01", "-0", "1.0", "1e0", 0, null, "2"])
+    assert.equal(answerFor(q, { keys: [key] }), null);
+  assert.equal(answerFor(q, { keys: ["1"] }), "1");
+});
+test("picture-only options require a nonempty image for each option", () => {
+  for (const options of [undefined, [], [{ key: "a", emoji: "" }], [{ key: "a", emoji: 123 }]])
+    assert.equal(supported({ type: "tap", tap: { format: "choose_one", showWords: false, options } }), false);
+});
