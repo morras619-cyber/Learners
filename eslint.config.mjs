@@ -13,7 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "src/generated/**",
-    // The native app has its own checks (mobile/package.json, mobile-ci.yml).
+    // The native app (React Native) has its own lint rules and check: mobile/eslint.config.mjs,
+    // run by `npm run lint` in mobile/ and by .github/workflows/mobile-ci.yml.
     "mobile/**",
   ]),
 ]);

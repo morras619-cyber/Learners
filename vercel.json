@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "learners-mobile-development": false
+      "learners-mobile-development": false,
+      "learners-m2-reconciliation": false
     }
   },
   "ignoreCommand": "node scripts/build/vercel-ignore.mjs"
