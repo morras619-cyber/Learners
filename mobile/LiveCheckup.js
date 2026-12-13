@@ -112,7 +112,7 @@ export default function LiveCheckup({ api, token, topicId, sessionId, lang, budd
         <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
       </View>
       {view?.showsDraft && <Text style={s.notice}>{t("Prototype - content not yet teacher-reviewed", "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}</Text>}
-      {!!error ? (
+      {error ? (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>{t("Could not continue. Reload your saved check-up.", "Kon nie voortgaan nie. Herlaai jou gestoorde kontrole.")}</Text>
           <Action label={t("Reload check-up", "Herlaai kontrole")} disabled={busy} onPress={refresh} />
