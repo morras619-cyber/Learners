@@ -3,7 +3,6 @@ import {
   View,
   Text,
   Pressable,
-  Image,
   ImageBackground,
   StyleSheet,
   ActivityIndicator,
@@ -13,7 +12,7 @@ import SubjectCarousel from "./SubjectCarousel";
 import AdventureHeader from "./AdventureHeader";
 import LivePractice from "./LivePractice";
 import OpenPractice from "./OpenPractice";
-const { subjectArtKey } = require("./subjectCarousel.cjs");
+import SubjectOverview from "./SubjectOverview";
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -131,6 +130,24 @@ export default function LiveLearningCentre({
           onPracticeChange?.(false);
           R((n) => n + 1);
         }}
+      />
+    );
+  if (subject && !term && !topic && data && !error)
+    return (
+      <SubjectOverview
+        subject={data.subject}
+        subjectCode={subject}
+        grade={profile.gradeNumber}
+        buddy={buddy}
+        lang={lang}
+        terms={data.terms || []}
+        showsDraft={data.showsDraft}
+        onBack={back}
+        onTerm={T}
+        api={api}
+        token={token}
+        onOpen={openSession}
+        onExpired={onExpired}
       />
     );
   return (
@@ -263,29 +280,7 @@ export default function LiveLearningCentre({
                 </React.Fragment>
               ))}
             </View>
-          ) : (
-            <>
-              {art[subjectArtKey(subject)] && (
-                <Image source={art[subjectArtKey(subject)]} style={s.hero} />
-              )}
-              <Text style={s.label}>{t("Explore your curriculum", "Verken jou kurrikulum")}</Text>
-              <View style={s.grid}>
-                {(data.terms || []).map((x) => (
-                  <Pressable
-                    key={x.number}
-                    accessibilityRole="button"
-                    style={s.term}
-                    onPress={() => T(x.number)}
-                  >
-                    <Ionicons name="book-outline" size={30} color="#105B56" />
-                    <Text style={s.label}>
-                      {t("Term", "Kwartaal")} {x.number}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </>
-          )}
+          ) : null}
         </>
       )}
     </View>
@@ -324,16 +319,4 @@ const s = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: "#F2F4EF",
   },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  term: {
-    flexGrow: 1,
-    flexBasis: "45%",
-    minHeight: 100,
-    backgroundColor: "#DCECE5",
-    borderRadius: 18,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  hero: { width: "100%", height: 150, borderRadius: 20 },
 });
