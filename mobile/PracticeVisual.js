@@ -300,12 +300,15 @@ function Picture({ v, lang }) {
     case "circle":
     case "transform":
     case "lines":
+    case "solid":
+    case "cuboid":
+    case "stickPattern":
       return GeometryVisual({ v });
     default:
       return null;
   }
 }
-export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph", "shape", "angle", "circle", "transform", "lines", "bundles"];
+export const nativeKinds = ["fractionBars", "fractionStrips", "dots", "pairs", "objects", "row", "barModel", "numberLine", "columns", "grid", "bars", "flow", "table", "placeValue", "roundLine", "clock", "pictograph", "tally", "barGraph", "shape", "angle", "circle", "transform", "lines", "bundles", "solid", "cuboid", "stickPattern"];
 export default function PracticeVisual({ visual, description, lang }) {
   const picture = visual && Picture({ v: visual, lang });
   if (!picture) return description ? <Text style={s.label}>{description}</Text> : null;
