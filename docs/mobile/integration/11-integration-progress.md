@@ -1,12 +1,13 @@
 # 11 · Phased implementation plan and progress tracker
 
 Status: **Roadmap approved in principle by the founder (12 December 2026), with the amendments below incorporated.** Phase 0 is approved and committed on `integration` (8e534fc). Each phase:
+
 1. ends with checks and a report (designed / implemented / tested / integrated);
 2. then **stops for your approval**.
 
 Owners: **C** = Claude (backend, education). **G** = ChatGPT (native app). **F** = you (decisions, settings, money).
 
-**Architecture (founder, 12 Dec 2026; see document 00):** one platform with two front ends, the native app (Parent Portal and Learner Portal) and the customer website. They share one backend and database: accounts, content, Learning Brain, progress and subscriptions. **This plan puts the native app first.** In the first milestone the website is used *temporarily* for parent sign-up and phone linking. The native Parent Portal follows in Phases 2b and 11, and the customer website is developed further in Phase 17. Nothing in this plan removes a website feature.
+**Architecture (founder, 12 Dec 2026; see document 00):** one platform with two front ends, the native app (Parent Portal and Learner Portal) and the customer website. They share one backend and database: accounts, content, Learning Brain, progress and subscriptions. **This plan puts the native app first.** In the first milestone the website is used _temporarily_ for parent sign-up and phone linking. The native Parent Portal follows in Phases 2b and 11, and the customer website is developed further in Phase 17. Nothing in this plan removes a website feature.
 
 ---
 
@@ -18,25 +19,26 @@ Owners: **C** = Claude (backend, education). **G** = ChatGPT (native app). **F**
 
 The first milestone spans **Phases 0 to 6, in reduced form**: each of those phases delivers only what the slice needs, and finishes in full later. **The milestone is complete only when every step below works, including the home recommendations endpoint (step 12).** No single phase declares the milestone complete on its own. With made-up data on the preview backend only:
 
-| # | Step | Uses (existing) | New work | Phase |
-|---|---|---|---|---|
-| 1 | Open the app | Existing Expo app | — | done (G) |
-| 2 | Authenticate | Phone link code + PIN (`redeemLinkCode`, `childLogin`) | C: harden routes; G: SecureStore | 2 |
-| 3 | Select and switch learners | `childrenForDevice` | C: tests for switching; G: learner switcher | 2, 3 |
-| 4 | See real name, grade, language, buddy | `findLearnerSession` → `/profile` | G: replace "Thabo" demo with profile | 3 |
-| 5 | See real subjects, terms and topics | `learnerOptions`, `subjectsForGrade`, `topicsForSubject`, `topicForLearner`, `classTopicIds` | C: curriculum routes + equivalence tests; G: Learning Centre uses them | 4 |
-| 6 | Start real practice | `startPractice`, `topicOffers` | C: route | 5 |
-| 7 | Submit answers | `practiceView`, `submitAnswer` | C: 2 routes; G: question screen. **[GRAPHICS NEEDED – ChatGPT]** pictures for that topic (12-A, 12-B) | 5 |
-| 8 | Real marking, hints, explanation, worked example | Server marker, help ladder, `workedStep`, tutor steps | G: feedback screen. **[GRAPHICS NEEDED – ChatGPT]** tutor scenes (12-C) | 5 |
-| 9 | The server records the evidence | `Attempt`, independence rule, mastery | — (automatic) | 6 |
-| 10 | Progress persists | `Attempt`, `Mastery`, `XpLedger` | — | 6 |
-| 11 | Reopen the app; progress kept | Same reads | G: keep device token in SecureStore | 2 |
-| 12 | Updated recommendations on the home screen | `todaysMission`, `topicOffers`, `subjectOffers` | C: `/home` route (**required for the milestone**); G: Adventure dashboard uses it | 6 |
-| 13 | Parent sees it | Website parent pages (**temporary** for milestone 1) | — (the native Parent Portal follows in Phases 2b and 11) | — |
+| #   | Step                                             | Uses (existing)                                                                              | New work                                                                                              | Phase    |
+| --- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
+| 1   | Open the app                                     | Existing Expo app                                                                            | —                                                                                                     | done (G) |
+| 2   | Authenticate                                     | Phone link code + PIN (`redeemLinkCode`, `childLogin`)                                       | C: harden routes; G: SecureStore                                                                      | 2        |
+| 3   | Select and switch learners                       | `childrenForDevice`                                                                          | C: tests for switching; G: learner switcher                                                           | 2, 3     |
+| 4   | See real name, grade, language, buddy            | `findLearnerSession` → `/profile`                                                            | G: replace "Thabo" demo with profile                                                                  | 3        |
+| 5   | See real subjects, terms and topics              | `learnerOptions`, `subjectsForGrade`, `topicsForSubject`, `topicForLearner`, `classTopicIds` | C: curriculum routes + equivalence tests; G: Learning Centre uses them                                | 4        |
+| 6   | Start real practice                              | `startPractice`, `topicOffers`                                                               | C: route                                                                                              | 5        |
+| 7   | Submit answers                                   | `practiceView`, `submitAnswer`                                                               | C: 2 routes; G: question screen. **[GRAPHICS NEEDED – ChatGPT]** pictures for that topic (12-A, 12-B) | 5        |
+| 8   | Real marking, hints, explanation, worked example | Server marker, help ladder, `workedStep`, tutor steps                                        | G: feedback screen. **[GRAPHICS NEEDED – ChatGPT]** tutor scenes (12-C)                               | 5        |
+| 9   | The server records the evidence                  | `Attempt`, independence rule, mastery                                                        | — (automatic)                                                                                         | 6        |
+| 10  | Progress persists                                | `Attempt`, `Mastery`, `XpLedger`                                                             | —                                                                                                     | 6        |
+| 11  | Reopen the app; progress kept                    | Same reads                                                                                   | G: keep device token in SecureStore                                                                   | 2        |
+| 12  | Updated recommendations on the home screen       | `todaysMission`, `topicOffers`, `subjectOffers`                                              | C: `/home` route (**required for the milestone**); G: Adventure dashboard uses it                     | 6        |
+| 13  | Parent sees it                                   | Website parent pages (**temporary** for milestone 1)                                         | — (the native Parent Portal follows in Phases 2b and 11)                                              | —        |
 
 **Suggested slice topic: Grade 6 Maths fractions.** It has visuals, the help ladder and the full fractions diagnosis, so step 9 is visible on the parent's "What Learners knows" page. Steps 5 and 12 cover **all grades and subjects**, not only the slice topic.
 
 **Done means:**
+
 - a scripted test and a recorded device run both complete steps 1–13;
 - the curriculum equivalence tests (Phase 4) pass for all seven grades;
 - parity tests pass for practice;
@@ -48,6 +50,7 @@ The first milestone spans **Phases 0 to 6, in reduced form**: each of those phas
 ## Phases
 
 Each phase below lists:
+
 - **Exists / Adapt / Build**
 - **API**
 - **DB**
@@ -57,7 +60,7 @@ Each phase below lists:
 - **Done when**
 - **Owner**
 
-### Phase 0: Backend readiness  — **approved; committed on `integration` (8e534fc)**
+### Phase 0: Backend readiness — **approved; committed on `integration` (8e534fc)**
 
 - **Exists:** All services (document 01); 5 mobile routes on the mobile branch.
 - **Adapt:**
@@ -465,6 +468,7 @@ The app already has a Homework tab, with camera and text recognition switched of
   - the app-store rules: Google Play and Apple require their own billing for digital content bought inside the app, and take a fee.
 
   Each of these is a cost or legal question, so it is flagged, not decided.
+
 - **Risks:**
   - Double charging across platforms. Mitigation: one entitlement record, with tests.
   - Paywalled learning leaking to unpaid families. Mitigation: server checks only.
@@ -510,35 +514,35 @@ The app already has a Homework tab, with camera and text recognition switched of
 
 ### Backend and integration (Claude)
 
-| Phase | Designed | Implemented | Tested | Integrated | Notes |
-|---|---|---|---|---|---|
-| 0 Backend readiness | ✓ | ✓ on `integration` (8e534fc) | Targeted tests ✓; full CI re-run in progress | ☐ | Waits for the new free database to run on a preview |
-| 1 DB/environments | ✓ | ☐ | ☐ | ☐ | New free database after Phase 0 (founder) |
-| 2 Auth | ✓ | Partly (5 routes from the mobile branch) | Partly | On `integration` | Security checklist open (MI-3) |
-| 2b Parent Portal accounts | Outline | ☐ | ☐ | ☐ | Website covers this temporarily in milestone 1 |
-| 3 Profiles | ✓ | Partly (`/profile`) | ☐ | ☐ | |
-| 4 Curriculum | ✓ | Partly: `subjects`, `subjects/{code}`, `topics/{id}` on `integration` (42045e4); contract in document 02 | Equivalence tests ✓ (grades 1–7, both Home Languages, all six Grade 7 art pairs, Terms 1–4, drafts on/off, refusals, child switching, other family) | ☐ | Still to build: `in-class` mark/unmark; phone screens to use these routes (ChatGPT) |
-| 5 Practice | ✓ | ☐ (services exist) | ☐ | ☐ | Phone has demo marking to remove |
-| 6 Brain, progress, home | ✓ | ☐ | ☐ | ☐ | `/home` required for the milestone |
-| 7–17 (incl. 11, 13, 14, 14b, 15b) | Outline | ☐ | ☐ | ☐ | 15b waits for your provider, pricing and legal decisions |
+| Phase                             | Designed | Implemented                                                                                              | Tested                                                                                                                                              | Integrated       | Notes                                                                               |
+| --------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |
+| 0 Backend readiness               | ✓        | ✓ on `integration` (8e534fc)                                                                             | Targeted tests ✓; full CI re-run in progress                                                                                                        | ☐                | Waits for the new free database to run on a preview                                 |
+| 1 DB/environments                 | ✓        | ☐                                                                                                        | ☐                                                                                                                                                   | ☐                | New free database after Phase 0 (founder)                                           |
+| 2 Auth                            | ✓        | Partly (5 routes from the mobile branch)                                                                 | Partly                                                                                                                                              | On `integration` | Security checklist open (MI-3)                                                      |
+| 2b Parent Portal accounts         | Outline  | ☐                                                                                                        | ☐                                                                                                                                                   | ☐                | Website covers this temporarily in milestone 1                                      |
+| 3 Profiles                        | ✓        | Partly (`/profile`)                                                                                      | ☐                                                                                                                                                   | ☐                |                                                                                     |
+| 4 Curriculum                      | ✓        | Partly: `subjects`, `subjects/{code}`, `topics/{id}` on `integration` (42045e4); contract in document 02 | Equivalence tests ✓ (grades 1–7, both Home Languages, all six Grade 7 art pairs, Terms 1–4, drafts on/off, refusals, child switching, other family) | ☐                | Still to build: `in-class` mark/unmark; phone screens to use these routes (ChatGPT) |
+| 5 Practice                        | ✓        | ☐ (services exist)                                                                                       | ☐                                                                                                                                                   | ☐                | Phone has demo marking to remove                                                    |
+| 6 Brain, progress, home           | ✓        | ☐                                                                                                        | ☐                                                                                                                                                   | ☐                | `/home` required for the milestone                                                  |
+| 7–17 (incl. 11, 13, 14, 14b, 15b) | Outline  | ☐                                                                                                        | ☐                                                                                                                                                   | ☐                | 15b waits for your provider, pricing and legal decisions                            |
 
 ### Native app (ChatGPT, `learners-mobile-development`, HEAD b79c655)
 
 Visual implementation and real backend integration are tracked separately.
 
-| Item | Visual / device-tested | Connected to real backend |
-|---|---|---|
-| Expo application foundation | ✓ | — |
-| Adventure dashboard | ✓ | ☐ (demo data: "Thabo", demo mission) |
-| Bottom navigation | ✓ | — |
-| Ten selectable mascots, dynamic selection, breathing animation | ✓ | Buddy choice saved on the phone only |
-| Temporary cloud preview infrastructure | ✓ | — |
-| Phone link, child login, profile screens | ✓ | ✓ routes exist (preview only), hardening open |
-| Native Learning Centre (b79c655), from Practice Centre and the Learn tab | ✓ (opened on the founder's iPhone) | ☐ Grade 6 visual fixtures only |
-| Grade 6 demonstration subject cards, bilingual labels | ✓ | ☐ |
-| Original subject illustrations | ☐ (temporary vector icons) | — |
-| Full subject pages (terms, topics, objectives, activities) | ☐ | ☐ |
-| Real practice and marking | ☐ (sample questions marked on the phone; to be removed) | ☐ |
+| Item                                                                     | Visual / device-tested                                  | Connected to real backend                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------- |
+| Expo application foundation                                              | ✓                                                       | —                                             |
+| Adventure dashboard                                                      | ✓                                                       | ☐ (demo data: "Thabo", demo mission)          |
+| Bottom navigation                                                        | ✓                                                       | —                                             |
+| Ten selectable mascots, dynamic selection, breathing animation           | ✓                                                       | Buddy choice saved on the phone only          |
+| Temporary cloud preview infrastructure                                   | ✓                                                       | —                                             |
+| Phone link, child login, profile screens                                 | ✓                                                       | ✓ routes exist (preview only), hardening open |
+| Native Learning Centre (b79c655), from Practice Centre and the Learn tab | ✓ (opened on the founder's iPhone)                      | ☐ Grade 6 visual fixtures only                |
+| Grade 6 demonstration subject cards, bilingual labels                    | ✓                                                       | ☐                                             |
+| Original subject illustrations                                           | ☐ (temporary vector icons)                              | —                                             |
+| Full subject pages (terms, topics, objectives, activities)               | ☐                                                       | ☐                                             |
+| Real practice and marking                                                | ☐ (sample questions marked on the phone; to be removed) | ☐                                             |
 
 ## What I need from you next
 

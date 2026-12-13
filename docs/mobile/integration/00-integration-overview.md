@@ -41,39 +41,39 @@ Learners already has one complete educational backend. It holds the curriculum, 
 
 **Immediate priority: the native app.**
 
-| Now (first milestone) | Next (mobile roadmap) | Later (future website phase) |
-|---|---|---|
+| Now (first milestone)                                                                                                                         | Next (mobile roadmap)                                                                                                                                                                | Later (future website phase)                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The existing website is used **temporarily** for parent sign-up, sign-in and linking a child's phone, because it already exists and is tested | **Native Parent Portal**: registration and email verification, sign-in, sign-out, password recovery, children, reports, Brain insights, devices, subscriptions, privacy and deletion | Customer-facing website development: the parent experience polished for the public, subscriptions on the web, and a learner-side scope to be decided |
-| Learner Portal on the phone uses real data | Shared-device mode: Parent Portal and Learner Portal on one phone, with **secure parent re-authentication** to return to the Parent Portal | |
-| | Separate-device mode: a child's own phone linked to the family account | |
+| Learner Portal on the phone uses real data                                                                                                    | Shared-device mode: Parent Portal and Learner Portal on one phone, with **secure parent re-authentication** to return to the Parent Portal                                           |                                                                                                                                                      |
+|                                                                                                                                               | Separate-device mode: a child's own phone linked to the family account                                                                                                               |                                                                                                                                                      |
 
 ## Founder decisions of 12 December 2026 (second review)
 
-| # | Decision | Where |
-|---|---|---|
-| 1 | **Mobile first, not mobile only.** Parents eventually register, sign in and see dashboards on both the website and the native app, with one family account, one entitlement and one progress record | 00, 03, 11 |
-| 2 | **Curriculum integration is the immediate priority.** The Learning Centre uses the same curriculum services as the website, proven by equivalence tests across all grades and language configurations. No curriculum rules in the app | 02, 08, 11 (Phase 4) |
-| 3 | **Offline: immediate provisional marking** for ordinary downloaded practice (with hints, explanations, worked examples), from shared versioned rules; the server re-marks after sync; offline never establishes independent mastery, diagnostic confirmation or retention; protected assessments never downloadable | 04, 05, 06, 11 (Phase 13) |
-| 4 | **Learning Brain scope stated per component**: most features cover all grades and subjects; detailed diagnosis and the teaching engine are Grade 6 fractions; experimental parts never in production | 05 |
-| 5 | **Artwork:** the Adventure art and mascots were generated with ChatGPT specifically for Learners; ChatGPT owns all mobile graphics; text always stays editable and separate from art; accurate diagrams come from data; provenance recorded, rights questions listed separately | 10, 12 |
-| 6 | **Database:** a new free PostgreSQL database after the Phase 0 build fixes; do not wait for the Neon reset; keep the existing database; never delete, reset or replace a database without approval; a failed import never wipes anything | 07, 11 (Phases 0–1) |
-| 7 | **Subscriptions:** stay on the roadmap; no provider, pricing or billing implementation yet; a provider-independent family entitlement later | 11 (Phase 15b) |
-| 8 | **New phases:** Homework Helper (14b); Learners World as genuine interactive learning (14); stronger integration testing (12) | 11 |
-| 9 | **Integration branch** approved in principle; each merge and push needs approval with a prepared procedure | 09 |
+| #   | Decision                                                                                                                                                                                                                                                                                                            | Where                     |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 1   | **Mobile first, not mobile only.** Parents eventually register, sign in and see dashboards on both the website and the native app, with one family account, one entitlement and one progress record                                                                                                                 | 00, 03, 11                |
+| 2   | **Curriculum integration is the immediate priority.** The Learning Centre uses the same curriculum services as the website, proven by equivalence tests across all grades and language configurations. No curriculum rules in the app                                                                               | 02, 08, 11 (Phase 4)      |
+| 3   | **Offline: immediate provisional marking** for ordinary downloaded practice (with hints, explanations, worked examples), from shared versioned rules; the server re-marks after sync; offline never establishes independent mastery, diagnostic confirmation or retention; protected assessments never downloadable | 04, 05, 06, 11 (Phase 13) |
+| 4   | **Learning Brain scope stated per component**: most features cover all grades and subjects; detailed diagnosis and the teaching engine are Grade 6 fractions; experimental parts never in production                                                                                                                | 05                        |
+| 5   | **Artwork:** the Adventure art and mascots were generated with ChatGPT specifically for Learners; ChatGPT owns all mobile graphics; text always stays editable and separate from art; accurate diagrams come from data; provenance recorded, rights questions listed separately                                     | 10, 12                    |
+| 6   | **Database:** a new free PostgreSQL database after the Phase 0 build fixes; do not wait for the Neon reset; keep the existing database; never delete, reset or replace a database without approval; a failed import never wipes anything                                                                            | 07, 11 (Phases 0–1)       |
+| 7   | **Subscriptions:** stay on the roadmap; no provider, pricing or billing implementation yet; a provider-independent family entitlement later                                                                                                                                                                         | 11 (Phase 15b)            |
+| 8   | **New phases:** Homework Helper (14b); Learners World as genuine interactive learning (14); stronger integration testing (12)                                                                                                                                                                                       | 11                        |
+| 9   | **Integration branch** approved in principle; each merge and push needs approval with a prepared procedure                                                                                                                                                                                                          | 09                        |
 
 ## What I found (short version)
 
-| Area | Finding | Label |
-|---|---|---|
-| Branches | The mobile branch is at b79c655. Since the first sync (5f872cf) it changed only files under `mobile/`; a second sync would have no conflicts (document 09). | [CONFIRMED] |
-| Mobile app (visual) | Expo foundation, Adventure dashboard, bottom navigation, ten mascots with breathing animation, temporary cloud preview, and the **native Learning Centre** (b79c655) with Grade 6 demonstration subject cards in English and Afrikaans, opened from Practice Centre and the Learn tab and tested on the founder's iPhone. | [CONFIRMED] |
-| Mobile app (real data) | Only phone linking, child login and profile call the real API. Subjects, topics, questions, missions and progress are still demonstration data. Original subject illustrations, the live curriculum connection and full subject pages are outstanding. | [CONFIRMED] |
-| Mobile branch backend | 5 small API routes under `/api/mobile/v1/`, reusing the existing family-device and PIN code, switched off in production. A setting in them broke the website build; fixed on `integration` (d001ca4). | [CONFIRMED] |
-| Duplicate educational logic | The sample activity holds answer keys and marks on the phone, labelled "not recorded as mastery". It must be removed when real practice arrives. | [CONFIRMED] |
-| Backend readiness | Nearly every service is a plain function that takes the database and an ID. A mobile API is mostly a thin adapter, not new logic. | [CONFIRMED] |
-| Learning Brain | Mastery, recommendations, help and spaced review work for **all grades and subjects**; detailed diagnosis and the teaching engine are **Grade 6 fractions**; the teaching engine is preview/development only (document 05). | [CONFIRMED] |
-| Pictures | All 29 question picture types are already sent as data, not images. | [REPORTED] |
-| Database | Neon Free is suspended (transfer used up by builds re-reading every question). Phase 0 fixes are committed on `integration` (8e534fc); a new free database follows. | [CONFIRMED] |
+| Area                        | Finding                                                                                                                                                                                                                                                                                                                   | Label       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Branches                    | The mobile branch is at b79c655. Since the first sync (5f872cf) it changed only files under `mobile/`; a second sync would have no conflicts (document 09).                                                                                                                                                               | [CONFIRMED] |
+| Mobile app (visual)         | Expo foundation, Adventure dashboard, bottom navigation, ten mascots with breathing animation, temporary cloud preview, and the **native Learning Centre** (b79c655) with Grade 6 demonstration subject cards in English and Afrikaans, opened from Practice Centre and the Learn tab and tested on the founder's iPhone. | [CONFIRMED] |
+| Mobile app (real data)      | Only phone linking, child login and profile call the real API. Subjects, topics, questions, missions and progress are still demonstration data. Original subject illustrations, the live curriculum connection and full subject pages are outstanding.                                                                    | [CONFIRMED] |
+| Mobile branch backend       | 5 small API routes under `/api/mobile/v1/`, reusing the existing family-device and PIN code, switched off in production. A setting in them broke the website build; fixed on `integration` (d001ca4).                                                                                                                     | [CONFIRMED] |
+| Duplicate educational logic | The sample activity holds answer keys and marks on the phone, labelled "not recorded as mastery". It must be removed when real practice arrives.                                                                                                                                                                          | [CONFIRMED] |
+| Backend readiness           | Nearly every service is a plain function that takes the database and an ID. A mobile API is mostly a thin adapter, not new logic.                                                                                                                                                                                         | [CONFIRMED] |
+| Learning Brain              | Mastery, recommendations, help and spaced review work for **all grades and subjects**; detailed diagnosis and the teaching engine are **Grade 6 fractions**; the teaching engine is preview/development only (document 05).                                                                                               | [CONFIRMED] |
+| Pictures                    | All 29 question picture types are already sent as data, not images.                                                                                                                                                                                                                                                       | [REPORTED]  |
+| Database                    | Neon Free is suspended (transfer used up by builds re-reading every question). Phase 0 fixes are committed on `integration` (8e534fc); a new free database follows.                                                                                                                                                       | [CONFIRMED] |
 
 ## The plan in one paragraph
 
@@ -85,27 +85,28 @@ Learners already has one complete educational backend. It holds the curriculum, 
 
 ## The 13 documents
 
-| # | Document | What it answers |
-|---|---|---|
-| 00 | This overview | What, why, and what to decide |
-| 01 | Backend inventory | What the backend already does, and where |
-| 02 | Mobile API contracts | The exact endpoints, versioning, the visual data format |
-| 03 | Authentication and security | Logins, tokens, the phone, and what must never leak |
-| 04 | Curriculum and content packs | How content reaches the phone without a Play Store release |
-| 05 | Learning Brain integration | One Brain on the server; evidence classes |
-| 06 | Offline learning and sync | What works offline, and how it counts |
-| 07 | Database migration | Neon now, Launch or Aiven next, South Africa later |
-| 08 | Regression testing | Proving web and mobile give the same results |
-| 09 | Branch synchronisation | How the two branches meet without overwriting anything |
-| 10 | Development responsibilities | Claude versus ChatGPT, and the hand-off process |
-| 11 | Integration progress | Phases 0–17, the first milestone, and the progress trackers (backend and native app) |
-| 12 | Graphics needed | Every place ChatGPT must draw something, and the data Claude sends for it |
+| #   | Document                     | What it answers                                                                      |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------ |
+| 00  | This overview                | What, why, and what to decide                                                        |
+| 01  | Backend inventory            | What the backend already does, and where                                             |
+| 02  | Mobile API contracts         | The exact endpoints, versioning, the visual data format                              |
+| 03  | Authentication and security  | Logins, tokens, the phone, and what must never leak                                  |
+| 04  | Curriculum and content packs | How content reaches the phone without a Play Store release                           |
+| 05  | Learning Brain integration   | One Brain on the server; evidence classes                                            |
+| 06  | Offline learning and sync    | What works offline, and how it counts                                                |
+| 07  | Database migration           | Neon now, Launch or Aiven next, South Africa later                                   |
+| 08  | Regression testing           | Proving web and mobile give the same results                                         |
+| 09  | Branch synchronisation       | How the two branches meet without overwriting anything                               |
+| 10  | Development responsibilities | Claude versus ChatGPT, and the hand-off process                                      |
+| 11  | Integration progress         | Phases 0–17, the first milestone, and the progress trackers (backend and native app) |
+| 12  | Graphics needed              | Every place ChatGPT must draw something, and the data Claude sends for it            |
 
 ## Open decisions and approvals
 
 Answered on 12 December: the overall direction, the branch strategy (in principle), parent login (website temporarily, native Parent Portal before commercial launch), the database approach, offline marking, art provenance and the subscription approach (see the table above).
 
 Still open:
+
 1. **Commit approvals:** Phase 0 code; these documents in `docs/mobile/integration/`.
 2. **Second sync** of the mobile branch (b79c655) into `integration` (document 09).
 3. **New free database:** you create it and add its address in Vercel (document 07).

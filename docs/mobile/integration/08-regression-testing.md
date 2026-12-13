@@ -20,6 +20,7 @@ Status: The current state is [CONFIRMED]. The strategy is [PROPOSED].
 ### 1. API contract tests (Claude, server side)
 
 For every mobile endpoint:
+
 - Zod schemas for request and response, written once in `src/mobile/contracts.ts` and exported as JSON Schema for the phone.
 - Database tests: correct data for the right child; 401 without a token; 404/401 for another family's child, session, test or device; 404 in production mode.
 - **No-answer-key test:** a recursive scan of every child-facing response, for every question format and template kind, asserts that no field equals or contains the answer key. This is checked against the server's marking plan.
@@ -55,6 +56,7 @@ The paths are run per subject type: a template Maths question, each of the 9 tap
 ### 2b. Curriculum equivalence tests (Phase 4, required)
 
 For every combination below, the mobile curriculum routes must return **the same subjects, terms, topics, objectives, activities, in-class topics and progress** as the website services for the same learner:
+
 - Grades 1–7;
 - English Home Language + Afrikaans FAL, and Afrikaans Home Language + English FAL, with each screen language;
 - every applicable Grade 7 Creative Arts pair;
@@ -117,21 +119,22 @@ Passing automated or simulated tests shows the software behaves as designed. It 
 
 ## Where tests run
 
-| Suite | Runs on | When |
-|---|---|---|
-| Root `npm run ci` (includes contract, parity and size tests) | GitHub Actions, local | Every push to Claude's and the integration branch |
-| Mobile `npm test` + `expo export` | GitHub Actions (`mobile-ci.yml`) | Every push touching `mobile/` |
-| Device checks | ChatGPT / you on real phones | End of each mobile phase |
+| Suite                                                        | Runs on                          | When                                              |
+| ------------------------------------------------------------ | -------------------------------- | ------------------------------------------------- |
+| Root `npm run ci` (includes contract, parity and size tests) | GitHub Actions, local            | Every push to Claude's and the integration branch |
+| Mobile `npm test` + `expo export`                            | GitHub Actions (`mobile-ci.yml`) | Every push touching `mobile/`                     |
+| Device checks                                                | ChatGPT / you on real phones     | End of each mobile phase                          |
 
 The root CI must **ignore `mobile/`** for prettier and eslint (document 09). The mobile CI must **not** skip the root CI on the integration branch.
 
 ## Phase report format (every phase)
 
-| Item | Designed | Implemented | Tested | Integrated |
-|---|---|---|---|---|
+| Item                             | Designed | Implemented     | Tested              | Integrated                   |
+| -------------------------------- | -------- | --------------- | ------------------- | ---------------------------- |
 | e.g. `POST practice/{id}/answer` | ✓ doc 02 | ✓ commit abc123 | ✓ contract + parity | ☐ phone screen still on demo |
 
 Plus:
+
 - which tests ran and their counts;
 - what was uncertain;
 - what to check by hand.

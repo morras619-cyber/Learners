@@ -4,14 +4,15 @@ Status: Facts [CONFIRMED] with git on 12 December 2026 (second founder review). 
 
 ## The branches today
 
-| Branch | Latest commit | Owner | Notes |
-|---|---|---|---|
-| `main` | b509fa9 "Initial commit" (3 Dec) | — | Not used since the start |
-| `claude/hopeful-planck-40qwru` | e1a66ed (12 Dec) | Claude | Backend and education work |
-| `learners-mobile-development` | **84588d1** (12 Dec), subject dashboards and term topic navigation (visual preview) | ChatGPT | Never changed by Claude |
-| `integration` | d001ca4 (12 Dec) | Shared, reviewed | Created 12 Dec from e1a66ed |
+| Branch                         | Latest commit                                                                       | Owner            | Notes                       |
+| ------------------------------ | ----------------------------------------------------------------------------------- | ---------------- | --------------------------- |
+| `main`                         | b509fa9 "Initial commit" (3 Dec)                                                    | —                | Not used since the start    |
+| `claude/hopeful-planck-40qwru` | e1a66ed (12 Dec)                                                                    | Claude           | Backend and education work  |
+| `learners-mobile-development`  | **84588d1** (12 Dec), subject dashboards and term topic navigation (visual preview) | ChatGPT          | Never changed by Claude     |
+| `integration`                  | d001ca4 (12 Dec)                                                                    | Shared, reviewed | Created 12 Dec from e1a66ed |
 
 **First sync, already done (12 December, under your "1. Yes" approval of that day):**
+
 - `integration` was created from e1a66ed and the mobile branch at **5f872cf** was merged in (merge commit 163f252), with no text conflicts.
 - 5073a5f: root code-style checks skip `mobile/`; the 4 mobile backend files were reformatted (spacing only).
 - d001ca4: the 5 mobile routes had a setting (`dynamic = "force-dynamic"`) that this Next.js version refuses, which broke the website build. It was removed (the routes are still dynamic). These are **shared files** (`src/app/api/mobile/**`); ChatGPT should take the same change on the mobile branch, by pulling from `integration` or by request.
@@ -41,6 +42,7 @@ Status: Facts [CONFIRMED] with git on 12 December 2026 (second founder review). 
 Claude changes these **only** with your explicit approval for that change. Normally ChatGPT makes the change from Claude's written request.
 
 **Shared files** (both sides may need them; changes go through a reviewed pull request):
+
 - `src/lib/mobile-api.ts`
 - `src/lib/mobile-device-api.ts`
 - `src/app/api/mobile/**`
@@ -53,19 +55,20 @@ Claude changes these **only** with your explicit approval for that change. Norma
 
 **Incoming:** the mobile branch moved from 5f872cf to **84588d1** (3 commits: f0bd370 "Request mobile preview", b79c655 "Add native Learning Centre preview and curriculum parity notes", 84588d1 "Add subject dashboards and term topic navigation preview"). Checked 13 December 2026: every changed file is under `mobile/`, and a trial merge with `integration` at 42045e4 has no conflicts.
 
-| Changed file | Change | Shared or protected? |
-|---|---|---|
-| `mobile/App.js` | Learn tab and Practice Centre open the Learning Centre; sample practice renamed `sample-practice` | Protected (ChatGPT) |
-| `mobile/LearningCentre.js` | New screen: subject grid, Grade 6 fixtures, "design preview" notice | Protected |
-| `mobile/learningPreview.cjs` | 7 Grade 6 visual fixtures; empty for other grades ("never use these to determine eligibility") | Protected |
-| `mobile/tests/learningPreview.test.cjs` | Fixture tests | Protected |
-| `mobile/LEARNING-CENTRE.md` | Notes listing the website services to reuse | Protected |
-| (84588d1) `LearningCentre.js`, `learningPreview.cjs`, its test, `LEARNING-CENTRE.md` | Subject dashboards and term/topic navigation, still on visual fixtures | Protected |
-| `mobile/.preview-request` | Preview trigger | Protected |
+| Changed file                                                                         | Change                                                                                            | Shared or protected? |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | -------------------- |
+| `mobile/App.js`                                                                      | Learn tab and Practice Centre open the Learning Centre; sample practice renamed `sample-practice` | Protected (ChatGPT)  |
+| `mobile/LearningCentre.js`                                                           | New screen: subject grid, Grade 6 fixtures, "design preview" notice                               | Protected            |
+| `mobile/learningPreview.cjs`                                                         | 7 Grade 6 visual fixtures; empty for other grades ("never use these to determine eligibility")    | Protected            |
+| `mobile/tests/learningPreview.test.cjs`                                              | Fixture tests                                                                                     | Protected            |
+| `mobile/LEARNING-CENTRE.md`                                                          | Notes listing the website services to reuse                                                       | Protected            |
+| (84588d1) `LearningCentre.js`, `learningPreview.cjs`, its test, `LEARNING-CENTRE.md` | Subject dashboards and term/topic navigation, still on visual fixtures                            | Protected            |
+| `mobile/.preview-request`                                                            | Preview trigger                                                                                   | Protected            |
 
 **No backend file, shared file or root configuration changed.** `git merge-tree` reports no conflicts.
 
 **Steps (after your approval):**
+
 1. `git fetch` all three branches; confirm the heads are still e1a66ed / 84588d1 / 42045e4 (`integration`). If anything moved, stop and report.
 2. Confirm `integration` has no uncommitted work, so the merge is reviewed on a clean tree. (Phase 0 and the curriculum routes are already committed: 8e534fc, 42045e4.)
 3. `git merge --no-ff origin/learners-mobile-development` into `integration`. Never use force-push, rebase, or a whole-tree `-X ours/theirs`.
@@ -79,6 +82,7 @@ Claude changes these **only** with your explicit approval for that change. Norma
 7. **Push `integration` only after you approve the report.**
 
 **Rollback:**
+
 - Before pushing: `git reset --hard` to the recorded pre-merge `integration` head. This affects only the local copy.
 - After pushing: `git revert -m 1 <merge commit>` on `integration`, a normal new commit. No history is rewritten.
 - The original branches are never touched, so either side can always be re-merged later.
