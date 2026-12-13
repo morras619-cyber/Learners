@@ -1,4 +1,4 @@
-import React, { useEffect, useEffectEvent, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -33,6 +33,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
     [retry, R] = useState(0);
   const [sessionId, setSessionId] = useState(null);
   const [starting, setStarting] = useState(false);
+  const startLock = useRef(false);
   const [startError, setStartError] = useState(false);
   // The loaded data and any error belong to one request; a new request shows "loading" without
   // resetting state inside the effect.
@@ -87,7 +88,8 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
   const start = async () => {
-    if (starting || !data?.activities?.practice) return;
+    if (startLock.current || !data?.activities?.practice) return;
+    startLock.current = true;
     setStarting(true);
     setStartError(false);
     try {
@@ -98,6 +100,7 @@ export default function LiveLearningCentre({ api, token, profile, buddy, onExpir
       if (e.message === "unauthorized") onExpired();
       else setStartError(true);
     } finally {
+      startLock.current = false;
       setStarting(false);
     }
   };
