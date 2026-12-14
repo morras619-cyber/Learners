@@ -17,6 +17,16 @@ const BANNERS = {
   "the-old-bicycle-v02.webp": require("./assets/story-illustrations/the-old-bicycle-v02.webp"),
   "the-solo-v02.webp": require("./assets/story-illustrations/the-solo-v02.webp"),
   "two-seeds-v02.webp": require("./assets/story-illustrations/two-seeds-v02.webp"),
+  "g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp": require("./assets/story-illustrations/g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp"),
+  "g4-afrhl-die-verjaarsdagkoek-v01.webp": require("./assets/story-illustrations/g4-afrhl-die-verjaarsdagkoek-v01.webp"),
+  "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp": require("./assets/story-illustrations/g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp"),
+  "g4-afrfal-mia-en-die-muis-v01.webp": require("./assets/story-illustrations/g4-afrfal-mia-en-die-muis-v01.webp"),
+  "g4-afrfal-die-rooi-bal-v01.webp": require("./assets/story-illustrations/g4-afrfal-die-rooi-bal-v01.webp"),
+  "g4-afrfal-oupa-se-vlieer-v01.webp": require("./assets/story-illustrations/g4-afrfal-oupa-se-vlieer-v01.webp"),
+  "g4-enghl-sipho-and-the-big-match-v01.webp": require("./assets/story-illustrations/g4-enghl-sipho-and-the-big-match-v01.webp"),
+  "g4-enghl-the-clever-hen-v01.webp": require("./assets/story-illustrations/g4-enghl-the-clever-hen-v01.webp"),
+  "g4-engfal-thabo-and-the-lost-goat-v01.webp": require("./assets/story-illustrations/g4-engfal-thabo-and-the-lost-goat-v01.webp"),
+  "g4-engfal-the-new-ball-v01.webp": require("./assets/story-illustrations/g4-engfal-the-new-ball-v01.webp"),
 };
 
 export function StoryHeader({ width, compact, label }) {
