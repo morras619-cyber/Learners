@@ -266,7 +266,7 @@
     "reendag": {
       "af": {
         "title": "Ná die reën",
-        "text": "Dit reën die hele nag. Die volgende oggend is die paadjie nat en vol modder. Johan trek sy stewels aan. Die rivier is vol en loop vinnig. Die boer is bly, want nou sal sy gras groei."
+        "text": "Dit reën die hele nag. Die volgende oggend is die paadjie nat en vol modder. Thabo trek sy stewels aan. Die rivier is vol en loop vinnig. Die boer is bly, want nou sal sy gras groei."
       }
     },
     "somerwinter": {
@@ -7687,7 +7687,7 @@
       "af": {
         "prompt": "Hoekom is die paadjie nat?",
         "options": {
-          "a": "Johan het dit natgespuit",
+          "a": "Thabo het dit natgespuit",
           "b": "Die rivier is vol",
           "c": "Dit het die hele nag gereën"
         },
@@ -7706,14 +7706,14 @@
       "objective": "AFRHL-G2-T2-04-08",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat trek Johan aan?",
+        "prompt": "Wat trek Thabo aan?",
         "options": {
           "a": "stewel",
           "b": "pet",
           "c": "serp"
         },
         "hint": "Lees die derde sin.",
-        "why": "Johan trek sy stewels aan."
+        "why": "Thabo trek sy stewels aan."
       },
       "answer": "a",
       "passage": "reendag",
@@ -7736,7 +7736,7 @@
         "options": {
           "a": "Die rivier loop vinnig",
           "b": "Sy gras sal groei",
-          "c": "Johan dra stewels"
+          "c": "Thabo dra stewels"
         },
         "hint": "Lees die laaste sin.",
         "why": "Die boer is bly, want nou sal sy gras groei."
@@ -7777,10 +7777,10 @@
         "targets": {
           "1": "Die gras groei.",
           "2": "Die paadjie is nat.",
-          "3": "Johan dra stewels."
+          "3": "Thabo dra stewels."
         },
         "hint": "Wat gebeur daarna?",
-        "why": "Reën maak die paadjie nat. Die modder laat Johan stewels dra. Water laat die gras groei."
+        "why": "Reën maak die paadjie nat. Die modder laat Thabo stewels dra. Water laat die gras groei."
       },
       "answer": {
         "a": "2",

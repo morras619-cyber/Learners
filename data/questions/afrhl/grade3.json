@@ -7,8 +7,8 @@
   "passages": {
     "hondjie": {
       "af": {
-        "title": "Marli en die hondjie",
-        "text": "Marli stap saam met haar ouma mark toe. Langs die pad hoor sy 'n hondjie tjank. Hy sit onder 'n bos en bewe. Hy het 'n blou halsband met 'n foonnommer op. Ouma bel die nommer. 'n Seun met die naam Daniël kom aangehardloop. \"Spikkels!\" roep hy. Hy tel die hondjie op en druk hom styf vas. \"Baie dankie,\" sê Daniël. Marli glimlag. Sy en Ouma stap verder mark toe."
+        "title": "Naledi en die hondjie",
+        "text": "Naledi stap saam met haar ouma mark toe. Langs die pad hoor sy 'n hondjie tjank. Hy sit onder 'n bos en bewe. Hy het 'n blou halsband met 'n foonnommer op. Ouma bel die nommer. 'n Seun met die naam Daniël kom aangehardloop. \"Spikkels!\" roep hy. Hy tel die hondjie op en druk hom styf vas. \"Baie dankie,\" sê Daniël. Naledi glimlag. Sy en Ouma stap verder mark toe."
       }
     },
     "boontjie": {
@@ -134,7 +134,7 @@
     "toneel": {
       "af": {
         "title": "Die verlore sleutel",
-        "text": "KARAKTERS: Ma, Stefan, Leah\n(Ma staan by die voordeur. Sy soek in haar handsak.)\nMA: Waar is my sleutel? Ons is laat!\nSTEFAN: Het Ma in die kombuis gekyk?\nMA: Ja, en in die motor.\nLEAH: (lag) Ma, kyk na Ma se hand!\nMA: (skaam) O, hier is dit!"
+        "text": "KARAKTERS: Ma, Tumelo, Leah\n(Ma staan by die voordeur. Sy soek in haar handsak.)\nMA: Waar is my sleutel? Ons is laat!\nTUMELO: Het Ma in die kombuis gekyk?\nMA: Ja, en in die motor.\nLEAH: (lag) Ma, kyk na Ma se hand!\nMA: (skaam) O, hier is dit!"
       }
     },
     "pikkewyn": {
@@ -1889,12 +1889,12 @@
       "af": {
         "prompt": "Wie is die hoofkarakter?",
         "options": {
-          "a": "Marli",
+          "a": "Naledi",
           "b": "Die verkoper",
           "c": "Die onderwyser"
         },
         "hint": "Oor wie gaan die storie van die begin tot die einde?",
-        "why": "Die storie gaan oor Marli. Sy hoor die hondjie en help hom."
+        "why": "Die storie gaan oor Naledi. Sy hoor die hondjie en help hom."
       },
       "answer": "a",
       "passage": "hondjie"
@@ -1911,7 +1911,7 @@
           "c": "'n Hond wat kos steel"
         },
         "hint": "Wat is die belangrikste ding wat gebeur?",
-        "why": "Marli en Ouma help 'n verlore hondjie om by Daniël uit te kom."
+        "why": "Naledi en Ouma help 'n verlore hondjie om by Daniël uit te kom."
       },
       "answer": "a",
       "passage": "hondjie"
@@ -1925,7 +1925,7 @@
         "options": {
           "a": "Daniël",
           "b": "Ouma",
-          "c": "Marli"
+          "c": "Naledi"
         },
         "hint": "Wie roep die hondjie se naam?",
         "why": "Daniël roep \"Spikkels!\" en tel sy hondjie op."
@@ -1986,13 +1986,13 @@
       "af": {
         "prompt": "Sit die gebeure in volgorde.",
         "options": {
-          "a": "Marli hoor 'n hondjie.",
+          "a": "Naledi hoor 'n hondjie.",
           "b": "Ouma bel die nommer.",
           "c": "Daniël kom aangehardloop.",
-          "d": "Marli en Ouma stap verder."
+          "d": "Naledi en Ouma stap verder."
         },
         "hint": "Wat gebeur eerste in die storie?",
-        "why": "Eers hoor Marli die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder."
+        "why": "Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "hondjie"
@@ -7913,12 +7913,12 @@
       "af": {
         "prompt": "Wie is die karakters?",
         "options": {
-          "a": "Ma, Stefan en Leah",
+          "a": "Ma, Tumelo en Leah",
           "b": "Pa en Ouma",
           "c": "Juffrou en die klas"
         },
         "hint": "Lees die eerste reël.",
-        "why": "Die karakters is Ma, Stefan en Leah."
+        "why": "Die karakters is Ma, Tumelo en Leah."
       },
       "answer": "a",
       "passage": "toneel"
@@ -7982,7 +7982,7 @@
         "prompt": "Wie sien die sleutel eerste?",
         "options": {
           "a": "Leah",
-          "b": "Stefan",
+          "b": "Tumelo",
           "c": "Ma"
         },
         "hint": "Wie lag en wys?",
@@ -7996,7 +7996,7 @@
       "objective": "AFRHL-G3-T3-03-09",
       "format": "true_false",
       "af": {
-        "prompt": "Stefan sê: Ons is laat!",
+        "prompt": "Tumelo sê: Ons is laat!",
         "hint": "Kyk na die naam voor die woorde.",
         "why": "Ma sê: Ons is laat!"
       },

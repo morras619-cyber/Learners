@@ -354,8 +354,8 @@
     },
     "kite": {
       "en": {
-        "title": "Emily's kite",
-        "text": "Emily made a kite with paper and sticks. She tied on a long string. Then she ran across the field. The wind lifted the kite up high. Emily laughed and waved at the sky."
+        "title": "Lindiwe's kite",
+        "text": "Lindiwe made a kite with paper and sticks. She tied on a long string. Then she ran across the field. The wind lifted the kite up high. Lindiwe laughed and waved at the sky."
       }
     },
     "tidy-up": {
@@ -1667,11 +1667,11 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "She ran across the field.",
-          "b": "Emily made a kite.",
+          "b": "Lindiwe made a kite.",
           "c": "She tied on a string.",
           "d": "The kite went up high."
         },
-        "hint": "What did Emily do first? Read the story again.",
+        "hint": "What did Lindiwe do first? Read the story again.",
         "why": "She made the kite, tied the string, ran, and the wind lifted it."
       },
       "answer": ["b", "c", "a", "d"]
@@ -1800,8 +1800,8 @@
         "prompt": "Why did the kite go up?",
         "options": {
           "a": "Because the wind lifted it.",
-          "b": "Because Emily tied on a long string.",
-          "c": "Because Emily laughed and waved."
+          "b": "Because Lindiwe tied on a long string.",
+          "c": "Because Lindiwe laughed and waved."
         },
         "hint": "What made the kite move up into the sky?",
         "why": "The wind lifted the kite up high."

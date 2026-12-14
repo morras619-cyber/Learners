@@ -211,7 +211,7 @@
     "t2-dialoog": {
       "af": {
         "title": "In die biblioteek",
-        "text": "BEN: Juffrou, mag ek hierdie boek oor dinosourusse uitneem?\nJUFFROU NEL: Natuurlik, Ben. Maar jy moet dit oor twee weke terugbring.\nBEN: Ek het verlede keer my boek laat teruggebring. Ek is jammer, Juffrou.\nJUFFROU NEL: Dankie dat jy eerlik is. Skryf die datum in jou dagboek, dan onthou jy.\nBEN: Dis 'n goeie plan! Ek sal dit dadelik doen.\nJUFFROU NEL: Geniet die boek. Ek dink jy gaan van die T. rex hou."
+        "text": "THABO: Juffrou, mag ek hierdie boek oor dinosourusse uitneem?\nJUFFROU NEL: Natuurlik, Thabo. Maar jy moet dit oor twee weke terugbring.\nTHABO: Ek het verlede keer my boek laat teruggebring. Ek is jammer, Juffrou.\nJUFFROU NEL: Dankie dat jy eerlik is. Skryf die datum in jou dagboek, dan onthou jy.\nTHABO: Dis 'n goeie plan! Ek sal dit dadelik doen.\nJUFFROU NEL: Geniet die boek. Ek dink jy gaan van die T. rex hou."
       }
     },
     "t2-instruksies": {
@@ -253,7 +253,7 @@
     "t4-toneel": {
       "af": {
         "title": "By die bushalte",
-        "text": "Karakters: ANIKA (10 jaar), MNR. BOTHA (die busbestuurder)\n\n(Dit is vroeg in die oggend. Anika staan alleen by die bushalte. Sy kyk rond.)\n\nANIKA: (bekommerd) O nee, waar is my buskaartjie?\nMNR. BOTHA: (maak die deur oop) Goeiemôre! Klim maar in.\nANIKA: (sag) Meneer, ek kan nie my kaartjie kry nie.\nMNR. BOTHA: (glimlag) Is dit dalk die een wat by jou skoen uitsteek?\nANIKA: (kyk af en lag) Ag, ek het dit daar gebêre sodat ek dit nie verloor nie!\n\n(Sy klim in en die bus ry weg.)"
+        "text": "Karakters: NALEDI (10 jaar), MNR. BOTHA (die busbestuurder)\n\n(Dit is vroeg in die oggend. Naledi staan alleen by die bushalte. Sy kyk rond.)\n\nNALEDI: (bekommerd) O nee, waar is my buskaartjie?\nMNR. BOTHA: (maak die deur oop) Goeiemôre! Klim maar in.\nNALEDI: (sag) Meneer, ek kan nie my kaartjie kry nie.\nMNR. BOTHA: (glimlag) Is dit dalk die een wat by jou skoen uitsteek?\nNALEDI: (kyk af en lag) Ag, ek het dit daar gebêre sodat ek dit nie verloor nie!\n\n(Sy klim in en die bus ry weg.)"
       }
     },
     "t4-koerant": {
@@ -2376,15 +2376,15 @@
       "format": "choose_one",
       "passage": "t2-dialoog",
       "af": {
-        "prompt": "Waaroor gaan die boek wat Ben wil uitneem?",
+        "prompt": "Waaroor gaan die boek wat Thabo wil uitneem?",
         "options": {
           "a": "dinosourusse",
           "b": "dagboeke",
           "c": "biblioteke",
           "d": "voëls"
         },
-        "hint": "Lees Ben se eerste beurt.",
-        "why": "Ben vra of hy die boek oor dinosourusse mag uitneem."
+        "hint": "Lees Thabo se eerste beurt.",
+        "why": "Thabo vra of hy die boek oor dinosourusse mag uitneem."
       },
       "answer": "a",
       "mixUps": {
@@ -2399,14 +2399,14 @@
       "format": "best_explanation",
       "passage": "t2-dialoog",
       "af": {
-        "prompt": "Watter waarde wys Ben in hierdie dialoog?",
+        "prompt": "Watter waarde wys Thabo in hierdie dialoog?",
         "options": {
           "a": "eerlikheid, want hy sê self dat hy die vorige boek laat teruggebring het",
           "b": "gierigheid, want hy wil al die boeke hê",
           "c": "onbeskoftheid, want hy praat nie met die juffrou nie"
         },
-        "hint": "Wat erken Ben?",
-        "why": "Ben erken self dat hy laat was. Juffrou Nel bedank hom omdat hy eerlik is."
+        "hint": "Wat erken Thabo?",
+        "why": "Thabo erken self dat hy laat was. Juffrou Nel bedank hom omdat hy eerlik is."
       },
       "answer": "a",
       "mixUps": {
@@ -2422,7 +2422,7 @@
       "af": {
         "prompt": "In 'n dialoog staan die naam van die spreker voor elke beurt.",
         "hint": "Kyk hoe elke reël begin.",
-        "why": "Waar: die naam (BEN, JUFFROU NEL) wys wie praat."
+        "why": "Waar: die naam (THABO, JUFFROU NEL) wys wie praat."
       },
       "answer": "true"
     },
@@ -5061,7 +5061,7 @@
       "format": "choose_one",
       "passage": "t4-toneel",
       "af": {
-        "prompt": "Hoe voel Anika aan die einde?",
+        "prompt": "Hoe voel Naledi aan die einde?",
         "options": {
           "a": "verlig en vrolik",
           "b": "bang",

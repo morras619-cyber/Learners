@@ -241,7 +241,7 @@
     "t4-story": {
       "en": {
         "title": "The New Girl",
-        "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nEmily saw her. Emily's friends were playing skipping, and they were laughing loudly. Emily wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nEmily walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class."
+        "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class."
       }
     },
     "t4-play": {
@@ -301,7 +301,7 @@
     "t2-change": {
       "en": {
         "title": "The Extra Change (a dialogue)",
-        "text": "Daniel: Mrs Dube, I think you gave me too much change.\n\nMrs Dube: Let me see. You bought bread and milk for R32, and you gave me R50.\n\nDaniel: Yes, but you gave me R28 back.\n\nMrs Dube: Oh my! It should be R18. Thank you for telling me, Daniel.\n\nDaniel: My granny says money that is not yours is never yours to keep.\n\nMrs Dube: She sounds like a wise woman. Here, take this apple for the road.\n\nDaniel: Thank you! I will share it with my sister."
+        "text": "Musa: Mrs Dube, I think you gave me too much change.\n\nMrs Dube: Let me see. You bought bread and milk for R32, and you gave me R50.\n\nMusa: Yes, but you gave me R28 back.\n\nMrs Dube: Oh my! It should be R18. Thank you for telling me, Musa.\n\nMusa: My granny says money that is not yours is never yours to keep.\n\nMrs Dube: She sounds like a wise woman. Here, take this apple for the road.\n\nMusa: Thank you! I will share it with my sister."
       }
     },
     "t2-road": {
@@ -343,7 +343,7 @@
     "t4-shop": {
       "en": {
         "title": "Lunch for Two (a short play)",
-        "text": "CHARACTERS: Thabo, Kayla, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and KAYLA count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nKAYLA: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nKAYLA: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
+        "text": "CHARACTERS: Thabo, Aaliyah, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and AALIYAH count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nAALIYAH: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nAALIYAH: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
       }
     },
     "t4-bottles": {
@@ -2358,15 +2358,15 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Why did Daniel speak to Mrs Dube?",
+        "prompt": "Why did Musa speak to Mrs Dube?",
         "options": {
           "a": "He wanted a free apple.",
           "b": "He did not have enough money.",
           "c": "She had given him too much change.",
           "d": "The bread was not fresh."
         },
-        "hint": "Read Daniel's first line.",
-        "why": "Daniel says, 'I think you gave me too much change.' The apple came later, as a thank-you."
+        "hint": "Read Musa's first line.",
+        "why": "Musa says, 'I think you gave me too much change.' The apple came later, as a thank-you."
       },
       "answer": "c",
       "mixUps": {
@@ -2381,15 +2381,15 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Which value does Daniel show in this dialogue?",
+        "prompt": "Which value does Musa show in this dialogue?",
         "options": {
           "a": "patience",
           "b": "tidiness",
           "c": "speed",
           "d": "honesty"
         },
-        "hint": "What did Daniel do when he could have kept the money?",
-        "why": "Daniel gave back money that was not his. That shows honesty."
+        "hint": "What did Musa do when he could have kept the money?",
+        "why": "Musa gave back money that was not his. That shows honesty."
       },
       "answer": "d",
       "mixUps": {
@@ -2406,13 +2406,13 @@
       "en": {
         "prompt": "Retell the dialogue. Put the events in order.",
         "options": {
-          "a": "Daniel noticed he had R28 change.",
-          "b": "Mrs Dube gave Daniel an apple.",
-          "c": "Daniel paid R50 for bread and milk.",
-          "d": "Daniel told Mrs Dube about the extra change."
+          "a": "Musa noticed he had R28 change.",
+          "b": "Mrs Dube gave Musa an apple.",
+          "c": "Musa paid R50 for bread and milk.",
+          "d": "Musa told Mrs Dube about the extra change."
         },
-        "hint": "Think about what must happen first before Daniel can notice anything.",
-        "why": "Daniel paid, then noticed the change was too much, then told Mrs Dube, and then she thanked him with an apple."
+        "hint": "Think about what must happen first before Musa can notice anything.",
+        "why": "Musa paid, then noticed the change was too much, then told Mrs Dube, and then she thanked him with an apple."
       },
       "answer": ["c", "a", "d", "b"]
     },
@@ -2422,7 +2422,7 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Why did Mrs Dube give Daniel an apple?",
+        "prompt": "Why did Mrs Dube give Musa an apple?",
         "options": {
           "a": "to thank him for being honest",
           "b": "because he paid for the apple",
@@ -2430,7 +2430,7 @@
           "d": "because his sister asked for one"
         },
         "hint": "Read what Mrs Dube says just before she gives the apple.",
-        "why": "Mrs Dube thanks Daniel for telling her about the change and says his granny is wise. The apple is her thank-you. His sister is only mentioned at the end."
+        "why": "Mrs Dube thanks Musa for telling her about the change and says his granny is wise. The apple is her thank-you. His sister is only mentioned at the end."
       },
       "answer": "a",
       "mixUps": {
@@ -4690,15 +4690,15 @@
       "format": "choose_one",
       "passage": "t4-story",
       "en": {
-        "prompt": "Why did Emily go to talk to Amahle?",
+        "prompt": "Why did Naledi go to talk to Amahle?",
         "options": {
           "a": "She remembered how lonely her own first day was",
           "b": "Her teacher told her to",
           "c": "She wanted Amahle's lunch",
           "d": "Amahle called her"
         },
-        "hint": "What did Emily remember?",
-        "why": "Emily remembered her own first day when nobody spoke to her, so she understood how Amahle felt."
+        "hint": "What did Naledi remember?",
+        "why": "Naledi remembered her own first day when nobody spoke to her, so she understood how Amahle felt."
       },
       "answer": "a",
       "mixUps": {
@@ -4740,8 +4740,8 @@
           "b": "Skipping is the best game",
           "c": "Never move to a new town"
         },
-        "hint": "What good thing did Emily do?",
-        "why": "Emily was kind to a lonely new learner, and it made a new friend: be kind to people who are new."
+        "hint": "What good thing did Naledi do?",
+        "why": "Naledi was kind to a lonely new learner, and it made a new friend: be kind to people who are new."
       },
       "answer": "a",
       "mixUps": {
@@ -4844,8 +4844,8 @@
       "passage": "t4-story",
       "en": {
         "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week.",
-        "hint": "What happened after Emily spoke to Amahle?",
-        "why": "False. On Monday Amahle sat alone, but Emily asked her to skip, and by Friday she could skip faster than anyone."
+        "hint": "What happened after Naledi spoke to Amahle?",
+        "why": "False. On Monday Amahle sat alone, but Naledi asked her to skip, and by Friday she could skip faster than anyone."
       },
       "answer": "false",
       "mixUps": {
@@ -4961,15 +4961,15 @@
       "format": "choose_one",
       "passage": "t4-shop",
       "en": {
-        "prompt": "How does Kayla feel when Mr Nkosi talks about the vetkoek?",
+        "prompt": "How does Aaliyah feel when Mr Nkosi talks about the vetkoek?",
         "options": {
           "a": "worried",
           "b": "pleased and excited",
           "c": "angry",
           "d": "sleepy"
         },
-        "hint": "Look at the stage direction next to Kayla's name.",
-        "why": "Kayla claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
+        "hint": "Look at the stage direction next to Aaliyah's name.",
+        "why": "Aaliyah claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
       },
       "answer": "b",
       "mixUps": {

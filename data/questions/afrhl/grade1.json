@@ -62,7 +62,7 @@
     "reen": {
       "af": {
         "title": "Reën",
-        "text": "Dit reën. Johan neem sy sambreel. Hy stap skool toe. Sy voete word nat. By die skool trek hy droë sokkies aan."
+        "text": "Dit reën. Thabo neem sy sambreel. Hy stap skool toe. Sy voete word nat. By die skool trek hy droë sokkies aan."
       }
     },
     "bus": {
@@ -151,8 +151,8 @@
     },
     "sam-trein": {
       "af": {
-        "title": "Sam wag",
-        "text": "Sam wag vir die trein. Die trein is laat. Sam kyk elke keer op sy horlosie. Toe die trein kom, glimlag Sam."
+        "title": "Riyaad wag",
+        "text": "Riyaad wag vir die trein. Die trein is laat. Riyaad kyk elke keer op sy horlosie. Toe die trein kom, glimlag Riyaad."
       }
     },
     "lwazi-boek": {
@@ -8479,14 +8479,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Wat dink Sam terwyl hy wag?",
+        "prompt": "Wat dink Riyaad terwyl hy wag?",
         "options": {
           "a": "Ek is honger.",
           "b": "Wanneer kom die trein?",
           "c": "Ek wil swem."
         },
-        "hint": "Hoekom kyk Sam op sy horlosie?",
-        "why": "Sam kyk elke keer op sy horlosie: hy wonder wanneer die trein kom."
+        "hint": "Hoekom kyk Riyaad op sy horlosie?",
+        "why": "Riyaad kyk elke keer op sy horlosie: hy wonder wanneer die trein kom."
       },
       "answer": "b",
       "mixUps": {
@@ -8500,14 +8500,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Hoekom glimlag Sam?",
+        "prompt": "Hoekom glimlag Riyaad?",
         "options": {
           "a": "Die trein is laat",
           "b": "Sy horlosie is stukkend",
           "c": "Die trein het gekom"
         },
         "hint": "Lees die laaste sin.",
-        "why": "Sam glimlag toe die trein kom."
+        "why": "Riyaad glimlag toe die trein kom."
       },
       "answer": "c",
       "mixUps": {
@@ -8521,14 +8521,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Hoe voel Sam aan die einde?",
+        "prompt": "Hoe voel Riyaad aan die einde?",
         "options": {
           "a": "bly",
           "b": "kwaad",
           "c": "bang"
         },
-        "hint": "Wat doen Sam toe die trein kom?",
-        "why": "Sam glimlag: hy is bly."
+        "hint": "Wat doen Riyaad toe die trein kom?",
+        "why": "Riyaad glimlag: hy is bly."
       },
       "answer": "a",
       "pictures": {
@@ -8547,9 +8547,9 @@
       "format": "true_false",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Sam wag lank vir die trein.",
+        "prompt": "Riyaad wag lank vir die trein.",
         "hint": "Is die trein betyds of laat?",
-        "why": "Die trein is laat, so Sam wag lank."
+        "why": "Die trein is laat, so Riyaad wag lank."
       },
       "answer": "true",
       "mixUps": {
@@ -8562,14 +8562,14 @@
       "format": "choose_all",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Wat wys Sam wag lank?",
+        "prompt": "Wat wys Riyaad wag lank?",
         "options": {
-          "a": "Sam kyk op sy horlosie.",
-          "b": "Sam glimlag.",
+          "a": "Riyaad kyk op sy horlosie.",
+          "b": "Riyaad glimlag.",
           "c": "Die trein is laat."
         },
         "hint": "Soek die leidrade in die storie.",
-        "why": "Die trein is laat en Sam kyk elke keer op sy horlosie."
+        "why": "Die trein is laat en Riyaad kyk elke keer op sy horlosie."
       },
       "answer": ["a", "c"]
     },
@@ -9894,14 +9894,14 @@
       "objective": "AFRHL-G1-T3-04-13",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom trek Johan droë sokkies aan?",
+        "prompt": "Hoekom trek Thabo droë sokkies aan?",
         "options": {
           "a": "Sy voete is nat",
           "b": "Hy is moeg",
           "c": "Hy is laat"
         },
         "hint": "Wat het met sy voete gebeur?",
-        "why": "Johan se voete het nat geword in die reën."
+        "why": "Thabo se voete het nat geword in die reën."
       },
       "answer": "a",
       "passage": "reen"
@@ -9927,14 +9927,14 @@
       "objective": "AFRHL-G1-T3-04-13",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat neem Johan saam?",
+        "prompt": "Wat neem Thabo saam?",
         "options": {
           "a": "sambreel",
           "b": "bal",
           "c": "hoed"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Johan neem sy sambreel."
+        "why": "Thabo neem sy sambreel."
       },
       "answer": "a",
       "pictures": {
@@ -10037,7 +10037,7 @@
       "objective": "AFRHL-G1-T3-04-14",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom is Johan se voete nat?",
+        "prompt": "Hoekom is Thabo se voete nat?",
         "options": {
           "a": "Dit reën",
           "b": "Hy swem",
@@ -10067,7 +10067,7 @@
       "af": {
         "prompt": "Sit die storie in volgorde.",
         "options": {
-          "a": "Johan neem sy sambreel.",
+          "a": "Thabo neem sy sambreel.",
           "b": "Sy voete word nat.",
           "c": "Hy trek droë sokkies aan."
         },

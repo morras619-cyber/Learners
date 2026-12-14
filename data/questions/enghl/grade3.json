@@ -20,7 +20,7 @@
     "new-girl": {
       "en": {
         "title": "The new girl",
-        "text": "A new girl came to our class. She stood by the door and looked at the floor. \"Hello, I'm Lerato,\" she said softly.\n\nAt break, Daniel saw her sitting alone. \"Do you want to play ball with us?\" he asked.\n\nLerato smiled. \"Yes, please!\" she said. Soon everyone was laughing and playing. Lerato wasn't sad any more."
+        "text": "A new girl came to our class. She stood by the door and looked at the floor. \"Hello, I'm Lerato,\" she said softly.\n\nAt break, Thabo saw her sitting alone. \"Do you want to play ball with us?\" he asked.\n\nLerato smiled. \"Yes, please!\" she said. Soon everyone was laughing and playing. Lerato wasn't sad any more."
       }
     },
     "wind": {
@@ -32,7 +32,7 @@
     "help": {
       "en": {
         "title": "Who will help?",
-        "text": "Kayla had a big bucket of water to carry home. \"Who will help me?\" she asked.\n\n\"Not me,\" said Brother. \"I am busy.\"\n\n\"Not me,\" said Sister. \"I am tired.\"\n\nSo Kayla carried it alone, step by step. That night, she made sweet tea with the water. \"Who wants tea?\" she asked.\n\n\"Me!\" said everyone.\n\nKayla laughed. \"Next time, help me carry the water!\""
+        "text": "Aaliyah had a big bucket of water to carry home. \"Who will help me?\" she asked.\n\n\"Not me,\" said Brother. \"I am busy.\"\n\n\"Not me,\" said Sister. \"I am tired.\"\n\nSo Aaliyah carried it alone, step by step. That night, she made sweet tea with the water. \"Who wants tea?\" she asked.\n\n\"Me!\" said everyone.\n\nAaliyah laughed. \"Next time, help me carry the water!\""
       }
     },
     "bridge": {
@@ -260,7 +260,7 @@
     "bread-shop": {
       "en": {
         "title": "At the shop",
-        "text": "Shopkeeper: Good morning! Can I help you?\nEmily: Yes, please. I need a loaf of bread.\nShopkeeper: Here you are. That is R15.\nEmily: Thank you!"
+        "text": "Shopkeeper: Good morning! Can I help you?\nNomsa: Yes, please. I need a loaf of bread.\nShopkeeper: Here you are. That is R15.\nNomsa: Thank you!"
       }
     },
     "river": {
@@ -1666,14 +1666,14 @@
       "objective": "ENGHL-G3-T1-03-04",
       "format": "choose_one",
       "en": {
-        "prompt": "Which words did Daniel say?",
+        "prompt": "Which words did Thabo say?",
         "options": {
           "a": "Do you want to play ball with us?",
           "b": "Yes, please!",
           "c": "Hello, I'm Lerato"
         },
-        "hint": "Look for the inverted commas near Daniel's name.",
-        "why": "Daniel asked, \"Do you want to play ball with us?\""
+        "hint": "Look for the inverted commas near Thabo's name.",
+        "why": "Thabo asked, \"Do you want to play ball with us?\""
       },
       "answer": "a",
       "passage": "new-girl"
@@ -1959,9 +1959,9 @@
       "en": {
         "prompt": "What might happen the next day?",
         "options": {
-          "a": "Lerato plays with Daniel again.",
+          "a": "Lerato plays with Thabo again.",
           "b": "Lerato sits alone.",
-          "c": "Daniel is new."
+          "c": "Thabo is new."
         },
         "hint": "Think about how the story ends.",
         "why": "Lerato is happy with her new friends, so she will play again."
@@ -2013,9 +2013,9 @@
       "format": "true_false",
       "passage": "new-girl",
       "en": {
-        "prompt": "Daniel was kind to Lerato.",
-        "hint": "What did Daniel do when he saw Lerato alone?",
-        "why": "True. Daniel saw her alone and asked her to play."
+        "prompt": "Thabo was kind to Lerato.",
+        "hint": "What did Thabo do when he saw Lerato alone?",
+        "why": "True. Thabo saw her alone and asked her to play."
       },
       "answer": "true",
       "mixUps": {
@@ -2110,7 +2110,7 @@
         "prompt": "Who is the story mostly about?",
         "options": {
           "a": "Lerato",
-          "b": "Daniel",
+          "b": "Thabo",
           "c": "the teacher"
         },
         "hint": "Who is in the story from start to end?",
@@ -2127,7 +2127,7 @@
         "prompt": "What is the main idea?",
         "options": {
           "a": "Lerato makes new friends.",
-          "b": "Daniel loses his ball.",
+          "b": "Thabo loses his ball.",
           "c": "Lerato goes home early."
         },
         "hint": "What is the whole story about?",
@@ -2144,12 +2144,12 @@
       "en": {
         "prompt": "The main character in this story is ___.",
         "options": {
-          "a": "Kayla",
+          "a": "Aaliyah",
           "b": "Brother",
           "c": "Sister"
         },
         "hint": "Who is in the story from start to end?",
-        "why": "Kayla is in the whole story. Brother and Sister are only in part of it."
+        "why": "Aaliyah is in the whole story. Brother and Sister are only in part of it."
       },
       "answer": "a",
       "mixUps": {
@@ -2265,7 +2265,7 @@
         "options": {
           "a": "Sister",
           "b": "Brother",
-          "c": "Kayla"
+          "c": "Aaliyah"
         },
         "hint": "Look for the words in inverted commas.",
         "why": "\"Not me,\" said Sister. \"I am tired.\""
@@ -2280,8 +2280,8 @@
       "en": {
         "prompt": "What is the story mostly about?",
         "options": {
-          "a": "Nobody helps Kayla, but all want tea.",
-          "b": "Kayla drinks all the tea.",
+          "a": "Nobody helps Aaliyah, but all want tea.",
+          "b": "Aaliyah drinks all the tea.",
           "c": "Brother carries the water."
         },
         "hint": "What happens at the start and the end?",
@@ -2295,7 +2295,7 @@
       "objective": "ENGHL-G3-T1-03-09",
       "format": "choose_one",
       "en": {
-        "prompt": "What does Kayla make?",
+        "prompt": "What does Aaliyah make?",
         "options": {
           "a": "sweet tea",
           "b": "soup",
@@ -2431,7 +2431,7 @@
           "b": "threw it away",
           "c": "drank it"
         },
-        "hint": "Read the sentence again. What did Kayla do with the bucket?",
+        "hint": "Read the sentence again. What did Aaliyah do with the bucket?",
         "why": "She carried the bucket: she took it home with her."
       },
       "answer": "a",
@@ -2443,7 +2443,7 @@
       "format": "choose_one",
       "passage": "help",
       "en": {
-        "prompt": "Why did Kayla carry it alone?",
+        "prompt": "Why did Aaliyah carry it alone?",
         "options": {
           "a": "Nobody would help her.",
           "b": "The bucket was very small.",
@@ -2464,7 +2464,7 @@
       "format": "word_bank",
       "passage": "help",
       "en": {
-        "prompt": "Kayla carried the water step by ___.",
+        "prompt": "Aaliyah carried the water step by ___.",
         "options": {
           "a": "step",
           "b": "stop",
@@ -2577,7 +2577,7 @@
       "objective": "ENGHL-G3-T1-03-11",
       "format": "choose_one",
       "en": {
-        "prompt": "Which question does Kayla ask twice?",
+        "prompt": "Which question does Aaliyah ask twice?",
         "options": {
           "a": "Who will...?",
           "b": "Where is...?",
@@ -2706,13 +2706,13 @@
       "objective": "ENGHL-G3-T1-03-12",
       "format": "choose_one",
       "en": {
-        "prompt": "What lesson does Kayla teach?",
+        "prompt": "What lesson does Aaliyah teach?",
         "options": {
           "a": "Help others, then share.",
           "b": "Drink lots of tea.",
           "c": "Never carry water."
         },
-        "hint": "Read what Kayla says at the end.",
+        "hint": "Read what Aaliyah says at the end.",
         "why": "Next time, help me carry the water!"
       },
       "answer": "a",
@@ -2723,14 +2723,14 @@
       "objective": "ENGHL-G3-T1-03-12",
       "format": "choose_one",
       "en": {
-        "prompt": "At the end, how is Kayla?",
+        "prompt": "At the end, how is Aaliyah?",
         "options": {
           "a": "She finds it funny.",
           "b": "She is very angry.",
           "c": "She is scared."
         },
         "hint": "Read the last line.",
-        "why": "Kayla laughed."
+        "why": "Aaliyah laughed."
       },
       "answer": "a",
       "passage": "help"
@@ -10267,14 +10267,14 @@
       "format": "choose_one",
       "passage": "bread-shop",
       "en": {
-        "prompt": "What does Emily need?",
+        "prompt": "What does Nomsa need?",
         "options": {
           "a": "some milk",
           "b": "a loaf of bread",
           "c": "R15"
         },
-        "hint": "Read what Emily says first.",
-        "why": "Emily: I need a loaf of bread."
+        "hint": "Read what Nomsa says first.",
+        "why": "Nomsa: I need a loaf of bread."
       },
       "answer": "b",
       "mixUps": {
@@ -10290,7 +10290,7 @@
       "en": {
         "prompt": "Who says Here you are?",
         "options": {
-          "a": "Emily",
+          "a": "Nomsa",
           "b": "the shopkeeper"
         },
         "hint": "Look at the name before the words.",

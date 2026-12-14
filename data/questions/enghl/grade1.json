@@ -116,7 +116,7 @@
     "flat-tyre": {
       "en": {
         "title": "The flat tyre",
-        "text": "Dad and Emily drive to the shop. Bang! The car has a flat tyre. Emily helps Dad change it. Then they drive on."
+        "text": "Dad and Zinhle drive to the shop. Bang! The car has a flat tyre. Zinhle helps Dad change it. Then they drive on."
       }
     },
     "paint": {
@@ -8111,7 +8111,7 @@
         "prompt": "What is the problem?",
         "options": {
           "a": "The car has a flat tyre.",
-          "b": "Emily is hungry.",
+          "b": "Zinhle is hungry.",
           "c": "They cannot find the shop at all."
         },
         "hint": "What goes bang in the story?",
@@ -8154,10 +8154,10 @@
         "options": {
           "a": "Mom",
           "b": "a man at the shop",
-          "c": "Emily"
+          "c": "Zinhle"
         },
         "hint": "Read the fourth sentence.",
-        "why": "Emily helps Dad change it."
+        "why": "Zinhle helps Dad change it."
       },
       "answer": "c",
       "mixUps": {
@@ -8193,7 +8193,7 @@
           "c": "to the beach"
         },
         "hint": "Read the first sentence.",
-        "why": "Dad and Emily drive to the shop."
+        "why": "Dad and Zinhle drive to the shop."
       },
       "answer": "a",
       "mixUps": {
