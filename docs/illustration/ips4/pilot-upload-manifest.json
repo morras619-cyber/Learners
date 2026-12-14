@@ -1,8 +1,8 @@
 {
   "milestone": "IPS4.2",
-  "status": "nine-offline-registered-one-held-for-correct-revision",
+  "status": "ten-offline-registered-runtime-disabled",
   "date": "2026-12-14",
-  "purpose": "Offline pilot delivery registry only. No child-facing display authorization. Original approvals retained in IPS3 and originalApprovedDelivery. Current delivery bytes are re-encoded user reuploads, not byte-identical to original files.",
+  "purpose": "Offline pilot delivery registry only. No child-facing display authorization. Original approvals retained in IPS3 and originalApprovedDelivery. Current delivery bytes are re-encoded user reuploads, not byte-identical to original files. The original ZIP is retained for provenance and contains the superseded Two Seeds image; use the registered individual files, not the ZIP, for the final collection.",
   "expectedCount": 10,
   "totalExpectedBytes": 1480324,
   "binaryVerifiedCount": 10,
@@ -352,20 +352,20 @@
       "filename": "two-seeds-v02.webp",
       "width": 1440,
       "height": 720,
-      "bytes": 151356,
-      "sha256": "6df048d3359211492bef28a2a33737a358e6c01cc11bbb6fc42c2586b37a67ee",
+      "bytes": 143022,
+      "sha256": "8cd2c178c7e2f9d51581b2005b88ac59aa2d7360e506ea1b191619d34e91ec0b",
       "displayClass": "supported-reading-only",
-      "visualApproved": false,
+      "visualApproved": true,
       "binaryVerified": true,
       "runtimeApproved": false,
       "originalApprovedDelivery": {
         "bytes": 148668,
         "sha256": "bca2f0ff19f4c1fa659371f83d1b096a45d64e2b76da28a0201c7eb4e804c557"
       },
-      "gitBlobSha": "ea64c5305a6017c90c2ad883a80c2f1bececd23d",
-      "assetPath": "design/reading-graphics/story-pilot/quarantine/two-seeds-v02.webp",
-      "registered": false,
-      "derivativeVisualStatus": "held-wrong-revision",
+      "gitBlobSha": "da733b017f97c77f203a231bfdaf06d2162bfc4e",
+      "assetPath": "design/reading-graphics/story-pilot/registered/two-seeds-v02.webp",
+      "registered": true,
+      "derivativeVisualStatus": "corrected founder-supplied one-seed scene; re-encoded derivative verified",
       "originalVisualApprovalPreserved": true,
       "questionSetSha256": "3945c10bb11e898ff474605216642319e4f05309421fad7a596e8b10a2dfd382",
       "questionIds": [
@@ -374,12 +374,19 @@
         "ENGHL-G5-T1-02-03-Q3",
         "ENGHL-G5-T1-02-03-Q8"
       ],
-      "holdReason": "Uploaded image visibly shows two seeds per cup; approved v2 record requires one visible bean seed per cup. Preserve separately, do not treat as approved artwork."
+      "supersededDelivery": {
+        "assetPath": "design/reading-graphics/story-pilot/quarantine/two-seeds-v02.webp",
+        "bytes": 151356,
+        "sha256": "6df048d3359211492bef28a2a33737a358e6c01cc11bbb6fc42c2586b37a67ee",
+        "gitBlobSha": "ea64c5305a6017c90c2ad883a80c2f1bececd23d",
+        "reason": "Uploaded image visibly shows two seeds per cup; approved v2 record requires one visible bean seed per cup. Preserve separately, do not treat as approved artwork."
+      },
+      "replacementUploadCommit": "785f8f67ed96aba4f889cba615dda590e7787e65"
     }
   ],
-  "totalDeliveredBytes": 1351262,
-  "registeredCount": 9,
-  "heldCount": 1,
+  "totalDeliveredBytes": 1342928,
+  "registeredCount": 10,
+  "heldCount": 0,
   "linkedQuestionCount": 57,
   "archive": {
     "path": "docs/illustration/ips4/learners-pilot-final-approved-v2.zip",
