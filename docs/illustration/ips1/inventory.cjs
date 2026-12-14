@@ -82,6 +82,20 @@ for (const [file,bank] of banks) {
     }
   }
 }
+// IPS1.8: genre and banner eligibility are separate; eligibility is not art approval.
+const allowedGenres = new Set(["confirmed-story","confirmed-narrative-extract","confirmed-other"]);
+for (const row of rows) {
+  if (!extraMap.has(row.id) || !allowedGenres.has(row.status)) throw Error("Unresolved IPS1.8 genre "+row.id);
+  const explicit = row.review?.bannerScope;
+  if (row.status==="confirmed-story") row.bannerScope="candidate-standalone-story";
+  else if(row.status==="confirmed-other") row.bannerScope="deferred-other-format";
+  else {
+    if (!["candidate-prose-extract","deferred-diary-extract"].includes(explicit) || !row.review?.preliminarySceneCaution) throw Error("Unresolved extract scope "+row.id);
+    row.bannerScope=explicit;
+  }
+  if (explicit && explicit!==row.bannerScope) throw Error("Inconsistent banner scope "+row.id);
+}
+const bannerCandidates=rows.filter(r=>["candidate-standalone-story","candidate-prose-extract"].includes(r.bannerScope));
 const exact = new Map(), bodies=new Map(), titles=new Map(), variants=new Map();
 for(const row of rows){
   for(const [map,k] of [[exact,row.exactContentSha256],[bodies,row.textSha256],[titles,row.title.trim().toLowerCase()],[variants,JSON.stringify([row.file,row.key])]]){
@@ -104,6 +118,10 @@ if(extraMap.size!==extra.length) throw Error("Duplicate review decision");
 if(manualSharing.some(g=>g.members.some(id=>!rowIds.has(id)))) throw Error("Orphan sharing candidate");
 if(pilotQueue.some(g=>!rows.some(r=>r.id===g.id&&r.status==="confirmed-story"))) throw Error("Invalid pilot story");
 summary.manuallyReviewedRows=extra.length;
+summary.bannerScopeByStatus=count(rows,r=>r.bannerScope);
+summary.bannerCandidateRows=bannerCandidates.length;
+summary.bannerCandidateExactGroups=new Set(bannerCandidates.map(r=>r.exactContentSha256)).size;
+summary.bannerDeferredRows=rows.length-bannerCandidates.length;
 summary.manualReviewByGrade=count(rows.filter(r=>extraMap.has(r.id)),r=>r.grade);
 summary.manualSharingCandidates=manualSharing.length;
 summary.pilotQueueSize=pilotQueue.length;
@@ -111,14 +129,15 @@ const result={summary,rows,groups,duplicateGroups,titleCollisions,sameBodyDiffer
 const write=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2)+"\n");
 write("master-catalogue.json",result);
 write("summary.json",summary);
-write("story-production-queue.json",rows.filter(r=>["confirmed-story","story-candidate","conflicting-signals","confirmed-narrative-extract"].includes(r.status)));
+write("story-production-queue.json",bannerCandidates);
+write("banner-deferred-catalogue.json",rows.filter(r=>!bannerCandidates.includes(r)));
 write("confirmed-story-catalogue.json",rows.filter(r=>r.status==="confirmed-story"));
 write("pilot-queue.json",pilotQueue.map(p=>({...p,record:rows.find(r=>r.id===p.id)})));
 write("review-queue.json",rows.filter(r=>!["confirmed-story","confirmed-other","confirmed-narrative-extract"].includes(r.status)).map(r=>({id:r.id,title:r.title,text:r.text,status:r.status,signals:r.signals,hash:r.textSha256,questions:r.questions.map(q=>({id:q.id,prompt:q.payload?.prompt,format:q.format}))})));
 const csvEscape=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-const cols=["file","key","language","grade","terms","title","status","signals","textSha256","exactContentSha256","questionCount"];
+const cols=["file","key","language","grade","terms","title","status","bannerScope","signals","textSha256","exactContentSha256","questionCount"];
 fs.writeFileSync(path.join(out,"catalogue.csv"),cols.join(",")+"\n"+rows.map(r=>cols.map(k=>csvEscape(Array.isArray(r[k])?r[k].join(";"):r[k])).join(",")).join("\n")+"\n");
 const {sourceHashes,...short}=summary;
 console.log("IPS_SUMMARY="+JSON.stringify(short));
-for(const r of rows)console.log("IPS_ROW="+JSON.stringify({id:r.id,title:r.title,status:r.status,hash:r.textSha256,exact:r.exactContentSha256,text:r.text,questions:r.questions.map(q=>q.payload?.prompt)}));
+for(const r of rows)console.log("IPS_ROW="+JSON.stringify({id:r.id,title:r.title,status:r.status,bannerScope:r.bannerScope,hash:r.textSha256,exact:r.exactContentSha256,text:r.text,questions:r.questions.map(q=>q.payload?.prompt)}));
 if(missing.length||rows.some(r=>!r.questionCount))throw Error("Unresolved passage linkage");
