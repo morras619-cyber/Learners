@@ -314,15 +314,7 @@ function Question({
     />
   );
 }
-export default function LivePractice({
-  api,
-  token,
-  sessionId,
-  lang,
-  buddy,
-  onClose,
-  onExpired,
-}) {
+export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");

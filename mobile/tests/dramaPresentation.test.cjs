@@ -34,13 +34,19 @@ test("reviewed drama snapshots match source passages and allowed questions exact
       assert.equal(joinPassage(layout), entry.text);
       assert.equal(readingLayout(q).drama, undefined);
       assert.equal(readingLayout(q, { allowDrama: false }).drama, undefined);
-      const changed = asQuestion({ ...entry, text: entry.text + "!" }, question.prompt, question.format);
+      const changed = asQuestion(
+        { ...entry, text: entry.text + "!" },
+        question.prompt,
+        question.format,
+      );
       assert.equal(readingLayout(changed, { allowDrama: true }).drama, undefined);
       total++;
     }
     for (const q of bank.questions.filter((q) => q.passage === entry.key)) {
       if (entry.questions.some((approved) => approved.id === q.id)) continue;
-      const layout = readingLayout(asQuestion(entry, q[entry.language].prompt, q.format), { allowDrama: true });
+      const layout = readingLayout(asQuestion(entry, q[entry.language].prompt, q.format), {
+        allowDrama: true,
+      });
       assert.ok(!layout?.drama, q.id);
     }
   }
@@ -54,7 +60,12 @@ test("all dialogue pieces preserve the source exactly, including punctuation and
     assert.ok(rows.some((r) => r.kind === "cast"));
     assert.ok(rows.some((r) => r.kind === "speech"));
     for (const row of rows) {
-      assert.equal(dramaSegments(row.rest).map((p) => p.text).join(""), row.rest);
+      assert.equal(
+        dramaSegments(row.rest)
+          .map((p) => p.text)
+          .join(""),
+        row.rest,
+      );
     }
   }
 });
@@ -64,12 +75,18 @@ test("unreviewed titles, prompts and other reading formats retain the existing l
   const q = asQuestion(entry, "Unknown question", "choose_one");
   assert.equal(readingLayout(q, { allowDrama: true }).drama, undefined);
   assert.equal(readingLayout(asQuestion(entry, "Unknown", "spell"), { allowDrama: true }), null);
-  const other = asQuestion({ title: "A poem", text: "One line.\nAnother line." }, "Read", "choose_one");
+  const other = asQuestion(
+    { title: "A poem", text: "One line.\nAnother line." },
+    "Read",
+    "choose_one",
+  );
   assert.equal(readingLayout(other, { allowDrama: true }).drama, undefined);
 });
 
 test("all nine drama assets match approved SHA-256 and exact byte counts", () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, "design/reading-drama/manifest.json"), "utf8"));
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(root, "design/reading-drama/manifest.json"), "utf8"),
+  );
   const dir = path.join(root, manifest.runtimeDirectory);
   assert.deepEqual(fs.readdirSync(dir).sort(), manifest.assets.map((a) => a.file).sort());
   for (const item of manifest.assets) {

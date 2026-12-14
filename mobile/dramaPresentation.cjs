@@ -10,9 +10,7 @@ function dramaForQuestion(question, allowDrama) {
     (entry) =>
       entry.title === tap.passage.title &&
       entry.text === tap.passage.text &&
-      entry.questions.some(
-        (q) => q.prompt === question.prompt && q.format === tap.format,
-      ),
+      entry.questions.some((q) => q.prompt === question.prompt && q.format === tap.format),
   );
 }
 
@@ -34,10 +32,13 @@ function dramaRows(text) {
 }
 
 function dramaSegments(text) {
-  return text.split(/(\([^()\n]*\))/u).filter(Boolean).map((value) => ({
-    text: value,
-    direction: /^\([^()\n]*\)$/.test(value),
-  }));
+  return text
+    .split(/(\([^()\n]*\))/u)
+    .filter(Boolean)
+    .map((value) => ({
+      text: value,
+      direction: /^\([^()\n]*\)$/.test(value),
+    }));
 }
 
 module.exports = { dramaForQuestion, dramaRows, dramaSegments };

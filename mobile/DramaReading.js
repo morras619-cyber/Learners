@@ -50,7 +50,10 @@ export function DramaHeader({ width, compact }) {
         {!compact && (
           <>
             <Art source={LEFT} style={[s.left, { height: sideHeight, width: sideHeight * 0.46 }]} />
-            <Art source={RIGHT} style={[s.right, { height: sideHeight, width: sideHeight * 0.45 }]} />
+            <Art
+              source={RIGHT}
+              style={[s.right, { height: sideHeight, width: sideHeight * 0.45 }]}
+            />
           </>
         )}
       </View>

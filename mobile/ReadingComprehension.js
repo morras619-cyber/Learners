@@ -161,25 +161,25 @@ export default function ReadingComprehension({
           <DramaHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} />
         ) : (
           <>
-        <View
-          style={[s.headerBand, { height: signHeight * 0.66 - signLift }]}
-          pointerEvents="none"
-        />
-        <View style={[s.sign, { width: signWidth, height: signHeight, marginTop: -signLift }]}>
-          <Image source={SIGN} style={s.signImage} resizeMode="contain" />
-          {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
-          <View style={s.signTextBox}>
-            <Text
-              accessibilityRole="header"
-              numberOfLines={2}
-              adjustsFontSizeToFit
-              minimumFontScale={0.5}
-              style={[s.signText, { fontSize: signFont(words.board, signWidth) }]}
-            >
-              {words.board}
-            </Text>
-          </View>
-        </View>
+            <View
+              style={[s.headerBand, { height: signHeight * 0.66 - signLift }]}
+              pointerEvents="none"
+            />
+            <View style={[s.sign, { width: signWidth, height: signHeight, marginTop: -signLift }]}>
+              <Image source={SIGN} style={s.signImage} resizeMode="contain" />
+              {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
+              <View style={s.signTextBox}>
+                <Text
+                  accessibilityRole="header"
+                  numberOfLines={2}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.5}
+                  style={[s.signText, { fontSize: signFont(words.board, signWidth) }]}
+                >
+                  {words.board}
+                </Text>
+              </View>
+            </View>
           </>
         )}
         <Text style={s.instruction}>{words.instruction}</Text>
