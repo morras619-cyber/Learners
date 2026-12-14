@@ -1,0 +1,5773 @@
+{
+  "version": "IPS2.2-v1",
+  "sourcePlanVersion": "IPS1.10-v1",
+  "scope": "Non-exclusive lexical discovery from reviewed setting and cast metadata; not exhaustive source facts, approved scenes, design assignments or required asset counts. Hints may include recalled, mentioned, assessed or unsuitable details; IPS2.3 must verify exact text and all questions. No match means manual discovery, not permission to invent.",
+  "environmentFamilies": [
+    {
+      "id": "E01",
+      "name": "Home interiors",
+      "candidateMentions": 78,
+      "componentExamples": [
+        "walls and floor materials",
+        "windows and doors",
+        "furniture modules"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Residential outdoors",
+      "candidateMentions": 79,
+      "componentExamples": [
+        "yard surfaces",
+        "fences and gates",
+        "residential facades",
+        "plants"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Classroom and school interiors",
+      "candidateMentions": 55,
+      "componentExamples": [
+        "desks and chairs",
+        "classroom shells",
+        "shelving"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Playground and sports",
+      "candidateMentions": 29,
+      "componentExamples": [
+        "playground surfaces",
+        "sports field components",
+        "generic bleachers"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Shops, markets and services",
+      "candidateMentions": 21,
+      "componentExamples": [
+        "shop shells",
+        "counter modules",
+        "shelves and stalls"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Road and transport",
+      "candidateMentions": 43,
+      "componentExamples": [
+        "road surfaces",
+        "transport interiors",
+        "waiting shelters"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Gardens and agriculture",
+      "candidateMentions": 34,
+      "componentExamples": [
+        "soil and garden modules",
+        "fences",
+        "farm structures"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "Natural veld and woodland",
+      "candidateMentions": 75,
+      "componentExamples": [
+        "native vegetation families",
+        "terrain materials",
+        "rock forms"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "Water and coast",
+      "candidateMentions": 32,
+      "componentExamples": [
+        "water surfaces",
+        "shoreline materials",
+        "riverbank modules"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "Public and performance venues",
+      "candidateMentions": 9,
+      "componentExamples": [
+        "venue seating",
+        "stage modules",
+        "exhibit shells"
+      ]
+    },
+    {
+      "id": "E11",
+      "name": "Workshops, storage and mystery",
+      "candidateMentions": 14,
+      "componentExamples": [
+        "storage modules",
+        "tool silhouettes",
+        "stone and timber textures"
+      ]
+    },
+    {
+      "id": "E12",
+      "name": "Mythical and historical",
+      "candidateMentions": 16,
+      "componentExamples": [
+        "stylised sky and terrain",
+        "period-neutral textures pending research"
+      ]
+    },
+    {
+      "id": "E13",
+      "name": "Weather and atmospheric overlays",
+      "candidateMentions": 23,
+      "componentExamples": [
+        "lighting rigs",
+        "cloud layers",
+        "atmospheric effects"
+      ]
+    }
+  ],
+  "animalFamilies": [
+    {
+      "id": "A01",
+      "name": "Companion animals",
+      "candidateMentions": 40
+    },
+    {
+      "id": "A02",
+      "name": "Birds",
+      "candidateMentions": 24
+    },
+    {
+      "id": "A03",
+      "name": "Wild mammals",
+      "candidateMentions": 23
+    },
+    {
+      "id": "A04",
+      "name": "Reptiles and aquatic life",
+      "candidateMentions": 15
+    },
+    {
+      "id": "A05",
+      "name": "Small invertebrates",
+      "candidateMentions": 3
+    }
+  ],
+  "entries": [
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t2-storie\",\"af\"]",
+      "priority": 1,
+      "title": "Die nuwe tekkies",
+      "textSha256": "952e2952b4c42502097b1dbc5c170f1a8dcdabeeb081895056046c1a5bf4d1c7",
+      "setting": "Home; neighbour's washing; shop",
+      "characters": [
+        "Ayanda",
+        "mother",
+        "tannie Grace",
+        "cashier"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]",
+      "priority": 2,
+      "title": "The party",
+      "textSha256": "884403c4679ccac569630d15bc3c91d8270d9849bef199d5f39c4b62a9974704",
+      "setting": "Birthday party",
+      "characters": [
+        "Ayesha",
+        "friends"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"bike\",\"en\"]",
+      "priority": 3,
+      "title": "The bike",
+      "textSha256": "c3b76ab2e0717af1fbf1fcba4a76681d73926107bbf662e19f3b5330750331be",
+      "setting": "Hill; location of treatment unspecified",
+      "characters": [
+        "Thabo",
+        "Mom"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"kobus\",\"af\"]",
+      "priority": 4,
+      "title": "Kobus se hond",
+      "textSha256": "543d32b50e48181bc36cbe3af3cd0ba07de18137a549f010c59e14d107f1ff5d",
+      "setting": null,
+      "characters": [
+        "Kobus",
+        "dog"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"surprise\",\"en\"]",
+      "priority": 5,
+      "title": "The surprise",
+      "textSha256": "0a38b91fadace157cb34a84f8e66c3edbb2bdba2bd5f17ebef0738784c9d8c68",
+      "setting": "Home; kitchen; school mentioned",
+      "characters": [
+        "Nandi",
+        "Mom",
+        "Dad",
+        "Gran",
+        "friends"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
+      "priority": 6,
+      "title": "Die koek vir Oupa",
+      "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+      "setting": "Kitchen; birthday",
+      "characters": [
+        "Ayesha",
+        "mother",
+        "Oupa Yusuf"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t1-story\",\"en\"]",
+      "priority": 7,
+      "title": "The Phone",
+      "textSha256": "510ebd427da43385e508795062adf45a761fc144963e019ac323f375381efe49",
+      "setting": "Bus stop on Main Road",
+      "characters": [
+        "Lwazi",
+        "Junior",
+        "girl",
+        "girl's mother"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-story\",\"en\"]",
+      "priority": 8,
+      "title": "The Old Bicycle",
+      "textSha256": "26a7970d71963fceb21464cd28edac2ed85442aed21cdbb1ff2931078cf0f6b2",
+      "setting": "Scrapyard mentioned; school; repair location unspecified",
+      "characters": [
+        "Musa",
+        "father",
+        "friends"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E03",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-story-solo\",\"en\"]",
+      "priority": 9,
+      "title": "The Solo",
+      "textSha256": "d6a878809c5e1cb6fb711d5b8a300a7dda076421d5e66632b74a6bcce0d6fcf1",
+      "setting": "School classroom; concert hall",
+      "characters": [
+        "Naledi",
+        "Mr Fortuin",
+        "Pieter",
+        "choir"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t1-story\",\"en\"]",
+      "priority": 10,
+      "title": "Two Seeds",
+      "textSha256": "a9ff7a33e1c7979e08ec54666ebe6dfb655a1a41c9d2df8ef0d581d5a13a44fa",
+      "setting": "Seed-growing activity; windowsill; cupboard",
+      "characters": [
+        "Mrs Khoza",
+        "Bongani",
+        "Lindo",
+        "learners"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"bal\",\"af\"]",
+      "priority": 11,
+      "title": "Die rooi bal",
+      "textSha256": "8cf28e10e5bdf6499d77ec11de48ed39632ead71347f769cc2c6d73a2371d54e",
+      "setting": "Tree; location otherwise unspecified",
+      "characters": [
+        "Sipho",
+        "Pa"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"ballon\",\"af\"]",
+      "priority": 12,
+      "title": "Zoë se ballon",
+      "textSha256": "dc980ad67b11d6b08b21dc887d4cc703c0b847dfedba1a4dcd30d02f7c66e623",
+      "setting": "Outdoors near a house",
+      "characters": [
+        "Zoë"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"brood\",\"af\"]",
+      "priority": 13,
+      "title": "Oupa en Lindiwe bak brood",
+      "textSha256": "1013fc8949cfd3c9d6ac1fbb8cdc2b20ed409f1313ec1c4a014d7cfbc880ecca",
+      "setting": "Oven; bread preparation",
+      "characters": [
+        "Oupa",
+        "Lindiwe"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"bus\",\"af\"]",
+      "priority": 14,
+      "title": "Die bus",
+      "textSha256": "948f3618b170cf7eab146bed6b56791540ad20b0e27e2686d50f427db2c5f200",
+      "setting": "Bus waiting area",
+      "characters": [
+        "Children"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"gouelokkies\",\"af\"]",
+      "priority": 15,
+      "title": "Gouelokkies",
+      "textSha256": "77cc03ad6e2491f2234059708f4d36da6b77807f6a3e80b796f5f92b9cfda2b1",
+      "setting": "Bears' house",
+      "characters": [
+        "Gouelokkies",
+        "bears"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"hoender\",\"af\"]",
+      "priority": 16,
+      "title": "Tom se hoender",
+      "textSha256": "3ae9ccbb349074338195f444b8e33ba48473af6a5bb4b37a4d3f75b2eac9336c",
+      "setting": "Kitchen",
+      "characters": [
+        "Tom",
+        "hen"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"huis\",\"af\"]",
+      "priority": 17,
+      "title": "Die nuwe huis",
+      "textSha256": "5e44ab17cae5e07a88c7e1709deaeaeeb75dc307c23467428efb9bf1da8d85f5",
+      "setting": "House construction",
+      "characters": [
+        "Pa",
+        "Ma",
+        "Sipho"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"jan-blom\",\"af\"]",
+      "priority": 18,
+      "title": "Jan se blom",
+      "textSha256": "5cba4f81ae6f7ce7fb85b5e06326639d56422728f69a61a4df4faa19d9830bbd",
+      "setting": "Flower; location unspecified",
+      "characters": [
+        "Jan"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"kamp\",\"af\"]",
+      "priority": 19,
+      "title": "Die klas gaan kamp",
+      "textSha256": "053bbf10e5df30f6f302cc5fad2cb1432430543e40abb2af0cb0cd87adb9dfca",
+      "setting": "Campsite beside river",
+      "characters": [
+        "Class"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"kat-boom\",\"af\"]",
+      "priority": 20,
+      "title": "Die kat in die boom",
+      "textSha256": "cca006b1ff65dc1d19aba81aaefb73cb9ce9abd8aafe1bf103866cdee7bc0f08",
+      "setting": "Tree",
+      "characters": [
+        "Cat",
+        "Pa"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"klasie\",\"af\"]",
+      "priority": 21,
+      "title": "Klasie se maniere",
+      "textSha256": "5eef63683d12de94b9d26c5f5fa7469513d16cbbf7f327ee700aa9dc95510aeb",
+      "setting": null,
+      "characters": [
+        "Klasie",
+        "Lien"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"kos\",\"af\"]",
+      "priority": 22,
+      "title": "Naledi se brood",
+      "textSha256": "f3d2470d84169275297caf68cb27ed17eee2a1dd26d527c4ee3248acf445db4f",
+      "setting": "Step",
+      "characters": [
+        "Naledi",
+        "dog",
+        "Musa"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"lwazi-boek\",\"af\"]",
+      "priority": 23,
+      "title": "Waar is Lwazi se boek?",
+      "textSha256": "9afb441ed926ab5b0486472707012876b2a0f44be83eb150c3e20b090c17126c",
+      "setting": "Table; location otherwise unspecified",
+      "characters": [
+        "Lwazi",
+        "Emma"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"muis\",\"af\"]",
+      "priority": 24,
+      "title": "Die muis en die kaas",
+      "textSha256": "ce72eb08f167abc9ebac92dae823ce4f41495c67f30910dcc9958cc29cf77fba",
+      "setting": "Table and chair",
+      "characters": [
+        "Mouse",
+        "cat"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [
+        "A01",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"nina-hond\",\"af\"]",
+      "priority": 25,
+      "title": "Nina se hondjie",
+      "textSha256": "f3c3cf466787abea3f80819418797a45a9d98021f6973f079aee6f8a20796a9a",
+      "setting": "Park",
+      "characters": [
+        "Nina",
+        "puppy"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"ouma-koek\",\"af\"]",
+      "priority": 26,
+      "title": "Die koek",
+      "textSha256": "a09bd927f4bb69f4d34650bff6b041d31ba42b427eac0e08d6756cc8f1f48d4d",
+      "setting": "Oven; baking",
+      "characters": [
+        "Ouma",
+        "Thandi"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"oupa-hoed\",\"af\"]",
+      "priority": 27,
+      "title": "Oupa se hoed",
+      "textSha256": "a07b63f001dae2c5bc683a5ff52306f5f99eaaa1229e17ffc4d711d84f829ab4",
+      "setting": "Dam",
+      "characters": [
+        "Oupa",
+        "Sipho"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"pannekoek\",\"af\"]",
+      "priority": 28,
+      "title": "Pannekoek",
+      "textSha256": "2506fe5f99512a62cb635ec126e82e268cad52c8b8c6d543aa47dfb16ef15888",
+      "setting": "Stove",
+      "characters": [
+        "Ma"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"partytjie\",\"af\"]",
+      "priority": 29,
+      "title": "Die partytjie",
+      "textSha256": "8ab86b8a2175c84b65e82e2c2e7c95c07e341768ceeda7fcad533fd5444e6794",
+      "setting": "Birthday party",
+      "characters": [
+        "Ayesha",
+        "friends"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"pieter-pet\",\"af\"]",
+      "priority": 30,
+      "title": "Waar is die pet?",
+      "textSha256": "774b461a1a3620a682cae5bbf480282e519ff703d34f7c8d6c2041d3bdd920e5",
+      "setting": "Bed and cupboard",
+      "characters": [
+        "Pieter",
+        "Anna"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"pikkewyn\",\"af\"]",
+      "priority": 31,
+      "title": "Kim en die pikkewyn",
+      "textSha256": "94503a20d1bdf330292e26e94d785b6c815fbe6eed31923a913e3d99d6bd42e4",
+      "setting": "Seaside",
+      "characters": [
+        "Kim",
+        "Oupa",
+        "penguin"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"plantjie\",\"af\"]",
+      "priority": 32,
+      "title": "Mia se plantjie",
+      "textSha256": "307c158c245762662b2d15f5f5407c8442f5e784b19e1b17e1800837efaaebd6",
+      "setting": "Plant in sunlight",
+      "characters": [
+        "Mia"
+      ],
+      "environmentFamilyHints": [
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"reen\",\"af\"]",
+      "priority": 33,
+      "title": "Reën",
+      "textSha256": "26e59528bbd5e855cafe40998beb290251f6beb9d5272fa5d9906c501ebff8c5",
+      "setting": "Route to school; school",
+      "characters": [
+        "Thabo"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"sam-trein\",\"af\"]",
+      "priority": 34,
+      "title": "Sam wag",
+      "textSha256": "043406b9335eb70f2f6a3b51054fa43f4ea06b2569a6ee4738cfe6a1d5609954",
+      "setting": "Train waiting area",
+      "characters": [
+        "Sam"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"skilpad\",\"af\"]",
+      "priority": 35,
+      "title": "Die skilpad",
+      "textSha256": "08d2313c86f5f3f8fdc386f23cdfbf6de855bee633cf2a09128b030c69f9139b",
+      "setting": "Road",
+      "characters": [
+        "Tortoise",
+        "driver"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"sokker\",\"af\"]",
+      "priority": 36,
+      "title": "Die wedstryd",
+      "textSha256": "1743e362f088b8aa909efebd986e91e843953dfd5175f00860e6c11c8486d9b2",
+      "setting": "Soccer match",
+      "characters": [
+        "Jabu",
+        "soccer team"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"spore\",\"af\"]",
+      "priority": 37,
+      "title": "Spore in die bos",
+      "textSha256": "fc71ec883041a06a5a523f4f71bd0a6d7b28497ab423e77cba5f03930c803f80",
+      "setting": "Woods",
+      "characters": [
+        "Children",
+        "antelope"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"swem\",\"af\"]",
+      "priority": 38,
+      "title": "Nomsa gaan swem",
+      "textSha256": "634a4c2d1701143f3b651d6531726b99bffcfe0cb331bb675abf72b660ef6d97",
+      "setting": "Water; swimming",
+      "characters": [
+        "Nomsa"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"vlieer\",\"af\"]",
+      "priority": 39,
+      "title": "Die vlieër",
+      "textSha256": "7f771a826349e05a6791f15c90e84f87cb25cfab4ef7c3358e5a45a19e55c54f",
+      "setting": null,
+      "characters": [
+        "Lebo"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade1.json\",\"winkel\",\"af\"]",
+      "priority": 40,
+      "title": "Na die winkel",
+      "textSha256": "c02a4c06e919689ed494ac1e8867eddfdb9cd5f98e0669c28beddcbe0bd20e0f",
+      "setting": "Shop; home",
+      "characters": [
+        "Ma",
+        "Lerato"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"ball\",\"en\"]",
+      "priority": 41,
+      "title": "The window",
+      "textSha256": "1b465c3c259c52e376ceb2a287a3251bc245c93e8f2f00bed564f3309637375c",
+      "setting": "Window; location otherwise unspecified",
+      "characters": [
+        "Ayanda",
+        "Mr Dube"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"beach\",\"en\"]",
+      "priority": 42,
+      "title": "At the beach",
+      "textSha256": "fc8053825dff509c399d1cce7edf5e584562a7686d20cce9639520d8d7eb511c",
+      "setting": "Beach",
+      "characters": [
+        "First-person narrator",
+        "companions"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"biscuits\",\"en\"]",
+      "priority": 43,
+      "title": "Baking day",
+      "textSha256": "fb9089510d7da5da88cde22daa11973dce5a3961ec4b38dc7c50920f170a4cf8",
+      "setting": "Kitchen",
+      "characters": [
+        "Aisha",
+        "mother",
+        "neighbours"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"bus\",\"en\"]",
+      "priority": 44,
+      "title": "The late bus",
+      "textSha256": "65977ac1318005dc90f6f978c690a02be1aa599841308119af6d786e7683d870",
+      "setting": "Bus waiting area",
+      "characters": [
+        "Lerato"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"cake\",\"en\"]",
+      "priority": 45,
+      "title": "Zola's birthday",
+      "textSha256": "450610b86b9b502a2dbec523cf0642005789d0c3c29a92885d53c24ee8a45b8d",
+      "setting": "Birthday celebration",
+      "characters": [
+        "Zola",
+        "friends"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"cat\",\"en\"]",
+      "priority": 46,
+      "title": "Kiki",
+      "textSha256": "b306b3a73722b86dde440b8d785a6c0bf31cf5eb3d17469c17525d565ea64a0d",
+      "setting": "Cat bowl",
+      "characters": [
+        "Kiki (cat)",
+        "Nala"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"dog\",\"en\"]",
+      "priority": 47,
+      "title": "Waiting",
+      "textSha256": "9a9be496d41661fcb95aa1fd980fb2c9dabcc10d2562b5abfb6459a133a1f2aa",
+      "setting": "Gate",
+      "characters": [
+        "Rex (dog)",
+        "Dad"
+      ],
+      "environmentFamilyHints": [
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"garden\",\"en\"]",
+      "priority": 48,
+      "title": "Gogo's garden",
+      "textSha256": "c8e0682135fc7c0a098e792798998d578ffd3bb8179b8da48184f5b72a2eb651",
+      "setting": "Garden",
+      "characters": [
+        "Gogo",
+        "Lwazi"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"goat\",\"en\"]",
+      "priority": 49,
+      "title": "The lost goat",
+      "textSha256": "d48c3ad33e3a1f896d13d9115aca4b9d2cb046872853a6e8d2d2c3557145bbed",
+      "setting": "Field; river; shed",
+      "characters": [
+        "Sizwe",
+        "goat"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E08",
+        "E09",
+        "E11"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"hello\",\"en\"]",
+      "priority": 50,
+      "title": "At the park",
+      "textSha256": "13126d028673b03dfa2aa16c44482f17cb1c33a98013ed49686583b31060c52f",
+      "setting": "Park",
+      "characters": [
+        "Lebo",
+        "Sam"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"jersey\",\"en\"]",
+      "priority": 51,
+      "title": "Too small",
+      "textSha256": "c006be67beb181ded0523ce29a8c4c8a630100cf33b544b8fb215cd04bffc9ba",
+      "setting": null,
+      "characters": [
+        "Tom"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"kite\",\"en\"]",
+      "priority": 52,
+      "title": "The kite",
+      "textSha256": "866c85d74da992812222f4954a6a2ad4de4e22d042a6b9c7b46a815d62e4027c",
+      "setting": "Tree; location otherwise unspecified",
+      "characters": [
+        "Ben"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"mango\",\"en\"]",
+      "priority": 53,
+      "title": "The mango tree",
+      "textSha256": "bd902cc2ab0af186aba334b567e1653a1caad9eeb746fdb5064c7a0a05e523b3",
+      "setting": "Under mango tree",
+      "characters": [
+        "Two boys",
+        "Gogo"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"mud\",\"en\"]",
+      "priority": 54,
+      "title": "Muddy feet",
+      "textSha256": "80b5ca361467016b8e253ba6c9a617fd274e2f23626aa0f28a7599baefccf892",
+      "setting": "Garden; indoors",
+      "characters": [
+        "Kabelo",
+        "Gran"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"paint\",\"en\"]",
+      "priority": 55,
+      "title": "Lost brush",
+      "textSha256": "27d0375cbde7f82e639afb6c37c91fdc041e2fd3dcdbb99bf3c3179a4ef42d65",
+      "setting": "Bed; bag",
+      "characters": [
+        "Thandi"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"party\",\"en\"]",
+      "priority": 56,
+      "title": "Sipho's birthday",
+      "textSha256": "a5901e90f05d1dfc49eafcb571405e1205299eb5575cdfe526fad187addc8a31",
+      "setting": "Birthday celebration",
+      "characters": [
+        "Sipho",
+        "friends"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"puppy\",\"en\"]",
+      "priority": 57,
+      "title": "A new puppy",
+      "textSha256": "657ff659797987bac64682a6d6cddacef32c8eb32b3c470e50d980d58da7252d",
+      "setting": null,
+      "characters": [
+        "Lindi",
+        "puppy (Toto)"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"queue\",\"en\"]",
+      "priority": 58,
+      "title": "The slide",
+      "textSha256": "1f42209c5964d5ef4715f6a14ffee3bdafb6bd6a91d1887faa07f861979d6bab",
+      "setting": "Slide",
+      "characters": [
+        "Children",
+        "Musa"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"rain\",\"en\"]",
+      "priority": 59,
+      "title": "Rain",
+      "textSha256": "067ece166aaf659e15b08fce3be2a66c736391dd5a0bb661ab5a6552c4c5ce18",
+      "setting": "Inside; roof",
+      "characters": [
+        "Mia"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"shop\",\"en\"]",
+      "priority": 60,
+      "title": "At the shop",
+      "textSha256": "73259eecfd074f8cf60b1266920261c21d10b19d83e222a50599ff8a12201783",
+      "setting": "Shop; route home",
+      "characters": [
+        "Thabo",
+        "Gran"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"sweets\",\"en\"]",
+      "priority": 61,
+      "title": "Sharing",
+      "textSha256": "75b2f9e62810eef6dc6538a05416bab3cc5b12db4c2a0425795ff27dc241e8da",
+      "setting": null,
+      "characters": [
+        "Nandi",
+        "Zodwa"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade1.json\",\"swings\",\"en\"]",
+      "priority": 62,
+      "title": "The swings",
+      "textSha256": "cd4481310e58d5d61e4936912d73d5595859b3aedbb819f5047b403229391c2d",
+      "setting": "Playground",
+      "characters": [
+        "Nomsa",
+        "Ben"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"beach\",\"en\"]",
+      "priority": 63,
+      "title": "At the beach",
+      "textSha256": "600f104b47218c0f236798477f6dbd421eee062e2ce8ffa2d00a4fefeccf8a13",
+      "setting": "Beach",
+      "characters": [
+        "Ayanda",
+        "Sam"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"flat-tyre\",\"en\"]",
+      "priority": 64,
+      "title": "The flat tyre",
+      "textSha256": "70868a981f8f54789667db842b02b772b8d79f805bf7123440456c10a5c3dfd4",
+      "setting": "Route to shop",
+      "characters": [
+        "Dad",
+        "Zinhle"
+      ],
+      "environmentFamilyHints": [
+        "E05",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"garden\",\"en\"]",
+      "priority": 65,
+      "title": "The garden",
+      "textSha256": "f6c46b254ce54f9e7535f728669acec625a23b544ff4468318331940511eb0f9",
+      "setting": "Garden",
+      "characters": [
+        "Lindiwe",
+        "Gogo"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"goat\",\"en\"]",
+      "priority": 66,
+      "title": "Gogo's goat",
+      "textSha256": "904715ae52a859446fe19a022ed45e81c9d2ffc297f7b0fb798a8bf35c3f224f",
+      "setting": null,
+      "characters": [
+        "Gogo",
+        "Nono (goat)"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"hen\",\"en\"]",
+      "priority": 67,
+      "title": "The hen",
+      "textSha256": "f534d0d9ea67df57d34c9360861e034602c1476632d968cb8a74919af283f2b2",
+      "setting": null,
+      "characters": [
+        "Hen",
+        "chick"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"kite\",\"en\"]",
+      "priority": 68,
+      "title": "The kite",
+      "textSha256": "91ae9affcda94b0b5b242eb2a905cd148282e1cbe0b937aecbd8e4355b9a5222",
+      "setting": "Hill",
+      "characters": [
+        "Neo"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"lunch\",\"en\"]",
+      "priority": 69,
+      "title": "Naledi's lunch",
+      "textSha256": "ee0d22dfd3bb3483478e9b21c3044debcde7047c62d6c052e847da976131023b",
+      "setting": "Step",
+      "characters": [
+        "Naledi",
+        "dog",
+        "Musa"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"paint\",\"en\"]",
+      "priority": 70,
+      "title": "The paint",
+      "textSha256": "932741ca3181a55d1676134bf04ae6cf2cd13ca0cd35aa09d8765adc8ae7a467",
+      "setting": "Table; floor",
+      "characters": [
+        "Amy",
+        "cat",
+        "Mom"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"red-ball\",\"en\"]",
+      "priority": 71,
+      "title": "The red ball",
+      "textSha256": "18214ac33726ff947dba35ed409e9152703455bfbdbdc00c1436fcbb923cac5e",
+      "setting": "Tree; location otherwise unspecified",
+      "characters": [
+        "Sipho",
+        "Dad"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"sock\",\"en\"]",
+      "priority": 72,
+      "title": "Where is the sock?",
+      "textSha256": "eae87d92ebc3be9eac3b415c75a9f4f07c223f6cd954b9ab6edfbaf224e1ddcb",
+      "setting": "Bed",
+      "characters": [
+        "Kabelo",
+        "cat"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"washing\",\"en\"]",
+      "priority": 73,
+      "title": "Wet washing",
+      "textSha256": "aa3045bcdb4e6dcfeeaa29ca1753d13b3ac9bf24296f4fad1c735280d20d63d1",
+      "setting": "Outdoors near washing",
+      "characters": [
+        "Mama",
+        "Tumi"
+      ],
+      "environmentFamilyHints": [
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade1.json\",\"wet-day\",\"en\"]",
+      "priority": 74,
+      "title": "The wet day",
+      "textSha256": "eeaa4686eef732dd320a904e1b35b8dfa3efd11ea039445b7f367af9355b8e06",
+      "setting": "Outdoors in rain",
+      "characters": [
+        "Zola",
+        "Ben"
+      ],
+      "environmentFamilyHints": [
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t3-idee\",\"af\"]",
+      "priority": 75,
+      "title": "Naledi se idee",
+      "textSha256": "3120e01fdf771d2e83c7cb4d7df023bafec540cfecb01de376913de4d0557058",
+      "setting": "Near a bin; location unspecified",
+      "characters": [
+        "Naledi",
+        "brother"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t3-spinnekop\",\"af\"]",
+      "priority": 76,
+      "title": "Kagiso is bang",
+      "textSha256": "fd029202523bf56becaf62e9a8862aa001b7bedb66fd7a76a089587ebe9711ed",
+      "setting": "Bathroom and garden",
+      "characters": [
+        "Kagiso",
+        "father",
+        "spider"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A05"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t4-energie\",\"af\"]",
+      "priority": 77,
+      "title": "Ons spaar energie",
+      "textSha256": "73ada973364916a95fb566dbd72167f501834c855e349e45b698740d54faeb68",
+      "setting": "School; poster by door",
+      "characters": [
+        "Grade 2 children"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t4-potlood\",\"af\"]",
+      "priority": 78,
+      "title": "Die verlore potlood",
+      "textSha256": "143d866311dbd5d646997ac2a3b2f5f1360b351e85f72ee5ceebb59bb799a3da",
+      "setting": "Classroom",
+      "characters": [
+        "Thabo",
+        "Anke"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t4-pouse\",\"af\"]",
+      "priority": 79,
+      "title": "Met pouse",
+      "textSha256": "649e3da5fddfb3262819f210f531a9f29b4a27b9a4a00fbd8f23d4fd487113c1",
+      "setting": "School break",
+      "characters": [
+        "Riaan",
+        "Zanele",
+        "Fatima",
+        "teacher"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade2.json\",\"g2t4-verlede\",\"af\"]",
+      "priority": 80,
+      "title": "Oupa se storie",
+      "textSha256": "fa18c846c788d71a050502754f12c294f19dc8dcbc61095e9a363018dbad0201",
+      "setting": "Storytelling setting unspecified; past market",
+      "characters": [
+        "Grandfather",
+        "Neo",
+        "historical traders"
+      ],
+      "environmentFamilyHints": [
+        "E05",
+        "E12"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"balspel\",\"af\"]",
+      "priority": 81,
+      "title": "Wie speel met die bal?",
+      "textSha256": "371b733bce054e5630444ad795405a66240c36506467e9509b4c4890a60be51d",
+      "setting": "School playground",
+      "characters": [
+        "Dawid",
+        "Lwazi",
+        "teacher",
+        "other children"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"ben\",\"af\"]",
+      "priority": 82,
+      "title": "Ben is altyd siek",
+      "textSha256": "066483a24ddbe410c821baac943c8d48dba603e323cc1dce3b153f35864d20d4",
+      "setting": "Home and doctor consultation",
+      "characters": [
+        "Ben",
+        "doctor"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"boelie\",\"af\"]",
+      "priority": 83,
+      "title": "Pieter en Lindi",
+      "textSha256": "bc338007babef0e691f116e7089d88e5360dc15499b026665c49dc2c0ff7964b",
+      "setting": "School",
+      "characters": [
+        "Jan",
+        "Pieter",
+        "Lindi",
+        "teacher"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"bril\",\"af\"]",
+      "priority": 84,
+      "title": "Ali se bril",
+      "textSha256": "87764e6bed3a041bd9d319480b0b5b8869d67481408462e53a36d5132f7348de",
+      "setting": "School playground",
+      "characters": [
+        "Ali",
+        "Zinhle",
+        "two children",
+        "teacher"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"buurman\",\"af\"]",
+      "priority": 85,
+      "title": "Oom Piet se hek",
+      "textSha256": "2795b5518d288f036fc676b7f3d412d15da2584c7bd9b0e8450b961150d8009b",
+      "setting": "Neighbour's gate",
+      "characters": [
+        "Oom Piet",
+        "Thandi",
+        "father"
+      ],
+      "environmentFamilyHints": [
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"driemaats\",\"af\"]",
+      "priority": 86,
+      "title": "Drie maats",
+      "textSha256": "0efa85eb9f8a9c4f209f8b056773c156012d13322b45e2b0a3a9a3e25317c4ba",
+      "setting": "Location unspecified",
+      "characters": [
+        "Mpho",
+        "Kim",
+        "Ben"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"droogte\",\"af\"]",
+      "priority": 87,
+      "title": "Die leë dam",
+      "textSha256": "10fb2466e219fd746bfc82b4a2e4ddd62c9d8849af8c3227ba4add3ab28745b4",
+      "setting": "Farm dam",
+      "characters": [
+        "Farm residents",
+        "cows"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"fiets\",\"af\"]",
+      "priority": 88,
+      "title": "Zola se nuwe fiets",
+      "textSha256": "887fdfe9d93b8d603d5d4e81075e89d6ed5ea9c89b624fcd8610e97e64973de9",
+      "setting": "Street",
+      "characters": [
+        "Zola",
+        "father"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E06",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"gordel\",\"af\"]",
+      "priority": 89,
+      "title": "Sizwe se gordel",
+      "textSha256": "4e249c4274dd7593b5678c78d2fb691bb0f80129e0fc1bde9852c50f67757e44",
+      "setting": "Car journey to town",
+      "characters": [
+        "Sizwe",
+        "grandmother",
+        "dog"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"hennetjie\",\"af\"]",
+      "priority": 90,
+      "title": "Die klein rooi hennetjie",
+      "textSha256": "2d81db0e978cf95f3003cef7cad322da090a9810bff770992b1bf99416469e41",
+      "setting": "Planting and baking; location unspecified",
+      "characters": [
+        "Little red hen",
+        "cat",
+        "dog",
+        "duck"
+      ],
+      "environmentFamilyHints": [
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"kiki\",\"af\"]",
+      "priority": 91,
+      "title": "Kiki in die boom",
+      "textSha256": "3cf2ddbfcbb464a034e2ee0a2fe6d67f003310f1996080a69c560c05cb9256c5",
+      "setting": "Tree",
+      "characters": [
+        "Kiki (cat)",
+        "Sipho",
+        "father"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"kleinnagapie\",\"af\"]",
+      "priority": 92,
+      "title": "Klein Nagapie",
+      "textSha256": "51deecc4ffc4c83406dac08b102983f94e2449d2895233a71dca14307ebc5d57",
+      "setting": "Daytime sleeping place; location unspecified",
+      "characters": [
+        "Little bushbaby",
+        "mother bushbaby"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"kryt\",\"af\"]",
+      "priority": 93,
+      "title": "Lisa en Tumi",
+      "textSha256": "afd2ff6c6920391de53f8758bd785ba8563dc1f88eec22b8badae75aeb3b3761",
+      "setting": "Drawing; location unspecified",
+      "characters": [
+        "Lisa",
+        "Tumi"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"mol\",\"af\"]",
+      "priority": 94,
+      "title": "Mol",
+      "textSha256": "b688ebc13ef6e78a28691b266fcbbd3a56e513c3ba9156a4dd3eddcaf398be09",
+      "setting": "Underground and surface",
+      "characters": [
+        "Mol"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"nuwemaat\",\"af\"]",
+      "priority": 95,
+      "title": "Die nuwe meisie",
+      "textSha256": "d88e0bb422e089dc5530b3a3cf8921a531d548ede566f597322c6c93e5641d3d",
+      "setting": "School",
+      "characters": [
+        "Nomsa",
+        "Kim"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"ontbyt\",\"af\"]",
+      "priority": 96,
+      "title": "Kabelo eet ontbyt",
+      "textSha256": "61f5ecb05d9341d1d877cad3c1d8fa1e3ab46a90aa7937a8dfab16f546f41fa6",
+      "setting": "Home and classroom",
+      "characters": [
+        "Kabelo"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"oupabrief\",\"af\"]",
+      "priority": 97,
+      "title": "'n Brief vir Oupa",
+      "textSha256": "419fdb190c706dbf62095c76375c79af2884b8a03deb76ef0d44fbd0334bb734",
+      "setting": "Home and distant farm",
+      "characters": [
+        "Thabiso",
+        "grandfather",
+        "mother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"pad\",\"af\"]",
+      "priority": 98,
+      "title": "Lebo stap skool toe",
+      "textSha256": "507a2aea15bb84b52c2d5b14e4f952a61a5a4894adb062fcbc649484b3d73bcb",
+      "setting": "Road on way to school",
+      "characters": [
+        "Lebo",
+        "motorist"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"reendag\",\"af\"]",
+      "priority": 99,
+      "title": "Ná die reën",
+      "textSha256": "e5e55c0cfae062c5fa8e8f745402aedd2f3f148694fd56bc24249e731e797f9a",
+      "setting": "Muddy path and river after rain",
+      "characters": [
+        "Thabo",
+        "farmer"
+      ],
+      "environmentFamilyHints": [
+        "E09",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"roomys\",\"af\"]",
+      "priority": 100,
+      "title": "Mia se roomys",
+      "textSha256": "a9933b6941d51c056d5e5a302c22c35832bd65846ac915f57887d0ae18202ef5",
+      "setting": "Bench in the sun",
+      "characters": [
+        "Mia",
+        "ants"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A05"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"sam\",\"af\"]",
+      "priority": 101,
+      "title": "Lisa en Sam",
+      "textSha256": "89cc1dbceaed61a258a098a7291d82937235352bc68dbe751924a082de85d95e",
+      "setting": "School and conversation; location otherwise unspecified",
+      "characters": [
+        "Lisa",
+        "Sam"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"sara\",\"af\"]",
+      "priority": 102,
+      "title": "Sara se hond",
+      "textSha256": "213b2630e7059d35c38cb40f0d15006ebe9cf74260bd0c5102fde4a6c5e7006f",
+      "setting": "Home; under the bed",
+      "characters": [
+        "Sara",
+        "dog"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"seetoe\",\"af\"]",
+      "priority": 103,
+      "title": "Ons gaan see toe",
+      "textSha256": "8a2779ee0c0ab37642feaf709ea69ab3abb87dc439df4a3da7c1845030f09ad6",
+      "setting": "Car trip and beach",
+      "characters": [
+        "Narrator",
+        "father",
+        "mother"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"skilpadjie\",\"af\"]",
+      "priority": 104,
+      "title": "Klein Seeskilpad",
+      "textSha256": "111dc3d256c2603b464c39206512d0776d78c3f3175dcbf70c41b13d1eba5fcd",
+      "setting": "Beach and sea",
+      "characters": [
+        "Little sea turtle",
+        "crab",
+        "dolphin"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"strand\",\"af\"]",
+      "priority": 105,
+      "title": "Nomvula by die see",
+      "textSha256": "60a17fe746920c1192f7c82a9d972db0ea545a5a6732df87d61a5e0b01b156f8",
+      "setting": "Beach",
+      "characters": [
+        "Nomvula",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"tekkie\",\"af\"]",
+      "priority": 106,
+      "title": "Waar is Bongi se tekkie?",
+      "textSha256": "abc3dafbad01b4ada92e6c16a351dc1f091a5522ca53386bf2cc5ac4087cae84",
+      "setting": "Home and garden",
+      "characters": [
+        "Bongi",
+        "Lungi",
+        "dog"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"thabo\",\"af\"]",
+      "priority": 107,
+      "title": "Thabo en Mia",
+      "textSha256": "bf9626e9ae0cfa51dd7261ed89ee71aff067a6750c1a29845a838b0cbc6bfa01",
+      "setting": "Reading together; location unspecified",
+      "characters": [
+        "Thabo",
+        "Mia"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"tuin\",\"af\"]",
+      "priority": 108,
+      "title": "Oupa se groentetuin",
+      "textSha256": "e96824c72cdc90622ecb4e13f3fd002a2e21a8ed1a65dee761af9bf7f341489e",
+      "setting": "Vegetable garden",
+      "characters": [
+        "Sipho",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade2.json\",\"verjaar\",\"af\"]",
+      "priority": 109,
+      "title": "Lerato word sewe",
+      "textSha256": "e7d5f449a5cc39e1359d404131dc3f56ec729d766f22e866457ed535968b3977",
+      "setting": "Birthday gathering",
+      "characters": [
+        "Lerato",
+        "friends",
+        "mother"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"box\",\"en\"]",
+      "priority": 110,
+      "title": "The big box",
+      "textSha256": "4b3d0968abb3fa62fe41d77190fc2fe482e3d60289e2e9ca09ca7d9e006f9edd",
+      "setting": "Sipho's house",
+      "characters": [
+        "Sipho",
+        "unseen animal"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"bully\",\"en\"]",
+      "priority": 111,
+      "title": "Speak up",
+      "textSha256": "e0532325e896b688b78db2e4ba9ac64908ff9af56c631389763187e7577995af",
+      "setting": "School break",
+      "characters": [
+        "Jabu",
+        "Lindi",
+        "Neo"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"glasses\",\"en\"]",
+      "priority": 112,
+      "title": "New glasses",
+      "textSha256": "a8504dd64f0c45354869baf2788272e1fcb08cccd6435dcbb14eaa1df87f5043",
+      "setting": "School",
+      "characters": [
+        "Lerato",
+        "Tom",
+        "Sam"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"kite\",\"en\"]",
+      "priority": 113,
+      "title": "The stuck kite",
+      "textSha256": "1786c78d4a2df40d7d02e3f1fd21a46cbe8aa012d311237021daf2b4a13e8379",
+      "setting": "Tree; location unspecified",
+      "characters": [
+        "Tumi",
+        "Bongi",
+        "Mr Nkosi"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"paper\",\"en\"]",
+      "priority": 114,
+      "title": "The torn picture",
+      "textSha256": "ee622fbf0fc8ac6fcc542aca65b5c4717dfd02a42c163276d0305cadfaeeb3fc",
+      "setting": "Classroom",
+      "characters": [
+        "Zweli",
+        "Ayo"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"party\",\"en\"]",
+      "priority": 115,
+      "title": "A party for Gogo",
+      "textSha256": "90158636d4267dafad33f7d4ac5628e745722de8d9eab9ecfe874aaa6216d5ca",
+      "setting": "Birthday gathering at home",
+      "characters": [
+        "Gogo",
+        "Lwazi",
+        "Nomsa",
+        "mother",
+        "father"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"plastic\",\"en\"]",
+      "priority": 116,
+      "title": "Clean beach",
+      "textSha256": "e54084c99f1e9ef93d88d53a9dbc6786c28407444fe0ce312ed9c3b586265875",
+      "setting": "Beach and school",
+      "characters": [
+        "Mpho",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"queen\",\"en\"]",
+      "priority": 117,
+      "title": "A strong queen",
+      "textSha256": "8df53ef63910c76d04d85bae88e134a9ca38d02fe407f1566f2491f32de3902f",
+      "setting": "Historical city",
+      "characters": [
+        "Amina",
+        "traders"
+      ],
+      "environmentFamilyHints": [
+        "E12"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"song\",\"en\"]",
+      "priority": 118,
+      "title": "A song for Sunrise Home",
+      "textSha256": "f04a360c9d62498aa6ea30ea359136d58db21a790063af787299dd1e9995f017",
+      "setting": "School and Sunrise Home",
+      "characters": [
+        "Grade 2 class",
+        "Mrs Khumalo",
+        "residents of Sunrise Home"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade2.json\",\"statue\",\"en\"]",
+      "priority": 119,
+      "title": "The clay statue",
+      "textSha256": "1d3578948aa1211f4f184f5de5364d87717d2fa0f5d066cac4c6217071ebcc25",
+      "setting": "Classroom; historical school in embedded story",
+      "characters": [
+        "Mapula",
+        "class",
+        "Mama Thandeka (in embedded story)"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E12"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"beach-day\",\"en\"]",
+      "priority": 120,
+      "title": "A day at the beach",
+      "textSha256": "da1551e3323fd73278b9033370f13f347f514c74186d68d92c6381fcf6b9bd78",
+      "setting": "Beach",
+      "characters": [
+        "Gogo",
+        "Neo",
+        "Amahle"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"farm-trip\",\"en\"]",
+      "priority": 121,
+      "title": "The class trip",
+      "textSha256": "da50b980da2f29d3b5b79b0dd21aab0c0df0d683f66fa429766c197429c0153d",
+      "setting": "Farm",
+      "characters": [
+        "Grade 2 class"
+      ],
+      "environmentFamilyHints": [
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"fruit-stall\",\"en\"]",
+      "priority": 122,
+      "title": "At the fruit stall",
+      "textSha256": "2968aaa2293529915396247027296dbf8d672153035a42a449c8a60ac52d89ae",
+      "setting": "Fruit stall at taxi rank",
+      "characters": [
+        "Mama Thoko",
+        "Jabu"
+      ],
+      "environmentFamilyHints": [
+        "E05",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"garden\",\"en\"]",
+      "priority": 123,
+      "title": "Gogo's garden",
+      "textSha256": "269e576be07fccc3df3f97e8eb417d7588b45a103f100752368554a6da1ba85e",
+      "setting": "Garden",
+      "characters": [
+        "Zinhle",
+        "Gogo"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"haircut\",\"en\"]",
+      "priority": 124,
+      "title": "Sipho's haircut",
+      "textSha256": "400b21f91cb033bc86376b32f6fb04f3c481f43e175d81c9d4e7f6ecd926ae04",
+      "setting": "Barbershop",
+      "characters": [
+        "Sipho",
+        "uncle",
+        "barber"
+      ],
+      "environmentFamilyHints": [
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"ice-lolly\",\"en\"]",
+      "priority": 125,
+      "title": "Ice lollies",
+      "textSha256": "25aab0ea552c5638597ec1041209b99e56aa37f0a48d0e7c05582a24bbf5b6b4",
+      "setting": "Freezer and sunny sitting area",
+      "characters": [
+        "Fatima",
+        "Yusuf"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"joe-boat\",\"en\"]",
+      "priority": 126,
+      "title": "Joe's boat",
+      "textSha256": "ae6f4e3cbebac2a4f23b9add7284ff4a34a39cac1c185e0fc9cea3865cb0f91c",
+      "setting": "Lake",
+      "characters": [
+        "Joe"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"kite\",\"en\"]",
+      "priority": 127,
+      "title": "Lindiwe's kite",
+      "textSha256": "adc72ff3797527e04841fe6c1103fe809a95b055a9b132e14004e84a09771e7b",
+      "setting": "Field",
+      "characters": [
+        "Lindiwe"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"lion-mouse\",\"en\"]",
+      "priority": 128,
+      "title": "The lion and the mouse",
+      "textSha256": "6f9ff5251ead56e3957ac781d2cb0587ddfdbe7ffa6e31a985db1427cd77120e",
+      "setting": "Location unspecified; net",
+      "characters": [
+        "Lion",
+        "mouse"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"lost-hat\",\"en\"]",
+      "priority": 129,
+      "title": "The lost hat",
+      "textSha256": "851849c742e2549ab47cb285c80b81fe5aa33dd77bfb2cd4bd8b169ddf5fdcf0",
+      "setting": "Park",
+      "characters": [
+        "Tumi",
+        "Ravi"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"lunch-box\",\"en\"]",
+      "priority": 130,
+      "title": "Nomsa's lunch box",
+      "textSha256": "6a5d10075fa54a4b931a37c102a2409ac3ac02b263dc46a767112f0cec45bdca",
+      "setting": "Classroom and outside bench",
+      "characters": [
+        "Nomsa",
+        "Pieter"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"spot\",\"en\"]",
+      "priority": 131,
+      "title": "Muddy Spot",
+      "textSha256": "b37d95e4a1396006a18e5cc84f658f8367b1bfbd00feda7bb7540ac6450eb4a5",
+      "setting": "Mud and bath",
+      "characters": [
+        "Bongi",
+        "Spot (dog)"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"storm\",\"en\"]",
+      "priority": 132,
+      "title": "The storm",
+      "textSha256": "9a68f7e41948e9df1565d53c937f5cbdb1b8c4108fa9f65140ad61d66787a04f",
+      "setting": "Farm and barn",
+      "characters": [
+        "Kim",
+        "goat"
+      ],
+      "environmentFamilyHints": [
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"train-wait\",\"en\"]",
+      "priority": 133,
+      "title": "Waiting for the train",
+      "textSha256": "ac89b5f430be2312c1b51dbc5b67c4681f8e22e2c982a81302299208991c77f9",
+      "setting": "Train waiting area",
+      "characters": [
+        "Ayesha",
+        "father"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade2.json\",\"umbrella\",\"en\"]",
+      "priority": 134,
+      "title": "Kagiso's umbrella",
+      "textSha256": "5f7113028f9c1c4526441294dc26ac27c6e9dbc8eadd85ebfddd219e5c3d6cda",
+      "setting": "Route home from school",
+      "characters": [
+        "Kagiso",
+        "Lwazi"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-doel\",\"af\"]",
+      "priority": 135,
+      "title": "Zinhle se doel",
+      "textSha256": "c8badeaf8234b07474c3bfdd79d1eb9d3f888169da9a6c81183950b5fb10e666",
+      "setting": "Home reading and library",
+      "characters": [
+        "Zinhle"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-geheim\",\"af\"]",
+      "priority": 136,
+      "title": "'n Goeie vriendin",
+      "textSha256": "1bebdc43b61d0f55b51e4a60e5094b50f21f50706e2163ea4505cd51cbbfc771",
+      "setting": "Location unspecified",
+      "characters": [
+        "Ayesha",
+        "Mieke",
+        "other children"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-nuwe-maat\",\"af\"]",
+      "priority": 137,
+      "title": "Die nuwe meisie",
+      "textSha256": "163e7035cb6c89590249ac65e9d56cb28c2c54cf09fc7289720f858b0ac36562",
+      "setting": "Classroom and school",
+      "characters": [
+        "Karabo",
+        "Ilse",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-resies\",\"af\"]",
+      "priority": 138,
+      "title": "Die groot resies",
+      "textSha256": "f2bca8b469af081c9aefbbee1d71345151074e427719ff80cd46023ff8bfc941",
+      "setting": "School sports field",
+      "characters": [
+        "Jaco"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-skooldag\",\"af\"]",
+      "priority": 139,
+      "title": "Die eerste skooldag",
+      "textSha256": "8d6396f9eab34e04f79598f47474f0697f86473659d37058bd62e5c609bf1243",
+      "setting": "Grade 3 classroom",
+      "characters": [
+        "Pieter",
+        "Bongani",
+        "teacher"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t1-tuin\",\"af\"]",
+      "priority": 140,
+      "title": "Die skooltuin",
+      "textSha256": "1e4a4c98769c913c20824f35e5563c07a011f825da83fc695d0236a8f939e40a",
+      "setting": "School vegetable garden",
+      "characters": [
+        "Grade 3 class",
+        "Lindiwe",
+        "parents"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t2-broers\",\"af\"]",
+      "priority": 141,
+      "title": "Die drie broers",
+      "textSha256": "24b9d252bcbc5fd5bc10e006983a78a77ba98fe0aa4f1f1526fe1c7586aa444a",
+      "setting": "Football play; location unspecified",
+      "characters": [
+        "Lwazi",
+        "Sizwe",
+        "Andile"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t2-fiets\",\"af\"]",
+      "priority": 142,
+      "title": "Aanhouer wen",
+      "textSha256": "499dcdcc7898b29b8d390381cb922fb1389c9830a06b3f451a1a2f731521c1fe",
+      "setting": "Cycling practice; location unspecified",
+      "characters": [
+        "Retha",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t2-omgee\",\"af\"]",
+      "priority": 143,
+      "title": "Ma het griep",
+      "textSha256": "0deac58e772b53748593ec8a0e8fac2b29ba10fd5357f383d1d0270f8c9b89ed",
+      "setting": "Family home",
+      "characters": [
+        "Mother",
+        "Tumi",
+        "Sanele",
+        "father",
+        "Neo"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t2-sokker\",\"af\"]",
+      "priority": 144,
+      "title": "Die sokkerspan",
+      "textSha256": "ca3349b4461703025ee8eb983f092e993b0344a6b1d37d7e4238ba4bedf4514b",
+      "setting": "Football field",
+      "characters": [
+        "Lebo",
+        "Kabelo",
+        "boys",
+        "spectators"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t2-speurder\",\"af\"]",
+      "priority": 145,
+      "title": "Die speurder",
+      "textSha256": "50a159a6429f6ffe8112129cab9d4993f211edbe4c612fecce9ba9b41254cc93",
+      "setting": "Near cupboard; location unspecified",
+      "characters": [
+        "Mpho",
+        "younger brother"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-armband\",\"af\"]",
+      "priority": 146,
+      "title": "Die blink armband",
+      "textSha256": "06c72ad98a322f05bb63205fc3da780b2fcf687f8f27ba5884ab720f0bf07b04",
+      "setting": "Route to school and school",
+      "characters": [
+        "Fatima",
+        "principal",
+        "bracelet owner"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-biblioteek\",\"af\"]",
+      "priority": 147,
+      "title": "In die biblioteek",
+      "textSha256": "b6022cd10f82f9f2593ae24168d0ea7e2ec20cc4afa09f2516d5b320b974e2f1",
+      "setting": "Library",
+      "characters": [
+        "Sanele",
+        "librarian"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-lamp\",\"af\"]",
+      "priority": 148,
+      "title": "Ilse se uitvinding",
+      "textSha256": "2b859f51436c6aec17bfd35a04b612d7c886d72bb6449878f9b621b7ad8c849e",
+      "setting": "Scrapyard and village",
+      "characters": [
+        "Ilse",
+        "father",
+        "grandmother",
+        "other children",
+        "journalist"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-musa\",\"af\"]",
+      "priority": 149,
+      "title": "Die nuwe klasmaat",
+      "textSha256": "3c2242acbdf95afab5064125a43dfebf31c63a857d297b995d8b161c338ad074",
+      "setting": "School playground",
+      "characters": [
+        "Musa",
+        "Tumelo",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-tablet\",\"af\"]",
+      "priority": 150,
+      "title": "Oupa leer iets nuuts",
+      "textSha256": "f1e08552337623b28f3780bc207439d2b6b6b4d26632e2ae2e181fa1daa6d6d5",
+      "setting": "Tablet lesson; location unspecified",
+      "characters": [
+        "Oupa Koos",
+        "Mia"
+      ],
+      "environmentFamilyHints": [
+        "E01"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t3-windpomp\",\"af\"]",
+      "priority": 151,
+      "title": "Water vir die plaas",
+      "textSha256": "479b288881abd1295d9bc726ef2dbcb287f8d1b194203bedf745dbddba2eb57b",
+      "setting": "Karoo farm",
+      "characters": [
+        "Oom Sakkie",
+        "Dawid",
+        "farm animals"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t4-geluid\",\"af\"]",
+      "priority": 152,
+      "title": "Die vreemde geluid",
+      "textSha256": "1e45d1cfde2ea1f56a20676ecfba1b5b55056afe64b7573abb6a966b11fa1963",
+      "setting": "Home at night",
+      "characters": [
+        "Lukas",
+        "mother",
+        "neighbour's cat"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t4-gradueer\",\"af\"]",
+      "priority": 153,
+      "title": "Nomsa se groot dag",
+      "textSha256": "2b6da1d1146f536a83cfd76f55a1558eef5579a7d2fa5266b74b559ccdf3dcb6",
+      "setting": "University graduation",
+      "characters": [
+        "Thandi",
+        "Nomsa",
+        "mother",
+        "family"
+      ],
+      "environmentFamilyHints": [
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t4-museum\",\"af\"]",
+      "priority": 154,
+      "title": "'n Uitstappie na die museum",
+      "textSha256": "03294dfff61e2e995d200274d0fc7eba616080c34b48f1871f06c36ac1b53ee8",
+      "setting": "Museum",
+      "characters": [
+        "Grade 3 class",
+        "tour guide"
+      ],
+      "environmentFamilyHints": [
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t4-trek\",\"af\"]",
+      "priority": 155,
+      "title": "Lindi trek weg",
+      "textSha256": "17e2edaa6794f6f7a9b6af2ca041396a4808013a0155ab7c64e0976e3cc2eb1c",
+      "setting": "Location unspecified; Lindi is moving to Bloemfontein",
+      "characters": [
+        "Kim",
+        "Lindi",
+        "grandmother"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade3.json\",\"g3t4-vakansie\",\"af\"]",
+      "priority": 156,
+      "title": "Die vakansie",
+      "textSha256": "a8093e0c3d44f3430b49dc93f12313f170cb12742ae4627766cadaf6dfdaac73",
+      "setting": "Packing for Durban trip; beach activities not yet happened",
+      "characters": [
+        "Sibusiso",
+        "uncle (planned visit)"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"beursie\",\"af\"]",
+      "priority": 157,
+      "title": "Die beursie",
+      "textSha256": "d57ed70ff8c2421ce7b184e0aed63a8566c75927cd27a28f21fabecbfec096da",
+      "setting": "Pavement and woman's home",
+      "characters": [
+        "Lindiwe",
+        "Ricardo",
+        "Mevrou Dlamini"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"hek\",\"af\"]",
+      "priority": 158,
+      "title": "Die oop hek",
+      "textSha256": "f994470c121e935639db344a9d56d26e7f448a2a9504017328e593c3dbbdeedc",
+      "setting": "Farm and river",
+      "characters": [
+        "Oom Karel",
+        "Anja",
+        "sheep",
+        "lamb"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"hondjie\",\"af\"]",
+      "priority": 159,
+      "title": "Naledi en die hondjie",
+      "textSha256": "4a9e312cf0e69687a457c7b147142054f69cd8dfb8a217583c9965fde60a492e",
+      "setting": "Road to market",
+      "characters": [
+        "Naledi",
+        "grandmother",
+        "Daniël",
+        "Spikkels (puppy)"
+      ],
+      "environmentFamilyHints": [
+        "E05",
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"kameelperd\",\"af\"]",
+      "priority": 160,
+      "title": "Die trotse kameelperd",
+      "textSha256": "13a921d0d648d26837f26f652d9e3a2157a93d1682dc9644f8824a51854e589a",
+      "setting": "Veld and tree",
+      "characters": [
+        "Kameelperd",
+        "Skilpad",
+        "Haas",
+        "Olifant"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"skooltuin\",\"af\"]",
+      "priority": 161,
+      "title": "Die skooltuin",
+      "textSha256": "4a58b5fa6ba19e53312d8bffe70b1caa85e60fa43afad79e7a9e1142ad87419f",
+      "setting": "School vegetable garden",
+      "characters": [
+        "Bongani",
+        "Elmarie",
+        "Meneer Daniels",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"trui\",\"af\"]",
+      "priority": 162,
+      "title": "Die rooi trui",
+      "textSha256": "40dcfd439abab4ee095eb73311db420a6fff5bffaa34f2bee2f1e56ad302084f",
+      "setting": "Knitting and birthday gathering; location unspecified",
+      "characters": [
+        "Ouma Rosa",
+        "Priya"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"tumi\",\"af\"]",
+      "priority": 163,
+      "title": "Tumi se nuus",
+      "textSha256": "7e7ec284d52291a4439c563cfb88c20d506b901e305f3fb30dd7293a0f5a06cc",
+      "setting": "Beach",
+      "characters": [
+        "First-person narrator",
+        "grandmother",
+        "crab"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade3.json\",\"vlieer\",\"af\"]",
+      "priority": 164,
+      "title": "Kagiso se vlieër",
+      "textSha256": "4f27349039dbdd11a87577cd49b1af75f995813b4d4c6f1bf660e44cf74ed0ba",
+      "setting": "Open field and tree",
+      "characters": [
+        "Kagiso",
+        "Lindiwe"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"bag\",\"en\"]",
+      "priority": 165,
+      "title": "The purple bag",
+      "textSha256": "7fa8f6621c5e3b17ec39a432f47e67b52ae3087bfa139704082720db69b63ee1",
+      "setting": "Bus and Grade 3B classroom",
+      "characters": [
+        "Themba",
+        "Lerato"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"garden\",\"en\"]",
+      "priority": 166,
+      "title": "Our school garden",
+      "textSha256": "f6d26d7f622ac1242c4e5baee0938dc0d531406cd329ffbf35ef3bf6b7f80ade",
+      "setting": "School garden",
+      "characters": [
+        "Mpho",
+        "Kagiso",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E03",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"kite\",\"en\"]",
+      "priority": 167,
+      "title": "The red kite",
+      "textSha256": "5a1020e12e6e37150899a1f260eafee31d1fa095af0c2a59e7371d6c3bc8eb7c",
+      "setting": "Hill near home and Mr Dube's garden",
+      "characters": [
+        "Ayanda",
+        "Lwazi",
+        "Mr Dube"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"museum\",\"en\"]",
+      "priority": 168,
+      "title": "Our trip to the museum",
+      "textSha256": "57298008662cdcfbb87124afe3f48cf69c9061d8c9e55ae5d656c4c1b3042855",
+      "setting": "Museum in Johannesburg",
+      "characters": [
+        "Narrator",
+        "class",
+        "Mr Sithole"
+      ],
+      "environmentFamilyHints": [
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"newgirl\",\"en\"]",
+      "priority": 169,
+      "title": "The new girl",
+      "textSha256": "45fb2e4c42d2d98bc20b3f2bd44f2b387c50fdffe746bc90156064c6a5a93e5f",
+      "setting": "Grade 3 school playground",
+      "characters": [
+        "Priya",
+        "Zinhle",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"puppy\",\"en\"]",
+      "priority": 170,
+      "title": "The puppy at the gate",
+      "textSha256": "62d4ae4f93a24d031b614db749c4169a4b3b1a985896b23ef7955e0202d60132",
+      "setting": "Old house gate on route from school",
+      "characters": [
+        "Sello",
+        "puppy",
+        "grandmother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"spelling\",\"en\"]",
+      "priority": 171,
+      "title": "The spelling test",
+      "textSha256": "3d47f7f60ef165fedfe000e5411c1658c857cc8f13ff56cebece280144b39743",
+      "setting": "Home and school",
+      "characters": [
+        "Karabo",
+        "Dineo",
+        "teacher"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"stars\",\"en\"]",
+      "priority": 172,
+      "title": "A night on the farm",
+      "textSha256": "210331946a005ec95252f2a82401c1e0d8984eb5019209704d1ee8a20a12f769",
+      "setting": "Farm at night",
+      "characters": [
+        "Johan",
+        "Elna",
+        "owl",
+        "cow"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A01",
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade3.json\",\"storm\",\"en\"]",
+      "priority": 173,
+      "title": "Dark clouds",
+      "textSha256": "a64eaed32f4877eac719a5e1b3e58ae170481ab172dffacc8e9ac48bef6c5ebb",
+      "setting": "House and washing line near mountain",
+      "characters": [
+        "Grandpa Jacob",
+        "Naledi"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"ball\",\"en\"]",
+      "priority": 174,
+      "title": "Whose ball?",
+      "textSha256": "2a2116e64db0d0c4bdb2a5c4680942562e12249aacc826122c06bfe9f962b5f4",
+      "setting": "Park",
+      "characters": [
+        "Neo",
+        "Pule",
+        "girl"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"bridge\",\"en\"]",
+      "priority": 175,
+      "title": "The grumpy goat",
+      "textSha256": "b50dd5571bc89ce384d2d5cdcd8d2ff3ba95ad08385c32f6cbab6963f88f246b",
+      "setting": "Bridge",
+      "characters": [
+        "Goat",
+        "girl"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"cup\",\"en\"]",
+      "priority": 176,
+      "title": "The blue cup",
+      "textSha256": "b3743f2b107d19f74bd2201c7c9f3a3b6b0898df914602b8fc0bd931c43d072e",
+      "setting": "Home",
+      "characters": [
+        "Tumi",
+        "Gran"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"help\",\"en\"]",
+      "priority": 177,
+      "title": "Who will help?",
+      "textSha256": "fe03425b856651da423f8f47789e8a2babed757d84fcea08870afb3f55f232f7",
+      "setting": "Route carrying water and home",
+      "characters": [
+        "Zola",
+        "brother",
+        "sister",
+        "household"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"kite\",\"en\"]",
+      "priority": 178,
+      "title": "Musa's kite",
+      "textSha256": "12846c2a7978d4460983edee42e3f59f0b7007d98a1f4dc7c7a2fe2982852a9b",
+      "setting": "Kite flying; location unspecified",
+      "characters": [
+        "Musa",
+        "Lindi"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"new-girl\",\"en\"]",
+      "priority": 179,
+      "title": "The new girl",
+      "textSha256": "912116698b03a3d50086ecbb167802ef846622f614a1d5093c1f541814cc9a01",
+      "setting": "Classroom and school playground",
+      "characters": [
+        "Lerato",
+        "Thabo",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"puddle\",\"en\"]",
+      "priority": 180,
+      "title": "The big puddle",
+      "textSha256": "7d595cd998191e0080db791aa8a42afddadc23176c8d766dfc9bf5c2e6df9118",
+      "setting": "Muddy road to market and home",
+      "characters": [
+        "Lindi",
+        "Gogo"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"shoe\",\"en\"]",
+      "priority": 181,
+      "title": "Where is the shoe?",
+      "textSha256": "6a913153784982acbf3a749213b2dc9afb37aac8b5d41e343a9a00d1d2b88732",
+      "setting": "Home",
+      "characters": [
+        "Ama",
+        "Rex (dog)",
+        "father (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade3.json\",\"shop\",\"en\"]",
+      "priority": 182,
+      "title": "The open door",
+      "textSha256": "dc48b79d9778f6b02cb860e4afef875fa31c72fbdfdbf5b453021ed5a620aa0b",
+      "setting": "Shop and Mr Dlamini's house",
+      "characters": [
+        "Mr Dlamini",
+        "Kagiso"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t1-kortverhaal\",\"af\"]",
+      "priority": 183,
+      "title": "Die rooi bal",
+      "textSha256": "600e549a24a4b490eb7a8427506ee45d977223706864be5ea44e15144a2a2a41",
+      "setting": "Street; garden; gate",
+      "characters": [
+        "Sipho",
+        "mev. Pillay",
+        "dog"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t1-skilpad\",\"af\"]",
+      "priority": 184,
+      "title": "Die skilpad in die pad",
+      "textSha256": "742e24f1a0435c79cfd084967bcba7966b5ba370a741c9b896333eb3bb0211ab",
+      "setting": "Dirt road and school",
+      "characters": [
+        "Kagiso",
+        "tortoise",
+        "Juffrou Naidoo"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t3-mite\",\"af\"]",
+      "priority": 185,
+      "title": "Hoekom die haas 'n gesplete lip het",
+      "textSha256": "6dc92c1c407b2947ac795d6c716373e45c806fb8ca145a20ade05af99468e422",
+      "setting": "Mythical natural setting",
+      "characters": [
+        "Moon",
+        "Hare",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t3-uil\",\"af\"]",
+      "priority": 186,
+      "title": "Hoekom die uil snags roep",
+      "textSha256": "bd0d4d625a01aff7f9efcfbd8a170450040f1e0d653e4dd5e561a12a46bb7f2b",
+      "setting": "Woodland",
+      "characters": [
+        "Owl",
+        "other birds",
+        "Sun"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t4-kortverhaal\",\"af\"]",
+      "priority": 187,
+      "title": "Die verlore tand",
+      "textSha256": "cae193ae816f53eeaaa07d53df4769df313d5610b631de8f12435af4fc459404",
+      "setting": "School; grass; bed",
+      "characters": [
+        "Lindi",
+        "Ayanda"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t4-vlieer\",\"af\"]",
+      "priority": 188,
+      "title": "Oupa se vlieër",
+      "textSha256": "527055f5208d15c282857963411666579138201b2ba251bfdb2f35baaa6a90e3",
+      "setting": "Open field behind school and tree",
+      "characters": [
+        "Lwazi",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t1-kortverhaal2\",\"af\"]",
+      "priority": 189,
+      "title": "Oupa se vlieër",
+      "textSha256": "32f06955936ef140eedefd6107eba8d2b2c1aca1f9f74d64e6281ae95f4a777e",
+      "setting": "Garage and open field behind town",
+      "characters": [
+        "Oupa Jakob",
+        "Lwazi"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t1-verhaal\",\"af\"]",
+      "priority": 190,
+      "title": "Die verjaarsdagkoek",
+      "textSha256": "f9996c5cd9d375cc79023d8086e660db1531cde213baa2be889f674816d9f04a",
+      "setting": "Home kitchen",
+      "characters": [
+        "Sipho",
+        "Nomsa",
+        "mother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t3-legende\",\"af\"]",
+      "priority": 191,
+      "title": "Die legende van Nandi se fontein",
+      "textSha256": "d5ddb881cc766227d8c994f191e19a8f765426ccb0bf4be43b21bbf3a9099f44",
+      "setting": "Drought-stricken valley,hills and forest",
+      "characters": [
+        "Nandi",
+        "blue bird",
+        "villagers",
+        "animals"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t3-mite\",\"af\"]",
+      "priority": 192,
+      "title": "Hoekom die uil snags wakker bly",
+      "textSha256": "a2fb55b4692f6ffd852e94c0a9ca36c16037855ff4bef048dad905c7b3932923",
+      "setting": "Woodland before and during storm",
+      "characters": [
+        "Owl",
+        "Eagle",
+        "other birds"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t4-verhaal\",\"af\"]",
+      "priority": 193,
+      "title": "Die verlore sleutel",
+      "textSha256": "ea8ab850500523f80a08c46f1d1a0331ca7576379055f18b21387a31fe54a08a",
+      "setting": "Home and garden",
+      "characters": [
+        "Ouma Rosie",
+        "Pieter"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E07"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t4-verhaal2\",\"af\"]",
+      "priority": 194,
+      "title": "Die talentkompetisie",
+      "textSha256": "4e9f1aeed52453eafbd798e1de0dae927a2875bd926e1a37d4169f551e39a958",
+      "setting": "School hall and stage",
+      "characters": [
+        "Amira",
+        "Meneer Fourie",
+        "grandmother",
+        "audience"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t1-bus\",\"en\"]",
+      "priority": 195,
+      "title": "A Seat on the Bus",
+      "textSha256": "592de8595826d9bdba3dc48c8d225575ae0b856014043bd6f4e4ef7079a5aed9",
+      "setting": "Bus to school",
+      "characters": [
+        "Kabelo",
+        "older man",
+        "passengers"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t1-story\",\"en\"]",
+      "priority": 196,
+      "title": "The New Ball",
+      "textSha256": "587dd6a3a87416fbf8144b2945926be899681ee60cab607c5d9ad2065daa0623",
+      "setting": "School playground",
+      "characters": [
+        "Lerato",
+        "Sam",
+        "Ayesha",
+        "other children"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t3-myth\",\"en\"]",
+      "priority": 197,
+      "title": "Why the Sun and Moon Live in the Sky (a myth)",
+      "textSha256": "b2aa3cc7b1837a3880f5b2326e51fa5b0b3984ea7c59fdcc35027553b59d69f4",
+      "setting": "House on earth and sky",
+      "characters": [
+        "Sun",
+        "Moon",
+        "Sea",
+        "fish",
+        "crabs"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t3-owl\",\"en\"]",
+      "priority": 198,
+      "title": "Why Owl Sleeps in the Day (a myth)",
+      "textSha256": "c4f9a839e3a47af5307b89e01109899725ce8b43933c3c052af401b0244ba3ac",
+      "setting": "Mythical natural setting",
+      "characters": [
+        "Owl",
+        "other birds",
+        "Great Baobab Tree"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t4-storm\",\"en\"]",
+      "priority": 199,
+      "title": "The Big Storm",
+      "textSha256": "25eb003dc2127add3f9df3c1c0e16ef4e34bb479c338fa3c27d45af6b3f2c1b5",
+      "setting": "Home and washing line in Mahikeng",
+      "characters": [
+        "Lesedi",
+        "grandmother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t4-story\",\"en\"]",
+      "priority": 200,
+      "title": "The Lost Shoe",
+      "textSha256": "1f78969c031eb526c9bd97e15b58d9b6dce482322541072f2924388a3a8cd8a0",
+      "setting": "Family home",
+      "characters": [
+        "Nandi",
+        "mother",
+        "Bobo (puppy)"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t1-kite\",\"en\"]",
+      "priority": 201,
+      "title": "The Kite on the Hill",
+      "textSha256": "d1dbf92e667b18a6f0074b2b68346966f409288226774749963e06f37dff4073",
+      "setting": "Hill behind houses and blue gum tree",
+      "characters": [
+        "Zanele",
+        "Ayanda"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t1-story\",\"en\"]",
+      "priority": 202,
+      "title": "The Clever Hen",
+      "textSha256": "9900ad9b2144c80cd74a6fab133ffa5c3226ba518e89d988085b6ee3c3a476de",
+      "setting": "Farm near Bloemfontein",
+      "characters": [
+        "Hen",
+        "jackal",
+        "farmer's dogs (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A01",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t3-myth\",\"en\"]",
+      "priority": 203,
+      "title": "How the Zebra Got Its Stripes",
+      "textSha256": "adcc775e944c2e7ef2617e0f50c46a85f748be91189ab92b54a233c8f9249be6",
+      "setting": "Waterhole and fire in mythical setting",
+      "characters": [
+        "Zebra",
+        "Baboon"
+      ],
+      "environmentFamilyHints": [
+        "E09",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t3-tortoise\",\"en\"]",
+      "priority": 204,
+      "title": "Why Tortoise Carries Her House",
+      "textSha256": "bc37920cfcb6b6655801a22f4168c1318e273df6208b23ec3d040ea77ffa7962",
+      "setting": "Dry Karoo hills and mountain",
+      "characters": [
+        "Tortoise",
+        "Eagle",
+        "Mountain",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t4-dark\",\"en\"]",
+      "priority": 205,
+      "title": "The Night the Lights Went Out",
+      "textSha256": "73506170904fd91f2aa1f7e003b258644eaa6182fc2e15963311a06b3b3cd567",
+      "setting": "Home during power outage",
+      "characters": [
+        "Lindiwe",
+        "Bongi",
+        "grandmother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t4-story\",\"en\"]",
+      "priority": 206,
+      "title": "The New Girl",
+      "textSha256": "1f898802c2e54764336f96d705df7860ebfee91d7b3d08d81eac1d2ee301a8cc",
+      "setting": "Grade 4 school playground",
+      "characters": [
+        "Amahle",
+        "Naledi",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade5.json\",\"t1-vlieer\",\"af\"]",
+      "priority": 207,
+      "title": "Kagiso se vlieër",
+      "textSha256": "f817604b92075d47a35d9a1ec009770a214f466c7b588745c870bab83871e336",
+      "setting": "Open field behind home, tall tree and shop",
+      "characters": [
+        "Kagiso",
+        "Oom Willem"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade5.json\",\"t3-volksverhaal\",\"af\"]",
+      "priority": 208,
+      "title": "Hoekom die uil snags wakker is",
+      "textSha256": "73cc5122f25ac721e6700dc6ae0b37d4bf8dc703734367673d10f1e3d06dc789",
+      "setting": "Drought-stricken veld and rocky spring",
+      "characters": [
+        "Owl",
+        "Eagle",
+        "other birds"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade5.json\",\"t4-legende\",\"af\"]",
+      "priority": 209,
+      "title": "Thembi en die Reënvoël",
+      "textSha256": "a32679d8a8e4d48f5aecace85c7594fe18f8b249acd52518ee77ccb6b369598c",
+      "setting": "Mountain village and steep mountain",
+      "characters": [
+        "Thembi",
+        "Rain Bird",
+        "villagers"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t1-koek\",\"af\"]",
+      "priority": 210,
+      "title": "Ayanda se verrassing",
+      "textSha256": "d6cf8fa17e5e132290ba057080b1d36891fa2634bcf0505da529ca966e4305aa",
+      "setting": "Home kitchen",
+      "characters": [
+        "Ayanda",
+        "Lunga",
+        "mother"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t1-storie\",\"af\"]",
+      "priority": 211,
+      "title": "Die wal van die dam",
+      "textSha256": "834dafc9fd219dd88183f81bbec13e4b7f88b0a000f0f9b1eb21adf5c91c841a",
+      "setting": "Farm dam and maize fields",
+      "characters": [
+        "Children of Rietvlei",
+        "Oom Koos",
+        "Lindi"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t3-legende\",\"af\"]",
+      "priority": 212,
+      "title": "Die legende van Rooiklip",
+      "textSha256": "f33a35d6483e5b18b8624bfe2b16981eaf08b58e170c7fe919532e78b4d259eb",
+      "setting": "Drought-stricken Northern Cape village and red rock",
+      "characters": [
+        "Masego",
+        "villagers"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t3-uil\",\"af\"]",
+      "priority": 213,
+      "title": "Hoekom die uil snags wakker bly",
+      "textSha256": "360bc61025477b76eb97a369294fc62d96543ef08df81b41b3ddf75eb287fb58",
+      "setting": "Woodland and valley",
+      "characters": [
+        "Owl",
+        "Sparrow",
+        "other birds",
+        "Sun"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t4-fabel\",\"af\"]",
+      "priority": 214,
+      "title": "Bobbejaan en die vyeboom",
+      "textSha256": "f05688d9ef7dce8d373612657c3981fb76f46fbc39df19d6a43ed2b232741891",
+      "setting": "Fig tree",
+      "characters": [
+        "Baboon",
+        "Mouse",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t4-nolwazi\",\"af\"]",
+      "priority": 215,
+      "title": "Die meisie wat vir die reën gesing het",
+      "textSha256": "2954ee14ad86715a8b33762ba598a466f2cd2e72b3d54b4e7ae0fe8252600f47",
+      "setting": "Karoo plains and settlement",
+      "characters": [
+        "Nolwazi",
+        "villagers"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t1-kite\",\"en\"]",
+      "priority": 216,
+      "title": "The Torn Kite",
+      "textSha256": "eebb5d626078de93cfc5979642dfbd11bf33d2b534afe61656e431a7f1e6a1be",
+      "setting": "Soccer field and thorn tree",
+      "characters": [
+        "Ayanda",
+        "Kagiso"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t1-story\",\"en\"]",
+      "priority": 217,
+      "title": "The Spelling Test",
+      "textSha256": "7777d860be6305b0c4d5c63d4daada402b90d202263f16598aca18ed276f9fef",
+      "setting": "Home and school",
+      "characters": [
+        "Kabelo",
+        "Mpho"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t3-hadeda\",\"en\"]",
+      "priority": 218,
+      "title": "Why Hadeda Calls at Sunrise (a myth)",
+      "textSha256": "aacb9301758b753c2c1b8b7937e25e8727f7b400c02ad2221cb874ccc5602daa",
+      "setting": "Mythical natural setting and marula tree",
+      "characters": [
+        "Hadeda",
+        "Elephant",
+        "Lion",
+        "Jackal",
+        "Sun",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t3-legend\",\"en\"]",
+      "priority": 219,
+      "title": "The Legend of Naledi's Spring",
+      "textSha256": "3d03e232ad0c81927f120a1cb6e8d5f9db39a259f18e3822de45f64923fa1944",
+      "setting": "Drought-stricken village and rocky hills",
+      "characters": [
+        "Naledi",
+        "brown bird",
+        "villagers",
+        "cattle"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t4-fable\",\"en\"]",
+      "priority": 220,
+      "title": "The Hare and the Tortoise",
+      "textSha256": "3e5436a0f157e3b34978fbf7deae21c4b8732e7835787d44fa8a3a17e1ff755a",
+      "setting": "Race course and tree",
+      "characters": [
+        "Hare",
+        "Tortoise"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t4-rock\",\"en\"]",
+      "priority": 221,
+      "title": "The Legend of the Singing Rock",
+      "textSha256": "07a148f59c73f750d9f4b535f788d9eef434270a1503453e5a89f69ca056cddc",
+      "setting": "Misty valley and grey rock",
+      "characters": [
+        "Tumelo"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t1-kite\",\"en\"]",
+      "priority": 222,
+      "title": "Kagiso and the Kite",
+      "textSha256": "78ae58ed5e7a32cad9377d2e7fcdd4312ccf0d09ff48804aee322f22f5416446",
+      "setting": "Soccer field and home",
+      "characters": [
+        "Kagiso",
+        "Naledi"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t3-legend\",\"en\"]",
+      "priority": 223,
+      "title": "The Legend of the Lake Guardian",
+      "textSha256": "8644b29c20cd39d333a7080067b99904fb6fa92674901bf3664a575e7293e70f",
+      "setting": "Village beside deep blue lake",
+      "characters": [
+        "Villagers",
+        "chief",
+        "chief's men",
+        "python (believed guardian)"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t3-sunbird\",\"en\"]",
+      "priority": 224,
+      "title": "Why the Sunbird Has Bright Feathers",
+      "textSha256": "bcf9cb59cb2c2f623c4a007bee237a5739a0f2ca401746aeb59dbe70571ce493",
+      "setting": "Drought-stricken veld and flowers",
+      "characters": [
+        "Sunbird",
+        "Hornbill",
+        "other birds"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t4-folk\",\"en\"]",
+      "priority": 225,
+      "title": "Why the Hare Has a Split Lip",
+      "textSha256": "a97be205c88419e17d4c2aa456aa0aa5dd90bdbe3ea307cc0e1aa3cddd7ebd1c",
+      "setting": "Mythical Moon and Earth setting",
+      "characters": [
+        "Moon",
+        "Tortoise",
+        "Hare",
+        "people on Earth"
+      ],
+      "environmentFamilyHints": [
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A03",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t4-honeyguide\",\"en\"]",
+      "priority": 226,
+      "title": "Honeyguide's Secret",
+      "textSha256": "43562ddfdc015c3b6e2e87d9e16c668a65713efdaca32afc4a01a48a56e2e522",
+      "setting": "Bushveld and hollow marula tree",
+      "characters": [
+        "Honeyguide",
+        "Honey Badger"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t3-fabel\",\"af\"]",
+      "priority": 227,
+      "title": "Die hen wat wou vlieg",
+      "textSha256": "26b0aacd66db4c35d43ac52ead125da1e04d73c5b832d1fb620adfb265fc329e",
+      "setting": "Farm near Kroonstad, chicken coop and shed",
+      "characters": [
+        "Hennie",
+        "old rooster",
+        "other chickens",
+        "jackal",
+        "farmer",
+        "dog"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E11"
+      ],
+      "animalFamilyHints": [
+        "A01",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t3-suikerbekkie\",\"af\"]",
+      "priority": 228,
+      "title": "Hoekom die suikerbekkie so mooi blink",
+      "textSha256": "838b39a4bd6fbf472d10fa5899b563b8d1ee655b7f608c66362a63ab88bf1ac7",
+      "setting": "Drought-stricken veld",
+      "characters": [
+        "Sunbird",
+        "personified flowers"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t4-klipbrug\",\"af\"]",
+      "priority": 229,
+      "title": "Die klipbrug van twee dorpe",
+      "textSha256": "fe84a60265b1609fae7757e1138a0ee8596e877baf27edf063c29aee583c49d5",
+      "setting": "River separating Bodorp and Onderdorp",
+      "characters": [
+        "Nandi",
+        "children and residents of both villages"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t4-legende\",\"af\"]",
+      "priority": 230,
+      "title": "Die Huilende Rots",
+      "textSha256": "deaeb4682a51d83897858a2be00a3b3d307fa5e62165b9059f83e83e58c9f68c",
+      "setting": "Drakensberg village and mountain",
+      "characters": [
+        "Sizwe",
+        "Lunga",
+        "cow (earlier dispute)"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade6.json\",\"t2-storie\",\"af\"]",
+      "priority": 231,
+      "title": "Tweede",
+      "textSha256": "97669719e12eb35ae4864d8a742ccbf8e12eda781b1e82d8887a5ba5709be6e1",
+      "setting": "Kitchen, school noticeboard and home gate",
+      "characters": [
+        "Amahle",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade6.json\",\"t3-fabel\",\"af\"]",
+      "priority": 232,
+      "title": "Die meerkat wat nie wou wag nie (fabel)",
+      "textSha256": "61d3ffbe1cdf0107a2c1baddbe84db8b372349cf2c2096d45efec56860afaffc",
+      "setting": "Kalahari rock and burrows",
+      "characters": [
+        "Mosa",
+        "grandmother meerkat",
+        "meerkat family",
+        "eagle"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade6.json\",\"t4-legende\",\"af\"]",
+      "priority": 233,
+      "title": "Die legende van Reënvoëlkloof",
+      "textSha256": "e47bc17664aeb10864d5ef136dc390d49bdf554d3a5a4a5bc56a4f2bbb60ac72",
+      "setting": "Village at foot of gorge and mountain rocks",
+      "characters": [
+        "Naledi",
+        "old man",
+        "Rain Bird",
+        "villagers"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t1-story-drawing\",\"en\"]",
+      "priority": 234,
+      "title": "The New Boy",
+      "textSha256": "d9a766027cb52d1e166ba2534b1abd9da2b7467fe87fe796c5d7ff07ff5daa22",
+      "setting": "Baobab Bend Primary, jacaranda tree and classroom",
+      "characters": [
+        "Kagiso",
+        "Amahle",
+        "Tebogo",
+        "classmates"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t2-story\",\"en\"]",
+      "priority": 235,
+      "title": "Granny's Radio",
+      "textSha256": "a569f6be9cd30afcc83faba22b7e7cdf59621534272baf8b6a31786d411c0816",
+      "setting": "Home and bedroom",
+      "characters": [
+        "Sello",
+        "Granny"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t2-story-rain\",\"en\"]",
+      "priority": 236,
+      "title": "Lindiwe and the Rain",
+      "textSha256": "488d1e8042129aa63fccc8d76a0b5b8312164a9d01b8109f9f94c825c1d283a1",
+      "setting": "Drought-stricken village and home yard",
+      "characters": [
+        "Lindiwe",
+        "Ayanda"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t3-fable\",\"en\"]",
+      "priority": 237,
+      "title": "The Crow and the Water Jug (a fable)",
+      "textSha256": "0cff39c46dacf0c5f2613ef022b43343464572408ad0e26613ba7d4130861dd8",
+      "setting": "Garden on hot summer day",
+      "characters": [
+        "Crow"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E07",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t3-fable-weaver\",\"en\"]",
+      "priority": 238,
+      "title": "Weaver and Sparrow (a fable)",
+      "textSha256": "4a7a9b07ec77fbe753f9e37d9f961c69f95203ba1fced583f49fcb2e3790b777",
+      "setting": "Veld, nests during storm",
+      "characters": [
+        "Weaver",
+        "Sparrow"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t4-myth\",\"en\"]",
+      "priority": 239,
+      "title": "How the Tortoise Got Its Shell (a myth)",
+      "textSha256": "c1e77ec775b70c89357c16b0d5f61f918e0634f3af7c2587b96d55bf7306c41e",
+      "setting": "Mythical animal feast",
+      "characters": [
+        "Tortoise",
+        "Lion",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A03",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t4-myth-firefly\",\"en\"]",
+      "priority": 240,
+      "title": "How Firefly Got Her Light (a myth)",
+      "textSha256": "cc927d1a7a3d2a4096cba313073f82bfc5b6563136a67472b4f08afe3878160b",
+      "setting": "Mythical woodland at night",
+      "characters": [
+        "Firefly",
+        "Moon"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A05"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t1-story\",\"en\"]",
+      "priority": 241,
+      "title": "The Borrowed Bicycle",
+      "textSha256": "436c0af4ac6a8a8a0953d830e2bf034fae85aae9982cfadb5680bb6ed0e51ca4",
+      "setting": "Dusty Soweto street and bicycle shop",
+      "characters": [
+        "Thabo",
+        "Mr Mokoena",
+        "friends"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E05",
+        "E06",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t1-story2\",\"en\"]",
+      "priority": 242,
+      "title": "Short story: Mrs Petersen's Wall",
+      "textSha256": "cadb70b1bc35dba0ce6378e7961f28c572c07444e14e333d333c7a674d8132b0",
+      "setting": "Bloekom Street, Mitchells Plain and vegetable garden",
+      "characters": [
+        "Riaan",
+        "Mrs Petersen",
+        "friends"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t2-story\",\"en\"]",
+      "priority": 243,
+      "title": "The Drum That Would Not Sound",
+      "textSha256": "afb7a0bd4478b0313cc212732ffbace2c4d2d2283be61f1acdf47f34854dd040",
+      "setting": "Village near Drakensberg and harvest festival",
+      "characters": [
+        "Nandi",
+        "cousin",
+        "uncle",
+        "Gogo Mavuso",
+        "villagers"
+      ],
+      "environmentFamilyHints": [],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t2-story2\",\"en\"]",
+      "priority": 244,
+      "title": "Busi's Shoebox Library",
+      "textSha256": "b8d39a42ab6f6ebc2ef773b75ccaca1d72b5bd6e4adde4033c932a14c68ea490",
+      "setting": "Home and spaza shop",
+      "characters": [
+        "Busi",
+        "brother",
+        "Mrs Khoza's grandchildren",
+        "Mr Dube"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t3-fable\",\"en\"]",
+      "priority": 245,
+      "title": "Why the Tortoise Has a Cracked Shell (a fable)",
+      "textSha256": "81acad7951d9445dcbf048c0bb1cdfd9ecde28c15aeb10f46c6d23c981076375",
+      "setting": "Mythical sky feast and ground",
+      "characters": [
+        "Tortoise",
+        "birds",
+        "feast host",
+        "Tortoise's wife (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t3-weaver\",\"en\"]",
+      "priority": 246,
+      "title": "How Weaver Learned to Build (a fable)",
+      "textSha256": "8e454200a6481c7ce16bd0c6b42f1bc631ffb799e6a4a1f84aee8a0b7ebfabf2",
+      "setting": "Thorn tree beside Lowveld river",
+      "characters": [
+        "Weaver",
+        "Mousebird"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t4-giant\",\"en\"]",
+      "priority": 247,
+      "title": "The Sleeping Giant (a legend from the valley)",
+      "textSha256": "a3479c3e95ac89965c822f6e4141263e6d5669364d76fcb9d0b20e946d499a9d",
+      "setting": "Mythical valley and mountain",
+      "characters": [
+        "Ntaba",
+        "villagers",
+        "grandmother and narrator (framing)"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t4-legend\",\"en\"]",
+      "priority": 248,
+      "title": "The Legend of the Rain Queen",
+      "textSha256": "7014e63ec3c1e7c6683541a09a5e4e7b854a419328f419f6cf64103528db18d3",
+      "setting": "Limpopo hills and sacred forest",
+      "characters": [
+        "Rain Queen",
+        "villagers"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade7.json\",\"t1-verhaal\",\"af\"]",
+      "priority": 249,
+      "title": "Die fiets",
+      "textSha256": "028541396f44402f1d86ee5dbf1f711e2ccbcaca8e08e1a0ba7a28c117bec6c7",
+      "setting": "Street, shop and workshop",
+      "characters": [
+        "Themba",
+        "Kevin",
+        "Oom Piet"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E05",
+        "E06",
+        "E08",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade7.json\",\"t1-verhaal2\",\"af\"]",
+      "priority": 250,
+      "title": "Ouma se resep",
+      "textSha256": "8d226eda7b3e8b92e4b964cc5f0972ddc327e81ee3a6965add9ca7e897b1fdc0",
+      "setting": "Home kitchen, grandmother's bedside and church bazaar",
+      "characters": [
+        "Lerato",
+        "Ouma Rosie"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade7.json\",\"t3-volksverhaal\",\"af\"]",
+      "priority": 251,
+      "title": "Die jakkals en die wolf se stryd oor die vis",
+      "textSha256": "67082c9777388e1541e347c2a858d967e4c45cde8d46b985c0992ad177839252",
+      "setting": "Road and fish wagon",
+      "characters": [
+        "Jackal",
+        "Wolf",
+        "farmer"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade7.json\",\"t1-kortverhaal\",\"af\"]",
+      "priority": 252,
+      "title": "Die tweede kans",
+      "textSha256": "b9ac9a9c9fbbf94244220377897ff7af181ea0e07d920562d230b86b16368715",
+      "setting": "Rainy bus stop, roadside and principal's office",
+      "characters": [
+        "Karabo",
+        "Mr Bester",
+        "principal",
+        "passers-by"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade7.json\",\"t3-kortverhaal\",\"af\"]",
+      "priority": 253,
+      "title": "Die rooi fiets",
+      "textSha256": "1803a501a866b9ccaf59a4df9fe50be5b9533cb1a5f660d39837f716aa7ba98f",
+      "setting": "Bicycle shop, neighbourhood and Jabu's home",
+      "characters": [
+        "Jabu",
+        "Pule",
+        "Pule's mother",
+        "Tant Marie (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade7.json\",\"t3-volksverhaal\",\"af\"]",
+      "priority": 254,
+      "title": "Hoekom die skilpad 'n dop dra (volksverhaal)",
+      "textSha256": "8eb9d4f442e54281de9778c7e84bd03af3337b26c993ec7341998c49c94daa68",
+      "setting": "Mythical waterhole, feast and rocky ground",
+      "characters": [
+        "Tortoise",
+        "Lion",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E09",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A03",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-story\",\"en\"]",
+      "priority": 255,
+      "title": "The New Girl",
+      "textSha256": "22b649621f92e5759b449c5071bcad31167ebd3f9449ba14dcc088cca428fb44",
+      "setting": "School in Kimberley",
+      "characters": [
+        "Precious",
+        "Ruth",
+        "girls"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-story-kite\",\"en\"]",
+      "priority": 256,
+      "title": "The Kite in the Thorn Tree",
+      "textSha256": "23d8d69019038480b7485ad32af6fe5ff5ef51dff2819c30a9d89c5574ad22bc",
+      "setting": "School sports field; thorn tree near gate",
+      "characters": [
+        "Sizwe",
+        "Thabang",
+        "Kagiso",
+        "Lebo",
+        "Mr Ndlovu"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-story-market\",\"en\"]",
+      "priority": 257,
+      "title": "Saturday at the Market",
+      "textSha256": "cb9c85caa6396829a8cba0fda556207530bea98398ec0ba270ef999ad4cf5db0",
+      "setting": "Fruit stall at market",
+      "characters": [
+        "Zanele",
+        "Auntie Thoko",
+        "customer",
+        "market vendors"
+      ],
+      "environmentFamilyHints": [
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-taxi\",\"en\"]",
+      "priority": 258,
+      "title": "The Taxi Ride",
+      "textSha256": "503174ff4f1ae0964299eeaaa7593dda25f55347a76369406285ae7bfa9be9de",
+      "setting": "Taxi between Mamelodi and Pretoria",
+      "characters": [
+        "Mr Dube",
+        "older woman",
+        "passengers"
+      ],
+      "environmentFamilyHints": [
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-folk\",\"en\"]",
+      "priority": 259,
+      "title": "Why the Hyena Laughs (a folktale)",
+      "textSha256": "b9ad74790e5db04a4d88cb536f0d0732161efbf7264cc8404eda9e2551a458b6",
+      "setting": "Mythical forest",
+      "characters": [
+        "Hyena",
+        "other animals",
+        "birds",
+        "Rain Spirit"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-folk-chameleon\",\"en\"]",
+      "priority": 260,
+      "title": "Why Chameleon Changes Colour (a folktale)",
+      "textSha256": "1b25d4cb0bbc9ff2d66f5af5ac7f36454a104b6a743a5d8fb1eac14cd2859fca",
+      "setting": "Waterhole, veld and river",
+      "characters": [
+        "Chameleon",
+        "Sunbird",
+        "other animals"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-bicycle\",\"en\"]",
+      "priority": 261,
+      "title": "Short story: The Borrowed Bicycle",
+      "textSha256": "530c9b2ba602eb60c29dcff82110b8432e09b0b42b4d12438170c29a0f37a97a",
+      "setting": "Giyani yard, rocky river path and stoep",
+      "characters": [
+        "First-person narrator",
+        "cousin Thabo"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-market\",\"en\"]",
+      "priority": 262,
+      "title": "Market Day",
+      "textSha256": "8e20fb55e7dc1167451d170e255b64c21c1a5780583b56322573db6d320520a2",
+      "setting": "Polokwane market",
+      "characters": [
+        "Mama Tshabalala",
+        "Mr Mokoena",
+        "customers",
+        "learners"
+      ],
+      "environmentFamilyHints": [
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-scones\",\"en\"]",
+      "priority": 263,
+      "title": "Short story: The Scone Girl",
+      "textSha256": "479b90510cf9d2646d1ac717c42b117d0df6a993dad7fb3a9a40897cae6f7a9c",
+      "setting": "Home kitchen,taxi rank and Bloemfontein race track",
+      "characters": [
+        "Lerato",
+        "mother",
+        "Gogo",
+        "Bra Sello",
+        "taxi drivers"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-story\",\"en\"]",
+      "priority": 264,
+      "title": "The Last Bus",
+      "textSha256": "2d8d707cec651a0e3253daad837ce540d162c3b57fa4e9556dee1ad0e5b4435a",
+      "setting": "Bus stop; taxi rank; home",
+      "characters": [
+        "Sipho",
+        "mother",
+        "taxi driver"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t3-folk\",\"en\"]",
+      "priority": 265,
+      "title": "Why the Tortoise Has a Cracked Shell (a folktale)",
+      "textSha256": "009e194852bfe315b6a907271190f2443d5454f3a8c9b09ccbe37a135fed4d51",
+      "setting": "Mythical sky feast and ground",
+      "characters": [
+        "Tortoise",
+        "birds",
+        "host",
+        "Tortoise's wife",
+        "parrot"
+      ],
+      "environmentFamilyHints": [
+        "E12"
+      ],
+      "animalFamilyHints": [
+        "A02",
+        "A04"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t3-hare\",\"en\"]",
+      "priority": 266,
+      "title": "Folktale: Why Hare Has Long Ears",
+      "textSha256": "d9d22c15cd6a67d2d64b42b9be9c5783515e9ed7981f2e59c28b37ffe82dae2f",
+      "setting": "Bush, long grass and marula tree",
+      "characters": [
+        "Hare",
+        "Lion",
+        "big animals"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E08"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t3-solo\",\"en\"]",
+      "priority": 267,
+      "title": "Short story: The Solo",
+      "textSha256": "7bb5d9ae62357d97a0add935d06a4f269e4211bef0f81de596936befa505f8e9",
+      "setting": "School music room and road outside Thaba Nchu",
+      "characters": [
+        "Bongani",
+        "Mrs Mahlangu",
+        "friends"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t3-story\",\"en\"]",
+      "priority": 268,
+      "title": "The Gift",
+      "textSha256": "d6cbd6f0ff19c69e676fc7cd391a8bb6101db3a8b778f21471d077e413f5df56",
+      "setting": "Route to school; stoep",
+      "characters": [
+        "Palesa",
+        "Mr Abrahams",
+        "his wife (mentioned)",
+        "children"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t1-novelle\",\"af\"]",
+      "priority": 269,
+      "title": "Uit 'Mia en die Muis' - Hoofstuk 1",
+      "textSha256": "1be769ce41c8a4ae3688e9156315d5e6ce853ca5f9605cd10a7626e720d3c962",
+      "setting": "Classroom",
+      "characters": [
+        "Mia",
+        "juffrou Mokoena",
+        "mouse",
+        "class"
+      ],
+      "environmentFamilyHints": [
+        "E03"
+      ],
+      "animalFamilyHints": [
+        "A03"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade4.json\",\"t1-novelle2\",\"af\"]",
+      "priority": 270,
+      "title": "Uit 'Ntombi se nuwe skool' - Hoofstuk 2",
+      "textSha256": "4a1cdbc57981911ded7f870deb49880d7162efd2416582828c3fbd89099cb2fc",
+      "setting": "New school playground",
+      "characters": [
+        "Ntombi",
+        "Annie",
+        "other children"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t1-novelette\",\"af\"]",
+      "priority": 271,
+      "title": "Uit 'Lerato en die verlore hondjie' - Hoofstuk 2",
+      "textSha256": "12a3f215b54d3632be3019eb67cbc4b5bc969c7e8ff8069219d0f5f938d31ba3",
+      "setting": "Home and neighbourhood; bakery mentioned",
+      "characters": [
+        "Lerato",
+        "Tumi",
+        "Kolletjie (puppy)",
+        "Tannie Sanna"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade4.json\",\"t1-novelette2\",\"af\"]",
+      "priority": 272,
+      "title": "Uit 'Anele en die nuwe skool' - Hoofstuk 1",
+      "textSha256": "1eb87a1574eefa801da24ada20cc779b4930ab3d57098d91087617cfa39f9444",
+      "setting": "New school classroom and playground",
+      "characters": [
+        "Anele",
+        "Mieke"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade4.json\",\"t1-novelette\",\"en\"]",
+      "priority": 273,
+      "title": "From 'Thabo and the Lost Goat'",
+      "textSha256": "6431a152cff3d5bf82e29c62f9a656831d1f19e995e4b7b2ed84af7ef7f84f95",
+      "setting": "Kraal,river and mango tree",
+      "characters": [
+        "Thabo",
+        "white goat",
+        "Gogo (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade4.json\",\"t1-novelette\",\"en\"]",
+      "priority": 274,
+      "title": "From 'Sipho and the Big Match' - Chapter 3",
+      "textSha256": "a1d344e44210efe46f3bfaff0a55c9fa5527684aec2bcdd91a4771c13647fccd",
+      "setting": "School sports field",
+      "characters": [
+        "Sipho",
+        "Kagiso",
+        "other children"
+      ],
+      "environmentFamilyHints": [
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade5.json\",\"t1-novelle\",\"af\"]",
+      "priority": 275,
+      "title": "Uit 'Die Geheim van Spookdam' - Hoofstuk 4",
+      "textSha256": "e849b0e78727f784b12734938b76dd867ce00ccf6aed3a43f1db1dcfff38d59c",
+      "setting": "Old pump house beside dam",
+      "characters": [
+        "Jaco",
+        "Aisha",
+        "owl"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E09",
+        "E11"
+      ],
+      "animalFamilyHints": [
+        "A02"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t1-farm\",\"en\"]",
+      "priority": 276,
+      "title": "From 'A Summer on Kloof Farm'",
+      "textSha256": "061f59ffff33c8411388260ed83d3f04ee8dc4930f881b8b94531c43c73e1812",
+      "setting": "Kloof Farm road, gate and bedroom",
+      "characters": [
+        "Sipho",
+        "Aunt Nomvula",
+        "Biscuit (dog)"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E06",
+        "E07"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade5.json\",\"t1-novella\",\"en\"]",
+      "priority": 277,
+      "title": "From 'Zinzi and the Talking Drum'",
+      "textSha256": "ad50c1c099171abe20a61e321c9722a366ef27d4da008dc748ca5826edbbe702",
+      "setting": "Grandfather's shed",
+      "characters": [
+        "Zinzi",
+        "talking drum"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade5.json\",\"t1-novella\",\"en\"]",
+      "priority": 278,
+      "title": "From 'The Secret of Kalahari Rock' - Chapter 2",
+      "textSha256": "344dd1a414860a071122b7182ee4b4ce67a16c6f830caeb13ea09d12ad32a0b6",
+      "setting": "Kalahari desert and great red rock",
+      "characters": [
+        "Tumelo",
+        "Lesedi",
+        "Grandpa (recalled)"
+      ],
+      "environmentFamilyHints": [
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t1-kaskar\",\"af\"]",
+      "priority": 279,
+      "title": "Uit 'Die blou kaskar' - Hoofstuk 7",
+      "textSha256": "c169973d8192d4ea0cfe9994742ad747eac93cbef30dfde8ad04e31cc109a91c",
+      "setting": "Sloping street, cart race and garage (recalled)",
+      "characters": [
+        "Thabo",
+        "Annelie",
+        "grandfather",
+        "judge"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E06",
+        "E08",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t1-novelle\",\"af\"]",
+      "priority": 280,
+      "title": "Uit 'Die geheim van die ou myn' - Hoofstuk 5",
+      "textSha256": "8d6059e3222a83b2852020002b490da03ebe86a15b991938079d22cd860d16b3",
+      "setting": "Old mine museum; tunnel",
+      "characters": [
+        "Neo",
+        "Sarah",
+        "Oupa Daniel",
+        "class"
+      ],
+      "environmentFamilyHints": [
+        "E10",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade6.json\",\"t1-novelle\",\"af\"]",
+      "priority": 281,
+      "title": "Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7",
+      "textSha256": "48f4656b085463c8427ed8fbd4d2d9f98b2af62c724239e9302e9c93a8405aa2",
+      "setting": "Cave in rocky hill",
+      "characters": [
+        "Nomsa",
+        "Lwazi"
+      ],
+      "environmentFamilyHints": [
+        "E08",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t1-novel\",\"en\"]",
+      "priority": 282,
+      "title": "From 'The Secret Path' - Chapter 3",
+      "textSha256": "ddec4f5de86cd576986225899987faf8ec6ab3efb768f211c1d678c6732b5d56",
+      "setting": "Road; hill; bush path",
+      "characters": [
+        "Tumi",
+        "mother (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade6.json\",\"t1-novel-room\",\"en\"]",
+      "priority": 283,
+      "title": "From 'Nandi and the Locked Room' - Chapter 5",
+      "textSha256": "2295b55ff61f6374fe81e67207b6eb5e242d83645b1d3cfcbcfa035e3eb15079",
+      "setting": "Gogo's house and locked room",
+      "characters": [
+        "Nandi",
+        "Gogo"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t1-novel\",\"en\"]",
+      "priority": 284,
+      "title": "From the novel 'The Night Train' - Chapter 1",
+      "textSha256": "aa9af847ee53a2c102a6ab602405b4346c9ab0b5bbd3459d4d23903431295df8",
+      "setting": "Night train across veld",
+      "characters": [
+        "Lerato",
+        "Gogo",
+        "Ma (recalled)"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E08",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade6.json\",\"t1-novel2\",\"en\"]",
+      "priority": 285,
+      "title": "From the novel 'The Secret of Kloof Farm' - Chapter 6",
+      "textSha256": "f0dd429f75dc55cf1c865ccfce7d082b030d5fb294a98d43a699a14689bd9e11",
+      "setting": "Kloof Farm storeroom",
+      "characters": [
+        "Kagiso",
+        "mother cat",
+        "four kittens",
+        "Oupa Jan and Neo (recalled)"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E11"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade7.json\",\"t1-roman\",\"af\"]",
+      "priority": 286,
+      "title": "Uit die roman 'Die laaste span'",
+      "textSha256": "89af67e2f1c705c2b22d2a7d3092470cf2b5ae1f09f559e260d08762aa1e4bee",
+      "setting": "Dusty sports field",
+      "characters": [
+        "Coach Mabaso",
+        "Lebo",
+        "Jaco",
+        "teammates"
+      ],
+      "environmentFamilyHints": [
+        "E04",
+        "E08"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrfal/grade7.json\",\"t2-roman\",\"af\"]",
+      "priority": 287,
+      "title": "Uit die roman 'Seun van die see'",
+      "textSha256": "5920d13916306fddf9c89b5b2e7d7cbf3bd78fc911cb3f258fcc807cfa24d730",
+      "setting": "Harbour and quay at sunset",
+      "characters": [
+        "Sipho",
+        "mother",
+        "Oom Frans",
+        "villagers",
+        "father (missing at sea)"
+      ],
+      "environmentFamilyHints": [
+        "E09",
+        "E13"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade7.json\",\"t1-roman\",\"af\"]",
+      "priority": 288,
+      "title": "Uit die roman 'Seisoen van Stof' - Hoofstuk 3",
+      "textSha256": "fda997cbc2773fda59aab4acd028b05c256c581e6850978d88e3e176deb28b75",
+      "setting": "Drought-stricken farm",
+      "characters": [
+        "Ruan",
+        "father",
+        "mother",
+        "cow",
+        "neighbour Dlamini (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E07",
+        "E13"
+      ],
+      "animalFamilyHints": [
+        "A01"
+      ],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/afrhl/grade7.json\",\"t2-roman\",\"af\"]",
+      "priority": 289,
+      "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
+      "textSha256": "86dd164c20b3d2b0718c833c57635f3214196a030cdea539f7ea143a721f79c5",
+      "setting": "Basement with shelves and files",
+      "characters": [
+        "Lindi",
+        "Thabo",
+        "Mr Venter (mentioned)"
+      ],
+      "environmentFamilyHints": [
+        "E11"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-novel\",\"en\"]",
+      "priority": 290,
+      "title": "From 'The Lion's Footprint' - Chapter 1",
+      "textSha256": "6d00672ef17fd245fbbf5183c3e8ee271580d90ce4894f1d714700c2a53e7573",
+      "setting": "Near Kruger Park, path to water pump",
+      "characters": [
+        "First-person narrator",
+        "Baba (recalled)"
+      ],
+      "environmentFamilyHints": [
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t1-novel-river\",\"en\"]",
+      "priority": 291,
+      "title": "From 'Across the Flooded River' - Chapter 3",
+      "textSha256": "804b89a767e34d786d47e70cb2be1b834ef4e2f5a41f19123ed4fec95a4f2d0d",
+      "setting": "Flooded river and distant bridge",
+      "characters": [
+        "Nomsa",
+        "grandfather"
+      ],
+      "environmentFamilyHints": [
+        "E06",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t2-novel\",\"en\"]",
+      "priority": 292,
+      "title": "From 'Running Home' - Chapter 7",
+      "textSha256": "9aa42d872402821ef5483fe8c81c34fc09107669a513b739ef32f1cf965ee873",
+      "setting": "Running track",
+      "characters": [
+        "Karabo",
+        "Kgosi",
+        "other runners"
+      ],
+      "environmentFamilyHints": [
+        "E04"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/engfal/grade7.json\",\"t2-novel-spaza\",\"en\"]",
+      "priority": 293,
+      "title": "From 'Gogo's Corner Shop' - Chapter 2",
+      "textSha256": "2414cf84094d0a3e9fb5b8d6a58243eb677ab849eb63dd4facddfe0fb57fa8de",
+      "setting": "Corner spaza shop",
+      "characters": [
+        "Gogo Mabena",
+        "Lwazi",
+        "neighbours"
+      ],
+      "environmentFamilyHints": [
+        "E05"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-lighthouse\",\"en\"]",
+      "priority": 294,
+      "title": "From the novel 'The Keeper's Bottle' - Chapter 3",
+      "textSha256": "ce7ffad6a4af740bda3e1003c67c2a0ead4fd9d05a7d39558729421191452d1d",
+      "setting": "Rocky coast and lighthouse lamp room",
+      "characters": [
+        "Amahle",
+        "Grandpa Bheki"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E08",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t1-novel\",\"en\"]",
+      "priority": 295,
+      "title": "From 'River of Stones' - Chapter 1",
+      "textSha256": "c09a15cdd99f41a06eb89a1d61675099e32eb6933dfb0a0a76de34d56ebc2e78",
+      "setting": "Mthatha River and home",
+      "characters": [
+        "Ayanda",
+        "Luthando"
+      ],
+      "environmentFamilyHints": [
+        "E01",
+        "E02",
+        "E09"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t2-chess\",\"en\"]",
+      "priority": 296,
+      "title": "From the novel 'The Last Move' - Chapter 9",
+      "textSha256": "6d5e104d1e79f99ce4671587e4aca45d25eecb06a83ffe7c6470f55e897bae69",
+      "setting": "Chess competition hall",
+      "characters": [
+        "Sizwe",
+        "champion from Kimberley",
+        "Mr Fortuin"
+      ],
+      "environmentFamilyHints": [
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    },
+    {
+      "id": "[\"data/questions/enghl/grade7.json\",\"t2-novel\",\"en\"]",
+      "priority": 297,
+      "title": "From 'The Drummer of Kuruman' - Chapter 5",
+      "textSha256": "46a349fe15c077223d93040144294536178bac7b281c6994c54650b1a0787c6f",
+      "setting": "Performance hall and backyard (recalled)",
+      "characters": [
+        "Kabelo",
+        "father",
+        "music teacher",
+        "band",
+        "audience"
+      ],
+      "environmentFamilyHints": [
+        "E02",
+        "E10"
+      ],
+      "animalFamilyHints": [],
+      "status": "discovery-only",
+      "assetApprovals": []
+    }
+  ]
+}
