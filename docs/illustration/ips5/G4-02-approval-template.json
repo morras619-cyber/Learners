@@ -10,7 +10,11 @@
       "inputFile": "g4-afrhl-die-verlore-sleutel-v01.png",
       "exactContentSha256": "11d12d21efdc74d48f921ed19ac361b2c0e688adb531b77dd69471d794c8e21b",
       "questionSetSha256": "d2e0e11a61c1a0a741374b74282ab5823292fc8939bb9daeb151994b6cb65b17",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "761a15cff2cb2e5f3cce9c544fd2d31f3dda703db94d254c446005ee39a78e91",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Pieter searches with a magnifying glass and Ouma Rosie searches her handbag in the kitchen; key concealed."
     },
     {
       "source": "data/questions/afrhl/grade4.json",
@@ -20,7 +24,11 @@
       "inputFile": "g4-afrhl-lara-en-die-nuwe-skool-v01.png",
       "exactContentSha256": "4541ac8eec58a98c41e321bf8842e26ce52ce82aeb683d9433f5dbc35b0beeee",
       "questionSetSha256": "2a7d0a6d4b31353e8a81366bc1e2e9ddf9a9e6a109c53fd73a30d6484068723e",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "c5d1a53239a57128a845677c3c8baef1833aba7a2696de56f5d32faf6384ef63",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Lara standing alone at school gate with purple backpack and nervous expression; other pupils distant. Approved despite added fictional school sign."
     },
     {
       "source": "data/questions/afrhl/grade4.json",
@@ -30,7 +38,11 @@
       "inputFile": "g4-afrhl-oupa-se-vlieer-v01.png",
       "exactContentSha256": "5ff2fe8f49a06f0f7a31693767b5de5b87a5b89b2d1dec7398870086be72ea61",
       "questionSetSha256": "2567a2778a780cd2d4b25c99aaac085483ebd144add73e43ef16f67c094e5e8f",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "92ab95165907783bf107a722353935d096c0b23a3ab5396eac2f7623395ef061",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Ruan and Oupa Jakob flying red kite in open field before mishap; founder approved."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
