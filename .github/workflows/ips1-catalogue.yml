@@ -2,7 +2,7 @@ name: IPS1 story catalogue
 on:
   push:
     branches: [learners-ips1-story-inventory]
-    paths: ["docs/illustration/ips1/inventory.cjs", "docs/illustration/ips1/review-decisions.json", "docs/illustration/ips1/sharing-candidates.json", ".github/workflows/ips1-catalogue.yml"]
+    paths: ["docs/illustration/ips1/inventory.cjs", "docs/illustration/ips1/review-decisions.json", "docs/illustration/ips1/sharing-candidates.json", "docs/illustration/ips1/production-plan.json", "docs/illustration/ips1/pilot-queue.json", ".github/workflows/ips1-catalogue.yml"]
 permissions:
   contents: read
 jobs:
