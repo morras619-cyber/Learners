@@ -44,7 +44,14 @@
       "inputFile": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.png",
       "exactContentSha256": "2d48dc27ae9b446e875a0c1a9f0c58b080921c1da6d9431f1cb5be57734d3645",
       "questionSetSha256": "43fc53454be63aa7d9cbdc905937dfabceb2308c797dde8752a496e56a08156f",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "62b5e4d706e209490f641b0016ee61759d6d59786fbb214c53795fb67778a9f4",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Expressive 3D cartoon owl, eagle and other birds gathered in sunlit woodland; storm and ending concealed.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/afrfal/grade4.json",
