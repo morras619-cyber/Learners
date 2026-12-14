@@ -1,5 +1,5 @@
 {
-  "version": "IPS3.10-v1",
+  "version": "IPS3.10-v2",
   "date": "2026-12-14",
   "priority": 10,
   "passageId": "[\"data/questions/enghl/grade5.json\",\"t1-story\",\"en\"]",
@@ -9,38 +9,78 @@
   "linkedQuestionCount": 4,
   "founderVisualApproval": {
     "status": "approved",
-    "scope": "Exact generated artwork; user said 'Approved. What now?'",
-    "generationId": "9aa72738-eb3b-4cbc-85c2-4e7294abc0be"
+    "scope": "One seed per visible cup; user said 'Yes this is approved'",
+    "generationId": "f92ff4ac-343b-41c4-b748-95003811e2b9"
   },
   "master": {
-    "filename": "a_bright_detailed_3d_animated_classroom_scene_in.png",
+    "filename": "one_seed_per_cup_in_class.png",
     "width": 1774,
     "height": 887,
-    "bytes": 2763984,
-    "sha256": "73333527051f95cb15e5259578105d7da8c67383575941104ea0f7a0b07b4041",
+    "bytes": 2531471,
+    "sha256": "2a97ed8f14bd0856b225121611499b80e7335872352561f1884a0cd5d2ee3305",
     "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
   },
   "delivery": {
-    "filename": "two-seeds-v01.webp",
+    "filename": "two-seeds-v02.webp",
     "width": 1440,
     "height": 720,
-    "bytes": 151974,
-    "sha256": "825b0974b796ad98f961c0c6db6033c628a3bc16e1c67e20db51754c93003857",
-    "webpQuality": 77,
+    "bytes": 148668,
+    "sha256": "bca2f0ff19f4c1fa659371f83d1b096a45d64e2b76da28a0201c7eb4e804c557",
+    "webpQuality": 80,
     "opaque": true,
     "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
   },
   "qualityReview": {
-    "status": "revision-required-before-release",
+    "status": "visual-approved-runtime-pending",
+    "resolved": [
+      "One visible bean seed in each of the six visible cups, no roots or shoots. Original diverse classroom and teacher composition substantially preserved."
+    ],
     "findings": [
-      "Diverse classroom, Mrs Khoza handing out cups of soil, no growth outcome shown.",
-      "Two seeds visible in each cup although text says each learner received one bean seed. Correct in a separately approved revision before release.",
-      "Classroom setting and event sequence are assessed; supported-reading-only.",
-      "Character appearances, clothes and classroom details are creative choices."
+      "Classroom and event sequence are assessed; supported-reading-only.",
+      "Character appearances and background details are creative choices."
     ]
   },
   "displayClass": "supported-reading-only",
   "runtimeApproved": false,
   "approvedQuestionIds": [],
-  "notes": "Visual approval only; no runtime integration or sharing approval."
+  "notes": "v2 supersedes v1. Visual approval only; backend exposure/evidence safeguards, asset registration and runtime integration remain pending.",
+  "revisionMilestone": "IPS4.1",
+  "versionHistory": [
+    {
+      "version": "IPS3.10-v1",
+      "founderVisualApproval": {
+        "status": "approved",
+        "scope": "Exact generated artwork; user said 'Approved. What now?'",
+        "generationId": "9aa72738-eb3b-4cbc-85c2-4e7294abc0be"
+      },
+      "master": {
+        "filename": "a_bright_detailed_3d_animated_classroom_scene_in.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 2763984,
+        "sha256": "73333527051f95cb15e5259578105d7da8c67383575941104ea0f7a0b07b4041",
+        "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+      },
+      "delivery": {
+        "filename": "two-seeds-v01.webp",
+        "width": 1440,
+        "height": 720,
+        "bytes": 151974,
+        "sha256": "825b0974b796ad98f961c0c6db6033c628a3bc16e1c67e20db51754c93003857",
+        "webpQuality": 77,
+        "opaque": true,
+        "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+      },
+      "qualityReview": {
+        "status": "revision-required-before-release",
+        "findings": [
+          "Diverse classroom, Mrs Khoza handing out cups of soil, no growth outcome shown.",
+          "Two seeds visible in each cup although text says each learner received one bean seed. Correct in a separately approved revision before release.",
+          "Classroom setting and event sequence are assessed; supported-reading-only.",
+          "Character appearances, clothes and classroom details are creative choices."
+        ]
+      },
+      "supersededBy": "IPS3.10-v2"
+    }
+  ]
 }
