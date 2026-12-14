@@ -3,7 +3,7 @@
 Date: 14 December 2026.
 Source application snapshot: a03816c2b6b6b5abb23e25e35db14cd7f1cba806 (learners-mobile-development).
 Verified catalogue execution: 240360a7ac7745dbe12d9fa4c32d5f33ffdc16c1, GitHub Actions run 49335467518.
-Status: complete automated source inventory, individual genre classification (847/847) and IPS1.8 banner scope decisions. IPS1 remains open for sharing review and final production catalogue.
+Status: complete automated source inventory, individual genre classification (847/847) and IPS1.8 banner scope decisions. IPS1.9 sharing assessment is recorded; IPS1 remains open for final production catalogue and validation.
 
 ## Verified results
 
@@ -74,7 +74,28 @@ All 32 narrative extracts retain their genre label. Twenty-nine prose extracts e
 
 All 41 decisions were reconciled against the verified source IDs and hashes; the remaining 806 decision records were unchanged. The generator now emits explicit bannerScope for every row, validates complete manual genre coverage and extract scope, uses only the two candidate scopes in story-production-queue.json, and exports banner-deferred-catalogue.json. This is internal catalogue tooling only; no application files, runtime UI, question data or assets are changed. No artwork sharing approved. Decision commit dce292970fb40c3ff79302d8e3a0290646b6bb08; generator commit 80fdfd6fc22ba28252dc99a0596cedf3bab076c5. Grade 7 catalogue run 49339147917 passed. IPS1.8 generator validation must be checked separately.
 
-Next: IPS1.9 assess equivalent illustration scenes across languages and grades; IPS1.10 settle the unique illustration workload and production catalogue.
+Next: IPS1.10 settle the provisional production catalogue, prioritisation and remaining scene-approval gates.
+
+## IPS1.9 — Illustration sharing assessment
+
+IPS1.8 catalogue run 49339997332 completed successfully. All 297 eligible passage variants were screened: 43,956 pairwise comparisons using unique normalized word-set Jaccard similarity (body threshold 0.32 or identical normalized title word set), identifying 30 lexical/title pairs for text review. Supplementary review of all candidate titles, characters, settings, known translation pairs and related folktales identified cross-language similarities that lexical overlap alone would miss. This is a conservative discovery process, not proof that all cross-language semantic matches have been found. Similar themes alone do not establish equivalence. Seven in-scope pairs (14 distinct passage IDs, 65 linked questions) were shortlisted for detailed review of source text and question payloads including options, answer keys and written marking points where present. The eighth pair (Max in English/Afrikaans) is excluded by IPS1.8. No actual image has been generated or reviewed.
+
+| Group | Passages | Decision |
+|---|---|---|
+| S01 | Grade 1 Afrikaans/English HL red ball | Blocked pre-answer: object, colour, location, rescuer, order |
+| S02 | Grade 1 Afrikaans/English HL party | Blocked pre-answer: birthday theme, age, food, sequence |
+| S03 | Grade 1 Afrikaans/English HL Naledi lunch | Blocked pre-answer: food differences, helper, cause, emotions |
+| S04 | Grade 6/7 English HL cracked tortoise shell | Conditional: no feast outcome, feather transfer, trick or fall; genre questions constrain imagery |
+| S05 | Grade 4 Afrikaans FAL / Grade 5 Afrikaans HL owl | Conditional: no assessed setting, singing conflict, intervention or outcome |
+| S06 | Grade 5 English HL / Grade 6 Afrikaans FAL sunbird | Conditional: no reward colours, wilted flowers, dew action or moral cue |
+| S07 | Grade 1/2 Afrikaans HL cat rescue | Blocked pre-answer: tree, ladder, rescuer, emotions and order |
+| S08 | Grade 1 Afrikaans/English HL Max | Out of scope |
+
+The 30 lexical/title pairs were checked for plot and scene equivalence. Rejected clusters include kite stories (different colours, characters, location, rescue and outcomes), new-girl stories (different children, activities and endings), school gardens (different crops, obstacles and recipients), birthday variants (different ages and characters), waiting journeys (different transport, companions and actions), seaside stories (shell versus sandcastle), spelling tests (different learners and practice outcomes), the Grade 4 red-ball story (different location and rescuer), road-crossing passages (animal versus child), park versus swings, rain-bringing legends (different cause and resolution), and the unrelated owl storm version. Other supplementary exclusions include the hare split-lip variants (different message, recipients and mechanism), the English owl myth (baobab instead of Sun), distinct tortoise shell-origin myths, weaver fables (different species and conflict resolution), bicycle, market and talent-competition narratives. Reuse of an isolated background, prop or character design is not equivalent to reusing a final story banner.
+
+All seven in-scope pairs were reviewed against source bank question payloads; the 65 total reconciles with linked catalogue prompts, including four written questions for the Grade 6/7 tortoise pair. Three conditional pairs cover 27 linked questions. The shared compositions proposed in the records are preliminary constraints only; they may ultimately be too generic, or fail the full scene-specific assessment. No candidate receives approvedQuestionIds, and none may be used at runtime without a later exact artwork approval. Blocked sharing does not establish that separate literal artwork is safe. Separate post-answer visuals, generic decorative backgrounds or deferring artwork are options for future presentation design, not approved changes.
+
+297 eligible passage variants remain. With zero approved sharing groups the provisional planning count remains 297 individual passage assignments; if all three disjoint conditional pairs are eventually approved for a single shared asset each, the illustrative scenario becomes 294 assets. This is not a final asset count; individual scene feasibility and question-specific restrictions may also change it. The generator now validates group IDs, membership, disjointness, scope, passage hashes, linked question counts and empty approval lists; the workflow triggers when sharing evidence changes. Decisions commit ee874a2de4990a25a363722ed915e97a931809fb; validation commit a8f88f9e19aaf45ead3091df0836278bdccf6aac; workflow trigger commit f70d4a71b175fff08c0e1142c054c40a30a0a5d8. IPS1.9 validation is pending verification. No application files or assets changed.
 
 ## Catalogue deliverables
 
@@ -82,7 +103,7 @@ Run locally from repository root: node docs/illustration/ips1/inventory.cjs /tmp
 
 The successful job artifact ips1-story-catalogue contains master-catalogue.json, catalogue.csv, summary.json, story-production-queue.json, confirmed-story-catalogue.json, review-queue.json and pilot-queue.json. Each passage record includes source path, key, language, title, exact original text, SHA-256 fingerprints, grade, terms derived from question IDs, genre evidence, complete linked question payloads (including answers and marking evidence where stored), manual decisions where available, and empty artwork approval status. Internal development data only, not a public app payload. Artifacts are subject to GitHub retention; the generator, review decisions and pilot selection are committed.
 
-Four potential cross-language sharing pairs are documented in sharing-candidates.json. None is approved for shared illustration; even equivalent scenes require review of all associated questions, including written items. Do not match by title or name alone.
+Eight assessed pairs are documented in sharing-candidates.json: three conditional in-scope pairs, four blocked pre-answer in-scope pairs, and one out-of-scope descriptive pair. No actual artwork or reuse is approved.
 
 ## First production cohort (briefs pending)
 
@@ -97,6 +118,6 @@ Four potential cross-language sharing pairs are documented in sharing-candidates
 9. The Solo — Grade 7 English FAL
 10. Two Seeds — Grade 5 English HL
 
-These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review and scope resolution are complete; resolve potential sharing before settling the overall artwork workload. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
+These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review, scope resolution and sharing assessment are complete; settle the provisional production catalogue next. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
 
-No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through Grade 7 succeeded; IPS1.8 generator validation must be checked separately. Full repository CI is separate and not claimed.
+No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through IPS1.8 succeeded; IPS1.9 generator validation must be checked separately. Full repository CI is separate and not claimed.
