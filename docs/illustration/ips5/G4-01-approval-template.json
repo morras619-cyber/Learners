@@ -149,7 +149,14 @@
       "inputFile": "g4-engfal-thabo-and-the-lost-goat-v01.png",
       "exactContentSha256": "1c553dc461649ffad20a7880138125c6a1227f3549f6e1199b223b93ff2194a0",
       "questionSetSha256": "345e4a413a0ebb80412947f5e1f391f1ad248a5b6f6597476cb542b435d41e35",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "fd8cddac478bfaabe283d720a180ba15738315b58d727510ae0595b697505c36",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Thabo searching along a rural homestead path in the approved expressive 3D cartoon style; missing goat and discovery concealed.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/engfal/grade4.json",
