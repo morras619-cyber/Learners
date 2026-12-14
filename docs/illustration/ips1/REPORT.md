@@ -11,17 +11,21 @@ Status: complete automated source inventory; partial manual genre and scene revi
 
 The initial scan (run 49334746479) found nine previously reviewed stories, 211 story candidates, 16 conflicting signals, 272 other-format candidates and 339 unclassified passages.
 
-After reading the full Grade 1 and Grade 2 corpora and selected higher-grade passages, review-decisions.json records 230 manual decisions:
-- 141 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2).
+After reading the full Grade 1–3 corpora and selected higher-grade passages, review-decisions.json records 337 manual decisions:
+- 189 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 12 in higher grades).
 - Three confirmed chapter extracts, tracked separately.
-- 77 confirmed other-format texts.
+- 136 confirmed other-format texts.
 - Nine borderline descriptive texts, requiring a scope decision.
 
-The remaining 617 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+The remaining 510 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
 
 ## Grade 2 review checkpoint
 
 All 128 Grade 2 variants were read individually: 60 confirmed narratives, 63 other-format texts and five borderline descriptions. Breakdown (story / other / borderline): Afrikaans HL 29 / 38 / 2; Afrikaans FAL 6 / 1 / 3; English HL 15 / 20 / 0; English FAL 10 / 4 / 0. The five borderline passages are Goeie maats, Ons klas se werkies, Ouma se kleipot, Ons dorpie and Tannie Rina se kombuis. Keep these out of the confirmed story production queue pending scope review. All 128 decisions use exact source keys and the previously verified passage text hashes; no duplicate or missing Grade 2 decision was found. Commit 7422f7af968f7bfa01dc860e43d4a2840a0513a8. Grade 1 and Grade 2 are now individually reviewed; remaining by grade: 3 (107), 4 (126), 5 (117), 6 (118), 7 (149). This checkpoint does not approve illustration briefs, scene safety, cross-language sharing or artwork. The catalogue workflow for the new decisions must be checked separately.
+
+## Grade 3 review checkpoint
+
+All 109 Grade 3 variants are individually reviewed (107 new decisions plus two existing decisions). Grade 3 totals: 50 confirmed stories and 59 confirmed other-format texts. Breakdown (story / other): Afrikaans HL 9 / 22; Afrikaans FAL 22 / 2; English HL 10 / 35; English FAL 9 / 0. Standalone dialogue and drama, diary entries, notices, poems, instructional and data formats remain outside the prose narrative queue. A first-person recount with deliberate language errors remains a narrative. Planned activities are not treated as events that have already happened. No new borderline descriptions. Every new decision was matched to its unique source identifier and catalogue text hash, and the two previously reviewed Grade 3 records were preserved. Commit 077f7332a12d5ce8265e0bb85c0fd9d087543157. Remaining by grade: 4 (126), 5 (117), 6 (118), 7 (149). Grade 2 catalogue workflow run 49336786647 completed successfully; Grade 3 workflow validation must be checked separately. No artwork briefs or cross-language matches approved.
 
 ## Catalogue deliverables
 
