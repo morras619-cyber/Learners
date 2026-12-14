@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-02",
+  "entries": [
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t4-verhaal",
+      "language": "af",
+      "filename": "g4-afrhl-die-verlore-sleutel-v01.webp",
+      "inputFile": "g4-afrhl-die-verlore-sleutel-v01.png",
+      "exactContentSha256": "11d12d21efdc74d48f921ed19ac361b2c0e688adb531b77dd69471d794c8e21b",
+      "questionSetSha256": "d2e0e11a61c1a0a741374b74282ab5823292fc8939bb9daeb151994b6cb65b17",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-novelette2",
+      "language": "af",
+      "filename": "g4-afrhl-lara-en-die-nuwe-skool-v01.webp",
+      "inputFile": "g4-afrhl-lara-en-die-nuwe-skool-v01.png",
+      "exactContentSha256": "4541ac8eec58a98c41e321bf8842e26ce52ce82aeb683d9433f5dbc35b0beeee",
+      "questionSetSha256": "2a7d0a6d4b31353e8a81366bc1e2e9ddf9a9e6a109c53fd73a30d6484068723e",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-kortverhaal2",
+      "language": "af",
+      "filename": "g4-afrhl-oupa-se-vlieer-v01.webp",
+      "inputFile": "g4-afrhl-oupa-se-vlieer-v01.png",
+      "exactContentSha256": "5ff2fe8f49a06f0f7a31693767b5de5b87a5b89b2d1dec7398870086be72ea61",
+      "questionSetSha256": "2567a2778a780cd2d4b25c99aaac085483ebd144add73e43ef16f67c094e5e8f",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t3-mite",
+      "language": "af",
+      "filename": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp",
+      "inputFile": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.png",
+      "exactContentSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
+      "questionSetSha256": "b588a944f3dab81abd6ef536cc2a62e17a2dbe1fa250d428d739cecc78cf4d67",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t4-kortverhaal",
+      "language": "af",
+      "filename": "g4-afrfal-die-verlore-tand-v01.webp",
+      "inputFile": "g4-afrfal-die-verlore-tand-v01.png",
+      "exactContentSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
+      "questionSetSha256": "3ffc317de05769e295696c325866cbb867a74dbc1ddac9587737b24400eef0e7",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-novelle2",
+      "language": "af",
+      "filename": "g4-afrfal-ntombi-se-nuwe-skool-v01.webp",
+      "inputFile": "g4-afrfal-ntombi-se-nuwe-skool-v01.png",
+      "exactContentSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
+      "questionSetSha256": "41fa8039403960fefc2ee867a6c792510ae616d4190f1b5252818f59f53bc934",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t3-myth",
+      "language": "en",
+      "filename": "g4-enghl-how-the-zebra-got-its-stripes-v01.webp",
+      "inputFile": "g4-enghl-how-the-zebra-got-its-stripes-v01.png",
+      "exactContentSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
+      "questionSetSha256": "26597cf9396b66fbcb7e58872df77a61f31f23e91f541644bd7e68920d932803",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-story",
+      "language": "en",
+      "filename": "g4-enghl-the-new-girl-v01.webp",
+      "inputFile": "g4-enghl-the-new-girl-v01.png",
+      "exactContentSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
+      "questionSetSha256": "1c595226af313e78adaa3683d68b3ca9416a9cc6e8dcefc93b1ebaf4fb9fde9a",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t3-myth",
+      "language": "en",
+      "filename": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp",
+      "inputFile": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.png",
+      "exactContentSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
+      "questionSetSha256": "780dd65d643fe08d2aff59caba3bba6c63d2059b821deaa38dfd13db896ccf37",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-story",
+      "language": "en",
+      "filename": "g4-engfal-the-lost-shoe-v01.webp",
+      "inputFile": "g4-engfal-the-lost-shoe-v01.png",
+      "exactContentSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
+      "questionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
+      "visualApproved": false
+    }
+  ]
+}
