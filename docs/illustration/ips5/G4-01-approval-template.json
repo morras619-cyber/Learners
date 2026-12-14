@@ -61,7 +61,15 @@
       "inputFile": "g4-afrfal-mia-en-die-muis-v01.png",
       "exactContentSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
       "questionSetSha256": "985fd930c9dbebca89014c376229dce9dbd596dba1f9a7aa422f301df02a1a1d",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "62b4d163041f7f9a9e8e9f4fff3813e15a1fa18be176e8bd4b894e20c5b8dd4f",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Mia opening her schoolbag in an expressive 3D cartoon classroom.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ],
+      "reviewNote": "Founder visual approval recorded. Before packaging, resolve answer leakage from mouse and cheese drawings on the classroom board; any revised image requires renewed approval."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
