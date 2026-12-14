@@ -136,6 +136,9 @@ export default function ReadingComprehension({
   const compact = height < 740 || fontScale > 1.2;
   const signWidth = Math.min(frameWidth - gutter * 2, compact ? 220 : 330);
   const signHeight = signWidth * SIGN_RATIO;
+  // The track ends 21dp above the header bottom; the rope tips have ~6% top padding.
+  // Lift the board into that space so the ropes meet the track without covering its fill.
+  const signLift = Math.round(21 + signHeight * 0.06);
   const footerPadding = Math.max(12, insets.bottom + 8);
   // Small phones keep every pixel for the passage: no foliage and no companion in the footer.
   const roomy = width >= 360 && height >= 740 && fontScale <= 1.2;
@@ -152,8 +155,11 @@ export default function ReadingComprehension({
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        <View style={[s.headerBand, { height: signHeight * 0.66 }]} pointerEvents="none" />
-        <View style={[s.sign, { width: signWidth, height: signHeight }]}>
+        <View
+          style={[s.headerBand, { height: signHeight * 0.66 - signLift }]}
+          pointerEvents="none"
+        />
+        <View style={[s.sign, { width: signWidth, height: signHeight, marginTop: -signLift }]}>
           <Image source={SIGN} style={s.signImage} resizeMode="contain" />
           {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
           <View style={s.signTextBox}>
