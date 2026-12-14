@@ -685,7 +685,7 @@ const s = StyleSheet.create({
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
   // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
-  readingRoot: { paddingHorizontal: 0, paddingBottom: 0, gap: 8 },
+  readingRoot: { padding: 0, gap: 0 },
   readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" },
   readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
   readingTrack: { backgroundColor: "#A9D0C9" },

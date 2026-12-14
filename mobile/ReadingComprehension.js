@@ -135,6 +135,8 @@ export default function ReadingComprehension({
   // Shorter phones get a smaller sign so more of the passage shows.
   const compact = height < 740 || fontScale > 1.2;
   const signWidth = Math.min(frameWidth - gutter * 2, compact ? 220 : 330);
+  const signHeight = signWidth * SIGN_RATIO;
+  const footerPadding = Math.max(12, insets.bottom + 8);
   // Small phones keep every pixel for the passage: no foliage and no companion in the footer.
   const roomy = width >= 360 && height >= 740 && fontScale <= 1.2;
   const [tab, setTabState] = useState(() => memory?.get("tab") || "reading");
@@ -150,8 +152,8 @@ export default function ReadingComprehension({
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        <View style={s.headerBand} pointerEvents="none" />
-        <View style={[s.sign, { width: signWidth, height: signWidth * SIGN_RATIO }]}>
+        <View style={[s.headerBand, { height: signHeight * 0.66 }]} pointerEvents="none" />
+        <View style={[s.sign, { width: signWidth, height: signHeight }]}>
           <Image source={SIGN} style={s.signImage} resizeMode="contain" />
           {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
           <View style={s.signTextBox}>
@@ -242,7 +244,7 @@ export default function ReadingComprehension({
           <Text style={s.readAgainNote}>{words.readAgainNote}</Text>
         </View>
       </ScrollView>
-      <View style={[frame, s.footer, { paddingBottom: Math.max(12, insets.bottom + 8) }]}>
+      <View style={[frame, s.footer, { paddingBottom: footerPadding }]}>
         {roomy && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
@@ -253,7 +255,7 @@ export default function ReadingComprehension({
           {roomy && !!buddy && (
             <View
               pointerEvents="none"
-              style={s.mascotSlot}
+              style={[s.mascotSlot, { transform: [{ translateY: footerPadding - 8 }] }]}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
             >
@@ -304,7 +306,6 @@ const s = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: 38,
     backgroundColor: C.teal,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
@@ -459,6 +460,8 @@ const s = StyleSheet.create({
   foliageLeft: { position: "absolute", left: 0, bottom: 0, width: 116, height: 85 },
   foliageRight: { position: "absolute", right: 0, bottom: 0, width: 104, height: 73 },
   footerRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  // The slot ends 8dp into the footer padding. The translateY above uses the remaining
+  // padding to align the full-body companion with the foliage base, not the button centre.
   mascotSlot: { alignSelf: "flex-end", marginBottom: -8 },
   mascot: { width: 102, height: 106 },
   ctaSlot: { flex: 1 },
