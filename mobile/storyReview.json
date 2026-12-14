@@ -130,7 +130,7 @@
     "key": "koek",
     "language": "af",
     "title": "Die koek vir Oupa",
-    "text": "Dit is Oupa Yusuf se verjaarsdag. Ayesha en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Ayesha ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Ayesha dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
+    "text": "Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
     "questions": [
       {
         "id": "AFRHL-G3-T2-03-03-Q1",
@@ -154,7 +154,7 @@
       },
       {
         "id": "AFRHL-G3-T2-03-03-Q6",
-        "prompt": "Hoekom smeer Ayesha versiersel?",
+        "prompt": "Hoekom smeer Anja versiersel?",
         "format": "choose_one"
       },
       {
@@ -266,11 +266,11 @@
     "key": "t3-story-solo",
     "language": "en",
     "title": "The Solo",
-    "text": "Naledi had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Naledi practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Naledi walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
+    "text": "Mila had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Mila practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Mila walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
     "questions": [
       {
         "id": "ENGFAL-G7-T3-02-04-Q4",
-        "prompt": "What kind of conflict does Naledi face?",
+        "prompt": "What kind of conflict does Mila face?",
         "format": "choose_one"
       },
       {
