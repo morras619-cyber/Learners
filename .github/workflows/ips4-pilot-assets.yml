@@ -1,0 +1,16 @@
+name: IPS4 pilot asset integrity
+on:
+  push:
+    branches: [learners-ips1-story-inventory]
+    paths: ["docs/illustration/ips4/**", "docs/illustration/ips3/**", "design/reading-graphics/story-pilot/**", "data/questions/**", ".github/workflows/ips4-pilot-assets.yml"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node docs/illustration/ips4/validate-pilot-assets.cjs
