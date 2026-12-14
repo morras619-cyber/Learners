@@ -492,7 +492,7 @@ export default function LivePractice({
           <View
             style={[
               s.fill,
-                readingShown && s.readingFill,
+              readingShown && s.readingFill,
               {
                 width:
                   (view

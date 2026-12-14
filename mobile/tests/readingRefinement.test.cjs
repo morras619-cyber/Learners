@@ -8,7 +8,12 @@ test("explicit drama styling preserves every character", () => {
   assert.equal(layout.script, true);
   assert.equal(joinPassage(layout), text);
   for (const p of layout.paragraphs) {
-    assert.equal(scriptLines(p.text).map((line) => line.speaker + line.rest).join("\n"), p.text);
+    assert.equal(
+      scriptLines(p.text)
+        .map((line) => line.speaker + line.rest)
+        .join("\n"),
+      p.text,
+    );
   }
   assert.equal(scriptLines("(Mia staan op.)")[0].stage, true);
   assert.equal(scriptLines("MIA: (sag) Hallo.")[0].speaker, "MIA:");

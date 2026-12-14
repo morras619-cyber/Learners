@@ -255,10 +255,7 @@ export default function ReadingComprehension({
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
             >
-              <Mascot
-                source={mascotExpression(buddy, "full")}
-                style={s.mascot}
-              />
+              <Mascot source={mascotExpression(buddy, "full")} style={s.mascot} />
             </View>
           )}
           <View style={s.ctaSlot}>
