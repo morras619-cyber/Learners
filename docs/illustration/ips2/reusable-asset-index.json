@@ -258,12 +258,12 @@
       "id": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
       "priority": 6,
       "title": "Die koek vir Oupa",
-      "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+      "textSha256": "292e463302b881cea790efc27b414af5fa522dac67ffd89e7692f34de1691f8e",
       "setting": "Kitchen; birthday",
       "characters": [
-        "Ayesha",
+        "Anja",
         "mother",
-        "Oupa Yusuf"
+        "Oupa Koos"
       ],
       "environmentFamilyHints": [
         "E01"
