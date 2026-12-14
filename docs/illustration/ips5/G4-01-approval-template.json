@@ -62,14 +62,14 @@
       "exactContentSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
       "questionSetSha256": "985fd930c9dbebca89014c376229dce9dbd596dba1f9a7aa422f301df02a1a1d",
       "visualApproved": true,
-      "approvedInputSha256": "62b4d163041f7f9a9e8e9f4fff3813e15a1fa18be176e8bd4b894e20c5b8dd4f",
+      "approvedInputSha256": "1f150723ce250e525ff72deef14566507a361fef23ecebde369f9036031ce875",
       "approvedOn": "2026-12-15",
-      "approvedScene": "Mia opening her schoolbag in an expressive 3D cartoon classroom.",
+      "approvedScene": "Revised Mia reacting with surprise and fear while opening her schoolbag; neutral flower, star and book drawings replace mouse and cheese illustrations.",
       "approvedInputDimensions": [
         1774,
         887
       ],
-      "reviewNote": "Founder visual approval recorded. Before packaging, resolve answer leakage from mouse and cheese drawings on the classroom board; any revised image requires renewed approval."
+      "reviewNote": "Founder approved revised image. Earlier version superseded; mouse and cheese drawings removed, opening reaction corrected. Exact revised PNG bytes hashed locally."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
