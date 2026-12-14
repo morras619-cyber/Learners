@@ -7,8 +7,8 @@
   "passages": {
     "hondjie": {
       "af": {
-        "title": "Naledi en die hondjie",
-        "text": "Naledi stap saam met haar ouma mark toe. Langs die pad hoor sy 'n hondjie tjank. Hy sit onder 'n bos en bewe. Hy het 'n blou halsband met 'n foonnommer op. Ouma bel die nommer. 'n Seun met die naam Daniël kom aangehardloop. \"Spikkels!\" roep hy. Hy tel die hondjie op en druk hom styf vas. \"Baie dankie,\" sê Daniël. Naledi glimlag. Sy en Ouma stap verder mark toe."
+        "title": "Marli en die hondjie",
+        "text": "Marli stap saam met haar ouma mark toe. Langs die pad hoor sy 'n hondjie tjank. Hy sit onder 'n bos en bewe. Hy het 'n blou halsband met 'n foonnommer op. Ouma bel die nommer. 'n Seun met die naam Daniël kom aangehardloop. \"Spikkels!\" roep hy. Hy tel die hondjie op en druk hom styf vas. \"Baie dankie,\" sê Daniël. Marli glimlag. Sy en Ouma stap verder mark toe."
       }
     },
     "boontjie": {
@@ -31,14 +31,14 @@
     },
     "vlieer": {
       "af": {
-        "title": "Kagiso se vlieër",
-        "text": "Kagiso maak 'n vlieër van papier, stokkies en tou. Hy verf dit rooi en geel. Op Saterdag stap hy en sy sussie Lindiwe na die oop veld. Die wind waai sterk. Die vlieër vlieg hoog bo die bome. Skielik raak die tou los! Die vlieër dryf weg en sak in 'n hoë boom neer. Lindiwe kyk op. \"Ons kan nie so hoog klim nie,\" sê sy. Kagiso dink 'n rukkie. Dan glimlag hy. \"Ek weet wie 'n lang leer het,\" sê hy."
+        "title": "Pieter se vlieër",
+        "text": "Pieter maak 'n vlieër van papier, stokkies en tou. Hy verf dit rooi en geel. Op Saterdag stap hy en sy sussie Anke na die oop veld. Die wind waai sterk. Die vlieër vlieg hoog bo die bome. Skielik raak die tou los! Die vlieër dryf weg en sak in 'n hoë boom neer. Anke kyk op. \"Ons kan nie so hoog klim nie,\" sê sy. Pieter dink 'n rukkie. Dan glimlag hy. \"Ek weet wie 'n lang leer het,\" sê hy."
       }
     },
     "krap": {
       "af": {
         "title": "By die see",
-        "text": "\"Kyk, 'n krap!\" roep Zanele.\n\"Waar?\" vra haar broer Ruan.\n\"Daar by die klip,\" sê Zanele.\nRuan lag: \"Hy is so klein!\"\nMa sê: \"Moenie hom optel nie.\""
+        "text": "\"Kyk, 'n krap!\" roep Mieke.\n\"Waar?\" vra haar broer Ruan.\n\"Daar by die klip,\" sê Mieke.\nRuan lag: \"Hy is so klein!\"\nMa sê: \"Moenie hom optel nie.\""
       }
     },
     "biblioteek": {
@@ -134,7 +134,7 @@
     "toneel": {
       "af": {
         "title": "Die verlore sleutel",
-        "text": "KARAKTERS: Ma, Tumelo, Refilwe\n(Ma staan by die voordeur. Sy soek in haar handsak.)\nMA: Waar is my sleutel? Ons is laat!\nTUMELO: Het Ma in die kombuis gekyk?\nMA: Ja, en in die motor.\nREFILWE: (lag) Ma, kyk na Ma se hand!\nMA: (skaam) O, hier is dit!"
+        "text": "KARAKTERS: Ma, Stefan, Leah\n(Ma staan by die voordeur. Sy soek in haar handsak.)\nMA: Waar is my sleutel? Ons is laat!\nSTEFAN: Het Ma in die kombuis gekyk?\nMA: Ja, en in die motor.\nLEAH: (lag) Ma, kyk na Ma se hand!\nMA: (skaam) O, hier is dit!"
       }
     },
     "pikkewyn": {
@@ -152,7 +152,7 @@
     "beursie": {
       "af": {
         "title": "Die beursie",
-        "text": "Op pad huis toe kry Lindiwe en Ricardo 'n beursie op die sypaadjie. Daar is R200 in. \"Ons kan lekkers koop!\" sê Ricardo. Lindiwe skud haar kop. \"Dit is nie ons s'n nie,\" sê sy. In die beursie is 'n kaartjie met 'n naam en adres: Mevrou Dlamini, Rosestraat 12. Die twee stap saam soontoe. Mevrou Dlamini is baie bly. \"Dit is my kosgeld vir die maand,\" sê sy. Ricardo voel skaam, maar ook trots. \"Ons het die regte ding gedoen,\" sê hy."
+        "text": "Op pad huis toe kry Lize en Ricardo 'n beursie op die sypaadjie. Daar is R200 in. \"Ons kan lekkers koop!\" sê Ricardo. Lize skud haar kop. \"Dit is nie ons s'n nie,\" sê sy. In die beursie is 'n kaartjie met 'n naam en adres: Mevrou Dlamini, Rosestraat 12. Die twee stap saam soontoe. Mevrou Dlamini is baie bly. \"Dit is my kosgeld vir die maand,\" sê sy. Ricardo voel skaam, maar ook trots. \"Ons het die regte ding gedoen,\" sê hy."
       }
     },
     "supersap": {
@@ -1889,12 +1889,12 @@
       "af": {
         "prompt": "Wie is die hoofkarakter?",
         "options": {
-          "a": "Naledi",
+          "a": "Marli",
           "b": "Die verkoper",
           "c": "Die onderwyser"
         },
         "hint": "Oor wie gaan die storie van die begin tot die einde?",
-        "why": "Die storie gaan oor Naledi. Sy hoor die hondjie en help hom."
+        "why": "Die storie gaan oor Marli. Sy hoor die hondjie en help hom."
       },
       "answer": "a",
       "passage": "hondjie"
@@ -1911,7 +1911,7 @@
           "c": "'n Hond wat kos steel"
         },
         "hint": "Wat is die belangrikste ding wat gebeur?",
-        "why": "Naledi en Ouma help 'n verlore hondjie om by Daniël uit te kom."
+        "why": "Marli en Ouma help 'n verlore hondjie om by Daniël uit te kom."
       },
       "answer": "a",
       "passage": "hondjie"
@@ -1925,7 +1925,7 @@
         "options": {
           "a": "Daniël",
           "b": "Ouma",
-          "c": "Naledi"
+          "c": "Marli"
         },
         "hint": "Wie roep die hondjie se naam?",
         "why": "Daniël roep \"Spikkels!\" en tel sy hondjie op."
@@ -1986,13 +1986,13 @@
       "af": {
         "prompt": "Sit die gebeure in volgorde.",
         "options": {
-          "a": "Naledi hoor 'n hondjie.",
+          "a": "Marli hoor 'n hondjie.",
           "b": "Ouma bel die nommer.",
           "c": "Daniël kom aangehardloop.",
-          "d": "Naledi en Ouma stap verder."
+          "d": "Marli en Ouma stap verder."
         },
         "hint": "Wat gebeur eerste in die storie?",
-        "why": "Eers hoor Naledi die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder."
+        "why": "Eers hoor Marli die hondjie, dan bel Ouma, dan kom Daniël, en laaste stap hulle verder."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "hondjie"
@@ -2283,14 +2283,14 @@
       "objective": "AFRHL-G3-T1-03-06",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat gaan Kagiso volgende doen?",
+        "prompt": "Wat gaan Pieter volgende doen?",
         "options": {
           "a": "'n Leer gaan haal",
           "b": "Huis toe gaan en slaap",
           "c": "'n Nuwe bal koop"
         },
-        "hint": "Lees wat Kagiso aan die einde sê.",
-        "why": "Kagiso weet wie 'n lang leer het. Hy gaan seker die leer gaan haal."
+        "hint": "Lees wat Pieter aan die einde sê.",
+        "why": "Pieter weet wie 'n lang leer het. Hy gaan seker die leer gaan haal."
       },
       "answer": "a",
       "passage": "vlieer"
@@ -2304,7 +2304,7 @@
         "options": {
           "a": "Die wind het sterk gewaai",
           "b": "Dit was nag",
-          "c": "Lindiwe het dit gegooi"
+          "c": "Anke het dit gegooi"
         },
         "hint": "Wat het die vlieër nodig om te vlieg?",
         "why": "Die wind het sterk gewaai, en dit het die vlieër hoog gedra."
@@ -2317,13 +2317,13 @@
       "objective": "AFRHL-G3-T1-03-06",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom glimlag Kagiso aan die einde?",
+        "prompt": "Hoekom glimlag Pieter aan die einde?",
         "options": {
           "a": "Hy het 'n plan",
           "b": "Die vlieër is stukkend",
           "c": "Hy is moeg"
         },
-        "hint": "Wat dink Kagiso net voor hy glimlag?",
+        "hint": "Wat dink Pieter net voor hy glimlag?",
         "why": "Hy het aan 'n plan gedink: iemand met 'n lang leer."
       },
       "answer": "a",
@@ -2340,8 +2340,8 @@
           "b": "Die boom is nat",
           "c": "Hulle is te moeg"
         },
-        "hint": "Lees wat Lindiwe sê.",
-        "why": "Lindiwe sê: \"Ons kan nie so hoog klim nie.\""
+        "hint": "Lees wat Anke sê.",
+        "why": "Anke sê: \"Ons kan nie so hoog klim nie.\""
       },
       "answer": "a",
       "passage": "vlieer"
@@ -2351,9 +2351,9 @@
       "objective": "AFRHL-G3-T1-03-06",
       "format": "true_false",
       "af": {
-        "prompt": "Kagiso het die vlieër self gemaak.",
+        "prompt": "Pieter het die vlieër self gemaak.",
         "hint": "Lees die eerste sin.",
-        "why": "Kagiso maak die vlieër van papier, stokkies en tou."
+        "why": "Pieter maak die vlieër van papier, stokkies en tou."
       },
       "answer": "true",
       "passage": "vlieer"
@@ -2383,7 +2383,7 @@
         "prompt": "Wat is 'n goeie nuwe titel?",
         "options": {
           "a": "Die vlieër in die boom",
-          "b": "Lindiwe se verjaarsdag",
+          "b": "Anke se verjaarsdag",
           "c": "Die rooi bal"
         },
         "hint": "Waaroor gaan die meeste van die storie?",
@@ -2446,14 +2446,14 @@
       "objective": "AFRHL-G3-T1-03-07",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat roep Zanele eerste?",
+        "prompt": "Wat roep Mieke eerste?",
         "options": {
           "a": "Kyk, 'n krap!",
           "b": "Waar?",
           "c": "Moenie hom optel nie."
         },
         "hint": "Lees die eerste reël.",
-        "why": "Zanele roep: \"Kyk, 'n krap!\""
+        "why": "Mieke roep: \"Kyk, 'n krap!\""
       },
       "answer": "a",
       "passage": "krap"
@@ -2493,7 +2493,7 @@
         "prompt": "Wie vra: \"Waar?\"",
         "options": {
           "a": "Ruan",
-          "b": "Zanele",
+          "b": "Mieke",
           "c": "Ma"
         },
         "hint": "Lees die tweede reël.",
@@ -2526,7 +2526,7 @@
       "af": {
         "prompt": "Ruan sê: \"Daar by die klip.\"",
         "hint": "Lees die derde reël. Wie praat daar?",
-        "why": "Zanele sê: \"Daar by die klip.\" Ruan vra net: \"Waar?\""
+        "why": "Mieke sê: \"Daar by die klip.\" Ruan vra net: \"Waar?\""
       },
       "answer": "false",
       "passage": "krap"
@@ -7913,12 +7913,12 @@
       "af": {
         "prompt": "Wie is die karakters?",
         "options": {
-          "a": "Ma, Tumelo en Refilwe",
+          "a": "Ma, Stefan en Leah",
           "b": "Pa en Ouma",
           "c": "Juffrou en die klas"
         },
         "hint": "Lees die eerste reël.",
-        "why": "Die karakters is Ma, Tumelo en Refilwe."
+        "why": "Die karakters is Ma, Stefan en Leah."
       },
       "answer": "a",
       "passage": "toneel"
@@ -7968,8 +7968,8 @@
           "b": "In die kombuis",
           "c": "In die motor"
         },
-        "hint": "Lees wat Refilwe sê.",
-        "why": "Refilwe sê Ma moet na haar hand kyk. Die sleutel is in Ma se hand."
+        "hint": "Lees wat Leah sê.",
+        "why": "Leah sê Ma moet na haar hand kyk. Die sleutel is in Ma se hand."
       },
       "answer": "a",
       "passage": "toneel"
@@ -7981,12 +7981,12 @@
       "af": {
         "prompt": "Wie sien die sleutel eerste?",
         "options": {
-          "a": "Refilwe",
-          "b": "Tumelo",
+          "a": "Leah",
+          "b": "Stefan",
           "c": "Ma"
         },
         "hint": "Wie lag en wys?",
-        "why": "Refilwe sien die sleutel in Ma se hand."
+        "why": "Leah sien die sleutel in Ma se hand."
       },
       "answer": "a",
       "passage": "toneel"
@@ -7996,7 +7996,7 @@
       "objective": "AFRHL-G3-T3-03-09",
       "format": "true_false",
       "af": {
-        "prompt": "Tumelo sê: Ons is laat!",
+        "prompt": "Stefan sê: Ons is laat!",
         "hint": "Kyk na die naam voor die woorde.",
         "why": "Ma sê: Ons is laat!"
       },
@@ -9931,14 +9931,14 @@
       "objective": "AFRHL-G3-T4-03-02",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe sou jy Lindiwe beskryf?",
+        "prompt": "Hoe sou jy Lize beskryf?",
         "options": {
           "a": "Eerlik",
           "b": "Lui",
           "c": "Gierig"
         },
-        "hint": "Wat sê Lindiwe oor die geld?",
-        "why": "Lindiwe sê die geld is nie hulle s'n nie. Sy is eerlik."
+        "hint": "Wat sê Lize oor die geld?",
+        "why": "Lize sê die geld is nie hulle s'n nie. Sy is eerlik."
       },
       "answer": "a",
       "passage": "beursie"

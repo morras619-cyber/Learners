@@ -20,7 +20,7 @@
     "new-girl": {
       "en": {
         "title": "The new girl",
-        "text": "A new girl came to our class. She stood by the door and looked at the floor. \"Hello, I'm Lerato,\" she said softly.\n\nAt break, Thabo saw her sitting alone. \"Do you want to play ball with us?\" he asked.\n\nLerato smiled. \"Yes, please!\" she said. Soon everyone was laughing and playing. Lerato wasn't sad any more."
+        "text": "A new girl came to our class. She stood by the door and looked at the floor. \"Hello, I'm Lerato,\" she said softly.\n\nAt break, Daniel saw her sitting alone. \"Do you want to play ball with us?\" he asked.\n\nLerato smiled. \"Yes, please!\" she said. Soon everyone was laughing and playing. Lerato wasn't sad any more."
       }
     },
     "wind": {
@@ -32,7 +32,7 @@
     "help": {
       "en": {
         "title": "Who will help?",
-        "text": "Zola had a big bucket of water to carry home. \"Who will help me?\" she asked.\n\n\"Not me,\" said Brother. \"I am busy.\"\n\n\"Not me,\" said Sister. \"I am tired.\"\n\nSo Zola carried it alone, step by step. That night, she made sweet tea with the water. \"Who wants tea?\" she asked.\n\n\"Me!\" said everyone.\n\nZola laughed. \"Next time, help me carry the water!\""
+        "text": "Kayla had a big bucket of water to carry home. \"Who will help me?\" she asked.\n\n\"Not me,\" said Brother. \"I am busy.\"\n\n\"Not me,\" said Sister. \"I am tired.\"\n\nSo Kayla carried it alone, step by step. That night, she made sweet tea with the water. \"Who wants tea?\" she asked.\n\n\"Me!\" said everyone.\n\nKayla laughed. \"Next time, help me carry the water!\""
       }
     },
     "bridge": {
@@ -146,7 +146,7 @@
     "shoe": {
       "en": {
         "title": "Where is the shoe?",
-        "text": "Ama couldn't find her shoe. \"Where is it?\" she asked.\n\nShe looked under Dad's bed. It wasn't there. She looked in the bath. It wasn't there.\n\nThen she saw the dog's basket. \"There it is!\" she laughed. Rex was fast asleep on her shoe."
+        "text": "Priya couldn't find her shoe. \"Where is it?\" she asked.\n\nShe looked under Dad's bed. It wasn't there. She looked in the bath. It wasn't there.\n\nThen she saw the dog's basket. \"There it is!\" she laughed. Rex was fast asleep on her shoe."
       }
     },
     "rain": {
@@ -157,8 +157,8 @@
     },
     "kite": {
       "en": {
-        "title": "Musa's kite",
-        "text": "Musa made a kite from paper and two sticks. He ran with it, but it fell down.\n\n\"Add a long tail,\" said his sister Lindi.\n\nMusa tied old ribbons to the kite. He ran again. This time the wind lifted the kite high into the sky.\n\n\"It flies!\" Musa shouted. Lindi clapped her hands."
+        "title": "Liam's kite",
+        "text": "Liam made a kite from paper and two sticks. He ran with it, but it fell down.\n\n\"Add a long tail,\" said his sister Sophie.\n\nLiam tied old ribbons to the kite. He ran again. This time the wind lifted the kite high into the sky.\n\n\"It flies!\" Liam shouted. Sophie clapped her hands."
       }
     },
     "birds": {
@@ -206,7 +206,7 @@
     "cup": {
       "en": {
         "title": "The blue cup",
-        "text": "Tumi knocked Gran's blue cup off the table. It broke into three pieces.\n\nTumi hid the pieces in the bin. Later, Gran looked everywhere for her cup. Tumi felt bad.\n\n\"Gran, I broke your cup,\" she said quietly.\n\nGran gave her a hug. \"Thank you for telling me. We can glue it together.\""
+        "text": "Maya knocked Gran's blue cup off the table. It broke into three pieces.\n\nMaya hid the pieces in the bin. Later, Gran looked everywhere for her cup. Maya felt bad.\n\n\"Gran, I broke your cup,\" she said quietly.\n\nGran gave her a hug. \"Thank you for telling me. We can glue it together.\""
       }
     },
     "dict": {
@@ -242,7 +242,7 @@
     "ball": {
       "en": {
         "title": "Whose ball?",
-        "text": "Neo and Pule found a ball in the park. \"It's mine!\" said Neo. \"No, I saw it first!\" said Pule. They pulled and pulled.\n\nA girl came past. \"That's my ball,\" she said. \"But you can both play with me.\"\n\nSo the three children played together until the sun went down."
+        "text": "Arjun and Pule found a ball in the park. \"It's mine!\" said Arjun. \"No, I saw it first!\" said Pule. They pulled and pulled.\n\nA girl came past. \"That's my ball,\" she said. \"But you can both play with me.\"\n\nSo the three children played together until the sun went down."
       }
     },
     "chairs": {
@@ -260,7 +260,7 @@
     "bread-shop": {
       "en": {
         "title": "At the shop",
-        "text": "Shopkeeper: Good morning! Can I help you?\nNomsa: Yes, please. I need a loaf of bread.\nShopkeeper: Here you are. That is R15.\nNomsa: Thank you!"
+        "text": "Shopkeeper: Good morning! Can I help you?\nEmily: Yes, please. I need a loaf of bread.\nShopkeeper: Here you are. That is R15.\nEmily: Thank you!"
       }
     },
     "river": {
@@ -1666,14 +1666,14 @@
       "objective": "ENGHL-G3-T1-03-04",
       "format": "choose_one",
       "en": {
-        "prompt": "Which words did Thabo say?",
+        "prompt": "Which words did Daniel say?",
         "options": {
           "a": "Do you want to play ball with us?",
           "b": "Yes, please!",
           "c": "Hello, I'm Lerato"
         },
-        "hint": "Look for the inverted commas near Thabo's name.",
-        "why": "Thabo asked, \"Do you want to play ball with us?\""
+        "hint": "Look for the inverted commas near Daniel's name.",
+        "why": "Daniel asked, \"Do you want to play ball with us?\""
       },
       "answer": "a",
       "passage": "new-girl"
@@ -1746,7 +1746,7 @@
           "b": "Dad is lying in the bed",
           "c": "many beds for many dads"
         },
-        "hint": "Read the sentence. Whose bed did Ama look under?",
+        "hint": "Read the sentence. Whose bed did Priya look under?",
         "why": "Dad's bed: the 's shows that the bed belongs to Dad."
       },
       "answer": "a",
@@ -1761,7 +1761,7 @@
       "format": "choose_all",
       "passage": "shoe",
       "en": {
-        "prompt": "Tap the words Ama says.",
+        "prompt": "Tap the words Priya says.",
         "options": {
           "a": "Where is it?",
           "b": "It wasn't there.",
@@ -1769,7 +1769,7 @@
           "d": "Rex was fast asleep"
         },
         "hint": "Look for the inverted commas.",
-        "why": "Ama says the words inside the inverted commas: \"Where is it?\" and \"There it is!\""
+        "why": "Priya says the words inside the inverted commas: \"Where is it?\" and \"There it is!\""
       },
       "answer": ["a", "c"]
     },
@@ -1959,9 +1959,9 @@
       "en": {
         "prompt": "What might happen the next day?",
         "options": {
-          "a": "Lerato plays with Thabo again.",
+          "a": "Lerato plays with Daniel again.",
           "b": "Lerato sits alone.",
-          "c": "Thabo is new."
+          "c": "Daniel is new."
         },
         "hint": "Think about how the story ends.",
         "why": "Lerato is happy with her new friends, so she will play again."
@@ -2013,9 +2013,9 @@
       "format": "true_false",
       "passage": "new-girl",
       "en": {
-        "prompt": "Thabo was kind to Lerato.",
-        "hint": "What did Thabo do when he saw Lerato alone?",
-        "why": "True. Thabo saw her alone and asked her to play."
+        "prompt": "Daniel was kind to Lerato.",
+        "hint": "What did Daniel do when he saw Lerato alone?",
+        "why": "True. Daniel saw her alone and asked her to play."
       },
       "answer": "true",
       "mixUps": {
@@ -2030,12 +2030,12 @@
       "en": {
         "prompt": "Why did the kite fall down?",
         "options": {
-          "a": "Musa ran too slowly.",
+          "a": "Liam ran too slowly.",
           "b": "The sticks were broken.",
           "c": "It had no tail."
         },
-        "hint": "What did Lindi tell Musa to add?",
-        "why": "Lindi said to add a tail. With a tail, the kite flew."
+        "hint": "What did Sophie tell Liam to add?",
+        "why": "Sophie said to add a tail. With a tail, the kite flew."
       },
       "answer": "c",
       "mixUps": {
@@ -2049,14 +2049,14 @@
       "format": "choose_one",
       "passage": "kite",
       "en": {
-        "prompt": "What might Musa do tomorrow?",
+        "prompt": "What might Liam do tomorrow?",
         "options": {
           "a": "Fly his kite again.",
           "b": "Throw his kite away.",
           "c": "Cut the tail off."
         },
-        "hint": "How does Musa feel at the end?",
-        "why": "Musa was happy that his kite flew, so he will want to fly it again."
+        "hint": "How does Liam feel at the end?",
+        "why": "Liam was happy that his kite flew, so he will want to fly it again."
       },
       "answer": "a",
       "mixUps": {
@@ -2070,15 +2070,15 @@
       "format": "best_explanation",
       "passage": "kite",
       "en": {
-        "prompt": "Why did Lindi clap her hands?",
+        "prompt": "Why did Sophie clap her hands?",
         "options": {
           "a": "Because she was glad the kite flew.",
           "b": "Because her hands were cold.",
-          "c": "Because Musa fell down.",
+          "c": "Because Liam fell down.",
           "d": "Because she wanted the kite."
         },
         "hint": "What had just happened when she clapped?",
-        "why": "The kite flew high, and Lindi clapped because she was glad."
+        "why": "The kite flew high, and Sophie clapped because she was glad."
       },
       "answer": "a",
       "mixUps": {
@@ -2093,9 +2093,9 @@
       "format": "true_false",
       "passage": "kite",
       "en": {
-        "prompt": "Lindi gave Musa a good idea.",
-        "hint": "What did Lindi say? What happened after that?",
-        "why": "True. Lindi said to add a tail, and then the kite flew."
+        "prompt": "Sophie gave Liam a good idea.",
+        "hint": "What did Sophie say? What happened after that?",
+        "why": "True. Sophie said to add a tail, and then the kite flew."
       },
       "answer": "true",
       "mixUps": {
@@ -2110,7 +2110,7 @@
         "prompt": "Who is the story mostly about?",
         "options": {
           "a": "Lerato",
-          "b": "Thabo",
+          "b": "Daniel",
           "c": "the teacher"
         },
         "hint": "Who is in the story from start to end?",
@@ -2127,7 +2127,7 @@
         "prompt": "What is the main idea?",
         "options": {
           "a": "Lerato makes new friends.",
-          "b": "Thabo loses his ball.",
+          "b": "Daniel loses his ball.",
           "c": "Lerato goes home early."
         },
         "hint": "What is the whole story about?",
@@ -2144,12 +2144,12 @@
       "en": {
         "prompt": "The main character in this story is ___.",
         "options": {
-          "a": "Zola",
+          "a": "Kayla",
           "b": "Brother",
           "c": "Sister"
         },
         "hint": "Who is in the story from start to end?",
-        "why": "Zola is in the whole story. Brother and Sister are only in part of it."
+        "why": "Kayla is in the whole story. Brother and Sister are only in part of it."
       },
       "answer": "a",
       "mixUps": {
@@ -2186,12 +2186,12 @@
       "en": {
         "prompt": "Who is the main character?",
         "options": {
-          "a": "Lindi",
+          "a": "Sophie",
           "b": "the wind",
-          "c": "Musa"
+          "c": "Liam"
         },
         "hint": "Who is in the story from start to end?",
-        "why": "The story is about Musa and his kite."
+        "why": "The story is about Liam and his kite."
       },
       "answer": "c",
       "mixUps": {
@@ -2207,9 +2207,9 @@
       "en": {
         "prompt": "What is the story mostly about?",
         "options": {
-          "a": "Musa gets his kite to fly.",
-          "b": "Lindi claps her hands.",
-          "c": "Musa buys a new kite."
+          "a": "Liam gets his kite to fly.",
+          "b": "Sophie claps her hands.",
+          "c": "Liam buys a new kite."
         },
         "hint": "Think about the start and the end.",
         "why": "At the start the kite falls. At the end it flies."
@@ -2230,7 +2230,7 @@
         "options": {
           "a": "There it is!",
           "b": "Where is the shoe?",
-          "c": "Ama"
+          "c": "Priya"
         },
         "hint": "A title names the whole story.",
         "why": "The title is at the top: Where is the shoe?"
@@ -2249,7 +2249,7 @@
       "en": {
         "prompt": "Rex is the main character.",
         "hint": "Who is looking for something from start to end?",
-        "why": "False. Ama is the main character. Rex is only at the end."
+        "why": "False. Priya is the main character. Rex is only at the end."
       },
       "answer": "false",
       "mixUps": {
@@ -2265,7 +2265,7 @@
         "options": {
           "a": "Sister",
           "b": "Brother",
-          "c": "Zola"
+          "c": "Kayla"
         },
         "hint": "Look for the words in inverted commas.",
         "why": "\"Not me,\" said Sister. \"I am tired.\""
@@ -2280,8 +2280,8 @@
       "en": {
         "prompt": "What is the story mostly about?",
         "options": {
-          "a": "Nobody helps Zola, but all want tea.",
-          "b": "Zola drinks all the tea.",
+          "a": "Nobody helps Kayla, but all want tea.",
+          "b": "Kayla drinks all the tea.",
           "c": "Brother carries the water."
         },
         "hint": "What happens at the start and the end?",
@@ -2295,7 +2295,7 @@
       "objective": "ENGHL-G3-T1-03-09",
       "format": "choose_one",
       "en": {
-        "prompt": "What does Zola make?",
+        "prompt": "What does Kayla make?",
         "options": {
           "a": "sweet tea",
           "b": "soup",
@@ -2317,10 +2317,10 @@
         "options": {
           "a": "Rex sleeps in his basket.",
           "b": "Dad buys new shoes.",
-          "c": "Ama looks for her shoe."
+          "c": "Priya looks for her shoe."
         },
-        "hint": "What does Ama do in the whole story?",
-        "why": "Ama looks everywhere for her shoe and finds it at the end."
+        "hint": "What does Priya do in the whole story?",
+        "why": "Priya looks everywhere for her shoe and finds it at the end."
       },
       "answer": "c",
       "mixUps": {
@@ -2338,11 +2338,11 @@
         "options": {
           "a": "Add a long tail",
           "b": "It flies!",
-          "c": "Lindi clapped her hands.",
-          "d": "Musa made a kite"
+          "c": "Sophie clapped her hands.",
+          "d": "Liam made a kite"
         },
         "hint": "Look for the inverted commas.",
-        "why": "Lindi says \"Add a long tail\" and Musa says \"It flies!\""
+        "why": "Sophie says \"Add a long tail\" and Liam says \"It flies!\""
       },
       "answer": ["a", "b"]
     },
@@ -2373,14 +2373,14 @@
       "format": "word_bank",
       "passage": "kite",
       "en": {
-        "prompt": "Lindi is Musa's ___.",
+        "prompt": "Sophie is Liam's ___.",
         "options": {
           "a": "friend",
           "b": "sister",
           "c": "mother"
         },
-        "hint": "Read the line where Lindi first speaks.",
-        "why": "The story says: said his sister Lindi."
+        "hint": "Read the line where Sophie first speaks.",
+        "why": "The story says: said his sister Sophie."
       },
       "answer": "b",
       "mixUps": {
@@ -2431,7 +2431,7 @@
           "b": "threw it away",
           "c": "drank it"
         },
-        "hint": "Read the sentence again. What did Zola do with the bucket?",
+        "hint": "Read the sentence again. What did Kayla do with the bucket?",
         "why": "She carried the bucket: she took it home with her."
       },
       "answer": "a",
@@ -2443,7 +2443,7 @@
       "format": "choose_one",
       "passage": "help",
       "en": {
-        "prompt": "Why did Zola carry it alone?",
+        "prompt": "Why did Kayla carry it alone?",
         "options": {
           "a": "Nobody would help her.",
           "b": "The bucket was very small.",
@@ -2464,7 +2464,7 @@
       "format": "word_bank",
       "passage": "help",
       "en": {
-        "prompt": "Zola carried the water step by ___.",
+        "prompt": "Kayla carried the water step by ___.",
         "options": {
           "a": "step",
           "b": "stop",
@@ -2577,7 +2577,7 @@
       "objective": "ENGHL-G3-T1-03-11",
       "format": "choose_one",
       "en": {
-        "prompt": "Which question does Zola ask twice?",
+        "prompt": "Which question does Kayla ask twice?",
         "options": {
           "a": "Who will...?",
           "b": "Where is...?",
@@ -2706,13 +2706,13 @@
       "objective": "ENGHL-G3-T1-03-12",
       "format": "choose_one",
       "en": {
-        "prompt": "What lesson does Zola teach?",
+        "prompt": "What lesson does Kayla teach?",
         "options": {
           "a": "Help others, then share.",
           "b": "Drink lots of tea.",
           "c": "Never carry water."
         },
-        "hint": "Read what Zola says at the end.",
+        "hint": "Read what Kayla says at the end.",
         "why": "Next time, help me carry the water!"
       },
       "answer": "a",
@@ -2723,14 +2723,14 @@
       "objective": "ENGHL-G3-T1-03-12",
       "format": "choose_one",
       "en": {
-        "prompt": "At the end, how is Zola?",
+        "prompt": "At the end, how is Kayla?",
         "options": {
           "a": "She finds it funny.",
           "b": "She is very angry.",
           "c": "She is scared."
         },
         "hint": "Read the last line.",
-        "why": "Zola laughed."
+        "why": "Kayla laughed."
       },
       "answer": "a",
       "passage": "help"
@@ -2823,7 +2823,7 @@
       "en": {
         "prompt": "The story is mostly about Gran.",
         "hint": "Who breaks the cup and decides what to do?",
-        "why": "False. The story is mostly about Tumi."
+        "why": "False. The story is mostly about Maya."
       },
       "answer": "false",
       "mixUps": {
@@ -7190,11 +7190,11 @@
         "prompt": "What is the main idea?",
         "options": {
           "a": "Gran buys a new cup.",
-          "b": "Tumi tells the truth.",
-          "c": "Tumi puts pieces in a bin."
+          "b": "Maya tells the truth.",
+          "c": "Maya puts pieces in a bin."
         },
-        "hint": "What does Tumi decide to do in the end?",
-        "why": "Tumi broke the cup, then told Gran the truth."
+        "hint": "What does Maya decide to do in the end?",
+        "why": "Maya broke the cup, then told Gran the truth."
       },
       "answer": "b",
       "mixUps": {
@@ -7211,9 +7211,9 @@
         "prompt": "Why was telling Gran good?",
         "options": {
           "a": "Because Gran wanted a new cup.",
-          "b": "Because Tumi wanted to play.",
+          "b": "Because Maya wanted to play.",
           "c": "Because Gran could help fix the cup.",
-          "d": "Because the cup was Tumi's."
+          "d": "Because the cup was Maya's."
         },
         "hint": "Read what Gran says at the end.",
         "why": "Gran said, \"We can glue it together.\""
@@ -7233,13 +7233,13 @@
       "en": {
         "prompt": "Put what happened in order.",
         "options": {
-          "a": "Tumi hid the pieces.",
-          "b": "Tumi told Gran.",
+          "a": "Maya hid the pieces.",
+          "b": "Maya told Gran.",
           "c": "The cup broke.",
           "d": "Gran looked for her cup."
         },
         "hint": "What happened first? What happened last?",
-        "why": "Broke, hid, Gran looked, Tumi told."
+        "why": "Broke, hid, Gran looked, Maya told."
       },
       "answer": ["c", "a", "d", "b"]
     },
@@ -7521,14 +7521,14 @@
       "format": "choose_one",
       "passage": "cup",
       "en": {
-        "prompt": "How did Tumi feel after hiding?",
+        "prompt": "How did Maya feel after hiding?",
         "options": {
           "a": "bad",
           "b": "happy",
           "c": "proud"
         },
         "hint": "Read the end of the second part.",
-        "why": "The story says: Tumi felt bad."
+        "why": "The story says: Maya felt bad."
       },
       "answer": "a",
       "mixUps": {
@@ -9676,8 +9676,8 @@
           "b": "The girl is lost.",
           "c": "Both boys want the ball."
         },
-        "hint": "What were Neo and Pule doing?",
-        "why": "Neo and Pule both said the ball was theirs."
+        "hint": "What were Arjun and Pule doing?",
+        "why": "Arjun and Pule both said the ball was theirs."
       },
       "answer": "c",
       "mixUps": {
@@ -9733,7 +9733,7 @@
       "format": "true_false",
       "passage": "ball",
       "en": {
-        "prompt": "The ball belonged to Neo.",
+        "prompt": "The ball belonged to Arjun.",
         "hint": "Read what the girl says.",
         "why": "False. The girl said, \"That's my ball.\""
       },
@@ -10007,7 +10007,7 @@
         "prompt": "How does the story end?",
         "options": {
           "a": "The boys pull and pull the ball.",
-          "b": "Neo takes the ball home.",
+          "b": "Arjun takes the ball home.",
           "c": "The three children play together."
         },
         "hint": "Read the last sentence.",
@@ -10267,14 +10267,14 @@
       "format": "choose_one",
       "passage": "bread-shop",
       "en": {
-        "prompt": "What does Nomsa need?",
+        "prompt": "What does Emily need?",
         "options": {
           "a": "some milk",
           "b": "a loaf of bread",
           "c": "R15"
         },
-        "hint": "Read what Nomsa says first.",
-        "why": "Nomsa: I need a loaf of bread."
+        "hint": "Read what Emily says first.",
+        "why": "Emily: I need a loaf of bread."
       },
       "answer": "b",
       "mixUps": {
@@ -10290,7 +10290,7 @@
       "en": {
         "prompt": "Who says Here you are?",
         "options": {
-          "a": "Nomsa",
+          "a": "Emily",
           "b": "the shopkeeper"
         },
         "hint": "Look at the name before the words.",
