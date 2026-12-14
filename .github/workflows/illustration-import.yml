@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # A queued run must use the latest development branch, not a stale upload commit.
+          ref: learners-mobile-development
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -25,28 +27,61 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install Pillow==12.3.0
       - run: python -m unittest discover -s scripts/illustrations -p "test_*.py"
-      - name: Select one newly uploaded ZIP
+      - name: Validate and stage every pending approved batch
         id: batch
-        env:
-          BEFORE: ${{ github.event.before }}
+        shell: bash
         run: |
           set -euo pipefail
-          mapfile -t archives < <(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- illustration-inbox/ | grep -E '^illustration-inbox/[a-zA-Z0-9-]+\.zip$' || true)
-          if [ "${#archives[@]}" -eq 0 ]; then
-            echo "No new batch; importer tests only."
-            echo "import=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          test "${#archives[@]}" -eq 1
-          echo "import=true" >> "$GITHUB_OUTPUT"
-          echo "path=${archives[0]}" >> "$GITHUB_OUTPUT"
-      - name: Validate and stage approved batch
-        if: steps.batch.outputs.import == 'true'
-        env:
-          ARCHIVE: ${{ steps.batch.outputs.path }}
-        run: |
-          python scripts/illustrations/import_batch.py "$ARCHIVE" --apply | tee /tmp/ips5-report.json
-          cat /tmp/ips5-report.json >> "$GITHUB_STEP_SUMMARY"
+          test "$GITHUB_REF" = refs/heads/learners-mobile-development
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts/illustrations")
+          from import_batch import read_archive, read_json, require, sha
+
+          registry_path = Path("mobile/storyIllustrationRegistry.json")
+          identity = lambda e: (e["source"], e["key"], e["language"])
+          applied = 0
+          for archive in sorted(Path("illustration-inbox").glob("*.zip")):
+              require(re.fullmatch(r"[a-zA-Z0-9-]+\.zip", archive.name), "Invalid archive filename")
+              batch, images = read_archive(archive)
+              registry = {identity(e): e for e in read_json(registry_path.read_bytes())}
+              entries = batch["entries"]
+              require(len({identity(e) for e in entries}) == len(entries), "Duplicate passage in batch")
+              matches = [identity(e) in registry for e in entries]
+              if any(matches):
+                  require(all(matches), "Partially registered archive; manual review required: " + archive.name)
+                  for e in entries:
+                      saved = registry[identity(e)]
+                      require(e.get("visualApproved") is True
+                              and saved["filename"] == e["filename"]
+                              and saved["batchId"] == batch["batchId"]
+                              and saved["exactContentSha256"] == e["exactContentSha256"]
+                              and saved["approvedQuestionSetSha256"] == e["questionSetSha256"]
+                              and saved["approvedInputSha256"] == e["approvedInputSha256"]
+                              and sha(images[e["inputFile"]]) == e["approvedInputSha256"],
+                              "Registered archive differs from approval: " + archive.name)
+                      delivery = Path("mobile/assets/story-illustrations") / saved["filename"]
+                      require(sha(delivery.read_bytes()) == saved["sha256"],
+                              "Registered image changed: " + saved["filename"])
+                  print("Already integrated and verified:", archive.name)
+                  continue
+              result = subprocess.check_output(
+                  [sys.executable, "scripts/illustrations/import_batch.py", str(archive), "--apply"],
+                  text=True)
+              print(result)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+                  report.write("### " + archive.name + "\n\n```json\n" + result + "```\n\n")
+              applied += 1
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("import=" + ("true" if applied else "false") + "\n")
+          print("Newly staged archives:", applied)
+          PY
       - uses: actions/setup-node@v4
         if: steps.batch.outputs.import == 'true'
         with:
