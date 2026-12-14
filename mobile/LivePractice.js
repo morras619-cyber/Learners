@@ -432,6 +432,8 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     ? readingLayout(question, {
         allowDrama: view.noHints === false && !view.help,
         allowStory: view.noHints === false && !view.help,
+        // Normal reading includes pictures; existing no-hints challenges stay unchanged.
+        allowIllustration: view.noHints === false,
       })
     : null;
   const readingKey = view ? view.index + (view.help?.step === "twin" ? ":twin" : "") : "";

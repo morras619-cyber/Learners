@@ -230,7 +230,7 @@ export default function ReadingComprehension({
           {drama ? (
             <DramaPassage layout={layout} />
           ) : story ? (
-            <StoryPassage layout={layout} />
+            <StoryPassage layout={layout} compact={compact} />
           ) : (
             <>
               {!!layout.title && (

@@ -1,3 +1,13 @@
+# IPS4.3 — revised founder decision, 14 December 2026
+
+**Supersedes the exposure-tracking proposal and IPS4.3a policy contract.** The founder approved normal illustrated reading, with normal marking and progress. No exposure-tracking database, permanent restriction, child exposure records, new API or learning-engine changes. The proposed IPS4.3b–d exposure milestones are cancelled. No migration had been created or applied. The obsolete unconnected policy contract, equivalence prototype and policy tests have been removed; previous audit remains available in commit d665c88ce8f4e6d1d4628147475e98597f23787f.
+
+The ten approved illustrations are bundled and wired to 52 existing supported mobile tap questions using exact title, text, prompt and format. Five written questions remain in their existing separate renderer. Normal reading includes images without marking them as help. Existing no-hints challenges and formal assessment flows remain unchanged until an assessment-specific design is approved. Original illustrations, text, answer logic and XP are unchanged; no deployment.
+
+Mobile development commit: 47762650194085753eb60db5af0b80c00be124f7. This branch carries the same implementation. The historic IPS4.2 upload manifest and IPS3 records are retained as provenance (their old runtime approval flags describe the retired policy and are not consulted by the app). The corrected individual assets, not the original archive, are the source of truth. The revised mobile tests cover exact source mapping, image hashes, 52 question associations, fallback, rendering order and no-hints gating. Device acceptance and CI remain separate.
+
+## Historical audit (superseded, for traceability)
+
 # IPS4.3a — backend evidence safeguard contract (development only)
 
 Source snapshot: c2751d04f984a289753ea3e1b2220ce5cbc2338d. IPS4.2 pilot integrity passed; general CI was still running when checked.
@@ -24,3 +34,4 @@ Executable policy contract in reading-policy.cjs, real pilot registry/alias buil
 5. Only after those pass, separately authorize UI binding and runtime-approved assets; no child-facing changes now.
 
 Decision: keep this commit limited to the first executable safety contract, rather than ship a partial database migration or change live mastery without consumer coverage. No new APIs, costs, schema or runtime imports. Automated policy tests are added to the existing IPS4 workflow; CI results are separate from implementation.
+
