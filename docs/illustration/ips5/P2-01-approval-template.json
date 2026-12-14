@@ -7,10 +7,17 @@
       "key": "bal",
       "language": "af",
       "filename": "g1-afrhl-die-rooi-bal-v01.webp",
-      "inputFile": "g1-afrhl-die-rooi-bal-v01.webp",
+      "inputFile": "g1-afrhl-die-rooi-bal-v01.png",
       "exactContentSha256": "0e71446499aa61d52e18bdfed7920c228acea6d3ef50247664a90fe6e62ba011",
       "questionSetSha256": "76f6c3206b2fdc6fe8180b72f351bfab79ce02af6fc245a7bddebcb0303e5990",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "66182dbef49185b79bc4639fbebdab09636823cf12a9e7dbfc116b7eff862aaa",
+      "approvedOn": "2026-12-14",
+      "approvedScene": "Sipho kicking his red ball high in the garden; standalone landscape image",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/afrhl/grade1.json",
