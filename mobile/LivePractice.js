@@ -5,7 +5,9 @@ import Mascot from "./Mascot";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
+import ReadingComprehension from "./ReadingComprehension";
 const { answerFor, supported } = require("./livePractice.cjs");
+const { readingLayout } = require("./readingPassage.cjs");
 
 function Button({
   label,
@@ -35,6 +37,33 @@ function Button({
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
       {!hideWord && <Text style={[s.label, variant === "primary" && s.primaryLabel]}>{label}</Text>}
+    </Pressable>
+  );
+}
+// A reading question's answer card: a neutral circle (one answer), box (several) or the
+// position chosen (ordering). Selection never shows whether the answer is right.
+function Choice({ label, onPress, disabled, selected, mark, position }) {
+  return (
+    <Pressable
+      accessibilityRole={mark === "radio" ? "radio" : "checkbox"}
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled, checked: selected, selected }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.choice, selected && s.choiceSelected, disabled && s.disabled]}
+    >
+      <View
+        style={[
+          mark === "radio" ? s.radio : s.box,
+          selected && { borderColor: "#105B56" },
+          selected && mark !== "radio" && { backgroundColor: "#105B56" },
+        ]}
+      >
+        {selected && mark === "radio" && <View style={s.radioDot} />}
+        {selected && mark === "box" && <Ionicons name="checkmark" size={18} color="white" />}
+        {selected && mark === "number" && <Text style={s.position}>{position}</Text>}
+      </View>
+      <Text style={s.choiceText}>{label}</Text>
     </Pressable>
   );
 }
@@ -69,6 +98,9 @@ function Question({
   onHint,
   hidden,
   previouslyHinted,
+  reading,
+  readingMemory,
+  showsDraft,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -97,15 +129,17 @@ function Question({
       </Text>
     );
   }
-  return (
-    <View style={[s.question, hidden && { display: "none" }]}>
-      {!!tap?.passage && (
+  const choiceMark =
+    format === "choose_all" ? "box" : ["order", "build_word"].includes(format) ? "number" : "radio";
+  const body = (
+    <View style={[s.question, reading ? s.readingQuestion : hidden && { display: "none" }]}>
+      {!reading && !!tap?.passage && (
         <>
           <Text style={s.label}>{tap.passage.title}</Text>
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
       )}
-      <Text style={s.heading}>{question.prompt}</Text>
+      <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>
       {tap?.picture && (
         <Text accessible accessibilityLabel={tap.picture.word} style={s.picture}>
           {tap.picture.emoji}
@@ -161,22 +195,38 @@ function Question({
             </Text>
           )}
           <View style={options.every((o) => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
-            {options.map((option) => (
-              <Button
-                key={option.key}
-                label={option.text}
-                emoji={option.emoji}
-                horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
-                hideWord={tap?.showWords === false}
-                selected={keys.includes(option.key)}
-                disabled={
-                  busy ||
-                  (help?.step === "again" &&
-                    (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
-                }
-                onPress={() => select(option.key)}
-              />
-            ))}
+            {options.map((option) =>
+              reading && !option.emoji ? (
+                <Choice
+                  key={option.key}
+                  label={option.text}
+                  mark={choiceMark}
+                  position={keys.indexOf(option.key) + 1}
+                  selected={keys.includes(option.key)}
+                  disabled={
+                    busy ||
+                    (help?.step === "again" &&
+                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                  }
+                  onPress={() => select(option.key)}
+                />
+              ) : (
+                <Button
+                  key={option.key}
+                  label={option.text}
+                  emoji={option.emoji}
+                  horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
+                  hideWord={tap?.showWords === false}
+                  selected={keys.includes(option.key)}
+                  disabled={
+                    busy ||
+                    (help?.step === "again" &&
+                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                  }
+                  onPress={() => select(option.key)}
+                />
+              ),
+            )}
           </View>
         </>
       )}
@@ -209,12 +259,14 @@ function Question({
           onPress={onExample}
         />
       )}
-      <Button
-        label={t("Check answer", "Kontroleer antwoord")}
-        variant="primary"
-        disabled={busy || encoded === null}
-        onPress={() => onAnswer(encoded, hint)}
-      />
+      {!reading && (
+        <Button
+          label={t("Check answer", "Kontroleer antwoord")}
+          variant="primary"
+          disabled={busy || encoded === null}
+          onPress={() => onAnswer(encoded, hint)}
+        />
+      )}
       {help && (
         <Button
           label={t("Show me the answer", "Wys my die antwoord")}
@@ -224,6 +276,21 @@ function Question({
         />
       )}
     </View>
+  );
+  if (!reading) return body;
+  // Reading questions: the same question, answer and submit call, inside the two-view frame.
+  return (
+    <ReadingComprehension
+      lang={lang}
+      layout={reading}
+      showsDraft={showsDraft}
+      busy={busy}
+      hidden={hidden}
+      memory={readingMemory}
+      question={body}
+      confirmDisabled={encoded === null}
+      onConfirm={() => onAnswer(encoded, hint)}
+    />
   );
 }
 export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
@@ -239,6 +306,8 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   const [ready, setReady] = useState(false);
   const inFlight = useRef(false);
   const hinted = useRef(new Set());
+  // Reading questions: which tab and scroll positions, per question (kept across help steps).
+  const [readingMemory] = useState(() => new Map());
   const [visibleHints, setVisibleHints] = useState([]);
   const hintKey = "learners.practice.hints." + sessionId;
   const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
@@ -338,6 +407,11 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       setExample(data);
     });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
+  const reading = question ? readingLayout(question) : null;
+  const readingKey = view ? view.index + (view.help?.step === "twin" ? ":twin" : "") : "";
+  if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
+  // The reading frame draws its own title board and prototype notice.
+  const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints || view.help) return false;
     inFlight.current = true;
@@ -358,8 +432,8 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     }
   };
   return (
-    <View style={s.root}>
-      <View style={s.progressHeader}>
+    <View style={[s.root, readingShown && s.readingRoot]}>
+      <View style={[s.progressHeader, readingShown && s.readingHeader]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("Leave practice", "Verlaat oefening")}
@@ -401,8 +475,10 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
-      <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
-      {view?.showsDraft && (
+      {!readingShown && (
+        <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
+      )}
+      {view?.showsDraft && !readingShown && (
         <Text style={s.notice}>
           {t(
             "Prototype - content not yet teacher-reviewed",
@@ -499,6 +575,9 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               lang={lang}
               hidden={!!example}
               previouslyHinted={visibleHints.includes(view.index)}
+              reading={reading}
+              readingMemory={reading ? readingMemory.get(readingKey) : undefined}
+              showsDraft={view.showsDraft}
               onHint={rememberHint}
               onAnswer={submit}
               onExample={showExample}
@@ -574,4 +653,54 @@ const s = StyleSheet.create({
   notice: { color: "#526D67", fontSize: 11, textAlign: "center" },
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
+  // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
+  readingRoot: { paddingHorizontal: 0, paddingBottom: 0, gap: 8 },
+  readingHeader: { paddingHorizontal: 12 },
+  readingQuestion: { gap: 12 },
+  readingPrompt: {
+    fontFamily: "NunitoSans_800ExtraBold",
+    color: "#193C38",
+    fontSize: 22,
+    lineHeight: 29,
+  },
+  choice: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    minHeight: 56,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: "#D9DED8",
+    backgroundColor: "white",
+  },
+  choiceSelected: { borderColor: "#105B56", borderWidth: 2, backgroundColor: "#E5F4EE" },
+  choiceText: {
+    flex: 1,
+    fontFamily: "NunitoSans_400Regular",
+    color: "#193C38",
+    fontSize: 17,
+    lineHeight: 23,
+  },
+  radio: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 2,
+    borderColor: "#7D8A86",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  radioDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: "#105B56" },
+  box: {
+    width: 26,
+    height: 26,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: "#7D8A86",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  position: { color: "white", fontFamily: "NunitoSans_800ExtraBold", fontSize: 14 },
 });
