@@ -14,3 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node docs/illustration/ips4/validate-pilot-assets.cjs
+      - run: node --test docs/illustration/ips4/reading-policy.test.cjs
