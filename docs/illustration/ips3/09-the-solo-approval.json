@@ -4,8 +4,8 @@
   "priority": 9,
   "passageId": "[\"data/questions/engfal/grade7.json\",\"t3-story-solo\",\"en\"]",
   "title": "The Solo",
-  "textSha256": "d6a878809c5e1cb6fb711d5b8a300a7dda076421d5e66632b74a6bcce0d6fcf1",
-  "exactContentSha256": "9cee1df66ace4d56865800b55a2ee2fb1f797e64cf4c21c7184b1459b9101d48",
+  "textSha256": "d7951e7f95dcffdeef1eb989bae40bb71fc6f105234196370b1f88e0c74f9b43",
+  "exactContentSha256": "47a02c0fe86f40367847b80fc289cb8d0fad2a6e53dd6b057197b839e88cfcde",
   "linkedQuestionCount": 5,
   "founderVisualApproval": {
     "status": "approved",
@@ -33,7 +33,7 @@
   "qualityReview": {
     "status": "visual-approved-source-fidelity-review-pending",
     "findings": [
-      "Naledi sings and Pieter watches; concert ending not shown.",
+      "Mila sings and Pieter watches; concert ending not shown.",
       "Mr Fortuin appears in the illustration despite the source describing an empty classroom during practice with Pieter; review this discrepancy before release.",
       "Pieter's supportive role is assessed; supported-reading-only, with exposure safeguards pending.",
       "Sheet music, uniform and classroom details are artistic additions."
@@ -42,5 +42,11 @@
   "displayClass": "supported-reading-only",
   "runtimeApproved": false,
   "approvedQuestionIds": [],
-  "notes": "Visual approval only; no runtime integration or sharing approval."
+  "notes": "Visual approval only; no runtime integration or sharing approval.",
+  "sourceRevision": {
+    "previousTextSha256": "d6a878809c5e1cb6fb711d5b8a300a7dda076421d5e66632b74a6bcce0d6fcf1",
+    "previousExactContentSha256": "9cee1df66ace4d56865800b55a2ee2fb1f797e64cf4c21c7184b1459b9101d48",
+    "reason": "Founder requested character name change only; existing visual approval remains associated with original art; revised teacher-free artwork still awaiting visual approval.",
+    "appSourceCommit": "fc0e557a12a814713d4aaa738ab3657acd298b41"
+  }
 }
