@@ -79,7 +79,15 @@
       "inputFile": "g4-afrfal-die-rooi-bal-v01.png",
       "exactContentSha256": "288ad14d8d147f8a774da3ef613011c956e015182cde31e00e27a1426a273dfb",
       "questionSetSha256": "a449a2f29002a26c995061f5e074e72139f4f86462e25387078f6ca0282fdc16",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "9d87c7b18e25300603675bd5d4093b26b5c76c7c82206f2e84692cf213d81368",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Sipho playing with his red football and Mrs Pillay's large friendly black-and-tan dog in a residential street. Founder selected final scene over initial solo-play brief.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ],
+      "reviewNote": "The founder explicitly selected the final friendship scene. It depicts the last paragraph rather than the opening; retain comprehension questions and review potential visual clues in normal practice before import."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
