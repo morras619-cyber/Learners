@@ -1,0 +1,24 @@
+name: R1 reading content inventory
+on:
+  push:
+    branches: [learners-r1-reading-inventory]
+    paths: ["docs/reading-r1/inventory.cjs", ".github/workflows/reading-r1-inventory.yml"]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read every stored question bank and inventory passages
+        run: node docs/reading-r1/inventory.cjs /tmp/reading-r1
+      - name: Trace passage transport
+        run: |
+          git grep -n -E 'passage:|passageTitle|passageText' -- src/lib/mobile* src/app/api/mobile | head -70 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reading-r1-inventory
+          path: /tmp/reading-r1/
