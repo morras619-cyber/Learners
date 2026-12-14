@@ -1,9 +1,21 @@
 // R4.1: separate short-story presentation, with the original title and paragraph text.
-// The dedicated tree canopy and passage illustrations are a separate artwork milestone.
-import React from "react";
+// IPS4.3 revised: exact approved story banners in normal reading practice.
+import React, { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 
 const SIGN = require("./assets/reading/reading-sign.webp");
+const BANNERS = {
+  "die-nuwe-tekkies-v01.webp": require("./assets/story-illustrations/die-nuwe-tekkies-v01.webp"),
+  "the-party-v02.webp": require("./assets/story-illustrations/the-party-v02.webp"),
+  "the-bike-v02.webp": require("./assets/story-illustrations/the-bike-v02.webp"),
+  "kobus-se-hond-v02.webp": require("./assets/story-illustrations/kobus-se-hond-v02.webp"),
+  "the-surprise-v02.webp": require("./assets/story-illustrations/the-surprise-v02.webp"),
+  "die-koek-vir-oupa-v02.webp": require("./assets/story-illustrations/die-koek-vir-oupa-v02.webp"),
+  "the-phone-v01.webp": require("./assets/story-illustrations/the-phone-v01.webp"),
+  "the-old-bicycle-v02.webp": require("./assets/story-illustrations/the-old-bicycle-v02.webp"),
+  "the-solo-v02.webp": require("./assets/story-illustrations/the-solo-v02.webp"),
+  "two-seeds-v02.webp": require("./assets/story-illustrations/two-seeds-v02.webp"),
+};
 
 export function StoryHeader({ width, compact, label }) {
   const signWidth = Math.min(width * 0.76, compact ? 224 : 294);
@@ -36,13 +48,34 @@ export function StoryHeader({ width, compact, label }) {
   );
 }
 
-export function StoryPassage({ layout }) {
+// A failed decorative image disappears without replacing or obscuring the reading text.
+function StoryBanner({ filename, compact }) {
+  const [failed, setFailed] = useState(false);
+  const source = BANNERS[filename];
+  if (!source || failed) return null;
+  return (
+    <Image
+      source={source}
+      style={[s.banner, { maxWidth: compact ? 280 : 480 }]}
+      resizeMode="contain"
+      onError={() => setFailed(true)}
+      accessible={false}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
+  );
+}
+
+export function StoryPassage({ layout, compact }) {
   return (
     <View style={s.page}>
       {!!layout.title && (
         <Text accessibilityRole="header" style={s.title}>
           {layout.title}
         </Text>
+      )}
+      {!!layout.illustration && (
+        <StoryBanner key={layout.illustration} filename={layout.illustration} compact={compact} />
       )}
       <View style={s.paragraphs}>
         {layout.paragraphs.map((paragraph, i) => (
@@ -85,6 +118,7 @@ const s = StyleSheet.create({
     lineHeight: 32,
     textAlign: "center",
   },
+  banner: { width: "100%", aspectRatio: 2, alignSelf: "center", borderRadius: 16 },
   paragraphs: { gap: 12 },
   body: {
     color: "#193C38",
