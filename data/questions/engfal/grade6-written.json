@@ -67,7 +67,7 @@
       "marks": 2,
       "passage": "t1-novel",
       "en": {
-        "prompt": "Why did Tumi take the path through the bush? Give two reasons.",
+        "prompt": "Why did Emily take the path through the bush? Give two reasons.",
         "model": "It was very hot and she was tired, and the path was much shorter.",
         "points": ["It was hot / she was tired", "The path was shorter"]
       }
@@ -79,7 +79,7 @@
       "marks": 2,
       "passage": "t1-novel",
       "en": {
-        "prompt": "How does Tumi feel at the end of the extract? Which words show this?",
+        "prompt": "How does Emily feel at the end of the extract? Which words show this?",
         "model": "She is scared. \"Her heart was beating fast\" and she turned around \"slowly, very slowly\".",
         "points": [
           "Scared / afraid / nervous",
@@ -252,7 +252,7 @@
       "marks": 2,
       "passage": "t2-story",
       "en": {
-        "prompt": "How did Sello fix the radio? How did he know what to do?",
+        "prompt": "How did Ethan fix the radio? How did he know what to do?",
         "model": "He twisted a loose wire back into place. He remembered what his science teacher had said about circuits.",
         "points": [
           "He twisted the loose wire back into place",
@@ -267,7 +267,7 @@
       "marks": 1,
       "passage": "t2-story",
       "en": {
-        "prompt": "Why did Granny call Sello \"the engineer\"?",
+        "prompt": "Why did Granny call Ethan \"the engineer\"?",
         "model": "because he fixed the radio",
         "points": ["Because he fixed the radio"],
         "accept": [
@@ -457,8 +457,8 @@
       "marks": 2,
       "passage": "t3-comic",
       "en": {
-        "prompt": "Why is the class laughing in Frame 3? How does Neo feel?",
-        "model": "Neo brought one school shoe and one fluffy pink slipper. He feels embarrassed (his face is bright red).",
+        "prompt": "Why is the class laughing in Frame 3? How does Jack feel?",
+        "model": "Jack brought one school shoe and one fluffy pink slipper. He feels embarrassed (his face is bright red).",
         "points": ["He brought a slipper instead of a shoe", "Embarrassed / ashamed"]
       }
     },
@@ -469,7 +469,7 @@
       "marks": 1,
       "passage": "t3-comic",
       "en": {
-        "prompt": "What lesson does Neo learn?",
+        "prompt": "What lesson does Jack learn?",
         "model": "to pack the night before",
         "points": ["To pack the night before (not to rush)"],
         "accept": [
@@ -562,7 +562,7 @@
       "marks": 1,
       "passage": "t4-directions",
       "en": {
-        "prompt": "What colour is the door of Lerato's house?",
+        "prompt": "What colour is the door of Sophie's house?",
         "model": "blue",
         "points": ["Blue"],
         "accept": ["blue", "it is blue", "a blue door"]
