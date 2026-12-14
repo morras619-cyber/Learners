@@ -28,13 +28,14 @@
       "exactContentSha256": "174ce910176ebac170f1e2eb77e53f2a6852a1bd637daecfde1380f72b73d7e5",
       "questionSetSha256": "0f474bcb4d09760985236f54548c05bf84fd49f5ce88055d5a3d2b0a12139626",
       "visualApproved": true,
-      "approvedInputSha256": "e08d4b3efc31409fe5bb51b699da6248ce70b89348b1655c8ba03fd9ff831eae",
+      "approvedInputSha256": "98b6a7160bcf8e0e5d39510f20d56fe84d3c59fee2b850fa629d5400bface505",
       "approvedOn": "2026-12-14",
-      "approvedScene": "Zoë reaches towards her red balloon as the wind blows it away, with a house in the background",
+      "approvedScene": "Founder-selected replacement: Zoë in a pink daisy sweater reaches toward a red balloon floating above the garden, with a wooden fence and house in the background",
       "approvedInputDimensions": [
         1774,
         887
-      ]
+      ],
+      "supersededInputSha256": "e08d4b3efc31409fe5bb51b699da6248ce70b89348b1655c8ba03fd9ff831eae"
     },
     {
       "source": "data/questions/afrhl/grade1.json",
