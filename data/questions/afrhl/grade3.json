@@ -56,7 +56,7 @@
     "koek": {
       "af": {
         "title": "Die koek vir Oupa",
-        "text": "Dit is Oupa Yusuf se verjaarsdag. Ayesha en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Ayesha ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Ayesha dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy."
+        "text": "Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy."
       }
     },
     "rooster": {
@@ -4210,11 +4210,11 @@
         "options": {
           "a": "Ma sit die koek in die oond.",
           "b": "Die telefoon lui.",
-          "c": "Ayesha ruik iets.",
-          "d": "Ayesha smeer versiersel oor die koek."
+          "c": "Anja ruik iets.",
+          "d": "Anja smeer versiersel oor die koek."
         },
         "hint": "Wat gebeur eerste?",
-        "why": "Die koek gaan in die oond, die telefoon lui, Ayesha ruik die brand, en dan smeer sy versiersel."
+        "why": "Die koek gaan in die oond, die telefoon lui, Anja ruik die brand, en dan smeer sy versiersel."
       },
       "answer": ["a", "b", "c", "d"],
       "passage": "koek"
@@ -4277,12 +4277,12 @@
       "af": {
         "prompt": "Vir wie bak hulle die koek?",
         "options": {
-          "a": "Oupa Yusuf",
+          "a": "Oupa Koos",
           "b": "Ma",
-          "c": "Ayesha"
+          "c": "Anja"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Dit is Oupa Yusuf se verjaarsdag."
+        "why": "Dit is Oupa Koos se verjaarsdag."
       },
       "answer": "a",
       "passage": "koek"
@@ -4292,7 +4292,7 @@
       "objective": "AFRHL-G3-T2-03-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom smeer Ayesha versiersel?",
+        "prompt": "Hoekom smeer Anja versiersel?",
         "options": {
           "a": "Om die swart bokant toe te maak",
           "b": "Omdat Oupa nie koek eet nie",
@@ -4328,7 +4328,7 @@
           "c": "Op die eerste skooldag"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Die storie speel af op Oupa Yusuf se verjaarsdag."
+        "why": "Die storie speel af op Oupa Koos se verjaarsdag."
       },
       "answer": "a",
       "passage": "koek"
