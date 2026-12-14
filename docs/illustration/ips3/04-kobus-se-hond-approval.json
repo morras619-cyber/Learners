@@ -1,5 +1,5 @@
 {
-  "version": "IPS3.4-v1",
+  "version": "IPS3.4-v2",
   "date": "2026-12-14",
   "priority": 4,
   "passageId": "[\"data/questions/afrhl/grade1.json\",\"kobus\",\"af\"]",
@@ -9,38 +9,80 @@
   "linkedQuestionCount": 5,
   "founderVisualApproval": {
     "status": "approved",
-    "scope": "exact generated artwork; user said 'Perfect. It’s approved'",
-    "generationId": "8444422d-2a69-4080-9694-e16f0d787537"
+    "scope": "corrected image; user requested removal of tennis ball and correction of extra finger, then said 'Okay this is approved'",
+    "generationId": "a71b35cd-cc83-4d0e-a176-2780b4324771"
   },
   "master": {
-    "filename": "a_bright_colorful_highly_detailed_3d_animated_ca.png",
+    "filename": "a_bright_highly_detailed_3d_cgi_cartoon_illustrat.png",
     "width": 1774,
     "height": 887,
-    "bytes": 2795059,
-    "sha256": "df2a70b86e23e8a14b16523ed1eed326fba204744fd101ffdfea141ec4084900",
-    "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+    "bytes": 2723100,
+    "sha256": "0ebe548fece5de1c06b056fd61e243b14fa67f40d1193fa2f9e22e42f77a6190",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
   },
   "delivery": {
-    "filename": "kobus-se-hond-v01.webp",
+    "filename": "kobus-se-hond-v02.webp",
     "width": 1440,
     "height": 720,
-    "bytes": 145680,
-    "sha256": "7dc4e5a6f6894f1be1bc7f65aac2735b3a2ceaea79caa45e744f1a6e5cf9eb4a",
-    "webpQuality": 76,
+    "bytes": 152208,
+    "sha256": "717a3e9020a8ec4cd53f3b6c22cf5b2728c70e1a1f090dd6d89c77d27c0b9fc6",
+    "webpQuality": 77,
     "opaque": true,
-    "visualCheck": "Full frame resized without cropping or stretching; optimized output visually inspected",
+    "visualCheck": "Resized full frame without crop or stretching; inspected output; tennis ball absent and four long fingers visible on petting hand, thumb occluded naturally.",
     "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
   },
   "qualityReview": {
-    "status": "revision-required-before-release",
+    "status": "visual-approved-runtime-pending",
+    "resolved": [
+      "Tennis ball removed",
+      "Extra long finger corrected; four visible fingers"
+    ],
     "findings": [
-      "Approved scene shows Kobus petting a happy dog, not giving food and water as specified in the rich reading brief. The tennis ball is not in the story and appears as a wrong answer to what Kobus gives the dog. Remove the ball and align the scene with the source in a separately reviewed revision before release.",
-      "Dog's happiness and care are assessed. Supported-reading-only, with server exposure and evidence safeguards pending.",
-      "Breed, garden, clothing and character appearance are artistic choices, not source-stated facts."
+      "Petting the happy dog is an approved creative interpretation rather than the literal feeding/watering event from the text. Do not imply that petting replaces food or water.",
+      "Dog happiness and care are assessed; supported-reading-only, with server exposure and evidence safeguards pending.",
+      "Breed, garden, clothing and character appearance are design choices, not source-stated facts."
     ]
   },
   "displayClass": "supported-reading-only",
   "runtimeApproved": false,
   "approvedQuestionIds": [],
-  "notes": "Visual approval preserved for this exact version. Do not alter approved artwork without separate review. Founder requested diverse culturally plausible fictional characters; Kobus is portrayed as a white Afrikaans boy."
+  "notes": "v2 supersedes v1 for production planning. Original visual approval and technical metadata retained in history. No child-facing runtime display or independent evidence approval.",
+  "versionHistory": [
+    {
+      "version": "IPS3.4-v1",
+      "founderVisualApproval": {
+        "status": "approved",
+        "scope": "exact generated artwork; user said 'Perfect. It’s approved'",
+        "generationId": "8444422d-2a69-4080-9694-e16f0d787537"
+      },
+      "master": {
+        "filename": "a_bright_colorful_highly_detailed_3d_animated_ca.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 2795059,
+        "sha256": "df2a70b86e23e8a14b16523ed1eed326fba204744fd101ffdfea141ec4084900",
+        "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+      },
+      "delivery": {
+        "filename": "kobus-se-hond-v01.webp",
+        "width": 1440,
+        "height": 720,
+        "bytes": 145680,
+        "sha256": "7dc4e5a6f6894f1be1bc7f65aac2735b3a2ceaea79caa45e744f1a6e5cf9eb4a",
+        "webpQuality": 76,
+        "opaque": true,
+        "visualCheck": "Full frame resized without cropping or stretching; optimized output visually inspected",
+        "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+      },
+      "qualityReview": {
+        "status": "revision-required-before-release",
+        "findings": [
+          "Approved scene shows Kobus petting a happy dog, not giving food and water as specified in the rich reading brief. The tennis ball is not in the story and appears as a wrong answer to what Kobus gives the dog. Remove the ball and align the scene with the source in a separately reviewed revision before release.",
+          "Dog's happiness and care are assessed. Supported-reading-only, with server exposure and evidence safeguards pending.",
+          "Breed, garden, clothing and character appearance are artistic choices, not source-stated facts."
+        ]
+      },
+      "supersededBy": "IPS3.4-v2"
+    }
+  ]
 }
