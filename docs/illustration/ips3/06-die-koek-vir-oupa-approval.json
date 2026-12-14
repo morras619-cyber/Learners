@@ -1,45 +1,95 @@
 {
-  "version": "IPS3.6-v1",
+  "version": "IPS3.6-v2",
   "date": "2026-12-14",
   "priority": 6,
   "passageId": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
   "title": "Die koek vir Oupa",
-  "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
-  "exactContentSha256": "9336a082125bcd5493c0de58de4e6b144f64bb4dea4e9b0dff28ed0d28385673",
+  "textSha256": "292e463302b881cea790efc27b414af5fa522dac67ffd89e7692f34de1691f8e",
+  "exactContentSha256": "2cc61a6540d9c94d9cda39c7d085907ad82164ee0318cb4058d8be480e4aee86",
   "linkedQuestionCount": 8,
   "founderVisualApproval": {
     "status": "approved",
-    "scope": "exact generated artwork; user said 'Great. This is approved'",
-    "generationId": "4fe7d38b-e830-442e-8a9e-22e2afa7841a"
+    "scope": "Corrected Anja and mother baking scene, including hand revision; user explicitly approved.",
+    "generationId": "4b52f70d-afbd-4c68-b5e6-2fb1bd74b74f"
   },
   "master": {
-    "filename": "joyful_chocolate_cake_baking_together.png",
+    "filename": "a_highly_detailed_polished_3d_style_illustration.png",
     "width": 1774,
     "height": 887,
-    "bytes": 2734280,
-    "sha256": "d5c6f29418ae5b4baf3f8c6b8395d3561ed9b39ddd1f0a9914a84ec41e84b144",
+    "bytes": 2699211,
+    "sha256": "342a32d75796ceca27458155d0484fada106491f6f226a4096dac46251df0a52",
     "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
   },
   "delivery": {
-    "filename": "die-koek-vir-oupa-v01.webp",
+    "filename": "die-koek-vir-oupa-v02.webp",
     "width": 1440,
     "height": 720,
-    "bytes": 150308,
-    "sha256": "b3f519b17b46f3ac808df29ce7e0831dadb74ad0caae6ee2ce21e21b41c4e21c",
+    "bytes": 152412,
+    "sha256": "d33d17f6421f22b143b1f8f1920cc03e7af5fdb68a1fe3075ab0861b462d5e74",
     "webpQuality": 76,
     "opaque": true,
     "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
   },
   "qualityReview": {
     "status": "visual-approved-runtime-pending",
+    "resolved": [
+      "Anja and Oupa Koos names updated for this passage and linked questions only.",
+      "Revised mother and daughter appearance and bowl-holding hand approved."
+    ],
     "findings": [
-      "Ayesha and her mother preparing chocolate cake before the telephone interruption; no burnt cake or final outcome shown.",
-      "Kitchen and baking details may cue assessed answers; supported-reading-only.",
-      "Indian South African character representation is an approved fictional design choice; clothing, ingredients and setting details not explicitly stated are creative choices."
+      "Anja and mother preparing chocolate cake before telephone interruption; ending not shown.",
+      "Setting and baking details are assessed; supported-reading-only.",
+      "Physical appearances and clothing are fictional design choices."
     ]
   },
   "displayClass": "supported-reading-only",
   "runtimeApproved": false,
   "approvedQuestionIds": [],
-  "notes": "Visual approval recorded; backend exposure/evidence safeguards and runtime asset integration remain pending."
+  "notes": "v2 supersedes v1; visual approval only. Backend exposure safeguards, registration and runtime integration pending.",
+  "revisionMilestone": "IPS4.1",
+  "versionHistory": [
+    {
+      "version": "IPS3.6-v1",
+      "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+      "exactContentSha256": "9336a082125bcd5493c0de58de4e6b144f64bb4dea4e9b0dff28ed0d28385673",
+      "founderVisualApproval": {
+        "status": "approved",
+        "scope": "exact generated artwork; user said 'Great. This is approved'",
+        "generationId": "4fe7d38b-e830-442e-8a9e-22e2afa7841a"
+      },
+      "master": {
+        "filename": "joyful_chocolate_cake_baking_together.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 2734280,
+        "sha256": "d5c6f29418ae5b4baf3f8c6b8395d3561ed9b39ddd1f0a9914a84ec41e84b144",
+        "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+      },
+      "delivery": {
+        "filename": "die-koek-vir-oupa-v01.webp",
+        "width": 1440,
+        "height": 720,
+        "bytes": 150308,
+        "sha256": "b3f519b17b46f3ac808df29ce7e0831dadb74ad0caae6ee2ce21e21b41c4e21c",
+        "webpQuality": 76,
+        "opaque": true,
+        "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+      },
+      "qualityReview": {
+        "status": "visual-approved-runtime-pending",
+        "findings": [
+          "Ayesha and her mother preparing chocolate cake before the telephone interruption; no burnt cake or final outcome shown.",
+          "Kitchen and baking details may cue assessed answers; supported-reading-only.",
+          "Indian South African character representation is an approved fictional design choice; clothing, ingredients and setting details not explicitly stated are creative choices."
+        ]
+      },
+      "supersededBy": "IPS3.6-v2"
+    }
+  ],
+  "sourceRevision": {
+    "previousTextSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+    "previousExactContentSha256": "9336a082125bcd5493c0de58de4e6b144f64bb4dea4e9b0dff28ed0d28385673",
+    "reason": "Founder requested Anja and Oupa Koos for this exact passage only.",
+    "appSourceCommit": "a253e450546c82ed3fff93984eb23e270a2a7d9b"
+  }
 }
