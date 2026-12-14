@@ -116,6 +116,25 @@ const rowIds = new Set(rows.map(r=>r.id));
 if(extra.some(r=>!rowIds.has(idOf(r.source,r.key,r.language)))) throw Error("Orphan review decision");
 if(extraMap.size!==extra.length) throw Error("Duplicate review decision");
 if(manualSharing.some(g=>g.members.some(id=>!rowIds.has(id)))) throw Error("Orphan sharing candidate");
+const sharingIds=new Set(), sharingMembers=new Set();
+const validSharingStatus=new Set(["conditional-shared-scene-not-approved","blocked-pre-answer","out-of-scope"]);
+for(const group of manualSharing) {
+  if(!group.id||sharingIds.has(group.id)||!validSharingStatus.has(group.status)||group.members.length!==2||new Set(group.members).size!==2) throw Error("Invalid sharing group "+group.id);
+  sharingIds.add(group.id);
+  const members=group.members.map(id=>rows.find(r=>r.id===id));
+  if(!group.reason||!group.constraint||!group.questionReview||!Array.isArray(group.approvedQuestionIds)||group.approvedQuestionIds.length!==0) throw Error("Unapproved sharing group metadata "+group.id);
+  if(!Array.isArray(group.textSha256)||members.some((r,i)=>r.textSha256!==group.textSha256[i])) throw Error("Stale sharing evidence "+group.id);
+  if(members.reduce((n,r)=>n+r.questionCount,0)!==group.linkedQuestionCount) throw Error("Stale sharing question count "+group.id);
+  if(members.some(r=>sharingMembers.has(r.id))) throw Error("Overlapping sharing groups "+group.id);
+  for(const r of members)sharingMembers.add(r.id);
+  if(members.some(r=>bannerCandidates.includes(r)!==(group.status!=="out-of-scope"))) throw Error("Sharing scope mismatch "+group.id);
+}
+summary.sharingByStatus=count(manualSharing,g=>g.status);
+summary.conditionalSharingGroups=manualSharing.filter(g=>g.status==="conditional-shared-scene-not-approved").length;
+summary.approvedSharingGroups=0;
+summary.provisionalCandidateArtworkCount=bannerCandidates.length;
+summary.conditionalReuseScenarioCount=bannerCandidates.length-summary.conditionalSharingGroups;
+
 if(pilotQueue.some(g=>!rows.some(r=>r.id===g.id&&r.status==="confirmed-story"))) throw Error("Invalid pilot story");
 summary.manuallyReviewedRows=extra.length;
 summary.bannerScopeByStatus=count(rows,r=>r.bannerScope);
