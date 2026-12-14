@@ -89,8 +89,10 @@ test("banner stays between live title and paragraphs; normal reading only; no an
   const story = fs.readFileSync(path.join(mobile, "StoryReading.js"), "utf8");
   const frame = fs.readFileSync(path.join(mobile, "ReadingComprehension.js"), "utf8");
   const practice = fs.readFileSync(path.join(mobile, "LivePractice.js"), "utf8");
-  assert.ok(story.indexOf("{layout.title}") < story.indexOf("<StoryBanner key="));
-  assert.ok(story.indexOf("<StoryBanner key=") < story.indexOf("layout.paragraphs.map"));
+  const title = story.indexOf("{layout.title}");
+  const banner = story.search(/<StoryBanner\s+key=/);
+  const paragraphs = story.indexOf("layout.paragraphs.map");
+  assert.ok(title >= 0 && title < banner && banner < paragraphs);
   assert.ok(story.includes("width: imageSize.width, height: imageSize.height"));
   assert.ok(story.includes("onError={() => setFailed(true)}"));
   assert.ok(frame.includes("<StoryPassage layout={layout} imageSize={imageSize} />"));
