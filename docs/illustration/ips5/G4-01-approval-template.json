@@ -11,9 +11,9 @@
       "exactContentSha256": "0ecff5456f0417ec1c4dd276e8f65defb0544a9f13264741e3e4518635c02874",
       "questionSetSha256": "5dfb4ee9ccaaf2ef89396eeef2c60a0fbb4674eb07dab0e5b562eec8441825f8",
       "visualApproved": true,
-      "approvedInputSha256": "47d012f7541b477c9c8064ff7c77f3ae9ba28affc809d26fd241c44a4a0d268d",
+      "approvedInputSha256": "4ba1918ea2e725d3bf0c4f78f936eb38154e7daacc12b94e78ccb29f5c47360d",
       "approvedOn": "2026-12-15",
-      "approvedScene": "Revised Mariska and Johan searching their garden, with washing line and wheelbarrow; no puppy or resolution visible. Approved Grade 4 visual style reference.",
+      "approvedScene": "Revised expressive 3D cartoon Mariska and Johan searching the garden, matching Die verjaarsdagkoek style; supersedes the earlier more realistic version.",
       "approvedInputDimensions": [
         1774,
         887
@@ -27,7 +27,14 @@
       "inputFile": "g4-afrhl-die-verjaarsdagkoek-v01.png",
       "exactContentSha256": "03bfa8d8afa0821b926620235e848ac7cced263ed7e2f82bc0027fd4437e2fb4",
       "questionSetSha256": "66cc77a3e54314d09f71778085cfd885764ca4466ea97f9bf845a13e9fd2362e",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "9a3830683b09427a354d7eef08f54b9f5d9689a6e60374e41ec3acb7d1ee8bbf",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Francois and Lize mixing cake ingredients in a warm kitchen; approved Grade 4 illustration style reference.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/afrhl/grade4.json",
