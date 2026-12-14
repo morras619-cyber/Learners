@@ -144,11 +144,52 @@ summary.bannerDeferredRows=rows.length-bannerCandidates.length;
 summary.manualReviewByGrade=count(rows.filter(r=>extraMap.has(r.id)),r=>r.grade);
 summary.manualSharingCandidates=manualSharing.length;
 summary.pilotQueueSize=pilotQueue.length;
-const result={summary,rows,groups,duplicateGroups,titleCollisions,sameBodyDifferentTitle,bilingual,missing,inherited,manualSharing,pilotQueue};
+// IPS1.10: frozen planning assignments; this is never a runtime artwork registry.
+const plan=require(path.resolve("docs/illustration/ips1/production-plan.json"));
+const byId=new Map(bannerCandidates.map(r=>[r.id,r]));
+const cmpStr=(a,b)=>a<b?-1:a>b?1:0;
+const sortRows=rs=>rs.sort((a,b)=>a.grade-b.grade||cmpStr(a.id,b.id));
+const pilotIds=new Set(pilotQueue.map(p=>p.id));
+if(pilotQueue.length!==10||pilotIds.size!==10||pilotQueue.some((p,i)=>p.priority!==i+1||p.status!=="brief-pending"))throw Error("Invalid frozen pilot order");
+const expectedWaves=[
+  ["P1",pilotQueue.map(p=>byId.get(p.id))],
+  ["P2",sortRows(bannerCandidates.filter(r=>!pilotIds.has(r.id)&&r.grade<=3&&r.bannerScope==="candidate-standalone-story"))],
+  ["P3",sortRows(bannerCandidates.filter(r=>!pilotIds.has(r.id)&&r.grade>=4&&r.bannerScope==="candidate-standalone-story"))],
+  ["P4",sortRows(bannerCandidates.filter(r=>!pilotIds.has(r.id)&&r.bannerScope==="candidate-prose-extract"))]
+];
+if(plan.version!=="IPS1.10-v1"||plan.sourceSnapshot!=="a03816c2b6b6b5abb23e25e35db14cd7f1cba806"||plan.waves.length!==4||plan.records.length!==bannerCandidates.length||new Set(plan.records.map(p=>p.id)).size!==plan.records.length)throw Error("Invalid production plan coverage");
+let priority=0;
+for(let wi=0;wi<expectedWaves.length;wi++){
+  const [wave,rs]=expectedWaves[wi],declared=plan.waves[wi];
+  if(declared.id!==wave||declared.count!==rs.length||declared.batches!==Math.ceil(rs.length/10))throw Error("Invalid wave totals "+wave);
+  for(let i=0;i<rs.length;i++){
+    const row=rs[i],p=plan.records[priority],g=manualSharing.find(g=>g.members.includes(row.id));
+    priority++;
+    const batch=wave+"-"+String(Math.floor(i/10)+1).padStart(2,"0");
+    if(p.priority!==priority||p.wave!==wave||p.batch!==batch||p.id!==row.id||p.title!==row.title||p.textSha256!==row.textSha256||p.exactContentSha256!==row.exactContentSha256||p.bannerScope!==row.bannerScope||p.linkedQuestionCount!==row.questionCount||p.sharingGroup!==(g?.id??null)||p.sharingStatus!==(g?.status??null))throw Error("Stale or misordered production assignment "+row.id);
+    if(p.status!=="brief-pending"||p.preAnswerArtApproved!==false||p.assetId!==null||!Array.isArray(p.approvedQuestionIds)||p.approvedQuestionIds.length!==0)throw Error("Premature artwork approval "+row.id);
+  }
+}
+if(priority!==plan.records.length||rows.some(r=>r.questions.some(q=>!q.payload)))throw Error("Incomplete planning or question coverage");
+const productionCatalogue=plan.records.map(p=>{
+  const row=byId.get(p.id);
+  const orderedQuestions=[...row.questions].sort((a,b)=>cmpStr(JSON.stringify([a.file,a.id,a.language]),JSON.stringify([b.file,b.id,b.language])));
+  return {...p,grade:row.grade,subject:row.subject,language:row.language,terms:row.terms,questionSetSha256:hash(JSON.stringify(orderedQuestions)),linkedQuestionIds:orderedQuestions.map(q=>({file:q.file,id:q.id,language:q.language})),sharingConstraint:manualSharing.find(g=>g.id===p.sharingGroup)?.constraint??null,preliminarySceneCaution:row.review?.preliminarySceneCaution??null};
+});
+summary.productionPlanVersion=plan.version;
+summary.productionAssignments=productionCatalogue.length;
+summary.productionWaveCounts=count(productionCatalogue,p=>p.wave);
+summary.productionBatchCount=new Set(productionCatalogue.map(p=>p.batch)).size;
+summary.productionLinkedQuestionCount=productionCatalogue.reduce((n,p)=>n+p.linkedQuestionCount,0);
+summary.productionWrittenQuestionCount=bannerCandidates.reduce((n,r)=>n+r.questions.filter(q=>q.format==="written").length,0);
+summary.productionPreAnswerApproved=0;
+summary.productionAssetCount=0;
+const result={summary,rows,groups,duplicateGroups,titleCollisions,sameBodyDifferentTitle,bilingual,missing,inherited,manualSharing,pilotQueue,productionPlan:plan,productionCatalogue};
 const write=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2)+"\n");
 write("master-catalogue.json",result);
 write("summary.json",summary);
-write("story-production-queue.json",bannerCandidates);
+write("story-production-queue.json",productionCatalogue.map(p=>({...byId.get(p.id),planning:p})));
+write("production-catalogue.json",{version:plan.version,waves:plan.waves,records:productionCatalogue});
 write("banner-deferred-catalogue.json",rows.filter(r=>!bannerCandidates.includes(r)));
 write("confirmed-story-catalogue.json",rows.filter(r=>r.status==="confirmed-story"));
 write("pilot-queue.json",pilotQueue.map(p=>({...p,record:rows.find(r=>r.id===p.id)})));
