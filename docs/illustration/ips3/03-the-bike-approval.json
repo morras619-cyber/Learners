@@ -1,5 +1,5 @@
 {
-  "version": "IPS3.3-v1",
+  "version": "IPS3.3-v2",
   "date": "2026-12-14",
   "priority": 3,
   "passageId": "[\"data/questions/enghl/grade1.json\",\"bike\",\"en\"]",
@@ -9,38 +9,78 @@
   "linkedQuestionCount": 4,
   "founderVisualApproval": {
     "status": "approved",
-    "scope": "exact generated artwork; user said 'Great. This is approved'",
-    "generationId": "69c53539-49ba-49d4-9c52-47622b3fb907"
+    "scope": "Helmet correction; user said 'Approved. Please continue'",
+    "generationId": "6face627-d190-40ec-b0db-08d6b1af7222"
   },
   "master": {
-    "filename": "thabo_s_joyful_hilltop_ride.png",
+    "filename": "helmeted_downhill_bicycle_adventure.png",
     "width": 1774,
     "height": 887,
-    "bytes": 2625598,
-    "sha256": "97e224d2be9b6e01e4528344578f16ca256ba6d996b20b136c0131634f455bf7",
-    "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+    "bytes": 2563821,
+    "sha256": "0f41f332db08cf343f6e2c6359812f717d08a8a35e29b15aee51bc80767f30c1",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
   },
   "delivery": {
-    "filename": "the-bike-v01.webp",
+    "filename": "the-bike-v02.webp",
     "width": 1440,
     "height": 720,
-    "bytes": 150652,
-    "sha256": "e068509d2b8978356c8060b1dd66685bdd6f0155c072d0885df966e631f58572",
-    "webpQuality": 78,
+    "bytes": 152560,
+    "sha256": "c22d57e78b0e77088655b694dae5610e379442c1e5b8fe69fac8d0cb7962d9e7",
+    "webpQuality": 79,
     "opaque": true,
-    "visualCheck": "Full frame resized without cropping or stretching; inspected optimized output",
-    "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
   },
   "qualityReview": {
     "status": "visual-approved-runtime-pending",
+    "resolved": [
+      "Added cycling helmet with chin strap; original downhill scene, clothing and red bicycle substantially preserved."
+    ],
     "findings": [
-      "Depicts the opening downhill bicycle ride, without fall or injury. Rider, location and action are assessed; supported-reading-only.",
-      "Helmet is absent in generated art; recommend helmet for a child-facing safety-conscious revision before release, subject to founder visual review. Source does not specify helmet.",
-      "Clothing, bicycle colour, vegetation and appearance are creative choices, not stated source facts."
+      "Rider, action and location are assessed; supported-reading-only.",
+      "Helmet is a safety-conscious design addition, not stated in the text."
     ]
   },
   "displayClass": "supported-reading-only",
   "runtimeApproved": false,
   "approvedQuestionIds": [],
-  "notes": "Founder requested culturally plausible character designs and diverse representation across the catalogue; Thabo's appearance is a fictional design choice, not a source-stated ethnicity. Backend exposure and evidence safeguards remain pending."
+  "notes": "v2 supersedes v1 for production planning. Founder visual approval only. Backend exposure/evidence safeguards and runtime asset integration remain pending.",
+  "revisionMilestone": "IPS4.1",
+  "versionHistory": [
+    {
+      "version": "IPS3.3-v1",
+      "founderVisualApproval": {
+        "status": "approved",
+        "scope": "exact generated artwork; user said 'Great. This is approved'",
+        "generationId": "69c53539-49ba-49d4-9c52-47622b3fb907"
+      },
+      "master": {
+        "filename": "thabo_s_joyful_hilltop_ride.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 2625598,
+        "sha256": "97e224d2be9b6e01e4528344578f16ca256ba6d996b20b136c0131634f455bf7",
+        "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+      },
+      "delivery": {
+        "filename": "the-bike-v01.webp",
+        "width": 1440,
+        "height": 720,
+        "bytes": 150652,
+        "sha256": "e068509d2b8978356c8060b1dd66685bdd6f0155c072d0885df966e631f58572",
+        "webpQuality": 78,
+        "opaque": true,
+        "visualCheck": "Full frame resized without cropping or stretching; inspected optimized output",
+        "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+      },
+      "qualityReview": {
+        "status": "visual-approved-runtime-pending",
+        "findings": [
+          "Depicts the opening downhill bicycle ride, without fall or injury. Rider, location and action are assessed; supported-reading-only.",
+          "Helmet is absent in generated art; recommend helmet for a child-facing safety-conscious revision before release, subject to founder visual review. Source does not specify helmet.",
+          "Clothing, bicycle colour, vegetation and appearance are creative choices, not stated source facts."
+        ]
+      },
+      "supersededBy": "IPS3.3-v2"
+    }
+  ]
 }
