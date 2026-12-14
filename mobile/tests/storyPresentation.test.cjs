@@ -14,7 +14,10 @@ const question = (entry, prompt, format) => ({
 
 test("reviewed stories and questions match source; all content round-trips exactly", () => {
   assert.ok(reviewed.length >= 10);
-  assert.equal(new Set(reviewed.map((e) => JSON.stringify([e.source, e.key, e.language]))).size, reviewed.length);
+  assert.equal(
+    new Set(reviewed.map((e) => JSON.stringify([e.source, e.key, e.language]))).size,
+    reviewed.length,
+  );
   let count = 0;
   for (const entry of reviewed) {
     const bank = JSON.parse(fs.readFileSync(path.join(root, entry.source), "utf8"));
@@ -45,14 +48,19 @@ test("reviewed stories and questions match source; all content round-trips exact
       assert.ok(!readingLayout(input, { allowStory: true })?.story, q.id);
     }
   }
-  assert.equal(count, reviewed.reduce((n, e) => n + e.questions.length, 0));
+  assert.equal(
+    count,
+    reviewed.reduce((n, e) => n + e.questions.length, 0),
+  );
   assert.ok(count >= 52);
 });
 
 test("unknown questions, genres and modified titles keep the neutral layout", () => {
   const entry = reviewed[0];
   const q = entry.questions[0];
-  assert.ok(!readingLayout(question(entry, "Unknown prompt", q.format), { allowStory: true }).story);
+  assert.ok(
+    !readingLayout(question(entry, "Unknown prompt", q.format), { allowStory: true }).story,
+  );
   const changed = question({ ...entry, title: entry.title + "!" }, q.prompt, q.format);
   assert.ok(!readingLayout(changed, { allowStory: true }).story);
   const poem = question({ title: "Poem", text: "One line.\nAnother line." }, q.prompt, q.format);

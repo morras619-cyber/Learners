@@ -315,7 +315,14 @@ function Question({
   );
 }
 export default function LivePractice({
-  api, token, sessionId, lang, buddy, onClose, onExpired, viewportHeight,
+  api,
+  token,
+  sessionId,
+  lang,
+  buddy,
+  onClose,
+  onExpired,
+  viewportHeight,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
@@ -467,9 +474,19 @@ export default function LivePractice({
   };
   return (
     <View
-      style={[s.root, readingShown && s.readingRoot, readingHeight && { flex: 0, height: readingHeight }]}
+      style={[
+        s.root,
+        readingShown && s.readingRoot,
+        readingHeight && { flex: 0, height: readingHeight },
+      ]}
     >
-      <View style={[s.progressHeader, readingShown && s.readingHeader, illustrated && s.illustratedHeader]}>
+      <View
+        style={[
+          s.progressHeader,
+          readingShown && s.readingHeader,
+          illustrated && s.illustratedHeader,
+        ]}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("Leave practice", "Verlaat oefening")}
@@ -509,7 +526,9 @@ export default function LivePractice({
             ]}
           />
         </View>
-        <Text style={[s.counter, readingShown && s.readingCounter, illustrated && s.illustratedCounter]}>
+        <Text
+          style={[s.counter, readingShown && s.readingCounter, illustrated && s.illustratedCounter]}
+        >
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>

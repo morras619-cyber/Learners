@@ -11,15 +11,15 @@ Core reading data and current illustration fingerprints pass. **The full cross-g
 Compared all 28 banks against pre-review data using passage-scoped name-token differences and independent reconstruction of linked questions. Verified unchanged keys, question IDs, passage references, format, objective, answer fields, unrelated question content, and no introduced duplicate option text. Zero detected core inconsistencies or dangling passage references. This is structural/name consistency, not a semantic curriculum or marking audit.
 
 | Grade | Passages | Core questions | Linked core questions | Net changed passages | Net changed questions |
-|---|---:|---:|---:|---:|---:|
-| 1 | 85 | 3037 | 363 | 13 | 45 |
-| 2 | 128 | 3192 | 634 | 19 | 82 |
-| 3 | 109 | 3586 | 582 | 26 | 100 |
-| 4 | 128 | 1056 | 502 | 19 | 61 |
-| 5 | 116 | 1056 | 500 | 11 | 34 |
-| 6 | 116 | 1048 | 508 | 15 | 54 |
-| 7 | 144 | 1030 | 517 | 15 | 50 |
-| Total | 826 | 14005 | 3606 | 118 | 426 |
+| ----- | -------: | -------------: | --------------------: | -------------------: | --------------------: |
+| 1     |       85 |           3037 |                   363 |                   13 |                    45 |
+| 2     |      128 |           3192 |                   634 |                   19 |                    82 |
+| 3     |      109 |           3586 |                   582 |                   26 |                   100 |
+| 4     |      128 |           1056 |                   502 |                   19 |                    61 |
+| 5     |      116 |           1056 |                   500 |                   11 |                    34 |
+| 6     |      116 |           1048 |                   508 |                   15 |                    54 |
+| 7     |      144 |           1030 |                   517 |                   15 |                    50 |
+| Total |      826 |          14005 |                  3606 |                  118 |                   426 |
 
 Net counts compare final data to pre-review baseline; intermediate renames that were reversed are not counted twice.
 
@@ -28,10 +28,10 @@ Net counts compare final data to pre-review baseline; intermediate renames that 
 Ten existing Grade 4–7 written-language banks checked: 21 additional passages, 363 questions, 261 passage-linked questions (240 refer to core passages and 21 to own written-bank passages). No unresolved reference after resolving both banks. Grade 4 and 5 have only AFRFAL written files at the checked conventional paths; no name changes to their separate summary sources. All written files were untouched by the preceding name pass (comparison lists no written-bank changes). That caused stale references in 28 Grade 6–7 written questions, including prompts, model answers and marking points in both languages.
 
 | Grade | AFRHL | ENGHL | ENGFAL | AFRFAL | Total |
-|---|---:|---:|---:|---:|---:|
-| 6 | 5 | 0 | 7 | 1 | 13 |
-| 7 | 6 | 0 | 3 | 6 | 15 |
-| Total | 11 | 0 | 10 | 7 | 28 |
+| ----- | ----: | ----: | -----: | -----: | ----: |
+| 6     |     5 |     0 |      7 |      1 |    13 |
+| 7     |     6 |     0 |      3 |      6 |    15 |
+| Total |    11 |     0 |     10 |      7 |    28 |
 
 Affected IDs (name-only corrections should use the corresponding passage mapping):
 
@@ -54,14 +54,14 @@ Affected IDs (name-only corrections should use the corresponding passage mapping
 Verified the following names occur in actual passage titles/text at the audited commit. Examples, not a demographic classification or exhaustive count. All 14 Home Language banks contain at least two distinct African-language names and an example of a name shared with Coloured communities. Names overlap across communities and cannot establish racial identity. The Afrikaans-language majority target is an editorial objective, not a machine-verifiable race quota; no exact majority percentage certified. Grade 6 AFRHL is particularly thin in ordinary contemporary fiction: Lerato is in a play and Naledi in a legend; Kagiso is in a news report. Consider retaining another African-language protagonist in a contemporary story if desired, without weakening the Afrikaans-language emphasis. Grade 2 AFRHL Ali is in a story and Aisha in a class roster.
 
 | Grade | AFRHL African-language examples | AFRHL shared-community example | ENGHL African-language examples | ENGHL shared-community example |
-|---|---|---|---|---|
-| 1 | Sipho, Lebo, Thandi | Riyaad, Ayesha | Sipho, Thabo, Lerato | Ayesha |
-| 2 | Thabo, Lindi, Zola | Ali, Aisha | Zinhle, Lindiwe, Tumi | Ayesha, Fatima |
-| 3 | Naledi, Tumelo, Bongani | Ricardo | Nandi, Thabo, Lerato | Aaliyah |
-| 4 | Thabo, Naledi, Karabo | Amira Adams | Sipho, Kagiso, Amahle | Aaliyah |
-| 5 | Zinhle, Nandi, Kabelo | Aisha | Tumelo, Lesedi, Bongani | Riyaad |
-| 6 | Lerato, Naledi, Kagiso | Aaliyah | Lerato, Thabo, Zinhle | Riaan, Jamie |
-| 7 | Thabo, Pule, Neo | Aaliyah | Sipho, Ayanda, Thembi | Aaliyah |
+| ----- | ------------------------------- | ------------------------------ | ------------------------------- | ------------------------------ |
+| 1     | Sipho, Lebo, Thandi             | Riyaad, Ayesha                 | Sipho, Thabo, Lerato            | Ayesha                         |
+| 2     | Thabo, Lindi, Zola              | Ali, Aisha                     | Zinhle, Lindiwe, Tumi           | Ayesha, Fatima                 |
+| 3     | Naledi, Tumelo, Bongani         | Ricardo                        | Nandi, Thabo, Lerato            | Aaliyah                        |
+| 4     | Thabo, Naledi, Karabo           | Amira Adams                    | Sipho, Kagiso, Amahle           | Aaliyah                        |
+| 5     | Zinhle, Nandi, Kabelo           | Aisha                          | Tumelo, Lesedi, Bongani         | Riyaad                         |
+| 6     | Lerato, Naledi, Kagiso          | Aaliyah                        | Lerato, Thabo, Zinhle           | Riaan, Jamie                   |
+| 7     | Thabo, Pule, Neo                | Aaliyah                        | Sipho, Ayanda, Thembi           | Aaliyah                        |
 
 ## Next steps
 

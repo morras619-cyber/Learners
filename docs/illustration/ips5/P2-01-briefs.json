@@ -56,12 +56,7 @@
         }
       ],
       "scene": "Sipho kicks his red ball high in an ordinary grassy garden, with a leafy tree in the same frame. Freeze the moment immediately after his foot meets the ball, before it reaches the branches.",
-      "sourceFacts": [
-        "Sipho",
-        "one red ball",
-        "a tree",
-        "Sipho kicks the ball high"
-      ],
+      "sourceFacts": ["Sipho", "one red ball", "a tree", "Sipho kicks the ball high"],
       "artisticChoices": [
         "primary-school-age boy, comfortable casual clothes, grassy domestic garden, daytime; unspecified by passage"
       ],
@@ -116,12 +111,7 @@
         }
       ],
       "scene": "Zoë plays outside, holding the string of one red balloon, with a simple house behind her and a gentle breeze in the trees. A single opening moment before the balloon escapes.",
-      "sourceFacts": [
-        "Zoë",
-        "one red balloon",
-        "outside",
-        "house"
-      ],
+      "sourceFacts": ["Zoë", "one red balloon", "outside", "house"],
       "artisticChoices": [
         "primary-school-age girl, casual clothes, garden and daylight; not specified"
       ],
@@ -162,11 +152,7 @@
         }
       ],
       "scene": "Anika mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.",
-      "sourceFacts": [
-        "Anika mixes flour",
-        "Oupa helps bake bread",
-        "oven"
-      ],
+      "sourceFacts": ["Anika mixes flour", "Oupa helps bake bread", "oven"],
       "artisticChoices": [
         "primary-school-age child with Oupa, a mixing bowl, bread tin, aprons and warm kitchen lighting"
       ],
@@ -231,10 +217,7 @@
         }
       ],
       "scene": "A small group of young children waits together beside a safe roadside stopping area as a bus approaches in the middle distance. Friendly anticipation, clear vehicle silhouette.",
-      "sourceFacts": [
-        "children wait",
-        "bus arrives"
-      ],
+      "sourceFacts": ["children wait", "bus arrives"],
       "artisticChoices": [
         "casual clothes, safe roadside verge, modest bus, morning-like daylight; no time or location specified"
       ],
@@ -320,9 +303,7 @@
         }
       ],
       "scene": "An original fairytale illustration of a little golden-haired girl stepping through the open doorway of a cosy woodland cottage. A simple bowl of porridge may be glimpsed inside, but the frame focuses on her entering.",
-      "sourceFacts": [
-        "Gouelokkies enters the bears' house"
-      ],
+      "sourceFacts": ["Gouelokkies enters the bears' house"],
       "artisticChoices": [
         "golden curls as conventional visual interpretation of name; wooden cottage, warm woodland light, original simple clothing"
       ],
@@ -375,14 +356,8 @@
         }
       ],
       "scene": "Tom looks with quiet delight at his hen beside a nest containing exactly two eggs. Set the single moment at the hen's nesting spot, before he carries the eggs to the kitchen.",
-      "sourceFacts": [
-        "Tom",
-        "his hen",
-        "two eggs on one day"
-      ],
-      "artisticChoices": [
-        "young boy, rustic domestic nesting box, straw, natural daylight"
-      ],
+      "sourceFacts": ["Tom", "his hen", "two eggs on one day"],
+      "artisticChoices": ["young boy, rustic domestic nesting box, straw, natural daylight"],
       "exclude": [
         "third egg or extra nest eggs",
         "Tom carrying eggs to school",
@@ -445,11 +420,7 @@
         }
       ],
       "scene": "Pa and Ma build a brick house together, while Stefan brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.",
-      "sourceFacts": [
-        "Pa and Ma",
-        "Stefan carries bricks",
-        "brick house under construction"
-      ],
+      "sourceFacts": ["Pa and Ma", "Stefan carries bricks", "brick house under construction"],
       "artisticChoices": [
         "ordinary family, simple domestic building setting, safe lightweight prop for child, work gloves for adults if desired"
       ],
@@ -500,14 +471,8 @@
         }
       ],
       "scene": "Jan gently waters a visibly drooping potted flowering plant with a small watering can. A quiet home or garden corner, with expressive but restrained care.",
-      "sourceFacts": [
-        "Jan",
-        "one drooping flower",
-        "Jan gives it water"
-      ],
-      "artisticChoices": [
-        "young boy, flowerpot, small watering can, natural daylight"
-      ],
+      "sourceFacts": ["Jan", "one drooping flower", "Jan gives it water"],
+      "artisticChoices": ["young boy, flowerpot, small watering can, natural daylight"],
       "exclude": [
         "upright recovered flower",
         "split-screen before/after",
@@ -555,12 +520,7 @@
         }
       ],
       "scene": "A small group of young classmates sits at a safe distance around a modest campfire beside a river at dusk, with one tent visible in the background. They are enjoying a calm shared camping moment.",
-      "sourceFacts": [
-        "class camping",
-        "tent by river",
-        "evening fire",
-        "children sit together"
-      ],
+      "sourceFacts": ["class camping", "tent by river", "evening fire", "children sit together"],
       "artisticChoices": [
         "varied casual outdoor clothing, subtle adult supervision in background as a safety-oriented artistic choice, gentle dusk lighting"
       ],
@@ -612,10 +572,7 @@
         }
       ],
       "scene": "A cat perches safely on a reachable branch of a leafy garden tree. Pa stands at the base with a ladder he has just brought, preparing to help, before the rescue takes place.",
-      "sourceFacts": [
-        "female cat in a tree",
-        "Pa brings a ladder"
-      ],
+      "sourceFacts": ["female cat in a tree", "Pa brings a ladder"],
       "artisticChoices": [
         "adult father, ordinary garden, stable ladder, gentle concerned expressions; cat colour unspecified"
       ],

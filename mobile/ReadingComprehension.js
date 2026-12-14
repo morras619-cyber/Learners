@@ -52,7 +52,11 @@ function Tab({ label, icon, selected, onPress, illustrated }) {
       accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[s.tab, illustrated && s.illustratedTab, selected && (illustrated ? s.illustratedTabSelected : s.tabSelected)]}
+      style={[
+        s.tab,
+        illustrated && s.illustratedTab,
+        selected && (illustrated ? s.illustratedTabSelected : s.tabSelected),
+      ]}
     >
       {!illustrated && <Ionicons name={icon} size={20} color={C.teal} />}
       <Text style={[s.tabLabel, illustrated && selected && s.illustratedTabLabel]}>{label}</Text>
@@ -163,7 +167,9 @@ export default function ReadingComprehension({
     <View style={[s.root, illustrated && s.illustratedRoot, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
         {illustrated ? (
-          <Text accessibilityRole="header" style={s.illustratedHeading}>{words.board}</Text>
+          <Text accessibilityRole="header" style={s.illustratedHeading}>
+            {words.board}
+          </Text>
         ) : drama ? (
           <DramaHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} />
         ) : story ? (
@@ -195,7 +201,9 @@ export default function ReadingComprehension({
             </View>
           </>
         )}
-        <Text style={[s.instruction, illustrated && s.illustratedInstruction]}>{words.instruction}</Text>
+        <Text style={[s.instruction, illustrated && s.illustratedInstruction]}>
+          {words.instruction}
+        </Text>
         {showsDraft && (
           <Text style={s.notice}>
             {lang
@@ -233,7 +241,9 @@ export default function ReadingComprehension({
           if (y) readingRef.current?.scrollTo({ y, animated: false });
         }}
       >
-        <View style={[s.card, story && !illustrated && s.storyCard, illustrated && s.illustratedCard]}>
+        <View
+          style={[s.card, story && !illustrated && s.storyCard, illustrated && s.illustratedCard]}
+        >
           {drama ? (
             <DramaPassage layout={layout} />
           ) : story ? (

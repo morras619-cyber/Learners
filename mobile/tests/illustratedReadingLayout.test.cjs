@@ -4,7 +4,13 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { bannerSize } = require("../illustratedReadingLayout.cjs");
 test("illustration fits reading card exactly, with explicit 2:1 native dimensions", () => {
-  for (const [frame, gutter, expected] of [[320, 12, 270], [360, 16, 302], [390, 16, 332], [430, 16, 372], [720, 16, 480]]) {
+  for (const [frame, gutter, expected] of [
+    [320, 12, 270],
+    [360, 16, 302],
+    [390, 16, 332],
+    [430, 16, 372],
+    [720, 16, 480],
+  ]) {
     const size = bannerSize(frame, gutter);
     assert.equal(size.width, expected);
     assert.equal(size.height, expected / 2);

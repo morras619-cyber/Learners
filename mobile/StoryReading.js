@@ -76,7 +76,11 @@ export function StoryPassage({ layout, imageSize }) {
         </Text>
       )}
       {!!layout.illustration && (
-        <StoryBanner key={layout.illustration} filename={layout.illustration} imageSize={imageSize} />
+        <StoryBanner
+          key={layout.illustration}
+          filename={layout.illustration}
+          imageSize={imageSize}
+        />
       )}
       <View style={[s.paragraphs, illustrated && s.illustratedParagraphs]}>
         {layout.paragraphs.map((paragraph, i) => (

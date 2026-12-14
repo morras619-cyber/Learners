@@ -28,10 +28,17 @@ test("registered approved files, current source text and supported tap questions
     assert.equal(e.title, p.title);
     assert.equal(e.text, p.text);
     assert.equal(hash(JSON.stringify([p.title, p.text])), e.exactContentSha256);
-    const sourceQs = b.questions.filter((q) => q.passage === e.key && READING_FORMATS.has(q.format));
-    assert.deepEqual(e.questions, sourceQs.map((q) => ({
-      id: q.id, prompt: q[e.language].prompt, format: q.format,
-    })));
+    const sourceQs = b.questions.filter(
+      (q) => q.passage === e.key && READING_FORMATS.has(q.format),
+    );
+    assert.deepEqual(
+      e.questions,
+      sourceQs.map((q) => ({
+        id: q.id,
+        prompt: q[e.language].prompt,
+        format: q.format,
+      })),
+    );
     const image = fs.readFileSync(path.join(folder, e.filename));
     assert.equal(hash(image), e.sha256);
     assert.equal(image.length, e.bytes);
@@ -47,11 +54,17 @@ test("registered approved files, current source text and supported tap questions
       assert.equal(joinPassage(layout), e.text);
       assert.equal(layout.title, e.title);
       assert.equal(readingLayout(question).illustration, undefined);
-      assert.equal(readingLayout(question, { allowStory: true, allowIllustration: false }).illustration, undefined);
+      assert.equal(
+        readingLayout(question, { allowStory: true, allowIllustration: false }).illustration,
+        undefined,
+      );
       count++;
     }
   }
-  assert.equal(count, registry.reduce((n, e) => n + e.questions.length, 0));
+  assert.equal(
+    count,
+    registry.reduce((n, e) => n + e.questions.length, 0),
+  );
   assert.ok(count >= 52);
 });
 
