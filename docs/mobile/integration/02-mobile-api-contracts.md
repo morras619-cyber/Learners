@@ -5,6 +5,7 @@ Status (13 December 2026): **the routes in "Implemented routes" below exist on t
 ## Implemented routes: the real contract
 
 Source files:
+
 - `src/lib/mobile-api.ts`: `mobileJson`, `mobileBearer`, `mobileLearner` (child session check);
 - `src/lib/mobile-device-api.ts`: phone link, children list, child login and logout;
 - `src/lib/mobile-curriculum.ts`: subjects, subject page, topic page;
@@ -37,23 +38,24 @@ Until then, ChatGPT can build screens against the exact response shapes below. T
 
 ### Phone link and child sign-in (device token)
 
-| Method and path | Body | Success | Errors |
-|---|---|---|---|
-| POST `device/link` | `{"code": "..."}` (JSON, at most 2 KB) | 200 `{deviceToken}` | 400 `invalid_request`, 400 `bad_code`, 429 `busy` |
-| GET `device/children` | (device token) | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized` |
-| POST `session/login` | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}` | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until`; 429 `device_busy`; 401 `unauthorized` |
-| POST `session/logout` | (session token) | 200 `{ok: true}` | 401 `unauthorized` |
+| Method and path       | Body                                                  | Success                                                 | Errors                                                                                                                               |
+| --------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| POST `device/link`    | `{"code": "..."}` (JSON, at most 2 KB)                | 200 `{deviceToken}`                                     | 400 `invalid_request`, 400 `bad_code`, 429 `busy`                                                                                    |
+| GET `device/children` | (device token)                                        | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized`                                                                                                                   |
+| POST `session/login`  | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}`                         | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until`; 429 `device_busy`; 401 `unauthorized` |
+| POST `session/logout` | (session token)                                       | 200 `{ok: true}`                                        | 401 `unauthorized`                                                                                                                   |
 
 ### Child data (session token; 401 `unauthorized` if missing, expired or revoked)
 
-| Method and path | Same services as the website page | Success (200) | Other answers |
-|---|---|---|---|
-| GET `profile` | `findLearnerSession` | `{version: 1, profile: {id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground}, expiresAt}` | |
-| GET `subjects` | `subjectsForGrade` (`/kids/home`) | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}` | |
-| GET `subjects/{code}` | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (`/kids/subjects/[code]`) | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}` | 404 `not_found`: unknown code, malformed code, or a subject this child does not take |
+| Method and path        | Same services as the website page                                                                                    | Success (200)                                                                                                                                                                                                                  | Other answers                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| GET `profile`          | `findLearnerSession`                                                                                                 | `{version: 1, profile: {id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground}, expiresAt}`                                                                                                |                                                                                         |
+| GET `subjects`         | `subjectsForGrade` (`/kids/home`)                                                                                    | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}`                                                                                                                                                              |                                                                                         |
+| GET `subjects/{code}`  | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (`/kids/subjects/[code]`)                       | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}`                                                                     | 404 `not_found`: unknown code, malformed code, or a subject this child does not take    |
 | GET `topics/{topicId}` | `topicForLearner`, `hasPracticeQuestions`, `topicContent`, `classTopicIds`, `topicOffers` (`/kids/topics/[topicId]`) | `{version: 1, topic: {id, title, subject: {code, name}, term}, objectives: [{id, concept, text, shownInEnglish, afrikaans}], activities: {practice, checkup, mastery, masteryTriedToday, puzzles}, star, inClass, showsDraft}` | 404 `not_found`: not a UUID, another grade's topic, a subject not taken, or not visible |
 
 Field notes:
+
 - `name`, `title`, `concept`, `text` are already in the child's language where an official translation exists. The phone never translates curriculum text.
 - `shownInEnglish: true`: no official Afrikaans wording yet, so the English is shown. `afrikaans: true`: the text is Afrikaans (for the screen reader's language).
 - `activities` say which buttons to show. Each button starts through the practice routes below.
@@ -65,17 +67,17 @@ Tests: `src/lib/mobile-curriculum.db.test.ts` (equivalence with the website's ru
 
 Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts` (real phone sessions through the real route files). Every route calls the website's own practice engine (`src/practice/session.ts`, `src/practice/activities.ts`): the same question choice, marking, help ladder, tutor, levels, mastery, XP and records. The phone never marks anything and never receives an answer key. All replies carry `"version": 1`. Request bodies are JSON, at most 2 KB, with `Content-Type: application/json`; unknown fields are refused (400 `invalid_request`).
 
-| Method and path | Body | Success | Errors |
-|---|---|---|---|
-| POST `practice` | `{topicId, size?}` (`size` 10 or 5) | 201 `{version, sessionId, resumed: false}`, or 200 `{version, sessionId, resumed: true}` (see "Starting twice") | 400 `invalid_request`; 404 `not_available` (nothing to practise, or a topic this child may not see) |
-| POST `practice/quick`, `practice/memory` | `{subjectCode}` | as above | as above; also 404 when the activity is not offered yet (the topic page's `activities` say which buttons to show) |
-| POST `practice/mastery`, `practice/puzzles` | `{topicId}` | as above | as above |
-| GET `practice/quick` | | 200 `{version, subjects: [{code, name}], showsDraft}`: the subjects Quick practice is offered for now (the website's rule: at least 2 practised topics in the subject) | 401 |
-| GET `practice/open` | | 200 `{version, open: [...]}`: unfinished rounds to carry on (see "Carrying on") | 401 |
-| GET `practice/{sessionId}` | | 200 the session view (below) | 404 `not_found` (not a UUID, another child's, or not a practice session) |
-| POST `practice/{sessionId}/answer` | `{index, answer, timeTakenMs?, hintShown?}` | 200 the answer result (below) | 409 `already_answered` (a later question, or a **different** answer to a question already answered); 409 `help_open` (help on the current question must be finished first with `POST help`); 422 `not_a_number`, `bad_choice`, `cannot_mark` (not counted: ask again); 404 |
-| POST `practice/{sessionId}/help` | `{index, step: "again"\|"twin", answer?, gaveUp?}` (`answer` unless `gaveUp: true`) | 200 the help result (below) | 409 `already_answered` (this help step is no longer open: GET the session again); 422; 404 |
-| POST `practice/{sessionId}/example` | `{}` | 200 `{version, prompt, steps}` | 404 `not_available` (no example for this question, e.g. a hand-written question, or a challenge with no hints) |
+| Method and path                             | Body                                                                                | Success                                                                                                                                                                | Errors                                                                                                                                                                                                                                                                     |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST `practice`                             | `{topicId, size?}` (`size` 10 or 5)                                                 | 201 `{version, sessionId, resumed: false}`, or 200 `{version, sessionId, resumed: true}` (see "Starting twice")                                                        | 400 `invalid_request`; 404 `not_available` (nothing to practise, or a topic this child may not see)                                                                                                                                                                        |
+| POST `practice/quick`, `practice/memory`    | `{subjectCode}`                                                                     | as above                                                                                                                                                               | as above; also 404 when the activity is not offered yet (the topic page's `activities` say which buttons to show)                                                                                                                                                          |
+| POST `practice/mastery`, `practice/puzzles` | `{topicId}`                                                                         | as above                                                                                                                                                               | as above                                                                                                                                                                                                                                                                   |
+| GET `practice/quick`                        |                                                                                     | 200 `{version, subjects: [{code, name}], showsDraft}`: the subjects Quick practice is offered for now (the website's rule: at least 2 practised topics in the subject) | 401                                                                                                                                                                                                                                                                        |
+| GET `practice/open`                         |                                                                                     | 200 `{version, open: [...]}`: unfinished rounds to carry on (see "Carrying on")                                                                                        | 401                                                                                                                                                                                                                                                                        |
+| GET `practice/{sessionId}`                  |                                                                                     | 200 the session view (below)                                                                                                                                           | 404 `not_found` (not a UUID, another child's, or not a practice session)                                                                                                                                                                                                   |
+| POST `practice/{sessionId}/answer`          | `{index, answer, timeTakenMs?, hintShown?}`                                         | 200 the answer result (below)                                                                                                                                          | 409 `already_answered` (a later question, or a **different** answer to a question already answered); 409 `help_open` (help on the current question must be finished first with `POST help`); 422 `not_a_number`, `bad_choice`, `cannot_mark` (not counted: ask again); 404 |
+| POST `practice/{sessionId}/help`            | `{index, step: "again"\|"twin", answer?, gaveUp?}` (`answer` unless `gaveUp: true`) | 200 the help result (below)                                                                                                                                            | 409 `already_answered` (this help step is no longer open: GET the session again); 422; 404                                                                                                                                                                                 |
+| POST `practice/{sessionId}/example`         | `{}`                                                                                | 200 `{version, prompt, steps}`                                                                                                                                         | 404 `not_available` (no example for this question, e.g. a hand-written question, or a challenge with no hints)                                                                                                                                                             |
 
 **Session view** (`GET practice/{sessionId}`):
 `{version, sessionId, topic: {id, title, subject: {code}}, activity, noHints, passMark, showsDraft, total, index, completed, correctCount, rightWithHelp, xpEarned, startWithTutor, current, help, lastQuestion}`.
@@ -91,6 +93,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - `help`: the help step still open after a wrong first answer (below), or `null`. While it is open, answer it with `POST help`, not `POST answer`.
 
 **How to answer.** `answer` is a string of at most 50 characters:
+
 - `numeric`: a whole number of up to 7 digits; spaces are ignored ("1 250" and "1250" are the same);
 - `multiple_choice`: the **position** of the chosen choice, `"0"`, `"1"`, ...;
 - `tap`, by `tap.format` (the marking code is `markAnswer` in `src/questions/formats.ts`):
@@ -100,10 +103,11 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   - `match`: every option key paired with a target key, e.g. `"a:1,b:2"`;
   - `build_word`: the keys of the tapped tiles (`tap.options`), in order, separated by commas;
   - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
-  An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
+    An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
 - `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). `timeTakenMs` is stored for the parent's minutes.
 
 **Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
+
 - Right, or wrong with no help possible: `correctAnswer`, `workedStep` and `tutor` (the step-by-step teaching, an array of `{say, scene, mood?}`, or `null` for hand-written questions) explain the question.
 - Wrong first answer with help: `correctAnswer` and `workedStep` are `""`, `tutor` is `null`, and `help` is the open help step. The answer stays secret until help is finished.
 - `help.step: "again"`: `{step, ruledOut, hint, canShowExample, given}`: grey out the `ruledOut` choices, show `hint`, offer "Show me how" if `canShowExample`, then `POST help` with the new answer.
@@ -115,6 +119,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 **"Show me how"** (`POST example`): a worked example of the same kind with different numbers (never the child's own question). Watched before the first answer, that answer is recorded as supported.
 
 **Lost connections and repeated taps.** The database accepts one answer per question and one try per help step, so nothing is recorded or rewarded twice:
+
 - Sending the **same** `POST answer` again (same `index`, same answer, for example after a timeout, even after the round has finished) returns the result already recorded, with `replayed: true`, no `xp` and `levelUp: false`. While help on that question is open, the replay keeps the answer secret too. A different answer to an answered question gets 409 `already_answered` and is never re-marked.
 - Two requests on the same round at the same moment (a retry overlapping the first try, or "Show me how" tapped while an answer is on its way) never overwrite each other: the server saves the round only if nobody changed it in between, and otherwise runs the request again on the latest state.
 - A repeated `POST help` returns 409 `already_answered`: `GET practice/{sessionId}` to see where the round is.
@@ -151,50 +156,94 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 
 ```json
 {
-  "version": 1, "sessionId": "d82fec18-…",
+  "version": 1,
+  "sessionId": "d82fec18-…",
   "topic": { "id": "fb5f8c41-…", "title": "Photosynthesis", "subject": { "code": "NST" } },
-  "activity": "round", "noHints": false, "passMark": null, "showsDraft": true,
-  "total": 10, "index": 0, "completed": false, "correctCount": 0, "rightWithHelp": 0, "xpEarned": 0,
+  "activity": "round",
+  "noHints": false,
+  "passMark": null,
+  "showsDraft": true,
+  "total": 10,
+  "index": 0,
+  "completed": false,
+  "correctCount": 0,
+  "rightWithHelp": 0,
+  "xpEarned": 0,
   "startWithTutor": false,
   "current": {
     "type": "tap",
     "prompt": "During photosynthesis, a plant gives off oxygen into the air.",
-    "visual": null, "level": null,
+    "visual": null,
+    "level": null,
     "tap": {
       "format": "true_false",
       "prompt": "During photosynthesis, a plant gives off oxygen into the air.",
-      "options": [{ "key": "true", "text": "True" }, { "key": "false", "text": "False" }],
+      "options": [
+        { "key": "true", "text": "True" },
+        { "key": "false", "text": "False" }
+      ],
       "hint": "The plant takes in carbon dioxide. What does it give off?",
       "language": "en"
     }
   },
-  "help": null, "lastQuestion": false
+  "help": null,
+  "lastQuestion": false
 }
 ```
 
 `POST practice/d82fec18-…/answer` `{"index": 0, "answer": "true"}` →
 
 ```json
-{ "version": 1, "replayed": false, "correct": true, "correctAnswer": "True",
+{
+  "version": 1,
+  "replayed": false,
+  "correct": true,
+  "correctAnswer": "True",
   "workedStep": "True: the plant uses carbon dioxide from the air and gives off oxygen.",
-  "tutor": null, "finished": false, "levelUp": false, "help": null }
+  "tutor": null,
+  "finished": false,
+  "levelUp": false,
+  "help": null
+}
 ```
 
 A wrong first answer keeps the answer secret and opens help (here a twin question):
 
 ```json
-{ "version": 1, "replayed": false, "correct": false, "correctAnswer": "", "workedStep": "",
-  "tutor": null, "finished": false, "levelUp": false,
+{
+  "version": 1,
+  "replayed": false,
+  "correct": false,
+  "correctAnswer": "",
+  "workedStep": "",
+  "tutor": null,
+  "finished": false,
+  "levelUp": false,
   "help": {
     "step": "twin",
-    "first": { "correctAnswer": "a cow breathing – oxygen; a mealie plant making food – carbon dioxide",
-               "workedStep": "A cow uses oxygen from the air for breathing. …", "tutor": null },
-    "twin": { "type": "tap", "prompt": "Thirty learners sit in a classroom … Which gas builds up …?",
-              "visual": null, "level": null,
-              "tap": { "format": "choose_one", "prompt": "…",
-                       "options": [{ "key": "a", "text": "carbon dioxide" }, { "key": "b", "text": "oxygen" }],
-                       "hint": "What do people give out when they breathe out?", "language": "en" } }
-  } }
+    "first": {
+      "correctAnswer": "a cow breathing – oxygen; a mealie plant making food – carbon dioxide",
+      "workedStep": "A cow uses oxygen from the air for breathing. …",
+      "tutor": null
+    },
+    "twin": {
+      "type": "tap",
+      "prompt": "Thirty learners sit in a classroom … Which gas builds up …?",
+      "visual": null,
+      "level": null,
+      "tap": {
+        "format": "choose_one",
+        "prompt": "…",
+        "options": [
+          { "key": "a", "text": "carbon dioxide" },
+          { "key": "b", "text": "oxygen" }
+        ],
+        "hint": "What do people give out when they breathe out?",
+        "language": "en"
+      }
+    }
+  }
+}
 ```
 
 **English and Afrikaans.** Questions come in the child's language: an Afrikaans-speaking child gets the Afrikaans wording wherever the question has one (`tap.language: "af"`), and language subjects (English or Afrikaans as a subject) are always in their own language. Tested for an Afrikaans child in Natural Sciences and for Afrikaans Home Language and English FAL.
@@ -203,32 +252,32 @@ A wrong first answer keeps the answer secret and opens help (here a twin questio
 
 **What the phone gets from the ordinary engine, and what it does not (13 December 2026):**
 
-| Capability | Through these routes |
-|---|---|
-| Maths questions made by code, at the child's level, climbing and dropping | yes |
-| Hand-written questions in every tap format (choose one, choose all, best explanation, word bank, true/false, order, match, spell, build the word), reading passages, Grades 1-3 picture options | yes |
-| Question pictures | yes, as data plus `visualText`; the phone draws each `kind` |
-| Hints, "try again" with ruled-out choices, twin questions, "Show me the answer" | yes |
-| Worked steps and the tutor's step-by-step teaching; "Show me how" examples | yes (maths made by code; hand-written questions have a worked step but no tutor) |
-| Independent versus supported answers (hint, example, help) | yes, recorded by the same rule as the website (`src/learning/independence.ts`) |
-| Mastery labels, "needs practice", improved topics, XP and its daily cap | yes, the same records; the parent dashboard shows them (tested with `familyOverview` and `childProgress`) |
-| Quick, memory, mastery challenges and puzzles | yes (start routes above) |
-| Written answers marked against a memo | yes, inside **practice tests** (below), exactly as on the website. Everyday practice has no written questions on either platform |
-| Fractions check-ups, skill practice, lessons and the Grade 6 fractions teaching journey (the advanced engine: misconception diagnosis, explanation A/B, retention checks) | **no**: separate engine (`src/diagnosis`, `src/learning/engine`), separate routes still to build (see "Later phases"). The journey only runs where `TEACHING_ENGINE` is on, never in production |
-| Practice tests and the "Where are we?" check, with written answers | yes (routes below) |
-| Missions, calendar, study plans, home recommendations | not yet (later phases) |
+| Capability                                                                                                                                                                                      | Through these routes                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Maths questions made by code, at the child's level, climbing and dropping                                                                                                                       | yes                                                                                                                                                                                             |
+| Hand-written questions in every tap format (choose one, choose all, best explanation, word bank, true/false, order, match, spell, build the word), reading passages, Grades 1-3 picture options | yes                                                                                                                                                                                             |
+| Question pictures                                                                                                                                                                               | yes, as data plus `visualText`; the phone draws each `kind`                                                                                                                                     |
+| Hints, "try again" with ruled-out choices, twin questions, "Show me the answer"                                                                                                                 | yes                                                                                                                                                                                             |
+| Worked steps and the tutor's step-by-step teaching; "Show me how" examples                                                                                                                      | yes (maths made by code; hand-written questions have a worked step but no tutor)                                                                                                                |
+| Independent versus supported answers (hint, example, help)                                                                                                                                      | yes, recorded by the same rule as the website (`src/learning/independence.ts`)                                                                                                                  |
+| Mastery labels, "needs practice", improved topics, XP and its daily cap                                                                                                                         | yes, the same records; the parent dashboard shows them (tested with `familyOverview` and `childProgress`)                                                                                       |
+| Quick, memory, mastery challenges and puzzles                                                                                                                                                   | yes (start routes above)                                                                                                                                                                        |
+| Written answers marked against a memo                                                                                                                                                           | yes, inside **practice tests** (below), exactly as on the website. Everyday practice has no written questions on either platform                                                                |
+| Fractions check-ups, skill practice, lessons and the Grade 6 fractions teaching journey (the advanced engine: misconception diagnosis, explanation A/B, retention checks)                       | **no**: separate engine (`src/diagnosis`, `src/learning/engine`), separate routes still to build (see "Later phases"). The journey only runs where `TEACHING_ENGINE` is on, never in production |
+| Practice tests and the "Where are we?" check, with written answers                                                                                                                              | yes (routes below)                                                                                                                                                                              |
+| Missions, calendar, study plans, home recommendations                                                                                                                                           | not yet (later phases)                                                                                                                                                                          |
 
 ### Practice tests and written answers (built 13 December 2026; session token)
 
 Source: `src/lib/mobile-tests.ts`; tests: `src/lib/mobile-p1.db.test.ts`. Each route calls the website's own practice-test code (`src/exams/practice-test.ts`, as the child's calendar and test pages use it): the same question choice from the test's topics and blueprint, the same marking, the same XP, and the same rule that nothing is said about right or wrong until the end. This is where **written answers** live, as on the website: short typed answers are marked by the app against the memo's accepted answers; longer answers (and answers the code is not sure about) **wait for a parent** to tick the memo's points on the website. Nothing is marked by AI.
 
-| Method and path | Body | Success | Errors |
-|---|---|---|---|
-| GET `tests` | | 200 the child's tests and exams for the next 8 weeks (below) | 401 |
-| POST `tests` | `{eventId, kind?}` (`kind` `"full"` (default) or `"check"`, the short "Where are we?" check) | 201 `{version, testId, kind, resumed: false}`, or 200 `{..., resumed: true}` | 400 `invalid_request`; 404 `not_available` (not this child's event, nothing to practise yet, or no check offered) |
-| GET `tests/{testId}` | | 200 the test view (below) | 404 `not_found` |
-| POST `tests/{testId}/answer` | `{index, answer, timeTakenMs?}` | 200 `{version, finished, replayed}` | 409 `already_answered` (not the next question, or a **different** answer to one already stored); 422 (below); 404 `not_found` |
-| GET `tests/{testId}/result` | | 200 the result (below) | 404 `not_finished` (answer every question first); 404 `not_found` |
+| Method and path              | Body                                                                                         | Success                                                                      | Errors                                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| GET `tests`                  |                                                                                              | 200 the child's tests and exams for the next 8 weeks (below)                 | 401                                                                                                                           |
+| POST `tests`                 | `{eventId, kind?}` (`kind` `"full"` (default) or `"check"`, the short "Where are we?" check) | 201 `{version, testId, kind, resumed: false}`, or 200 `{..., resumed: true}` | 400 `invalid_request`; 404 `not_available` (not this child's event, nothing to practise yet, or no check offered)             |
+| GET `tests/{testId}`         |                                                                                              | 200 the test view (below)                                                    | 404 `not_found`                                                                                                               |
+| POST `tests/{testId}/answer` | `{index, answer, timeTakenMs?}`                                                              | 200 `{version, finished, replayed}`                                          | 409 `already_answered` (not the next question, or a **different** answer to one already stored); 422 (below); 404 `not_found` |
+| GET `tests/{testId}/result`  |                                                                                              | 200 the result (below)                                                       | 404 `not_finished` (answer every question first); 404 `not_found`                                                             |
 
 **The test list** (`GET tests`):
 
@@ -237,9 +286,14 @@ Source: `src/lib/mobile-tests.ts`; tests: `src/lib/mobile-p1.db.test.ts`. Each r
   "version": 1,
   "tests": [
     {
-      "eventId": "b985a325-…", "kind": "test", "title": "NS test", "day": "2026-12-23",
-      "subjectCode": "NST", "subjectName": "Natural Sciences and Technology",
-      "canPractise": true, "openTestId": null,
+      "eventId": "b985a325-…",
+      "kind": "test",
+      "title": "NS test",
+      "day": "2026-12-23",
+      "subjectCode": "NST",
+      "subjectName": "Natural Sciences and Technology",
+      "canPractise": true,
+      "openTestId": null,
       "check": { "offered": true, "continueTestId": null }
     }
   ],
@@ -274,13 +328,13 @@ Written formats: `type_word` (one word, at most 30 characters), `type_short` (on
 
 **How to answer** (`POST tests/{testId}/answer`): `index` must be the next unanswered question. `answer` uses the same forms as practice (number, choice position, tap keys) or, for written questions, the typed text. Typed text is checked before anything is stored, and refused with 422:
 
-| Error | Meaning |
-|---|---|
-| `empty` | nothing typed |
-| `too_long` | longer than `maxLength` |
-| `not_allowed` | a character that is not allowed (only letters, digits, spaces and ordinary punctuation; no emoji or `@`), or a line break in a one-line answer |
-| `long_number` | 5 or more digits in a row (so a phone number cannot be typed by accident) |
-| `not_a_number`, `bad_choice`, `cannot_mark` | as in practice |
+| Error                                       | Meaning                                                                                                                                        |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `empty`                                     | nothing typed                                                                                                                                  |
+| `too_long`                                  | longer than `maxLength`                                                                                                                        |
+| `not_allowed`                               | a character that is not allowed (only letters, digits, spaces and ordinary punctuation; no emoji or `@`), or a line break in a one-line answer |
+| `long_number`                               | 5 or more digits in a row (so a phone number cannot be typed by accident)                                                                      |
+| `not_a_number`, `bad_choice`, `cannot_mark` | as in practice                                                                                                                                 |
 
 The reply says only `{"version": 1, "finished": false, "replayed": false}`: no right or wrong until the end, as on the website. `finished: true` comes with the last answer; the small XP for finishing is given once.
 
@@ -290,20 +344,58 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 ```json
 {
-  "version": 1, "id": "a473cf79-…", "subjectCode": "NST", "title": "NS test", "kind": "full",
-  "correct": 10, "total": 20, "marksAwarded": 10, "marksTotal": 27, "waitingCount": 6,
-  "previous": null, "eventId": "b985a325-…", "xpEarned": 10, "showsDraft": true, "onPaper": [],
+  "version": 1,
+  "id": "a473cf79-…",
+  "subjectCode": "NST",
+  "title": "NS test",
+  "kind": "full",
+  "correct": 10,
+  "total": 20,
+  "marksAwarded": 10,
+  "marksTotal": 27,
+  "waitingCount": 6,
+  "previous": null,
+  "eventId": "b985a325-…",
+  "xpEarned": 10,
+  "showsDraft": true,
+  "onPaper": [],
   "answers": [
-    { "index": 0, "prompt": "The food a plant makes for itself by photosynthesis is ___.",
-      "given": "fertiliser from the shop", "correct": false, "right": "glucose sugar",
+    {
+      "index": 0,
+      "prompt": "The food a plant makes for itself by photosynthesis is ___.",
+      "given": "fertiliser from the shop",
+      "correct": false,
+      "right": "glucose sugar",
       "workedStep": "Plants make their own food, glucose sugar, by photosynthesis. …",
-      "marks": 1, "marksAwarded": 0, "markedBy": "app", "writtenFormat": null },
-    { "index": 2, "prompt": "In which part of a plant does most photosynthesis take place?",
-      "given": "leaves", "correct": true, "right": null, "workedStep": null,
-      "marks": 1, "marksAwarded": 1, "markedBy": "app", "writtenFormat": "type_word" },
-    { "index": 3, "prompt": "Name the three things a plant needs to make food during photosynthesis.",
-      "given": "…", "correct": false, "right": "sunlight, carbon dioxide and water", "workedStep": null,
-      "marks": 1, "marksAwarded": null, "markedBy": "waiting", "writtenFormat": "type_short" }
+      "marks": 1,
+      "marksAwarded": 0,
+      "markedBy": "app",
+      "writtenFormat": null
+    },
+    {
+      "index": 2,
+      "prompt": "In which part of a plant does most photosynthesis take place?",
+      "given": "leaves",
+      "correct": true,
+      "right": null,
+      "workedStep": null,
+      "marks": 1,
+      "marksAwarded": 1,
+      "markedBy": "app",
+      "writtenFormat": "type_word"
+    },
+    {
+      "index": 3,
+      "prompt": "Name the three things a plant needs to make food during photosynthesis.",
+      "given": "…",
+      "correct": false,
+      "right": "sunlight, carbon dioxide and water",
+      "workedStep": null,
+      "marks": 1,
+      "marksAwarded": null,
+      "markedBy": "waiting",
+      "writtenFormat": "type_short"
+    }
   ]
 }
 ```
@@ -319,29 +411,44 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 Source: `src/lib/mobile-checkups.ts`; tests: `src/lib/mobile-p2.db.test.ts` (real phone sessions through the real route files, made-up families only). Each route calls the website's own diagnosis engine (`src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, as `src/app/kids/checkup/actions.ts` and the child's topic, check-up and lesson pages use it): the same question choice, follow-up questions, marking, mix-up detection, help ladder, evidence rules, step order, stickers and XP. The phone marks nothing and decides nothing. Today only Grade 6 Common Fractions has a check-up; every other topic answers 404 `not_available` (the topic page simply shows no check-up). The content is a draft: `showsDraft` is `true`, so show the prototype banner, and with drafts switched off (the production rule) none of it is offered (tested).
 
-| Method and path | Body | Success | Errors |
-|---|---|---|---|
-| GET `topics/{topicId}/steps` | | 200 the topic's check-up button, journey cards and next steps (below) | 404 `not_available` (no check-up for this child, or drafts off) |
-| POST `checkups` | `{topicId}` | 201 `{version, sessionId, resumed: false}`; 200 `resumed: true` for today's unfinished check-up (a repeated start never makes a second one) | 409 `done_today` (one check-up a day per topic), `not_unlocked`; 404 `not_available` |
-| POST `topics/{topicId}/steps` | `{skillId, kind}`, `kind` = `lesson`\|`guided`\|`independent`\|`retest` | lesson: 200 `{version, kind: "lesson", skillId, explanation}` (then GET the lesson); practice: 201 `{version, kind: "session", sessionId}` (an unfinished one is carried on) | 409 `not_next` (only the step the plan offers as `next` can start), 409 `in_journey` (this skill is taught by a teaching journey: use its card); 404 `not_available` |
-| GET `checkups/{sessionId}` | | 200 the session view (below) | 404 `not_found` |
-| POST `checkups/{sessionId}/answer` | `{index, answer, notSure?, hintShown?}` | 200 the answer result (below) | 409 `already_answered` (a different answer to an answered question, or a later question), 409 `help_open`; 422 `not_a_number`, `not_a_fraction`, `bad_choice` (not counted); 404 |
-| POST `checkups/{sessionId}/help` | `{index, step: "again"\|"twin", answer?, gaveUp?}` | 200 `{version, outcome, explained, help, finished, sticker}` | 409 `already_answered` (this help step is no longer open: GET the view again); 422; 404 |
-| GET `lessons/{skillId}?way=1\|2` | | 200 the lesson (below); `way=2` is "Learn it another way" | 409 `in_journey` (a teaching journey teaches this skill: its lessons come only through the journey, when the engine asks); 404 |
-| POST `lessons/{skillId}/complete` | `{explanation: 1\|2}` | 200 `{version, done: true, replayed}` (`replayed: true`: the same lesson "finished" sent again within 2 minutes; nothing recorded twice. The lesson compared is the one really shown, so `2` for a skill with only one explanation counts as explanation 1) | 409 `in_journey`; 404 |
+| Method and path                    | Body                                                                    | Success                                                                                                                                                                                                                                                     | Errors                                                                                                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET `topics/{topicId}/steps`       |                                                                         | 200 the topic's check-up button, journey cards and next steps (below)                                                                                                                                                                                       | 404 `not_available` (no check-up for this child, or drafts off)                                                                                                                  |
+| POST `checkups`                    | `{topicId}`                                                             | 201 `{version, sessionId, resumed: false}`; 200 `resumed: true` for today's unfinished check-up (a repeated start never makes a second one)                                                                                                                 | 409 `done_today` (one check-up a day per topic), `not_unlocked`; 404 `not_available`                                                                                             |
+| POST `topics/{topicId}/steps`      | `{skillId, kind}`, `kind` = `lesson`\|`guided`\|`independent`\|`retest` | lesson: 200 `{version, kind: "lesson", skillId, explanation}` (then GET the lesson); practice: 201 `{version, kind: "session", sessionId}` (an unfinished one is carried on)                                                                                | 409 `not_next` (only the step the plan offers as `next` can start), 409 `in_journey` (this skill is taught by a teaching journey: use its card); 404 `not_available`             |
+| GET `checkups/{sessionId}`         |                                                                         | 200 the session view (below)                                                                                                                                                                                                                                | 404 `not_found`                                                                                                                                                                  |
+| POST `checkups/{sessionId}/answer` | `{index, answer, notSure?, hintShown?}`                                 | 200 the answer result (below)                                                                                                                                                                                                                               | 409 `already_answered` (a different answer to an answered question, or a later question), 409 `help_open`; 422 `not_a_number`, `not_a_fraction`, `bad_choice` (not counted); 404 |
+| POST `checkups/{sessionId}/help`   | `{index, step: "again"\|"twin", answer?, gaveUp?}`                      | 200 `{version, outcome, explained, help, finished, sticker}`                                                                                                                                                                                                | 409 `already_answered` (this help step is no longer open: GET the view again); 422; 404                                                                                          |
+| GET `lessons/{skillId}?way=1\|2`   |                                                                         | 200 the lesson (below); `way=2` is "Learn it another way"                                                                                                                                                                                                   | 409 `in_journey` (a teaching journey teaches this skill: its lessons come only through the journey, when the engine asks); 404                                                   |
+| POST `lessons/{skillId}/complete`  | `{explanation: 1\|2}`                                                   | 200 `{version, done: true, replayed}` (`replayed: true`: the same lesson "finished" sent again within 2 minutes; nothing recorded twice. The lesson compared is the one really shown, so `2` for a skill with only one explanation counts as explanation 1) | 409 `in_journey`; 404                                                                                                                                                            |
 
 The same session view and answer routes serve the check-up and the three practice steps (`kind` in the view: `checkup`, `guided` = "practise with hints", `independent` = "practise on my own", `retest` = "show what you learnt").
 
 **Topic steps** (real reply after two days of check-ups, child in English; the skill names come in the child's language):
 
 ```json
-{ "version": 1, "topicId": "f7057455-…", "showsDraft": true,
+{
+  "version": 1,
+  "topicId": "f7057455-…",
+  "showsDraft": true,
   "checkup": { "doneToday": true, "unfinished": false, "firstTime": false },
   "journeys": [],
-  "steps": [ { "skillId": "c23676ca-…", "name": "Which fraction is bigger?", "why": null, "whyText": null,
+  "steps": [
+    {
+      "skillId": "c23676ca-…",
+      "name": "Which fraction is bigger?",
+      "why": null,
+      "whyText": null,
       "explanation": 1,
-      "steps": [ { "kind": "lesson", "status": "next" }, { "kind": "guided", "status": "later" },
-                 { "kind": "independent", "status": "later" }, { "kind": "retest", "status": "later" } ] } ] }
+      "steps": [
+        { "kind": "lesson", "status": "next" },
+        { "kind": "guided", "status": "later" },
+        { "kind": "independent", "status": "later" },
+        { "kind": "retest", "status": "later" }
+      ]
+    }
+  ]
+}
 ```
 
 - `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction.
@@ -353,12 +460,33 @@ The same session view and answer routes serve the check-up and the three practic
 **Session view** (`GET checkups/{sessionId}`, real reply):
 
 ```json
-{ "version": 1, "sessionId": "d03de928-…", "kind": "checkup", "topicId": "f7057455-…", "skillId": null,
-  "skillName": null, "showsDraft": true, "total": 12, "index": 0, "completed": false, "xpEarned": 0,
-  "current": { "type": "multiple_choice", "prompt": "Annelie says:\n\"1/5 is the same as 20%.\"\nIs that right?",
-    "choices": [ { "key": "yes", "label": "Yes, that's right" }, { "key": "no", "label": "No, that's not right" } ],
-    "visual": null, "allowWhole": false, "hint": null, "visualText": null },
-  "help": null, "rightWithHelp": 0 }
+{
+  "version": 1,
+  "sessionId": "d03de928-…",
+  "kind": "checkup",
+  "topicId": "f7057455-…",
+  "skillId": null,
+  "skillName": null,
+  "showsDraft": true,
+  "total": 12,
+  "index": 0,
+  "completed": false,
+  "xpEarned": 0,
+  "current": {
+    "type": "multiple_choice",
+    "prompt": "Annelie says:\n\"1/5 is the same as 20%.\"\nIs that right?",
+    "choices": [
+      { "key": "yes", "label": "Yes, that's right" },
+      { "key": "no", "label": "No, that's not right" }
+    ],
+    "visual": null,
+    "allowWhole": false,
+    "hint": null,
+    "visualText": null
+  },
+  "help": null,
+  "rightWithHelp": 0
+}
 ```
 
 - `current`: the question now, or `null` when finished. `type` is `numeric`, `fraction` or `multiple_choice`. Never its answer, worked step or mix-up codes (tested). `total` can grow during a check-up: a wrong answer may bring a follow-up question that digs deeper.
@@ -369,6 +497,7 @@ The same session view and answer routes serve the check-up and the three practic
 **How to answer.** `answer` at most 50 characters: `numeric` digits; `fraction` like `3/4`, `2 3/4` or (when `allowWhole`) `2`; `multiple_choice` the choice's **`key`** (not its position: these questions carry keys). `notSure: true` (with `answer: ""`) is the "I'm not sure" button. Free text never reaches the engine.
 
 **Answer result** (`POST answer`): `{version, replayed, finished, feedback, help, xp, sticker}`.
+
 - **Check-ups and "show what you learnt" say nothing about right or wrong**: `feedback` is always `null` (they find out rather than teach). Real reply: `{"version":1,"replayed":false,"finished":false,"feedback":null,"help":null,"xp":null,"sticker":null}`.
 - Practice, wrong first try: help opens and the answer stays secret. Real reply:
   `{"version":1,"replayed":false,"finished":false,"feedback":{"correct":false,"correctAnswer":"","workedStep":"","mixUp":null},"help":{"step":"again","ruledOut":["1/10, 1/12, 1/6"],"hint":"Picture two bars the same size. Which one is cut into bigger pieces?","given":"1/10, 1/12, 1/6"},"xp":null,"sticker":null}`.
@@ -384,11 +513,29 @@ The same session view and answer routes serve the check-up and the three practic
 **Lesson** (`GET lessons/{skillId}`, real reply, shortened):
 
 ```json
-{ "version": 1, "skillId": "c23676ca-…", "topicId": "f7057455-…", "title": "Which fraction is bigger?",
-  "explanation": 1, "hasOtherWay": true, "english": false, "showsDraft": true,
-  "steps": [ { "text": "To compare 3/4 and 5/8, the pieces must be the same size first. Quarters are bigger than eighths.",
-      "visual": { "kind": "fractionStrips", "strips": [ { "d": 4, "n": 3, "label": "3/4" }, { "d": 8, "n": 5, "label": "5/8" } ] },
-      "visualText": "A bar cut into 4 equal parts, with 3 coloured in; A bar cut into 8 equal parts, with 5 coloured in" } ] }
+{
+  "version": 1,
+  "skillId": "c23676ca-…",
+  "topicId": "f7057455-…",
+  "title": "Which fraction is bigger?",
+  "explanation": 1,
+  "hasOtherWay": true,
+  "english": false,
+  "showsDraft": true,
+  "steps": [
+    {
+      "text": "To compare 3/4 and 5/8, the pieces must be the same size first. Quarters are bigger than eighths.",
+      "visual": {
+        "kind": "fractionStrips",
+        "strips": [
+          { "d": 4, "n": 3, "label": "3/4" },
+          { "d": 8, "n": 5, "label": "5/8" }
+        ]
+      },
+      "visualText": "A bar cut into 4 equal parts, with 3 coloured in; A bar cut into 8 equal parts, with 5 coloured in"
+    }
+  ]
+}
 ```
 
 Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` with the same `explanation`. `english: true`: no lesson in the child's language yet, shown in English (mark the text `lang="en"`). A skill with no second explanation answers `way=2` with explanation 1.
@@ -397,14 +544,14 @@ Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` wit
 
 Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).
 
-| Method and path | Body | Success | Errors |
-|---|---|---|---|
-| POST `journeys` | `{skillId}` | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on) | 409 `{error: "wait", on}` (come back on that day); 404 `not_available` |
-| POST `journeys/extra` | `{skillId}` | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404 |
-| GET `journeys/{sessionId}` | | 200 the sitting view (below) | 404 |
-| POST `journeys/{sessionId}/answer` | `{index, answer, notSure?, hintShown?}` | 200 `{version, replayed, finished, feedback, help, xp}` | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404 |
-| POST `journeys/{sessionId}/help` | `{index, step, answer?, gaveUp?}` | 200 `{version, outcome, explained, help, finished}` | 409 `already_answered`; 422; 404 |
-| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}` | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read) | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson) |
+| Method and path                         | Body                                    | Success                                                                                                                 | Errors                                                                                                            |
+| --------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| POST `journeys`                         | `{skillId}`                             | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                            | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                            |
+| POST `journeys/extra`                   | `{skillId}`                             | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                   |
+| GET `journeys/{sessionId}`              |                                         | 200 the sitting view (below)                                                                                            | 404                                                                                                               |
+| POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}` | 200 `{version, replayed, finished, feedback, help, xp}`                                                                 | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                             |
+| POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`       | 200 `{version, outcome, explained, help, finished}`                                                                     | 409 `already_answered`; 422; 404                                                                                  |
+| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}`                   | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read)               | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson) |
 
 **Journey card** (in `GET topics/{topicId}/steps` → `journeys`, real):
 `{"skillId":"c9f25457-…","name":"Adding and taking away fractions","state":"start","on":null,"memoryCheck":false,"finished":null}`.
@@ -413,12 +560,40 @@ Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. Wit
 **Sitting view** (real reply at the start: the lesson comes first, with its content):
 
 ```json
-{ "version": 1, "sessionId": "19fe604b-…", "skillId": "c9f25457-…", "topicId": "f7057455-…",
-  "skillName": "Adding and taking away fractions", "showsDraft": true, "index": 0, "completed": false, "xpEarned": 0,
+{
+  "version": 1,
+  "sessionId": "19fe604b-…",
+  "skillId": "c9f25457-…",
+  "topicId": "f7057455-…",
+  "skillName": "Adding and taking away fractions",
+  "showsDraft": true,
+  "index": 0,
+  "completed": false,
+  "xpEarned": 0,
   "lessonExplanation": 1,
-  "lesson": { "title": "Adding and taking away fractions", "explanation": 1, "hasOtherWay": true, "english": false,
-    "steps": [ { "text": "1/2 + 1/4: the pieces are different sizes, so we cannot count them together yet.", "visual": { "kind": "fractionStrips", "…": "…" }, "visualText": "A bar cut into 2 equal parts, with 1 coloured in; …" } ], "…": "…" },
-  "current": null, "mode": null, "feedback": false, "example": null, "help": null, "extra": false, "answered": 0, "end": null }
+  "lesson": {
+    "title": "Adding and taking away fractions",
+    "explanation": 1,
+    "hasOtherWay": true,
+    "english": false,
+    "steps": [
+      {
+        "text": "1/2 + 1/4: the pieces are different sizes, so we cannot count them together yet.",
+        "visual": { "kind": "fractionStrips", "…": "…" },
+        "visualText": "A bar cut into 2 equal parts, with 1 coloured in; …"
+      }
+    ],
+    "…": "…"
+  },
+  "current": null,
+  "mode": null,
+  "feedback": false,
+  "example": null,
+  "help": null,
+  "extra": false,
+  "answered": 0,
+  "end": null
+}
 ```
 
 After `POST lesson-done {explanation: 1}` (real reply): `{"version":1,"done":true,"replayed":false}`; sent again: `replayed: true`, nothing changes. Then the view has a question:
@@ -454,11 +629,11 @@ Codes such as `overall`, `word` and `level` are worded on the phone exactly as t
 
 ### Curriculum and home
 
-| Method and path | Calls | Returns |
-|---|---|---|
-| PUT / DELETE `topics/{id}/in-class` | the website's mark / unmark action service | `{ok: true}` |
-| GET `home` | `todaysMission`, `journeyCards` (only if the engine is on), `totalXp`, `classTopicsForLearner`, `quickSubjects` | Mission steps, XP total and next unlock, in-class topics, recommendations. **Required before the first milestone is complete** |
-| POST `device/unlink` | | The phone forgets itself |
+| Method and path                     | Calls                                                                                                           | Returns                                                                                                                        |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| PUT / DELETE `topics/{id}/in-class` | the website's mark / unmark action service                                                                      | `{ok: true}`                                                                                                                   |
+| GET `home`                          | `todaysMission`, `journeyCards` (only if the engine is on), `totalXp`, `classTopicsForLearner`, `quickSubjects` | Mission steps, XP total and next unlock, in-class topics, recommendations. **Required before the first milestone is complete** |
+| POST `device/unlink`                |                                                                                                                 | The phone forgets itself                                                                                                       |
 
 A parent-side `devices` list and revoke belong to the native Parent Portal (Phase 2b, document 03).
 
@@ -477,6 +652,7 @@ Built: see "Practice (built 13 December 2026)" above.
 - **Entitlements (Phase 15b, after your decisions):** `parent/entitlement` (what this family may use), plus the purchase-confirmation route for each payment route.
 
 **One server, two front ends.** Each parent endpoint calls the same service the website's parent pages call today (for example `familyOverview`, `childProgress`, `parentFractionsBrain`). The website and the app therefore always show the same numbers and wording, and nothing about an account or subscription is stored only in the app.
+
 - **Sync (offline, document 06):** POST `sync/batch`.
 
 ## Visual data specification (platform-independent)
@@ -489,7 +665,7 @@ The server already sends every question picture as **data**, not as an image: a 
 { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 4 }] }
 ```
 
-There are 29 kinds. **[GRAPHICS NEEDED – ChatGPT]** for every kind; the full list is in document 12. Tutor steps are `{say, scene, mood}` with 10 scene kinds and one animation kind. This is exactly the "server says *what*, phone decides *how*" principle, and it already holds.
+There are 29 kinds. **[GRAPHICS NEEDED – ChatGPT]** for every kind; the full list is in document 12. Tutor steps are `{say, scene, mood}` with 10 scene kinds and one animation kind. This is exactly the "server says _what_, phone decides _how_" principle, and it already holds.
 
 **What the specification adds:**
 
@@ -504,6 +680,7 @@ There are 29 kinds. **[GRAPHICS NEEDED – ChatGPT]** for every kind; the full l
    - triangle side labels go "longest number on the longest side".
 
    I propose the server adds these computed values to the payload, e.g. `pairs: {count, pairs, leftover}`. The web is then switched to use them too, so web and phone use one rule. Geometry such as angles, positions and scaling stays on each platform, because that is "how", not "what".
+
 4. **Spoken descriptions come from the server.** Screen-reader descriptions of pictures are built today in web code from the EN/AF word files. I propose the server sends `alt` text with each visual. Both platforms then share one translated description. This also fixes two untranslated words: "and" in fraction bars and "cm" on cuboids.
 5. **Emoji and pictures.** **[GRAPHICS NEEDED – ChatGPT]** (document 12, section B).
    - Question pictures are words such as "cat", resolved to emoji on the server.
@@ -512,9 +689,9 @@ There are 29 kinds. **[GRAPHICS NEEDED – ChatGPT]** for every kind; the full l
 
 ## Response size targets (data saving)
 
-| Call | Target (compressed) |
-|---|---|
-| One question | ≤ 3 KB (pictures are data, not images) |
-| Answer response with tutor steps | ≤ 6 KB |
-| Subject and topic lists | ≤ 10 KB, cacheable with ETag |
-| Whole first-milestone session of 10 questions | ≤ 60 KB |
+| Call                                          | Target (compressed)                    |
+| --------------------------------------------- | -------------------------------------- |
+| One question                                  | ≤ 3 KB (pictures are data, not images) |
+| Answer response with tutor steps              | ≤ 6 KB                                 |
+| Subject and topic lists                       | ≤ 10 KB, cacheable with ETag           |
+| Whole first-milestone session of 10 questions | ≤ 60 KB                                |

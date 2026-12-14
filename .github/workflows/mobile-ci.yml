@@ -2,7 +2,7 @@ name: Mobile validation
 on:
   push:
     branches: [learners-mobile-development]
-    paths: ['mobile/**', '.github/workflows/mobile-ci.yml']
+    paths: ["mobile/**", ".github/workflows/mobile-ci.yml"]
 permissions:
   contents: read
 jobs:
@@ -16,10 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm test
       - run: npx expo export --platform ios --output-dir dist-ios
       - run: npx expo export --platform android --output-dir dist-android

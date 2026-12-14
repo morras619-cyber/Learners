@@ -14,30 +14,31 @@ Labels: [CONFIRMED] I checked it in code. [REPORTED] from a research agent, spot
   4. redirects.
 
   A mobile route only has to replace step 2 (identity from a header instead of a cookie) and step 4 (JSON instead of a redirect). [REPORTED]
+
 - **A guard test already exists.** `src/app/access-checks.test.ts` fails if any route or action under `src/app` forgets an identity check. New mobile routes will be covered automatically. [REPORTED]
 - **Language.** Questions, hints and explanations are produced on the server in the child's language (`messagesFor`).
 - **Dates.** "Today" is always the South African day on the server, never the phone's clock. [REPORTED]
 
 ## Service inventory
 
-| # | Area | Main files | Ready for mobile? | Notes |
-|---|---|---|---|---|
-| 1 | Parent sign-up/sign-in (Better Auth, argon2, email verification, admin 2FA) | `src/lib/auth.ts`, `session.ts` | **Ready for the website; needs work for the app** | Cookie-only today. The native Parent Portal adds bearer/Expo support on the **same accounts** (Phase 2b). **No password reset exists** (website or app). |
-| 2 | Children: create, edit, PIN, consent, export, delete | `src/lib/learners.ts`, `consent.ts`, `child-data.ts` | Ready (parent-scoped) | Export checks the Origin header; mobile needs its own export path |
-| 3 | Phone link and child PIN login | `src/lib/family-device.ts`, `phone-link.ts` | **Already used by mobile branch** | Device token and 2-hour child session; only hashes stored; PIN lock 5 tries / 15 min |
-| 4 | Curriculum browsing (subjects → topics → objectives, EN/AF names, draft filter) | `src/curriculum/browse.ts`, `status.ts` | Ready | Every result carries `showsDraft`, so the phone must show the prototype banner |
-| 5 | Practice (sessions, server marking, help ladder, "Show me how", levels, mastery, XP) | `src/practice/session.ts`, `help.ts`, `levels.ts`, `mastery.ts`, `xp.ts` | Ready | Answers stay in `PracticeSession.plan` on the server; the phone never receives them |
-| 6 | Activities (quick, memory, mastery challenge, puzzles) | `src/practice/activities.ts` | Ready | All produce ordinary practice sessions |
-| 7 | Check-ups and fractions Brain (Grade 6) | `src/diagnosis/*`, `src/learning/fractions-brain.ts`, `brain.ts` | Ready | Brain is recomputed on each read, never stored |
-| 8 | Teaching engine journeys | `src/learning/engine/*` | **Preview/dev only** | Switched off in production by `TEACHING_ENGINE`; must stay so |
-| 9 | Stickers, XP, dress-up | `src/learning/stickers.ts`, `src/practice/xp.ts`, `src/lib/outfits.ts`, `choose-outfit.ts` | Ready | Daily XP cap 50; cosmetic only |
-| 10 | Practice tests and exams (written answers, parent checking, readiness, "Help tonight") | `src/exams/*`, `src/questions/written.ts` | Ready | "Help tonight" contains answers, so it is **parent-only** |
-| 11 | Calendar and study plans | `src/lib/calendar.ts`, `study.ts`, `study-plan.ts` | Ready (form helper must be replaced) | `familyCalendar` deletes old events when read |
-| 12 | Daily missions | `src/missions/*` | Ready | `todaysMission` creates today's row when read |
-| 13 | Parent dashboard and reports | `src/dashboard/*` plus the report sources above | Ready | |
-| 14a | Subscriptions and entitlements | — | **Does not exist** | New server-side system for both front ends (Phase 15b), after pricing, provider and legal decisions |
-| 14 | Notifications (web push) and audit log | `src/lib/push.ts`, `src/notifications/*`, `src/lib/audit.ts` | **Needs work** for native push | Sender interface is pluggable; native push (Expo/FCM/APNs) is a new sender, and a possible cost and privacy question |
-| 15 | Config switches | `src/lib/config.ts` | Ready | `TEACHING_ENGINE` and `NEXT_ENGINE_SHADOW` are refused in production; drafts refused in production unless explicitly overridden |
+| #   | Area                                                                                   | Main files                                                                                 | Ready for mobile?                                 | Notes                                                                                                                                                    |
+| --- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Parent sign-up/sign-in (Better Auth, argon2, email verification, admin 2FA)            | `src/lib/auth.ts`, `session.ts`                                                            | **Ready for the website; needs work for the app** | Cookie-only today. The native Parent Portal adds bearer/Expo support on the **same accounts** (Phase 2b). **No password reset exists** (website or app). |
+| 2   | Children: create, edit, PIN, consent, export, delete                                   | `src/lib/learners.ts`, `consent.ts`, `child-data.ts`                                       | Ready (parent-scoped)                             | Export checks the Origin header; mobile needs its own export path                                                                                        |
+| 3   | Phone link and child PIN login                                                         | `src/lib/family-device.ts`, `phone-link.ts`                                                | **Already used by mobile branch**                 | Device token and 2-hour child session; only hashes stored; PIN lock 5 tries / 15 min                                                                     |
+| 4   | Curriculum browsing (subjects → topics → objectives, EN/AF names, draft filter)        | `src/curriculum/browse.ts`, `status.ts`                                                    | Ready                                             | Every result carries `showsDraft`, so the phone must show the prototype banner                                                                           |
+| 5   | Practice (sessions, server marking, help ladder, "Show me how", levels, mastery, XP)   | `src/practice/session.ts`, `help.ts`, `levels.ts`, `mastery.ts`, `xp.ts`                   | Ready                                             | Answers stay in `PracticeSession.plan` on the server; the phone never receives them                                                                      |
+| 6   | Activities (quick, memory, mastery challenge, puzzles)                                 | `src/practice/activities.ts`                                                               | Ready                                             | All produce ordinary practice sessions                                                                                                                   |
+| 7   | Check-ups and fractions Brain (Grade 6)                                                | `src/diagnosis/*`, `src/learning/fractions-brain.ts`, `brain.ts`                           | Ready                                             | Brain is recomputed on each read, never stored                                                                                                           |
+| 8   | Teaching engine journeys                                                               | `src/learning/engine/*`                                                                    | **Preview/dev only**                              | Switched off in production by `TEACHING_ENGINE`; must stay so                                                                                            |
+| 9   | Stickers, XP, dress-up                                                                 | `src/learning/stickers.ts`, `src/practice/xp.ts`, `src/lib/outfits.ts`, `choose-outfit.ts` | Ready                                             | Daily XP cap 50; cosmetic only                                                                                                                           |
+| 10  | Practice tests and exams (written answers, parent checking, readiness, "Help tonight") | `src/exams/*`, `src/questions/written.ts`                                                  | Ready                                             | "Help tonight" contains answers, so it is **parent-only**                                                                                                |
+| 11  | Calendar and study plans                                                               | `src/lib/calendar.ts`, `study.ts`, `study-plan.ts`                                         | Ready (form helper must be replaced)              | `familyCalendar` deletes old events when read                                                                                                            |
+| 12  | Daily missions                                                                         | `src/missions/*`                                                                           | Ready                                             | `todaysMission` creates today's row when read                                                                                                            |
+| 13  | Parent dashboard and reports                                                           | `src/dashboard/*` plus the report sources above                                            | Ready                                             |                                                                                                                                                          |
+| 14a | Subscriptions and entitlements                                                         | —                                                                                          | **Does not exist**                                | New server-side system for both front ends (Phase 15b), after pricing, provider and legal decisions                                                      |
+| 14  | Notifications (web push) and audit log                                                 | `src/lib/push.ts`, `src/notifications/*`, `src/lib/audit.ts`                               | **Needs work** for native push                    | Sender interface is pluggable; native push (Expo/FCM/APNs) is a new sender, and a possible cost and privacy question                                     |
+| 15  | Config switches                                                                        | `src/lib/config.ts`                                                                        | Ready                                             | `TEACHING_ENGINE` and `NEXT_ENGINE_SHADOW` are refused in production; drafts refused in production unless explicitly overridden                          |
 
 ## Existing HTTP routes
 
@@ -49,6 +50,7 @@ Labels: [CONFIRMED] I checked it in code. [REPORTED] from a research agent, spot
 Everything else is a server action, of which there are 21 files. There is no `/api/v1` and no `proxy.ts`. [REPORTED]
 
 **On the mobile branch only**, there are five more routes under `/api/mobile/v1/`:
+
 - `device/link`
 - `device/children`
 - `session/login`
@@ -60,6 +62,7 @@ All return 404 in production. [CONFIRMED]
 ## Database
 
 There are two schemas:
+
 - **`curriculum`**: versions, subjects, grades, terms, topics, objectives, translations, questions, diagnostic skills and items, misconceptions, lessons. It is read-only at run time, except admin status changes.
 - **`app`**: users, consent, children, devices, sessions, practice, attempts, help tries, mastery, journeys, decisions, XP, calendar, tests, missions, audit, push.
 

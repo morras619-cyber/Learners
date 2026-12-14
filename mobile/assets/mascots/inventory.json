@@ -1,0 +1,126 @@
+{
+  "full-body": {
+    "penguin": {
+      "source": "11413B52-FFB7-4292-BCD0-9D85289695AB.png",
+      "sha": "38e4b9b4fc92b6d8662dc6aa6fb6f2c67c607c65"
+    },
+    "owl": {
+      "source": "1E61DBD3-363E-447D-899C-3DF741CC7A4B.png",
+      "sha": "0206a016e856f2ef260ed13307ec0df05e37402b"
+    },
+    "elephant": {
+      "source": "68D8FAE8-8325-4091-9CF6-4BD408162BFA.png",
+      "sha": "5799ed2abd601aac282bf492c6d6a653c41d21df"
+    },
+    "rabbit": {
+      "source": "8E41BB1C-5037-4C94-8E6A-85B422116B6A.png",
+      "sha": "92987b8215eec2e907dd597d5da4bcf0eb09afa3"
+    },
+    "fox": {
+      "source": "B7A7601B-001E-49BA-9ACB-49F049F3C400.png",
+      "sha": "93923407522d4b53998a8124bd720a6d4e39e27d"
+    },
+    "zebra": {
+      "source": "B8CAB762-B77A-47E7-8247-48730021F425.png",
+      "sha": "b78936f668220b51dd76cfb3e843fae589daa506"
+    },
+    "rhino": {
+      "source": "BBA0898C-787F-4852-A2F5-866A6D743FE7.png",
+      "sha": "389f1fb65f6e775391621a9f4bd31e9906e040b2"
+    },
+    "giraffe": {
+      "source": "C1BD4A9E-6E12-4D6D-9F1C-BAFCD133E7B4.png",
+      "sha": "621ffef9935e5bd4d96c6ca37ab76709e76cc708"
+    },
+    "panda": {
+      "source": "ED282021-2C08-4EB4-B33A-20C7B882ECFB.png",
+      "sha": "5439621062d4f20c1b2807e9dcf07dddaa07708e"
+    },
+    "lion": {
+      "source": "F8585EAA-3E53-44DD-B937-5E8DD9AD38E1.png",
+      "sha": "bd2a6f51bf92bdb457f7e90d19d6abd59bb8368b"
+    }
+  },
+  "front-facing": {
+    "giraffe-excited": {
+      "source": "0F21A2BB-485E-4DE1-9EFE-F4485C86B356.png",
+      "sha": "a88a9dc5c964c96a2fd335ada33755256fca4129"
+    },
+    "zebra-neutral": {
+      "source": "21444C4C-F21E-454A-9434-F504FD2B2792.png",
+      "sha": "8e49a73de3df4211947fe8cc39fb9c566580ff0a"
+    },
+    "giraffe-neutral": {
+      "source": "26DBC058-69B4-4EA7-A973-BA75C4CBB84E.png",
+      "sha": "67d296c725360befda170cfee00e5e01d822bbad"
+    },
+    "penguin-excited": {
+      "source": "446240FC-887A-4302-8523-627C32F25A2E.png",
+      "sha": "c6b67671a0619b383d87f0193c379221e2e56771"
+    },
+    "penguin-neutral": {
+      "source": "657D644D-5C7A-4D77-817E-AE644692F3CC.png",
+      "sha": "8b029ee4d1e7c4ac37af65864f5496a466832897"
+    },
+    "fox-neutral": {
+      "source": "6AE352F9-4BB4-4D70-B730-03C83A943869.png",
+      "sha": "de38018dce08826c294f21fde5baf3237ccfe001"
+    },
+    "zebra-excited": {
+      "source": "7E60E810-0306-41E9-B3CE-CA259DBDD365.png",
+      "sha": "0f0ef8240139e6aa197affd81827a76257286f70"
+    },
+    "rabbit-neutral": {
+      "source": "8326E534-747A-4FF4-A1AB-1357C73A64D8.png",
+      "sha": "079cf8cd161dd2b814207a2668770d4e3b37a96e"
+    },
+    "fox-excited": {
+      "source": "922BFE74-7E13-4563-B3F1-F518830C9DAA.png",
+      "sha": "392e5769fb79aada3493079ee5ab6cf7b7459e29"
+    },
+    "rabbit-excited": {
+      "source": "9A3C9E76-3A73-4FDD-B66A-67AE8F0C845F.png",
+      "sha": "b6a28eadbeb664ceb02bc4865552a175710c3223"
+    },
+    "panda-neutral": {
+      "source": "A9345771-A4AD-4875-8C04-99F1F0539275.png",
+      "sha": "f83a06a82982955ebcb751211fd85750e297eb6e"
+    },
+    "rhino-neutral": {
+      "source": "C09B31F9-A320-4C5E-876E-6C7161F70A03.png",
+      "sha": "d56b8eb496d5b56740ef51d8f2ba78cb43109d04"
+    },
+    "panda-excited": {
+      "source": "C2B7EB7F-B0BA-484C-A668-9002C780FF9A.png",
+      "sha": "ebe25e28b2a18b78d5eec80e5ddf08a3e2ad99f6"
+    },
+    "rhino-excited": {
+      "source": "E7312593-9229-43FD-A088-C83C667E99D8.png",
+      "sha": "43387aba8d019e4db40ca897b40a530822cd2340"
+    },
+    "elephant-neutral": {
+      "source": "043769C7-C55F-49A6-A904-8A3EFC05B034.png",
+      "sha": "bc3be6c822499ee2447d39014e7383b3039fda7a"
+    },
+    "owl-neutral": {
+      "source": "2368B504-75F3-4318-A602-FD4462E4499C.png",
+      "sha": "5459edaf88c6fd98d225d5e77e1b624c75ff84a8"
+    },
+    "owl-excited": {
+      "source": "345C1A84-3035-4CFA-B0B3-371DE0C6A56F.png",
+      "sha": "3c9fadb4fa8fec414fe12fbdaf364db185b1c430"
+    },
+    "lion-neutral": {
+      "source": "7B52E9BD-D50C-40BC-A171-B5EBA90A1879.png",
+      "sha": "9931368fd8b3511a90b26407e1b5d2ae239878e0"
+    },
+    "lion-excited": {
+      "source": "B9CE0C4A-3F25-46F3-B003-141278093942.png",
+      "sha": "ff57fdfaf1da2d58d8b973a8c055dec957ec8aaa"
+    },
+    "elephant-excited": {
+      "source": "E1D2970F-19CB-407C-AA7B-D3C54E2AB3CF.png",
+      "sha": "cc027a1b8c2ccda76b39aad11748a12fc42cf4c8"
+    }
+  }
+}

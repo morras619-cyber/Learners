@@ -25,24 +25,24 @@ The phone asks the server for one question at a time (document 02). This is what
 
 ### Route 2: content packs (later, for offline and data saving)
 
-A **content pack** is a compressed, versioned file of the *practice* material for one grade, one subject or one term, built on the server from the database.
+A **content pack** is a compressed, versioned file of the _practice_ material for one grade, one subject or one term, built on the server from the database.
 
-| Field | Meaning |
-|---|---|
-| `packId` | e.g. `g6-maths-t3` |
-| `contentVersion` | A fingerprint of the content inside. A change means "download again" |
-| `formatVersion` | Pack layout version; the app refuses packs it cannot read |
-| `visualSpec` | Picture format version (document 02) |
-| `curriculumVersion` | e.g. "2026 ATP" |
-| `status` | Lowest status inside (draft / approved); drives the banner |
-| `items` | Questions **without answers**: prompt, options, pictures (as data), hints |
-| `marking` | The versioned marking rules and answer data for **ordinary practice items only**, with a `markingVersion` (see below). Never present for protected assessments |
-| `help` | Hints, explanations, worked examples and "Show me how" steps for each item |
+| Field               | Meaning                                                                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packId`            | e.g. `g6-maths-t3`                                                                                                                                             |
+| `contentVersion`    | A fingerprint of the content inside. A change means "download again"                                                                                           |
+| `formatVersion`     | Pack layout version; the app refuses packs it cannot read                                                                                                      |
+| `visualSpec`        | Picture format version (document 02)                                                                                                                           |
+| `curriculumVersion` | e.g. "2026 ATP"                                                                                                                                                |
+| `status`            | Lowest status inside (draft / approved); drives the banner                                                                                                     |
+| `items`             | Questions **without answers**: prompt, options, pictures (as data), hints                                                                                      |
+| `marking`           | The versioned marking rules and answer data for **ordinary practice items only**, with a `markingVersion` (see below). Never present for protected assessments |
+| `help`              | Hints, explanations, worked examples and "Show me how" steps for each item                                                                                     |
 
 **Measured sizes** (gzip, all subjects, whole grade, everything included) [CONFIRMED]:
 
-| Grade | Size |
-|---|---|
+| Grade   | Size   |
+| ------- | ------ |
 | Grade 1 | 233 KB |
 | Grade 4 | 445 KB |
 | Grade 6 | 571 KB |
@@ -69,6 +69,7 @@ How this is done without a second educational engine:
 **What never goes into a download:** answers for check-ups, re-checks, practice tests and exams, teaching-engine checks, readiness checks and any other protected assessment. Those stay online-only, so their answers never leave the server before the child has answered.
 
 **Honest limits:**
+
 - Answer data in a practice pack can be extracted by a determined person. That is accepted **for ordinary practice only**, because offline practice never counts as independent evidence (document 05).
 - Offline practice never establishes independent mastery, diagnostic confirmation or retention, however it is marked.
 

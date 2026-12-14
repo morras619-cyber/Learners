@@ -16,18 +16,18 @@ This is a later phase (Phase 13 in document 11). It depends on the content packs
 
 ## What works offline
 
-| Feature | Offline? | How |
-|---|---|---|
-| Practice on downloaded topics | Yes | Questions from a content pack; answers recorded locally |
-| Feedback right/wrong | **Yes, provisional** | Shared, versioned marking rules in the pack (document 04); confirmed by the server after sync |
-| Hints | Yes | Hints are in the pack (they contain no answer) |
-| "Show me how" worked examples | Yes | Pre-built examples in the pack; the answer counts as "assisted" |
-| Help ladder: explanation, similar question, answer | Yes, for ordinary practice | Explanations and similar questions in the pack; everything after help is "assisted" |
-| Check-ups, re-checks, practice tests, exams, teaching-engine checks | **No** | Protected assessments: online only, answers never downloaded |
-| Missions | View only | Last downloaded mission; steps that need the server wait |
-| XP | Shown as "pending" | Awarded by the server on sync, within the daily cap |
-| Buddy, dress-up | Yes | Cosmetic; choice synced later |
-| Parent report | Last downloaded copy, dated | "Last updated …" |
+| Feature                                                             | Offline?                    | How                                                                                           |
+| ------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| Practice on downloaded topics                                       | Yes                         | Questions from a content pack; answers recorded locally                                       |
+| Feedback right/wrong                                                | **Yes, provisional**        | Shared, versioned marking rules in the pack (document 04); confirmed by the server after sync |
+| Hints                                                               | Yes                         | Hints are in the pack (they contain no answer)                                                |
+| "Show me how" worked examples                                       | Yes                         | Pre-built examples in the pack; the answer counts as "assisted"                               |
+| Help ladder: explanation, similar question, answer                  | Yes, for ordinary practice  | Explanations and similar questions in the pack; everything after help is "assisted"           |
+| Check-ups, re-checks, practice tests, exams, teaching-engine checks | **No**                      | Protected assessments: online only, answers never downloaded                                  |
+| Missions                                                            | View only                   | Last downloaded mission; steps that need the server wait                                      |
+| XP                                                                  | Shown as "pending"          | Awarded by the server on sync, within the daily cap                                           |
+| Buddy, dress-up                                                     | Yes                         | Cosmetic; choice synced later                                                                 |
+| Parent report                                                       | Last downloaded copy, dated | "Last updated …"                                                                              |
 
 ## The offline queue on the phone
 
@@ -42,6 +42,7 @@ This is a later phase (Phase 13 in document 11). It depends on the content packs
 `POST /api/mobile/v1/sync/batch` with up to 50 queued answers.
 
 The server, for each item:
+
 1. checks that the session token's child owns the referenced practice session (family scoping, as today);
 2. **ignores duplicates** by `clientId`, so retries are safe;
 3. marks the answer with the **existing server marker** against the stored plan;
@@ -51,6 +52,7 @@ The server, for each item:
 7. returns per item: `{clientId, correct, correctedFromProvisional}`.
 
 **Conflicts:**
+
 - **The server always wins.** If the session was already finished online, or the content was retired, the item is stored as practice and flagged; it is not an error.
 - **Time:** the phone's clock is stored only as information. "Today", due dates and streak-free XP use the server's South African day.
 
@@ -74,6 +76,7 @@ When a child starts practice offline, the phone needs a session the server will 
 ## Database side (from the network audit)
 
 These keep the server and database cheap:
+
 - replace whole-bank reads with "does any exist?" queries;
 - fix the study-plan N+1;
 - cache content version per deploy;
