@@ -97,7 +97,14 @@
       "inputFile": "g4-afrfal-oupa-se-vlieer-v01.png",
       "exactContentSha256": "78e367b4d37dbb065b449722b4c1f50f639248ef95eedf3be8eb9695967dfdb4",
       "questionSetSha256": "1369755d9eb46f379295446956d09649eac364ddfbbc8b51d578a311244ed287",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "ebf57cf1dac364df4c27832e990f6506a9bf9e425479100cb1895360c32b71f2",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Lwazi and Oupa holding their handmade red-and-yellow kite and spool in an open field, before flying; ending concealed.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/enghl/grade4.json",
