@@ -49,6 +49,21 @@
         "id": "ENGHL-G1-T3-03-02-Q1",
         "prompt": "Who rides a bike?",
         "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q1",
+        "prompt": "Put the story in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q2",
+        "prompt": "Why did Thabo fall off?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q3",
+        "prompt": "Where does Thabo ride?",
+        "format": "choose_one"
       }
     ]
   },
@@ -136,6 +151,11 @@
         "id": "AFRHL-G3-T2-03-03-Q1",
         "prompt": "Sit die gebeure in volgorde.",
         "format": "order"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q2",
+        "prompt": "Waar speel die storie af?",
+        "format": "choose_one"
       },
       {
         "id": "AFRHL-G3-T2-03-03-Q3",
@@ -231,6 +251,11 @@
         "format": "choose_one"
       },
       {
+        "id": "AFRFAL-G6-T2-02-02-Q7",
+        "prompt": "Wat beteken die woorde 'die sool het geklap as sy loop'?",
+        "format": "choose_one"
+      },
+      {
         "id": "AFRFAL-G6-T2-02-02-Q8",
         "prompt": "Ayanda se ma het gesê hulle sal die tekkies dadelik gaan koop.",
         "format": "true_false"
@@ -292,6 +317,35 @@
         "id": "ENGFAL-G7-T3-02-04-Q8",
         "prompt": "True or false: 'The Solo' is told by a first-person narrator.",
         "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "Two Seeds",
+    "text": "Mrs Khoza gave each learner a bean seed and a paper cup of soil. \"Look after it for three weeks,\" she said.\n\nBongani watered his seed every morning and put the cup on the sunny windowsill. Lindo forgot about his cup in a dark cupboard.\n\nAfter a week, Bongani's seed had a small green shoot. Lindo's soil was dry and bare.\n\nLindo felt embarrassed. That afternoon, he asked Bongani what he had done. Bongani showed him: a little water each day, and plenty of light.\n\nLindo moved his cup to the windowsill. Two weeks later, a pale shoot pushed through his soil. It was smaller than Bongani's, but it was growing.",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-03-Q1",
+        "prompt": "What is the setting of the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q2",
+        "prompt": "Put the events of the plot in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q3",
+        "prompt": "What is the central idea of the story?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q8",
+        "prompt": "In 'Two Seeds', Bongani's seed had 'a small green shoot'. What does 'shoot' mean here?",
+        "format": "choose_one"
       }
     ]
   }
