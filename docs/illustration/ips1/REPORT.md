@@ -11,13 +11,13 @@ Status: complete automated source inventory; partial manual genre and scene revi
 
 The initial scan (run 49334746479) found nine previously reviewed stories, 211 story candidates, 16 conflicting signals, 272 other-format candidates and 339 unclassified passages.
 
-After reading the full Grade 1–3 corpora and selected higher-grade passages, review-decisions.json records 337 manual decisions:
-- 189 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 12 in higher grades).
-- Three confirmed chapter extracts, tracked separately.
-- 136 confirmed other-format texts.
+After reading the full Grade 1–4 corpora and selected higher-grade passages, review-decisions.json records 463 manual decisions:
+- 211 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 10 in higher grades).
+- Ten confirmed narrative extracts, including named-novelette diary entries, tracked separately.
+- 233 confirmed other-format texts.
 - Nine borderline descriptive texts, requiring a scope decision.
 
-The remaining 510 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+The remaining 384 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
 
 ## Grade 2 review checkpoint
 
@@ -26,6 +26,10 @@ All 128 Grade 2 variants were read individually: 60 confirmed narratives, 63 oth
 ## Grade 3 review checkpoint
 
 All 109 Grade 3 variants are individually reviewed (107 new decisions plus two existing decisions). Grade 3 totals: 50 confirmed stories and 59 confirmed other-format texts. Breakdown (story / other): Afrikaans HL 9 / 22; Afrikaans FAL 22 / 2; English HL 10 / 35; English FAL 9 / 0. Standalone dialogue and drama, diary entries, notices, poems, instructional and data formats remain outside the prose narrative queue. A first-person recount with deliberate language errors remains a narrative. Planned activities are not treated as events that have already happened. No new borderline descriptions. Every new decision was matched to its unique source identifier and catalogue text hash, and the two previously reviewed Grade 3 records were preserved. Commit 077f7332a12d5ce8265e0bb85c0fd9d087543157. Remaining by grade: 4 (126), 5 (117), 6 (118), 7 (149). Grade 2 catalogue workflow run 49336786647 completed successfully; Grade 3 workflow validation must be checked separately. No artwork briefs or cross-language matches approved.
+
+## Grade 4 review checkpoint
+
+All 129 Grade 4 variants are individually reviewed (126 new decisions and three preserved decisions), including one separate Afrikaans FAL written-bank news passage. Grade 4 totals: 24 confirmed standalone narratives, eight narrative extracts and 97 other-format texts. Breakdown (story / extract / other): Afrikaans HL 6 / 2 / 24; Afrikaans FAL 6 / 2 / 25; English HL 6 / 2 / 24; English FAL 6 / 2 / 24. Explicitly identified diary entries from named novelettes are tracked as extracts, without approving prose-story banners; standalone diaries remain outside the story queue. Myths, legends and fables written as prose are included. Scripted dramas, dialogues, poems, research notes, advertisements, reports, recipes and data formats remain outside the prose story queue. Similar owl myths, kite stories and school friendship narratives must not be assumed equivalent; source-specific details and questions require later review. No new borderline decisions. All 126 new decisions were matched to unique source IDs and existing catalogue content hashes. Commit efb9d1d6bb3d5cd7c966a1eb17e3a8efe3d1365e. Remaining by grade: 5 (117), 6 (118), 7 (149). Grade 3 catalogue workflow run 49337202697 passed; Grade 4 workflow validation must be checked separately. No artwork, briefs or sharing approvals.
 
 ## Catalogue deliverables
 
