@@ -142,12 +142,12 @@
       "source": "data/questions/afrhl/grade1.json",
       "key": "brood",
       "language": "af",
-      "title": "Oupa en Lindiwe bak brood",
-      "text": "Oupa en Lindiwe bak brood. Lindiwe meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.",
-      "filename": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
-      "inputFile": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
-      "exactContentSha256": "d6c17ad95a8cab8c4bf8de77d49f479bb155a296609e4189b69e8ad59082820d",
-      "questionSetSha256": "f2dde0e7e633aa735033ea485ea379caae0e18abdcbdebab998a794f1ff28ec4",
+      "title": "Oupa en Anika bak brood",
+      "text": "Oupa en Anika bak brood. Anika meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.",
+      "filename": "g1-afrhl-oupa-en-anika-bak-brood-v01.webp",
+      "inputFile": "g1-afrhl-oupa-en-anika-bak-brood-v01.webp",
+      "exactContentSha256": "eb54d51068cea4e592a3a52e423a105a73f5ca14dbe730f0332da0a38908fc3d",
+      "questionSetSha256": "555e37cdb52624a11fe8ea74c5616c5372616843b72f91f64f7c79407c40e21a",
       "linkedQuestionCount": 2,
       "questions": [
         {
@@ -161,9 +161,9 @@
           "prompt": "Oupa meng die meel."
         }
       ],
-      "scene": "Lindiwe mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.",
+      "scene": "Anika mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.",
       "sourceFacts": [
-        "Lindiwe mixes flour",
+        "Anika mixes flour",
         "Oupa helps bake bread",
         "oven"
       ],
@@ -177,7 +177,7 @@
         "finished loaf as a separate later event"
       ],
       "reviewNote": "Keep their roles faithful; no simultaneous montage of baking stages.",
-      "prompt": "Original polished 3D animated children's storybook illustration, same warm tactile render language as the ten approved Learners banners. Grade 1: clear silhouettes, expressive natural faces, simple uncluttered environment, rounded forms, soft dimensional lighting, natural fabric/wood/foliage, age-appropriate proportions. Wide true 2:1 landscape, full-bleed opaque artwork, important figures and props inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermark, borders, app UI, mascot, split panels or visual clutter. Do not infer ethnicity from names; choose believable varied character appearances, subject to founder visual review. No automatic reuse of another story's art.\nScene: Lindiwe mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.\nRequired details: Lindiwe mixes flour; Oupa helps bake bread; oven.\nDesign choices: primary-school-age child with Oupa, a mixing bowl, bread tin, aprons and warm kitchen lighting.\nExclude: Oupa mixing the flour; Ouma as another character; cake or cupcakes; finished loaf as a separate later event.",
+      "prompt": "Original polished 3D animated children's storybook illustration, same warm tactile render language as the ten approved Learners banners. Grade 1: clear silhouettes, expressive natural faces, simple uncluttered environment, rounded forms, soft dimensional lighting, natural fabric/wood/foliage, age-appropriate proportions. Wide true 2:1 landscape, full-bleed opaque artwork, important figures and props inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermark, borders, app UI, mascot, split panels or visual clutter. Do not infer ethnicity from names; choose believable varied character appearances, subject to founder visual review. No automatic reuse of another story's art.\nScene: Anika mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.\nRequired details: Anika mixes flour; Oupa helps bake bread; oven.\nDesign choices: primary-school-age child with Oupa, a mixing bowl, bread tin, aprons and warm kitchen lighting.\nExclude: Oupa mixing the flour; Ouma as another character; cake or cupcakes; finished loaf as a separate later event.",
       "visualApproved": false,
       "artStatus": "brief-ready-awaiting-art"
     },
@@ -401,11 +401,11 @@
       "key": "huis",
       "language": "af",
       "title": "Die nuwe huis",
-      "text": "Pa en Ma bou 'n huis van bakstene. Sipho dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.",
+      "text": "Pa en Ma bou 'n huis van bakstene. Stefan dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.",
       "filename": "g1-afrhl-die-nuwe-huis-v01.webp",
       "inputFile": "g1-afrhl-die-nuwe-huis-v01.webp",
-      "exactContentSha256": "9531c2850cf984cb4d6031f412ae2a7d3a9603739591fe240a8c23bc5b6ce7fc",
-      "questionSetSha256": "7084ddbb0df74a8f2aee891ca52eb5031b59f3ef47aaafdc92755fefa99c1643",
+      "exactContentSha256": "d371f13fc70d254a7a473bbefcb10be11339077ed0b01b2ba3cd2026afc70cdd",
+      "questionSetSha256": "26ac02a59d520eff97a994943d8f12996bc2b309d48b0501e5d2e08aef32a647",
       "linkedQuestionCount": 7,
       "questions": [
         {
@@ -421,7 +421,7 @@
         {
           "id": "AFRHL-G1-T4-04-03-Q3",
           "format": "choose_one",
-          "prompt": "Wat dra Sipho?"
+          "prompt": "Wat dra Stefan?"
         },
         {
           "id": "AFRHL-G1-T4-04-03-Q5",
@@ -444,10 +444,10 @@
           "prompt": "Die huis se dak is blou."
         }
       ],
-      "scene": "Pa and Ma build a brick house together, while Sipho brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.",
+      "scene": "Pa and Ma build a brick house together, while Stefan brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.",
       "sourceFacts": [
         "Pa and Ma",
-        "Sipho carries bricks",
+        "Stefan carries bricks",
         "brick house under construction"
       ],
       "artisticChoices": [
@@ -461,7 +461,7 @@
         "another named child"
       ],
       "reviewNote": "The source specifies a red roof later; leave the roof out of this early scene rather than show the completed outcome.",
-      "prompt": "Original polished 3D animated children's storybook illustration, same warm tactile render language as the ten approved Learners banners. Grade 1: clear silhouettes, expressive natural faces, simple uncluttered environment, rounded forms, soft dimensional lighting, natural fabric/wood/foliage, age-appropriate proportions. Wide true 2:1 landscape, full-bleed opaque artwork, important figures and props inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermark, borders, app UI, mascot, split panels or visual clutter. Do not infer ethnicity from names; choose believable varied character appearances, subject to founder visual review. No automatic reuse of another story's art.\nScene: Pa and Ma build a brick house together, while Sipho brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.\nRequired details: Pa and Ma; Sipho carries bricks; brick house under construction.\nDesign choices: ordinary family, simple domestic building setting, safe lightweight prop for child, work gloves for adults if desired.\nExclude: finished house; blue or green roof; child climbing scaffolding; heavy or dangerous work; another named child.",
+      "prompt": "Original polished 3D animated children's storybook illustration, same warm tactile render language as the ten approved Learners banners. Grade 1: clear silhouettes, expressive natural faces, simple uncluttered environment, rounded forms, soft dimensional lighting, natural fabric/wood/foliage, age-appropriate proportions. Wide true 2:1 landscape, full-bleed opaque artwork, important figures and props inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermark, borders, app UI, mascot, split panels or visual clutter. Do not infer ethnicity from names; choose believable varied character appearances, subject to founder visual review. No automatic reuse of another story's art.\nScene: Pa and Ma build a brick house together, while Stefan brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.\nRequired details: Pa and Ma; Stefan carries bricks; brick house under construction.\nDesign choices: ordinary family, simple domestic building setting, safe lightweight prop for child, work gloves for adults if desired.\nExclude: finished house; blue or green roof; child climbing scaffolding; heavy or dangerous work; another named child.",
       "visualApproved": false,
       "artStatus": "brief-ready-awaiting-art"
     },
@@ -632,5 +632,10 @@
       "visualApproved": false,
       "artStatus": "brief-ready-awaiting-art"
     }
-  ]
+  ],
+  "nameOnlyRevision": {
+    "date": "2026-12-14",
+    "baseCommit": "40a517409e8d47c6b45dbd2c71fc8f9c367cb7fa",
+    "scope": "Unillustrated Grade 1 original fictional passages; name-only changes, source and question fingerprints refreshed for affected pending briefs."
+  }
 }

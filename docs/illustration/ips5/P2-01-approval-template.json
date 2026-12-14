@@ -41,10 +41,10 @@
       "source": "data/questions/afrhl/grade1.json",
       "key": "brood",
       "language": "af",
-      "filename": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
-      "inputFile": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
-      "exactContentSha256": "d6c17ad95a8cab8c4bf8de77d49f479bb155a296609e4189b69e8ad59082820d",
-      "questionSetSha256": "f2dde0e7e633aa735033ea485ea379caae0e18abdcbdebab998a794f1ff28ec4",
+      "filename": "g1-afrhl-oupa-en-anika-bak-brood-v01.webp",
+      "inputFile": "g1-afrhl-oupa-en-anika-bak-brood-v01.webp",
+      "exactContentSha256": "eb54d51068cea4e592a3a52e423a105a73f5ca14dbe730f0332da0a38908fc3d",
+      "questionSetSha256": "555e37cdb52624a11fe8ea74c5616c5372616843b72f91f64f7c79407c40e21a",
       "visualApproved": false
     },
     {
@@ -83,8 +83,8 @@
       "language": "af",
       "filename": "g1-afrhl-die-nuwe-huis-v01.webp",
       "inputFile": "g1-afrhl-die-nuwe-huis-v01.webp",
-      "exactContentSha256": "9531c2850cf984cb4d6031f412ae2a7d3a9603739591fe240a8c23bc5b6ce7fc",
-      "questionSetSha256": "7084ddbb0df74a8f2aee891ca52eb5031b59f3ef47aaafdc92755fefa99c1643",
+      "exactContentSha256": "d371f13fc70d254a7a473bbefcb10be11339077ed0b01b2ba3cd2026afc70cdd",
+      "questionSetSha256": "26ac02a59d520eff97a994943d8f12996bc2b309d48b0501e5d2e08aef32a647",
       "visualApproved": false
     },
     {

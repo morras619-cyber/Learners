@@ -2,6 +2,8 @@
 
 Ten Grade 1 Afrikaans Home Language stories, 53 linked tap questions. Source: `data/questions/afrhl/grade1.json` at `01eb4a8834af833cf1c4f0c50becf606cc611dda`; exact passage fingerprints match the existing IPS1 production catalogue. All ten remain unillustrated in the app at this stage. The latest founder-approved compact layout (22-illustrated-reading-layout-correction.md) supersedes earlier proposed layout measurements, and normal illustrated reading supersedes the retired exposure-tracking policy. Pictures may support comprehension; choose one coherent source-supported scene and avoid unnecessary final outcomes, misleading details or invented events. No automated visual approval.
 
+Name-only revision (2026-12-14): the pending bread and house briefs use Anika and Stefan respectively; source and linked-question fingerprints have been refreshed. All approved artwork and its source identities remain unchanged.
+
 ## Shared art direction
 
 Original polished 3D animated children's storybook illustration, same warm tactile render language as the ten approved Learners banners. Grade 1: clear silhouettes, expressive natural faces, simple uncluttered environment, rounded forms, soft dimensional lighting, natural fabric/wood/foliage, age-appropriate proportions. Wide true 2:1 landscape, full-bleed opaque artwork, important figures and props inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermark, borders, app UI, mascot, split panels or visual clutter. Do not infer ethnicity from names; choose believable varied character appearances, subject to founder visual review. No automatic reuse of another story's art.
@@ -40,13 +42,13 @@ Use existing approved banners `the-party-v02.webp`, `the-bike-v02.webp`, `kobus-
 
 **Delivery filename:** `g1-afrhl-zoe-se-ballon-v01.webp` — 5 linked questions. Visual approval pending.
 
-## 13. Oupa en Lindiwe bak brood
+## 13. Oupa en Anika bak brood
 
-**Original passage:** Oupa en Lindiwe bak brood. Lindiwe meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.
+**Original passage:** Oupa en Anika bak brood. Anika meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.
 
-**Scene:** Lindiwe mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.
+**Scene:** Anika mixes flour in a large bowl at a kitchen counter. Oupa stands beside her, preparing a bread tin near the oven. Warm baking atmosphere, natural hand positions.
 
-**Must match:** Lindiwe mixes flour; Oupa helps bake bread; oven.
+**Must match:** Anika mixes flour; Oupa helps bake bread; oven.
 
 **Creative choices:** primary-school-age child with Oupa, a mixing bowl, bread tin, aprons and warm kitchen lighting.
 
@@ -54,7 +56,7 @@ Use existing approved banners `the-party-v02.webp`, `the-bike-v02.webp`, `kobus-
 
 **Review:** Keep their roles faithful; no simultaneous montage of baking stages.
 
-**Delivery filename:** `g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp` — 2 linked questions. Visual approval pending.
+**Delivery filename:** `g1-afrhl-oupa-en-anika-bak-brood-v01.webp` — 2 linked questions. Visual approval pending.
 
 ## 14. Die bus
 
@@ -106,11 +108,11 @@ Use existing approved banners `the-party-v02.webp`, `the-bike-v02.webp`, `kobus-
 
 ## 17. Die nuwe huis
 
-**Original passage:** Pa en Ma bou 'n huis van bakstene. Sipho dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.
+**Original passage:** Pa en Ma bou 'n huis van bakstene. Stefan dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.
 
-**Scene:** Pa and Ma build a brick house together, while Sipho brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.
+**Scene:** Pa and Ma build a brick house together, while Stefan brings one light brick to them. Depict a partially built wall with a safe, low-level work area, not the final completed house.
 
-**Must match:** Pa and Ma; Sipho carries bricks; brick house under construction.
+**Must match:** Pa and Ma; Stefan carries bricks; brick house under construction.
 
 **Creative choices:** ordinary family, simple domestic building setting, safe lightweight prop for child, work gloves for adults if desired.
 
