@@ -19,13 +19,16 @@
     "language": "af",
     "title": "Max",
     "textSha256": "7cb0bf8a42b871ee2bd467da66c852ceb81499f44e79a26e4cf27765c1039d70",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Lerato",
       "Max (cat)"
     ],
     "setting": null,
-    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+    "reason": "IPS1.8 scope review: Pet description, not a bounded narrative event; character appearance and location are assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Pet description, not a bounded narrative event; character appearance and location are assessed."
   },
   {
     "source": "data/questions/afrhl/grade1.json",
@@ -183,13 +186,16 @@
     "language": "af",
     "title": "Ben se vis",
     "textSha256": "618cd3d7cac1f2a617d6b05effc10ee8ad90ec0629002789c9bed66a297d4411",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Ben",
       "fish"
     ],
     "setting": "Fish bowl",
-    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+    "reason": "IPS1.8 scope review: Pet-care routine and description; the fish bowl and cause of health are assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Pet-care routine and description; the fish bowl and cause of health are assessed."
   },
   {
     "source": "data/questions/afrhl/grade1.json",
@@ -624,10 +630,13 @@
     "language": "en",
     "title": "After the rain",
     "textSha256": "a496a7b0d75438bc5767a9cc1c6bb1dc561b8b0005a11cde712cec744a12a878",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [],
     "setting": "Sky",
-    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+    "reason": "IPS1.8 scope review: Observed weather sequence without a developed narrative; the first event, rainbow location, colours and picture choice are assessed. Retain as a reading passage, but defer dedicated art to a separate early-reader visual treatment.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Observed weather sequence without a developed narrative; the first event, rainbow location, colours and picture choice are assessed. Retain as a reading passage, but defer dedicated art to a separate early-reader visual treatment."
   },
   {
     "source": "data/questions/engfal/grade1.json",
@@ -844,13 +853,16 @@
     "language": "en",
     "title": "Max",
     "textSha256": "00207b57bdae1292b55f2dcd228a7a441638b0c3dd4b91f66b930c39abfda475",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Lerato",
       "Max (cat)"
     ],
     "setting": null,
-    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+    "reason": "IPS1.8 scope review: Pet description, not a bounded narrative event; animal identity, owner and location are assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Pet description, not a bounded narrative event; animal identity, owner and location are assessed."
   },
   {
     "source": "data/questions/enghl/grade1.json",
@@ -1288,7 +1300,10 @@
       "class"
     ],
     "setting": "Classroom",
-    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the mouse discovery or Mia's final emotional change."
   },
   {
     "source": "data/questions/engfal/grade6.json",
@@ -1302,7 +1317,10 @@
       "mother (mentioned)"
     ],
     "setting": "Road; hill; bush path",
-    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the source of the rustle, invent what happens next, or depict Tumi's assessed final emotion."
   },
   {
     "source": "data/questions/afrfal/grade6.json",
@@ -1318,7 +1336,10 @@
       "class"
     ],
     "setting": "Old mine museum; tunnel",
-    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the rescuers, reveal the twist or invent the mine secret."
   },
   {
     "source": "data/questions/enghl/grade7.json",
@@ -1405,14 +1426,17 @@
     "language": "af",
     "title": "Ouma se kleipot",
     "textSha256": "9476ffee5bd78bf93fbcdcc2850105a8ba496081af4faa9d20c954056cddf15f",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Lerato",
       "grandmother",
       "celebration attendees"
     ],
     "setting": "Pot making and December celebration",
-    "reason": "Habitual craft instruction and cultural description; not a clearly bounded event"
+    "reason": "IPS1.8 scope review: Habitual craft and cultural practice; process, pot shape and celebration details are assessed. Do not invent a single narrative event.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Habitual craft and cultural practice; process, pot shape and celebration details are assessed. Do not invent a single narrative event."
   },
   {
     "source": "data/questions/afrfal/grade2.json",
@@ -1420,7 +1444,7 @@
     "language": "af",
     "title": "Ons dorpie",
     "textSha256": "3bfb7859c20ec5a05fef3b1e5529157c8fec8e07cc9117f5d4e50ae9dd84e470",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Sipho",
       "Juffrou Dlamini",
@@ -1428,7 +1452,10 @@
       "villagers"
     ],
     "setting": "Village",
-    "reason": "Describes community places and routines rather than a specific event"
+    "reason": "IPS1.8 scope review: Community description and recurring activities, not a particular story event; village features and occupations are assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Community description and recurring activities, not a particular story event; village features and occupations are assessed."
   },
   {
     "source": "data/questions/afrfal/grade2.json",
@@ -1450,13 +1477,16 @@
     "language": "af",
     "title": "Tannie Rina se kombuis",
     "textSha256": "c9f97cf5178e36b2ff9be3e5367b71dffe1ec81652c035db5c167ee491cc2957",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Tannie Rina",
       "children"
     ],
     "setting": "School kitchen",
-    "reason": "Specific meal framing mixed with factual nutrition information; weak event arc"
+    "reason": "IPS1.8 scope review: A specific meal frames nutrition information; the menu and snack are assessed. Primarily informational, not a story banner candidate.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "A specific meal frames nutrition information; the menu and snack are assessed. Primarily informational, not a story banner candidate."
   },
   {
     "source": "data/questions/afrfal/grade2.json",
@@ -1575,13 +1605,16 @@
     "language": "af",
     "title": "Goeie maats",
     "textSha256": "85c6f11a482b65711de17483f155450aeaac2528414bcebf177b48d38161f6b8",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Amy",
       "Zola"
     ],
     "setting": "School break",
-    "reason": "Habitual examples of friendship rather than a specific event"
+    "reason": "IPS1.8 scope review: Recurring examples of friendship, not a specific event; the acts of friendship are assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Recurring examples of friendship, not a specific event; the acts of friendship are assessed."
   },
   {
     "source": "data/questions/afrhl/grade2.json",
@@ -1891,7 +1924,7 @@
     "language": "af",
     "title": "Ons klas se werkies",
     "textSha256": "a1c1c59e41d5aef60f2ba25d9cc3e91f937a243994e6aa4863070efe1b631255",
-    "status": "borderline-description",
+    "status": "confirmed-other",
     "characters": [
       "Sipho",
       "Lerato",
@@ -1900,7 +1933,10 @@
       "teacher"
     ],
     "setting": "Classroom",
-    "reason": "List of classroom duties with a closing remark; no clear event arc"
+    "reason": "IPS1.8 scope review: Classroom task list, explicitly assessed as a list; matching people to tasks is assessed.",
+    "previousStatus": "borderline-description",
+    "bannerScope": "deferred-other-format",
+    "scopeReason": "Classroom task list, explicitly assessed as a list; matching people to tasks is assessed."
   },
   {
     "source": "data/questions/afrhl/grade2.json",
@@ -4577,7 +4613,10 @@
       "other children"
     ],
     "setting": "New school playground",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not depict assessed initial emotion or the event sequence and friendship outcome."
   },
   {
     "source": "data/questions/afrfal/grade4.json",
@@ -4769,7 +4808,10 @@
       "Tannie Sanna"
     ],
     "setting": "Home and neighbourhood; bakery mentioned",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not depict the lost dog's location, bakery discovery or assessed emotional state."
   },
   {
     "source": "data/questions/afrhl/grade4.json",
@@ -4959,7 +5001,10 @@
       "Mieke"
     ],
     "setting": "New school classroom and playground",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the friendship outcome or assessed initial emotion or sequence."
   },
   {
     "source": "data/questions/afrhl/grade4.json",
@@ -5152,7 +5197,10 @@
       "Gogo (mentioned)"
     ],
     "setting": "Kraal,river and mango tree",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not depict the goat in the mango tree or Thabo's reaction to finding it."
   },
   {
     "source": "data/questions/engfal/grade4.json",
@@ -5346,7 +5394,10 @@
       "Zola"
     ],
     "setting": "New school in Mthatha; diary recount",
-    "reason": "Read full passage; explicitly presented as a diary within a named novelette, tracked as an extract; no prose-banner approval."
+    "reason": "Read full passage; explicitly presented as a diary within a named novelette, tracked as an extract; no prose-banner approval.",
+    "bannerScope": "deferred-diary-extract",
+    "scopeReason": "Narrative content in diary form; reserve for separate genre-specific visual treatment.",
+    "preliminarySceneCaution": "Defer: diary conventions are explicitly assessed; avoid illustrating the genre cues or the friendship outcome."
   },
   {
     "source": "data/questions/engfal/grade4.json",
@@ -5537,7 +5588,10 @@
       "other children"
     ],
     "setting": "School sports field",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the fall, classmates laughing or assessed recovery and initial emotion."
   },
   {
     "source": "data/questions/enghl/grade4.json",
@@ -5728,7 +5782,10 @@
       "other children"
     ],
     "setting": "School sports field; diary recount",
-    "reason": "Read full passage; explicitly presented as a diary within a named novelette, tracked as an extract; no prose-banner approval."
+    "reason": "Read full passage; explicitly presented as a diary within a named novelette, tracked as an extract; no prose-banner approval.",
+    "bannerScope": "deferred-diary-extract",
+    "scopeReason": "Narrative content in diary form; reserve for separate genre-specific visual treatment.",
+    "preliminarySceneCaution": "Defer: diary conventions and end-of-day emotion are assessed; do not reveal the final result or score."
   },
   {
     "source": "data/questions/enghl/grade4.json",
@@ -5952,7 +6009,10 @@
       "Pieter"
     ],
     "setting": "School classroom and playground; diary recount",
-    "reason": "Read full passage; explicitly presented as a chapter of a named diary work, tracked as an extract; no prose-banner approval."
+    "reason": "Read full passage; explicitly presented as a chapter of a named diary work, tracked as an extract; no prose-banner approval.",
+    "bannerScope": "deferred-diary-extract",
+    "scopeReason": "Narrative content in diary form; reserve for separate genre-specific visual treatment.",
+    "preliminarySceneCaution": "Defer: diary-versus-biography features are assessed; avoid diary-page imagery, assessed actions or language cues."
   },
   {
     "source": "data/questions/afrfal/grade5.json",
@@ -6165,7 +6225,10 @@
       "owl"
     ],
     "setting": "Old pump house beside dam",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the owl or depict the assessed fear and contradictory reaction."
   },
   {
     "source": "data/questions/afrhl/grade5.json",
@@ -6543,7 +6606,10 @@
       "talking drum"
     ],
     "setting": "Grandfather's shed",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the assessed shed location as an answer cue, the talking drum's surprise or a predicted outcome."
   },
   {
     "source": "data/questions/engfal/grade5.json",
@@ -6745,7 +6811,10 @@
       "Biscuit (dog)"
     ],
     "setting": "Kloof Farm road, gate and bedroom",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show Biscuit scratching at the door or imply that the inferred cause is confirmed."
   },
   {
     "source": "data/questions/engfal/grade5.json",
@@ -6937,7 +7006,10 @@
       "Grandpa (recalled)"
     ],
     "setting": "Kalahari desert and great red rock",
-    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel/novelette extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not visually answer the rock simile, the scarf inference, the map's origin or the cave mystery."
   },
   {
     "source": "data/questions/enghl/grade5.json",
@@ -7479,7 +7551,10 @@
       "judge"
     ],
     "setting": "Sloping street, cart race and garage (recalled)",
-    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the race outcome, award twist or assessed disappointment."
   },
   {
     "source": "data/questions/afrfal/grade6.json",
@@ -7653,7 +7728,10 @@
       "Lwazi"
     ],
     "setting": "Cave in rocky hill",
-    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal rock art, the twist, assessed emotion or predicted secret."
   },
   {
     "source": "data/questions/afrhl/grade6.json",
@@ -8096,7 +8174,10 @@
       "Gogo"
     ],
     "setting": "Gogo's house and locked room",
-    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the room contents, the twist or Nandi's assessed reaction."
   },
   {
     "source": "data/questions/engfal/grade6.json",
@@ -8312,7 +8393,10 @@
       "Ma (recalled)"
     ],
     "setting": "Night train across veld",
-    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the reunion, assessed emotion, photograph gesture or literal definition of veld as an answer cue."
   },
   {
     "source": "data/questions/enghl/grade6.json",
@@ -8511,7 +8595,10 @@
       "Oupa Jan and Neo (recalled)"
     ],
     "setting": "Kloof Farm storeroom",
-    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly identified as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the mother cat and kittens, or illustrate the assessed suspense sequence."
   },
   {
     "source": "data/questions/enghl/grade6.json",
@@ -8767,7 +8854,10 @@
       "teammates"
     ],
     "setting": "Dusty sports field",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the hand-stack ending, equipment comparison, assessed player size or theme through explicit cues."
   },
   {
     "source": "data/questions/afrfal/grade7.json",
@@ -8842,7 +8932,10 @@
       "father (missing at sea)"
     ],
     "setting": "Harbour and quay at sunset",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not identify the distant light, reveal the father's fate, or depict assessed emotions or harbour location as an answer cue."
   },
   {
     "source": "data/questions/afrfal/grade7.json",
@@ -9022,7 +9115,10 @@
       "neighbour Dlamini (mentioned)"
     ],
     "setting": "Drought-stricken farm",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not depict the assessed cow transfer or literalise the drought metaphor; do not invent Ruan's plan."
   },
   {
     "source": "data/questions/afrhl/grade7.json",
@@ -9092,7 +9188,10 @@
       "Mr Venter (mentioned)"
     ],
     "setting": "Basement with shelves and files",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the dust-free box, assessed basement location or emotional clues."
   },
   {
     "source": "data/questions/afrhl/grade7.json",
@@ -9412,7 +9511,10 @@
       "Baba (recalled)"
     ],
     "setting": "Near Kruger Park, path to water pump",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the footprint or its size, the response sequence, or a lion not directly depicted in the supplied scene."
   },
   {
     "source": "data/questions/engfal/grade7.json",
@@ -9475,7 +9577,10 @@
       "other runners"
     ],
     "setting": "Running track",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not depict the fall, brother's encouragement, finish position or assessed emotional outcome."
   },
   {
     "source": "data/questions/engfal/grade7.json",
@@ -9626,7 +9731,10 @@
       "grandfather"
     ],
     "setting": "Flooded river and distant bridge",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the bridge solution, predicted next event or literalise the assessed river metaphor."
   },
   {
     "source": "data/questions/engfal/grade7.json",
@@ -9696,7 +9804,10 @@
       "neighbours"
     ],
     "setting": "Corner spaza shop",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the assessed setting or the conflict/resolution through signs, supermarket comparison or Gogo's sadness."
   },
   {
     "source": "data/questions/engfal/grade7.json",
@@ -9923,7 +10034,10 @@
       "Luthando"
     ],
     "setting": "Mthatha River and home",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal an inferred boat destination, invent a discovery, or depict the assessed clues to Ayanda's determination."
   },
   {
     "source": "data/questions/enghl/grade7.json",
@@ -10000,7 +10114,10 @@
       "audience"
     ],
     "setting": "Performance hall and backyard (recalled)",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the father's arrival, empty-seat emotional cue or inferred reason for lateness."
   },
   {
     "source": "data/questions/enghl/grade7.json",
@@ -10188,7 +10305,10 @@
       "Grandpa Bheki"
     ],
     "setting": "Rocky coast and lighthouse lamp room",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not reveal the message text, sender identity, assessed emotional reaction or predicted message content."
   },
   {
     "source": "data/questions/enghl/grade7.json",
@@ -10275,7 +10395,10 @@
       "Mr Fortuin"
     ],
     "setting": "Chess competition hall",
-    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories.",
+    "bannerScope": "candidate-prose-extract",
+    "scopeReason": "Prose excerpt with a bounded scene or narrative context; eligible for a brief, subject to all-question safety review.",
+    "preliminarySceneCaution": "Do not show the decisive move, handshake outcome or assessed inference about the teacher."
   },
   {
     "source": "data/questions/enghl/grade7.json",
