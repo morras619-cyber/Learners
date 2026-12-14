@@ -132,7 +132,14 @@
       "inputFile": "g4-enghl-the-clever-hen-v01.png",
       "exactContentSha256": "e9420a9a3b60bba4f6822839b025990df6d914eaf7b59efef0b697f8437068af",
       "questionSetSha256": "c2a9ddfd31d811019c6d7d2c7d4d6db44402f67e6fc2b335facce8b79571b4e4",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "703e83fe9ac2dad267e4c034af13001bb91e677d33763ed4cc3e70c820134110",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Hen perched on the coop roof and jackal below on a moonlit farm near Bloemfontein; dogs and resolution concealed.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/engfal/grade4.json",
