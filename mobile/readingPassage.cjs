@@ -11,6 +11,8 @@
 // its earlier, unchanged layout. Other bracketed lines (graphs, forms, notices) are ordinary
 // paragraphs, shown exactly as stored. This module knows nothing about answers or marking.
 
+const { dramaForQuestion } = require("./dramaPresentation.cjs");
+
 const SEPARATOR = "\n\n";
 const BYLINE = /^(Deur|By) [^\n]{1,60}(?<![.!?])$/;
 const PICTURE = /^\[(Foto|Photo|Prent|Picture): ([^[\]\n]+)\]$/;
@@ -72,10 +74,12 @@ function joinPassage(layout) {
 }
 
 // The two-view layout for this question, or null for the unchanged screen.
-function readingLayout(question) {
+function readingLayout(question, { allowDrama = false } = {}) {
   const tap = question?.type === "tap" ? question.tap : null;
   if (!tap?.passage || !READING_FORMATS.has(tap.format)) return null;
-  return parsePassage(tap.passage);
+  const layout = parsePassage(tap.passage);
+  if (layout && dramaForQuestion(question, allowDrama)) layout.drama = true;
+  return layout;
 }
 
 // Interface words only (never content). lang: 0 English, 1 Afrikaans.

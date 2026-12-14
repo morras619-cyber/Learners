@@ -24,6 +24,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
+import { DramaHeader, DramaPassage } from "./DramaReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 
@@ -152,9 +153,14 @@ export default function ReadingComprehension({
   const remember = (which) => (e) => memory?.set(which, e.nativeEvent.contentOffset.y);
   const frame = [s.frame, { paddingHorizontal: gutter }];
   const reading = tab === "reading";
+  const drama = layout.drama === true;
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
+        {drama ? (
+          <DramaHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} />
+        ) : (
+          <>
         <View
           style={[s.headerBand, { height: signHeight * 0.66 - signLift }]}
           pointerEvents="none"
@@ -174,6 +180,8 @@ export default function ReadingComprehension({
             </Text>
           </View>
         </View>
+          </>
+        )}
         <Text style={s.instruction}>{words.instruction}</Text>
         {showsDraft && (
           <Text style={s.notice}>
@@ -211,14 +219,20 @@ export default function ReadingComprehension({
         }}
       >
         <View style={s.card}>
-          {!!layout.title && (
-            <Text accessibilityRole="header" style={s.title}>
-              {layout.title}
-            </Text>
+          {drama ? (
+            <DramaPassage layout={layout} />
+          ) : (
+            <>
+              {!!layout.title && (
+                <Text accessibilityRole="header" style={s.title}>
+                  {layout.title}
+                </Text>
+              )}
+              {layout.paragraphs.map((p, i) => (
+                <Paragraph key={i} p={p} words={words} script={layout.script} />
+              ))}
+            </>
           )}
-          {layout.paragraphs.map((p, i) => (
-            <Paragraph key={i} p={p} words={words} script={layout.script} />
-          ))}
         </View>
       </ScrollView>
       <ScrollView

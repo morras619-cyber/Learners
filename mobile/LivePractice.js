@@ -436,7 +436,9 @@ export default function LivePractice({
       setExample(data);
     });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
-  const reading = question ? readingLayout(question) : null;
+  const reading = question
+    ? readingLayout(question, { allowDrama: view.noHints === false && !view.help })
+    : null;
   const readingKey = view ? view.index + (view.help?.step === "twin" ? ":twin" : "") : "";
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
   // The reading frame draws its own title board and prototype notice.

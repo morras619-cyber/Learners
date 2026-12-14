@@ -1,0 +1,39 @@
+name: R3 targeted format and test
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/reading-r3-format.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Format exact files and verify equivalent AST
+        run: |
+          set -euo pipefail
+          for file in mobile/dramaReview.json mobile/dramaPresentation.cjs mobile/DramaReading.js mobile/ReadingComprehension.js mobile/LivePractice.js mobile/readingPassage.cjs mobile/tests/dramaPresentation.test.cjs; do
+            npx --no-install prettier --debug-check "$file"
+            npx --no-install prettier --write "$file"
+            npx --no-install prettier --check "$file"
+            echo "FORMATTED_PATH=$file"
+            echo "FORMATTED_SHA=$(git hash-object "$file")"
+            echo "FORMATTED_BEGIN"
+            cat "$file"
+            echo "FORMATTED_END"
+          done
+      - run: npm ci --ignore-scripts
+        working-directory: mobile
+      - run: npm test
+        working-directory: mobile
+      - run: npm run lint
+        working-directory: mobile
