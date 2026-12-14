@@ -1,0 +1,46 @@
+{
+  "version": "IPS3.2-v1",
+  "date": "2026-12-14",
+  "priority": 2,
+  "passageId": "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]",
+  "title": "The party",
+  "textSha256": "884403c4679ccac569630d15bc3c91d8270d9849bef199d5f39c4b62a9974704",
+  "exactContentSha256": "b58fa80f1a9c16a0d704f3e5e3ca979079835c967579de71c4fbbc71d82c33f9",
+  "linkedQuestionCount": 6,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated artwork and artistic direction; user said 'Okay this is approved'",
+    "generationId": "a5285698-8387-4c92-81cc-fad374df6df6"
+  },
+  "master": {
+    "filename": "a_vibrant_detailed_3d_animated_children_s_birthda.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2349525,
+    "sha256": "bf4d30cc51ae0f7be4c017e10a0c9ff1f33700abaf2f72ea8d48e7b5ac2b86be",
+    "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-party-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 130146,
+    "sha256": "8dc6f6b4864ec78825f11a746ecd6b1c4dd3d366a2e397adab1d99297bded04e",
+    "webpQuality": 82,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation; not release-ready"
+  },
+  "qualityReview": {
+    "status": "revision-required-before-release",
+    "findings": [
+      "Five visible birthday candles may imply age five, while Ayesha is six. Remove countable candles in a separately reviewed revision, consistent with the approved brief.",
+      "Cake and party setting directly reveal assessed answers. No independent assessment display.",
+      "Decorations, additional snacks and gifts are artistic additions rather than stated source details; review distractor cues and scene fidelity before release."
+    ],
+    "originalRetained": true
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval is preserved for this exact version. A corrected version must receive separate visual review and checksum. Backend exposure and evidence safeguards remain pending."
+}
