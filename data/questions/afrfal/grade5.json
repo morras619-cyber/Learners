@@ -210,8 +210,8 @@
     },
     "t1-sms": {
       "af": {
-        "title": "SMS'e tussen Nomsa en Ma",
-        "text": "Nomsa (14:35): Ma, die bus is laat. Ek sal eers om 15:30 by die huis wees.\n\nMa (14:37): Dankie dat jy laat weet. Is jy veilig?\n\nNomsa (14:38): Ja, ek wag saam met juffrou Smit by die skoolhek.\n\nMa (14:40): Goed so. Sien jou later. Lief vir jou!\n\nNomsa (14:41): Ook lief vir jou, Ma!"
+        "title": "SMS'e tussen Emma en Ma",
+        "text": "Emma (14:35): Ma, die bus is laat. Ek sal eers om 15:30 by die huis wees.\n\nMa (14:37): Dankie dat jy laat weet. Is jy veilig?\n\nEmma (14:38): Ja, ek wag saam met juffrou Smit by die skoolhek.\n\nMa (14:40): Goed so. Sien jou later. Lief vir jou!\n\nEmma (14:41): Ook lief vir jou, Ma!"
       }
     },
     "t1-dagboek": {
@@ -253,7 +253,7 @@
     "t2-drama": {
       "af": {
         "title": "Waar is Rakker? (toneel)",
-        "text": "KARAKTERS: Lwazi, Anna, mev. Venter\n\n(Die park. Lwazi sit op 'n bankie en huil.)\nANNA: Lwazi, wat makeer?\nLWAZI: (vee sy trane af) Ek het die hek oopgelos. Nou is my hond, Rakker, weg!\nANNA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\nLWAZI: Hy is klein en bruin, met een wit oor.\n(Hulle loop deur die park en roep.)\nANNA EN LWAZI: Rakker! Rakker!\n(Mev. Venter kom aangestap met 'n klein bruin hond.)\nMEV. VENTER: Soek julle dalk hierdie rakker? Hy het my wors uit my mandjie gesteel!\nLWAZI: (spring op) Rakker! Jammer, Mevrou. Dankie, dankie!\nMEV. VENTER: (lag) Dis reg so. Maar maak volgende keer die hek toe, hoor?"
+        "text": "KARAKTERS: Lwazi, Diya, mev. Venter\n\n(Die park. Lwazi sit op 'n bankie en huil.)\nDIYA: Lwazi, wat makeer?\nLWAZI: (vee sy trane af) Ek het die hek oopgelos. Nou is my hond, Rakker, weg!\nDIYA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\nLWAZI: Hy is klein en bruin, met een wit oor.\n(Hulle loop deur die park en roep.)\nDIYA EN LWAZI: Rakker! Rakker!\n(Mev. Venter kom aangestap met 'n klein bruin hond.)\nMEV. VENTER: Soek julle dalk hierdie rakker? Hy het my wors uit my mandjie gesteel!\nLWAZI: (spring op) Rakker! Jammer, Mevrou. Dankie, dankie!\nMEV. VENTER: (lag) Dis reg so. Maar maak volgende keer die hek toe, hoor?"
       }
     },
     "t2-verslag": {
@@ -382,15 +382,15 @@
       "format": "choose_one",
       "passage": "t1-sms",
       "af": {
-        "prompt": "Hoekom stuur Nomsa vir Ma 'n SMS?",
+        "prompt": "Hoekom stuur Emma vir Ma 'n SMS?",
         "options": {
           "a": "Die bus is laat",
           "b": "Sy is siek",
           "c": "Sy wil by 'n maat gaan speel",
           "d": "Sy het haar tas vergeet"
         },
-        "hint": "Lees Nomsa se eerste boodskap.",
-        "why": "Die bus is laat, en Nomsa wil vir Ma sê sy sal later by die huis wees."
+        "hint": "Lees Emma se eerste boodskap.",
+        "why": "Die bus is laat, en Emma wil vir Ma sê sy sal later by die huis wees."
       },
       "answer": "a",
       "mixUps": {
@@ -424,15 +424,15 @@
       "format": "choose_one",
       "passage": "t1-sms",
       "af": {
-        "prompt": "Hoe laat sal Nomsa by die huis wees?",
+        "prompt": "Hoe laat sal Emma by die huis wees?",
         "options": {
           "a": "15:30",
           "b": "14:35",
           "c": "14:41",
           "d": "14:40"
         },
-        "hint": "Soek die tyd in Nomsa se eerste boodskap.",
-        "why": "Nomsa skryf: 'Ek sal eers om 15:30 by die huis wees.'"
+        "hint": "Soek die tyd in Emma se eerste boodskap.",
+        "why": "Emma skryf: 'Ek sal eers om 15:30 by die huis wees.'"
       },
       "answer": "a"
     },
@@ -2279,7 +2279,7 @@
         "prompt": "Hoekom is Rakker weg?",
         "options": {
           "a": "Lwazi het die hek oopgelos.",
-          "b": "Anna het hom gevat.",
+          "b": "Diya het hom gevat.",
           "c": "Mev. Venter het hom gekoop.",
           "d": "Hy was honger en het wors gaan soek."
         },
@@ -2303,7 +2303,7 @@
         "options": {
           "a": "hartseer en bekommerd",
           "b": "bly en opgewonde",
-          "c": "kwaad vir Anna",
+          "c": "kwaad vir Diya",
           "d": "lus vir wors"
         },
         "hint": "Wat doen Lwazi op die bankie?",
@@ -2338,7 +2338,7 @@
         "options": {
           "a": "Omdat die hond Rakker heet en ook 'n rakker (stout) was",
           "b": "Omdat mev. Venter die hond van die buurt al baie lank goed ken",
-          "c": "Omdat mev. Venter baie kwaad vir Anna en Lwazi is"
+          "c": "Omdat mev. Venter baie kwaad vir Diya en Lwazi is"
         },
         "hint": "Wat beteken 'rakker'? En wat is die hond se naam?",
         "why": "Rakker is die hond se naam, en 'n rakker is ook 'n stout dier of kind. Die hond het die wors gesteel!"
@@ -2377,15 +2377,15 @@
       "objective": "AFRFAL-G5-T2-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen Anna om Lwazi te help?",
+        "prompt": "Wat doen Diya om Lwazi te help?",
         "options": {
           "a": "Sy koop vir hom 'n nuwe hond.",
           "b": "Sy gaan maak die hek by sy huis toe.",
           "c": "Sy gee vir mev. Venter nuwe wors.",
           "d": "Sy soek saam met hom na Rakker."
         },
-        "hint": "Lees wat Anna sê nadat sy hoor Rakker is weg.",
-        "why": "Anna sê: 'Ons sal hom soek.' Toe loop sy en Lwazi deur die park en roep Rakker."
+        "hint": "Lees wat Diya sê nadat sy hoor Rakker is weg.",
+        "why": "Diya sê: 'Ons sal hom soek.' Toe loop sy en Lwazi deur die park en roep Rakker."
       },
       "answer": "d",
       "passage": "t2-drama",
@@ -2402,7 +2402,7 @@
       "af": {
         "prompt": "Rangskik die gebeure in die volgorde van die toneel.",
         "options": {
-          "a": "Anna en Lwazi roep Rakker in die park.",
+          "a": "Diya en Lwazi roep Rakker in die park.",
           "b": "Mev. Venter kom aan met 'n klein bruin hond.",
           "c": "Lwazi sê hoe Rakker lyk.",
           "d": "Lwazi sit op 'n bankie en huil."
