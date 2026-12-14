@@ -1,0 +1,77 @@
+name: IPS5 illustration batch importer
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths:
+      - "illustration-inbox/*.zip"
+      - "scripts/illustrations/**"
+      - ".github/workflows/illustration-import.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ips5-illustration-import
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest discover -s scripts/illustrations -p "test_*.py"
+      - name: Select one newly uploaded ZIP
+        id: batch
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mapfile -t archives < <(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- illustration-inbox/ | grep -E '^illustration-inbox/[a-zA-Z0-9-]+\.zip$' || true)
+          if [ "${#archives[@]}" -eq 0 ]; then
+            echo "No new batch; importer tests only."
+            echo "import=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          test "${#archives[@]}" -eq 1
+          echo "import=true" >> "$GITHUB_OUTPUT"
+          echo "path=${archives[0]}" >> "$GITHUB_OUTPUT"
+      - name: Validate and stage approved batch
+        if: steps.batch.outputs.import == 'true'
+        env:
+          ARCHIVE: ${{ steps.batch.outputs.path }}
+        run: |
+          python scripts/illustrations/import_batch.py "$ARCHIVE" --apply | tee /tmp/ips5-report.json
+          cat /tmp/ips5-report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        if: steps.batch.outputs.import == 'true'
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Validate mobile integration
+        if: steps.batch.outputs.import == 'true'
+        working-directory: mobile
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npx expo export --platform ios --output-dir dist-ios
+          npx expo export --platform android --output-dir dist-android
+      - name: Publish validated batch to mobile development only
+        if: steps.batch.outputs.import == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/learners-mobile-development
+          git add mobile/assets/story-illustrations mobile/storyIllustrationRegistry.json mobile/StoryReading.js
+          git diff --cached --quiet && exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "IPS5: integrate validated approved illustration batch"
+          git -c credential.helper= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/learners-mobile-development
