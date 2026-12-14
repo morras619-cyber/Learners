@@ -114,7 +114,15 @@
       "inputFile": "g4-enghl-sipho-and-the-big-match-v01.png",
       "exactContentSha256": "2a2bfc0c01bdbf9d4e33d794e193a6f33abd9d0213c95e26bfaf4dbc09fdf676",
       "questionSetSha256": "6ded88c12d0e83b62e54e5f1f82364fa0f289f93e76b7e43b54d064c01aa4af7",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "c088ea4ebcdf31e2aac2ad15d9f9219582e288fe6a3d3357b7b77a3597432f80",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Sipho tying his football laces with a subtly nervous expression while Kagiso encourages him beside the school field before the final; revised version.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ],
+      "reviewNote": "Founder approved the more nervous expression for story fidelity; note possible visual clue to the opening-emotion question. Keep the fall and recovery concealed."
     },
     {
       "source": "data/questions/enghl/grade4.json",
