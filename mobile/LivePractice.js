@@ -5,7 +5,7 @@ import Mascot from "./Mascot";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
-import ReadingComprehension from "./ReadingComprehension";
+import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 const { answerFor, supported } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
@@ -100,6 +100,7 @@ function Question({
   previouslyHinted,
   reading,
   readingMemory,
+  buddy,
   showsDraft,
 }) {
   const t = (en, af) => (lang ? af : en);
@@ -240,16 +241,27 @@ function Question({
           }}
         />
       ) : null}
-      {!noHints && !help && !!tap?.hint && (
-        <Button
-          label={t("Hint", "Wenk")}
-          variant="link"
-          disabled={busy || hint}
-          onPress={async () => {
-            if (await onHint()) setHint(true);
-          }}
-        />
-      )}
+      {!noHints &&
+        !help &&
+        !!tap?.hint &&
+        (reading ? (
+          <HintPill
+            label={t("Hint", "Wenk")}
+            disabled={busy || hint}
+            onPress={async () => {
+              if (await onHint()) setHint(true);
+            }}
+          />
+        ) : (
+          <Button
+            label={t("Hint", "Wenk")}
+            variant="link"
+            disabled={busy || hint}
+            onPress={async () => {
+              if (await onHint()) setHint(true);
+            }}
+          />
+        ))}
       {hint && !noHints && !help && !!tap?.hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button
@@ -290,6 +302,7 @@ function Question({
       question={body}
       confirmDisabled={encoded === null}
       onConfirm={() => onAnswer(encoded, hint)}
+      buddy={buddy}
     />
   );
 }
@@ -578,6 +591,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               reading={reading}
               readingMemory={reading ? readingMemory.get(readingKey) : undefined}
               showsDraft={view.showsDraft}
+              buddy={buddy}
               onHint={rememberHint}
               onAnswer={submit}
               onExample={showExample}

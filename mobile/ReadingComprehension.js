@@ -5,9 +5,15 @@
 // the bottom. It only arranges what it is given. The question, its answer input, help and the
 // single submit call stay with the practice screen (LivePractice.js), so marking, hints, help,
 // replay and XP work exactly as before. Switching tabs, scrolling or rereading sends nothing.
+//
+// Artwork (docs/mobile/integration/18-reading-graphics-production-handoff.md): the approved
+// wooden reading sign with the live, translated title on top, the hint bulb, two foliage corners
+// and the child's own chosen companion. Decoration never covers text or buttons and is left out
+// on small screens. The genre icons and the heritage picture in assets/reading are not used: the
+// server sends no reliable genre, and the heritage picture must not stand in for a passage photo.
 import React, { useRef, useState } from "react";
 import {
-  ImageBackground,
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,7 +23,15 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Mascot from "./Mascot";
+import { mascotExpression } from "./mascotAssets";
 const { chrome } = require("./readingPassage.cjs");
+
+const SIGN = require("./assets/reading/reading-sign.webp");
+const SIGN_RATIO = 427 / 1280;
+const BULB = require("./assets/reading/hint-bulb.webp");
+const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
+const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
 
 const C = {
   teal: "#105B56",
@@ -39,6 +53,31 @@ function Tab({ label, icon, selected, onPress }) {
     >
       <Ionicons name={icon} size={20} color={C.teal} />
       <Text style={s.tabLabel}>{label}</Text>
+    </Pressable>
+  );
+}
+
+// Title size: as large as the board allows, aiming for one line in the blank area (53% of the
+// sign's width), never below 16. Longer titles or large system text wrap to a second line.
+function signFont(title, signWidth) {
+  const fit = (signWidth * 0.53) / (Math.max(8, title.length) * 0.72);
+  return Math.round(Math.max(16, Math.min(signWidth * 0.068, fit)));
+}
+
+// The existing Hint control, drawn as a pill with the bulb. Same label, same handler, same
+// disabled rule; the caller decides whether a hint is allowed at all.
+export function HintPill({ label, disabled, onPress }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.hint, disabled && s.hintDisabled]}
+    >
+      <Image source={BULB} style={s.bulb} resizeMode="contain" />
+      <Text style={s.hintLabel}>{label}</Text>
     </Pressable>
   );
 }
@@ -74,11 +113,17 @@ export default function ReadingComprehension({
   question,
   confirmDisabled,
   onConfirm,
+  buddy,
 }) {
   const words = chrome(lang);
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const gutter = width < 360 ? 12 : 16;
+  const [frameWidth, setFrameWidth] = useState(Math.min(width, 720));
+  // Shorter phones get a smaller sign so more of the passage shows.
+  const signWidth = Math.min(frameWidth - gutter * 2, height < 700 ? 300 : 420);
+  // Small phones keep every pixel for the passage: no foliage and no companion in the footer.
+  const roomy = width >= 360 && height >= 700;
   const [tab, setTabState] = useState(() => memory?.get("tab") || "reading");
   const readingRef = useRef(null);
   const questionRef = useRef(null);
@@ -91,23 +136,22 @@ export default function ReadingComprehension({
   const reading = tab === "reading";
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
-      <View style={frame}>
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          imageStyle={s.boardImage}
-          style={s.board}
-        >
-          <Ionicons
-            name="book"
-            size={26}
-            color={C.cream}
-            accessible
-            accessibilityLabel={words.readingTab}
-          />
-          <Text accessibilityRole="header" style={s.boardText}>
-            {words.board}
-          </Text>
-        </ImageBackground>
+      <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
+        <View style={[s.sign, { width: signWidth, height: signWidth * SIGN_RATIO }]}>
+          <Image source={SIGN} style={s.signImage} resizeMode="contain" />
+          {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
+          <View style={s.signTextBox}>
+            <Text
+              accessibilityRole="header"
+              numberOfLines={2}
+              adjustsFontSizeToFit
+              minimumFontScale={0.5}
+              style={[s.signText, { fontSize: signFont(words.board, signWidth) }]}
+            >
+              {words.board}
+            </Text>
+          </View>
+        </View>
         <Text style={s.instruction}>{words.instruction}</Text>
         {showsDraft && (
           <Text style={s.notice}>
@@ -185,28 +229,57 @@ export default function ReadingComprehension({
         </View>
       </ScrollView>
       <View style={[frame, s.footer, { paddingBottom: Math.max(12, insets.bottom + 8) }]}>
-        {reading ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={words.goToQuestion}
-            onPress={() => setTab("question")}
-            style={s.cta}
-          >
-            <Text style={s.ctaText}>{words.goToQuestion}</Text>
-            <Ionicons name="arrow-forward" size={24} color={C.ink} />
-          </Pressable>
-        ) : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={words.confirm}
-            accessibilityState={{ disabled: !!(confirmDisabled || busy) }}
-            disabled={confirmDisabled || busy}
-            onPress={onConfirm}
-            style={[s.cta, (confirmDisabled || busy) && s.ctaDisabled]}
-          >
-            <Text style={s.ctaText}>{words.confirm}</Text>
-          </Pressable>
+        {roomy && (
+          <View pointerEvents="none" style={s.decor}>
+            <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
+            <Image source={FOLIAGE_RIGHT} style={s.foliageRight} resizeMode="contain" />
+          </View>
         )}
+        <View style={s.footerRow}>
+          {roomy && !!buddy && (
+            <View
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <Mascot
+                source={mascotExpression(buddy, reading ? "full" : "neutral")}
+                style={s.mascot}
+              />
+            </View>
+          )}
+          <View style={s.ctaSlot}>
+            {reading ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={words.goToQuestion}
+                onPress={() => setTab("question")}
+                style={s.cta}
+              >
+                <Text style={s.ctaText}>{words.goToQuestion}</Text>
+                <Ionicons name="arrow-forward" size={24} color={C.ink} />
+              </Pressable>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={words.confirm}
+                accessibilityState={{ disabled: !!(confirmDisabled || busy) }}
+                disabled={confirmDisabled || busy}
+                onPress={onConfirm}
+                style={[s.cta, (confirmDisabled || busy) && s.ctaDisabled]}
+              >
+                <Text style={[s.ctaText, (confirmDisabled || busy) && s.ctaTextDisabled]}>
+                  {words.confirm}
+                </Text>
+                <Ionicons
+                  name="checkmark"
+                  size={24}
+                  color={confirmDisabled || busy ? "#8A7A63" : C.ink}
+                />
+              </Pressable>
+            )}
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -215,29 +288,24 @@ export default function ReadingComprehension({
 const s = StyleSheet.create({
   root: { flex: 1, minHeight: 420 },
   frame: { width: "100%", maxWidth: 720, alignSelf: "center" },
-  board: {
-    flexDirection: "row",
+  sign: { alignSelf: "center" },
+  signImage: { width: "100%", height: "100%" },
+  signTextBox: {
+    position: "absolute",
+    left: "32%",
+    right: "15%",
+    top: "36%",
+    bottom: "27%",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderWidth: 2,
-    borderColor: "#DDA66A",
-    borderRadius: 16,
-    alignSelf: "center",
-    minWidth: "70%",
   },
-  boardImage: { borderRadius: 14 },
-  boardText: {
+  signText: {
     color: C.cream,
     fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 25,
     textTransform: "uppercase",
     textShadowColor: "#583319",
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 3,
-    flexShrink: 1,
     textAlign: "center",
   },
   instruction: {
@@ -345,7 +413,29 @@ const s = StyleSheet.create({
     fontSize: 14,
     textAlign: "center",
   },
+  hint: {
+    minHeight: 48,
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 20,
+    borderRadius: 24,
+    backgroundColor: "#DDF0E8",
+    borderWidth: 1,
+    borderColor: "#B9DCCD",
+  },
+  hintDisabled: { opacity: 0.5 },
+  bulb: { width: 26, height: 26 },
+  hintLabel: { color: C.teal, fontFamily: "NunitoSans_800ExtraBold", fontSize: 17 },
   footer: { paddingTop: 10, backgroundColor: C.cream },
+  // Foliage sits behind the footer controls and never takes touches.
+  decor: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, overflow: "hidden" },
+  foliageLeft: { position: "absolute", left: 0, bottom: 0, width: 116, height: 85 },
+  foliageRight: { position: "absolute", right: 0, bottom: 0, width: 104, height: 73 },
+  footerRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  mascot: { width: 80, height: 84 },
+  ctaSlot: { flex: 1 },
   cta: {
     minHeight: 56,
     borderRadius: 18,
@@ -356,6 +446,8 @@ const s = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 16,
   },
-  ctaDisabled: { opacity: 0.5 },
+  // Solid (not see-through), so the foliage behind never shows through a disabled button.
+  ctaDisabled: { backgroundColor: "#FBE3BC" },
+  ctaTextDisabled: { color: "#8A7A63" },
   ctaText: { color: C.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 20 },
 });

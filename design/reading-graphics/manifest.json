@@ -1,0 +1,83 @@
+[
+  {
+    "file": "reading-sign.webp",
+    "source": "reading-sign",
+    "width": 1280,
+    "height": 427,
+    "bytes": 107274,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "foliage-left.webp",
+    "source": "foliage-sheet",
+    "width": 640,
+    "height": 468,
+    "bytes": 54476,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "foliage-right.webp",
+    "source": "foliage-sheet",
+    "width": 640,
+    "height": 449,
+    "bytes": 53200,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "hint-bulb.webp",
+    "source": "hint-bulb",
+    "width": 256,
+    "height": 234,
+    "bytes": 21632,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "category-news.webp",
+    "source": "category-sheet",
+    "width": 384,
+    "height": 344,
+    "bytes": 32376,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "category-poetry.webp",
+    "source": "category-sheet",
+    "width": 384,
+    "height": 313,
+    "bytes": 33490,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "category-weather.webp",
+    "source": "category-sheet",
+    "width": 368,
+    "height": 384,
+    "bytes": 28990,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "category-story.webp",
+    "source": "category-sheet",
+    "width": 384,
+    "height": 373,
+    "bytes": 39524,
+    "alpha": true,
+    "alpha_min": 0
+  },
+  {
+    "file": "heritage-general.webp",
+    "source": "heritage-general",
+    "width": 1279,
+    "height": 720,
+    "bytes": 278832,
+    "alpha": false,
+    "alpha_min": null
+  }
+]
