@@ -66,6 +66,65 @@ class BatchTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already registered"):
             plan(self.root, self.zip)
 
+    def test_registry_grows_from_ten_to_twenty_without_changing_existing_art(self):
+        # Two synthetic approved batches exercise the next real import's registry size.
+        entries, images, passages, questions = [], {}, {}, []
+        for i in range(20):
+            key = f"story-{i:02d}"
+            story = {"title": f"Storie {i}", "text": f"Een sin oor {i}."}
+            question = {"id": f"Q{i}", "passage": key, "format": "choose_one",
+                        "af": {"prompt": f"Vraag {i}?"}, "answer": "a"}
+            passages[key] = {"af": story}
+            questions.append(question)
+            out = io.BytesIO()
+            Image.new("RGB", (1440, 720), (i * 12, 91, 86)).save(
+                out, "WEBP", lossless=True)
+            raw = out.getvalue()
+            input_file = f"{key}.webp"
+            images[input_file] = raw
+            entries.append({**self.entry, "key": key, "filename": f"{key}-v01.webp",
+                            "inputFile": input_file, "approvedInputSha256": sha(raw),
+                            "exactContentSha256": sha(compact([story["title"], story["text"]])),
+                            "questionSetSha256": sha(compact([question]))})
+        (self.root / self.source).write_bytes(pretty(
+            {"passages": passages, "questions": questions}))
+
+        def make_batch(start, end):
+            with zipfile.ZipFile(self.zip, "w") as z:
+                z.writestr("batch.json", pretty({"schemaVersion": 1,
+                                                "batchId": f"TEST-{start}",
+                                                "entries": entries[start:end]}))
+                for entry in entries[start:end]:
+                    name = entry["inputFile"]
+                    z.writestr(name, images[name])
+
+        make_batch(0, 10)
+        changes, report = plan(self.root, self.zip)
+        self.assertEqual(report["totalStories"], 10)
+        for path, value in changes.items():
+            path.write_bytes(value)
+        original_registry = json.loads(self.registry.read_bytes())
+        folder = self.mobile / "assets/story-illustrations"
+        original_art = {p: p.read_bytes() for p in folder.iterdir()}
+
+        make_batch(10, 20)
+        changes, report = plan(self.root, self.zip)
+        self.assertEqual(report["existingStories"], 10)
+        self.assertEqual(report["newStories"], 10)
+        self.assertEqual(report["totalStories"], 20)
+        self.assertEqual(report["totalQuestions"], 20)
+        updated = json.loads(changes[self.registry])
+        self.assertEqual(updated[:10], original_registry)
+        self.assertEqual(len({e["filename"] for e in updated}), 20)
+        self.assertTrue(all(p not in changes for p in original_art))
+        self.assertEqual(json.loads(self.registry.read_bytes()), original_registry)
+        for path, value in changes.items():
+            path.write_bytes(value)
+        self.assertEqual(len(list(folder.iterdir())), 20)
+        self.assertTrue(all(p.read_bytes() == raw for p, raw in original_art.items()))
+        for entry in updated:
+            self.assertIn(entry["filename"], self.component.read_text())
+
     def test_packager_round_trip(self):
         approved = self.root / "approved.json"
         entry = dict(self.entry)
