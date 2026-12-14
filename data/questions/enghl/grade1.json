@@ -80,7 +80,7 @@
     "sock": {
       "en": {
         "title": "Where is the sock?",
-        "text": "Kabelo has one blue sock. Where is the other one? He looks under the bed. The cat is sleeping on the sock!"
+        "text": "Arjun has one blue sock. Where is the other one? He looks under the bed. The cat is sleeping on the sock!"
       }
     },
     "beach": {
@@ -92,7 +92,7 @@
     "kite": {
       "en": {
         "title": "The kite",
-        "text": "Neo makes a kite. He runs on the hill. The wind lifts the kite up high. Then the string breaks! The kite flies away."
+        "text": "Liam makes a kite. He runs on the hill. The wind lifts the kite up high. Then the string breaks! The kite flies away."
       }
     },
     "book-sale": {
@@ -116,7 +116,7 @@
     "flat-tyre": {
       "en": {
         "title": "The flat tyre",
-        "text": "Dad and Zinhle drive to the shop. Bang! The car has a flat tyre. Zinhle helps Dad change it. Then they drive on."
+        "text": "Dad and Emily drive to the shop. Bang! The car has a flat tyre. Emily helps Dad change it. Then they drive on."
       }
     },
     "paint": {
@@ -5594,11 +5594,11 @@
         "prompt": "Who is looking for a sock?",
         "options": {
           "a": "the cat",
-          "b": "Kabelo",
+          "b": "Arjun",
           "c": "Gogo"
         },
         "hint": "Who is the story about?",
-        "why": "Kabelo is looking for his other sock."
+        "why": "Arjun is looking for his other sock."
       },
       "answer": "b",
       "mixUps": {
@@ -5619,7 +5619,7 @@
           "c": "a lost sock"
         },
         "hint": "Think about the whole story, not one part.",
-        "why": "Kabelo is looking for a lost sock."
+        "why": "Arjun is looking for a lost sock."
       },
       "answer": "c",
       "mixUps": {
@@ -5666,7 +5666,7 @@
       "format": "choose_one",
       "passage": "sock",
       "en": {
-        "prompt": "Where does Kabelo look?",
+        "prompt": "Where does Arjun look?",
         "options": {
           "a": "in the bath",
           "b": "under the bed",
@@ -5884,7 +5884,7 @@
       "format": "choose_one",
       "passage": "kite",
       "en": {
-        "prompt": "Where does Neo run?",
+        "prompt": "Where does Liam run?",
         "options": {
           "a": "on the hill",
           "b": "in the kitchen",
@@ -5907,7 +5907,7 @@
       "en": {
         "prompt": "Why does the kite fly away?",
         "options": {
-          "a": "Neo lets it go.",
+          "a": "Liam lets it go.",
           "b": "The string breaks.",
           "c": "It starts to rain hard."
         },
@@ -5929,11 +5929,11 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "The string breaks.",
-          "b": "Neo makes a kite.",
+          "b": "Liam makes a kite.",
           "c": "The wind lifts the kite."
         },
         "hint": "What happened first? Read the story again.",
-        "why": "Neo made a kite, the wind lifted it, then the string broke."
+        "why": "Liam made a kite, the wind lifted it, then the string broke."
       },
       "answer": ["b", "c", "a"]
     },
@@ -5961,7 +5961,7 @@
         "prompt": "What lifts the kite up?",
         "options": {
           "a": "the wind",
-          "b": "Neo's dad",
+          "b": "Liam's dad",
           "c": "a bird"
         },
         "hint": "Read the third sentence.",
@@ -8111,7 +8111,7 @@
         "prompt": "What is the problem?",
         "options": {
           "a": "The car has a flat tyre.",
-          "b": "Zinhle is hungry.",
+          "b": "Emily is hungry.",
           "c": "They cannot find the shop at all."
         },
         "hint": "What goes bang in the story?",
@@ -8154,10 +8154,10 @@
         "options": {
           "a": "Mom",
           "b": "a man at the shop",
-          "c": "Zinhle"
+          "c": "Emily"
         },
         "hint": "Read the fourth sentence.",
-        "why": "Zinhle helps Dad change it."
+        "why": "Emily helps Dad change it."
       },
       "answer": "c",
       "mixUps": {
@@ -8193,7 +8193,7 @@
           "c": "to the beach"
         },
         "hint": "Read the first sentence.",
-        "why": "Dad and Zinhle drive to the shop."
+        "why": "Dad and Emily drive to the shop."
       },
       "answer": "a",
       "mixUps": {
