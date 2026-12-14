@@ -134,9 +134,11 @@ export function DramaPassage({ layout }) {
 const s = StyleSheet.create({
   header: { backgroundColor: C.cream, alignItems: "center", justifyContent: "flex-start" },
   decor: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, overflow: "hidden" },
-  top: { position: "absolute", top: 0, width: "100%" },
-  left: { position: "absolute", top: 0, left: 0 },
-  right: { position: "absolute", top: 0, right: 0 },
+  // Lift all three curtain pieces together so their visible edges meet the teal header.
+  // The clipped decoration layer keeps them out of the progress controls.
+  top: { position: "absolute", top: -6, width: "100%" },
+  left: { position: "absolute", top: -6, left: 0 },
+  right: { position: "absolute", top: -6, right: 0 },
   sign: { marginTop: 4 },
   fill: { width: "100%", height: "100%" },
   signLabel: {
