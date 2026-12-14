@@ -796,9 +796,9 @@
       "priority": 6,
       "id": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
       "title": "Die koek vir Oupa",
-      "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
-      "exactContentSha256": "9336a082125bcd5493c0de58de4e6b144f64bb4dea4e9b0dff28ed0d28385673",
-      "sourceText": "Dit is Oupa Yusuf se verjaarsdag. Ayesha en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Ayesha ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Ayesha dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
+      "textSha256": "292e463302b881cea790efc27b414af5fa522dac67ffd89e7692f34de1691f8e",
+      "exactContentSha256": "2cc61a6540d9c94d9cda39c7d085907ad82164ee0318cb4058d8be480e4aee86",
+      "sourceText": "Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
       "linkedQuestionCount": 8,
       "questions": [
         {
@@ -813,11 +813,11 @@
             "options": {
               "a": "Ma sit die koek in die oond.",
               "b": "Die telefoon lui.",
-              "c": "Ayesha ruik iets.",
-              "d": "Ayesha smeer versiersel oor die koek."
+              "c": "Anja ruik iets.",
+              "d": "Anja smeer versiersel oor die koek."
             },
             "hint": "Wat gebeur eerste?",
-            "why": "Die koek gaan in die oond, die telefoon lui, Ayesha ruik die brand, en dan smeer sy versiersel."
+            "why": "Die koek gaan in die oond, die telefoon lui, Anja ruik die brand, en dan smeer sy versiersel."
           },
           "answer": [
             "a",
@@ -897,12 +897,12 @@
           "payload": {
             "prompt": "Vir wie bak hulle die koek?",
             "options": {
-              "a": "Oupa Yusuf",
+              "a": "Oupa Koos",
               "b": "Ma",
-              "c": "Ayesha"
+              "c": "Anja"
             },
             "hint": "Lees die eerste sin.",
-            "why": "Dit is Oupa Yusuf se verjaarsdag."
+            "why": "Dit is Oupa Koos se verjaarsdag."
           },
           "answer": "a",
           "marks": null
@@ -915,7 +915,7 @@
           "term": 2,
           "language": "af",
           "payload": {
-            "prompt": "Hoekom smeer Ayesha versiersel?",
+            "prompt": "Hoekom smeer Anja versiersel?",
             "options": {
               "a": "Om die swart bokant toe te maak",
               "b": "Omdat Oupa nie koek eet nie",
@@ -957,7 +957,7 @@
               "c": "Op die eerste skooldag"
             },
             "hint": "Lees die eerste sin.",
-            "why": "Die storie speel af op Oupa Yusuf se verjaarsdag."
+            "why": "Die storie speel af op Oupa Koos se verjaarsdag."
           },
           "answer": "a",
           "marks": null
@@ -968,7 +968,7 @@
       "brief": {
         "decision": "defer-pre-answer",
         "concept": "No pre-answer baking scene; protect setting, cause and resolution.",
-        "characters": "Ayesha, mother and Oupa Yusuf only in a separately approved later scene.",
+        "characters": "Anja, mother and Oupa Koos only in a separately approved later scene.",
         "environment": "Kitchen is explicitly assessed; no pre-answer kitchen depiction.",
         "composition": "No pre-answer banner. Potential later image: Oupa enjoying the finished chocolate cake, no invented details; approved display timing required.",
         "camera": "Later-only medium scene, cake and family in balanced composition.",
