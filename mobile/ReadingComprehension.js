@@ -25,6 +25,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
 import { DramaHeader, DramaPassage } from "./DramaReading";
+import { StoryPassage } from "./StoryReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 
@@ -154,6 +155,8 @@ export default function ReadingComprehension({
   const frame = [s.frame, { paddingHorizontal: gutter }];
   const reading = tab === "reading";
   const drama = layout.drama === true;
+  const story = layout.story === true;
+  const board = story ? words.storyBoard : words.board;
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
@@ -174,9 +177,9 @@ export default function ReadingComprehension({
                   numberOfLines={2}
                   adjustsFontSizeToFit
                   minimumFontScale={0.5}
-                  style={[s.signText, { fontSize: signFont(words.board, signWidth) }]}
+                  style={[s.signText, { fontSize: signFont(board, signWidth) }]}
                 >
-                  {words.board}
+                  {board}
                 </Text>
               </View>
             </View>
@@ -218,9 +221,11 @@ export default function ReadingComprehension({
           if (y) readingRef.current?.scrollTo({ y, animated: false });
         }}
       >
-        <View style={s.card}>
+        <View style={[s.card, story && s.storyCard]}>
           {drama ? (
             <DramaPassage layout={layout} />
+          ) : story ? (
+            <StoryPassage layout={layout} compact={compact} fontScale={fontScale} />
           ) : (
             <>
               {!!layout.title && (
@@ -408,6 +413,12 @@ const s = StyleSheet.create({
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 3 },
     elevation: 2,
+  },
+  storyCard: {
+    backgroundColor: "#FFFCF3",
+    borderColor: "#E3D4B5",
+    borderBottomWidth: 5,
+    borderBottomColor: "#EAD7AE",
   },
   title: { color: C.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 26, lineHeight: 32 },
   byline: { color: C.muted, fontFamily: "NunitoSans_400Regular", fontSize: 15, marginTop: -6 },

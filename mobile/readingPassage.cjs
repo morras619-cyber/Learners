@@ -12,6 +12,7 @@
 // paragraphs, shown exactly as stored. This module knows nothing about answers or marking.
 
 const { dramaForQuestion } = require("./dramaPresentation.cjs");
+const { storyForQuestion } = require("./storyPresentation.cjs");
 
 const SEPARATOR = "\n\n";
 const BYLINE = /^(Deur|By) [^\n]{1,60}(?<![.!?])$/;
@@ -74,17 +75,21 @@ function joinPassage(layout) {
 }
 
 // The two-view layout for this question, or null for the unchanged screen.
-function readingLayout(question, { allowDrama = false } = {}) {
+function readingLayout(question, { allowDrama = false, allowStory = false } = {}) {
   const tap = question?.type === "tap" ? question.tap : null;
   if (!tap?.passage || !READING_FORMATS.has(tap.format)) return null;
   const layout = parsePassage(tap.passage);
   if (layout && dramaForQuestion(question, allowDrama)) layout.drama = true;
+  if (layout && !layout.drama && !layout.script && storyForQuestion(question, allowStory)) {
+    layout.story = true;
+  }
   return layout;
 }
 
 // Interface words only (never content). lang: 0 English, 1 Afrikaans.
 const CHROME = {
   board: ["Read and look", "Lees en kyk"],
+  storyBoard: ["Story time", "Storietyd"],
   instruction: [
     "Read the passage and answer the question.",
     "Lees die leesstuk en beantwoord die vraag.",

@@ -1,0 +1,298 @@
+[
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "The party",
+    "text": "Ayesha is six today. Her friends come to her party. They eat cake and play games. Ayesha says thank you.",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-03-Q1",
+        "prompt": "Who is six today?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q2",
+        "prompt": "What do they eat?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q3",
+        "prompt": "What is the story about?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q1",
+        "prompt": "Put the story in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q2",
+        "prompt": "Why do her friends come?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q3",
+        "prompt": "How old is Ayesha?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "bike",
+    "language": "en",
+    "title": "The bike",
+    "text": "Thabo rides his bike fast down the hill. He falls off. Mom puts a plaster on his knee. Now Thabo rides slowly.",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-02-Q1",
+        "prompt": "Who rides a bike?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kobus",
+    "language": "af",
+    "title": "Kobus se hond",
+    "text": "Kobus het 'n nuwe hond. Die hond is honger en dors. Kobus gee hom voedsel en water. Nou kwispel die hond.",
+    "questions": [
+      {
+        "id": "AFRHL-G1-T3-04-05-Q1",
+        "prompt": "Hoe voel die hond eerste?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-05-Q2",
+        "prompt": "Wat wys die hond is bly?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-05-Q3",
+        "prompt": "Kobus sorg goed vir sy hond.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-06-Q1",
+        "prompt": "Wat het 'n troeteldier nodig?",
+        "format": "choose_all"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-06-Q2",
+        "prompt": "Wat gee Kobus vir die hond?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade3.json",
+    "key": "surprise",
+    "language": "en",
+    "title": "The surprise",
+    "text": "It was Nandi's birthday, but nobody said anything. Mom went to work. Dad went to the shop. Even Gran was quiet. Nandi felt sad all day.\n\nAfter school, she walked into the kitchen. \"Surprise!\" shouted everyone. There was a big chocolate cake and all her friends!\n\nGran gave her a hug. \"We wanted to surprise you,\" she said. Nandi laughed and cried at the same time.",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-06-Q3",
+        "prompt": "Why was Gran so quiet?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q4",
+        "prompt": "Nandi is the main character.",
+        "format": "true_false"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q6",
+        "prompt": "What is the main idea?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q1",
+        "prompt": "Who is the main character?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q2",
+        "prompt": "Why did nobody say anything?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q3",
+        "prompt": "Should they have told her?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "koek",
+    "language": "af",
+    "title": "Die koek vir Oupa",
+    "text": "Dit is Oupa Yusuf se verjaarsdag. Ayesha en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Ayesha ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Ayesha dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
+    "questions": [
+      {
+        "id": "AFRHL-G3-T2-03-03-Q1",
+        "prompt": "Sit die gebeure in volgorde.",
+        "format": "order"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q3",
+        "prompt": "Hoekom het die koek gebrand?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q4",
+        "prompt": "Hoe lyk die koek toe?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q5",
+        "prompt": "Vir wie bak hulle die koek?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q6",
+        "prompt": "Hoekom smeer Ayesha versiersel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q7",
+        "prompt": "Oupa hou van die koek.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q8",
+        "prompt": "Wanneer speel die storie af?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Phone",
+    "text": "Lwazi found a phone on the bench at the bus stop. It was a new, expensive phone.\n\n\"Finders keepers,\" said his friend Junior. \"Nobody will know.\"\n\nLwazi looked at the phone. The screen lit up: \"Mom calling.\"\n\nHe thought about his own mother, and how worried she would be if he lost something important.\n\nLwazi answered. \"Hello? I found this phone at the bus stop on Main Road.\"\n\nAn hour later, a girl and her mother came running to the bus stop. The girl hugged her phone. Her mother tried to give Lwazi R100, but he shook his head.\n\n\"I'm just glad you have it back,\" he said.",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q1",
+        "prompt": "What is Lwazi's problem in the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q2",
+        "prompt": "Which word best describes Lwazi?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q3",
+        "prompt": "Why did Lwazi think about his own mother?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-storie",
+    "language": "af",
+    "title": "Die nuwe tekkies",
+    "text": "Ayanda wou al maande lank nuwe tekkies hê: wit tekkies met 'n blou streep, net soos dié van die ander kinders in haar klas. Haar ou tekkies was geskeur, en die sool het geklap as sy loop.\n\n\"Ons het nie nou geld daarvoor nie, my kind,\" het haar ma gesê. \"Miskien in Desember.\"\n\nAyanda het besluit om self te spaar. Elke Saterdag het sy vir tannie Grace langsaan die wasgoed opgehang. Sy het R20 per keer gekry en die geld in 'n ou blikkie onder haar bed gebêre.\n\nNá drie maande het sy R240 gehad. Sy en haar ma het winkel toe gegaan. Die tekkies se prys was R220.\n\nBy die kasregister het Ayanda na haar ma gekyk. \"Ma, dit is my geld. Ek wil self betaal.\"\n\nDie kassier het geglimlag. \"Jy het hard gewerk vir hierdie tekkies, nè?\"\n\nAyanda het die nuwe tekkies dadelik aangetrek. Hulle was mooi, maar wat haar die trotsste gemaak het, was dat sy dit self verdien het.",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q1",
+        "prompt": "Hoe het Ayanda die geld vir die tekkies gekry?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q2",
+        "prompt": "Hoekom wou Ayanda die tekkies self betaal?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q3",
+        "prompt": "Wat is die boodskap van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q4",
+        "prompt": "Som die storie op: rangskik die gebeure.",
+        "format": "order"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q5",
+        "prompt": "Wat beteken 'gebêre' in die sin: 'die geld in 'n ou blikkie onder haar bed gebêre'?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q6",
+        "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies betaal het?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q8",
+        "prompt": "Ayanda se ma het gesê hulle sal die tekkies dadelik gaan koop.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Old Bicycle",
+    "text": "Musa's father could not afford a new bicycle. Instead, he brought home an old, rusty one from the scrapyard.\n\nMusa was disappointed. His friends had shiny new bikes. \"I can't ride that,\" he said.\n\nHis father smiled. \"Let's fix it together.\"\n\nEvery Saturday for a month, they worked on the bicycle. They cleaned the rust, fixed the chain and painted it bright yellow.\n\nWhen it was finished, Musa rode it to school. His friends crowded around. \"Where did you buy it?\" they asked.\n\n\"We didn't buy it,\" Musa said proudly. \"My father and I built it.\"",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q1",
+        "prompt": "How did Musa feel when he first saw the old bicycle?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q2",
+        "prompt": "How does Musa change during the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q3",
+        "prompt": "What is the theme of 'The Old Bicycle'?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story-solo",
+    "language": "en",
+    "title": "The Solo",
+    "text": "Naledi had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Naledi practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Naledi walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q4",
+        "prompt": "What kind of conflict does Naledi face?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q5",
+        "prompt": "'Her knees were like jelly.' What does this simile tell us?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q6",
+        "prompt": "What is Pieter's role in the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q7",
+        "prompt": "Put these events of the plot in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q8",
+        "prompt": "True or false: 'The Solo' is told by a first-person narrator.",
+        "format": "true_false"
+      }
+    ]
+  }
+]

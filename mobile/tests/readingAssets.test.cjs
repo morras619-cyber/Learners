@@ -48,7 +48,7 @@ function sources(dir) {
   });
 }
 
-test("the heritage picture and genre icons are not used by the app", () => {
+test("unapproved genre icons and the heritage picture remain unused", () => {
   const code = sources(mobile)
     .map((file) => fs.readFileSync(file, "utf8"))
     .join("\n");
@@ -59,7 +59,10 @@ test("the heritage picture and genre icons are not used by the app", () => {
     "category-news",
     "category-poetry",
     "category-weather",
-    "category-story",
   ])
     assert.ok(!code.includes(name), name + " must stay unused until approved for a context");
+  const storyFiles = sources(mobile).filter((file) =>
+    fs.readFileSync(file, "utf8").includes("category-story"),
+  );
+  assert.deepEqual(storyFiles, [path.join(mobile, "StoryReading.js")]);
 });

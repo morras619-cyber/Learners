@@ -429,7 +429,10 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
   const reading = question
-    ? readingLayout(question, { allowDrama: view.noHints === false && !view.help })
+    ? readingLayout(question, {
+        allowDrama: view.noHints === false && !view.help,
+        allowStory: view.noHints === false && !view.help,
+      })
     : null;
   const readingKey = view ? view.index + (view.help?.step === "twin" ? ":twin" : "") : "";
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
