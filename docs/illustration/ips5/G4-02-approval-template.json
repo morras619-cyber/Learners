@@ -52,7 +52,11 @@
       "inputFile": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.png",
       "exactContentSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
       "questionSetSha256": "b588a944f3dab81abd6ef536cc2a62e17a2dbe1fa250d428d739cecc78cf4d67",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "6862282da3d907cf894af5a97e750a97817bd4b239ff0bea4f5f9f264c8d6a2d",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Haas sitting on a rock looking toward the luminous full moon in a moonlit African woodland, with zebra and antelope in the background; no punishment shown. Founder approved the standalone image; uploaded PNG bytes verified."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
