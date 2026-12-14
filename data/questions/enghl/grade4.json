@@ -241,13 +241,13 @@
     "t4-story": {
       "en": {
         "title": "The New Girl",
-        "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class."
+        "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nEmily saw her. Emily's friends were playing skipping, and they were laughing loudly. Emily wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nEmily walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class."
       }
     },
     "t4-play": {
       "en": {
         "title": "The Lost Shoe (a short play)",
-        "text": "CHARACTERS: Lwazi, his mother\n\n(It is morning. LWAZI hops around the kitchen with only one shoe on.)\n\nLWAZI: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nLWAZI: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!"
+        "text": "CHARACTERS: Arjun, his mother\n\n(It is morning. ARJUN hops around the kitchen with only one shoe on.)\n\nARJUN: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nARJUN: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!"
       }
     },
     "t4-news": {
@@ -301,7 +301,7 @@
     "t2-change": {
       "en": {
         "title": "The Extra Change (a dialogue)",
-        "text": "Musa: Mrs Dube, I think you gave me too much change.\n\nMrs Dube: Let me see. You bought bread and milk for R32, and you gave me R50.\n\nMusa: Yes, but you gave me R28 back.\n\nMrs Dube: Oh my! It should be R18. Thank you for telling me, Musa.\n\nMusa: My granny says money that is not yours is never yours to keep.\n\nMrs Dube: She sounds like a wise woman. Here, take this apple for the road.\n\nMusa: Thank you! I will share it with my sister."
+        "text": "Daniel: Mrs Dube, I think you gave me too much change.\n\nMrs Dube: Let me see. You bought bread and milk for R32, and you gave me R50.\n\nDaniel: Yes, but you gave me R28 back.\n\nMrs Dube: Oh my! It should be R18. Thank you for telling me, Daniel.\n\nDaniel: My granny says money that is not yours is never yours to keep.\n\nMrs Dube: She sounds like a wise woman. Here, take this apple for the road.\n\nDaniel: Thank you! I will share it with my sister."
       }
     },
     "t2-road": {
@@ -337,13 +337,13 @@
     "t4-dark": {
       "en": {
         "title": "The Night the Lights Went Out",
-        "text": "At seven o'clock the lights went off. The whole street was dark. Lindiwe's little cousin, Bongi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nLindiwe found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nBongi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Bongi groaned. \"Can we switch them off again?\" he asked."
+        "text": "At seven o'clock the lights went off. The whole street was dark. Priya's little cousin, Ravi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nPriya found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nRavi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Ravi groaned. \"Can we switch them off again?\" he asked."
       }
     },
     "t4-shop": {
       "en": {
         "title": "Lunch for Two (a short play)",
-        "text": "CHARACTERS: Thabo, Palesa, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and PALESA count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nPALESA: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nPALESA: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
+        "text": "CHARACTERS: Thabo, Kayla, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and KAYLA count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nKAYLA: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nKAYLA: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
       }
     },
     "t4-bottles": {
@@ -2358,15 +2358,15 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Why did Musa speak to Mrs Dube?",
+        "prompt": "Why did Daniel speak to Mrs Dube?",
         "options": {
           "a": "He wanted a free apple.",
           "b": "He did not have enough money.",
           "c": "She had given him too much change.",
           "d": "The bread was not fresh."
         },
-        "hint": "Read Musa's first line.",
-        "why": "Musa says, 'I think you gave me too much change.' The apple came later, as a thank-you."
+        "hint": "Read Daniel's first line.",
+        "why": "Daniel says, 'I think you gave me too much change.' The apple came later, as a thank-you."
       },
       "answer": "c",
       "mixUps": {
@@ -2381,15 +2381,15 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Which value does Musa show in this dialogue?",
+        "prompt": "Which value does Daniel show in this dialogue?",
         "options": {
           "a": "patience",
           "b": "tidiness",
           "c": "speed",
           "d": "honesty"
         },
-        "hint": "What did Musa do when he could have kept the money?",
-        "why": "Musa gave back money that was not his. That shows honesty."
+        "hint": "What did Daniel do when he could have kept the money?",
+        "why": "Daniel gave back money that was not his. That shows honesty."
       },
       "answer": "d",
       "mixUps": {
@@ -2406,13 +2406,13 @@
       "en": {
         "prompt": "Retell the dialogue. Put the events in order.",
         "options": {
-          "a": "Musa noticed he had R28 change.",
-          "b": "Mrs Dube gave Musa an apple.",
-          "c": "Musa paid R50 for bread and milk.",
-          "d": "Musa told Mrs Dube about the extra change."
+          "a": "Daniel noticed he had R28 change.",
+          "b": "Mrs Dube gave Daniel an apple.",
+          "c": "Daniel paid R50 for bread and milk.",
+          "d": "Daniel told Mrs Dube about the extra change."
         },
-        "hint": "Think about what must happen first before Musa can notice anything.",
-        "why": "Musa paid, then noticed the change was too much, then told Mrs Dube, and then she thanked him with an apple."
+        "hint": "Think about what must happen first before Daniel can notice anything.",
+        "why": "Daniel paid, then noticed the change was too much, then told Mrs Dube, and then she thanked him with an apple."
       },
       "answer": ["c", "a", "d", "b"]
     },
@@ -2422,7 +2422,7 @@
       "format": "choose_one",
       "passage": "t2-change",
       "en": {
-        "prompt": "Why did Mrs Dube give Musa an apple?",
+        "prompt": "Why did Mrs Dube give Daniel an apple?",
         "options": {
           "a": "to thank him for being honest",
           "b": "because he paid for the apple",
@@ -2430,7 +2430,7 @@
           "d": "because his sister asked for one"
         },
         "hint": "Read what Mrs Dube says just before she gives the apple.",
-        "why": "Mrs Dube thanks Musa for telling her about the change and says his granny is wise. The apple is her thank-you. His sister is only mentioned at the end."
+        "why": "Mrs Dube thanks Daniel for telling her about the change and says his granny is wise. The apple is her thank-you. His sister is only mentioned at the end."
       },
       "answer": "a",
       "mixUps": {
@@ -4690,15 +4690,15 @@
       "format": "choose_one",
       "passage": "t4-story",
       "en": {
-        "prompt": "Why did Naledi go to talk to Amahle?",
+        "prompt": "Why did Emily go to talk to Amahle?",
         "options": {
           "a": "She remembered how lonely her own first day was",
           "b": "Her teacher told her to",
           "c": "She wanted Amahle's lunch",
           "d": "Amahle called her"
         },
-        "hint": "What did Naledi remember?",
-        "why": "Naledi remembered her own first day when nobody spoke to her, so she understood how Amahle felt."
+        "hint": "What did Emily remember?",
+        "why": "Emily remembered her own first day when nobody spoke to her, so she understood how Amahle felt."
       },
       "answer": "a",
       "mixUps": {
@@ -4740,8 +4740,8 @@
           "b": "Skipping is the best game",
           "c": "Never move to a new town"
         },
-        "hint": "What good thing did Naledi do?",
-        "why": "Naledi was kind to a lonely new learner, and it made a new friend: be kind to people who are new."
+        "hint": "What good thing did Emily do?",
+        "why": "Emily was kind to a lonely new learner, and it made a new friend: be kind to people who are new."
       },
       "answer": "a",
       "mixUps": {
@@ -4755,15 +4755,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "Why did Lindiwe make a shadow dog on the wall?",
+        "prompt": "Why did Priya make a shadow dog on the wall?",
         "options": {
-          "a": "to make Bongi less scared of the dark",
-          "b": "to scare Bongi as a joke",
+          "a": "to make Ravi less scared of the dark",
+          "b": "to scare Ravi as a joke",
           "c": "because the torch was broken",
           "d": "to show Gogo a new trick"
         },
-        "hint": "How did Bongi feel when the lights went off?",
-        "why": "Bongi grabbed Lindiwe's hand and whispered that he could not see. Lindiwe made the shadow dog to cheer him up, and he giggled."
+        "hint": "How did Ravi feel when the lights went off?",
+        "why": "Ravi grabbed Priya's hand and whispered that he could not see. Priya made the shadow dog to cheer him up, and he giggled."
       },
       "answer": "a",
       "mixUps": {
@@ -4778,15 +4778,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "How did Bongi feel at the end of the story?",
+        "prompt": "How did Ravi feel at the end of the story?",
         "options": {
           "a": "He was still scared of the dark.",
           "b": "He enjoyed the dark evening and wanted more.",
           "c": "He was glad that the lights were back on at last.",
-          "d": "He was cross with Lindiwe."
+          "d": "He was cross with Priya."
         },
-        "hint": "Read what Bongi asks in the last line.",
-        "why": "Bongi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start."
+        "hint": "Read what Ravi asks in the last line.",
+        "why": "Ravi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start."
       },
       "answer": "b",
       "mixUps": {
@@ -4805,12 +4805,12 @@
         "options": {
           "a": "The lights went off.",
           "b": "Their grandmother told a story about the stars.",
-          "c": "Lindiwe and Bongi made shadow animals.",
+          "c": "Priya and Ravi made shadow animals.",
           "d": "The lights came back on.",
-          "e": "Lindiwe found a torch."
+          "e": "Priya found a torch."
         },
         "hint": "Skim the story from the first paragraph to the last.",
-        "why": "The lights went off, Lindiwe found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on."
+        "why": "The lights went off, Priya found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on."
       },
       "answer": ["a", "e", "c", "b", "d"]
     },
@@ -4820,15 +4820,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "'Bongi groaned.' What does 'groaned' show here?",
+        "prompt": "'Ravi groaned.' What does 'groaned' show here?",
         "options": {
           "a": "He laughed loudly.",
           "b": "He fell fast asleep.",
           "c": "He made an unhappy sound.",
           "d": "He sang a song."
         },
-        "hint": "Read what Bongi says straight after. Is he pleased the lights are back?",
-        "why": "To groan is to make a low, unhappy sound. Bongi groaned because the fun in the dark had ended."
+        "hint": "Read what Ravi says straight after. Is he pleased the lights are back?",
+        "why": "To groan is to make a low, unhappy sound. Ravi groaned because the fun in the dark had ended."
       },
       "answer": "c",
       "mixUps": {
@@ -4844,8 +4844,8 @@
       "passage": "t4-story",
       "en": {
         "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week.",
-        "hint": "What happened after Naledi spoke to Amahle?",
-        "why": "False. On Monday Amahle sat alone, but Naledi asked her to skip, and by Friday she could skip faster than anyone."
+        "hint": "What happened after Emily spoke to Amahle?",
+        "why": "False. On Monday Amahle sat alone, but Emily asked her to skip, and by Friday she could skip faster than anyone."
       },
       "answer": "false",
       "mixUps": {
@@ -4860,13 +4860,13 @@
       "en": {
         "prompt": "Who are the characters in this play?",
         "options": {
-          "a": "Lwazi and his mother",
+          "a": "Arjun and his mother",
           "b": "a teacher and a learner",
           "c": "two dogs",
           "d": "a doctor and a nurse"
         },
         "hint": "Look at the list at the top.",
-        "why": "The play lists the characters at the top: Lwazi and his mother. Rex the dog appears too."
+        "why": "The play lists the characters at the top: Arjun and his mother. Rex the dog appears too."
       },
       "answer": "a"
     },
@@ -4961,15 +4961,15 @@
       "format": "choose_one",
       "passage": "t4-shop",
       "en": {
-        "prompt": "How does Palesa feel when Mr Nkosi talks about the vetkoek?",
+        "prompt": "How does Kayla feel when Mr Nkosi talks about the vetkoek?",
         "options": {
           "a": "worried",
           "b": "pleased and excited",
           "c": "angry",
           "d": "sleepy"
         },
-        "hint": "Look at the stage direction next to Palesa's name.",
-        "why": "Palesa claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
+        "hint": "Look at the stage direction next to Kayla's name.",
+        "why": "Kayla claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
       },
       "answer": "b",
       "mixUps": {
@@ -5007,15 +5007,15 @@
       "format": "choose_one",
       "passage": "t4-play",
       "en": {
-        "prompt": "In 'The Lost Shoe', how should the actor playing Lwazi say his first line?",
+        "prompt": "In 'The Lost Shoe', how should the actor playing Arjun say his first line?",
         "options": {
           "a": "calmly",
           "b": "laughing",
           "c": "whispering",
           "d": "shouting"
         },
-        "hint": "Find Lwazi's first line and read the stage direction just before his words.",
-        "why": "The stage direction before Lwazi's first line says (shouting). Mother speaks calmly, and she laughs only at the end."
+        "hint": "Find Arjun's first line and read the stage direction just before his words.",
+        "why": "The stage direction before Arjun's first line says (shouting). Mother speaks calmly, and she laughs only at the end."
       },
       "answer": "d",
       "mixUps": {
