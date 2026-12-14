@@ -1,0 +1,46 @@
+{
+  "version": "IPS3.9-v1",
+  "date": "2026-12-14",
+  "priority": 9,
+  "passageId": "[\"data/questions/engfal/grade7.json\",\"t3-story-solo\",\"en\"]",
+  "title": "The Solo",
+  "textSha256": "d6a878809c5e1cb6fb711d5b8a300a7dda076421d5e66632b74a6bcce0d6fcf1",
+  "exactContentSha256": "9cee1df66ace4d56865800b55a2ee2fb1f797e64cf4c21c7184b1459b9101d48",
+  "linkedQuestionCount": 5,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "Exact artwork; user said 'Approved. Please continue'",
+    "generationId": "55d869dd-6cd8-46ae-ada4-c6fe724df1af"
+  },
+  "master": {
+    "filename": "a_bright_detailed_3d_animated_classroom_scene_sa.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2443806,
+    "sha256": "e6d4ade19e30c08d907fa7d43a93b4c93c1071859627dc2857cdc7d3b36cb407",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-solo-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 137084,
+    "sha256": "e559ad88045013ed99f7753f1fa8e04c0c547b4fbfbd3fab2915185175f0d357",
+    "webpQuality": 82,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-source-fidelity-review-pending",
+    "findings": [
+      "Naledi sings and Pieter watches; concert ending not shown.",
+      "Mr Fortuin appears in the illustration despite the source describing an empty classroom during practice with Pieter; review this discrepancy before release.",
+      "Pieter's supportive role is assessed; supported-reading-only, with exposure safeguards pending.",
+      "Sheet music, uniform and classroom details are artistic additions."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval only; no runtime integration or sharing approval."
+}
