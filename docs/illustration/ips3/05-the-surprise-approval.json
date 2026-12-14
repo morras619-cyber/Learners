@@ -1,0 +1,47 @@
+{
+  "version": "IPS3.5-v1",
+  "date": "2026-12-14",
+  "priority": 5,
+  "passageId": "[\"data/questions/enghl/grade3.json\",\"surprise\",\"en\"]",
+  "title": "The surprise",
+  "textSha256": "0a38b91fadace157cb34a84f8e66c3edbb2bdba2bd5f17ebef0738784c9d8c68",
+  "exactContentSha256": "bbac1765174c1ea6ca81e9211482bfbc06b84ff224ea091aa058a61342686ce7",
+  "linkedQuestionCount": 6,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated artwork; user said 'Good. This is approved'",
+    "generationId": "de5a9084-b1f5-4eec-9a46-42864b61a1d0"
+  },
+  "master": {
+    "filename": "a_bright_heartwarming_highly_detailed_3d_animate.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2815553,
+    "sha256": "671ad426c7be62e096f7f9944ab386cb1df2c4eea67d1e8a77b363753e570af8",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-surprise-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 152914,
+    "sha256": "86a34a70c14a1be46e580595e28a7165aa59e9f9e21988cfd12998b054d3fae8",
+    "webpQuality": 77,
+    "opaque": true,
+    "visualCheck": "Full frame resized without cropping or stretching; single frame, RGB, visually inspected.",
+    "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-source-fidelity-review-pending",
+    "findings": [
+      "Birthday cake, decorations and surprise reveal are absent.",
+      "Both characters smile broadly in a kitchen-like setting, whereas Nandi is sad during the story's opening and Gran is quiet. Approved as a general character moment, not a literal depiction of the opening; review this discrepancy before release.",
+      "Clothing, appearance and background details are design choices, not source-stated facts.",
+      "Protagonist and surprise rationale are assessed; supported-reading-only; exposure and evidence safeguards pending."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval for exact version retained; no changes without separate review. No automatic runtime or sharing approval."
+}
