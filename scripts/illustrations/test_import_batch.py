@@ -8,6 +8,7 @@ from pathlib import Path
 
 from PIL import Image
 from import_batch import compact, plan, pretty, sha
+from prepare_batch import pack
 
 
 class BatchTest(unittest.TestCase):
@@ -64,6 +65,21 @@ class BatchTest(unittest.TestCase):
             path.write_bytes(value)
         with self.assertRaisesRegex(ValueError, "already registered"):
             plan(self.root, self.zip)
+
+    def test_packager_round_trip(self):
+        approved = self.root / "approved.json"
+        entry = dict(self.entry)
+        del entry["approvedInputSha256"]
+        approved.write_bytes(pretty({"schemaVersion": 1, "batchId": "TEST-01",
+                                     "entries": [entry]}))
+        (self.root / "approved.png").write_bytes(self.raw)
+        result = pack(self.root, approved, self.root, self.zip)
+        self.assertEqual(result["images"], 1)
+        changes, report = plan(self.root, self.zip)
+        self.assertEqual(report["newStories"], 1)
+        self.assertEqual(json.loads(changes[self.registry])[0]["approvedInputSha256"], sha(self.raw))
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            pack(self.root, approved, self.root, self.zip)
 
     def test_missing_approval_and_stale_hashes(self):
         for field, value in (("visualApproved", False), ("approvedInputSha256", "0"*64),
