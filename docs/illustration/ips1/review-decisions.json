@@ -1,0 +1,1402 @@
+[
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "bal",
+    "language": "af",
+    "title": "Die rooi bal",
+    "textSha256": "8cf28e10e5bdf6499d77ec11de48ed39632ead71347f769cc2c6d73a2371d54e",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "Pa"
+    ],
+    "setting": "Tree; location otherwise unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "max",
+    "language": "af",
+    "title": "Max",
+    "textSha256": "7cb0bf8a42b871ee2bd467da66c852ceb81499f44e79a26e4cf27765c1039d70",
+    "status": "borderline-description",
+    "characters": [
+      "Lerato",
+      "Max (cat)"
+    ],
+    "setting": null,
+    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kos",
+    "language": "af",
+    "title": "Naledi se brood",
+    "textSha256": "f3d2470d84169275297caf68cb27ed17eee2a1dd26d527c4ee3248acf445db4f",
+    "status": "confirmed-story",
+    "characters": [
+      "Naledi",
+      "dog",
+      "Musa"
+    ],
+    "setting": "Step",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "partytjie",
+    "language": "af",
+    "title": "Die partytjie",
+    "textSha256": "8ab86b8a2175c84b65e82e2c2e7c95c07e341768ceeda7fcad533fd5444e6794",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayesha",
+      "friends"
+    ],
+    "setting": "Birthday party",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kobus",
+    "language": "af",
+    "title": "Kobus se hond",
+    "textSha256": "543d32b50e48181bc36cbe3af3cd0ba07de18137a549f010c59e14d107f1ff5d",
+    "status": "confirmed-story",
+    "characters": [
+      "Kobus",
+      "dog"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "klasie",
+    "language": "af",
+    "title": "Klasie se maniere",
+    "textSha256": "5eef63683d12de94b9d26c5f5fa7469513d16cbbf7f327ee700aa9dc95510aeb",
+    "status": "confirmed-story",
+    "characters": [
+      "Klasie",
+      "Lien"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "plantjie",
+    "language": "af",
+    "title": "Mia se plantjie",
+    "textSha256": "307c158c245762662b2d15f5f5407c8442f5e784b19e1b17e1800837efaaebd6",
+    "status": "confirmed-story",
+    "characters": [
+      "Mia"
+    ],
+    "setting": "Plant in sunlight",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "plakkaat",
+    "language": "af",
+    "title": "Wat het plante nodig?",
+    "textSha256": "b7220b74cbc27d2cdfb91d422918e8e6029e1679073f414b6fda3cd5b0e988b0",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "muis",
+    "language": "af",
+    "title": "Die muis en die kaas",
+    "textSha256": "ce72eb08f167abc9ebac92dae823ce4f41495c67f30910dcc9958cc29cf77fba",
+    "status": "confirmed-story",
+    "characters": [
+      "Mouse",
+      "cat"
+    ],
+    "setting": "Table and chair",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "reen",
+    "language": "af",
+    "title": "Reën",
+    "textSha256": "26e59528bbd5e855cafe40998beb290251f6beb9d5272fa5d9906c501ebff8c5",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo"
+    ],
+    "setting": "Route to school; school",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "bus",
+    "language": "af",
+    "title": "Die bus",
+    "textSha256": "948f3618b170cf7eab146bed6b56791540ad20b0e27e2686d50f427db2c5f200",
+    "status": "confirmed-story",
+    "characters": [
+      "Children"
+    ],
+    "setting": "Bus waiting area",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "huis",
+    "language": "af",
+    "title": "Die nuwe huis",
+    "textSha256": "5e44ab17cae5e07a88c7e1709deaeaeeb75dc307c23467428efb9bf1da8d85f5",
+    "status": "confirmed-story",
+    "characters": [
+      "Pa",
+      "Ma",
+      "Sipho"
+    ],
+    "setting": "House construction",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "gouelokkies",
+    "language": "af",
+    "title": "Gouelokkies",
+    "textSha256": "77cc03ad6e2491f2234059708f4d36da6b77807f6a3e80b796f5f92b9cfda2b1",
+    "status": "confirmed-story",
+    "characters": [
+      "Gouelokkies",
+      "bears"
+    ],
+    "setting": "Bears' house",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "vis",
+    "language": "af",
+    "title": "Ben se vis",
+    "textSha256": "618cd3d7cac1f2a617d6b05effc10ee8ad90ec0629002789c9bed66a297d4411",
+    "status": "borderline-description",
+    "characters": [
+      "Ben",
+      "fish"
+    ],
+    "setting": "Fish bowl",
+    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "vlieer",
+    "language": "af",
+    "title": "Die vlieër",
+    "textSha256": "7f771a826349e05a6791f15c90e84f87cb25cfab4ef7c3358e5a45a19e55c54f",
+    "status": "confirmed-story",
+    "characters": [
+      "Lebo"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "ouma-koek",
+    "language": "af",
+    "title": "Die koek",
+    "textSha256": "a09bd927f4bb69f4d34650bff6b041d31ba42b427eac0e08d6756cc8f1f48d4d",
+    "status": "confirmed-story",
+    "characters": [
+      "Ouma",
+      "Thandi"
+    ],
+    "setting": "Oven; baking",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "pikkewyn",
+    "language": "af",
+    "title": "Kim en die pikkewyn",
+    "textSha256": "94503a20d1bdf330292e26e94d785b6c815fbe6eed31923a913e3d99d6bd42e4",
+    "status": "confirmed-story",
+    "characters": [
+      "Kim",
+      "Oupa",
+      "penguin"
+    ],
+    "setting": "Seaside",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "hoender",
+    "language": "af",
+    "title": "Tom se hoender",
+    "textSha256": "3ae9ccbb349074338195f444b8e33ba48473af6a5bb4b37a4d3f75b2eac9336c",
+    "status": "confirmed-story",
+    "characters": [
+      "Tom",
+      "hen"
+    ],
+    "setting": "Kitchen",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "pieter-pet",
+    "language": "af",
+    "title": "Waar is die pet?",
+    "textSha256": "774b461a1a3620a682cae5bbf480282e519ff703d34f7c8d6c2041d3bdd920e5",
+    "status": "confirmed-story",
+    "characters": [
+      "Pieter",
+      "Anna"
+    ],
+    "setting": "Bed and cupboard",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "sokker",
+    "language": "af",
+    "title": "Die wedstryd",
+    "textSha256": "1743e362f088b8aa909efebd986e91e843953dfd5175f00860e6c11c8486d9b2",
+    "status": "confirmed-story",
+    "characters": [
+      "Jabu",
+      "soccer team"
+    ],
+    "setting": "Soccer match",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "brood",
+    "language": "af",
+    "title": "Oupa en Lindiwe bak brood",
+    "textSha256": "1013fc8949cfd3c9d6ac1fbb8cdc2b20ed409f1313ec1c4a014d7cfbc880ecca",
+    "status": "confirmed-story",
+    "characters": [
+      "Oupa",
+      "Lindiwe"
+    ],
+    "setting": "Oven; bread preparation",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "swem",
+    "language": "af",
+    "title": "Nomsa gaan swem",
+    "textSha256": "634a4c2d1701143f3b651d6531726b99bffcfe0cb331bb675abf72b660ef6d97",
+    "status": "confirmed-story",
+    "characters": [
+      "Nomsa"
+    ],
+    "setting": "Water; swimming",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kat-boom",
+    "language": "af",
+    "title": "Die kat in die boom",
+    "textSha256": "cca006b1ff65dc1d19aba81aaefb73cb9ce9abd8aafe1bf103866cdee7bc0f08",
+    "status": "confirmed-story",
+    "characters": [
+      "Cat",
+      "Pa"
+    ],
+    "setting": "Tree",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "winkel",
+    "language": "af",
+    "title": "Na die winkel",
+    "textSha256": "c02a4c06e919689ed494ac1e8867eddfdb9cd5f98e0669c28beddcbe0bd20e0f",
+    "status": "confirmed-story",
+    "characters": [
+      "Ma",
+      "Lerato"
+    ],
+    "setting": "Shop; home",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "sam-trein",
+    "language": "af",
+    "title": "Sam wag",
+    "textSha256": "043406b9335eb70f2f6a3b51054fa43f4ea06b2569a6ee4738cfe6a1d5609954",
+    "status": "confirmed-story",
+    "characters": [
+      "Sam"
+    ],
+    "setting": "Train waiting area",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "lwazi-boek",
+    "language": "af",
+    "title": "Waar is Lwazi se boek?",
+    "textSha256": "9afb441ed926ab5b0486472707012876b2a0f44be83eb150c3e20b090c17126c",
+    "status": "confirmed-story",
+    "characters": [
+      "Lwazi",
+      "Emma"
+    ],
+    "setting": "Table; location otherwise unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "nina-hond",
+    "language": "af",
+    "title": "Nina se hondjie",
+    "textSha256": "f3c3cf466787abea3f80819418797a45a9d98021f6973f079aee6f8a20796a9a",
+    "status": "confirmed-story",
+    "characters": [
+      "Nina",
+      "puppy"
+    ],
+    "setting": "Park",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "plante-gee",
+    "language": "af",
+    "title": "Hoekom het ons plante nodig?",
+    "textSha256": "b0f04fc293000769c8f4a74ae44685d615b56c610f982d599962fbfd022e6ebc",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "jan-blom",
+    "language": "af",
+    "title": "Jan se blom",
+    "textSha256": "5cba4f81ae6f7ce7fb85b5e06326639d56422728f69a61a4df4faa19d9830bbd",
+    "status": "confirmed-story",
+    "characters": [
+      "Jan"
+    ],
+    "setting": "Flower; location unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kamp",
+    "language": "af",
+    "title": "Die klas gaan kamp",
+    "textSha256": "053bbf10e5df30f6f302cc5fad2cb1432430543e40abb2af0cb0cd87adb9dfca",
+    "status": "confirmed-story",
+    "characters": [
+      "Class"
+    ],
+    "setting": "Campsite beside river",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "weer",
+    "language": "af",
+    "title": "Die weer",
+    "textSha256": "c514ff84c7acb6e970515e9c40dfcb1b8d07e17635f86345ac54f3ea8c683d83",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "ballon",
+    "language": "af",
+    "title": "Zoë se ballon",
+    "textSha256": "dc980ad67b11d6b08b21dc887d4cc703c0b847dfedba1a4dcd30d02f7c66e623",
+    "status": "confirmed-story",
+    "characters": [
+      "Zoë"
+    ],
+    "setting": "Outdoors near a house",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "skilpad",
+    "language": "af",
+    "title": "Die skilpad",
+    "textSha256": "08d2313c86f5f3f8fdc386f23cdfbf6de855bee633cf2a09128b030c69f9139b",
+    "status": "confirmed-story",
+    "characters": [
+      "Tortoise",
+      "driver"
+    ],
+    "setting": "Road",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "soorte-huise",
+    "language": "af",
+    "title": "Soorte huise",
+    "textSha256": "b79e58f88f528a28496d129bb1186c6191a0a2c39c8a9361000646575dbb23e3",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "pannekoek",
+    "language": "af",
+    "title": "Pannekoek",
+    "textSha256": "2506fe5f99512a62cb635ec126e82e268cad52c8b8c6d543aa47dfb16ef15888",
+    "status": "confirmed-story",
+    "characters": [
+      "Ma"
+    ],
+    "setting": "Stove",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "oupa-hoed",
+    "language": "af",
+    "title": "Oupa se hoed",
+    "textSha256": "a07b63f001dae2c5bc683a5ff52306f5f99eaaa1229e17ffc4d711d84f829ab4",
+    "status": "confirmed-story",
+    "characters": [
+      "Oupa",
+      "Sipho"
+    ],
+    "setting": "Dam",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "spore",
+    "language": "af",
+    "title": "Spore in die bos",
+    "textSha256": "fc71ec883041a06a5a523f4f71bd0a6d7b28497ab423e77cba5f03930c803f80",
+    "status": "confirmed-story",
+    "characters": [
+      "Children",
+      "antelope"
+    ],
+    "setting": "Woods",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "konsert",
+    "language": "af",
+    "title": "Skoolkonsert",
+    "textSha256": "5a95dfcd0499f4bef94504dbc490c021f31ac35b2df263e0cd4a9a655affb081",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "hello",
+    "language": "en",
+    "title": "At the park",
+    "textSha256": "13126d028673b03dfa2aa16c44482f17cb1c33a98013ed49686583b31060c52f",
+    "status": "confirmed-story",
+    "characters": [
+      "Lebo",
+      "Sam"
+    ],
+    "setting": "Park",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "cake",
+    "language": "en",
+    "title": "Zola's birthday",
+    "textSha256": "450610b86b9b502a2dbec523cf0642005789d0c3c29a92885d53c24ee8a45b8d",
+    "status": "confirmed-story",
+    "characters": [
+      "Zola",
+      "friends"
+    ],
+    "setting": "Birthday celebration",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The kite",
+    "textSha256": "866c85d74da992812222f4954a6a2ad4de4e22d042a6b9c7b46a815d62e4027c",
+    "status": "confirmed-story",
+    "characters": [
+      "Ben"
+    ],
+    "setting": "Tree; location otherwise unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "rain",
+    "language": "en",
+    "title": "Rain",
+    "textSha256": "067ece166aaf659e15b08fce3be2a66c736391dd5a0bb661ab5a6552c4c5ce18",
+    "status": "confirmed-story",
+    "characters": [
+      "Mia"
+    ],
+    "setting": "Inside; roof",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "paint",
+    "language": "en",
+    "title": "Lost brush",
+    "textSha256": "27d0375cbde7f82e639afb6c37c91fdc041e2fd3dcdbb99bf3c3179a4ef42d65",
+    "status": "confirmed-story",
+    "characters": [
+      "Thandi"
+    ],
+    "setting": "Bed; bag",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "mango",
+    "language": "en",
+    "title": "The mango tree",
+    "textSha256": "bd902cc2ab0af186aba334b567e1653a1caad9eeb746fdb5064c7a0a05e523b3",
+    "status": "confirmed-story",
+    "characters": [
+      "Two boys",
+      "Gogo"
+    ],
+    "setting": "Under mango tree",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "jersey",
+    "language": "en",
+    "title": "Too small",
+    "textSha256": "c006be67beb181ded0523ce29a8c4c8a630100cf33b544b8fb215cd04bffc9ba",
+    "status": "confirmed-story",
+    "characters": [
+      "Tom"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "biscuits",
+    "language": "en",
+    "title": "Baking day",
+    "textSha256": "fb9089510d7da5da88cde22daa11973dce5a3961ec4b38dc7c50920f170a4cf8",
+    "status": "confirmed-story",
+    "characters": [
+      "Aisha",
+      "mother",
+      "neighbours"
+    ],
+    "setting": "Kitchen",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "rainbow",
+    "language": "en",
+    "title": "After the rain",
+    "textSha256": "a496a7b0d75438bc5767a9cc1c6bb1dc561b8b0005a11cde712cec744a12a878",
+    "status": "borderline-description",
+    "characters": [],
+    "setting": "Sky",
+    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "swings",
+    "language": "en",
+    "title": "The swings",
+    "textSha256": "cd4481310e58d5d61e4936912d73d5595859b3aedbb819f5047b403229391c2d",
+    "status": "confirmed-story",
+    "characters": [
+      "Nomsa",
+      "Ben"
+    ],
+    "setting": "Playground",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "Sipho's birthday",
+    "textSha256": "a5901e90f05d1dfc49eafcb571405e1205299eb5575cdfe526fad187addc8a31",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "friends"
+    ],
+    "setting": "Birthday celebration",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "puppy",
+    "language": "en",
+    "title": "A new puppy",
+    "textSha256": "657ff659797987bac64682a6d6cddacef32c8eb32b3c470e50d980d58da7252d",
+    "status": "confirmed-story",
+    "characters": [
+      "Lindi",
+      "puppy (Toto)"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "mud",
+    "language": "en",
+    "title": "Muddy feet",
+    "textSha256": "80b5ca361467016b8e253ba6c9a617fd274e2f23626aa0f28a7599baefccf892",
+    "status": "confirmed-story",
+    "characters": [
+      "Kabelo",
+      "Gran"
+    ],
+    "setting": "Garden; indoors",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "goat",
+    "language": "en",
+    "title": "The lost goat",
+    "textSha256": "d48c3ad33e3a1f896d13d9115aca4b9d2cb046872853a6e8d2d2c3557145bbed",
+    "status": "confirmed-story",
+    "characters": [
+      "Sizwe",
+      "goat"
+    ],
+    "setting": "Field; river; shed",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "ball",
+    "language": "en",
+    "title": "The window",
+    "textSha256": "1b465c3c259c52e376ceb2a287a3251bc245c93e8f2f00bed564f3309637375c",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayanda",
+      "Mr Dube"
+    ],
+    "setting": "Window; location otherwise unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "sweets",
+    "language": "en",
+    "title": "Sharing",
+    "textSha256": "75b2f9e62810eef6dc6538a05416bab3cc5b12db4c2a0425795ff27dc241e8da",
+    "status": "confirmed-story",
+    "characters": [
+      "Nandi",
+      "Zodwa"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "bus",
+    "language": "en",
+    "title": "The late bus",
+    "textSha256": "65977ac1318005dc90f6f978c690a02be1aa599841308119af6d786e7683d870",
+    "status": "confirmed-story",
+    "characters": [
+      "Lerato"
+    ],
+    "setting": "Bus waiting area",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "beach",
+    "language": "en",
+    "title": "At the beach",
+    "textSha256": "fc8053825dff509c399d1cce7edf5e584562a7686d20cce9639520d8d7eb511c",
+    "status": "confirmed-story",
+    "characters": [
+      "First-person narrator",
+      "companions"
+    ],
+    "setting": "Beach",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "shop",
+    "language": "en",
+    "title": "At the shop",
+    "textSha256": "73259eecfd074f8cf60b1266920261c21d10b19d83e222a50599ff8a12201783",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo",
+      "Gran"
+    ],
+    "setting": "Shop; route home",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "garden",
+    "language": "en",
+    "title": "Gogo's garden",
+    "textSha256": "c8e0682135fc7c0a098e792798998d578ffd3bb8179b8da48184f5b72a2eb651",
+    "status": "confirmed-story",
+    "characters": [
+      "Gogo",
+      "Lwazi"
+    ],
+    "setting": "Garden",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "queue",
+    "language": "en",
+    "title": "The slide",
+    "textSha256": "1f42209c5964d5ef4715f6a14ffee3bdafb6bd6a91d1887faa07f861979d6bab",
+    "status": "confirmed-story",
+    "characters": [
+      "Children",
+      "Musa"
+    ],
+    "setting": "Slide",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "dog",
+    "language": "en",
+    "title": "Waiting",
+    "textSha256": "9a9be496d41661fcb95aa1fd980fb2c9dabcc10d2562b5abfb6459a133a1f2aa",
+    "status": "confirmed-story",
+    "characters": [
+      "Rex (dog)",
+      "Dad"
+    ],
+    "setting": "Gate",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/engfal/grade1.json",
+    "key": "cat",
+    "language": "en",
+    "title": "Kiki",
+    "textSha256": "b306b3a73722b86dde440b8d785a6c0bf31cf5eb3d17469c17525d565ea64a0d",
+    "status": "confirmed-story",
+    "characters": [
+      "Kiki (cat)",
+      "Nala"
+    ],
+    "setting": "Cat bowl",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "red-ball",
+    "language": "en",
+    "title": "The red ball",
+    "textSha256": "18214ac33726ff947dba35ed409e9152703455bfbdbdc00c1436fcbb923cac5e",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "Dad"
+    ],
+    "setting": "Tree; location otherwise unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "max",
+    "language": "en",
+    "title": "Max",
+    "textSha256": "00207b57bdae1292b55f2dcd228a7a441638b0c3dd4b91f66b930c39abfda475",
+    "status": "borderline-description",
+    "characters": [
+      "Lerato",
+      "Max (cat)"
+    ],
+    "setting": null,
+    "reason": "Predominantly descriptive or habitual text; keep outside confirmed narrative queue until scope review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "bike",
+    "language": "en",
+    "title": "The bike",
+    "textSha256": "c3b76ab2e0717af1fbf1fcba4a76681d73926107bbf662e19f3b5330750331be",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo",
+      "Mom"
+    ],
+    "setting": "Hill; location of treatment unspecified",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "The party",
+    "textSha256": "884403c4679ccac569630d15bc3c91d8270d9849bef199d5f39c4b62a9974704",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayesha",
+      "friends"
+    ],
+    "setting": "Birthday party",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "sports-day",
+    "language": "en",
+    "title": "SPORTS DAY",
+    "textSha256": "2ec290f33c6dcba8a314632da67140aeceeaf230244703480817435fc1a332c6",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "my-week",
+    "language": "en",
+    "title": "My week",
+    "textSha256": "c065dd3eb1001a4c4ef30d06e06100527355986b74e17767abe2d30a8e84816b",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "lunch",
+    "language": "en",
+    "title": "Naledi's lunch",
+    "textSha256": "ee0d22dfd3bb3483478e9b21c3044debcde7047c62d6c052e847da976131023b",
+    "status": "confirmed-story",
+    "characters": [
+      "Naledi",
+      "dog",
+      "Musa"
+    ],
+    "setting": "Step",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "lost-cat",
+    "language": "en",
+    "title": "LOST CAT",
+    "textSha256": "084d03c3ef98276ce0dd1ec479716e1af499412a0b0f2f54d53f797a8189c929",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "hen",
+    "language": "en",
+    "title": "The hen",
+    "textSha256": "f534d0d9ea67df57d34c9360861e034602c1476632d968cb8a74919af283f2b2",
+    "status": "confirmed-story",
+    "characters": [
+      "Hen",
+      "chick"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "wet-day",
+    "language": "en",
+    "title": "The wet day",
+    "textSha256": "eeaa4686eef732dd320a904e1b35b8dfa3efd11ea039445b7f367af9355b8e06",
+    "status": "confirmed-story",
+    "characters": [
+      "Zola",
+      "Ben"
+    ],
+    "setting": "Outdoors in rain",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "goat",
+    "language": "en",
+    "title": "Gogo's goat",
+    "textSha256": "904715ae52a859446fe19a022ed45e81c9d2ffc297f7b0fb798a8bf35c3f224f",
+    "status": "confirmed-story",
+    "characters": [
+      "Gogo",
+      "Nono (goat)"
+    ],
+    "setting": null,
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "garden",
+    "language": "en",
+    "title": "The garden",
+    "textSha256": "f6c46b254ce54f9e7535f728669acec625a23b544ff4468318331940511eb0f9",
+    "status": "confirmed-story",
+    "characters": [
+      "Lindiwe",
+      "Gogo"
+    ],
+    "setting": "Garden",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "sock",
+    "language": "en",
+    "title": "Where is the sock?",
+    "textSha256": "eae87d92ebc3be9eac3b415c75a9f4f07c223f6cd954b9ab6edfbaf224e1ddcb",
+    "status": "confirmed-story",
+    "characters": [
+      "Kabelo",
+      "cat"
+    ],
+    "setting": "Bed",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "beach",
+    "language": "en",
+    "title": "At the beach",
+    "textSha256": "600f104b47218c0f236798477f6dbd421eee062e2ce8ffa2d00a4fefeccf8a13",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayanda",
+      "Sam"
+    ],
+    "setting": "Beach",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The kite",
+    "textSha256": "91ae9affcda94b0b5b242eb2a905cd148282e1cbe0b937aecbd8e4355b9a5222",
+    "status": "confirmed-story",
+    "characters": [
+      "Neo"
+    ],
+    "setting": "Hill",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "book-sale",
+    "language": "en",
+    "title": "BOOK SALE",
+    "textSha256": "0d8f5238cf03041c87e052bed92eb11f817cdfd33ec1cebd8ce29f1f784f7b89",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "class-jobs",
+    "language": "en",
+    "title": "Class jobs",
+    "textSha256": "cdbd9c5868d1ffb2ed7ec272901d6d6779928fc2d96be465199436d175684250",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "weather",
+    "language": "en",
+    "title": "Weather this week",
+    "textSha256": "087fef3110caa4af9be52be9ddbdf5b79a0ea71bcb1d2a325074cc4bff992e79",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "flat-tyre",
+    "language": "en",
+    "title": "The flat tyre",
+    "textSha256": "70868a981f8f54789667db842b02b772b8d79f805bf7123440456c10a5c3dfd4",
+    "status": "confirmed-story",
+    "characters": [
+      "Dad",
+      "Zinhle"
+    ],
+    "setting": "Route to shop",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "paint",
+    "language": "en",
+    "title": "The paint",
+    "textSha256": "932741ca3181a55d1676134bf04ae6cf2cd13ca0cd35aa09d8765adc8ae7a467",
+    "status": "confirmed-story",
+    "characters": [
+      "Amy",
+      "cat",
+      "Mom"
+    ],
+    "setting": "Table; floor",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "fun-run",
+    "language": "en",
+    "title": "FUN RUN",
+    "textSha256": "035200ae45b165dadfabc00764b4776349df33cd63e5ac892181b89a8192b811",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "washing",
+    "language": "en",
+    "title": "Wet washing",
+    "textSha256": "aa3045bcdb4e6dcfeeaa29ca1753d13b3ac9bf24296f4fad1c735280d20d63d1",
+    "status": "confirmed-story",
+    "characters": [
+      "Mama",
+      "Tumi"
+    ],
+    "setting": "Outdoors near washing",
+    "reason": "Read full source; brief event sequence, everyday recount or narrative suitable for story-format review."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "way-to-school",
+    "language": "en",
+    "title": "How we come to school",
+    "textSha256": "347efb9fd41ac82b33ee3b4f8d17632849737bb718d3640c2986777a97e1bda8",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "fruit-chart",
+    "language": "en",
+    "title": "Our favourite fruit",
+    "textSha256": "a1d225acc635b9dbffbaee78378302b5e74210ccc200e4959ef22a03477e14ca",
+    "status": "confirmed-other",
+    "characters": [],
+    "setting": null,
+    "reason": "Source is a notice, list, schedule, chart or informational display, not narrative prose."
+  },
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-storie",
+    "language": "af",
+    "title": "Die nuwe tekkies",
+    "textSha256": "952e2952b4c42502097b1dbc5c170f1a8dcdabeeb081895056046c1a5bf4d1c7",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayanda",
+      "mother",
+      "tannie Grace",
+      "cashier"
+    ],
+    "setting": "Home; neighbour's washing; shop",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "koek",
+    "language": "af",
+    "title": "Die koek vir Oupa",
+    "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayesha",
+      "mother",
+      "Oupa Yusuf"
+    ],
+    "setting": "Kitchen; birthday",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Phone",
+    "textSha256": "510ebd427da43385e508795062adf45a761fc144963e019ac323f375381efe49",
+    "status": "confirmed-story",
+    "characters": [
+      "Lwazi",
+      "Junior",
+      "girl",
+      "girl's mother"
+    ],
+    "setting": "Bus stop on Main Road",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Old Bicycle",
+    "textSha256": "26a7970d71963fceb21464cd28edac2ed85442aed21cdbb1ff2931078cf0f6b2",
+    "status": "confirmed-story",
+    "characters": [
+      "Musa",
+      "father",
+      "friends"
+    ],
+    "setting": "Scrapyard mentioned; school; repair location unspecified",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story-solo",
+    "language": "en",
+    "title": "The Solo",
+    "textSha256": "d6a878809c5e1cb6fb711d5b8a300a7dda076421d5e66632b74a6bcce0d6fcf1",
+    "status": "confirmed-story",
+    "characters": [
+      "Naledi",
+      "Mr Fortuin",
+      "Pieter",
+      "choir"
+    ],
+    "setting": "School classroom; concert hall",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/enghl/grade3.json",
+    "key": "surprise",
+    "language": "en",
+    "title": "The surprise",
+    "textSha256": "0a38b91fadace157cb34a84f8e66c3edbb2bdba2bd5f17ebef0738784c9d8c68",
+    "status": "confirmed-story",
+    "characters": [
+      "Nandi",
+      "Mom",
+      "Dad",
+      "Gran",
+      "friends"
+    ],
+    "setting": "Home; kitchen; school mentioned",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "Two Seeds",
+    "textSha256": "a9ff7a33e1c7979e08ec54666ebe6dfb655a1a41c9d2df8ef0d581d5a13a44fa",
+    "status": "confirmed-story",
+    "characters": [
+      "Mrs Khoza",
+      "Bongani",
+      "Lindo",
+      "learners"
+    ],
+    "setting": "Seed-growing activity; windowsill; cupboard",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-kortverhaal",
+    "language": "af",
+    "title": "Die rooi bal",
+    "textSha256": "600e549a24a4b490eb7a8427506ee45d977223706864be5ea44e15144a2a2a41",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "mev. Pillay",
+      "dog"
+    ],
+    "setting": "Street; garden; gate",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-kortverhaal",
+    "language": "af",
+    "title": "Die verlore tand",
+    "textSha256": "cae193ae816f53eeaaa07d53df4769df313d5610b631de8f12435af4fc459404",
+    "status": "confirmed-story",
+    "characters": [
+      "Lindi",
+      "Ayanda"
+    ],
+    "setting": "School; grass; bed",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle",
+    "language": "af",
+    "title": "Uit 'Mia en die Muis' - Hoofstuk 1",
+    "textSha256": "1be769ce41c8a4ae3688e9156315d5e6ce853ca5f9605cd10a7626e720d3c962",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Mia",
+      "juffrou Mokoena",
+      "mouse",
+      "class"
+    ],
+    "setting": "Classroom",
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+  },
+  {
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'The Secret Path' - Chapter 3",
+    "textSha256": "ddec4f5de86cd576986225899987faf8ec6ab3efb768f211c1d678c6732b5d56",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Tumi",
+      "mother (mentioned)"
+    ],
+    "setting": "Road; hill; bush path",
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+  },
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-novelle",
+    "language": "af",
+    "title": "Uit 'Die geheim van die ou myn' - Hoofstuk 5",
+    "textSha256": "8d6059e3222a83b2852020002b490da03ebe86a15b991938079d22cd860d16b3",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Neo",
+      "Sarah",
+      "Oupa Daniel",
+      "class"
+    ],
+    "setting": "Old mine museum; tunnel",
+    "reason": "Full source passage reviewed; explicit chapter extract, tracked separately from standalone story."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Last Bus",
+    "textSha256": "2d8d707cec651a0e3253daad837ce540d162c3b57fa4e9556dee1ad0e5b4435a",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "mother",
+      "taxi driver"
+    ],
+    "setting": "Bus stop; taxi rank; home",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Gift",
+    "textSha256": "d6cbd6f0ff19c69e676fc7cd391a8bb6101db3a8b778f21471d077e413f5df56",
+    "status": "confirmed-story",
+    "characters": [
+      "Palesa",
+      "Mr Abrahams",
+      "his wife (mentioned)",
+      "children"
+    ],
+    "setting": "Route to school; stoep",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The New Girl",
+    "textSha256": "22b649621f92e5759b449c5071bcad31167ebd3f9449ba14dcc088cca428fb44",
+    "status": "confirmed-story",
+    "characters": [
+      "Precious",
+      "Ruth",
+      "girls"
+    ],
+    "setting": "School in Kimberley",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story-kite",
+    "language": "en",
+    "title": "The Kite in the Thorn Tree",
+    "textSha256": "23d8d69019038480b7485ad32af6fe5ff5ef51dff2819c30a9d89c5574ad22bc",
+    "status": "confirmed-story",
+    "characters": [
+      "Sizwe",
+      "Thabang",
+      "Kagiso",
+      "Lebo",
+      "Mr Ndlovu"
+    ],
+    "setting": "School sports field; thorn tree near gate",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story-market",
+    "language": "en",
+    "title": "Saturday at the Market",
+    "textSha256": "cb9c85caa6396829a8cba0fda556207530bea98398ec0ba270ef999ad4cf5db0",
+    "status": "confirmed-story",
+    "characters": [
+      "Zanele",
+      "Auntie Thoko",
+      "customer",
+      "market vendors"
+    ],
+    "setting": "Fruit stall at market",
+    "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"bal\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"red-ball\",\"en\"]"
+    ],
+    "reason": "Same named child, red ball, tree and father retrieving it; closely equivalent translation. Different question sets must be reviewed.",
+    "status": "possible-shared-artwork-not-approved"
+  },
+  {
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"max\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"max\",\"en\"]"
+    ],
+    "reason": "Same Lerato and cat Max; descriptive counterparts, not confirmed stories.",
+    "status": "possible-shared-artwork-not-approved"
+  },
+  {
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"partytjie\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]"
+    ],
+    "reason": "Same Ayesha, age six, friends, cake, thanks. English mentions games; Afrikaans says play.",
+    "status": "possible-shared-artwork-not-approved"
+  },
+  {
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"kos\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"lunch\",\"en\"]"
+    ],
+    "reason": "Same Naledi/Musa/dog incident; Afrikaans says bread and an apple, English lunch and half an apple. No shared image showing those differences.",
+    "status": "possible-shared-artwork-not-approved"
+  }
+]
