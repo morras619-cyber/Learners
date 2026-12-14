@@ -1,0 +1,45 @@
+{
+  "version": "IPS3.6-v1",
+  "date": "2026-12-14",
+  "priority": 6,
+  "passageId": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
+  "title": "Die koek vir Oupa",
+  "textSha256": "e97cbc37f2b40957a05479e10952132edcf2ec40bafb45d5dbe7fcdae91084bd",
+  "exactContentSha256": "9336a082125bcd5493c0de58de4e6b144f64bb4dea4e9b0dff28ed0d28385673",
+  "linkedQuestionCount": 8,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated artwork; user said 'Great. This is approved'",
+    "generationId": "4fe7d38b-e830-442e-8a9e-22e2afa7841a"
+  },
+  "master": {
+    "filename": "joyful_chocolate_cake_baking_together.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2734280,
+    "sha256": "d5c6f29418ae5b4baf3f8c6b8395d3561ed9b39ddd1f0a9914a84ec41e84b144",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "die-koek-vir-oupa-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 150308,
+    "sha256": "b3f519b17b46f3ac808df29ce7e0831dadb74ad0caae6ee2ce21e21b41c4e21c",
+    "webpQuality": 76,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-runtime-pending",
+    "findings": [
+      "Ayesha and her mother preparing chocolate cake before the telephone interruption; no burnt cake or final outcome shown.",
+      "Kitchen and baking details may cue assessed answers; supported-reading-only.",
+      "Indian South African character representation is an approved fictional design choice; clothing, ingredients and setting details not explicitly stated are creative choices."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval recorded; backend exposure/evidence safeguards and runtime asset integration remain pending."
+}
