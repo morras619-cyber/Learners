@@ -25,7 +25,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
 import { DramaHeader, DramaPassage } from "./DramaReading";
-import { StoryPassage } from "./StoryReading";
+import { StoryHeader, StoryPassage } from "./StoryReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 
@@ -156,12 +156,17 @@ export default function ReadingComprehension({
   const reading = tab === "reading";
   const drama = layout.drama === true;
   const story = layout.story === true;
-  const board = story ? words.storyBoard : words.board;
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
         {drama ? (
           <DramaHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} />
+        ) : story ? (
+          <StoryHeader
+            width={Math.max(1, frameWidth - gutter * 2)}
+            compact={compact}
+            label={words.storyBoard}
+          />
         ) : (
           <>
             <View
@@ -177,9 +182,9 @@ export default function ReadingComprehension({
                   numberOfLines={2}
                   adjustsFontSizeToFit
                   minimumFontScale={0.5}
-                  style={[s.signText, { fontSize: signFont(board, signWidth) }]}
+                  style={[s.signText, { fontSize: signFont(words.board, signWidth) }]}
                 >
-                  {board}
+                  {words.board}
                 </Text>
               </View>
             </View>
@@ -225,7 +230,7 @@ export default function ReadingComprehension({
           {drama ? (
             <DramaPassage layout={layout} />
           ) : story ? (
-            <StoryPassage layout={layout} compact={compact} fontScale={fontScale} />
+            <StoryPassage layout={layout} />
           ) : (
             <>
               {!!layout.title && (
@@ -415,10 +420,12 @@ const s = StyleSheet.create({
     elevation: 2,
   },
   storyCard: {
-    backgroundColor: "#FFFCF3",
-    borderColor: "#E3D4B5",
-    borderBottomWidth: 5,
-    borderBottomColor: "#EAD7AE",
+    backgroundColor: C.cream,
+    borderWidth: 0,
+    shadowOpacity: 0,
+    elevation: 0,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
   },
   title: { color: C.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 26, lineHeight: 32 },
   byline: { color: C.muted, fontFamily: "NunitoSans_400Regular", fontSize: 15, marginTop: -6 },

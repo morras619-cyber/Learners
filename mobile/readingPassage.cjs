@@ -89,7 +89,7 @@ function readingLayout(question, { allowDrama = false, allowStory = false } = {}
 // Interface words only (never content). lang: 0 English, 1 Afrikaans.
 const CHROME = {
   board: ["Read and look", "Lees en kyk"],
-  storyBoard: ["Story time", "Storietyd"],
+  storyBoard: ["Short story", "Kortverhaal"],
   instruction: [
     "Read the passage and answer the question.",
     "Lees die leesstuk en beantwoord die vraag.",

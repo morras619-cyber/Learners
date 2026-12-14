@@ -59,6 +59,6 @@ test("unknown questions, genres and modified titles keep the neutral layout", ()
 });
 
 test("storybook interface heading is bilingual", () => {
-  assert.equal(chrome(0).storyBoard, "Story time");
-  assert.equal(chrome(1).storyBoard, "Storietyd");
+  assert.equal(chrome(0).storyBoard, "Short story");
+  assert.equal(chrome(1).storyBoard, "Kortverhaal");
 });
