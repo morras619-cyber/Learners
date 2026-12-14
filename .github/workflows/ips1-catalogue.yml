@@ -2,7 +2,7 @@ name: IPS1 story catalogue
 on:
   push:
     branches: [learners-ips1-story-inventory]
-    paths: ["docs/illustration/ips1/inventory.cjs", "docs/illustration/ips1/review-decisions.json", "docs/illustration/ips1/sharing-candidates.json", "docs/illustration/ips1/production-plan.json", "docs/illustration/ips1/pilot-queue.json", ".github/workflows/ips1-catalogue.yml"]
+    paths: ["docs/illustration/ips1/inventory.cjs", "docs/illustration/ips1/review-decisions.json", "docs/illustration/ips1/sharing-candidates.json", "docs/illustration/ips1/production-plan.json", "docs/illustration/ips1/pilot-queue.json", "docs/illustration/ips2/pilot-scene-briefs.json", "docs/illustration/ips2/validate-pilot-briefs.cjs", ".github/workflows/ips1-catalogue.yml"]
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node docs/illustration/ips1/inventory.cjs /tmp/ips1
+      - run: node docs/illustration/ips2/validate-pilot-briefs.cjs /tmp/ips1
       - uses: actions/upload-artifact@v4
         with:
           name: ips1-story-catalogue
