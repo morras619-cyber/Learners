@@ -322,7 +322,6 @@ export default function LivePractice({
   buddy,
   onClose,
   onExpired,
-  onReadingFrameChange,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
@@ -442,11 +441,6 @@ export default function LivePractice({
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
   // The reading frame draws its own title board and prototype notice.
   const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
-  const fixedReading = readingShown && view.help?.step !== "twin" && !view.completed;
-  useEffect(() => {
-    onReadingFrameChange?.(fixedReading);
-    return () => onReadingFrameChange?.(false);
-  }, [fixedReading, onReadingFrameChange]);
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints || view.help) return false;
     inFlight.current = true;
@@ -691,13 +685,13 @@ const s = StyleSheet.create({
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
   // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
-  readingRoot: { padding: 0, gap: 0, minHeight: 0, backgroundColor: "#FFF7E6" },
+  readingRoot: { paddingHorizontal: 0, paddingBottom: 0, gap: 8 },
   readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" },
   readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
   readingTrack: { backgroundColor: "#A9D0C9" },
   readingFill: { backgroundColor: "#FFB84D" },
   readingCounter: { color: "#FFF7E6" },
-  readingQuestion: { gap: 10, flex: 0, paddingTop: 0 },
+  readingQuestion: { gap: 12 },
   hintPanel: {
     backgroundColor: "#E5F4EE",
     borderRadius: 12,

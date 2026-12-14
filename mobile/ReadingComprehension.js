@@ -22,6 +22,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
@@ -127,6 +128,7 @@ export default function ReadingComprehension({
   buddy,
 }) {
   const words = chrome(lang);
+  const insets = useSafeAreaInsets();
   const { width, height, fontScale } = useWindowDimensions();
   const gutter = width < 360 ? 12 : 16;
   const [frameWidth, setFrameWidth] = useState(Math.min(width, 720));
@@ -240,7 +242,7 @@ export default function ReadingComprehension({
           <Text style={s.readAgainNote}>{words.readAgainNote}</Text>
         </View>
       </ScrollView>
-      <View style={[frame, s.footer, { paddingBottom: 8 }]}>
+      <View style={[frame, s.footer, { paddingBottom: Math.max(12, insets.bottom + 8) }]}>
         {roomy && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
@@ -296,7 +298,7 @@ export default function ReadingComprehension({
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, minHeight: 0, backgroundColor: C.cream },
+  root: { flex: 1, minHeight: 420 },
   headerBand: {
     position: "absolute",
     top: 0,
@@ -370,7 +372,7 @@ const s = StyleSheet.create({
   },
   tabSelected: { backgroundColor: C.gold },
   tabLabel: { color: C.teal, fontFamily: "NunitoSans_800ExtraBold", fontSize: 17 },
-  scroll: { flex: 1, minHeight: 0 },
+  scroll: { flex: 1 },
   gone: { display: "none" },
   scrollContent: { paddingTop: 4, paddingBottom: 24 },
   card: {
