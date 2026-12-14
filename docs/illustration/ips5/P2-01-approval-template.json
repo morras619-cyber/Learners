@@ -24,10 +24,17 @@
       "key": "ballon",
       "language": "af",
       "filename": "g1-afrhl-zoe-se-ballon-v01.webp",
-      "inputFile": "g1-afrhl-zoe-se-ballon-v01.webp",
+      "inputFile": "g1-afrhl-zoe-se-ballon-v01.png",
       "exactContentSha256": "174ce910176ebac170f1e2eb77e53f2a6852a1bd637daecfde1380f72b73d7e5",
       "questionSetSha256": "0f474bcb4d09760985236f54548c05bf84fd49f5ce88055d5a3d2b0a12139626",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "e08d4b3efc31409fe5bb51b699da6248ce70b89348b1655c8ba03fd9ff831eae",
+      "approvedOn": "2026-12-14",
+      "approvedScene": "Zoë reaches towards her red balloon as the wind blows it away, with a house in the background",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ]
     },
     {
       "source": "data/questions/afrhl/grade1.json",
