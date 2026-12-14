@@ -49,14 +49,14 @@ export function StoryHeader({ width, compact, label }) {
 }
 
 // A failed decorative image disappears without replacing or obscuring the reading text.
-function StoryBanner({ filename, compact }) {
+function StoryBanner({ filename, imageSize }) {
   const [failed, setFailed] = useState(false);
   const source = BANNERS[filename];
-  if (!source || failed) return null;
+  if (!source || failed || !imageSize?.width) return null;
   return (
     <Image
       source={source}
-      style={[s.banner, { maxWidth: compact ? 280 : 480 }]}
+      style={[s.banner, { width: imageSize.width, height: imageSize.height }]}
       resizeMode="contain"
       onError={() => setFailed(true)}
       accessible={false}
@@ -66,20 +66,21 @@ function StoryBanner({ filename, compact }) {
   );
 }
 
-export function StoryPassage({ layout, compact }) {
+export function StoryPassage({ layout, imageSize }) {
+  const illustrated = !!layout.illustration;
   return (
-    <View style={s.page}>
+    <View style={[s.page, illustrated && s.illustratedPage]}>
       {!!layout.title && (
-        <Text accessibilityRole="header" style={s.title}>
+        <Text accessibilityRole="header" style={[s.title, illustrated && s.illustratedTitle]}>
           {layout.title}
         </Text>
       )}
       {!!layout.illustration && (
-        <StoryBanner key={layout.illustration} filename={layout.illustration} compact={compact} />
+        <StoryBanner key={layout.illustration} filename={layout.illustration} imageSize={imageSize} />
       )}
-      <View style={s.paragraphs}>
+      <View style={[s.paragraphs, illustrated && s.illustratedParagraphs]}>
         {layout.paragraphs.map((paragraph, i) => (
-          <Text key={i} style={s.body}>
+          <Text key={i} style={[s.body, illustrated && s.illustratedBody]}>
             {paragraph.raw}
           </Text>
         ))}
@@ -118,7 +119,12 @@ const s = StyleSheet.create({
     lineHeight: 32,
     textAlign: "center",
   },
-  banner: { width: "100%", aspectRatio: 2, alignSelf: "center", borderRadius: 16 },
+  // Numeric width and height: native image intrinsic dimensions must never size the reader.
+  banner: { alignSelf: "center", borderRadius: 14, flexGrow: 0, flexShrink: 0 },
+  illustratedPage: { gap: 10 },
+  illustratedTitle: { textAlign: "left", fontSize: 23, lineHeight: 29 },
+  illustratedParagraphs: { gap: 10 },
+  illustratedBody: { fontSize: 16, lineHeight: 23 },
   paragraphs: { gap: 12 },
   body: {
     color: "#193C38",

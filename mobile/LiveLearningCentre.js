@@ -31,6 +31,7 @@ export default function LiveLearningCentre({
   buddy,
   onExpired,
   onPracticeChange,
+  viewportHeight,
 }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
@@ -197,6 +198,7 @@ export default function LiveLearningCentre({
     return (
       <LivePractice
         key={sessionId}
+        viewportHeight={viewportHeight}
         api={api}
         token={token}
         sessionId={sessionId}

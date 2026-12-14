@@ -77,8 +77,8 @@ test("banner stays between live title and paragraphs; normal reading only; no an
   const practice = fs.readFileSync(path.join(mobile, "LivePractice.js"), "utf8");
   assert.ok(story.indexOf("{layout.title}") < story.indexOf("<StoryBanner key="));
   assert.ok(story.indexOf("<StoryBanner key=") < story.indexOf("layout.paragraphs.map"));
-  assert.ok(story.includes("aspectRatio: 2"));
+  assert.ok(story.includes("width: imageSize.width, height: imageSize.height"));
   assert.ok(story.includes("onError={() => setFailed(true)}"));
-  assert.ok(frame.includes("<StoryPassage layout={layout} compact={compact} />"));
+  assert.ok(frame.includes("<StoryPassage layout={layout} imageSize={imageSize} />"));
   assert.ok(practice.includes("allowIllustration: view.noHints === false"));
 });

@@ -314,7 +314,9 @@ function Question({
     />
   );
 }
-export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
+export default function LivePractice({
+  api, token, sessionId, lang, buddy, onClose, onExpired, viewportHeight,
+}) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
@@ -440,6 +442,10 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
   // The reading frame draws its own title board and prototype notice.
   const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
+  const illustrated = readingShown && !!reading.illustration;
+  // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
+  // the inner passage/question scrolls, not the entire page and its progress/footer.
+  const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints || view.help) return false;
     inFlight.current = true;
@@ -460,19 +466,21 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     }
   };
   return (
-    <View style={[s.root, readingShown && s.readingRoot]}>
-      <View style={[s.progressHeader, readingShown && s.readingHeader]}>
+    <View
+      style={[s.root, readingShown && s.readingRoot, readingHeight && { flex: 0, height: readingHeight }]}
+    >
+      <View style={[s.progressHeader, readingShown && s.readingHeader, illustrated && s.illustratedHeader]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("Leave practice", "Verlaat oefening")}
           disabled={busy}
           onPress={onClose}
-          style={[s.close, readingShown && s.readingClose]}
+          style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
         >
           <Ionicons name="close" size={27} color="#105B56" />
         </Pressable>
         <View
-          style={[s.track, readingShown && s.readingTrack]}
+          style={[s.track, readingShown && s.readingTrack, illustrated && s.illustratedTrack]}
           accessibilityRole="progressbar"
           accessibilityValue={{
             min: 0,
@@ -486,6 +494,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
             style={[
               s.fill,
               readingShown && s.readingFill,
+              illustrated && s.illustratedFill,
               {
                 width:
                   (view
@@ -500,7 +509,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
             ]}
           />
         </View>
-        <Text style={[s.counter, readingShown && s.readingCounter]}>
+        <Text style={[s.counter, readingShown && s.readingCounter, illustrated && s.illustratedCounter]}>
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
@@ -684,7 +693,12 @@ const s = StyleSheet.create({
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
   // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
-  readingRoot: { padding: 0, gap: 0 },
+  readingRoot: { padding: 0, gap: 0, minHeight: 0 },
+  illustratedHeader: { backgroundColor: "#FFF7E6", paddingVertical: 0 },
+  illustratedClose: { backgroundColor: "transparent" },
+  illustratedTrack: { backgroundColor: "#D0E7E1" },
+  illustratedFill: { backgroundColor: "#105B56" },
+  illustratedCounter: { color: "#105B56" },
   readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" },
   readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
   readingTrack: { backgroundColor: "#A9D0C9" },

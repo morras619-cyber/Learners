@@ -28,6 +28,7 @@ import { DramaHeader, DramaPassage } from "./DramaReading";
 import { StoryHeader, StoryPassage } from "./StoryReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
+const { bannerSize } = require("./illustratedReadingLayout.cjs");
 
 const SIGN = require("./assets/reading/reading-sign.webp");
 const SIGN_RATIO = 427 / 1280;
@@ -44,17 +45,17 @@ const C = {
   muted: "#526D67",
 };
 
-function Tab({ label, icon, selected, onPress }) {
+function Tab({ label, icon, selected, onPress, illustrated }) {
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[s.tab, selected && s.tabSelected]}
+      style={[s.tab, illustrated && s.illustratedTab, selected && (illustrated ? s.illustratedTabSelected : s.tabSelected)]}
     >
-      <Ionicons name={icon} size={20} color={C.teal} />
-      <Text style={s.tabLabel}>{label}</Text>
+      {!illustrated && <Ionicons name={icon} size={20} color={C.teal} />}
+      <Text style={[s.tabLabel, illustrated && selected && s.illustratedTabLabel]}>{label}</Text>
     </Pressable>
   );
 }
@@ -156,10 +157,14 @@ export default function ReadingComprehension({
   const reading = tab === "reading";
   const drama = layout.drama === true;
   const story = layout.story === true;
+  const illustrated = story && !!layout.illustration;
+  const imageSize = bannerSize(frameWidth, gutter);
   return (
-    <View style={[s.root, hidden && { display: "none" }]}>
+    <View style={[s.root, illustrated && s.illustratedRoot, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {drama ? (
+        {illustrated ? (
+          <Text accessibilityRole="header" style={s.illustratedHeading}>{words.board}</Text>
+        ) : drama ? (
           <DramaHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} />
         ) : story ? (
           <StoryHeader
@@ -190,7 +195,7 @@ export default function ReadingComprehension({
             </View>
           </>
         )}
-        <Text style={s.instruction}>{words.instruction}</Text>
+        <Text style={[s.instruction, illustrated && s.illustratedInstruction]}>{words.instruction}</Text>
         {showsDraft && (
           <Text style={s.notice}>
             {lang
@@ -198,17 +203,19 @@ export default function ReadingComprehension({
               : "Prototype - content not yet teacher-reviewed"}
           </Text>
         )}
-        <View accessibilityRole="tablist" style={s.tabs}>
+        <View accessibilityRole="tablist" style={[s.tabs, illustrated && s.illustratedTabs]}>
           <Tab
             label={words.readingTab}
             icon="book-outline"
             selected={reading}
+            illustrated={illustrated}
             onPress={() => setTab("reading")}
           />
           <Tab
             label={words.questionTab}
             icon="help-circle-outline"
             selected={!reading}
+            illustrated={illustrated}
             onPress={() => setTab("question")}
           />
         </View>
@@ -217,7 +224,7 @@ export default function ReadingComprehension({
       <ScrollView
         ref={readingRef}
         style={[s.scroll, !reading && s.gone]}
-        contentContainerStyle={[frame, s.scrollContent]}
+        contentContainerStyle={[frame, s.scrollContent, illustrated && s.illustratedScrollContent]}
         onScroll={remember("reading")}
         scrollEventThrottle={100}
         nestedScrollEnabled
@@ -226,11 +233,11 @@ export default function ReadingComprehension({
           if (y) readingRef.current?.scrollTo({ y, animated: false });
         }}
       >
-        <View style={[s.card, story && s.storyCard]}>
+        <View style={[s.card, story && !illustrated && s.storyCard, illustrated && s.illustratedCard]}>
           {drama ? (
             <DramaPassage layout={layout} />
           ) : story ? (
-            <StoryPassage layout={layout} compact={compact} />
+            <StoryPassage layout={layout} imageSize={imageSize} />
           ) : (
             <>
               {!!layout.title && (
@@ -275,14 +282,14 @@ export default function ReadingComprehension({
         </View>
       </ScrollView>
       <View style={[frame, s.footer, { paddingBottom: footerPadding }]}>
-        {roomy && (
+        {roomy && !illustrated && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
             <Image source={FOLIAGE_RIGHT} style={s.foliageRight} resizeMode="contain" />
           </View>
         )}
         <View style={s.footerRow}>
-          {roomy && !!buddy && (
+          {roomy && !illustrated && !!buddy && (
             <View
               pointerEvents="none"
               style={[s.mascotSlot, { transform: [{ translateY: footerPadding - 8 }] }]}
@@ -330,7 +337,23 @@ export default function ReadingComprehension({
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, minHeight: 420 },
+  root: { flex: 1, minHeight: 0 },
+  illustratedRoot: { backgroundColor: C.cream },
+  illustratedHeading: {
+    color: C.teal,
+    fontFamily: "NunitoSans_800ExtraBold",
+    fontSize: 21,
+    lineHeight: 26,
+    textAlign: "center",
+    textTransform: "uppercase",
+  },
+  illustratedInstruction: { fontSize: 15, marginTop: 2 },
+  illustratedTabs: { marginTop: 10, marginBottom: 8, padding: 2 },
+  illustratedTab: { minHeight: 40 },
+  illustratedTabSelected: { backgroundColor: C.teal },
+  illustratedTabLabel: { color: "white" },
+  illustratedScrollContent: { paddingTop: 4, paddingBottom: 12 },
+  illustratedCard: { padding: 12, gap: 10 },
   headerBand: {
     position: "absolute",
     top: 0,
@@ -403,7 +426,7 @@ const s = StyleSheet.create({
   },
   tabSelected: { backgroundColor: C.gold },
   tabLabel: { color: C.teal, fontFamily: "NunitoSans_800ExtraBold", fontSize: 17 },
-  scroll: { flex: 1 },
+  scroll: { flex: 1, minHeight: 0 },
   gone: { display: "none" },
   scrollContent: { paddingTop: 4, paddingBottom: 24 },
   card: {
