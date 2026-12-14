@@ -11,13 +11,13 @@ Status: complete automated source inventory; partial manual genre and scene revi
 
 The initial scan (run 49334746479) found nine previously reviewed stories, 211 story candidates, 16 conflicting signals, 272 other-format candidates and 339 unclassified passages.
 
-After reading the full Grade 1–4 corpora and selected higher-grade passages, review-decisions.json records 463 manual decisions:
-- 211 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 10 in higher grades).
-- Ten confirmed narrative extracts, including named-novelette diary entries, tracked separately.
-- 233 confirmed other-format texts.
+After reading the full Grade 1–5 corpora and selected higher-grade passages, review-decisions.json records 580 manual decisions:
+- 231 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 21 in Grade 5, 9 in higher grades).
+- Fifteen confirmed narrative extracts, including named-novelette diary entries, tracked separately.
+- 325 confirmed other-format texts.
 - Nine borderline descriptive texts, requiring a scope decision.
 
-The remaining 384 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+The remaining 267 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
 
 ## Grade 2 review checkpoint
 
@@ -30,6 +30,10 @@ All 109 Grade 3 variants are individually reviewed (107 new decisions plus two e
 ## Grade 4 review checkpoint
 
 All 129 Grade 4 variants are individually reviewed (126 new decisions and three preserved decisions), including one separate Afrikaans FAL written-bank news passage. Grade 4 totals: 24 confirmed standalone narratives, eight narrative extracts and 97 other-format texts. Breakdown (story / extract / other): Afrikaans HL 6 / 2 / 24; Afrikaans FAL 6 / 2 / 25; English HL 6 / 2 / 24; English FAL 6 / 2 / 24. Explicitly identified diary entries from named novelettes are tracked as extracts, without approving prose-story banners; standalone diaries remain outside the story queue. Myths, legends and fables written as prose are included. Scripted dramas, dialogues, poems, research notes, advertisements, reports, recipes and data formats remain outside the prose story queue. Similar owl myths, kite stories and school friendship narratives must not be assumed equivalent; source-specific details and questions require later review. No new borderline decisions. All 126 new decisions were matched to unique source IDs and existing catalogue content hashes. Commit efb9d1d6bb3d5cd7c966a1eb17e3a8efe3d1365e. Remaining by grade: 5 (117), 6 (118), 7 (149). Grade 3 catalogue workflow run 49337202697 passed; Grade 4 workflow validation must be checked separately. No artwork, briefs or sharing approvals.
+
+## Grade 5 review checkpoint
+
+All 118 Grade 5 variants are individually reviewed (117 new decisions and one preserved decision, Two Seeds), including two separate Afrikaans FAL written-bank passages. Grade 5 totals: 21 confirmed standalone narratives, five narrative extracts and 92 other-format texts. Breakdown (story / extract / other): Afrikaans HL 6 / 1 / 25; Afrikaans FAL 3 / 1 / 17; English HL 6 / 1 / 25; English FAL 6 / 2 / 25. Explicitly identified chapters of named diary works are tracked as extracts; standalone diary entries and formal school-visit reports remain other-format texts. Prose myths, legends and fables qualify as standalone narratives. Scripted drama, poetry, diagrams, maps, weather reports, advertisements and other non-narrative formats remain outside the prose story queue. Similar kite stories, owl myths, drought legends and animal folktales are not automatically equivalent; no sharing or artwork approval has been given. No new borderline decisions. All 117 new decisions were matched to unique source IDs and existing catalogue content hashes. Commit 5183205888eae4fd60a9717ea1b495e7ebb87fae. Remaining by grade: 6 (118), 7 (149). Grade 4 catalogue workflow run 49337757071 passed; Grade 5 workflow validation must be checked separately. No artwork, briefs or sharing approvals.
 
 ## Catalogue deliverables
 
