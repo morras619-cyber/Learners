@@ -166,7 +166,15 @@
       "inputFile": "g4-engfal-the-new-ball-v01.png",
       "exactContentSha256": "9719ce55b9842790c8d653c71bf2d169cbfd3def0c489b08cdb16558ba67a87a",
       "questionSetSha256": "1fae47660e247b179b0e4a0f99cde658eb4c76e917157368432a33b250ef2152",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "8c981204606b845fac651800f91a328f4c18a4fd42b4763144ddacea0919d179",
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Grace, Sam and Ayesha playing together with the red ball during school break; founder approved final sharing scene.",
+      "approvedInputDimensions": [
+        1774,
+        887
+      ],
+      "reviewNote": "Approved ending scene and red gift provide visual clues to comprehension questions; assess before import."
     }
   ]
 }
