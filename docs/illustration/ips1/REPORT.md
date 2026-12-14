@@ -11,13 +11,17 @@ Status: complete automated source inventory; partial manual genre and scene revi
 
 The initial scan (run 49334746479) found nine previously reviewed stories, 211 story candidates, 16 conflicting signals, 272 other-format candidates and 339 unclassified passages.
 
-After reading the full Grade 1 corpus and selected higher-grade passages, review-decisions.json records 102 manual decisions:
-- 81 confirmed stories or short everyday narrative/recounts (67 in Grade 1).
+After reading the full Grade 1 and Grade 2 corpora and selected higher-grade passages, review-decisions.json records 230 manual decisions:
+- 141 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2).
 - Three confirmed chapter extracts, tracked separately.
-- 14 confirmed other-format texts.
-- Four borderline descriptive texts, requiring a scope decision.
+- 77 confirmed other-format texts.
+- Nine borderline descriptive texts, requiring a scope decision.
 
-The remaining 745 rows are not manually reviewed: 159 story candidates, 16 conflicting signals, 269 other-format candidates, 301 unclassified. Four borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+The remaining 617 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+
+## Grade 2 review checkpoint
+
+All 128 Grade 2 variants were read individually: 60 confirmed narratives, 63 other-format texts and five borderline descriptions. Breakdown (story / other / borderline): Afrikaans HL 29 / 38 / 2; Afrikaans FAL 6 / 1 / 3; English HL 15 / 20 / 0; English FAL 10 / 4 / 0. The five borderline passages are Goeie maats, Ons klas se werkies, Ouma se kleipot, Ons dorpie and Tannie Rina se kombuis. Keep these out of the confirmed story production queue pending scope review. All 128 decisions use exact source keys and the previously verified passage text hashes; no duplicate or missing Grade 2 decision was found. Commit 7422f7af968f7bfa01dc860e43d4a2840a0513a8. Grade 1 and Grade 2 are now individually reviewed; remaining by grade: 3 (107), 4 (126), 5 (117), 6 (118), 7 (149). This checkpoint does not approve illustration briefs, scene safety, cross-language sharing or artwork. The catalogue workflow for the new decisions must be checked separately.
 
 ## Catalogue deliverables
 
