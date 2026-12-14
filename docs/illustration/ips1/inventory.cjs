@@ -1,0 +1,111 @@
+// IPS1: read-only catalogue; never used to select runtime artwork.
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const cp = require("node:child_process");
+const out = process.argv[2];
+if (!out) throw Error("Specify a report output folder");
+fs.mkdirSync(out, { recursive: true });
+const hash = x => crypto.createHash("sha256").update(x).digest("hex");
+const count = (xs, key) => xs.reduce((a,x) => { const k=key(x); a[k]=(a[k]||0)+1; return a; }, {});
+const root = "data/questions";
+const paths = fs.readdirSync(root).sort().flatMap(s => {
+  const dir = path.join(root,s);
+  return fs.statSync(dir).isDirectory() ? fs.readdirSync(dir).filter(f=>f.endsWith(".json")).sort().map(f=>path.join(dir,f)) : [];
+});
+const banks = new Map(paths.map(f=>[f,JSON.parse(fs.readFileSync(f,"utf8"))]));
+const refs = new Map(), missing = [], inherited = [];
+const idOf = (file,key,language) => JSON.stringify([file,key,language]);
+for (const [file,bank] of banks) {
+  for (const q of bank.questions || []) {
+    if (typeof q.passage !== "string") continue;
+    const sibling = file.replace(/-written\.json$/, ".json");
+    const source = Object.hasOwn(bank.passages||{},q.passage) ? file :
+      sibling !== file && Object.hasOwn(banks.get(sibling)?.passages||{},q.passage) ? sibling : null;
+    if (!source) { missing.push({file,id:q.id,key:q.passage}); continue; }
+    if (source !== file) inherited.push({file,id:q.id,source,key:q.passage});
+    for (const language of Object.keys(banks.get(source).passages[q.passage])) {
+      const id = idOf(source,q.passage,language);
+      if (!refs.has(id)) refs.set(id,[]);
+      refs.get(id).push({
+        file,id:q.id,objective:q.objective||null,format:q.format||null,
+        term:Number(/\bT([1-4])\b/.exec(q.id||"")?.[1])||null,
+        language,payload:q[language]||null,answer:q.answer??null,
+        marks:q.marks??null
+      });
+    }
+  }
+}
+const pilot = require(path.resolve("mobile/storyReview.json"));
+const reviewed = new Map(pilot.map(r=>[idOf(r.source,r.key,r.language),r]));
+const extraPath = path.resolve("docs/illustration/ips1/review-decisions.json");
+const extra = fs.existsSync(extraPath) ? JSON.parse(fs.readFileSync(extraPath,"utf8")) : [];
+const extraMap = new Map(extra.map(r=>[idOf(r.source,r.key,r.language),r]));
+const narrative = /(?:^|[-_])(?:story|stories|novel|novelle|verhaal|storie|kortverhaal|fable|fabel|folktale|volksverhaal|sprokie|fairytale)(?:$|[-_0-9])/i;
+const other = /(?:^|[-_])(?:drama|play|toneel|toneelstuk|dialoog|dialogue|poem|poetry|gedig|poesie|poësie|rympie|rhyme|news|newspaper|koerant|koerantberig|nuus|berig|info|information|informational|inligting|inligtingsteks|weather|weer|report|verslag|letter|brief|diary|dagboek|email|epos|poster|plakkaat|advert|advertisement|advertensie|ad|notice|kennisgewing|instructions|instruksies|recipe|resep|form|vorm|graph|grafiek|table|tabel|cartoon|comic|strokiesprent|map|kaart|schedule|rooster|menu|spyskaart|interview|onderhoud|visual|visueel)(?:$|[-_0-9])/i;
+const storyPrompt = /\b(?:story|stories|plot|main character|narrator|short story|novel|fable|folktale|fairy tale|storie|stories|verhaal|kortverhaal|hoofkarakter|karakters|verteller|novelle|fabel|volksverhaal|sprokie)\b/i;
+const otherPrompt = /\b(?:poem|stanza|rhyme|newspaper|article|advertisement|recipe|stage direction|play script|letter|diary|gedig|strofe|rym|koerant|berig|advertensie|resep|verhoogaanwysing|toneelstuk|brief|dagboek)\b/i;
+const rows = [];
+for (const [file,bank] of banks) {
+  for (const [key,variants] of Object.entries(bank.passages||{})) {
+    for (const [language,p] of Object.entries(variants)) {
+      if(typeof p.title!=="string"||typeof p.text!=="string")throw Error("Unexpected passage shape "+file+":"+key);
+      const id = idOf(file,key,language);
+      const questions = refs.get(id)||[];
+      const prompts = questions.map(q=>q.payload?.prompt||"");
+      const signals = [];
+      if(narrative.test(key)) signals.push("narrative-key");
+      if(prompts.some(q=>storyPrompt.test(q))) signals.push("narrative-question");
+      if(/(?:\bChapter\s+\d+|\bHoofstuk\s+\d+|\bshort story\b|\bkortverhaal\b)/i.test(p.title)) signals.push("narrative-title");
+      if(other.test(key)) signals.push("other-key");
+      if(prompts.some(q=>otherPrompt.test(q))) signals.push("other-question");
+      if(/^(?:CHARACTERS|KARAKTERS):\s/m.test(p.text)) signals.push("cast-list");
+      if(/^(?:TEXT|TEKS)\s+[AB12]\s*:/mi.test(p.text)) signals.push("multi-text");
+      const positive = signals.some(s=>s.startsWith("narrative"));
+      const negative = signals.some(s=>!s.startsWith("narrative"));
+      let status=positive&&negative?"conflicting-signals":positive?"story-candidate":negative?"other-format-candidate":"unclassified";
+      let review=null;
+      const prior=reviewed.get(id);
+      if(prior){
+        if(prior.title!==p.title||prior.text!==p.text)throw Error("Stale R4.1 snapshot "+id);
+        status="confirmed-story"; review={basis:"R4.1 exact source review",characters:null,setting:null};
+      }
+      const manual=extraMap.get(id);
+      if(manual){
+        if(manual.title!==p.title||manual.textSha256!==hash(p.text))throw Error("Stale IPS1 review "+id);
+        status=manual.status; review=manual;
+      }
+      rows.push({id,file,key,language,subject:bank.subject||file.split("/")[2],grade:Number(bank.grade)||Number(/grade(\d+)/.exec(file)?.[1]),
+        terms:[...new Set(questions.map(q=>q.term).filter(Boolean))].sort(),title:p.title,text:p.text,
+        textSha256:hash(p.text),exactContentSha256:hash(JSON.stringify([p.title,p.text])),status,signals,review,
+        questionCount:questions.length,questions,artwork:{status:"not-created",approvedQuestionIds:[],sharedWith:[]}});
+    }
+  }
+}
+const exact = new Map(), bodies=new Map(), titles=new Map(), variants=new Map();
+for(const row of rows){
+  for(const [map,k] of [[exact,row.exactContentSha256],[bodies,row.textSha256],[titles,row.title.trim().toLowerCase()],[variants,JSON.stringify([row.file,row.key])]]){
+    if(!map.has(k))map.set(k,[]);map.get(k).push(row);
+  }
+}
+const groups = [...exact].map(([hash,rs])=>({hash,members:rs.map(r=>r.id),statuses:[...new Set(rs.map(r=>r.status))],title:rs[0].title,language:[...new Set(rs.map(r=>r.language))]}));
+const confirmedGroups=groups.filter(g=>g.statuses.includes("confirmed-story"));
+const candidates=groups.filter(g=>g.statuses.some(s=>["story-candidate","conflicting-signals","confirmed-story"].includes(s)));
+const duplicateGroups=groups.filter(g=>g.members.length>1);
+const titleCollisions=[...titles].filter(([,rs])=>new Set(rs.map(r=>r.exactContentSha256)).size>1).map(([title,rs])=>({title,members:rs.map(r=>({id:r.id,hash:r.exactContentSha256}))}));
+const sameBodyDifferentTitle=[...bodies].filter(([,rs])=>new Set(rs.map(r=>r.exactContentSha256)).size>1).map(([hash,rs])=>({hash,members:rs.map(r=>r.id)}));
+const bilingual=[...variants].filter(([,rs])=>new Set(rs.map(r=>r.language)).size>1).map(([key,rs])=>({key,members:rs.map(r=>r.id),status:"requires-equivalence-review"}));
+const summary={snapshot:cp.execSync("git rev-parse HEAD",{encoding:"utf8"}).trim(),files:paths.length,filesWithPassages:[...banks.values()].filter(b=>Object.keys(b.passages||{}).length).length,storedVariants:rows.length,uniqueExactTitleText:groups.length,uniqueExactBodies:bodies.size,duplicateGroups:duplicateGroups.length,duplicateRows:rows.length-groups.length,titleCollisionGroups:titleCollisions.length,sameBodyDifferentTitleGroups:sameBodyDifferentTitle.length,bilingualSameKeyGroups:bilingual.length,confirmedStoryRows:rows.filter(r=>r.status==="confirmed-story").length,confirmedStoryExactGroups:confirmedGroups.length,candidateExactGroupsIncludingConfirmed:candidates.length,byStatus:count(rows,r=>r.status),byGrade:count(rows,r=>r.grade),byLanguage:count(rows,r=>r.language),linkedQuestionReferences:[...banks.values()].reduce((n,b)=>n+(b.questions||[]).filter(q=>typeof q.passage==="string").length,0),questionVariantLinks:rows.reduce((n,r)=>n+r.questionCount,0),inheritedWrittenReferences:inherited.length,missingReferences:missing.length,missingLanguagePayloads:rows.reduce((n,r)=>n+r.questions.filter(q=>!q.payload).length,0),unreferencedVariants:rows.filter(r=>!r.questionCount).length,sourceHashes:Object.fromEntries(paths.map(f=>[f,hash(fs.readFileSync(f))]))};
+const result={summary,rows,groups,duplicateGroups,titleCollisions,sameBodyDifferentTitle,bilingual,missing,inherited};
+const write=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2)+"\n");
+write("master-catalogue.json",result);
+write("summary.json",summary);
+write("story-production-queue.json",rows.filter(r=>["confirmed-story","story-candidate","conflicting-signals"].includes(r.status)));
+write("review-queue.json",rows.filter(r=>r.status!=="confirmed-story").map(r=>({id:r.id,title:r.title,text:r.text,status:r.status,signals:r.signals,hash:r.textSha256,questions:r.questions.map(q=>({id:q.id,prompt:q.payload?.prompt,format:q.format}))})));
+const csvEscape=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+const cols=["file","key","language","grade","terms","title","status","signals","textSha256","exactContentSha256","questionCount"];
+fs.writeFileSync(path.join(out,"catalogue.csv"),cols.join(",")+"\n"+rows.map(r=>cols.map(k=>csvEscape(Array.isArray(r[k])?r[k].join(";"):r[k])).join(",")).join("\n")+"\n");
+const {sourceHashes,...short}=summary;
+console.log("IPS_SUMMARY="+JSON.stringify(short));
+for(const r of rows)console.log("IPS_ROW="+JSON.stringify({id:r.id,title:r.title,status:r.status,hash:r.textSha256,exact:r.exactContentSha256,text:r.text,questions:r.questions.map(q=>q.payload?.prompt)}));
+if(missing.length||rows.some(r=>!r.questionCount))throw Error("Unresolved passage linkage");

@@ -1,0 +1,20 @@
+name: IPS1 story catalogue
+on:
+  push:
+    branches: [learners-ips1-story-inventory]
+    paths: ["docs/illustration/ips1/inventory.cjs", "docs/illustration/ips1/review-decisions.json", ".github/workflows/ips1-catalogue.yml"]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node docs/illustration/ips1/inventory.cjs /tmp/ips1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ips1-story-catalogue
+          path: /tmp/ips1/
