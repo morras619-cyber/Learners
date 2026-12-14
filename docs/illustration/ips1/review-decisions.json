@@ -8682,5 +8682,1761 @@
     "characters": null,
     "setting": null,
     "reason": "Read full passage; instructional, informational, poetic, news, persuasive, review or other non-story format, outside the prose story queue."
+  },
+  {
+    "source": "data/questions/afrfal/grade7-written.json",
+    "key": "opsom-houer",
+    "language": "af",
+    "title": "'n Biblioteek in 'n houer",
+    "textSha256": "b17df75db68621f2705fb921805ff30f65d7d8946d346e105f4aa2e992cbcb96",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7-written.json",
+    "key": "opsom-aansluitvorm",
+    "language": "af",
+    "title": "Hoe vul jy 'n aansluitingsvorm in?",
+    "textSha256": "30bd74f1b0cd75a8fa7dc69068ea9c093d8e9a6ef7df2477db86eb22bad9dcdd",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7-written.json",
+    "key": "opsom-notule",
+    "language": "af",
+    "title": "Hoe skryf jy 'n notule?",
+    "textSha256": "a588963ca25d65073ae576d0ddb0c7d89f6e90ec0416236c7c7657052da27aa4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-verhaal",
+    "language": "af",
+    "title": "Die fiets",
+    "textSha256": "028541396f44402f1d86ee5dbf1f711e2ccbcaca8e08e1a0ba7a28c117bec6c7",
+    "status": "confirmed-story",
+    "characters": [
+      "Themba",
+      "Kevin",
+      "Oom Piet"
+    ],
+    "setting": "Street, shop and workshop",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Ma se kombuis",
+    "textSha256": "96d7d49e7812f8dcad6698b814e6cff2a733fb2751e47b15a35b2ab9e73b731d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-strokie",
+    "language": "af",
+    "title": "Strokiesprent: Die selfie",
+    "textSha256": "888afe4d13f2018aeab6f7ae8e61b0a905b70d63b62ec75f2b2b9977651b8ddc",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-roman",
+    "language": "af",
+    "title": "Uit die roman 'Die laaste span'",
+    "textSha256": "89af67e2f1c705c2b22d2a7d3092470cf2b5ae1f09f559e260d08762aa1e4bee",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Coach Mabaso",
+      "Lebo",
+      "Jaco",
+      "teammates"
+    ],
+    "setting": "Dusty sports field",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-verhaal2",
+    "language": "af",
+    "title": "Ouma se resep",
+    "textSha256": "8d226eda7b3e8b92e4b964cc5f0972ddc327e81ee3a6965add9ca7e897b1fdc0",
+    "status": "confirmed-story",
+    "characters": [
+      "Lerato",
+      "Ouma Rosie"
+    ],
+    "setting": "Home kitchen, grandmother's bedside and church bazaar",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-artikel",
+    "language": "af",
+    "title": "Skermtyd: is dit regtig so sleg?",
+    "textSha256": "45a44123b8ef24e0b447a361cd2f4f6352372814c719c3efff8f791db6a13786",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-plakkaat",
+    "language": "af",
+    "title": "Advertensie: SUPERSAP",
+    "textSha256": "8651cbb9e2894491345389a3faf5a423d7fe0d8e638a9d492044b6e4cc846abc",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-instruksie",
+    "language": "af",
+    "title": "Hoe om 'n groentetuin in 'n bak te plant",
+    "textSha256": "4ec833f7013b775018e4e45f723f76ff7d9dd566e01d51a6be9a330985cb488e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Die taxi",
+    "textSha256": "a6755848fae1863a9a44198e6ccf2665683927367f191f46cd6c98ce2fe6d325",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-roman",
+    "language": "af",
+    "title": "Uit die roman 'Seun van die see'",
+    "textSha256": "5920d13916306fddf9c89b5b2e7d7cbf3bd78fc911cb3f258fcc807cfa24d730",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Sipho",
+      "mother",
+      "Oom Frans",
+      "villagers",
+      "father (missing at sea)"
+    ],
+    "setting": "Harbour and quay at sunset",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-vorm",
+    "language": "af",
+    "title": "Aansoekvorm: Skoolkoor",
+    "textSha256": "f483a743c7df88e712ec716295571e5b94071dc474dee09b38e2699bcc44404a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-radio",
+    "language": "af",
+    "title": "Radiodrama: Die stem in die nag",
+    "textSha256": "dc2f27452970681951000b403e623aba1e88800753b39f309637555abb6a6795",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-volksverhaal",
+    "language": "af",
+    "title": "Die jakkals en die wolf se stryd oor die vis",
+    "textSha256": "67082c9777388e1541e347c2a858d967e4c45cde8d46b985c0992ad177839252",
+    "status": "confirmed-story",
+    "characters": [
+      "Jackal",
+      "Wolf",
+      "farmer"
+    ],
+    "setting": "Road and fish wagon",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-toneel",
+    "language": "af",
+    "title": "Toneel uit 'Die erfenis'",
+    "textSha256": "56c875d604ef374ad0e77d82b15eb00fd9794f790ad23e633705c965acd9595f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-infografika",
+    "language": "af",
+    "title": "Infografika: Water in Suid-Afrika",
+    "textSha256": "601fcb866a3f00e0277e7f910226b879e354775b5f106054e7c4eb017f496208",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t4-kaart",
+    "language": "af",
+    "title": "Kaart van die skoolkamp",
+    "textSha256": "5b450bac0d0559436349e2a3af618b77de31103c8ad853fcf164591e9f0bc97b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t4-notule",
+    "language": "af",
+    "title": "Notule van die leerderraadsvergadering",
+    "textSha256": "48a2090b2d8c5ccf30cf2e1f222252511fe072914709fe5622c368139bc6d070",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t4-epos",
+    "language": "af",
+    "title": "E-pos",
+    "textSha256": "68b4c1b75cc09405dc3e400901381fb12d407e71df7c2e95543d3dc9c950ea19",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-mis",
+    "language": "af",
+    "title": "Water uit die mis",
+    "textSha256": "5898438d5a9b948ec2608ffc31d1e53012a9db208a08d61771fc02028b904380",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-vorm",
+    "language": "af",
+    "title": "Hoe vul jy 'n vorm reg in?",
+    "textSha256": "6e3208b6d85bf41e10ed30128aad71c32035f697697e493047a5c75e3c6bf4cb",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-spekboom",
+    "language": "af",
+    "title": "Die spekboom: klein blare, groot taak",
+    "textSha256": "fb0f0b6ad8f25eea8dfbbf5df2e9466b6aec894e9a3af0677d3b924645c48400",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-kortverhaal",
+    "language": "af",
+    "title": "Die tweede kans",
+    "textSha256": "b9ac9a9c9fbbf94244220377897ff7af181ea0e07d920562d230b86b16368715",
+    "status": "confirmed-story",
+    "characters": [
+      "Karabo",
+      "Mr Bester",
+      "principal",
+      "passers-by"
+    ],
+    "setting": "Rainy bus stop, roadside and principal's office",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Ma se stem",
+    "textSha256": "76a3a88cecd97c6e9572a4cea1d887ac9a7c6cc93db69578c8a73a1d79570160",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-strokie",
+    "language": "af",
+    "title": "Spotprent: Die nuwe speelgrond",
+    "textSha256": "91daf17d44bc02d408ffc23d57d7f460e4246d5c5613b8f8198ed11760949711",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-roman",
+    "language": "af",
+    "title": "Uit die roman 'Seisoen van Stof' - Hoofstuk 3",
+    "textSha256": "fda997cbc2773fda59aab4acd028b05c256c581e6850978d88e3e176deb28b75",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Ruan",
+      "father",
+      "mother",
+      "cow",
+      "neighbour Dlamini (mentioned)"
+    ],
+    "setting": "Drought-stricken farm",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-pikkewyne",
+    "language": "af",
+    "title": "Die pikkewyne van Boulders",
+    "textSha256": "a96ec2fac79263331bf3ed4e4a4aa90d46c39748b886e811665bb7d23b6206ac",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-toespraak",
+    "language": "af",
+    "title": "Toespraak deur die hoofleier",
+    "textSha256": "2ab364f8e712da9914ad1fc6f423115c8a62b3813d0c2be485f6cc41575728d1",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-plakkaat",
+    "language": "af",
+    "title": "Plakkaat",
+    "textSha256": "0729f8342869fa1c9e786c497416f4c55ee1b168e30ec76c7e2336cc7e807522",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-resep",
+    "language": "af",
+    "title": "Hoe om 'n eenvoudige waterfilter te maak",
+    "textSha256": "23e21b7f8f02895ae966129d5f6e82212c5cf2045f4c44a556bfa627aa854da1",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Skooltoe",
+    "textSha256": "13a699d5ba166ec6de565b1ab9692919c2cf02142319dc0fb1745882240f9911",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-roman",
+    "language": "af",
+    "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
+    "textSha256": "86dd164c20b3d2b0718c833c57635f3214196a030cdea539f7ea143a721f79c5",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Lindi",
+      "Thabo",
+      "Mr Venter (mentioned)"
+    ],
+    "setting": "Basement with shelves and files",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-vorm",
+    "language": "af",
+    "title": "Hoe om 'n aansoekvorm in te vul",
+    "textSha256": "fe0080b83ec82920966fc63b36a95955037361dff3698bf444fe6fc37cdc9a41",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-radiodrama",
+    "language": "af",
+    "title": "Radiodrama: 'Stemme in die Storm'",
+    "textSha256": "be903e71dc56fef54fdeb6af69c320971dfff6242dba00ed4a996ed9c43aaca6",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-volksverhaal",
+    "language": "af",
+    "title": "Hoekom die skilpad 'n dop dra (volksverhaal)",
+    "textSha256": "8eb9d4f442e54281de9778c7e84bd03af3337b26c993ec7341998c49c94daa68",
+    "status": "confirmed-story",
+    "characters": [
+      "Tortoise",
+      "Lion",
+      "other animals"
+    ],
+    "setting": "Mythical waterhole, feast and rocky ground",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+    "textSha256": "8dbfd8ec106e048a16573e7affebd1d96799e567a7dcaa2b4d18ee2ba606eae8",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-kortverhaal",
+    "language": "af",
+    "title": "Die rooi fiets",
+    "textSha256": "1803a501a866b9ccaf59a4df9fe50be5b9533cb1a5f660d39837f716aa7ba98f",
+    "status": "confirmed-story",
+    "characters": [
+      "Jabu",
+      "Pule",
+      "Pule's mother",
+      "Tant Marie (mentioned)"
+    ],
+    "setting": "Bicycle shop, neighbourhood and Jabu's home",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-twiets",
+    "language": "af",
+    "title": "Twiets van die munisipaliteit",
+    "textSha256": "a79237a15f25092a1a06db5278b586366888f9c23e686225a775f80193157c07",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-kaart",
+    "language": "af",
+    "title": "Kaart van die natuurreservaat, in woorde",
+    "textSha256": "fe1e4e01de2e71b07d85ea9578109c4c50b16d91b72257682fecd3b67ed5c8ea",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-notule",
+    "language": "af",
+    "title": "Notule van die Ekoklub se vergadering",
+    "textSha256": "8f36f2d25a746c859b0157d116f6be3466c16d83bd2ac1cf462dcba157cfb898",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-strooibiljet",
+    "language": "af",
+    "title": "Strooibiljet",
+    "textSha256": "00697f010256a4268295546fba10cab3a845a805c78e3877c19f2259c4cfbb41",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-grafiek",
+    "language": "af",
+    "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
+    "textSha256": "9faec13bca007e25113312eed468ab2b539ba60ca5ccf0a25e54cc046e3ce5ab",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-bye",
+    "language": "af",
+    "title": "Bye: klein werkers met 'n groot taak",
+    "textSha256": "07ac42c875fa6d7bc70b1b3f22f459587202a7e500d1e037cbc974ae5322ffb3",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-berig",
+    "language": "af",
+    "title": "Koerantberig",
+    "textSha256": "cd63b7b34fc346b5e51f6c372003ef299adf1e3dc18d24698ee1f61d7dd30999",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-advertensie",
+    "language": "af",
+    "title": "Advertensie",
+    "textSha256": "522c74e284fc007d7ad8f72a11dc3bbd4ab71a61ca61a3eeb60d0ebe72787207",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-roete",
+    "language": "af",
+    "title": "Rigtingaanwysing: van die skool na die gemeenskapsbiblioteek",
+    "textSha256": "0f14f2840b8db007b0b251232a9a6f9cff653ffae4e0cc5c307bc04b4266b54f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-strokie",
+    "language": "af",
+    "title": "Strokiesprent: Die groot wedstryd (vier prente)",
+    "textSha256": "39f8375bd7fea3fbc5804299198e81cde2a351fdbcc76a447d820f5506d7ad3c",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-drama",
+    "language": "af",
+    "title": "Jeugdrama: 'Die talentkompetisie' (toneel 2)",
+    "textSha256": "20bc70552deea633f5afe642a414ef3d5833879ada7e8d70f882db64056293f9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "Die wind",
+    "textSha256": "fb139e81d14a4b7ad3e1c188099b12d08e048ffc4b93b2c36c713fc7c944af2b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-volksverhale",
+    "language": "af",
+    "title": "Navorsingsnotas: Volksverhale",
+    "textSha256": "c29ade5e84b33bde16f329c0517f528519651ec786b2647aa0a360927bfe1184",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-rubriek",
+    "language": "af",
+    "title": "Nasienrubriek: Radiodrama-teks (30 punte)",
+    "textSha256": "4cdd543edfb55688e0cf6a96c2e0c51528d7fb89b80669a6c3d0c479d96fe9c6",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-infografika",
+    "language": "af",
+    "title": "Infografika: Waar gebruik ons skool water? (in woorde)",
+    "textSha256": "42e193e0515f123379d769c5136c18270ae8a166255af53f9daf1987baa4dd9a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "title": "Oggend in die stad",
+    "textSha256": "1f3c03dd938d25aceaaa3c3080698733800448c0ba3a18118bb37126c4ab1fc5",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-kennisgewing",
+    "language": "af",
+    "title": "Kennisgewing",
+    "textSha256": "6ba0b1b7d039354b749884c1e82b571eb3d1bd08bf062a5e3ef5c8d9247b0e4d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-epos",
+    "language": "af",
+    "title": "E-pos",
+    "textSha256": "199272738757046d49edea0e51f9762bbb5fedbd91c439c422db864d2428bbd0",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7-written.json",
+    "key": "t1-summary",
+    "language": "en",
+    "title": "The library that comes to you",
+    "textSha256": "15d31567be71766f1d740cf5b5b69c5f9cdd52cd62bb2d0c0ecf3d9d36a3d07a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7-written.json",
+    "key": "t2-summary",
+    "language": "en",
+    "title": "From kitchen scraps to rich compost",
+    "textSha256": "e9d2fe16bd1fb3f0b1d0f0ebb1bf28c0bf5a509a26742a3b32ecfb75ab6a51f1",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7-written.json",
+    "key": "t4-summary",
+    "language": "en",
+    "title": "Email: Beach clean-up",
+    "textSha256": "2718a2ecfd7eef4af619bc3d8e3762e99fe56ef8935eb7b849968456b82e0b3d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "title": "Morning in the Township",
+    "textSha256": "2f6037956f8c77b60afe8605130d7a5a6abac1a719d8fd378147ef0432aee73a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'The Lion's Footprint' - Chapter 1",
+    "textSha256": "6d00672ef17fd245fbbf5183c3e8ee271580d90ce4894f1d714700c2a53e7573",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "First-person narrator",
+      "Baba (recalled)"
+    ],
+    "setting": "Near Kruger Park, path to water pump",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-taxi",
+    "language": "en",
+    "title": "The Taxi Ride",
+    "textSha256": "503174ff4f1ae0964299eeaaa7593dda25f55347a76369406285ae7bfa9be9de",
+    "status": "confirmed-story",
+    "characters": [
+      "Mr Dube",
+      "older woman",
+      "passengers"
+    ],
+    "setting": "Taxi between Mamelodi and Pretoria",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-magazine",
+    "language": "en",
+    "title": "Too much screen time?",
+    "textSha256": "8dc8cc2663208d6496801ddf1735bd0640917f2b4d04e141f292a591fb1cbace",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-poster",
+    "language": "en",
+    "title": "Poster: Stop bullying!",
+    "textSha256": "60b44068777d36cdd278d8c69747b9f7916602c979619b0455cc2434ee6fd2d0",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-recipe",
+    "language": "en",
+    "title": "Recipe: Pap and chakalaka",
+    "textSha256": "79d6dc074230898e9e34487d03857ddaf4e417a6686065f008ccf5360ea0c24c",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-novel",
+    "language": "en",
+    "title": "From 'Running Home' - Chapter 7",
+    "textSha256": "9aa42d872402821ef5483fe8c81c34fc09107669a513b739ef32f1cf965ee873",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Karabo",
+      "Kgosi",
+      "other runners"
+    ],
+    "setting": "Running track",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-form",
+    "language": "en",
+    "title": "School sports registration form",
+    "textSha256": "2420bd29df160e09c6dde9641fe9b322723594c9334b7b887de886405314029b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-radio",
+    "language": "en",
+    "title": "Lost Signal (a radio drama)",
+    "textSha256": "30081a2656f8b801f63753442058ac02ed845a3f070e2f1776e2d5f0f35ce050",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: Penguins of Boulders Beach",
+    "textSha256": "78388512726a4afd367620139be82f9d2f67eacb035b6061110f7f3ad2cff0f2",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-folk",
+    "language": "en",
+    "title": "Why the Hyena Laughs (a folktale)",
+    "textSha256": "b9ad74790e5db04a4d88cb536f0d0732161efbf7264cc8404eda9e2551a458b6",
+    "status": "confirmed-story",
+    "characters": [
+      "Hyena",
+      "other animals",
+      "birds",
+      "Rain Spirit"
+    ],
+    "setting": "Mythical forest",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-infographic",
+    "language": "en",
+    "title": "Infographic: Save electricity at home",
+    "textSha256": "2d6cc9a2e02b185bf768202d80fc8e314ce79ebdee0dde7ee43b6e4486e56170",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-map",
+    "language": "en",
+    "title": "Map of the town centre (described in words)",
+    "textSha256": "43c443d4e116b6146738bf9258aa9246e0a8eb2e0f914fcc58ec9dac95df5caf",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-agenda",
+    "language": "en",
+    "title": "Notice and agenda: Learner Council meeting",
+    "textSha256": "d1ad9a7ac066b89e9f83e513a10b146752a878551100fb272b833be1f8fa9cfa",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-email",
+    "language": "en",
+    "title": "Email to a pen pal",
+    "textSha256": "6451c66a95856ee7e195d8f2bca73f91e5048ccb3d3d13149415428039dcab47",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-cartoon",
+    "language": "en",
+    "title": "Cartoon (described in words)",
+    "textSha256": "8169d163238e93e3ce74e260460d0b0da381b057bc6413259246106e088f87e8",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-graph",
+    "language": "en",
+    "title": "Graph (described in words): Rainfall in Durban",
+    "textSha256": "6b1a0f0006fd7161dcf0d54dc51d7eb471577b95a531348d80553c15a76253bc",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem-rain",
+    "language": "en",
+    "title": "Waiting for Rain",
+    "textSha256": "8ebca98a9d6ffbd7618d6a105aaff0d5e4c2485b2a032b56a10b5e5a32469085",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-comic",
+    "language": "en",
+    "title": "Comic strip (described in words)",
+    "textSha256": "90e13a60e9f9bff2274865f0932b9bcac61eff892e599a8b92236cf776ab4c88",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-novel-river",
+    "language": "en",
+    "title": "From 'Across the Flooded River' - Chapter 3",
+    "textSha256": "804b89a767e34d786d47e70cb2be1b834ef4e2f5a41f19123ed4fec95a4f2d0d",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Nomsa",
+      "grandfather"
+    ],
+    "setting": "Flooded river and distant bridge",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-research-steps",
+    "language": "en",
+    "title": "How to do a research project",
+    "textSha256": "11e974759eda31d0ce3f4f46c5dfd1c4cabb09d47fabab782a2b8cf2058c192a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-news-garden",
+    "language": "en",
+    "title": "Learners grow food for their school",
+    "textSha256": "66bc5c582e895be0032e45ffb2a55fe1b6c1bd97fd8c93cc73282cb75551d08f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-advert",
+    "language": "en",
+    "title": "Advertisement: Kopano Oats",
+    "textSha256": "b4f1f012eb2fd6c66de9bac7c0e3df92672996ff8467fd2cc444248d3148ebe1",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-spekboom",
+    "language": "en",
+    "title": "How to grow a spekboom from a cutting",
+    "textSha256": "7200039a97b73004609a269120f334c74d7a2e59367997840ab2a37b4c478199",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-poem-kettle",
+    "language": "en",
+    "title": "The Kettle",
+    "textSha256": "e050fa1c80ee45f3f2093fc84e33086bb5b968aa47be3c10b8e2ea9d60ea3500",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-novel-spaza",
+    "language": "en",
+    "title": "From 'Gogo's Corner Shop' - Chapter 2",
+    "textSha256": "2414cf84094d0a3e9fb5b8d6a58243eb677ab849eb63dd4facddfe0fb57fa8de",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Gogo Mabena",
+      "Lwazi",
+      "neighbours"
+    ],
+    "setting": "Corner spaza shop",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-cartoon-bin",
+    "language": "en",
+    "title": "Cartoon (described in words)",
+    "textSha256": "26354c5a9612ac2772e643fb18ac1e0273f5ceb3a7e8c91bf2686a12be625652",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-library-form",
+    "language": "en",
+    "title": "Library membership application form",
+    "textSha256": "b37953183a9b7bbd6fe30088a0bae41122601b63670898cebdf54270bc6eec6f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-play-trophy",
+    "language": "en",
+    "title": "The Missing Trophy (a short play)",
+    "textSha256": "cfee97efbdcbfa2890d7a21757aac1410c7e1adc204242927e5b3538915305b2",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-poem-candle",
+    "language": "en",
+    "title": "Load-shedding Night",
+    "textSha256": "8a48c1925d23c1c55dc262ffe6aa3e69995273ebf4d7a52f386be77723df9241",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-research-baobab",
+    "language": "en",
+    "title": "Research notes: The baobab tree",
+    "textSha256": "510750883cb50d8cc39ee0201ebd5cb5b8ecb2c9ba1c5abdecb1de06f73a659f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-folk-chameleon",
+    "language": "en",
+    "title": "Why Chameleon Changes Colour (a folktale)",
+    "textSha256": "1b25d4cb0bbc9ff2d66f5af5ac7f36454a104b6a743a5d8fb1eac14cd2859fca",
+    "status": "confirmed-story",
+    "characters": [
+      "Chameleon",
+      "Sunbird",
+      "other animals"
+    ],
+    "setting": "Waterhole, veld and river",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-mindmap-water",
+    "language": "en",
+    "title": "Mind map: Saving water in our town",
+    "textSha256": "2f3afe95c1ad957859c6b8cab0c9da14ec824dabce668f6d9a1e6d8868039def",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-posts-water",
+    "language": "en",
+    "title": "Posts on a town's social media page",
+    "textSha256": "5f4e7ef9461e0084e5724c2fd639c400afd451e902fa50d48c7656894e9c29df",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-map-village",
+    "language": "en",
+    "title": "Map of a village and directions to the clinic",
+    "textSha256": "d3f21d61cba85680789439e5b6a8e3496fe66e77843b9945ef535cdce78512c1",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-poem-sea",
+    "language": "en",
+    "title": "At the Sea",
+    "textSha256": "54d170f273375386331dfa7683cbf5f4b8a97361c06a121a62fbf9eac39d923b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-minutes-eco",
+    "language": "en",
+    "title": "Minutes of the Eco Club meeting",
+    "textSha256": "f5febe1737a40a58b5ad9e4a67da3110c76db414b0c561ceced8eee82e8229d5",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-pie-travel",
+    "language": "en",
+    "title": "Pie chart (described in words): How learners travel to school",
+    "textSha256": "f9fd2775cc05e37ba8f930cccf17faac6a32b31a08bc9fb7d9f5d12e56301866",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-diary-spelling",
+    "language": "en",
+    "title": "Diary entry",
+    "textSha256": "40b6af1f7c30960efef64539e396ebb8e4eb1e20f14a04f4b47e4c5e30f183a9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-flyer-cleanup",
+    "language": "en",
+    "title": "Flyer: Community clean-up day",
+    "textSha256": "56abc4adbd6452804f672fca9bcfffc81bafe5fb99d7bab50e19674fa25c3d82",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-line-temp",
+    "language": "en",
+    "title": "Line graph (described in words): Temperature on one day",
+    "textSha256": "1d8ac2048cde5534cb610215b93dfb6d4a8516a534ee958d3d637c15f10aaa1e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7-written.json",
+    "key": "summary-t1",
+    "language": "en",
+    "title": "Learners turn plastic into bricks",
+    "textSha256": "a70f6c79e8466c062506b882025c2def744548bf1ca98ca472bc38d133b97860",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7-written.json",
+    "key": "summary-t2",
+    "language": "en",
+    "title": "Making mealie bread",
+    "textSha256": "3401f6f16bb33377c47bd5f904864b6cddd06bebb6888f35898bdfa1cf8366a3",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7-written.json",
+    "key": "summary-t4",
+    "language": "en",
+    "title": "Minutes of the Eco Club meeting",
+    "textSha256": "4709508263a4d0d6e3a0838b282ef549f5a84e3c804381cccf644b33fd44fdee",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "title": "Highveld Storm",
+    "textSha256": "c6e65a53f4db69f1c588810467952a9d76e3f4128e422f27533af51e245a719f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'River of Stones' - Chapter 1",
+    "textSha256": "c09a15cdd99f41a06eb89a1d61675099e32eb6933dfb0a0a76de34d56ebc2e78",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Ayanda",
+      "Luthando"
+    ],
+    "setting": "Mthatha River and home",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-market",
+    "language": "en",
+    "title": "Market Day",
+    "textSha256": "8e20fb55e7dc1167451d170e255b64c21c1a5780583b56322573db6d320520a2",
+    "status": "confirmed-story",
+    "characters": [
+      "Mama Tshabalala",
+      "Mr Mokoena",
+      "customers",
+      "learners"
+    ],
+    "setting": "Polokwane market",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-article",
+    "language": "en",
+    "title": "Learners turn plastic into bricks",
+    "textSha256": "676e7a5dce7935643f061f8aadea51e7eadae2ac599311b912f338c7f4a7fc86",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-advert",
+    "language": "en",
+    "title": "Advertisement: SPARKLE toothpaste",
+    "textSha256": "f8a933ba7dd040ea5bd5423b4dda9e48f42ef904963023b4c35632b9083e309e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-recipe",
+    "language": "en",
+    "title": "Recipe: Mealie bread",
+    "textSha256": "568201a938cadead11586942b99a191b710bd10f6b9b70dfba778635daccb0cf",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "Grandmother's Hands",
+    "textSha256": "96751c94809b3d721bbc6123d00e0bf4bff6707f9b21653d50a6fa27f0584f37",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-novel",
+    "language": "en",
+    "title": "From 'The Drummer of Kuruman' - Chapter 5",
+    "textSha256": "46a349fe15c077223d93040144294536178bac7b281c6994c54650b1a0787c6f",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Kabelo",
+      "father",
+      "music teacher",
+      "band",
+      "audience"
+    ],
+    "setting": "Performance hall and backyard (recalled)",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-form",
+    "language": "en",
+    "title": "Library membership form",
+    "textSha256": "1cc92810951bf7a31fc95442ff6baac60201b0b50bcceacb5dddb4857f3894cf",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-drama",
+    "language": "en",
+    "title": "The Phone (a short youth drama)",
+    "textSha256": "38287889fa36338072b8d014ed2088310144fa828ce26fc3945788dd6e2e1919",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-poem",
+    "language": "en",
+    "title": "City Night",
+    "textSha256": "94053c5c002d34b23908f4d89fa52b4a2c86ea8f7c641f4616d33f84488713d7",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: The Big Five",
+    "textSha256": "e66df11253b112a0e95f5264bcf088689b50b15f8b829fd22bc385d24ff5ec52",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-folk",
+    "language": "en",
+    "title": "Why the Tortoise Has a Cracked Shell (a folktale)",
+    "textSha256": "009e194852bfe315b6a907271190f2443d5454f3a8c9b09ccbe37a135fed4d51",
+    "status": "confirmed-story",
+    "characters": [
+      "Tortoise",
+      "birds",
+      "host",
+      "Tortoise's wife",
+      "parrot"
+    ],
+    "setting": "Mythical sky feast and ground",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-tweets",
+    "language": "en",
+    "title": "Posts about Water Week",
+    "textSha256": "66bafb53c9b915f23520fff1973e9a90e227039376989024f34c5a1d60c3cd21",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-map",
+    "language": "en",
+    "title": "Directions to the sports day",
+    "textSha256": "1c8e716e2863d9efd4bb860e1e6fe5235225216250845fbba8ecad05a1761655",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-minutes",
+    "language": "en",
+    "title": "Minutes of the Eco Club meeting",
+    "textSha256": "63a37b5890d11fd1859fe6b09d9a36608dfa2172ee6d937147bcc1dbbdcffb8b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-flyer",
+    "language": "en",
+    "title": "Flyer: Spring Fun Run",
+    "textSha256": "6533584ca918d3f654dc032d2b10f546ec52e8324895de4069380d2546de6775",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-diary",
+    "language": "en",
+    "title": "Diary entry",
+    "textSha256": "34412fee49c5dfc90b598b7a0a1b299c80cb07c272d8e03d6485fe92fb97e76c",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-cartoon",
+    "language": "en",
+    "title": "A comic strip (described in words)",
+    "textSha256": "fa533485697f8bcfcb1fc6c9b8741aae54c842bfecadf0f45f1c11e8ee57b2c2",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-graph",
+    "language": "en",
+    "title": "Bar graph (described in words): Learners' favourite sports",
+    "textSha256": "51bc8087a92b8544acbec97fddd279c62204bf1457f5c2da8c1318fd2b991b3a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-bicycle",
+    "language": "en",
+    "title": "Short story: The Borrowed Bicycle",
+    "textSha256": "530c9b2ba602eb60c29dcff82110b8432e09b0b42b4d12438170c29a0f37a97a",
+    "status": "confirmed-story",
+    "characters": [
+      "First-person narrator",
+      "cousin Thabo"
+    ],
+    "setting": "Giyani yard, rocky river path and stoep",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-wind",
+    "language": "en",
+    "title": "Poem: Wind in the Karoo",
+    "textSha256": "ae573a232e5f2354182c2602c6aa735b1ad881b1683bc4b501fc2baa4998d92e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-comic",
+    "language": "en",
+    "title": "Comic strip (described in words): The Speech",
+    "textSha256": "37cbd9db10fafd0fdb73d18ca2d6d5ff1cb5a8c5e07cd0f7cef64998c8ad947d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-lighthouse",
+    "language": "en",
+    "title": "From the novel 'The Keeper's Bottle' - Chapter 3",
+    "textSha256": "ce7ffad6a4af740bda3e1003c67c2a0ead4fd9d05a7d39558729421191452d1d",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Amahle",
+      "Grandpa Bheki"
+    ],
+    "setting": "Rocky coast and lighthouse lamp room",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-research-steps",
+    "language": "en",
+    "title": "Information text: Steps in a research project",
+    "textSha256": "5e99321f8a90a10e4a7bd682c79372dfb1bc7a84c4af8e6d1cb566960a25e36f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-scones",
+    "language": "en",
+    "title": "Short story: The Scone Girl",
+    "textSha256": "479b90510cf9d2646d1ac717c42b117d0df6a993dad7fb3a9a40897cae6f7a9c",
+    "status": "confirmed-story",
+    "characters": [
+      "Lerato",
+      "mother",
+      "Gogo",
+      "Bra Sello",
+      "taxi drivers"
+    ],
+    "setting": "Home kitchen,taxi rank and Bloemfontein race track",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-speech",
+    "language": "en",
+    "title": "A speech at the school assembly",
+    "textSha256": "8ea1e0426cc25d9104db2eeeec0e732b3a6b9370bb5ebb46d16576ab10a96ad9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-tvnews",
+    "language": "en",
+    "title": "Television news report (the script)",
+    "textSha256": "9d665e97b291f0f1ccef07912d671d06208c948bb768e5b255a039f8de3803df",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-studykwela",
+    "language": "en",
+    "title": "Advertisement: StudyKwela study app",
+    "textSha256": "31c0009cd0d199c42891adfa87ad430a5a4dcb1ee130a2ad6ff0aa0a20067ad8",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-spekboom",
+    "language": "en",
+    "title": "Instructions: How to grow spekboom from a cutting",
+    "textSha256": "834feae2a67cfe5a9a23f5a852d99fcbad9fe8c6460b091f276b9419f3116a55",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-chess",
+    "language": "en",
+    "title": "From the novel 'The Last Move' - Chapter 9",
+    "textSha256": "6d5e104d1e79f99ce4671587e4aca45d25eecb06a83ffe7c6470f55e897bae69",
+    "status": "confirmed-narrative-extract",
+    "characters": [
+      "Sizwe",
+      "champion from Kimberley",
+      "Mr Fortuin"
+    ],
+    "setting": "Chess competition hall",
+    "reason": "Read full passage; explicitly presented as a novel extract, tracked separately from standalone stories."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-busstop",
+    "language": "en",
+    "title": "Comic strip (described in words): The Last Seat",
+    "textSha256": "fc516ba49bf0ae00d22caaa03ea757b01dfb970a15a08cf0234bd347c579335f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; comic or cartoon visual text, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-survey",
+    "language": "en",
+    "title": "School library survey",
+    "textSha256": "7e9aa3f63d9ed85b7e75e7bd6c8acb1762a625922144a41da98f8895c63a7657",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-radio",
+    "language": "en",
+    "title": "Radio drama: The Lost Tickets (an extract)",
+    "textSha256": "917ceb2cdd3761f60ded72c518c8fe701df74d8d1b2a8aa4f741905e1d777a31",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; scripted or radio drama, outside the prose story banner queue."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-baobab",
+    "language": "en",
+    "title": "Research notes: The baobab tree",
+    "textSha256": "b86bd8c3fc62a2bca8509f5f797c908c041565134b3236a9dc2fa020102b4b16",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-mindmap",
+    "language": "en",
+    "title": "Project planning: a mind map and a rubric",
+    "textSha256": "a6e3f8eaa1a736d5fa5fb22ccb3960166f52766ff9fe60c309c330b2e803d850",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-hare",
+    "language": "en",
+    "title": "Folktale: Why Hare Has Long Ears",
+    "textSha256": "d9d22c15cd6a67d2d64b42b9be9c5783515e9ed7981f2e59c28b37ffe82dae2f",
+    "status": "confirmed-story",
+    "characters": [
+      "Hare",
+      "Lion",
+      "big animals"
+    ],
+    "setting": "Bush, long grass and marula tree",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-solo",
+    "language": "en",
+    "title": "Short story: The Solo",
+    "textSha256": "7bb5d9ae62357d97a0add935d06a4f269e4211bef0f81de596936befa505f8e9",
+    "status": "confirmed-story",
+    "characters": [
+      "Bongani",
+      "Mrs Mahlangu",
+      "friends"
+    ],
+    "setting": "School music room and road outside Thaba Nchu",
+    "reason": "Read full passage; standalone prose narrative or folktale."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-bookdrive",
+    "language": "en",
+    "title": "Posts about the Big Book Drive",
+    "textSha256": "cad42376ca649b9cbe014020dffeb1f6f2d69ae137f5e1af799176376cee9baa",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-seaview",
+    "language": "en",
+    "title": "Map of Gullrock village (described in words)",
+    "textSha256": "b6ecf28021e4b18ef28b300c204e6c8e0bd7fb138d75067fa415011953fe8bf3",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-market",
+    "language": "en",
+    "title": "Poem: Morning Market",
+    "textSha256": "181d0dce4f2692d61ac41c69a76f3fa5ea541226fd46db49e876de41d0ffc511",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-notice",
+    "language": "en",
+    "title": "Notice and agenda: Debating Society",
+    "textSha256": "03858c809ab122d4a81344bee436e883026022fc289e5c798712b44059fa467f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-pie",
+    "language": "en",
+    "title": "Pie chart (described in words): How learners get to school",
+    "textSha256": "015857c3cc0c4f5a518640e389ec1c8cef965dc620a727f9b87ebc3b9ac26fb9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-email",
+    "language": "en",
+    "title": "Email: A request to the principal",
+    "textSha256": "d9267b3507e67cdce98d442b44ba393f261634162a956a437163eeb30fd96886",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-charcoal",
+    "language": "en",
+    "title": "Advertisement: Ember-Lite charcoal",
+    "textSha256": "9409ea3a8b809c32e069d38aab2c922321bf50cdb9d7f6cd17173e58f1529edd",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, transactional, poetic, instructional, persuasive, data or other non-story format."
   }
 ]
