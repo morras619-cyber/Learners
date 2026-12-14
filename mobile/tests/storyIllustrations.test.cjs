@@ -17,7 +17,7 @@ const input = (e, q) => ({
 
 test("registered approved files, current source text and supported tap questions", () => {
   assert.ok(registry.length >= 10);
-  assert.equal(new Set(registry.map((e) => e.filename)).size, 10);
+  assert.equal(new Set(registry.map((e) => e.filename)).size, registry.length);
   const folder = path.join(mobile, "assets", "story-illustrations");
   assert.deepEqual(fs.readdirSync(folder).sort(), registry.map((e) => e.filename).sort());
   const component = fs.readFileSync(path.join(mobile, "StoryReading.js"), "utf8");
