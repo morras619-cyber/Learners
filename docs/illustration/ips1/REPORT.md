@@ -3,7 +3,7 @@
 Date: 14 December 2026.
 Source application snapshot: a03816c2b6b6b5abb23e25e35db14cd7f1cba806 (learners-mobile-development).
 Verified catalogue execution: 240360a7ac7745dbe12d9fa4c32d5f33ffdc16c1, GitHub Actions run 49335467518.
-Status: complete automated source inventory; partial manual genre and scene review. IPS1 is not yet closed.
+Status: complete automated source inventory and individual genre classification (847/847). IPS1 remains open for nine borderline scope decisions, sharing review and final validation.
 
 ## Verified results
 
@@ -11,13 +11,13 @@ Status: complete automated source inventory; partial manual genre and scene revi
 
 The initial scan (run 49334746479) found nine previously reviewed stories, 211 story candidates, 16 conflicting signals, 272 other-format candidates and 339 unclassified passages.
 
-After reading the full Grade 1–6 corpora and selected higher-grade passages, review-decisions.json records 698 manual decisions:
-- 253 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 21 in Grade 5, 24 in Grade 6, 7 in Grade 7).
-- Twenty confirmed narrative extracts, including named-novelette diary entries, tracked separately.
-- 416 confirmed other-format texts.
+After reading all Grade 1–7 passages, review-decisions.json records 847 manual decisions:
+- 268 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 21 in Grade 5, 24 in Grade 6, 22 in Grade 7).
+- Thirty-two confirmed narrative extracts, including named-novelette diary entries, tracked separately.
+- 538 confirmed other-format texts.
 - Nine borderline descriptive texts, requiring a scope decision.
 
-The remaining 149 rows are not manually reviewed. Nine borderline rows require follow-up too. Candidates, including other-format candidates, are not final genre assignments. Do not treat the current confirmed count as the final artwork workload.
+Zero rows remain unreviewed. Nine borderline descriptions require a scope decision. There are 300 confirmed narrative passage variants including extracts; this is not a unique artwork count or approval to produce all 300 images.
 
 ## Grade 2 review checkpoint
 
@@ -38,6 +38,25 @@ All 118 Grade 5 variants are individually reviewed (117 new decisions and one pr
 ## Grade 6 review checkpoint
 
 All 122 Grade 6 variants are individually reviewed (118 new decisions and four preserved decisions), including six separate written-bank passages. Grade 6 totals: 24 confirmed standalone narratives, seven narrative extracts and 91 other-format texts. Breakdown (story / extract / other): Afrikaans HL 3 / 1 / 19; Afrikaans FAL 5 / 2 / 24; English HL 8 / 2 / 24; English FAL 8 / 2 / 24. Comic strip panel descriptions, scripted dramas, reviews, poems, reports, instructions, persuasive texts and other non-prose-story formats remain outside the prose narrative banner queue. Prose myths, legends and fables qualify as stories. Similar weaver-bird fables, sunbird myths across grades and rain-bringing legends are not automatically equivalent; no sharing or artwork approval has been given. No new borderline decisions. All 118 new decisions were matched to unique source IDs and existing catalogue content hashes. Commit 72632ea904cb1f32416f58cca660b3d3a7965773. Grade 7 has 149 outstanding passages. Grade 5 catalogue workflow run 49338212583 passed; Grade 6 workflow validation must be checked separately. No artwork, briefs or sharing approvals.
+
+## Grade 7 review checkpoint
+
+All 156 Grade 7 variants are individually reviewed (149 new decisions and seven preserved decisions), including twelve separate written-bank passages across four language subjects. Grade 7 totals: 22 confirmed standalone narratives, 12 narrative extracts and 122 other-format texts. Breakdown (story / extract / other): Afrikaans HL 3 / 2 / 31; Afrikaans FAL 3 / 2 / 16; English HL 8 / 4 / 38; English FAL 8 / 4 / 37. Radio dramas, scripted plays, comic strips, poems, transactional and informational texts remain outside the prose narrative banner queue. No new borderline decisions. Commit 476dc85f3694056f786e3d7c72b28cd1e621622f. Grade 6 catalogue workflow run 49338658974 passed; Grade 7 workflow validation must be checked separately.
+
+## Reconciled full catalogue
+
+| Grade | Stories | Extracts | Other | Borderline | Total |
+|---|---:|---:|---:|---:|---:|
+| 1 | 67 | 0 | 14 | 4 | 85 |
+| 2 | 60 | 0 | 63 | 5 | 128 |
+| 3 | 50 | 0 | 59 | 0 | 109 |
+| 4 | 24 | 8 | 97 | 0 | 129 |
+| 5 | 21 | 5 | 92 | 0 | 118 |
+| 6 | 24 | 7 | 91 | 0 | 122 |
+| 7 | 22 | 12 | 122 | 0 | 156 |
+| Total | 268 | 32 | 538 | 9 | 847 |
+
+Before committing the last batch, all 847 decision IDs were compared with the existing verified catalogue: 847 unique IDs, zero missing or mismatched text fingerprints, no duplicate decisions. Final artwork counts remain provisional: resolve nine borderline cases, decide whether the narrative extract format should receive banners, assess sharing candidates (including similar narratives across grades), and verify relevant question content before scene approval. No artwork, briefs or sharing approvals.
 
 ## Catalogue deliverables
 
@@ -60,6 +79,6 @@ Four potential cross-language sharing pairs are documented in sharing-candidates
 9. The Solo — Grade 7 English FAL
 10. Two Seeds — Grade 5 English HL
 
-These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Complete the remaining grade-by-grade manual review to settle the overall workload. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
+These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review is complete; resolve scope and potential sharing before settling the overall artwork workload. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
 
-No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Both inventory workflows succeeded; full repository CI is separate and not claimed.
+No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through Grade 6 succeeded; the final Grade 7 run must be checked separately. Full repository CI is separate and not claimed.
