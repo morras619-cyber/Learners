@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-01",
+  "entries": [
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-novelette",
+      "language": "af",
+      "filename": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp",
+      "inputFile": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.png",
+      "exactContentSha256": "0ecff5456f0417ec1c4dd276e8f65defb0544a9f13264741e3e4518635c02874",
+      "questionSetSha256": "5dfb4ee9ccaaf2ef89396eeef2c60a0fbb4674eb07dab0e5b562eec8441825f8",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-verhaal",
+      "language": "af",
+      "filename": "g4-afrhl-die-verjaarsdagkoek-v01.webp",
+      "inputFile": "g4-afrhl-die-verjaarsdagkoek-v01.png",
+      "exactContentSha256": "03bfa8d8afa0821b926620235e848ac7cced263ed7e2f82bc0027fd4437e2fb4",
+      "questionSetSha256": "66cc77a3e54314d09f71778085cfd885764ca4466ea97f9bf845a13e9fd2362e",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t3-mite",
+      "language": "af",
+      "filename": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp",
+      "inputFile": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.png",
+      "exactContentSha256": "2d48dc27ae9b446e875a0c1a9f0c58b080921c1da6d9431f1cb5be57734d3645",
+      "questionSetSha256": "43fc53454be63aa7d9cbdc905937dfabceb2308c797dde8752a496e56a08156f",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-novelle",
+      "language": "af",
+      "filename": "g4-afrfal-mia-en-die-muis-v01.webp",
+      "inputFile": "g4-afrfal-mia-en-die-muis-v01.png",
+      "exactContentSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
+      "questionSetSha256": "985fd930c9dbebca89014c376229dce9dbd596dba1f9a7aa422f301df02a1a1d",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-kortverhaal",
+      "language": "af",
+      "filename": "g4-afrfal-die-rooi-bal-v01.webp",
+      "inputFile": "g4-afrfal-die-rooi-bal-v01.png",
+      "exactContentSha256": "288ad14d8d147f8a774da3ef613011c956e015182cde31e00e27a1426a273dfb",
+      "questionSetSha256": "a449a2f29002a26c995061f5e074e72139f4f86462e25387078f6ca0282fdc16",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t4-vlieer",
+      "language": "af",
+      "filename": "g4-afrfal-oupa-se-vlieer-v01.webp",
+      "inputFile": "g4-afrfal-oupa-se-vlieer-v01.png",
+      "exactContentSha256": "78e367b4d37dbb065b449722b4c1f50f639248ef95eedf3be8eb9695967dfdb4",
+      "questionSetSha256": "1369755d9eb46f379295446956d09649eac364ddfbbc8b51d578a311244ed287",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-novelette",
+      "language": "en",
+      "filename": "g4-enghl-sipho-and-the-big-match-v01.webp",
+      "inputFile": "g4-enghl-sipho-and-the-big-match-v01.png",
+      "exactContentSha256": "2a2bfc0c01bdbf9d4e33d794e193a6f33abd9d0213c95e26bfaf4dbc09fdf676",
+      "questionSetSha256": "6ded88c12d0e83b62e54e5f1f82364fa0f289f93e76b7e43b54d064c01aa4af7",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-story",
+      "language": "en",
+      "filename": "g4-enghl-the-clever-hen-v01.webp",
+      "inputFile": "g4-enghl-the-clever-hen-v01.png",
+      "exactContentSha256": "e9420a9a3b60bba4f6822839b025990df6d914eaf7b59efef0b697f8437068af",
+      "questionSetSha256": "c2a9ddfd31d811019c6d7d2c7d4d6db44402f67e6fc2b335facce8b79571b4e4",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-novelette",
+      "language": "en",
+      "filename": "g4-engfal-thabo-and-the-lost-goat-v01.webp",
+      "inputFile": "g4-engfal-thabo-and-the-lost-goat-v01.png",
+      "exactContentSha256": "1c553dc461649ffad20a7880138125c6a1227f3549f6e1199b223b93ff2194a0",
+      "questionSetSha256": "345e4a413a0ebb80412947f5e1f391f1ad248a5b6f6597476cb542b435d41e35",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-story",
+      "language": "en",
+      "filename": "g4-engfal-the-new-ball-v01.webp",
+      "inputFile": "g4-engfal-the-new-ball-v01.png",
+      "exactContentSha256": "9719ce55b9842790c8d653c71bf2d169cbfd3def0c489b08cdb16558ba67a87a",
+      "questionSetSha256": "1fae47660e247b179b0e4a0f99cde658eb4c76e917157368432a33b250ef2152",
+      "visualApproved": false
+    }
+  ]
+}
