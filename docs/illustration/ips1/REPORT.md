@@ -3,7 +3,7 @@
 Date: 14 December 2026.
 Source application snapshot: a03816c2b6b6b5abb23e25e35db14cd7f1cba806 (learners-mobile-development).
 Verified catalogue execution: 240360a7ac7745dbe12d9fa4c32d5f33ffdc16c1, GitHub Actions run 49335467518.
-Status: complete automated source inventory and individual genre classification (847/847). IPS1 remains open for nine borderline scope decisions, sharing review and final validation.
+Status: complete automated source inventory, individual genre classification (847/847) and IPS1.8 banner scope decisions. IPS1 remains open for sharing review and final production catalogue.
 
 ## Verified results
 
@@ -14,10 +14,10 @@ The initial scan (run 49334746479) found nine previously reviewed stories, 211 s
 After reading all Grade 1–7 passages, review-decisions.json records 847 manual decisions:
 - 268 confirmed stories or short everyday narrative/recounts (67 in Grade 1, 60 in Grade 2, 50 in Grade 3, 24 in Grade 4, 21 in Grade 5, 24 in Grade 6, 22 in Grade 7).
 - Thirty-two confirmed narrative extracts, including named-novelette diary entries, tracked separately.
-- 538 confirmed other-format texts.
-- Nine borderline descriptive texts, requiring a scope decision.
+- 547 confirmed other-format texts (including nine descriptive or informational passages resolved in IPS1.8).
+- Zero unresolved borderline descriptions.
 
-Zero rows remain unreviewed. Nine borderline descriptions require a scope decision. There are 300 confirmed narrative passage variants including extracts; this is not a unique artwork count or approval to produce all 300 images.
+Zero rows remain unreviewed or borderline. There are 300 confirmed narrative passage variants, of which 297 are eligible for prose story banner planning (268 standalone stories and 29 prose extracts). Three diary extracts and 547 other-format texts are deferred. Eligibility is not artwork approval or a unique artwork count.
 
 ## Grade 2 review checkpoint
 
@@ -43,7 +43,7 @@ All 122 Grade 6 variants are individually reviewed (118 new decisions and four p
 
 All 156 Grade 7 variants are individually reviewed (149 new decisions and seven preserved decisions), including twelve separate written-bank passages across four language subjects. Grade 7 totals: 22 confirmed standalone narratives, 12 narrative extracts and 122 other-format texts. Breakdown (story / extract / other): Afrikaans HL 3 / 2 / 31; Afrikaans FAL 3 / 2 / 16; English HL 8 / 4 / 38; English FAL 8 / 4 / 37. Radio dramas, scripted plays, comic strips, poems, transactional and informational texts remain outside the prose narrative banner queue. No new borderline decisions. Commit 476dc85f3694056f786e3d7c72b28cd1e621622f. Grade 6 catalogue workflow run 49338658974 passed; Grade 7 workflow validation must be checked separately.
 
-## Reconciled full catalogue
+## Reconciled full catalogue (initial classification, before IPS1.8)
 
 | Grade | Stories | Extracts | Other | Borderline | Total |
 |---|---:|---:|---:|---:|---:|
@@ -57,6 +57,24 @@ All 156 Grade 7 variants are individually reviewed (149 new decisions and seven 
 | Total | 268 | 32 | 538 | 9 | 847 |
 
 Before committing the last batch, all 847 decision IDs were compared with the existing verified catalogue: 847 unique IDs, zero missing or mismatched text fingerprints, no duplicate decisions. Final artwork counts remain provisional: resolve nine borderline cases, decide whether the narrative extract format should receive banners, assess sharing candidates (including similar narratives across grades), and verify relevant question content before scene approval. No artwork, briefs or sharing approvals.
+
+## IPS1.8 — Resolved illustration scope
+
+Decision: dedicated prose story banners are for standalone narratives (including short everyday recounts, prose myths, legends and fables) and prose novel extracts. A descriptive passage, habitual routine, observation, list, instructional or transactional text is not admitted merely because it has named characters or pictures would be attractive. This is a banner-scope decision, not a judgment on educational value. The nine former borderline rows are now confirmed-other: Grade 1 Afrikaans HL Max and Ben se vis; Grade 1 English FAL After the rain; Grade 1 English HL Max; Grade 2 Afrikaans FAL Ouma se kleipot, Ons dorpie and Tannie Rina se kombuis; Grade 2 Afrikaans HL Goeie maats and Ons klas se werkies. Their individual reasons and previous status are retained in review-decisions.json. After the rain has a temporal weather sequence, but no developed narrative; the picture choice and sequence are assessed. It remains eligible for separate early-reader visual design later.
+
+All 32 narrative extracts retain their genre label. Twenty-nine prose extracts enter the banner candidate queue. Three named-work diary extracts (Grade 4 English FAL Ayanda's diary, Grade 4 English HL Sipho's diary, Grade 5 Afrikaans FAL Jabu se dagboek) are deferred because diary conventions are explicitly assessed and the diary format warrants its own design. Standalone diaries remain other-format. All 32 extracts have source-specific preliminary scene cautions informed by linked question prompts. These cautions are not full answer-key review or approval of a scene; the complete question payloads, choices, answers, rubrics and written items must be checked in IPS2 before any artwork is approved. If a safe story-specific scene cannot be found, defer it rather than reveal an answer, invent an outcome or force a picture.
+
+| Scope | Passage variants |
+|---|---:|
+| Standalone story candidates | 268 |
+| Prose extract candidates | 29 |
+| Deferred diary extracts | 3 |
+| Deferred other formats | 547 |
+| Total | 847 |
+
+All 41 decisions were reconciled against the verified source IDs and hashes; the remaining 806 decision records were unchanged. The generator now emits explicit bannerScope for every row, validates complete manual genre coverage and extract scope, uses only the two candidate scopes in story-production-queue.json, and exports banner-deferred-catalogue.json. This is internal catalogue tooling only; no application files, runtime UI, question data or assets are changed. No artwork sharing approved. Decision commit dce292970fb40c3ff79302d8e3a0290646b6bb08; generator commit 80fdfd6fc22ba28252dc99a0596cedf3bab076c5. Grade 7 catalogue run 49339147917 passed. IPS1.8 generator validation must be checked separately.
+
+Next: IPS1.9 assess equivalent illustration scenes across languages and grades; IPS1.10 settle the unique illustration workload and production catalogue.
 
 ## Catalogue deliverables
 
@@ -79,6 +97,6 @@ Four potential cross-language sharing pairs are documented in sharing-candidates
 9. The Solo — Grade 7 English FAL
 10. Two Seeds — Grade 5 English HL
 
-These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review is complete; resolve scope and potential sharing before settling the overall artwork workload. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
+These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review and scope resolution are complete; resolve potential sharing before settling the overall artwork workload. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
 
-No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through Grade 6 succeeded; the final Grade 7 run must be checked separately. Full repository CI is separate and not claimed.
+No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through Grade 7 succeeded; IPS1.8 generator validation must be checked separately. Full repository CI is separate and not claimed.
