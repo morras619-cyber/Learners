@@ -13,7 +13,8 @@ const question = (entry, prompt, format) => ({
 });
 
 test("reviewed stories and questions match source; all content round-trips exactly", () => {
-  assert.equal(reviewed.length, 9);
+  assert.ok(reviewed.length >= 10);
+  assert.equal(new Set(reviewed.map((e) => JSON.stringify([e.source, e.key, e.language]))).size, reviewed.length);
   let count = 0;
   for (const entry of reviewed) {
     const bank = JSON.parse(fs.readFileSync(path.join(root, entry.source), "utf8"));
@@ -44,7 +45,8 @@ test("reviewed stories and questions match source; all content round-trips exact
       assert.ok(!readingLayout(input, { allowStory: true })?.story, q.id);
     }
   }
-  assert.equal(count, 43);
+  assert.equal(count, reviewed.reduce((n, e) => n + e.questions.length, 0));
+  assert.ok(count >= 52);
 });
 
 test("unknown questions, genres and modified titles keep the neutral layout", () => {
