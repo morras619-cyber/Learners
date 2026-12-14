@@ -3,7 +3,7 @@
 Date: 14 December 2026.
 Source application snapshot: a03816c2b6b6b5abb23e25e35db14cd7f1cba806 (learners-mobile-development).
 Verified catalogue execution: 240360a7ac7745dbe12d9fa4c32d5f33ffdc16c1, GitHub Actions run 49335467518.
-Status: IPS1.10 production planning complete; final catalogue validation pending. No runtime or illustration approval.
+Status: IPS1 complete — final catalogue validation passed (run 49341587091). No runtime or illustration approval.
 
 ## Verified results
 
@@ -119,7 +119,7 @@ Prioritisation decision: the existing pilot order is preserved. Younger learners
 4. Asset review: compare rendered artwork with the exact brief, all associated questions and safe display timing. Sharing requires independent approval for both variants. Store the exact asset identifier and checksum, approved question IDs and display policy; invalidate approval on text, question-set, asset or relevant policy changes.
 5. Integration and regression checks: only explicitly approved associations are eligible for runtime implementation. Verify English/Afrikaans, appropriate fallback, cropping, performance and no accidental leakage into assessment. Nothing is approved or wired into runtime in IPS1.
 
-Committed plan 1010e2bbab01490fe2bae82826292169d62bba42; catalogue checks 1c0f902b828d96fe945347be6db00c311927bdcd; workflow triggers 72747b7ca0cd11aaa57a10ea0445730d4671ab2f. No app code, data, assets, backend or database changed. The source snapshot comparison before the plan showed only inventory documentation and its workflow changed. Final workflow status must be verified separately. Next: IPS2 illustration standards and pilot scene briefs, not bulk image generation.
+Committed plan 1010e2bbab01490fe2bae82826292169d62bba42; catalogue checks 1c0f902b828d96fe945347be6db00c311927bdcd; workflow triggers 72747b7ca0cd11aaa57a10ea0445730d4671ab2f. No app code, data, assets, backend or database changed. The source snapshot comparison before the plan showed only inventory documentation and its workflow changed. Final catalogue workflow 49341587091 passed (job 151838054945): 297 assignments, 31 batches, 1,573 linked questions including 73 written items, zero approved assets, zero unresolved references or missing language payloads. The final branch comparison confirmed only seven inventory/workflow files changed. Full repository CI is separate and not claimed. Next: IPS2 illustration standards and pilot scene briefs, not bulk image generation.
 
 ## Catalogue deliverables
 
@@ -144,4 +144,4 @@ Eight assessed pairs are documented in sharing-candidates.json: three conditiona
 
 These are a proposed first cohort for IPS2–IPS4, not approved artwork assignments. Grade-by-grade manual review, scope resolution, sharing assessment and frozen production planning are complete; pilot scene briefs and artwork approval remain pending. Review source text, characters, setting, candidate translations and all associated question content before artwork association. Keep the original wooden board; the missing story-specific banner is the founder's focus. Do not invent a scene, reveal an assessed fact or infer appearance from a character's name. No runtime image-generation API or additional paid dependency introduced.
 
-No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through IPS1.9 succeeded; IPS1.10 generator validation must be checked separately. Full repository CI is separate and not claimed.
+No application source, curriculum data, approved assets, backend or database changed. This branch is an internal documentation/inventory checkpoint; no merge or preview requested. Catalogue workflows through IPS1.10 succeeded, including run 49341587091. Full repository CI is separate and not claimed.
