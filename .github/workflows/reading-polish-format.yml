@@ -1,0 +1,33 @@
+name: Reading polish format check
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/reading-polish-format.yml"]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify and format targeted files
+        run: |
+          set -euo pipefail
+          for file in mobile/LiveLearner.js mobile/LiveLearningCentre.js mobile/LivePractice.js mobile/ReadingComprehension.js mobile/readingPassage.cjs mobile/tests/readingRefinement.test.cjs; do
+            npx --no-install prettier --debug-check "$file"
+            npx --no-install prettier --write "$file"
+            npx --no-install prettier --check "$file"
+            echo "FORMATTED_PATH=$file"
+            echo "FORMATTED_SHA=$(git hash-object "$file")"
+            echo "FORMATTED_BEGIN"
+            cat "$file"
+            echo "FORMATTED_END"
+          done

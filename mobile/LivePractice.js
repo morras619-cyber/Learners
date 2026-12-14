@@ -149,7 +149,11 @@ function Question({
       {question.visual && (
         <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
       )}
-      {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
+      {help?.step === "again" && !!help.hint && (
+        <View style={reading ? s.hintPanel : undefined}>
+          <Text style={s.body}>{help.hint}</Text>
+        </View>
+      )}
       {question.type === "numeric" || format === "spell" ? (
         <TextInput
           accessibilityLabel={t("Your answer", "Jou antwoord")}
@@ -262,7 +266,11 @@ function Question({
             }}
           />
         ))}
-      {hint && !noHints && !help && !!tap?.hint && <Text style={s.body}>{tap.hint}</Text>}
+      {hint && !noHints && !help && !!tap?.hint && (
+        <View style={reading ? s.hintPanel : undefined}>
+          <Text style={s.body}>{tap.hint}</Text>
+        </View>
+      )}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button
           label={t("Show me how", "Wys my hoe")}
@@ -306,7 +314,16 @@ function Question({
     />
   );
 }
-export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
+export default function LivePractice({
+  api,
+  token,
+  sessionId,
+  lang,
+  buddy,
+  onClose,
+  onExpired,
+  onReadingFrameChange,
+}) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
@@ -425,6 +442,11 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
   // The reading frame draws its own title board and prototype notice.
   const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
+  const fixedReading = readingShown && view.help?.step !== "twin" && !view.completed;
+  useEffect(() => {
+    onReadingFrameChange?.(fixedReading);
+    return () => onReadingFrameChange?.(false);
+  }, [fixedReading, onReadingFrameChange]);
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints || view.help) return false;
     inFlight.current = true;
@@ -452,12 +474,12 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           accessibilityLabel={t("Leave practice", "Verlaat oefening")}
           disabled={busy}
           onPress={onClose}
-          style={s.close}
+          style={[s.close, readingShown && s.readingClose]}
         >
           <Ionicons name="close" size={27} color="#105B56" />
         </Pressable>
         <View
-          style={s.track}
+          style={[s.track, readingShown && s.readingTrack]}
           accessibilityRole="progressbar"
           accessibilityValue={{
             min: 0,
@@ -470,6 +492,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           <View
             style={[
               s.fill,
+                readingShown && s.readingFill,
               {
                 width:
                   (view
@@ -484,7 +507,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
             ]}
           />
         </View>
-        <Text style={s.counter}>
+        <Text style={[s.counter, readingShown && s.readingCounter]}>
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
@@ -668,9 +691,20 @@ const s = StyleSheet.create({
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
   // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
-  readingRoot: { paddingHorizontal: 0, paddingBottom: 0, gap: 8 },
-  readingHeader: { paddingHorizontal: 12 },
-  readingQuestion: { gap: 12 },
+  readingRoot: { padding: 0, gap: 0, minHeight: 0, backgroundColor: "#FFF7E6" },
+  readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" },
+  readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
+  readingTrack: { backgroundColor: "#A9D0C9" },
+  readingFill: { backgroundColor: "#FFB84D" },
+  readingCounter: { color: "#FFF7E6" },
+  readingQuestion: { gap: 10, flex: 0, paddingTop: 0 },
+  hintPanel: {
+    backgroundColor: "#E5F4EE",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#B9DCCD",
+    padding: 12,
+  },
   readingPrompt: {
     fontFamily: "NunitoSans_800ExtraBold",
     color: "#193C38",

@@ -40,8 +40,28 @@ function parsePassage(passage) {
   });
   // Empty paragraphs (three or more line breaks in a row) are not a verified text format.
   if (paragraphs.some((p) => !p.raw.trim())) return null;
-  const layout = { title: title || "", paragraphs };
+  const layout = { title: title || "", paragraphs, script: isScript(title, text) };
   return joinPassage(layout) === text ? layout : null;
+}
+
+// Explicit script marker plus a cast line: no guessing from ordinary dialogue or poems.
+function isScript(title, text) {
+  return (
+    typeof title === "string" &&
+    /\((?:toneel|play|drama)\)\s*$/i.test(title) &&
+    /^(?:KARAKTERS|CHARACTERS): /m.test(text)
+  );
+}
+
+function scriptLines(text) {
+  return text.split("\n").map((line) => {
+    const match = /^([\p{Lu}][\p{Lu} .'-]*:)(.*)$/u.exec(line);
+    return {
+      speaker: match ? match[1] : "",
+      rest: match ? match[2] : line,
+      stage: /^\([^\n]*\)$/.test(line),
+    };
+  });
 }
 
 // Rebuilds the stored text from the display parts (the round-trip check).
@@ -80,4 +100,4 @@ const CHROME = {
 const chrome = (lang) =>
   Object.fromEntries(Object.entries(CHROME).map(([k, v]) => [k, v[lang ? 1 : 0]]));
 
-module.exports = { parsePassage, joinPassage, readingLayout, chrome, READING_FORMATS };
+module.exports = { parsePassage, joinPassage, readingLayout, chrome, READING_FORMATS, scriptLines };

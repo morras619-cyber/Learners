@@ -17,12 +17,13 @@ const { centres } = require("./model.cjs");
 export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
   const [page, setPage] = useState("home");
   const [practice, setPractice] = useState(false);
+  const [readingFrame, setReadingFrame] = useState(false);
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const open = (id) => setPage(id === "practice" ? "learn" : id);
   const selected = centres.find((item) => item[0] === page);
   return (
-    <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
+    <SafeAreaView style={[s.safe, practice && s.practiceSafe, readingFrame && s.readingSafe]}>
       {!practice && (
         <View style={s.header}>
           <Image source={require("./assets/mascots/optimised/lion.webp")} style={s.logo} />
@@ -54,7 +55,12 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
       >
         <ScrollView
           key={page}
-          contentContainerStyle={[s.content, practice && s.practiceContent]}
+          scrollEnabled={!readingFrame}
+          contentContainerStyle={[
+            s.content,
+            practice && s.practiceContent,
+            readingFrame && s.fixedContent,
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           {page === "home" ? (
@@ -79,6 +85,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                   buddy={buddy}
                   onExpired={onExpired}
                   onPracticeChange={setPractice}
+                  onReadingFrameChange={setReadingFrame}
                 />
               ) : (
                 <>
@@ -94,6 +101,8 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   );
 }
 const s = StyleSheet.create({
+  readingSafe: { backgroundColor: "#105B56" },
+  fixedContent: { flex: 1, minHeight: 0 },
   practiceSafe: { backgroundColor: "#FFF7E6" },
   practiceContent: { flexGrow: 1 },
   practicePanel: { flex: 1, padding: 0 },

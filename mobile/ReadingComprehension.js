@@ -22,10 +22,9 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
-const { chrome } = require("./readingPassage.cjs");
+const { chrome, scriptLines } = require("./readingPassage.cjs");
 
 const SIGN = require("./assets/reading/reading-sign.webp");
 const SIGN_RATIO = 427 / 1280;
@@ -82,7 +81,7 @@ export function HintPill({ label, disabled, onPress }) {
   );
 }
 
-function Paragraph({ p, words }) {
+function Paragraph({ p, words, script }) {
   if (p.kind === "byline") return <Text style={s.byline}>{p.text}</Text>;
   if (p.kind === "picture")
     return (
@@ -98,6 +97,18 @@ function Paragraph({ p, words }) {
         </Text>
       </View>
     );
+  if (script) {
+    return (
+      <View style={s.script}>
+        {scriptLines(p.text).map((line, i) => (
+          <Text key={i} style={[s.body, line.stage && s.stageDirection]}>
+            {line.speaker && <Text style={s.speaker}>{line.speaker}</Text>}
+            {line.rest}
+          </Text>
+        ))}
+      </View>
+    );
+  }
   return <Text style={s.body}>{p.text}</Text>;
 }
 
@@ -116,14 +127,14 @@ export default function ReadingComprehension({
   buddy,
 }) {
   const words = chrome(lang);
-  const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const gutter = width < 360 ? 12 : 16;
   const [frameWidth, setFrameWidth] = useState(Math.min(width, 720));
   // Shorter phones get a smaller sign so more of the passage shows.
-  const signWidth = Math.min(frameWidth - gutter * 2, height < 700 ? 300 : 420);
+  const compact = height < 740 || fontScale > 1.2;
+  const signWidth = Math.min(frameWidth - gutter * 2, compact ? 220 : 330);
   // Small phones keep every pixel for the passage: no foliage and no companion in the footer.
-  const roomy = width >= 360 && height >= 700;
+  const roomy = width >= 360 && height >= 740 && fontScale <= 1.2;
   const [tab, setTabState] = useState(() => memory?.get("tab") || "reading");
   const readingRef = useRef(null);
   const questionRef = useRef(null);
@@ -137,6 +148,7 @@ export default function ReadingComprehension({
   return (
     <View style={[s.root, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
+        <View style={s.headerBand} pointerEvents="none" />
         <View style={[s.sign, { width: signWidth, height: signWidth * SIGN_RATIO }]}>
           <Image source={SIGN} style={s.signImage} resizeMode="contain" />
           {/* The blank part of the board: about 32-85% across and 36-73% down the picture. */}
@@ -195,7 +207,7 @@ export default function ReadingComprehension({
             </Text>
           )}
           {layout.paragraphs.map((p, i) => (
-            <Paragraph key={i} p={p} words={words} />
+            <Paragraph key={i} p={p} words={words} script={layout.script} />
           ))}
         </View>
       </ScrollView>
@@ -228,7 +240,7 @@ export default function ReadingComprehension({
           <Text style={s.readAgainNote}>{words.readAgainNote}</Text>
         </View>
       </ScrollView>
-      <View style={[frame, s.footer, { paddingBottom: Math.max(12, insets.bottom + 8) }]}>
+      <View style={[frame, s.footer, { paddingBottom: 8 }]}>
         {roomy && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
@@ -239,11 +251,12 @@ export default function ReadingComprehension({
           {roomy && !!buddy && (
             <View
               pointerEvents="none"
+              style={s.mascotSlot}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
             >
               <Mascot
-                source={mascotExpression(buddy, reading ? "full" : "neutral")}
+                source={mascotExpression(buddy, "full")}
                 style={s.mascot}
               />
             </View>
@@ -286,7 +299,17 @@ export default function ReadingComprehension({
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, minHeight: 420 },
+  root: { flex: 1, minHeight: 0, backgroundColor: C.cream },
+  headerBand: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 38,
+    backgroundColor: C.teal,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+  },
   frame: { width: "100%", maxWidth: 720, alignSelf: "center" },
   sign: { alignSelf: "center" },
   signImage: { width: "100%", height: "100%" },
@@ -309,14 +332,14 @@ const s = StyleSheet.create({
     textAlign: "center",
   },
   instruction: {
-    marginTop: 8,
+    marginTop: 2,
     color: C.muted,
     fontFamily: "NunitoSans_400Regular",
     fontSize: 16,
     textAlign: "center",
   },
   notice: {
-    marginTop: 8,
+    marginTop: 6,
     alignSelf: "center",
     color: "#4B3FB0",
     backgroundColor: "#EEEBFC",
@@ -330,8 +353,8 @@ const s = StyleSheet.create({
   },
   tabs: {
     flexDirection: "row",
-    marginTop: 12,
-    marginBottom: 8,
+    marginTop: 8,
+    marginBottom: 6,
     padding: 4,
     borderRadius: 18,
     borderWidth: 1,
@@ -350,7 +373,7 @@ const s = StyleSheet.create({
   },
   tabSelected: { backgroundColor: C.gold },
   tabLabel: { color: C.teal, fontFamily: "NunitoSans_800ExtraBold", fontSize: 17 },
-  scroll: { flex: 1 },
+  scroll: { flex: 1, minHeight: 0 },
   gone: { display: "none" },
   scrollContent: { paddingTop: 4, paddingBottom: 24 },
   card: {
@@ -369,6 +392,9 @@ const s = StyleSheet.create({
   title: { color: C.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 26, lineHeight: 32 },
   byline: { color: C.muted, fontFamily: "NunitoSans_400Regular", fontSize: 15, marginTop: -6 },
   body: { color: C.ink, fontFamily: "NunitoSans_400Regular", fontSize: 18, lineHeight: 27 },
+  script: { gap: 6 },
+  speaker: { fontFamily: "NunitoSans_800ExtraBold" },
+  stageDirection: { fontStyle: "italic", color: C.muted },
   picture: {
     flexDirection: "row",
     gap: 10,
@@ -428,13 +454,14 @@ const s = StyleSheet.create({
   hintDisabled: { opacity: 0.5 },
   bulb: { width: 26, height: 26 },
   hintLabel: { color: C.teal, fontFamily: "NunitoSans_800ExtraBold", fontSize: 17 },
-  footer: { paddingTop: 10, backgroundColor: C.cream },
+  footer: { paddingTop: 4, backgroundColor: C.cream },
   // Foliage sits behind the footer controls and never takes touches.
   decor: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, overflow: "hidden" },
   foliageLeft: { position: "absolute", left: 0, bottom: 0, width: 116, height: 85 },
   foliageRight: { position: "absolute", right: 0, bottom: 0, width: 104, height: 73 },
-  footerRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  mascot: { width: 80, height: 84 },
+  footerRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  mascotSlot: { alignSelf: "flex-end", marginBottom: -8 },
+  mascot: { width: 102, height: 106 },
   ctaSlot: { flex: 1 },
   cta: {
     minHeight: 56,
@@ -449,5 +476,11 @@ const s = StyleSheet.create({
   // Solid (not see-through), so the foliage behind never shows through a disabled button.
   ctaDisabled: { backgroundColor: "#FBE3BC" },
   ctaTextDisabled: { color: "#8A7A63" },
-  ctaText: { color: C.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 20 },
+  ctaText: {
+    flexShrink: 1,
+    textAlign: "center",
+    color: C.ink,
+    fontFamily: "NunitoSans_800ExtraBold",
+    fontSize: 19,
+  },
 });

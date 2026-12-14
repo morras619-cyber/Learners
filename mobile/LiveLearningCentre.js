@@ -31,6 +31,7 @@ export default function LiveLearningCentre({
   buddy,
   onExpired,
   onPracticeChange,
+  onReadingFrameChange,
 }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
@@ -197,6 +198,7 @@ export default function LiveLearningCentre({
     return (
       <LivePractice
         key={sessionId}
+        onReadingFrameChange={onReadingFrameChange}
         api={api}
         token={token}
         sessionId={sessionId}
@@ -204,6 +206,7 @@ export default function LiveLearningCentre({
         buddy={buddy}
         onExpired={onExpired}
         onClose={() => {
+          onReadingFrameChange?.(false);
           setSessionId(null);
           onPracticeChange?.(false);
           R((n) => n + 1);
