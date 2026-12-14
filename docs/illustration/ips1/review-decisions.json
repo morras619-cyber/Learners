@@ -1398,5 +1398,1639 @@
     ],
     "setting": "Fruit stall at market",
     "reason": "Full source passage reviewed; narrative events confirmed; artwork and question-specific clue review not yet approved."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-kleipot",
+    "language": "af",
+    "title": "Ouma se kleipot",
+    "textSha256": "9476ffee5bd78bf93fbcdcc2850105a8ba496081af4faa9d20c954056cddf15f",
+    "status": "borderline-description",
+    "characters": [
+      "Lerato",
+      "grandmother",
+      "celebration attendees"
+    ],
+    "setting": "Pot making and December celebration",
+    "reason": "Habitual craft instruction and cultural description; not a clearly bounded event"
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-dorpie",
+    "language": "af",
+    "title": "Ons dorpie",
+    "textSha256": "3bfb7859c20ec5a05fef3b1e5529157c8fec8e07cc9117f5d4e50ae9dd84e470",
+    "status": "borderline-description",
+    "characters": [
+      "Sipho",
+      "Juffrou Dlamini",
+      "Oom Piet",
+      "villagers"
+    ],
+    "setting": "Village",
+    "reason": "Describes community places and routines rather than a specific event"
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-idee",
+    "language": "af",
+    "title": "Naledi se idee",
+    "textSha256": "3120e01fdf771d2e83c7cb4d7df023bafec540cfecb01de376913de4d0557058",
+    "status": "confirmed-story",
+    "characters": [
+      "Naledi",
+      "brother"
+    ],
+    "setting": "Near a bin; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-kos",
+    "language": "af",
+    "title": "Tannie Rina se kombuis",
+    "textSha256": "c9f97cf5178e36b2ff9be3e5367b71dffe1ec81652c035db5c167ee491cc2957",
+    "status": "borderline-description",
+    "characters": [
+      "Tannie Rina",
+      "children"
+    ],
+    "setting": "School kitchen",
+    "reason": "Specific meal framing mixed with factual nutrition information; weak event arc"
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-spinnekop",
+    "language": "af",
+    "title": "Kagiso is bang",
+    "textSha256": "fd029202523bf56becaf62e9a8862aa001b7bedb66fd7a76a089587ebe9711ed",
+    "status": "confirmed-story",
+    "characters": [
+      "Kagiso",
+      "father",
+      "spider"
+    ],
+    "setting": "Bathroom and garden",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-potlood",
+    "language": "af",
+    "title": "Die verlore potlood",
+    "textSha256": "143d866311dbd5d646997ac2a3b2f5f1360b351e85f72ee5ceebb59bb799a3da",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo",
+      "Anke"
+    ],
+    "setting": "Classroom",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-verlede",
+    "language": "af",
+    "title": "Oupa se storie",
+    "textSha256": "fa18c846c788d71a050502754f12c294f19dc8dcbc61095e9a363018dbad0201",
+    "status": "confirmed-story",
+    "characters": [
+      "Grandfather",
+      "Neo",
+      "historical traders"
+    ],
+    "setting": "Storytelling setting unspecified; past market",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-pouse",
+    "language": "af",
+    "title": "Met pouse",
+    "textSha256": "649e3da5fddfb3262819f210f531a9f29b4a27b9a4a00fbd8f23d4fd487113c1",
+    "status": "confirmed-story",
+    "characters": [
+      "Riaan",
+      "Zanele",
+      "Fatima",
+      "teacher"
+    ],
+    "setting": "School break",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-energie",
+    "language": "af",
+    "title": "Ons spaar energie",
+    "textSha256": "73ada973364916a95fb566dbd72167f501834c855e349e45b698740d54faeb68",
+    "status": "confirmed-story",
+    "characters": [
+      "Grade 2 children"
+    ],
+    "setting": "School; poster by door",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-kaartjie",
+    "language": "af",
+    "title": "'n Kaartjie vir Ouma",
+    "textSha256": "22404a0b1678eefb1847376b8226469cf22d6ba36d16dca7d20c829fa450d520",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "reels",
+    "language": "af",
+    "title": "Ons klasreëls",
+    "textSha256": "bb255fc6b7521f728da51741c8bd268409cb5ee60ff8ee678a67c3be89044066",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "boelie",
+    "language": "af",
+    "title": "Pieter en Lindi",
+    "textSha256": "bc338007babef0e691f116e7089d88e5360dc15499b026665c49dc2c0ff7964b",
+    "status": "confirmed-story",
+    "characters": [
+      "Jan",
+      "Pieter",
+      "Lindi",
+      "teacher"
+    ],
+    "setting": "School",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "maats",
+    "language": "af",
+    "title": "Goeie maats",
+    "textSha256": "85c6f11a482b65711de17483f155450aeaac2528414bcebf177b48d38161f6b8",
+    "status": "borderline-description",
+    "characters": [
+      "Amy",
+      "Zola"
+    ],
+    "setting": "School break",
+    "reason": "Habitual examples of friendship rather than a specific event"
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "kaartjie",
+    "language": "af",
+    "title": "Maak 'n kaartjie",
+    "textSha256": "5a7ecc8d52f49db67d412b76d647594fb20883c405558339f822361bf8007f88",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "dagnag",
+    "language": "af",
+    "title": "Dag en nag",
+    "textSha256": "4cc383df9d2d063245d2bc4ed79a1b3e4e54da919634bf24d5740af6c879e1e5",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "sara",
+    "language": "af",
+    "title": "Sara se hond",
+    "textSha256": "213b2630e7059d35c38cb40f0d15006ebe9cf74260bd0c5102fde4a6c5e7006f",
+    "status": "confirmed-story",
+    "characters": [
+      "Sara",
+      "dog"
+    ],
+    "setting": "Home; under the bed",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "thabo",
+    "language": "af",
+    "title": "Thabo en Mia",
+    "textSha256": "bf9626e9ae0cfa51dd7261ed89ee71aff067a6750c1a29845a838b0cbc6bfa01",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo",
+      "Mia"
+    ],
+    "setting": "Reading together; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "water",
+    "language": "af",
+    "title": "Spaar water!",
+    "textSha256": "b02f01c38b79cb420ec513f5ed082d5372cd21ef75b5c59d87391641308719fd",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "ben",
+    "language": "af",
+    "title": "Ben is altyd siek",
+    "textSha256": "066483a24ddbe410c821baac943c8d48dba603e323cc1dce3b153f35864d20d4",
+    "status": "confirmed-story",
+    "characters": [
+      "Ben",
+      "doctor"
+    ],
+    "setting": "Home and doctor consultation",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "hennetjie",
+    "language": "af",
+    "title": "Die klein rooi hennetjie",
+    "textSha256": "2d81db0e978cf95f3003cef7cad322da090a9810bff770992b1bf99416469e41",
+    "status": "confirmed-story",
+    "characters": [
+      "Little red hen",
+      "cat",
+      "dog",
+      "duck"
+    ],
+    "setting": "Planting and baking; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "seisoene",
+    "language": "af",
+    "title": "Die vier seisoene",
+    "textSha256": "c06ea47b1d4582abfd91586dd50399fde25c733c7996c0731d177e9d78828a50",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "winter",
+    "language": "af",
+    "title": "Diere in die winter",
+    "textSha256": "5bca9cd867c5b714197023ddb1926d3ac354371e366125981986df6e141eaf5d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "skuiling",
+    "language": "af",
+    "title": "Waar woon die diere?",
+    "textSha256": "d077e3e351ec396e70850996da14e03893992b3da1b47d993eb2b3b64fdbd0a3",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grootvyf",
+    "language": "af",
+    "title": "Die Groot Vyf",
+    "textSha256": "5d5ba631cb3f088f13bedb2f7c3a68c2cb16fda08f4c1430079046436fb7eefc",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "see",
+    "language": "af",
+    "title": "Diere in die see",
+    "textSha256": "192c0e3e9dc6277a1b5fe0af44134904b5db9374d2d341a9f29b07f249cc6616",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grond",
+    "language": "af",
+    "title": "Grond",
+    "textSha256": "82878887eed1e655bfe8ac7a0a10ccaf126c7b819e685a69ebc9289ffb29932e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "mol",
+    "language": "af",
+    "title": "Mol",
+    "textSha256": "b688ebc13ef6e78a28691b266fcbbd3a56e513c3ba9156a4dd3eddcaf398be09",
+    "status": "confirmed-story",
+    "characters": [
+      "Mol"
+    ],
+    "setting": "Underground and surface",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vervoer",
+    "language": "af",
+    "title": "Op die pad",
+    "textSha256": "0d536dbf3b1af7d4a412208389a435affe203b5cb8ae898489b76f97d1c7c31d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "verkeer",
+    "language": "af",
+    "title": "Die verkeerslig",
+    "textSha256": "a2ceb066aafebfdb77ab65f4e76a24f398c5aa015fff3fa0a93fdfaafdc57f37",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "pad",
+    "language": "af",
+    "title": "Lebo stap skool toe",
+    "textSha256": "507a2aea15bb84b52c2d5b14e4f952a61a5a4894adb062fcbc649484b3d73bcb",
+    "status": "confirmed-story",
+    "characters": [
+      "Lebo",
+      "motorist"
+    ],
+    "setting": "Road on way to school",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "kiki",
+    "language": "af",
+    "title": "Kiki in die boom",
+    "textSha256": "3cf2ddbfcbb464a034e2ee0a2fe6d67f003310f1996080a69c560c05cb9256c5",
+    "status": "confirmed-story",
+    "characters": [
+      "Kiki (cat)",
+      "Sipho",
+      "father"
+    ],
+    "setting": "Tree",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlag",
+    "language": "af",
+    "title": "Ons vlag",
+    "textSha256": "9a1abcf7fb3a3ea573a80ee699bfb475a4325e19559cdfcd7b14bec408d2c0dc",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlaggedig",
+    "language": "af",
+    "title": "My vlag",
+    "textSha256": "5c413663197a55a2d2f99f1f6c6ef99daf8434e6037abfe89452fccf9682821b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "praat",
+    "language": "af",
+    "title": "Ons praat met mekaar",
+    "textSha256": "879252c9564175e108ab65fe331850b284e75317530fc381cee3666c801627fe",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "seetoe",
+    "language": "af",
+    "title": "Ons gaan see toe",
+    "textSha256": "8a2779ee0c0ab37642feaf709ea69ab3abb87dc439df4a3da7c1845030f09ad6",
+    "status": "confirmed-story",
+    "characters": [
+      "Narrator",
+      "father",
+      "mother"
+    ],
+    "setting": "Car trip and beach",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagapie",
+    "language": "af",
+    "title": "Die nagapie",
+    "textSha256": "64870784938acf3541d0b56ac8faefaaf30e708f269bed9a7d199f04a254485f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagdiere",
+    "language": "af",
+    "title": "Diere van die nag",
+    "textSha256": "b8ec4019c32830ef1fdf2cf2aaa36de03f32daf485eafc977ee6c372cdc571a9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bang",
+    "language": "af",
+    "title": "Bang",
+    "textSha256": "ce8cc001399326eaebbdf9e64bb7cc20063ad14fa2608020ab95c58a52e6a4be",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "werkies",
+    "language": "af",
+    "title": "Ons klas se werkies",
+    "textSha256": "a1c1c59e41d5aef60f2ba25d9cc3e91f937a243994e6aa4863070efe1b631255",
+    "status": "borderline-description",
+    "characters": [
+      "Sipho",
+      "Lerato",
+      "Ruben",
+      "Aisha",
+      "teacher"
+    ],
+    "setting": "Classroom",
+    "reason": "List of classroom duties with a closing remark; no clear event arc"
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nuwemaat",
+    "language": "af",
+    "title": "Die nuwe meisie",
+    "textSha256": "d88e0bb422e089dc5530b3a3cf8921a531d548ede566f597322c6c93e5641d3d",
+    "status": "confirmed-story",
+    "characters": [
+      "Nomsa",
+      "Kim"
+    ],
+    "setting": "School",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "biblioteek",
+    "language": "af",
+    "title": "Reëls in die biblioteek",
+    "textSha256": "79a54d5add51799000b48d24526649acbf2a5203f15f3886a14dd8798a0928ad",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "buurman",
+    "language": "af",
+    "title": "Oom Piet se hek",
+    "textSha256": "2795b5518d288f036fc676b7f3d412d15da2584c7bd9b0e8450b961150d8009b",
+    "status": "confirmed-story",
+    "characters": [
+      "Oom Piet",
+      "Thandi",
+      "father"
+    ],
+    "setting": "Neighbour's gate",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bril",
+    "language": "af",
+    "title": "Ali se bril",
+    "textSha256": "87764e6bed3a041bd9d319480b0b5b8869d67481408462e53a36d5132f7348de",
+    "status": "confirmed-story",
+    "characters": [
+      "Ali",
+      "Zinhle",
+      "two children",
+      "teacher"
+    ],
+    "setting": "School playground",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "balspel",
+    "language": "af",
+    "title": "Wie speel met die bal?",
+    "textSha256": "371b733bce054e5630444ad795405a66240c36506467e9509b4c4890a60be51d",
+    "status": "confirmed-story",
+    "characters": [
+      "Dawid",
+      "Lwazi",
+      "teacher",
+      "other children"
+    ],
+    "setting": "School playground",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "kryt",
+    "language": "af",
+    "title": "Lisa en Tumi",
+    "textSha256": "afd2ff6c6920391de53f8758bd785ba8563dc1f88eec22b8badae75aeb3b3761",
+    "status": "confirmed-story",
+    "characters": [
+      "Lisa",
+      "Tumi"
+    ],
+    "setting": "Drawing; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "driemaats",
+    "language": "af",
+    "title": "Drie maats",
+    "textSha256": "0efa85eb9f8a9c4f209f8b056773c156012d13322b45e2b0a3a9a3e25317c4ba",
+    "status": "confirmed-story",
+    "characters": [
+      "Mpho",
+      "Kim",
+      "Ben"
+    ],
+    "setting": "Location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "verjaar",
+    "language": "af",
+    "title": "Lerato word sewe",
+    "textSha256": "e7d5f449a5cc39e1359d404131dc3f56ec729d766f22e866457ed535968b3977",
+    "status": "confirmed-story",
+    "characters": [
+      "Lerato",
+      "friends",
+      "mother"
+    ],
+    "setting": "Birthday gathering",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "tuin",
+    "language": "af",
+    "title": "Oupa se groentetuin",
+    "textSha256": "e96824c72cdc90622ecb4e13f3fd002a2e21a8ed1a65dee761af9bf7f341489e",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "grandfather"
+    ],
+    "setting": "Vegetable garden",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "droogte",
+    "language": "af",
+    "title": "Die leë dam",
+    "textSha256": "10fb2466e219fd746bfc82b4a2e4ddd62c9d8849af8c3227ba4add3ab28745b4",
+    "status": "confirmed-story",
+    "characters": [
+      "Farm residents",
+      "cows"
+    ],
+    "setting": "Farm dam",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "wenke",
+    "language": "af",
+    "title": "Wenke om water te spaar",
+    "textSha256": "5c0638fe7a60feeef633d4136448f07da90d8b042c3b8af7161672e117f29dcd",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "stalletjie",
+    "language": "af",
+    "title": "Mama Joy se stalletjie",
+    "textSha256": "e9527147854df5ac5c9936ba6b1454c6a885f06291cf2fdf0611ab71e8f7898e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "ontbyt",
+    "language": "af",
+    "title": "Kabelo eet ontbyt",
+    "textSha256": "61f5ecb05d9341d1d877cad3c1d8fa1e3ab46a90aa7937a8dfab16f546f41fa6",
+    "status": "confirmed-story",
+    "characters": [
+      "Kabelo"
+    ],
+    "setting": "Home and classroom",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "roomys",
+    "language": "af",
+    "title": "Mia se roomys",
+    "textSha256": "a9933b6941d51c056d5e5a302c22c35832bd65846ac915f57887d0ae18202ef5",
+    "status": "confirmed-story",
+    "characters": [
+      "Mia",
+      "ants"
+    ],
+    "setting": "Bench in the sun",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "reendag",
+    "language": "af",
+    "title": "Ná die reën",
+    "textSha256": "e5e55c0cfae062c5fa8e8f745402aedd2f3f148694fd56bc24249e731e797f9a",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabo",
+      "farmer"
+    ],
+    "setting": "Muddy path and river after rain",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "somerwinter",
+    "language": "af",
+    "title": "Somer en winter",
+    "textSha256": "e0b5223d0d0fb8148e1d7043f4b7cfa6027e68a7cc7b168b2dcdb30c3230e55e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "swaeltjie",
+    "language": "af",
+    "title": "Die swaeltjies",
+    "textSha256": "3d43ab82a4c1fad94b909cb208cf9e3e4a5fe6146b4c92ad2e0ad027cadb6ac7",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "wewer",
+    "language": "af",
+    "title": "Die wewervoël",
+    "textSha256": "fce207ad932f7b49c043c34dc155a9f2af345bc254b9550de67fdd1478c0542a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "renoster",
+    "language": "af",
+    "title": "Die renoster",
+    "textSha256": "fa440ba8ec3b7990b40733b4a4bd0ad83f6154d77e3379ed0d0918811cdbfbe8",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "skilpadjie",
+    "language": "af",
+    "title": "Klein Seeskilpad",
+    "textSha256": "111dc3d256c2603b464c39206512d0776d78c3f3175dcbf70c41b13d1eba5fcd",
+    "status": "confirmed-story",
+    "characters": [
+      "Little sea turtle",
+      "crab",
+      "dolphin"
+    ],
+    "setting": "Beach and sea",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "seefeite",
+    "language": "af",
+    "title": "Hoe word seediere beskerm?",
+    "textSha256": "4e0c0311c9589c7589a9d3d54e46ded3590677add0f44d1a02da60613f51a047",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "akwarium",
+    "language": "af",
+    "title": "Kom na die akwarium!",
+    "textSha256": "f25b3ba2e793fe953ee3eb8560b3c6ab86f41bc721b32f84d5f7ed6294fcc557",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "klasweek",
+    "language": "af",
+    "title": "Ons klas se week",
+    "textSha256": "a6cea18c4e2deff098dbe8b5e3cae148c0ba1a74994523b1bbe2e0c40956901d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grondsoorte",
+    "language": "af",
+    "title": "Drie soorte grond",
+    "textSha256": "f39ba521bd53300aef151aafb6c371c04cc0ebe67f4c45a502a5f0885874dc5f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "miere",
+    "language": "af",
+    "title": "Die miernes",
+    "textSha256": "61e38f70e2cce3ab8beb3d231517dd22f4ae84f0f11f48563734541f2d77de16",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grafiek",
+    "language": "af",
+    "title": "Hoe kom ons klas skool toe?",
+    "textSha256": "e216c5e98ef2e8bd216c1464527f1ee43a8c3141aeabea3b0fe894190b3a2eba",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "reis",
+    "language": "af",
+    "title": "Hoe reis ons?",
+    "textSha256": "41e392bc1d263f5813c720c16cf6a874dee7e9c949d2e72451847a096f63756b",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "fiets",
+    "language": "af",
+    "title": "Zola se nuwe fiets",
+    "textSha256": "887fdfe9d93b8d603d5d4e81075e89d6ed5ea9c89b624fcd8610e97e64973de9",
+    "status": "confirmed-story",
+    "characters": [
+      "Zola",
+      "father"
+    ],
+    "setting": "Street",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "padtekens",
+    "language": "af",
+    "title": "Padtekens",
+    "textSha256": "8139bc9bef19896ec80b917acea10a1a83e549d5938e4bf073b40fa22ecccf7a",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "gordel",
+    "language": "af",
+    "title": "Sizwe se gordel",
+    "textSha256": "4e249c4274dd7593b5678c78d2fb691bb0f80129e0fc1bde9852c50f67757e44",
+    "status": "confirmed-story",
+    "characters": [
+      "Sizwe",
+      "grandmother",
+      "dog"
+    ],
+    "setting": "Car journey to town",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "tekkie",
+    "language": "af",
+    "title": "Waar is Bongi se tekkie?",
+    "textSha256": "abc3dafbad01b4ada92e6c16a351dc1f091a5522ca53386bf2cc5ac4087cae84",
+    "status": "confirmed-story",
+    "characters": [
+      "Bongi",
+      "Lungi",
+      "dog"
+    ],
+    "setting": "Home and garden",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlag1994",
+    "language": "af",
+    "title": "Ons vlag se storie",
+    "textSha256": "fe5ff75bb1f137004d45073795afb5ab422d8d68bf85999c208dc1f421b70f44",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "landgedig",
+    "language": "af",
+    "title": "My land",
+    "textSha256": "2f664fe2b2dd086d982faefe954e17f2cc946cc3c60d9a106e234cf74d0ba32d",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bome",
+    "language": "af",
+    "title": "Skool plant 100 bome",
+    "textSha256": "04938f2ef0c9a9536f4e2471fde273b4689d6b17fb8e7f68a28d8dceb8d7e943",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "oupabrief",
+    "language": "af",
+    "title": "'n Brief vir Oupa",
+    "textSha256": "419fdb190c706dbf62095c76375c79af2884b8a03deb76ef0d44fbd0334bb734",
+    "status": "confirmed-story",
+    "characters": [
+      "Thabiso",
+      "grandfather",
+      "mother"
+    ],
+    "setting": "Home and distant farm",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "sam",
+    "language": "af",
+    "title": "Lisa en Sam",
+    "textSha256": "89cc1dbceaed61a258a098a7291d82937235352bc68dbe751924a082de85d95e",
+    "status": "confirmed-story",
+    "characters": [
+      "Lisa",
+      "Sam"
+    ],
+    "setting": "School and conversation; location otherwise unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "strand",
+    "language": "af",
+    "title": "Nomvula by die see",
+    "textSha256": "60a17fe746920c1192f7c82a9d972db0ea545a5a6732df87d61a5e0b01b156f8",
+    "status": "confirmed-story",
+    "characters": [
+      "Nomvula",
+      "grandfather"
+    ],
+    "setting": "Beach",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "kleinnagapie",
+    "language": "af",
+    "title": "Klein Nagapie",
+    "textSha256": "51deecc4ffc4c83406dac08b102983f94e2449d2895233a71dca14307ebc5d57",
+    "status": "confirmed-story",
+    "characters": [
+      "Little bushbaby",
+      "mother bushbaby"
+    ],
+    "setting": "Daytime sleeping place; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlermuis",
+    "language": "af",
+    "title": "Vlermuis",
+    "textSha256": "d4cd9fb7b203082ede84c51d8bc3bd21aa58b17096635c8d41993408a7c23fa4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagskof",
+    "language": "af",
+    "title": "Hulle werk in die nag",
+    "textSha256": "745705b3e02645b5c8f9102aecd8e864c0b136fcafc247317fa9e89bc103ce52",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "box",
+    "language": "en",
+    "title": "The big box",
+    "textSha256": "4b3d0968abb3fa62fe41d77190fc2fe482e3d60289e2e9ca09ca7d9e006f9edd",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "unseen animal"
+    ],
+    "setting": "Sipho's house",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "paper",
+    "language": "en",
+    "title": "The torn picture",
+    "textSha256": "ee622fbf0fc8ac6fcc542aca65b5c4717dfd02a42c163276d0305cadfaeeb3fc",
+    "status": "confirmed-story",
+    "characters": [
+      "Zweli",
+      "Ayo"
+    ],
+    "setting": "Classroom",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "queen",
+    "language": "en",
+    "title": "A strong queen",
+    "textSha256": "8df53ef63910c76d04d85bae88e134a9ca38d02fe407f1566f2491f32de3902f",
+    "status": "confirmed-story",
+    "characters": [
+      "Amina",
+      "traders"
+    ],
+    "setting": "Historical city",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "bully",
+    "language": "en",
+    "title": "Speak up",
+    "textSha256": "e0532325e896b688b78db2e4ba9ac64908ff9af56c631389763187e7577995af",
+    "status": "confirmed-story",
+    "characters": [
+      "Jabu",
+      "Lindi",
+      "Neo"
+    ],
+    "setting": "School break",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "plastic",
+    "language": "en",
+    "title": "Clean beach",
+    "textSha256": "e54084c99f1e9ef93d88d53a9dbc6786c28407444fe0ce312ed9c3b586265875",
+    "status": "confirmed-story",
+    "characters": [
+      "Mpho",
+      "classmates"
+    ],
+    "setting": "Beach and school",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "phones",
+    "language": "en",
+    "title": "Who has a phone?",
+    "textSha256": "56d8c8c27d0d7d4a9a8db2a829ba90efb5e262a5f1e6154867cd1f7dedafbbad",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "fruit",
+    "language": "en",
+    "title": "Fruit we like",
+    "textSha256": "172b3d93ae3011e73ccba1196009aad298c862fa6aa51d2f128c3c9644dc8cda",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "party",
+    "language": "en",
+    "title": "A party for Gogo",
+    "textSha256": "90158636d4267dafad33f7d4ac5628e745722de8d9eab9ecfe874aaa6216d5ca",
+    "status": "confirmed-story",
+    "characters": [
+      "Gogo",
+      "Lwazi",
+      "Nomsa",
+      "mother",
+      "father"
+    ],
+    "setting": "Birthday gathering at home",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The stuck kite",
+    "textSha256": "1786c78d4a2df40d7d02e3f1fd21a46cbe8aa012d311237021daf2b4a13e8379",
+    "status": "confirmed-story",
+    "characters": [
+      "Tumi",
+      "Bongi",
+      "Mr Nkosi"
+    ],
+    "setting": "Tree; location unspecified",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "statue",
+    "language": "en",
+    "title": "The clay statue",
+    "textSha256": "1d3578948aa1211f4f184f5de5364d87717d2fa0f5d066cac4c6217071ebcc25",
+    "status": "confirmed-story",
+    "characters": [
+      "Mapula",
+      "class",
+      "Mama Thandeka (in embedded story)"
+    ],
+    "setting": "Classroom; historical school in embedded story",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "glasses",
+    "language": "en",
+    "title": "New glasses",
+    "textSha256": "a8504dd64f0c45354869baf2788272e1fcb08cccd6435dcbb14eaa1df87f5043",
+    "status": "confirmed-story",
+    "characters": [
+      "Lerato",
+      "Tom",
+      "Sam"
+    ],
+    "setting": "School",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "song",
+    "language": "en",
+    "title": "A song for Sunrise Home",
+    "textSha256": "f04a360c9d62498aa6ea30ea359136d58db21a790063af787299dd1e9995f017",
+    "status": "confirmed-story",
+    "characters": [
+      "Grade 2 class",
+      "Mrs Khumalo",
+      "residents of Sunrise Home"
+    ],
+    "setting": "School and Sunrise Home",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "pets",
+    "language": "en",
+    "title": "Our pets",
+    "textSha256": "e666ffc892dc13a476c0b661bc29eee123ec7f632e3377f3906e345c79a2bf82",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/engfal/grade2.json",
+    "key": "transport",
+    "language": "en",
+    "title": "How we come to school",
+    "textSha256": "9cf9fa99a6da5590c2ed035d4fded35df45609b91bc2d9259d93cdd267a62985",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "fun-run",
+    "language": "en",
+    "title": "SCHOOL FUN RUN",
+    "textSha256": "54282c7c097f0cd18dc587f31e4d879b9525fa024fed2a1792ee408ee91e6fd4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "hands",
+    "language": "en",
+    "title": "How to wash your hands",
+    "textSha256": "387714b43231d548af7d0e36e6f4a3987767e323c5cfb632c1f49a7d6dbdabf0",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "garden",
+    "language": "en",
+    "title": "Gogo's garden",
+    "textSha256": "269e576be07fccc3df3f97e8eb417d7588b45a103f100752368554a6da1ba85e",
+    "status": "confirmed-story",
+    "characters": [
+      "Zinhle",
+      "Gogo"
+    ],
+    "setting": "Garden",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "spot",
+    "language": "en",
+    "title": "Muddy Spot",
+    "textSha256": "b37d95e4a1396006a18e5cc84f658f8367b1bfbd00feda7bb7540ac6450eb4a5",
+    "status": "confirmed-story",
+    "characters": [
+      "Bongi",
+      "Spot (dog)"
+    ],
+    "setting": "Mud and bath",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lion-mouse",
+    "language": "en",
+    "title": "The lion and the mouse",
+    "textSha256": "6f9ff5251ead56e3957ac781d2cb0587ddfdbe7ffa6e31a985db1427cd77120e",
+    "status": "confirmed-story",
+    "characters": [
+      "Lion",
+      "mouse"
+    ],
+    "setting": "Location unspecified; net",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "rain-poem",
+    "language": "en",
+    "title": "Rain",
+    "textSha256": "43ed68942b3ef967da13dd3f4f2764515b703aada3a5f5c80c053ebd2b8efe7f",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "socks-ad",
+    "language": "en",
+    "title": "SUPER SOCKS!",
+    "textSha256": "10ce0aa146c75cac9307a799a16070db7116f88be4a985b239e20bf22cbb79b7",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "farm-trip",
+    "language": "en",
+    "title": "The class trip",
+    "textSha256": "da50b980da2f29d3b5b79b0dd21aab0c0df0d683f66fa429766c197429c0153d",
+    "status": "confirmed-story",
+    "characters": [
+      "Grade 2 class"
+    ],
+    "setting": "Farm",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "my-cat",
+    "language": "en",
+    "title": "My cat",
+    "textSha256": "3aa1bd44a170cb70b5a62b8a04b3d2882e596546aef1a75f0c3e6295f8bf53e4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "milkshake",
+    "language": "en",
+    "title": "Banana milkshake",
+    "textSha256": "c677a037b78ab563d7165a29ef39efd37f420df7ccf30200665fb66f40c393ed",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "survey",
+    "language": "en",
+    "title": "How we come to school",
+    "textSha256": "a8b6f2ad3ad12ea8b053c5c0884fcecca7979f1079497dd7ca978fa3653cc657",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lost-hat",
+    "language": "en",
+    "title": "The lost hat",
+    "textSha256": "851849c742e2549ab47cb285c80b81fe5aa33dd77bfb2cd4bd8b169ddf5fdcf0",
+    "status": "confirmed-story",
+    "characters": [
+      "Tumi",
+      "Ravi"
+    ],
+    "setting": "Park",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "beach-day",
+    "language": "en",
+    "title": "A day at the beach",
+    "textSha256": "da1551e3323fd73278b9033370f13f347f514c74186d68d92c6381fcf6b9bd78",
+    "status": "confirmed-story",
+    "characters": [
+      "Gogo",
+      "Neo",
+      "Amahle"
+    ],
+    "setting": "Beach",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "umbrella",
+    "language": "en",
+    "title": "Kagiso's umbrella",
+    "textSha256": "5f7113028f9c1c4526441294dc26ac27c6e9dbc8eadd85ebfddd219e5c3d6cda",
+    "status": "confirmed-story",
+    "characters": [
+      "Kagiso",
+      "Lwazi"
+    ],
+    "setting": "Route home from school",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "ice-lolly",
+    "language": "en",
+    "title": "Ice lollies",
+    "textSha256": "25aab0ea552c5638597ec1041209b99e56aa37f0a48d0e7c05582a24bbf5b6b4",
+    "status": "confirmed-story",
+    "characters": [
+      "Fatima",
+      "Yusuf"
+    ],
+    "setting": "Freezer and sunny sitting area",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "week-plan",
+    "language": "en",
+    "title": "OUR WEEK",
+    "textSha256": "086c407999d4f046fbb2afb4448123395561c100772caad319182a4b2f933856",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "birthdays",
+    "language": "en",
+    "title": "BIRTHDAYS IN GRADE 2",
+    "textSha256": "990fcab7e2491ff4ae5ab8775b7aa376f6b539c87bc6494ed08d75597c33cee4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "get-well",
+    "language": "en",
+    "title": "A card for Kabelo",
+    "textSha256": "533896d779010880181a9d397afdbd37cff401001000ed6358d851912d5ce392",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "postcard",
+    "language": "en",
+    "title": "A postcard",
+    "textSha256": "ff97cd3dd62f57e15894b76c49819d5eea09ecce40fffe6d9a9f5ddcbbdea0e4",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "train-wait",
+    "language": "en",
+    "title": "Waiting for the train",
+    "textSha256": "ac89b5f430be2312c1b51dbc5b67c4681f8e22e2c982a81302299208991c77f9",
+    "status": "confirmed-story",
+    "characters": [
+      "Ayesha",
+      "father"
+    ],
+    "setting": "Train waiting area",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "school-market",
+    "language": "en",
+    "title": "SCHOOL MARKET",
+    "textSha256": "6747833a426a4f0bff37cbe91b8dc601800444ce5bf4ce35ccc042c521f43439",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "kite",
+    "language": "en",
+    "title": "Lindiwe's kite",
+    "textSha256": "adc72ff3797527e04841fe6c1103fe809a95b055a9b132e14004e84a09771e7b",
+    "status": "confirmed-story",
+    "characters": [
+      "Lindiwe"
+    ],
+    "setting": "Field",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "tidy-up",
+    "language": "en",
+    "title": "Tidy-up time",
+    "textSha256": "f1ee7b06d850d12463efd5e5967f389b26b5a1ca27a4f265bfce79f0bdd7f4fa",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "haircut",
+    "language": "en",
+    "title": "Sipho's haircut",
+    "textSha256": "400b21f91cb033bc86376b32f6fb04f3c481f43e175d81c9d4e7f6ecd926ae04",
+    "status": "confirmed-story",
+    "characters": [
+      "Sipho",
+      "uncle",
+      "barber"
+    ],
+    "setting": "Barbershop",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lunch-box",
+    "language": "en",
+    "title": "Nomsa's lunch box",
+    "textSha256": "6a5d10075fa54a4b931a37c102a2409ac3ac02b263dc46a767112f0cec45bdca",
+    "status": "confirmed-story",
+    "characters": [
+      "Nomsa",
+      "Pieter"
+    ],
+    "setting": "Classroom and outside bench",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "dish-song",
+    "language": "en",
+    "title": "The dish song",
+    "textSha256": "ea015f1b3919ee344bf999967fafeea6d3ac9515ff65fccbf6326370405e1c23",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "fruit-stall",
+    "language": "en",
+    "title": "At the fruit stall",
+    "textSha256": "2968aaa2293529915396247027296dbf8d672153035a42a449c8a60ac52d89ae",
+    "status": "confirmed-story",
+    "characters": [
+      "Mama Thoko",
+      "Jabu"
+    ],
+    "setting": "Fruit stall at taxi rank",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lolly-ad",
+    "language": "en",
+    "title": "FUN FRUIT LOLLIES",
+    "textSha256": "a98fc6e01088e4ceae791266668abe7901584e8c3c87857006790725c841d0c9",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "thank-card",
+    "language": "en",
+    "title": "A card for Uncle Sam",
+    "textSha256": "fae538534abff15b8894d733b46d172546275d299bfea3d8cdd10a7c6a9f298e",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "joe-boat",
+    "language": "en",
+    "title": "Joe's boat",
+    "textSha256": "ae6f4e3cbebac2a4f23b9add7284ff4a34a39cac1c185e0fc9cea3865cb0f91c",
+    "status": "confirmed-story",
+    "characters": [
+      "Joe"
+    ],
+    "setting": "Lake",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "storm",
+    "language": "en",
+    "title": "The storm",
+    "textSha256": "9a68f7e41948e9df1565d53c937f5cbdb1b8c4108fa9f65140ad61d66787a04f",
+    "status": "confirmed-story",
+    "characters": [
+      "Kim",
+      "goat"
+    ],
+    "setting": "Farm and barn",
+    "reason": "Read full passage; specific event, narrative sequence or everyday recount."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "wind-poem",
+    "language": "en",
+    "title": "The wind",
+    "textSha256": "0b7b62c73e4e3fa5e0c3791ace5c4c96c1c4a517ab076459518408949e4c86cd",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "penguins",
+    "language": "en",
+    "title": "Penguins",
+    "textSha256": "1882dd9e13e23677920c8aad986a3a71d441231d205d69a12ba8e5a5a36dd861",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "fruit-table",
+    "language": "en",
+    "title": "FRUIT WE LIKE",
+    "textSha256": "e4d7851e257664a428d41ea3c19d44ec9f892172a071a753cad8d3fc553a63ca",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
+  },
+  {
+    "source": "data/questions/enghl/grade2.json",
+    "key": "fruit-salad",
+    "language": "en",
+    "title": "Fruit salad",
+    "textSha256": "ad82a2cffc9ffdb96f6fe2d75a86c6fb0a59697f88a3a878636c1501d2f54a75",
+    "status": "confirmed-other",
+    "characters": null,
+    "setting": null,
+    "reason": "Read full passage; informational, poetic, instructional, transactional, data or other non-story format."
   }
 ]
