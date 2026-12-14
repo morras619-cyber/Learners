@@ -66,7 +66,12 @@
       "inputFile": "g4-afrfal-die-verlore-tand-v01.png",
       "exactContentSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
       "questionSetSha256": "3ffc317de05769e295696c325866cbb867a74dbc1ddac9587737b24400eef0e7",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "4ee6a8753683a7409a21e559fbd0ffd25f889dd016d7f351fd3fbbbc408edb0a",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Diya and Ayanda kneeling on school playground grass searching for the lost tooth, with bitten apple nearby and Diya concerned. No magnifying glass or visible tooth. Founder approved revised standalone image.",
+      "reviewNote": "Ayanda pointing may suggest the discovery; tooth itself remains concealed."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
