@@ -31,7 +31,25 @@ const rules = {
 };
 const supported = new Set(["choose_one","best_explanation","true_false","word_bank","choose_all","order","match"]);
 const {parsePassage,joinPassage} = require(path.resolve("mobile/readingPassage.cjs"));
-const rows = [], bank = [], issues = [];
+const rows = [], bank = [], issues = [], inherited = [];
+const sources = new Map(files.map(file => [file, JSON.parse(fs.readFileSync(file, 'utf8'))]));
+const references = new Map();
+// Mirror written importer: written passages override the corresponding tap-file passages.
+for (const [file, data] of sources) {
+  const sibling = file.replace(/-written\.json$/, '.json');
+  for (const q of data.questions || []) {
+    if (typeof q.passage !== 'string') continue;
+    const own = Object.hasOwn(data.passages || {}, q.passage);
+    const shared = !own && sibling !== file && Object.hasOwn(sources.get(sibling)?.passages || {}, q.passage);
+    if (!own && !shared) { issues.push({file,id:q.id,missing:q.passage}); continue; }
+    const origin = own ? file : sibling;
+    if(shared) inherited.push({file,id:q.id,source:origin,key:q.passage});
+    const id = origin + ':' + q.passage;
+    const refs = references.get(id) || [];
+    refs.push(q);
+    references.set(id, refs);
+  }
+}
 for (const file of files) {
   const raw = fs.readFileSync(file);
   const data = JSON.parse(raw);
@@ -41,7 +59,6 @@ for (const file of files) {
   const links = new Map();
   for (const q of questions) {
     if (typeof q.passage !== "string") continue;
-    if (!Object.hasOwn(passages,q.passage)) issues.push({file,id:q.id,missing:q.passage});
     const linked = links.get(q.passage)||[];
     linked.push(q);
     links.set(q.passage,linked);
@@ -74,7 +91,7 @@ for (const file of files) {
       if(evidence.includes("title:information"))hits.add("information");
       const proposal = structural.multiText?"other":hits.size===1?[...hits][0]:hits.size>1?"conflict":"unknown";
       const layout = parsePassage(p);
-      const linked = links.get(key)||[];
+      const linked = references.get(file + ":" + key)||[];
       rows.push({file,key,language,title,fields:Object.keys(p).sort(),textSha256:hash(body),characters:body.length,words:body.trim()?body.trim().split(/\s+/u).length:0,proposal,evidence,structural,parserEligible:!!layout,roundTrip:!!layout&&joinPassage(layout)===body,currentDrama:!!layout?.script,linkedQuestionCount:linked.length,formats:count(linked,q=>q.format||"unspecified"),supportedLinkedQuestionCount:linked.filter(q=>supported.has(q.format)).length,reviewRequired:true});
     }
   }
@@ -99,6 +116,7 @@ const summary={
   multiText:rows.filter(r=>r.structural.multiText).length,
   unreferencedVariants:rows.filter(r=>r.linkedQuestionCount===0).length,
   linkedQuestions:bank.reduce((n,f)=>n+f.linkedQuestions,0),
+  inheritedWrittenRefs:inherited.length,
   missingPassageRefs:issues.length,
   maxWords:Math.max(0,...rows.map(r=>r.words)),
   maxCharacters:Math.max(0,...rows.map(r=>r.characters)),
@@ -109,10 +127,11 @@ for(const r of rows) {
   if(!samples[k])samples[k]=[];
   if(samples[k].length<8)samples[k].push({file:r.file,key:r.key,title:r.title,evidence:r.evidence});
 }
-const result={summary,bank,rows,issues};
+const result={summary,bank,rows,issues,inherited};
 fs.writeFileSync(path.join(out,"inventory.json"),JSON.stringify(result,null,2)+"\n");
 fs.writeFileSync(path.join(out,"summary.json"),JSON.stringify({summary,samples},null,2)+"\n");
 console.log("R1_SUMMARY="+JSON.stringify({summary,samples}));
 console.log("R1_DRAMA_EXAMPLES="+JSON.stringify(rows.filter(r=>r.proposal==="drama"||r.structural.cast).map(r=>({file:r.file,key:r.key,title:r.title,evidence:r.evidence,currentDrama:r.currentDrama,cast:r.structural.cast}))));
+console.log("R1_REFERENCE_ISSUES="+JSON.stringify(issues));
 console.log("R1_UNKNOWN_KEYS="+JSON.stringify(count(rows.filter(r=>r.proposal==="unknown"||r.proposal==="conflict"),r=>r.key.replace(/^t\d+-/,"").replace(/[-_]?\d+$/,""))));
 if(rows.some(r=>r.parserEligible&&!r.roundTrip))throw Error("Passage round-trip failure");
