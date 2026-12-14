@@ -1,0 +1,46 @@
+{
+  "version": "IPS3.3-v1",
+  "date": "2026-12-14",
+  "priority": 3,
+  "passageId": "[\"data/questions/enghl/grade1.json\",\"bike\",\"en\"]",
+  "title": "The bike",
+  "textSha256": "c3b76ab2e0717af1fbf1fcba4a76681d73926107bbf662e19f3b5330750331be",
+  "exactContentSha256": "a804053922f007ee4da261b4f43e37f6a3bc399ef2dc7e8778f407f355402dd6",
+  "linkedQuestionCount": 4,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated artwork; user said 'Great. This is approved'",
+    "generationId": "69c53539-49ba-49d4-9c52-47622b3fb907"
+  },
+  "master": {
+    "filename": "thabo_s_joyful_hilltop_ride.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2625598,
+    "sha256": "97e224d2be9b6e01e4528344578f16ca256ba6d996b20b136c0131634f455bf7",
+    "exception": "Native generated master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-bike-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 150652,
+    "sha256": "e068509d2b8978356c8060b1dd66685bdd6f0155c072d0885df966e631f58572",
+    "webpQuality": 78,
+    "opaque": true,
+    "visualCheck": "Full frame resized without cropping or stretching; inspected optimized output",
+    "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-runtime-pending",
+    "findings": [
+      "Depicts the opening downhill bicycle ride, without fall or injury. Rider, location and action are assessed; supported-reading-only.",
+      "Helmet is absent in generated art; recommend helmet for a child-facing safety-conscious revision before release, subject to founder visual review. Source does not specify helmet.",
+      "Clothing, bicycle colour, vegetation and appearance are creative choices, not stated source facts."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Founder requested culturally plausible character designs and diverse representation across the catalogue; Thabo's appearance is a fictional design choice, not a source-stated ethnicity. Backend exposure and evidence safeguards remain pending."
+}
