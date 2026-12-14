@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "batchId": "P2-01",
+  "entries": [
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "bal",
+      "language": "af",
+      "filename": "g1-afrhl-die-rooi-bal-v01.webp",
+      "inputFile": "g1-afrhl-die-rooi-bal-v01.webp",
+      "exactContentSha256": "0e71446499aa61d52e18bdfed7920c228acea6d3ef50247664a90fe6e62ba011",
+      "questionSetSha256": "76f6c3206b2fdc6fe8180b72f351bfab79ce02af6fc245a7bddebcb0303e5990",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "ballon",
+      "language": "af",
+      "filename": "g1-afrhl-zoe-se-ballon-v01.webp",
+      "inputFile": "g1-afrhl-zoe-se-ballon-v01.webp",
+      "exactContentSha256": "174ce910176ebac170f1e2eb77e53f2a6852a1bd637daecfde1380f72b73d7e5",
+      "questionSetSha256": "0f474bcb4d09760985236f54548c05bf84fd49f5ce88055d5a3d2b0a12139626",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "brood",
+      "language": "af",
+      "filename": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
+      "inputFile": "g1-afrhl-oupa-en-lindiwe-bak-brood-v01.webp",
+      "exactContentSha256": "d6c17ad95a8cab8c4bf8de77d49f479bb155a296609e4189b69e8ad59082820d",
+      "questionSetSha256": "f2dde0e7e633aa735033ea485ea379caae0e18abdcbdebab998a794f1ff28ec4",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "bus",
+      "language": "af",
+      "filename": "g1-afrhl-die-bus-v01.webp",
+      "inputFile": "g1-afrhl-die-bus-v01.webp",
+      "exactContentSha256": "807734aef7eef5b72b53e54636f9f558d222ded8d494ad9c079ba520b7b89a4e",
+      "questionSetSha256": "cc8a2835414753aff8629492ea82de3f47332c3483f70f014cc73d3c5cf5cac6",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "gouelokkies",
+      "language": "af",
+      "filename": "g1-afrhl-gouelokkies-v01.webp",
+      "inputFile": "g1-afrhl-gouelokkies-v01.webp",
+      "exactContentSha256": "fbff60eb9d39583b46560c76760fdcc47b1c2b34c7051cc1422777b2e1509e97",
+      "questionSetSha256": "d6edf64b037414c0c55df066eb2ec30c57bc755385081b3049472845175e451d",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "hoender",
+      "language": "af",
+      "filename": "g1-afrhl-tom-se-hoender-v01.webp",
+      "inputFile": "g1-afrhl-tom-se-hoender-v01.webp",
+      "exactContentSha256": "6ed6ae579ebb1908e34284ffd860d7f409c0d7c7f6ccdb4e9c1b18bb2ac7ede2",
+      "questionSetSha256": "4be32c770385510458dc849e95a0d931f0f02967c4a33646bc38c8881839ba76",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "huis",
+      "language": "af",
+      "filename": "g1-afrhl-die-nuwe-huis-v01.webp",
+      "inputFile": "g1-afrhl-die-nuwe-huis-v01.webp",
+      "exactContentSha256": "9531c2850cf984cb4d6031f412ae2a7d3a9603739591fe240a8c23bc5b6ce7fc",
+      "questionSetSha256": "7084ddbb0df74a8f2aee891ca52eb5031b59f3ef47aaafdc92755fefa99c1643",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "jan-blom",
+      "language": "af",
+      "filename": "g1-afrhl-jan-se-blom-v01.webp",
+      "inputFile": "g1-afrhl-jan-se-blom-v01.webp",
+      "exactContentSha256": "306a0fb7e20dc8a5e35d69dd77af3b62eb45c24f0e9dd55aba8f4d7f3a8a4053",
+      "questionSetSha256": "808aaff132b9ef4d5b4742b98ac2e04f6e05542bd474dcd9e3fa33f94988a074",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "kamp",
+      "language": "af",
+      "filename": "g1-afrhl-die-klas-gaan-kamp-v01.webp",
+      "inputFile": "g1-afrhl-die-klas-gaan-kamp-v01.webp",
+      "exactContentSha256": "003ef8e03fd890ee3d8b4a189b85f220fbad14854feab27097523a36df48428c",
+      "questionSetSha256": "5e58b85a6806c16c738519481d82f55a4d0e30a13ea77f071c3c3297390707a4",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade1.json",
+      "key": "kat-boom",
+      "language": "af",
+      "filename": "g1-afrhl-die-kat-in-die-boom-v01.webp",
+      "inputFile": "g1-afrhl-die-kat-in-die-boom-v01.webp",
+      "exactContentSha256": "f2627674ffe1d59f05f473cbc9b89d2c1fb6adc49a212f3f1bb5b4486dabf24a",
+      "questionSetSha256": "74f5b6761df30984c85166d639f1d72a72f22a84715aa819a22f92044a6400f6",
+      "visualApproved": false
+    }
+  ]
+}
