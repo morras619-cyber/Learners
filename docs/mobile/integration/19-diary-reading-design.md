@@ -20,3 +20,9 @@ D3: create reusable diary sign/binding decorations (no baked passage text); keep
 D4: test exact round-trip, genre isolation, bilingual labels, all supported question formats, altered or unknown source fallback, illustration coexistence, small screens and text scale, image failures, navigation and no answer/XP/evidence changes. Run mobile tests, lint, iOS/Android exports and full CI; check actual phone preview before declaring visual acceptance.
 
 No source/question changes, paid APIs, schema migration or production deployment are authorized by this design record. G4-03 visual approvals remain separate. Responsive adaptation and implementation sequence are proposed technical decisions, not separately approved screen variants.
+
+## Founder-confirmed primary mockup (2026-12-15)
+
+The portrait Ayanda's Diary notebook mockup is the canonical visual target for D3 and D4, confirmed again by the founder with an uploaded copy. The earlier landscape concept is secondary, not a replacement for the portrait target. Uploaded reference: 1199 × 1312 WebP, SHA-256 `9129840dcceb0add895c6325d140194d8939fdee1c97d33cf2dd9cc02f3aa674`. The reference bytes are not in the repository; this fingerprint identifies the supplied image.
+
+Required visual hierarchy: teal progress bar; wooden diary-and-pencil sign with live bilingual label; foliage corners; centered deep-teal passage title above the notebook; purple notebook cover, layered cream paper, subtle rules, gold spiral rings down the left; distinct italic date and greeting; framed story artwork with paperclip where space permits. On narrow screens, adapt image placement and notebook decoration to avoid reducing text legibility or obscuring content. Preserve the exact source text and live navigation; do not render the mockup as a static screen. Decorative hearts are optional rather than a universal diary motif. D3 must use this portrait reference, with visual acceptance on device in D4.
