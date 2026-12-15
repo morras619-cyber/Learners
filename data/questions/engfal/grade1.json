@@ -135,8 +135,8 @@
     },
     "cake": {
       "en": {
-        "title": "Zola's birthday",
-        "text": "It is Zola's birthday. She is six. Her friends eat cake. They sing. Zola is happy."
+        "title": "Kayla's birthday",
+        "text": "It is Kayla's birthday. She is six. Her friends eat cake. They sing. Kayla is happy."
       }
     },
     "kite": {
@@ -154,7 +154,7 @@
     "paint": {
       "en": {
         "title": "Lost brush",
-        "text": "Thandi wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!"
+        "text": "Ella wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!"
       }
     },
     "mango": {
@@ -202,7 +202,7 @@
     "mud": {
       "en": {
         "title": "Muddy feet",
-        "text": "Kabelo plays in the garden. He comes in with mud on his feet. Gran looks at the floor. Kabelo gets a cloth."
+        "text": "Joshua plays in the garden. He comes in with mud on his feet. Gran looks at the floor. Joshua gets a cloth."
       }
     },
     "goat": {
@@ -226,7 +226,7 @@
     "bus": {
       "en": {
         "title": "The late bus",
-        "text": "Lerato waits for the bus. It is late. She sits and reads her book. At last the bus comes."
+        "text": "Hannah waits for the bus. It is late. She sits and reads her book. At last the bus comes."
       }
     },
     "beach": {
@@ -238,7 +238,7 @@
     "shop": {
       "en": {
         "title": "At the shop",
-        "text": "Thabo goes to the shop with Gran. They buy milk, bread and eggs. Gran pays. Thabo carries the bag home."
+        "text": "Daniel goes to the shop with Gran. They buy milk, bread and eggs. Gran pays. Daniel carries the bag home."
       }
     },
     "garden": {
@@ -2937,7 +2937,7 @@
       "objective": "ENGFAL-G1-T1-03-02",
       "format": "choose_one",
       "en": {
-        "prompt": "How old is Zola?",
+        "prompt": "How old is Kayla?",
         "options": {
           "a": "six",
           "b": "five",
@@ -2972,7 +2972,7 @@
       "format": "true_false",
       "passage": "cake",
       "en": {
-        "prompt": "Zola's friends sing.",
+        "prompt": "Kayla's friends sing.",
         "hint": "Read the story again.",
         "why": "The story says: They sing."
       },
@@ -3052,11 +3052,11 @@
         "prompt": "Whose birthday is it?",
         "options": {
           "a": "Mom's",
-          "b": "Zola's",
+          "b": "Kayla's",
           "c": "Sam's"
         },
         "hint": "Read the first sentence.",
-        "why": "The story says: It is Zola's birthday."
+        "why": "The story says: It is Kayla's birthday."
       },
       "answer": "b",
       "mixUps": {
@@ -3070,14 +3070,14 @@
       "format": "choose_one",
       "passage": "cake",
       "en": {
-        "prompt": "How does Zola feel?",
+        "prompt": "How does Kayla feel?",
         "options": {
           "a": "sad",
           "b": "scared",
           "c": "happy"
         },
         "hint": "Read the last sentence.",
-        "why": "The story says: Zola is happy."
+        "why": "The story says: Kayla is happy."
       },
       "answer": "c",
       "pictures": {
@@ -3297,14 +3297,14 @@
       "format": "choose_one",
       "passage": "mud",
       "en": {
-        "prompt": "Why does Kabelo get a cloth?",
+        "prompt": "Why does Joshua get a cloth?",
         "options": {
           "a": "to dry the dog",
           "b": "to clean the floor",
           "c": "to make a kite"
         },
         "hint": "Look at what is on the floor.",
-        "why": "There is mud on the floor, so Kabelo will clean it."
+        "why": "There is mud on the floor, so Joshua will clean it."
       },
       "answer": "b",
       "mixUps": {
@@ -3325,7 +3325,7 @@
           "c": "mud from his feet"
         },
         "hint": "Read the story again.",
-        "why": "Kabelo comes in with mud on his feet."
+        "why": "Joshua comes in with mud on his feet."
       },
       "answer": "c",
       "mixUps": {
@@ -3342,7 +3342,7 @@
         "prompt": "Who looks at the floor?",
         "options": {
           "a": "Gran",
-          "b": "Kabelo",
+          "b": "Joshua",
           "c": "Mom"
         },
         "hint": "Read the story again.",
@@ -3381,9 +3381,9 @@
       "format": "true_false",
       "passage": "mud",
       "en": {
-        "prompt": "Kabelo plays in the garden.",
+        "prompt": "Joshua plays in the garden.",
         "hint": "Read the story again.",
-        "why": "The story says: Kabelo plays in the garden."
+        "why": "The story says: Joshua plays in the garden."
       },
       "answer": "true",
       "mixUps": {
@@ -13840,14 +13840,14 @@
       "objective": "ENGFAL-G1-T4-03-01",
       "format": "choose_one",
       "en": {
-        "prompt": "What does Thandi want to do?",
+        "prompt": "What does Ella want to do?",
         "options": {
           "a": "paint",
           "b": "sing",
           "c": "swim"
         },
         "hint": "Read the first sentence.",
-        "why": "Thandi wants to paint."
+        "why": "Ella wants to paint."
       },
       "answer": "a",
       "passage": "paint"
@@ -13875,7 +13875,7 @@
       "format": "true_false",
       "passage": "paint",
       "en": {
-        "prompt": "Thandi finds her brush.",
+        "prompt": "Ella finds her brush.",
         "hint": "Read the story again.",
         "why": "She looks in her bag. There it is! She finds it."
       },
@@ -13979,7 +13979,7 @@
       "format": "true_false",
       "passage": "paint",
       "en": {
-        "prompt": "Thandi is happy at the end.",
+        "prompt": "Ella is happy at the end.",
         "hint": "She says: There it is! How does she feel?",
         "why": "She finds her brush, so she is happy."
       },
@@ -14215,7 +14215,7 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "The bus comes.",
-          "b": "Lerato waits for the bus.",
+          "b": "Hannah waits for the bus.",
           "c": "She reads her book."
         },
         "hint": "What happens first? What happens last?",
@@ -14251,8 +14251,8 @@
       "passage": "bus",
       "en": {
         "prompt": "A late bus makes people wait.",
-        "hint": "Think about Lerato at the bus stop.",
-        "why": "When a bus is late, people must wait, like Lerato."
+        "hint": "Think about Hannah at the bus stop.",
+        "why": "When a bus is late, people must wait, like Hannah."
       },
       "answer": "true",
       "mixUps": {
@@ -14523,7 +14523,7 @@
         "prompt": "Who pays?",
         "options": {
           "a": "Gran",
-          "b": "Thabo",
+          "b": "Daniel",
           "c": "Mom"
         },
         "hint": "Read the story again.",
@@ -14544,11 +14544,11 @@
         "prompt": "Who carries the bag?",
         "options": {
           "a": "Gran",
-          "b": "Thabo",
+          "b": "Daniel",
           "c": "Dad"
         },
         "hint": "Read the story again.",
-        "why": "The story says: Thabo carries the bag home."
+        "why": "The story says: Daniel carries the bag home."
       },
       "answer": "b",
       "mixUps": {
@@ -14569,7 +14569,7 @@
           "c": "to the shop"
         },
         "hint": "Read the story again.",
-        "why": "Thabo goes to the shop with Gran."
+        "why": "Daniel goes to the shop with Gran."
       },
       "answer": "c",
       "mixUps": {
@@ -14597,14 +14597,14 @@
       "objective": "ENGFAL-G1-T4-03-06",
       "format": "choose_one",
       "en": {
-        "prompt": "Who helps Thandi?",
+        "prompt": "Who helps Ella?",
         "options": {
           "a": "Nobody, she finds it.",
           "b": "Her mother",
           "c": "Her teacher"
         },
         "hint": "Read the story again.",
-        "why": "Thandi looks and finds the brush herself."
+        "why": "Ella looks and finds the brush herself."
       },
       "answer": "a",
       "passage": "paint"
@@ -14615,7 +14615,7 @@
       "format": "true_false",
       "passage": "paint",
       "en": {
-        "prompt": "Thandi looks in her bag.",
+        "prompt": "Ella looks in her bag.",
         "hint": "Read the story again.",
         "why": "The story says: She looks in her bag."
       },
@@ -14630,7 +14630,7 @@
       "format": "choose_one",
       "passage": "paint",
       "en": {
-        "prompt": "Where does Thandi look first?",
+        "prompt": "Where does Ella look first?",
         "options": {
           "a": "under the bed",
           "b": "in her bag",
@@ -14883,14 +14883,14 @@
       "format": "choose_one",
       "passage": "shop",
       "en": {
-        "prompt": "Was Thabo helpful?",
+        "prompt": "Was Daniel helpful?",
         "options": {
           "a": "No, he eats the bread.",
           "b": "No, he runs away.",
           "c": "Yes, he carries the bag."
         },
-        "hint": "What does Thabo do at the end?",
-        "why": "Thabo carries the bag home. That is helpful."
+        "hint": "What does Daniel do at the end?",
+        "why": "Daniel carries the bag home. That is helpful."
       },
       "answer": "c",
       "mixUps": {

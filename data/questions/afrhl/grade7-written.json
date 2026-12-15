@@ -32,7 +32,7 @@
       "marks": 2,
       "passage": "t1-kortverhaal",
       "af": {
-        "prompt": "Hoekom het Karabo geaarsel voordat sy die ou man gehelp het?",
+        "prompt": "Hoekom het Anke geaarsel voordat sy die ou man gehelp het?",
         "model": "Sy was laat vir die wiskundetoets. As sy dadelik begin stap, kon sy die skool betyds haal.",
         "points": ["Sy was laat vir die (wiskunde)toets", "As sy gestap het, kon sy betyds wees"]
       },
@@ -45,7 +45,7 @@
       "marks": 2,
       "passage": "t1-kortverhaal",
       "af": {
-        "prompt": "“Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het.",
+        "prompt": "“Anke se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het.",
         "model": "Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.",
         "points": [
           "Sy was baie bang / bekommerd / moedeloos",
@@ -65,7 +65,7 @@
       "passage": "t1-kortverhaal",
       "af": {
         "prompt": "Watter les leer hierdie verhaal? Verwys na die einde van die verhaal.",
-        "model": "Goedhartigheid word beloon. Karabo het die ou man gehelp al het dit haar iets gekos, en daarom mag sy die toets Vrydag skryf.",
+        "model": "Goedhartigheid word beloon. Anke het die ou man gehelp al het dit haar iets gekos, en daarom mag sy die toets Vrydag skryf.",
         "points": [
           "Om goed te doen / ander te help word beloon",
           "Sy mag die toets later skryf omdat sy gehelp het"
@@ -430,7 +430,7 @@
       "marks": 2,
       "passage": "t2-roman",
       "af": {
-        "prompt": "Watter bewys het Lindi dat iemand pas in die kelder was?",
+        "prompt": "Watter bewys het Marli dat iemand pas in die kelder was?",
         "model": "Die metaalkissie het nie 'n stoffie op gehad nie, terwyl alles anders stowwerig was.",
         "points": ["Die kissie het geen stof op gehad nie", "Alles anders was stowwerig"]
       },
@@ -633,8 +633,8 @@
       "marks": 2,
       "passage": "t3-kortverhaal",
       "af": {
-        "prompt": "Hoekom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?",
-        "model": "Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Jabu is onselfsugtig en 'n goeie vriend.",
+        "prompt": "Hoekom het Stefan sy spaargeld vir Pule gegee, en wat wys dit van hom?",
+        "model": "Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Stefan is onselfsugtig en 'n goeie vriend.",
         "points": [
           "Pule se ma was siek / geen geld vir die dokter nie",
           "Onselfsugtig / gulhartig / 'n goeie vriend"
@@ -652,8 +652,8 @@
       "marks": 2,
       "passage": "t3-kortverhaal",
       "af": {
-        "prompt": "Hoekom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?",
-        "model": "Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Jabu meer werd as 'n nuwe fiets.",
+        "prompt": "Hoekom het Stefan gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?",
+        "model": "Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Stefan meer werd as 'n nuwe fiets.",
         "points": [
           "Pule het self daaraan gewerk / dit was 'n geskenk",
           "Dit wys dankbaarheid / vriendskap, wat meer werd is as geld"

@@ -88,13 +88,13 @@
     "box": {
       "en": {
         "title": "The big box",
-        "text": "A big box comes to Sipho's house. It has holes in the top. Something inside goes, \"Woof!\" Sipho smiles."
+        "text": "A big box comes to Ethan's house. It has holes in the top. Something inside goes, \"Woof!\" Ethan smiles."
       }
     },
     "paper": {
       "en": {
         "title": "The torn picture",
-        "text": "Zweli drew a lion for the classroom wall. In the night, the wind tore it. Zweli was sad. His friend Ayo said, \"Let's fix it!\" They used tape. Now the lion is on the wall again."
+        "text": "Daniel drew a lion for the classroom wall. In the night, the wind tore it. Daniel was sad. His friend Ayo said, \"Let's fix it!\" They used tape. Now the lion is on the wall again."
       }
     },
     "queen": {
@@ -112,7 +112,7 @@
     "plastic": {
       "en": {
         "title": "Clean beach",
-        "text": "Mpho saw plastic bottles on the beach. \"The fish can get sick!\" she said. She made a short video. Her class watched it. On Saturday, they all came to clean the beach."
+        "text": "Hannah saw plastic bottles on the beach. \"The fish can get sick!\" she said. She made a short video. Her class watched it. On Saturday, they all came to clean the beach."
       }
     },
     "phones": {
@@ -136,7 +136,7 @@
     "kite": {
       "en": {
         "title": "The stuck kite",
-        "text": "Tumi's kite was stuck in a tall tree. She could not reach it. Tumi was sad. Her friend Bongi had an idea. \"Let's ask Mr Nkosi for his long broom!\" Mr Nkosi came with the broom. He pushed the kite, and it fell down. \"Thank you!\" said the girls."
+        "text": "Leah's kite was stuck in a tall tree. She could not reach it. Leah was sad. Her friend Kayla had an idea. \"Let's ask Mr Nkosi for his long broom!\" Mr Nkosi came with the broom. He pushed the kite, and it fell down. \"Thank you!\" said the girls."
       }
     },
     "statue": {
@@ -148,7 +148,7 @@
     "glasses": {
       "en": {
         "title": "New glasses",
-        "text": "Lerato has new glasses. At school, Tom laughed and said, \"Four eyes!\" Lerato looked at the floor. Her friend Sam said, \"Stop it, Tom. Glasses help Lerato to see.\" Tom's face went red. Later he said, \"Sorry, Lerato. Your glasses are nice.\""
+        "text": "Emma has new glasses. At school, Tom laughed and said, \"Four eyes!\" Emma looked at the floor. Her friend Sam said, \"Stop it, Tom. Glasses help Emma to see.\" Tom's face went red. Later he said, \"Sorry, Emma. Your glasses are nice.\""
       }
     },
     "song": {
@@ -1637,7 +1637,7 @@
       "objective": "ENGFAL-G2-T1-04-04",
       "format": "choose_one",
       "en": {
-        "prompt": "How does Sipho feel?",
+        "prompt": "How does Ethan feel?",
         "options": {
           "a": "happy",
           "b": "sad",
@@ -1645,7 +1645,7 @@
           "d": "scared"
         },
         "hint": "Read the last sentence.",
-        "why": "Sipho smiles."
+        "why": "Ethan smiles."
       },
       "answer": "a",
       "passage": "box"
@@ -1660,11 +1660,11 @@
         "options": {
           "a": "to the shop",
           "b": "to school",
-          "c": "to Sipho's house",
+          "c": "to Ethan's house",
           "d": "to the park"
         },
         "hint": "Read the first line of the story again.",
-        "why": "The story says: A big box comes to Sipho's house."
+        "why": "The story says: A big box comes to Ethan's house."
       },
       "answer": "c",
       "mixUps": {
@@ -1681,12 +1681,12 @@
       "en": {
         "prompt": "Put the story in order.",
         "options": {
-          "a": "Sipho smiles.",
+          "a": "Ethan smiles.",
           "b": "A big box comes.",
           "c": "Something goes, \"Woof!\""
         },
         "hint": "What happens first in the story?",
-        "why": "First the box comes. Then something goes \"Woof!\" Then Sipho smiles."
+        "why": "First the box comes. Then something goes \"Woof!\" Then Ethan smiles."
       },
       "answer": ["b", "c", "a"]
     },
@@ -13877,7 +13877,7 @@
       "objective": "ENGFAL-G2-T4-04-01",
       "format": "choose_one",
       "en": {
-        "prompt": "What did Zweli draw?",
+        "prompt": "What did Daniel draw?",
         "options": {
           "a": "a lion",
           "b": "a tiger",
@@ -13885,7 +13885,7 @@
           "d": "a tree"
         },
         "hint": "Read the first sentence.",
-        "why": "Zweli drew a lion."
+        "why": "Daniel drew a lion."
       },
       "answer": "a",
       "passage": "paper"
@@ -13914,9 +13914,9 @@
       "format": "true_false",
       "passage": "paper",
       "en": {
-        "prompt": "Zweli was happy when it tore.",
+        "prompt": "Daniel was happy when it tore.",
         "hint": "Read the story again.",
-        "why": "No. The story says Zweli was sad."
+        "why": "No. The story says Daniel was sad."
       },
       "answer": "false",
       "mixUps": {
@@ -13937,7 +13937,7 @@
           "d": "on a tree"
         },
         "hint": "Read the first sentence.",
-        "why": "Zweli drew the lion for the classroom wall."
+        "why": "Daniel drew the lion for the classroom wall."
       },
       "answer": "b",
       "mixUps": {
@@ -13983,7 +13983,7 @@
           "d": "in a tall tree"
         },
         "hint": "Read the first sentence.",
-        "why": "The story says: Tumi's kite was stuck in a tall tree."
+        "why": "The story says: Leah's kite was stuck in a tall tree."
       },
       "answer": "d",
       "mixUps": {
@@ -14000,13 +14000,13 @@
       "en": {
         "prompt": "Who had an idea?",
         "options": {
-          "a": "Bongi",
-          "b": "Tumi",
+          "a": "Kayla",
+          "b": "Leah",
           "c": "Mr Nkosi",
           "d": "Zweli"
         },
         "hint": "Read the story again.",
-        "why": "The story says: Her friend Bongi had an idea."
+        "why": "The story says: Her friend Kayla had an idea."
       },
       "answer": "a",
       "mixUps": {
@@ -14054,7 +14054,7 @@
       "format": "choose_one",
       "passage": "paper",
       "en": {
-        "prompt": "Who helped Zweli?",
+        "prompt": "Who helped Daniel?",
         "options": {
           "a": "Sipho",
           "b": "Ayo",
@@ -14081,10 +14081,10 @@
         "options": {
           "a": "The wind tore it.",
           "b": "They fixed it with tape.",
-          "c": "Zweli drew a lion."
+          "c": "Daniel drew a lion."
         },
         "hint": "What happened first in the story?",
-        "why": "Zweli drew a lion. Then the wind tore it. Then they fixed it with tape."
+        "why": "Daniel drew a lion. Then the wind tore it. Then they fixed it with tape."
       },
       "answer": ["c", "a", "b"]
     },
@@ -14138,11 +14138,11 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "The kite fell down.",
-          "b": "Bongi had an idea.",
+          "b": "Kayla had an idea.",
           "c": "The kite was stuck."
         },
         "hint": "What happened first in the story?",
-        "why": "The kite was stuck. Then Bongi had an idea. Then the kite fell down."
+        "why": "The kite was stuck. Then Kayla had an idea. Then the kite fell down."
       },
       "answer": ["c", "b", "a"]
     },
@@ -14175,7 +14175,7 @@
       "format": "true_false",
       "passage": "kite",
       "en": {
-        "prompt": "Tumi and Bongi said thank you.",
+        "prompt": "Leah and Kayla said thank you.",
         "hint": "Read the last sentence.",
         "why": "Yes. \"Thank you!\" said the girls."
       },
@@ -14609,7 +14609,7 @@
       "format": "choose_one",
       "passage": "glasses",
       "en": {
-        "prompt": "Why does Lerato wear glasses?",
+        "prompt": "Why does Emma wear glasses?",
         "options": {
           "a": "to look funny",
           "b": "to keep the sun out",
@@ -14617,7 +14617,7 @@
           "d": "to help her see"
         },
         "hint": "What did Sam say about glasses?",
-        "why": "Sam said: Glasses help Lerato to see."
+        "why": "Sam said: Glasses help Emma to see."
       },
       "answer": "d",
       "mixUps": {
@@ -14632,9 +14632,9 @@
       "format": "true_false",
       "passage": "glasses",
       "en": {
-        "prompt": "Sam was unkind to Lerato.",
+        "prompt": "Sam was unkind to Emma.",
         "hint": "What did Sam do?",
-        "why": "No. Sam was kind. He spoke up for Lerato."
+        "why": "No. Sam was kind. He spoke up for Emma."
       },
       "answer": "false",
       "mixUps": {
@@ -14705,11 +14705,11 @@
       "format": "choose_one",
       "passage": "glasses",
       "en": {
-        "prompt": "Who laughed at Lerato?",
+        "prompt": "Who laughed at Emma?",
         "options": {
           "a": "Tom",
           "b": "Sam",
-          "c": "Lerato",
+          "c": "Emma",
           "d": "the teacher"
         },
         "hint": "Read the story again.",
@@ -14736,7 +14736,7 @@
           "d": "Glasses help me see."
         },
         "hint": "Read the last sentence.",
-        "why": "At the end Tom said, \"Sorry, Lerato. Your glasses are nice.\""
+        "why": "At the end Tom said, \"Sorry, Emma. Your glasses are nice.\""
       },
       "answer": "b",
       "mixUps": {
@@ -14755,7 +14755,7 @@
         "options": {
           "a": "Tom said sorry.",
           "b": "Sam told Tom to stop.",
-          "c": "Tom laughed at Lerato."
+          "c": "Tom laughed at Emma."
         },
         "hint": "What happened first in the story?",
         "why": "Tom laughed. Sam told him to stop. Later Tom said sorry."
@@ -14770,7 +14770,7 @@
       "en": {
         "prompt": "Tom was sorry in the end.",
         "hint": "What did Tom say later?",
-        "why": "Yes. Tom said, \"Sorry, Lerato.\""
+        "why": "Yes. Tom said, \"Sorry, Emma.\""
       },
       "answer": "true",
       "mixUps": {
@@ -14813,7 +14813,7 @@
           "d": "toys"
         },
         "hint": "Read the first sentence.",
-        "why": "Mpho saw plastic bottles on the beach."
+        "why": "Hannah saw plastic bottles on the beach."
       },
       "answer": "a",
       "passage": "plastic"
@@ -14842,7 +14842,7 @@
       "format": "true_false",
       "passage": "plastic",
       "en": {
-        "prompt": "Mpho's class watched the video.",
+        "prompt": "Hannah's class watched the video.",
         "hint": "Read the story again.",
         "why": "Yes. The story says: Her class watched it."
       },
@@ -14857,14 +14857,14 @@
       "format": "choose_one",
       "passage": "plastic",
       "en": {
-        "prompt": "What did Mpho say?",
+        "prompt": "What did Hannah say?",
         "options": {
           "a": "Let's swim!",
           "b": "I like plastic!",
           "c": "Look at the shells!",
           "d": "The fish can get sick!"
         },
-        "hint": "Find what Mpho said.",
+        "hint": "Find what Hannah said.",
         "why": "The story says: \"The fish can get sick!\" she said."
       },
       "answer": "d",
@@ -14880,9 +14880,9 @@
       "format": "true_false",
       "passage": "plastic",
       "en": {
-        "prompt": "Mpho saw the bottles at school.",
+        "prompt": "Hannah saw the bottles at school.",
         "hint": "Read the story again.",
-        "why": "No. Mpho saw the bottles on the beach."
+        "why": "No. Hannah saw the bottles on the beach."
       },
       "answer": "false",
       "mixUps": {
@@ -14963,7 +14963,7 @@
       "objective": "ENGFAL-G2-T4-04-08",
       "format": "choose_one",
       "en": {
-        "prompt": "What did Mpho make?",
+        "prompt": "What did Hannah make?",
         "options": {
           "a": "a short video",
           "b": "a poster",
@@ -14984,12 +14984,12 @@
       "en": {
         "prompt": "Who came to clean the beach?",
         "options": {
-          "a": "only Mpho",
-          "b": "Mpho and her class",
+          "a": "only Hannah",
+          "b": "Hannah and her class",
           "c": "nobody"
         },
         "hint": "Read the last line of the story.",
-        "why": "The story says they all came: Mpho and her class."
+        "why": "The story says they all came: Hannah and her class."
       },
       "answer": "b",
       "mixUps": {
@@ -15005,12 +15005,12 @@
       "en": {
         "prompt": "Put the story in order.",
         "options": {
-          "a": "Mpho saw plastic on the beach.",
+          "a": "Hannah saw plastic on the beach.",
           "b": "They all cleaned the beach.",
           "c": "She made a short video."
         },
         "hint": "What happened first in the story?",
-        "why": "Mpho saw the plastic. She made a video. Then they all cleaned the beach."
+        "why": "Hannah saw the plastic. She made a video. Then they all cleaned the beach."
       },
       "answer": ["a", "c", "b"]
     },

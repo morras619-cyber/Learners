@@ -150,8 +150,8 @@
     },
     "g2t3-idee": {
       "af": {
-        "title": "Naledi se idee",
-        "text": "Naledi wil musiek maak, maar sy het nie 'n instrument nie. Sy kyk in die asblik. Daar is 'n ou houer en 'n paar bottelproppe. Naledi kry 'n idee! Sy sit die proppe in die houer en maak die deksel toe. Sy skud die houer. Dit maak lekker musiek. Haar broer sê: “Wat 'n slim oplossing!”"
+        "title": "Priya se idee",
+        "text": "Priya wil musiek maak, maar sy het nie 'n instrument nie. Sy kyk in die asblik. Daar is 'n ou houer en 'n paar bottelproppe. Priya kry 'n idee! Sy sit die proppe in die houer en maak die deksel toe. Sy skud die houer. Dit maak lekker musiek. Haar broer sê: “Wat 'n slim oplossing!”"
       }
     },
     "g2t3-kos": {
@@ -162,8 +162,8 @@
     },
     "g2t3-spinnekop": {
       "af": {
-        "title": "Kagiso is bang",
-        "text": "Kagiso sien 'n groot spinnekop in die badkamer. Hy skree en hardloop uit. Hy skud van skrik. Sy pa kom kyk. Pa sê: “Moenie bang wees nie. Hierdie spinnekop maak jou nie seer nie.” Pa sit die spinnekop buite in die tuin. Nou voel Kagiso weer kalm."
+        "title": "Liam is bang",
+        "text": "Liam sien 'n groot spinnekop in die badkamer. Hy skree en hardloop uit. Hy skud van skrik. Sy pa kom kyk. Pa sê: “Moenie bang wees nie. Hierdie spinnekop maak jou nie seer nie.” Pa sit die spinnekop buite in die tuin. Nou voel Liam weer kalm."
       }
     },
     "g2t4-potlood": {
@@ -13367,14 +13367,14 @@
       "format": "choose_one",
       "passage": "g2t3-idee",
       "af": {
-        "prompt": "Wat wil Naledi maak?",
+        "prompt": "Wat wil Priya maak?",
         "options": {
           "a": "'n koek",
           "b": "musiek",
           "c": "'n halssnoer"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Die teks sê: “Naledi wil musiek maak.”"
+        "why": "Die teks sê: “Priya wil musiek maak.”"
       },
       "answer": "b",
       "mixUps": {
@@ -13388,7 +13388,7 @@
       "format": "choose_one",
       "passage": "g2t3-idee",
       "af": {
-        "prompt": "Waar kyk Naledi?",
+        "prompt": "Waar kyk Priya?",
         "options": {
           "a": "in die kas",
           "b": "onder die bed",
@@ -13430,7 +13430,7 @@
       "format": "true_false",
       "passage": "g2t3-idee",
       "af": {
-        "prompt": "Eers het Naledi 'n instrument.",
+        "prompt": "Eers het Priya 'n instrument.",
         "hint": "Lees die eerste sin baie mooi.",
         "why": "Die teks sê: “Sy het nie 'n instrument nie.” Sy maak self een."
       },
@@ -13448,11 +13448,11 @@
         "prompt": "Wat dink haar broer?",
         "options": {
           "a": "Die houer is vuil",
-          "b": "Naledi is slim",
+          "b": "Priya is slim",
           "c": "Die musiek is te hard"
         },
         "hint": "Lees wat haar broer sê.",
-        "why": "Haar broer sê: “Wat 'n slim oplossing!” Hy dink dus Naledi is slim."
+        "why": "Haar broer sê: “Wat 'n slim oplossing!” Hy dink dus Priya is slim."
       },
       "answer": "b",
       "mixUps": {
@@ -13465,13 +13465,13 @@
       "objective": "AFRFAL-G2-T3-03-06",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen Naledi met die houer?",
+        "prompt": "Wat doen Priya met die houer?",
         "options": {
           "a": "sy skud dit",
           "b": "sy gooi dit weg",
           "c": "sy verf dit"
         },
-        "hint": "Lees wat Naledi doen nadat sy die deksel toemaak.",
+        "hint": "Lees wat Priya doen nadat sy die deksel toemaak.",
         "why": "Die teks sê: “Sy skud die houer.”"
       },
       "answer": "a",
@@ -13487,7 +13487,7 @@
       "format": "true_false",
       "af": {
         "prompt": "Die houer maak lekker musiek.",
-        "hint": "Lees wat gebeur as Naledi die houer skud.",
+        "hint": "Lees wat gebeur as Priya die houer skud.",
         "why": "Die teks sê: “Dit maak lekker musiek.”"
       },
       "answer": "true",
@@ -13501,13 +13501,13 @@
       "objective": "AFRFAL-G2-T3-03-06",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat maak Naledi toe?",
+        "prompt": "Wat maak Priya toe?",
         "options": {
           "a": "die deur",
           "b": "die deksel",
           "c": "die boek"
         },
-        "hint": "Lees wat Naledi met die proppe doen.",
+        "hint": "Lees wat Priya met die proppe doen.",
         "why": "Die teks sê: “Sy sit die proppe in die houer en maak die deksel toe.”"
       },
       "answer": "b",
@@ -13670,14 +13670,14 @@
       "format": "choose_one",
       "passage": "g2t3-spinnekop",
       "af": {
-        "prompt": "Wat sien Kagiso?",
+        "prompt": "Wat sien Liam?",
         "options": {
           "a": "'n slang",
           "b": "'n hond",
           "c": "'n spinnekop"
         },
         "hint": "Lees die eerste sin.",
-        "why": "Die teks sê: “Kagiso sien 'n groot spinnekop in die badkamer.”"
+        "why": "Die teks sê: “Liam sien 'n groot spinnekop in die badkamer.”"
       },
       "answer": "c",
       "mixUps": {
@@ -13712,7 +13712,7 @@
       "format": "choose_one",
       "passage": "g2t3-spinnekop",
       "af": {
-        "prompt": "Wie kom help vir Kagiso?",
+        "prompt": "Wie kom help vir Liam?",
         "options": {
           "a": "sy ma",
           "b": "sy pa",
@@ -13748,14 +13748,14 @@
       "format": "choose_one",
       "passage": "g2t3-spinnekop",
       "af": {
-        "prompt": "Hoe voel Kagiso aan die einde?",
+        "prompt": "Hoe voel Liam aan die einde?",
         "options": {
           "a": "bang",
           "b": "kwaad",
           "c": "kalm"
         },
         "hint": "Lees die laaste sin.",
-        "why": "Die teks sê: “Nou voel Kagiso weer kalm.” Eers was hy bang."
+        "why": "Die teks sê: “Nou voel Liam weer kalm.” Eers was hy bang."
       },
       "answer": "c",
       "mixUps": {
@@ -13768,7 +13768,7 @@
       "objective": "AFRFAL-G2-T3-03-10",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen Kagiso eerste?",
+        "prompt": "Wat doen Liam eerste?",
         "options": {
           "a": "hy skree en hardloop uit",
           "b": "hy sit die spinnekop buite",
@@ -13804,7 +13804,7 @@
       "objective": "AFRFAL-G2-T3-03-10",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat sê Pa vir Kagiso?",
+        "prompt": "Wat sê Pa vir Liam?",
         "options": {
           "a": "Ons moet die deur toemaak.",
           "b": "Moenie bang wees nie.",

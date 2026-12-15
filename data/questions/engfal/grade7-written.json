@@ -334,10 +334,10 @@
       "format": "written",
       "marks": 2,
       "en": {
-        "prompt": "What made Karabo decide to keep running after she fell?",
-        "model": "She saw her brother Kgosi cheering for her, and she thought of the hours they had trained together.",
+        "prompt": "What made Emily decide to keep running after she fell?",
+        "model": "She saw her brother Oliver cheering for her, and she thought of the hours they had trained together.",
         "points": [
-          "She saw Kgosi cheering / shouting her name",
+          "She saw Oliver cheering / shouting her name",
           "She remembered their training together"
         ]
       },
@@ -349,7 +349,7 @@
       "format": "written",
       "marks": 2,
       "en": {
-        "prompt": "Karabo came second, but she “felt like a champion”. Explain why.",
+        "prompt": "Emily came second, but she “felt like a champion”. Explain why.",
         "model": "She did not give up even though she fell and hurt her knee, and her brother was proud of her and hugged her.",
         "points": [
           "She did not give up / did her best after falling",
@@ -473,7 +473,7 @@
       "format": "written",
       "marks": 2,
       "en": {
-        "prompt": "How did Nandi help Thabo when they were lost?",
+        "prompt": "How did Chloe help Ethan when they were lost?",
         "model": "She stayed calm and remembered Mr Botha's advice to follow the river downhill.",
         "points": [
           "She stayed calm / told him not to panic",

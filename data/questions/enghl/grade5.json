@@ -313,7 +313,7 @@
     "t2-lunchbox": {
       "en": {
         "title": "The Missing Lunchbox (a short play)",
-        "text": "CHARACTERS: Zinhle, Ruan, Mr Dube (a teacher)\n\n(A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)\n\nZINHLE: (frantically) It was right here! My lunchbox has vanished!\n\nRUAN: (calmly, pointing at the doorway) Look. Muddy paw prints.\n\n(MR DUBE comes in, holding a chewed, empty lunchbox.)\n\nMR DUBE: (trying not to smile) I found this outside, next to the caretaker's puppy.\n\nZINHLE: (groaning) My cheese sandwich!\n\nRUAN: (opening his own lunchbox) Here. We can share mine."
+        "text": "CHARACTERS: Zinhle, Riyaad, Mr Dube (a teacher)\n\n(A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)\n\nZINHLE: (frantically) It was right here! My lunchbox has vanished!\n\nRIYAAD: (calmly, pointing at the doorway) Look. Muddy paw prints.\n\n(MR DUBE comes in, holding a chewed, empty lunchbox.)\n\nMR DUBE: (trying not to smile) I found this outside, next to the caretaker's puppy.\n\nZINHLE: (groaning) My cheese sandwich!\n\nRIYAAD: (opening his own lunchbox) Here. We can share mine."
       }
     },
     "t2-litter": {
@@ -2437,7 +2437,7 @@
         "prompt": "Zinhle speaks 'frantically'. How is she searching?",
         "options": {
           "a": "slowly and calmly",
-          "b": "while she laughs loudly at Ruan's joke",
+          "b": "while she laughs loudly at Riyaad's joke",
           "c": "with her eyes closed",
           "d": "in a hurried and worried way"
         },
@@ -2460,7 +2460,7 @@
         "prompt": "Why was the lunchbox empty?",
         "options": {
           "a": "The puppy ate the food.",
-          "b": "Ruan ate the sandwich.",
+          "b": "Riyaad ate the sandwich.",
           "c": "Zinhle forgot to pack it.",
           "d": "The rain washed it out."
         },
@@ -2482,7 +2482,7 @@
       "en": {
         "prompt": "Why does Mr Dube try not to smile?",
         "options": {
-          "a": "Because he is cross with Ruan for taking Zinhle's lunchbox away",
+          "a": "Because he is cross with Riyaad for taking Zinhle's lunchbox away",
           "b": "Because he finds the puppy's trick funny, but Zinhle is upset",
           "c": "Because he ate the cheese sandwich himself",
           "d": "Because he has a sore tooth and cannot smile"
@@ -2503,15 +2503,15 @@
       "format": "choose_one",
       "passage": "t2-lunchbox",
       "en": {
-        "prompt": "What do Ruan's words and actions show about his character?",
+        "prompt": "What do Riyaad's words and actions show about his character?",
         "options": {
           "a": "He is selfish with his food.",
           "b": "He is afraid of the puppy.",
           "c": "He is kind and willing to share.",
           "d": "He is rude and unkind to the teacher."
         },
-        "hint": "Read Ruan's last line and stage direction.",
-        "why": "Ruan opens his own lunchbox and says, 'We can share mine.' This shows he is kind."
+        "hint": "Read Riyaad's last line and stage direction.",
+        "why": "Riyaad opens his own lunchbox and says, 'We can share mine.' This shows he is kind."
       },
       "answer": "c",
       "mixUps": {

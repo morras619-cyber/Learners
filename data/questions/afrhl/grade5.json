@@ -256,7 +256,7 @@
     "t1-sms": {
       "af": {
         "title": "Sms-gesprek",
-        "text": "Lerato (19:05): Hallo Pieter! Moenie vergeet nie: die koekverkoping is môremiddag om 14:00 in die skoolsaal.\n\nPieter (19:08): Ai, ek het heeltemal vergeet! Wat moet ek bring?\n\nLerato (19:10): Twaalf koekies, asb. Die geld gaan vir nuwe biblioteekboeke.\n\nPieter (19:12): Reg so! Ek en Oupa bak vanaand. Sien jou môre.\n\nLerato (19:13): Baie dankie!"
+        "text": "Marli (19:05): Hallo Pieter! Moenie vergeet nie: die koekverkoping is môremiddag om 14:00 in die skoolsaal.\n\nPieter (19:08): Ai, ek het heeltemal vergeet! Wat moet ek bring?\n\nMarli (19:10): Twaalf koekies, asb. Die geld gaan vir nuwe biblioteekboeke.\n\nPieter (19:12): Reg so! Ek en Oupa bak vanaand. Sien jou môre.\n\nMarli (19:13): Baie dankie!"
       }
     },
     "t1-dagboek": {
@@ -267,8 +267,8 @@
     },
     "t1-koek": {
       "af": {
-        "title": "Ayanda se verrassing",
-        "text": "Dit was Saterdagoggend, en die huis was nog stil. Ayanda het op haar tone kombuis toe gesluip. Vandag was Ma se verjaarsdag, en sy wou vir Ma 'n koek bak.\n\nSy het die resep haastig gelees en die bakke uitgehaal. Die suiker en die sout het in twee blikke gestaan wat presies eenders gelyk het. Ayanda het vinnig een gegryp en 'n koppie in die beslag gegooi.\n\nToe die koek uit die oond kom, het dit pragtig gelyk. Haar boetie, Lunga, het 'n stukkie geproe, en sy gesig het vertrek. \"Dis sout!\" het hy gefluister.\n\nAyanda se oë het vol trane geskiet. Maar Lunga het haar hand gevat. \"Kom ons bak pannekoek,\" het hy gesê. \"Dit kan ons maak.\"\n\nToe Ma in die kombuis kom, het sy die skewe stapel pannekoek gesien en geglimlag. \"Dit is die beste verjaarsdagontbyt nog,\" het sy gesê."
+        "title": "Anke se verrassing",
+        "text": "Dit was Saterdagoggend, en die huis was nog stil. Anke het op haar tone kombuis toe gesluip. Vandag was Ma se verjaarsdag, en sy wou vir Ma 'n koek bak.\n\nSy het die resep haastig gelees en die bakke uitgehaal. Die suiker en die sout het in twee blikke gestaan wat presies eenders gelyk het. Anke het vinnig een gegryp en 'n koppie in die beslag gegooi.\n\nToe die koek uit die oond kom, het dit pragtig gelyk. Haar boetie, Stefan, het 'n stukkie geproe, en sy gesig het vertrek. \"Dis sout!\" het hy gefluister.\n\nAnke se oë het vol trane geskiet. Maar Stefan het haar hand gevat. \"Kom ons bak pannekoek,\" het hy gesê. \"Dit kan ons maak.\"\n\nToe Ma in die kombuis kom, het sy die skewe stapel pannekoek gesien en geglimlag. \"Dit is die beste verjaarsdagontbyt nog,\" het sy gesê."
       }
     },
     "t1-bome": {
@@ -298,7 +298,7 @@
     "t2-biblioteek": {
       "af": {
         "title": "Die verlore leesboek (Toneel 2)",
-        "text": "Karakters: LWAZI, ZOË (sy suster), MEV. PILLAY (die bibliotekaresse)\n\n(In die skoolbiblioteek. Dit is stil. Lwazi kruip op sy knieë tussen die rakke.)\n\nLWAZI: (fluister) Waar is dit? Ek het dit gister hier neergesit!\nZOË: (kom in met haar arms vol boeke) Wat soek jy op die vloer?\nLWAZI: My leesboek. As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.\nMEV. PILLAY: (hou 'n boek omhoog en glimlag) Soek iemand dalk 'Die Blou Draak'? Iemand het dit in die terugbringboks gesit.\nLWAZI: (spring op en klap sy hande) Mevrou Pillay, u is 'n towenaar!\nZOË: (rol haar oë) Ek het mos gesê boeke hoort in jou skooltas."
+        "text": "Karakters: RUAN, ZOË (sy suster), MEV. PILLAY (die bibliotekaresse)\n\n(In die skoolbiblioteek. Dit is stil. Ruan kruip op sy knieë tussen die rakke.)\n\nRUAN: (fluister) Waar is dit? Ek het dit gister hier neergesit!\nZOË: (kom in met haar arms vol boeke) Wat soek jy op die vloer?\nRUAN: My leesboek. As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.\nMEV. PILLAY: (hou 'n boek omhoog en glimlag) Soek iemand dalk 'Die Blou Draak'? Iemand het dit in die terugbringboks gesit.\nRUAN: (spring op en klap sy hande) Mevrou Pillay, u is 'n towenaar!\nZOË: (rol haar oë) Ek het mos gesê boeke hoort in jou skooltas."
       }
     },
     "t2-lees": {
@@ -420,15 +420,15 @@
       "objective": "AFRHL-G5-T1-02-01",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat is die doel van Lerato se eerste boodskap?",
+        "prompt": "Wat is die doel van Marli se eerste boodskap?",
         "options": {
           "a": "om Pieter aan die koekverkoping te herinner",
           "b": "om Pieter te nooi om saam met haar koekies te bak",
           "c": "om te vertel hoeveel geld die koekverkoping ingebring het",
           "d": "om Pieter te vra watter boeke hy in die biblioteek wil hê"
         },
-        "hint": "Lees die eerste boodskap weer. Watter woorde wys wat Lerato wil hê Pieter moet doen?",
-        "why": "Lerato skryf 'Moenie vergeet nie' en noem die tyd en plek: sy herinner Pieter aan die koekverkoping."
+        "hint": "Lees die eerste boodskap weer. Watter woorde wys wat Marli wil hê Pieter moet doen?",
+        "why": "Marli skryf 'Moenie vergeet nie' en noem die tyd en plek: sy herinner Pieter aan die koekverkoping."
       },
       "answer": "a",
       "passage": "t1-sms",
@@ -465,9 +465,9 @@
         "prompt": "Wat is die hoofgedagte van die sms-gesprek?",
         "options": {
           "a": "Pieter en sy oupa gaan vanaand saam koekies bak",
-          "b": "Lerato en Pieter reël wat hy vir die koekverkoping moet bring",
+          "b": "Marli en Pieter reël wat hy vir die koekverkoping moet bring",
           "c": "Die skool het geld nodig vir nuwe biblioteekboeke",
-          "d": "Lerato bring twaalf koekies na die skoolsaal toe"
+          "d": "Marli bring twaalf koekies na die skoolsaal toe"
         },
         "hint": "Waaroor gaan al die boodskappe saam, nie net een nie?",
         "why": "Al die boodskappe gaan oor die koekverkoping: wanneer dit is, wat Pieter moet bring en wat hy gaan doen. Die ander is besonderhede."
@@ -781,7 +781,7 @@
           "d": "in die kombuis, op 'n Saterdagoggend"
         },
         "hint": "Die eerste paragraaf vertel van die tyd en die plek.",
-        "why": "Die storie begin op 'n Saterdagoggend, en Ayanda sluip kombuis toe om te bak."
+        "why": "Die storie begin op 'n Saterdagoggend, en Anke sluip kombuis toe om te bak."
       },
       "answer": "d",
       "passage": "t1-koek",
@@ -796,15 +796,15 @@
       "objective": "AFRHL-G5-T1-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom het Ayanda sout in die koek gegooi?",
+        "prompt": "Hoekom het Anke sout in die koek gegooi?",
         "options": {
           "a": "Die blikke het eenders gelyk, en sy was haastig",
           "b": "Die resep het gesê sy moet 'n koppie sout ingooi",
-          "c": "Lunga het die twee blikke omgeruil terwyl sy nie kyk nie",
+          "c": "Stefan het die twee blikke omgeruil terwyl sy nie kyk nie",
           "d": "Sy wou 'n soutkoek maak omdat Ma baie daarvan hou"
         },
         "hint": "Lees die tweede paragraaf. Wat het dit maklik gemaak om die twee deurmekaar te kry?",
-        "why": "Die suiker- en soutblik het presies eenders gelyk, en Ayanda het haastig gewerk: dit is die oorsaak."
+        "why": "Die suiker- en soutblik het presies eenders gelyk, en Anke het haastig gewerk: dit is die oorsaak."
       },
       "answer": "a",
       "passage": "t1-koek",
@@ -819,7 +819,7 @@
       "objective": "AFRHL-G5-T1-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Lunga se gesig het 'vertrek'. Wat beteken 'vertrek' hier?",
+        "prompt": "Stefan se gesig het 'vertrek'. Wat beteken 'vertrek' hier?",
         "options": {
           "a": "hy het die kombuis verlaat",
           "b": "sy gesig het gekrul van die slegte smaak",
@@ -842,15 +842,15 @@
       "objective": "AFRHL-G5-T1-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Watter woord beskryf Lunga die beste?",
+        "prompt": "Watter woord beskryf Stefan die beste?",
         "options": {
           "a": "selfsugtig",
           "b": "lui",
           "c": "behulpsaam",
           "d": "skaam"
         },
-        "hint": "Kyk wat Lunga doen toe sy suster se oë vol trane skiet.",
-        "why": "Lunga vat Ayanda se hand en kom met 'n nuwe plan: hy is behulpsaam."
+        "hint": "Kyk wat Stefan doen toe sy suster se oë vol trane skiet.",
+        "why": "Stefan vat Anke se hand en kom met 'n nuwe plan: hy is behulpsaam."
       },
       "answer": "c",
       "passage": "t1-koek",
@@ -869,11 +869,11 @@
         "options": {
           "a": "Sy gooi sout in die beslag.",
           "b": "Die kinders bak pannekoek.",
-          "c": "Ayanda sluip kombuis toe.",
-          "d": "Lunga proe die koek."
+          "c": "Anke sluip kombuis toe.",
+          "d": "Stefan proe die koek."
         },
         "hint": "Volg die storie van die begin tot die einde.",
-        "why": "Eers sluip Ayanda kombuis toe, dan gooi sy sout in, dan proe Lunga, en laastens bak hulle pannekoek."
+        "why": "Eers sluip Anke kombuis toe, dan gooi sy sout in, dan proe Stefan, en laastens bak hulle pannekoek."
       },
       "answer": ["c", "a", "d", "b"],
       "passage": "t1-koek"
@@ -2444,8 +2444,8 @@
       "af": {
         "prompt": "Waar speel hierdie toneel af?",
         "options": {
-          "a": "in Lwazi se klaskamer",
-          "b": "by Zoë en Lwazi se huis",
+          "a": "in Ruan se klaskamer",
+          "b": "by Zoë en Ruan se huis",
           "c": "in 'n boekwinkel in die dorp",
           "d": "in die skoolbiblioteek"
         },
@@ -2465,14 +2465,14 @@
       "objective": "AFRHL-G5-T2-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Lwazi 'kruip op sy knieë tussen die rakke'. Wat wys hierdie woorde van hom?",
+        "prompt": "Ruan 'kruip op sy knieë tussen die rakke'. Wat wys hierdie woorde van hom?",
         "options": {
           "a": "Hy soek baie hard na iets",
           "b": "Hy speel wegkruipertjie met Zoë",
           "c": "Hy is moeg en wil op die vloer slaap",
           "d": "Hy het sy knie in die biblioteek seergemaak"
         },
-        "hint": "Lees wat Lwazi net daarna fluister.",
+        "hint": "Lees wat Ruan net daarna fluister.",
         "why": "Hy kruip op die vloer en vra 'Waar is dit?': die woorde wys hy soek ernstig na sy boek."
       },
       "answer": "a",
@@ -2488,7 +2488,7 @@
       "objective": "AFRHL-G5-T2-02-03",
       "format": "best_explanation",
       "af": {
-        "prompt": "Hoekom noem Lwazi vir mev. Pillay 'n towenaar?",
+        "prompt": "Hoekom noem Ruan vir mev. Pillay 'n towenaar?",
         "options": {
           "a": "Omdat sy regtig towerkuns in die biblioteek kan doen",
           "b": "Omdat sy sy verlore boek skielik te voorskyn gebring het",
@@ -2496,7 +2496,7 @@
           "d": "Omdat sy hom gehelp het om sy verslag klaar te skryf"
         },
         "hint": "Wat het mev. Pillay net voor dit omhoog gehou?",
-        "why": "Die boek wat Lwazi oral gesoek het, verskyn skielik in mev. Pillay se hand. Dit voel vir hom soos towerkuns."
+        "why": "Die boek wat Ruan oral gesoek het, verskyn skielik in mev. Pillay se hand. Dit voel vir hom soos towerkuns."
       },
       "answer": "b",
       "passage": "t2-biblioteek",
@@ -2511,7 +2511,7 @@
       "objective": "AFRHL-G5-T2-02-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat sal gebeur as Lwazi nie sy boek kry nie?",
+        "prompt": "Wat sal gebeur as Ruan nie sy boek kry nie?",
         "options": {
           "a": "Zoë sal vir hom 'n nuwe leesboek moet koop",
           "b": "Mev. Pillay sal die biblioteek vir die dag sluit",
@@ -2519,7 +2519,7 @@
           "d": "Hy sal die boek in die terugbringboks moet sit"
         },
         "hint": "Soek die sin wat met 'As' begin.",
-        "why": "Lwazi sê: 'As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.' Dit is die gevolg."
+        "why": "Ruan sê: 'As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.' Dit is die gevolg."
       },
       "answer": "c",
       "passage": "t2-biblioteek",
@@ -2534,7 +2534,7 @@
       "objective": "AFRHL-G5-T2-02-03",
       "format": "true_false",
       "af": {
-        "prompt": "Zoë is baie verbaas dat Lwazi sy boek verloor het.",
+        "prompt": "Zoë is baie verbaas dat Ruan sy boek verloor het.",
         "hint": "Lees Zoë se laaste woorde en die aanwysing tussen hakies.",
         "why": "Nie waar nie: Zoë rol haar oë en sê 'Ek het mos gesê'. Sy het al voorheen gesê hy moet sy boeke in sy tas hou."
       },

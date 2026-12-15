@@ -8,19 +8,19 @@
     "kite": {
       "en": {
         "title": "The red kite",
-        "text": "Ayanda and her brother Lwazi made a kite. They used paper, sticks and string. On Saturday the wind was strong. They ran to the hill near their house. Lwazi held the string and Ayanda let go of the kite. Up, up it went! Then the string slipped out of Lwazi's hand. The kite flew over the trees. Ayanda and Lwazi ran after it. They found it in Mr Dube's garden. Mr Dube smiled and gave it back."
+        "text": "Emily and her brother Oliver made a kite. They used paper, sticks and string. On Saturday the wind was strong. They ran to the hill near their house. Oliver held the string and Emily let go of the kite. Up, up it went! Then the string slipped out of Oliver's hand. The kite flew over the trees. Emily and Oliver ran after it. They found it in Mr Dube's garden. Mr Dube smiled and gave it back."
       }
     },
     "storm": {
       "en": {
         "title": "Dark clouds",
-        "text": "Grandpa Jacob looked at the sky. Big, dark clouds were coming over the mountain. The wind began to blow hard. \"Naledi, please help me,\" he said. \"Bring the washing inside, and I will close the windows.\" Naledi ran to the washing line. She took down the shirts and the sheets. Grandpa Jacob shut the windows and the door. Then they heard a loud bang of thunder."
+        "text": "Grandpa Jacob looked at the sky. Big, dark clouds were coming over the mountain. The wind began to blow hard. \"Sophie, please help me,\" he said. \"Bring the washing inside, and I will close the windows.\" Sophie ran to the washing line. She took down the shirts and the sheets. Grandpa Jacob shut the windows and the door. Then they heard a loud bang of thunder."
       }
     },
     "garden": {
       "en": {
         "title": "Our school garden",
-        "text": "Mpho and Kagiso wanted to grow food at school. First, they dug the soil with a spade. Next, they planted carrot and tomato seeds in rows. Every morning they watered the seeds. After two weeks, small green leaves came up. After a few months, they picked big orange carrots and red tomatoes. They shared the food with their class. Everyone said it was the best soup ever!"
+        "text": "Alex and Jamie wanted to grow food at school. First, they dug the soil with a spade. Next, they planted carrot and tomato seeds in rows. Every morning they watered the seeds. After two weeks, small green leaves came up. After a few months, they picked big orange carrots and red tomatoes. They shared the food with their class. Everyone said it was the best soup ever!"
       }
     },
     "puppy": {
@@ -32,7 +32,7 @@
     "spelling": {
       "en": {
         "title": "The spelling test",
-        "text": "Karabo had a spelling test on Friday. On Monday she wrote the words on little cards. Every night she read the cards to her sister Dineo. Dineo covered each word, and Karabo spelt it. On Wednesday, Karabo still could not spell \"beautiful\". She wrote it five more times. On Friday, Karabo sat down and took a deep breath. When the teacher gave back the tests, Karabo smiled from ear to ear."
+        "text": "Ella had a spelling test on Friday. On Monday she wrote the words on little cards. Every night she read the cards to her sister Lucy. Lucy covered each word, and Ella spelt it. On Wednesday, Ella still could not spell \"beautiful\". She wrote it five more times. On Friday, Ella sat down and took a deep breath. When the teacher gave back the tests, Ella smiled from ear to ear."
       }
     },
     "newgirl": {
@@ -44,13 +44,13 @@
     "bag": {
       "en": {
         "title": "The purple bag",
-        "text": "On the bus home, Themba saw a purple bag under a seat. Inside were a library book, a lunch box and a pencil case. On the book was a name: Lerato Mokoena, Grade 3B. \"That's the girl in the class next to mine!\" Themba said. The next morning, he went to Grade 3B. Lerato's eyes went wide. \"My bag! I looked everywhere for it!\" she cried. She said thank you again and again."
+        "text": "On the bus home, Jack saw a purple bag under a seat. Inside were a library book, a lunch box and a pencil case. On the book was a name: Lerato Mokoena, Grade 3B. \"That's the girl in the class next to mine!\" Jack said. The next morning, he went to Grade 3B. Lerato's eyes went wide. \"My bag! I looked everywhere for it!\" she cried. She said thank you again and again."
       }
     },
     "stars": {
       "en": {
         "title": "A night on the farm",
-        "text": "It was a warm night on the farm. Johan and his sister Elna lay on a blanket on the grass. Above them, the moon was big and round. Hundreds of stars twinkled. An owl hooted in the tall tree. Far away, a cow mooed. \"Look!\" said Elna. \"A shooting star!\" Johan closed his eyes and made a wish."
+        "text": "It was a warm night on the farm. Ethan and his sister Chloe lay on a blanket on the grass. Above them, the moon was big and round. Hundreds of stars twinkled. An owl hooted in the tall tree. Far away, a cow mooed. \"Look!\" said Chloe. \"A shooting star!\" Ethan closed his eyes and made a wish."
       }
     },
     "museum": {
@@ -1157,13 +1157,13 @@
       "en": {
         "prompt": "Who made the kite?",
         "options": {
-          "a": "Ayanda and Lwazi",
+          "a": "Emily and Oliver",
           "b": "Mr Dube",
-          "c": "Ayanda and Mama",
-          "d": "Lwazi and Mr Dube"
+          "c": "Emily and Mama",
+          "d": "Oliver and Mr Dube"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Ayanda and her brother Lwazi made a kite."
+        "why": "Emily and her brother Oliver made a kite."
       },
       "answer": "a"
     },
@@ -1231,11 +1231,11 @@
         "options": {
           "a": "The string slipped out.",
           "b": "It started to rain.",
-          "c": "Ayanda cut the string.",
+          "c": "Emily cut the string.",
           "d": "A dog took it."
         },
         "hint": "Look for the answer in the story.",
-        "why": "The string slipped out of Lwazi's hand."
+        "why": "The string slipped out of Oliver's hand."
       },
       "answer": "a"
     },
@@ -16371,7 +16371,7 @@
           "a": "It will rain.",
           "b": "They will go swimming.",
           "c": "The clouds will turn pink.",
-          "d": "Naledi will hang more washing."
+          "d": "Sophie will hang more washing."
         },
         "hint": "Use the clues in the story to guess what happens next.",
         "why": "Dark clouds, strong wind and thunder tell us rain is coming."
@@ -16404,13 +16404,13 @@
       "en": {
         "prompt": "Who helped Grandpa Jacob?",
         "options": {
-          "a": "Naledi",
+          "a": "Sophie",
           "b": "Mama",
           "c": "a neighbour",
           "d": "nobody"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Grandpa asked Naledi to help him."
+        "why": "Grandpa asked Sophie to help him."
       },
       "answer": "a"
     },
@@ -16476,11 +16476,11 @@
         "prompt": "Put the story in order.",
         "options": {
           "a": "Dark clouds came.",
-          "b": "Naledi took in the washing.",
+          "b": "Sophie took in the washing.",
           "c": "They heard thunder."
         },
         "hint": "What happened first? What happened last?",
-        "why": "Dark clouds came. Naledi took in the washing. They heard thunder."
+        "why": "Dark clouds came. Sophie took in the washing. They heard thunder."
       },
       "answer": ["a", "b", "c"],
       "passage": "storm"
@@ -16495,7 +16495,7 @@
         "options": {
           "a": "The Storm Is Coming",
           "b": "A Day at the Beach",
-          "c": "Naledi's New Shirt",
+          "c": "Sophie's New Shirt",
           "d": "The Lost Sheep"
         },
         "hint": "Think about the whole story, not one part.",
@@ -16603,7 +16603,7 @@
           "d": "buying food at a shop"
         },
         "hint": "Think about the whole story, not one part.",
-        "why": "Mpho and Kagiso grow food at school."
+        "why": "Alex and Jamie grow food at school."
       },
       "answer": "a"
     },
@@ -16811,7 +16811,7 @@
       "format": "choose_one",
       "passage": "spelling",
       "en": {
-        "prompt": "How did Karabo's test go?",
+        "prompt": "How did Ella's test go?",
         "options": {
           "a": "very well",
           "b": "very badly",
@@ -16819,7 +16819,7 @@
           "d": "she lost it"
         },
         "hint": "The story does not say it. Use the clues in the story.",
-        "why": "Karabo smiled from ear to ear. She did well."
+        "why": "Ella smiled from ear to ear. She did well."
       },
       "answer": "a"
     },
@@ -16829,7 +16829,7 @@
       "format": "choose_one",
       "passage": "spelling",
       "en": {
-        "prompt": "Which word was hard for Karabo?",
+        "prompt": "Which word was hard for Ella?",
         "options": {
           "a": "beautiful",
           "b": "Friday",
@@ -16837,7 +16837,7 @@
           "d": "test"
         },
         "hint": "Look for the answer in the story.",
-        "why": "On Wednesday, Karabo still could not spell \"beautiful\"."
+        "why": "On Wednesday, Ella still could not spell \"beautiful\"."
       },
       "answer": "a"
     },
@@ -16847,15 +16847,15 @@
       "format": "choose_one",
       "passage": "spelling",
       "en": {
-        "prompt": "Who helped Karabo?",
+        "prompt": "Who helped Ella?",
         "options": {
-          "a": "Dineo",
+          "a": "Lucy",
           "b": "the teacher",
           "c": "Mama",
           "d": "nobody"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Her sister Dineo covered each word."
+        "why": "Her sister Lucy covered each word."
       },
       "answer": "a"
     },
@@ -16865,7 +16865,7 @@
       "format": "choose_one",
       "passage": "spelling",
       "en": {
-        "prompt": "Why did Karabo breathe deeply?",
+        "prompt": "Why did Ella breathe deeply?",
         "options": {
           "a": "to feel calm",
           "b": "she was tired",
@@ -16891,7 +16891,7 @@
           "d": "a birthday"
         },
         "hint": "Think about the whole story, not one part.",
-        "why": "Karabo practises all week for her test."
+        "why": "Ella practises all week for her test."
       },
       "answer": "a"
     },
@@ -16902,9 +16902,9 @@
       "en": {
         "prompt": "Put the story in order.",
         "options": {
-          "a": "Karabo wrote words on cards.",
-          "b": "Dineo helped her practise.",
-          "c": "Karabo wrote the test."
+          "a": "Ella wrote words on cards.",
+          "b": "Lucy helped her practise.",
+          "c": "Ella wrote the test."
         },
         "hint": "What happened first? What happened last?",
         "why": "Cards on Monday, practice every night, the test on Friday."
@@ -16926,7 +16926,7 @@
           "d": "Sisters are always noisy."
         },
         "hint": "Think about the whole story, not one part.",
-        "why": "Karabo practised and did well."
+        "why": "Ella practised and did well."
       },
       "answer": "a"
     },
@@ -16944,7 +16944,7 @@
           "d": "on Sunday"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Karabo had a spelling test on Friday."
+        "why": "Ella had a spelling test on Friday."
       },
       "answer": "a"
     },
@@ -17098,7 +17098,7 @@
       "format": "choose_one",
       "passage": "bag",
       "en": {
-        "prompt": "Where did Themba find the bag?",
+        "prompt": "Where did Jack find the bag?",
         "options": {
           "a": "under a seat on the bus",
           "b": "in the library",
@@ -17106,7 +17106,7 @@
           "d": "in Grade 3B"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Themba saw a purple bag under a seat on the bus."
+        "why": "Jack saw a purple bag under a seat on the bus."
       },
       "answer": "a"
     },
@@ -17116,7 +17116,7 @@
       "format": "choose_one",
       "passage": "bag",
       "en": {
-        "prompt": "How did Themba know the owner?",
+        "prompt": "How did Jack know the owner?",
         "options": {
           "a": "A name was on the book.",
           "b": "Lerato called him.",
@@ -17170,7 +17170,7 @@
       "format": "choose_one",
       "passage": "bag",
       "en": {
-        "prompt": "What kind of boy is Themba?",
+        "prompt": "What kind of boy is Jack?",
         "options": {
           "a": "honest",
           "b": "greedy",
@@ -17178,7 +17178,7 @@
           "d": "rude"
         },
         "hint": "The story does not say it. Use the clues in the story.",
-        "why": "Themba gave the bag back. He is honest."
+        "why": "Jack gave the bag back. He is honest."
       },
       "answer": "a"
     },
@@ -17224,7 +17224,7 @@
       "format": "choose_one",
       "passage": "bag",
       "en": {
-        "prompt": "When did Themba visit Grade 3B?",
+        "prompt": "When did Jack visit Grade 3B?",
         "options": {
           "a": "the next morning",
           "b": "that night",
@@ -17317,7 +17317,7 @@
       "format": "choose_one",
       "passage": "stars",
       "en": {
-        "prompt": "Where were Johan and Elna?",
+        "prompt": "Where were Ethan and Chloe?",
         "options": {
           "a": "on a blanket on the grass",
           "b": "in bed",
@@ -17353,7 +17353,7 @@
       "format": "choose_one",
       "passage": "stars",
       "en": {
-        "prompt": "What did Johan do last?",
+        "prompt": "What did Ethan do last?",
         "options": {
           "a": "made a wish",
           "b": "went to sleep",
@@ -17361,7 +17361,7 @@
           "d": "milked the cow"
         },
         "hint": "Look for the answer in the story.",
-        "why": "Johan closed his eyes and made a wish."
+        "why": "Ethan closed his eyes and made a wish."
       },
       "answer": "a"
     },

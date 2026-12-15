@@ -247,7 +247,7 @@
     "spot": {
       "en": {
         "title": "Muddy Spot",
-        "text": "Bongi's dog, Spot, ran into the mud. He was dirty from his nose to his tail. Bongi put Spot in a bath. Spot shook himself, and Bongi got wet too! They both laughed."
+        "text": "Sophie's dog, Spot, ran into the mud. He was dirty from his nose to his tail. Sophie put Spot in a bath. Spot shook himself, and Sophie got wet too! They both laughed."
       }
     },
     "lion-mouse": {
@@ -306,8 +306,8 @@
     },
     "umbrella": {
       "en": {
-        "title": "Kagiso's umbrella",
-        "text": "Kagiso saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Kagiso opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry."
+        "title": "Arjun's umbrella",
+        "text": "Arjun saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Arjun opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry."
       }
     },
     "ice-lolly": {
@@ -1908,7 +1908,7 @@
       "en": {
         "prompt": "Put the story in order.",
         "options": {
-          "a": "Bongi put Spot in a bath.",
+          "a": "Sophie put Spot in a bath.",
           "b": "They both laughed.",
           "c": "Spot shook himself.",
           "d": "Spot ran into the mud."
@@ -1930,8 +1930,8 @@
           "b": "He went to sleep.",
           "c": "He shook himself."
         },
-        "hint": "Read what happened after Bongi put Spot in the bath.",
-        "why": "Spot shook himself, and Bongi got wet too."
+        "hint": "Read what happened after Sophie put Spot in the bath.",
+        "why": "Spot shook himself, and Sophie got wet too."
       },
       "answer": "c",
       "mixUps": {
@@ -1980,14 +1980,14 @@
       "objective": "ENGHL-G2-T1-03-07",
       "format": "choose_one",
       "en": {
-        "prompt": "Why did Bongi get wet?",
+        "prompt": "Why did Sophie get wet?",
         "options": {
           "a": "Spot shook himself.",
           "b": "It rained.",
           "c": "She fell in the river."
         },
         "hint": "Read the fourth sentence.",
-        "why": "Spot shook himself, and Bongi got wet too!"
+        "why": "Spot shook himself, and Sophie got wet too!"
       },
       "answer": "a",
       "passage": "spot"
@@ -2133,11 +2133,11 @@
         "prompt": "What is the dog's name?",
         "options": {
           "a": "Spot",
-          "b": "Bongi",
+          "b": "Sophie",
           "c": "Max"
         },
         "hint": "Read the first sentence.",
-        "why": "Bongi's dog is called Spot."
+        "why": "Sophie's dog is called Spot."
       },
       "answer": "a",
       "passage": "spot"
@@ -4591,8 +4591,8 @@
       "passage": "umbrella",
       "en": {
         "prompt": "Lwazi got wet in the rain.",
-        "hint": "What did Kagiso do with his umbrella?",
-        "why": "False. Kagiso shared his umbrella, so they both got home dry."
+        "hint": "What did Arjun do with his umbrella?",
+        "why": "False. Arjun shared his umbrella, so they both got home dry."
       },
       "answer": "false",
       "mixUps": {
@@ -7504,14 +7504,14 @@
       "objective": "ENGHL-G2-T3-03-03",
       "format": "choose_one",
       "en": {
-        "prompt": "What if Kagiso forgot his umbrella?",
+        "prompt": "What if Arjun forgot his umbrella?",
         "options": {
           "a": "He would get wet.",
           "b": "He would stay dry.",
           "c": "It would not rain."
         },
         "hint": "Think about what happened in the story. What would change?",
-        "why": "It rained hard, so without an umbrella Kagiso would get wet."
+        "why": "It rained hard, so without an umbrella Arjun would get wet."
       },
       "answer": "a",
       "mixUps": {
@@ -7525,14 +7525,14 @@
       "objective": "ENGHL-G2-T3-03-03",
       "format": "choose_one",
       "en": {
-        "prompt": "Why did Kagiso take his umbrella?",
+        "prompt": "Why did Arjun take his umbrella?",
         "options": {
           "a": "He saw dark clouds.",
           "b": "It was sunny.",
           "c": "Lwazi asked him to."
         },
         "hint": "Read the first sentence.",
-        "why": "Kagiso saw dark clouds, so he took his umbrella."
+        "why": "Arjun saw dark clouds, so he took his umbrella."
       },
       "answer": "a",
       "mixUps": {
@@ -7549,7 +7549,7 @@
         "prompt": "What if they did not share?",
         "options": {
           "a": "Lwazi would get wet.",
-          "b": "Kagiso would get wet.",
+          "b": "Arjun would get wet.",
           "c": "They would both stay dry."
         },
         "hint": "Think about what happened in the story. What would change?",

@@ -14,13 +14,13 @@
     "max": {
       "af": {
         "title": "Max",
-        "text": "Lerato het 'n kat. Die kat se naam is Max. Max lê in die son. Max is 'n vet kat."
+        "text": "Lisa het 'n kat. Die kat se naam is Max. Max lê in die son. Max is 'n vet kat."
       }
     },
     "kos": {
       "af": {
-        "title": "Naledi se brood",
-        "text": "Naledi sit haar brood op die trap. 'n Hond hardloop verby. Die hond eet die brood! Naledi is hartseer. Musa gee vir haar 'n appel."
+        "title": "Anja se brood",
+        "text": "Anja sit haar brood op die trap. 'n Hond hardloop verby. Die hond eet die brood! Anja is hartseer. Luca gee vir haar 'n appel."
       }
     },
     "partytjie": {
@@ -74,7 +74,7 @@
     "huis": {
       "af": {
         "title": "Die nuwe huis",
-        "text": "Pa en Ma bou 'n huis van bakstene. Sipho dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar."
+        "text": "Pa en Ma bou 'n huis van bakstene. Stefan dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar."
       }
     },
     "gouelokkies": {
@@ -127,8 +127,8 @@
     },
     "brood": {
       "af": {
-        "title": "Oupa en Lindiwe bak brood",
-        "text": "Oupa en Lindiwe bak brood. Lindiwe meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker."
+        "title": "Oupa en Anika bak brood",
+        "text": "Oupa en Anika bak brood. Anika meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker."
       }
     },
     "swem": {
@@ -151,8 +151,8 @@
     },
     "sam-trein": {
       "af": {
-        "title": "Sam wag",
-        "text": "Sam wag vir die trein. Die trein is laat. Sam kyk elke keer op sy horlosie. Toe die trein kom, glimlag Sam."
+        "title": "Riyaad wag",
+        "text": "Riyaad wag vir die trein. Die trein is laat. Riyaad kyk elke keer op sy horlosie. Toe die trein kom, glimlag Riyaad."
       }
     },
     "lwazi-boek": {
@@ -218,7 +218,7 @@
     "oupa-hoed": {
       "af": {
         "title": "Oupa se hoed",
-        "text": "Die wind waai Oupa se hoed af. Die hoed rol in die dam. Sipho haal 'n stok. Hy trek die hoed uit. Oupa lag."
+        "text": "Die wind waai Oupa se hoed af. Die hoed rol in die dam. Pieter haal 'n stok. Hy trek die hoed uit. Oupa lag."
       }
     },
     "spore": {
@@ -1270,7 +1270,7 @@
       "af": {
         "prompt": "Watter sin lees ons laaste?",
         "options": {
-          "a": "Sipho dra die bakstene.",
+          "a": "Stefan dra die bakstene.",
           "b": "Nou is die huis klaar.",
           "c": "Die huis kry 'n rooi dak."
         },
@@ -3770,7 +3770,7 @@
         "prompt": "Wat is die kat se naam?",
         "options": {
           "a": "Max",
-          "b": "Lerato",
+          "b": "Lisa",
           "c": "Sipho"
         },
         "hint": "Lees die tweede sin.",
@@ -3915,14 +3915,14 @@
       "objective": "AFRHL-G1-T2-04-19",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoe voel Naledi?",
+        "prompt": "Hoe voel Anja?",
         "options": {
           "a": "hartseer",
           "b": "bly",
           "c": "kwaad"
         },
         "hint": "Wat het die hond met haar brood gedoen?",
-        "why": "Naledi is hartseer, want die hond het haar brood geëet."
+        "why": "Anja is hartseer, want die hond het haar brood geëet."
       },
       "answer": "a",
       "pictures": {
@@ -3937,11 +3937,11 @@
       "objective": "AFRHL-G1-T2-04-19",
       "format": "choose_one",
       "af": {
-        "prompt": "Hoekom is Naledi hartseer?",
+        "prompt": "Hoekom is Anja hartseer?",
         "options": {
           "a": "Die hond eet haar brood",
           "b": "Sy het 'n appel",
-          "c": "Musa speel"
+          "c": "Luca speel"
         },
         "hint": "Wat gebeur met haar brood?",
         "why": "Die hond het haar brood geëet."
@@ -3954,14 +3954,14 @@
       "objective": "AFRHL-G1-T2-04-19",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat doen Musa?",
+        "prompt": "Wat doen Luca?",
         "options": {
           "a": "Hy gee haar 'n appel",
           "b": "Hy eet haar brood",
           "c": "Hy hardloop weg"
         },
         "hint": "Lees die laaste sin.",
-        "why": "Musa gee vir Naledi 'n appel. Hy is 'n goeie maat."
+        "why": "Luca gee vir Anja 'n appel. Hy is 'n goeie maat."
       },
       "answer": "a",
       "passage": "kos"
@@ -4554,12 +4554,12 @@
       "af": {
         "prompt": "Wie meng die meel?",
         "options": {
-          "a": "Lindiwe",
+          "a": "Anika",
           "b": "Oupa",
           "c": "Ouma"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Lindiwe meng die meel."
+        "why": "Anika meng die meel."
       },
       "answer": "a",
       "mixUps": {
@@ -4575,7 +4575,7 @@
       "af": {
         "prompt": "Oupa meng die meel.",
         "hint": "Wie doen wat in die storie?",
-        "why": "Lindiwe meng die meel. Oupa sit die brood in die oond."
+        "why": "Anika meng die meel. Oupa sit die brood in die oond."
       },
       "answer": "false",
       "mixUps": {
@@ -5245,12 +5245,12 @@
       "af": {
         "prompt": "Sit die storie in volgorde.",
         "options": {
-          "a": "Naledi sit haar brood neer.",
+          "a": "Anja sit haar brood neer.",
           "b": "Die hond eet die brood.",
-          "c": "Musa gee haar 'n appel."
+          "c": "Luca gee haar 'n appel."
         },
         "hint": "Wat het eerste gebeur?",
-        "why": "Naledi sit haar brood neer, die hond eet dit, toe gee Musa vir haar 'n appel."
+        "why": "Anja sit haar brood neer, die hond eet dit, toe gee Luca vir haar 'n appel."
       },
       "answer": ["a", "b", "c"],
       "passage": "kos"
@@ -8479,14 +8479,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Wat dink Sam terwyl hy wag?",
+        "prompt": "Wat dink Riyaad terwyl hy wag?",
         "options": {
           "a": "Ek is honger.",
           "b": "Wanneer kom die trein?",
           "c": "Ek wil swem."
         },
-        "hint": "Hoekom kyk Sam op sy horlosie?",
-        "why": "Sam kyk elke keer op sy horlosie: hy wonder wanneer die trein kom."
+        "hint": "Hoekom kyk Riyaad op sy horlosie?",
+        "why": "Riyaad kyk elke keer op sy horlosie: hy wonder wanneer die trein kom."
       },
       "answer": "b",
       "mixUps": {
@@ -8500,14 +8500,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Hoekom glimlag Sam?",
+        "prompt": "Hoekom glimlag Riyaad?",
         "options": {
           "a": "Die trein is laat",
           "b": "Sy horlosie is stukkend",
           "c": "Die trein het gekom"
         },
         "hint": "Lees die laaste sin.",
-        "why": "Sam glimlag toe die trein kom."
+        "why": "Riyaad glimlag toe die trein kom."
       },
       "answer": "c",
       "mixUps": {
@@ -8521,14 +8521,14 @@
       "format": "choose_one",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Hoe voel Sam aan die einde?",
+        "prompt": "Hoe voel Riyaad aan die einde?",
         "options": {
           "a": "bly",
           "b": "kwaad",
           "c": "bang"
         },
-        "hint": "Wat doen Sam toe die trein kom?",
-        "why": "Sam glimlag: hy is bly."
+        "hint": "Wat doen Riyaad toe die trein kom?",
+        "why": "Riyaad glimlag: hy is bly."
       },
       "answer": "a",
       "pictures": {
@@ -8547,9 +8547,9 @@
       "format": "true_false",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Sam wag lank vir die trein.",
+        "prompt": "Riyaad wag lank vir die trein.",
         "hint": "Is die trein betyds of laat?",
-        "why": "Die trein is laat, so Sam wag lank."
+        "why": "Die trein is laat, so Riyaad wag lank."
       },
       "answer": "true",
       "mixUps": {
@@ -8562,14 +8562,14 @@
       "format": "choose_all",
       "passage": "sam-trein",
       "af": {
-        "prompt": "Wat wys Sam wag lank?",
+        "prompt": "Wat wys Riyaad wag lank?",
         "options": {
-          "a": "Sam kyk op sy horlosie.",
-          "b": "Sam glimlag.",
+          "a": "Riyaad kyk op sy horlosie.",
+          "b": "Riyaad glimlag.",
           "c": "Die trein is laat."
         },
         "hint": "Soek die leidrade in die storie.",
-        "why": "Die trein is laat en Sam kyk elke keer op sy horlosie."
+        "why": "Die trein is laat en Riyaad kyk elke keer op sy horlosie."
       },
       "answer": ["a", "c"]
     },
@@ -14698,14 +14698,14 @@
       "objective": "AFRHL-G1-T4-04-03",
       "format": "choose_one",
       "af": {
-        "prompt": "Wat dra Sipho?",
+        "prompt": "Wat dra Stefan?",
         "options": {
           "a": "Die bakstene",
           "b": "Die dak",
           "c": "Die deur"
         },
         "hint": "Lees die tweede sin.",
-        "why": "Sipho dra die bakstene."
+        "why": "Stefan dra die bakstene."
       },
       "answer": "a",
       "passage": "huis"
@@ -15008,7 +15008,7 @@
         "prompt": "Wat is die probleem?",
         "options": {
           "a": "Oupa se hoed waai af",
-          "b": "Sipho het 'n stok",
+          "b": "Pieter het 'n stok",
           "c": "Oupa lag"
         },
         "hint": "Lees die eerste sin.",
@@ -15026,14 +15026,14 @@
       "format": "choose_one",
       "passage": "oupa-hoed",
       "af": {
-        "prompt": "Hoekom haal Sipho 'n stok?",
+        "prompt": "Hoekom haal Pieter 'n stok?",
         "options": {
           "a": "Om vir Oupa te gee",
           "b": "Om die hoed uit te trek",
           "c": "Om vuur te maak"
         },
         "hint": "Lees die vierde sin.",
-        "why": "Sipho trek die hoed met die stok uit die dam."
+        "why": "Pieter trek die hoed met die stok uit die dam."
       },
       "answer": "b",
       "mixUps": {
@@ -15066,10 +15066,10 @@
         "options": {
           "a": "Oupa lag.",
           "b": "Die wind waai die hoed af.",
-          "c": "Sipho haal 'n stok."
+          "c": "Pieter haal 'n stok."
         },
         "hint": "Wat het eerste gebeur?",
-        "why": "Die hoed waai af, Sipho haal 'n stok en Oupa lag."
+        "why": "Die hoed waai af, Pieter haal 'n stok en Oupa lag."
       },
       "answer": ["b", "c", "a"]
     },
@@ -15123,12 +15123,12 @@
       "af": {
         "prompt": "Sit die storie in volgorde.",
         "options": {
-          "a": "Sipho dra die bakstene.",
+          "a": "Stefan dra die bakstene.",
           "b": "Die huis kry 'n dak.",
           "c": "Die huis is klaar."
         },
         "hint": "Wat het eerste gebeur?",
-        "why": "Sipho dra die bakstene, die huis kry 'n dak, dan is dit klaar."
+        "why": "Stefan dra die bakstene, die huis kry 'n dak, dan is dit klaar."
       },
       "answer": ["a", "b", "c"],
       "passage": "huis"

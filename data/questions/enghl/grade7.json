@@ -316,7 +316,7 @@
     "t1-comic": {
       "en": {
         "title": "Comic strip (described in words): The Speech",
-        "text": "Frame 1: Two girls stand at the school gate. Zanele holds up a poster that says \"VOTE THEMBI FOR CLASS CAPTAIN!\" Thembi has her arms crossed and is frowning.\nZanele (speech bubble): \"You'll win easily!\"\nThembi (speech bubble): \"But I have to give a speech... in front of EVERYONE?\"\n\nFrame 2: Thembi stands on the stage behind a microphone. Little lines around her knees show that they are shaking. Drops of sweat fly off her forehead.\nThembi (thought bubble): \"What was my first line?!\"\n\nFrame 3: The hall is full of learners clapping and cheering. Thembi smiles widely with both arms in the air. Zanele is in the front row, holding the poster up high.\n\nCaption at the bottom: Sometimes the hardest step is the first one."
+        "text": "Frame 1: Two girls stand at the school gate. Aaliyah holds up a poster that says \"VOTE THEMBI FOR CLASS CAPTAIN!\" Thembi has her arms crossed and is frowning.\nAaliyah (speech bubble): \"You'll win easily!\"\nThembi (speech bubble): \"But I have to give a speech... in front of EVERYONE?\"\n\nFrame 2: Thembi stands on the stage behind a microphone. Little lines around her knees show that they are shaking. Drops of sweat fly off her forehead.\nThembi (thought bubble): \"What was my first line?!\"\n\nFrame 3: The hall is full of learners clapping and cheering. Thembi smiles widely with both arms in the air. Aaliyah is in the front row, holding the poster up high.\n\nCaption at the bottom: Sometimes the hardest step is the first one."
       }
     },
     "t1-lighthouse": {
@@ -364,7 +364,7 @@
     "t2-chess": {
       "en": {
         "title": "From the novel 'The Last Move' - Chapter 9",
-        "text": "Sizwe stared at the chessboard until the pieces blurred. Across the table, the champion from Kimberley drummed her fingers. Tap. Tap. Tap.\n\nTwenty minutes left on the clock. One careless move and it would all be over.\n\nHe thought of the old board at home, its missing knight replaced by a bottle cap. He thought of Mr Fortuin, who had stayed after school every Tuesday for two years to teach the chess club, even on the days when only three learners came.\n\nSizwe's fingers hovered over his bishop. Then he saw it: a gap, as small as a keyhole, in her defence.\n\nHe moved. The girl from Kimberley stopped drumming. She leaned forward, frowning. A minute passed. Then another.\n\nAt last she looked up, smiled, and held out her hand. \"Well played,\" she said.\n\nAt the back of the hall, Mr Fortuin was already on his feet."
+        "text": "Daniel stared at the chessboard until the pieces blurred. Across the table, the champion from Kimberley drummed her fingers. Tap. Tap. Tap.\n\nTwenty minutes left on the clock. One careless move and it would all be over.\n\nHe thought of the old board at home, its missing knight replaced by a bottle cap. He thought of Mr Fortuin, who had stayed after school every Tuesday for two years to teach the chess club, even on the days when only three learners came.\n\nDaniel's fingers hovered over his bishop. Then he saw it: a gap, as small as a keyhole, in her defence.\n\nHe moved. The girl from Kimberley stopped drumming. She leaned forward, frowning. A minute passed. Then another.\n\nAt last she looked up, smiled, and held out her hand. \"Well played,\" she said.\n\nAt the back of the hall, Mr Fortuin was already on his feet."
       }
     },
     "t2-busstop": {
@@ -769,7 +769,7 @@
           "a": "She is cold on the stage",
           "b": "She is very nervous",
           "c": "She is dancing to music",
-          "d": "She is angry with Zanele"
+          "d": "She is angry with Aaliyah"
         },
         "hint": "Cartoonists use small marks to show how a character feels inside.",
         "why": "Shaking knees and flying sweat are a cartoonist's way of showing fear and nerves before a speech."
@@ -790,7 +790,7 @@
         "prompt": "Why is 'EVERYONE' written in capital letters in Frame 1?",
         "options": {
           "a": "because 'everyone' is a proper noun",
-          "b": "because Zanele is the one saying it",
+          "b": "because Aaliyah is the one saying it",
           "c": "to show that Thembi says it with extra force",
           "d": "because it is the title of the whole comic strip"
         },
@@ -2499,7 +2499,7 @@
         "prompt": "'Tap. Tap. Tap.' What effect do these short sentences have?",
         "options": {
           "a": "They show that the girl is playing the drums",
-          "b": "They show that Sizwe is about to fall asleep",
+          "b": "They show that Daniel is about to fall asleep",
           "c": "They tell the reader how many moves are left",
           "d": "They build tension, like a clock ticking"
         },
@@ -2544,10 +2544,10 @@
       "en": {
         "prompt": "Why does the girl from Kimberley hold out her hand and say 'Well played'?",
         "options": {
-          "a": "She wants Sizwe to give back a chess piece",
-          "b": "She sees that she has lost and congratulates Sizwe",
-          "c": "She is asking Sizwe for a second game",
-          "d": "She is greeting Sizwe before the game starts"
+          "a": "She wants Daniel to give back a chess piece",
+          "b": "She sees that she has lost and congratulates Daniel",
+          "c": "She is asking Daniel for a second game",
+          "d": "She is greeting Daniel before the game starts"
         },
         "hint": "Look at what she does after his move: she frowns, waits, then smiles.",
         "why": "After studying the board for minutes, she smiles and shakes his hand. Players do this when they accept that the other has won."
