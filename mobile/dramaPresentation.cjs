@@ -11,7 +11,7 @@ function dramaForQuestion(question, allowDrama) {
   if (allowDrama !== true || question?.type !== "tap") return false;
   const tap = question.tap;
   if (!tap?.passage || typeof question.prompt !== "string") return false;
-  return dramaEntries.filter(
+  return [...dramaEntries, ...require("./bmr3ReadingVariants.json").drama].filter(
     (entry) =>
       entry.title === tap.passage.title &&
       entry.text === tap.passage.text &&
