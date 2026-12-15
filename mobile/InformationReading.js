@@ -39,7 +39,9 @@ export function InformationPassage({ layout, width, fontScale }) {
   const [photoSize, setPhotoSize] = useState(null);
   const parts = informationParts(layout);
   const paperWidth = Math.max(1, Math.min(width, measuredWidth || width));
-  const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth } = informationGeometry(paperWidth, fontScale);
+  // Preserve the full width of source diagrams and tables; use the same framed artwork.
+  const structured = ["process_diagram", "system_diagram", "comparison_table"].includes(layout.information.subtype);
+  const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth } = informationGeometry(paperWidth, structured ? Math.max(1.2, fontScale) : fontScale);
   const af = layout.information.language === "af";
   const art = informationArtwork[layout.information.art];
   const measureKey = JSON.stringify([layout.title, parts.sections.map((p) => p.raw), textWidth, frameWidth, fontScale]);
