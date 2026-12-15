@@ -71,11 +71,11 @@ export function StoryHeader({ width, compact, label }) {
 }
 
 // A failed decorative image disappears without replacing or obscuring the reading text.
-export function StoryBanner({ filename, imageSize }) {
+export function StoryBanner({ filename, imageSize, renderFrame }) {
   const [failed, setFailed] = useState(false);
   const source = BANNERS[filename];
   if (!source || failed || !imageSize?.width) return null;
-  return (
+  const image = (
     <Image
       source={source}
       style={[s.banner, { width: imageSize.width, height: imageSize.height }]}
@@ -86,6 +86,7 @@ export function StoryBanner({ filename, imageSize }) {
       importantForAccessibility="no"
     />
   );
+  return renderFrame ? renderFrame(image) : image;
 }
 
 export function StoryPassage({ layout, imageSize }) {

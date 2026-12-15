@@ -1,24 +1,52 @@
-// D2: native, lossless notebook layout. D3 supplies the custom sign/binding art.
+// D3: approved diary graphics around native, lossless reading text.
 import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { StoryBanner, StoryHeader } from "./StoryReading";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { StoryBanner } from "./StoryReading";
 const { diaryBlocks, diaryGeometry } = require("./diaryPresentation.cjs");
 
-const RINGS = Array.from({ length: 7 }, (_, i) => i);
+const SIGN_EN = require("./assets/reading/diary/diary-sign-en.webp");
+const SIGN_AF = require("./assets/reading/diary/diary-sign-af.webp");
+const RING = require("./assets/reading/diary/diary-binding-ring.webp");
+const CLIP = require("./assets/reading/diary/diary-paperclip.webp");
 const RULES = Array.from({ length: 160 }, (_, i) => i);
 const LINE_HEIGHT = 26;
 
 export function DiaryHeader({ width, compact, label }) {
-  // Reuse the existing approved wooden board until the dedicated D3 asset is ready.
-  return <StoryHeader width={width} compact={compact} label={label} />;
+  const signWidth = Math.min(width * 0.88, compact ? 228 : 310);
+  return (
+    <View accessible accessibilityRole="header" accessibilityLabel={label} style={s.header}>
+      <Image
+        source={label === "Dagboek" ? SIGN_AF : SIGN_EN}
+        style={{ width: signWidth, height: (signWidth * 333) / 1000 }}
+        resizeMode="contain"
+        accessible={false}
+        importantForAccessibility="no"
+      />
+    </View>
+  );
 }
 
 function DiaryIllustration({ filename, imageSize }) {
   if (!filename || !imageSize.width) return null;
   return (
-    <View style={s.picture}>
-      <StoryBanner key={filename} filename={filename} imageSize={imageSize} />
-    </View>
+    <StoryBanner
+      key={filename}
+      filename={filename}
+      imageSize={imageSize}
+      renderFrame={(image) => (
+        <View style={s.picture}>
+          {image}
+          <Image
+            source={CLIP}
+            style={s.clip}
+            resizeMode="contain"
+            accessible={false}
+            importantForAccessibility="no"
+            pointerEvents="none"
+          />
+        </View>
+      )}
+    />
   );
 }
 
@@ -27,6 +55,7 @@ function Notebook({ layout, fontScale }) {
   const blocks = diaryBlocks(layout.paragraphs, layout.diary);
   const spacing = LINE_HEIGHT * Math.max(1, fontScale || 1);
   const observation = layout.diary === "observation-log";
+  const ringCount = Math.max(0, Math.min(80, Math.floor((paperHeight - 16) / 40)));
   return (
     <View style={[s.cover, observation && s.logCover]}>
       <View
@@ -43,24 +72,7 @@ function Notebook({ layout, fontScale }) {
             <View key={i} style={[s.rule, { top: (i + 1) * spacing }]} />
           ))}
         </View>
-        {!observation && (
-          <View
-            pointerEvents="none"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={s.binding}
-          >
-            {RINGS.map((i) => (
-              <View key={i} style={s.ring} />
-            ))}
-          </View>
-        )}
-        {!!layout.title && (
-          <Text accessibilityRole="header" style={s.title}>
-            {layout.title}
-          </Text>
-        )}
-        <View style={s.blocks}>
+         <View style={s.blocks}>
           {blocks.map((lines, i) => (
             <Text key={i} style={s.body}>
               {lines.map((line, j) => (
@@ -73,6 +85,18 @@ function Notebook({ layout, fontScale }) {
           ))}
         </View>
       </View>
+      {!observation && (
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={s.binding}
+        >
+          {Array.from({ length: ringCount }, (_, i) => (
+            <Image key={i} source={RING} style={s.ring} resizeMode="contain" accessible={false} />
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -85,27 +109,43 @@ export function DiaryPassage({ layout, frameWidth, gutter, fontScale }) {
     !!layout.illustration,
   );
   return (
-    <View style={[s.page, split && s.split]}>
-      <View style={split ? s.leftColumn : s.singleColumn}>
-        <Notebook layout={layout} fontScale={fontScale} />
-      </View>
-      {!!layout.illustration && (
-        <DiaryIllustration filename={layout.illustration} imageSize={imageSize} />
+    <View style={s.page}>
+      {!!layout.title && (
+        <Text accessibilityRole="header" style={s.title}>
+          {layout.title}
+        </Text>
       )}
+      <View style={[s.page, split && s.split]}>
+        <View style={split ? s.leftColumn : s.singleColumn}>
+          <Notebook layout={layout} fontScale={fontScale} />
+        </View>
+        {!!layout.illustration && (
+          <DiaryIllustration filename={layout.illustration} imageSize={imageSize} />
+        )}
+      </View>
     </View>
   );
 }
 
 const s = StyleSheet.create({
+  header: { alignItems: "center", justifyContent: "center" },
   page: { gap: 12, minWidth: 0 },
   split: { flexDirection: "row", alignItems: "flex-start" },
   leftColumn: { flex: 1, minWidth: 0 },
   singleColumn: { minWidth: 0 },
   cover: {
-    backgroundColor: "#8B80E8",
-    padding: 4,
-    paddingLeft: 10,
+    backgroundColor: "#9846BA",
+    padding: 5,
+    paddingLeft: 12,
+    paddingBottom: 9,
     borderRadius: 17,
+    borderWidth: 1,
+    borderColor: "#74328F",
+    shadowColor: "#4D2360",
+    shadowOpacity: 0.16,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
   logCover: { paddingLeft: 4, backgroundColor: "#C4DCD5" },
   paper: {
@@ -113,6 +153,8 @@ const s = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     paddingLeft: 24,
+    borderBottomWidth: 3,
+    borderBottomColor: "#E9CDA1",
     gap: 14,
     overflow: "hidden",
   },
@@ -127,25 +169,18 @@ const s = StyleSheet.create({
   },
   binding: {
     position: "absolute",
-    top: 20,
-    left: 1,
-    bottom: 20,
-    width: 18,
-    justifyContent: "space-between",
+    top: 16,
+    left: -4,
+    width: 32,
+    gap: 18,
   },
-  ring: {
-    width: 14,
-    height: 9,
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: "#B27A24",
-    backgroundColor: "#FFDC86",
-  },
+  ring: { width: 32, height: 22 },
   title: {
     color: "#105B56",
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 23,
     lineHeight: 29,
+    textAlign: "center",
   },
   blocks: { gap: 12 },
   body: {
@@ -165,5 +200,12 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E4DCC8",
     maxWidth: "100%",
+    marginTop: 12,
+    shadowColor: "#193C38",
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
+  clip: { position: "absolute", right: 12, top: -15, width: 25, height: 35 },
 });

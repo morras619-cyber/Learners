@@ -1,8 +1,8 @@
 # D3 — approved diary graphics staging folder
 
-Approved visual source: portrait Ayanda diary mockup and five approved custom graphics. Optimised transparent WebP derivatives prepared, not yet uploaded or wired into the app. The original frame had a grey centre artefact. Use its isolated pink clip over a native white frame sized to the story illustration, not the original fixed-shape image. Do not crop or distort approved 2:1 story art. The notebook reference is design material, not a fixed-height reading canvas; use repeatable ring graphic and native expandable paper and layered cover. Heart is optional, not universal. Select the corresponding approved English or Afrikaans sign by UI language and provide an accessible native genre label. No baked passage text.
+Approved visual source: portrait Ayanda diary mockup and five approved custom graphics. Optimised WebP derivatives uploaded and verified. English/Afrikaans signs, binding ring and paperclip are wired into the diary component. The reference notebook and optional heart are retained but not rendered. The original frame had a grey centre artefact. Use its isolated pink clip over a native white frame sized to the story illustration, not the original fixed-shape image. Do not crop or distort approved 2:1 story art. The notebook reference is design material, not a fixed-height reading canvas; use repeatable ring graphic and native expandable paper and layered cover. Heart is optional, not universal. Select the corresponding approved English or Afrikaans sign by UI language and provide an accessible native genre label. No baked passage text.
 
-Upload the six individual WebP files from Learners-D3-diary-assets.zip here (extract first). Verify byte counts and SHA-256 before changing Metro static requires.
+The uploaded ZIP matched the original Git blob; all six extracted files match the independently measured asset Git blob identifiers and SHA-256 manifest. The redundant archive was removed from the runtime folder.
 
 | File | Bytes | Dimensions | SHA-256 |
 | --- | ---: | --- | --- |
@@ -13,4 +13,4 @@ Upload the six individual WebP files from Learners-D3-diary-assets.zip here (ext
 | diary-heart.webp | 11112 | 220 × 141 | `56c7aa197a5c9559a00df0c6aa43680d333dbc5db88cbaa570366d9f96d10911` |
 | diary-notebook-reference.webp | 52022 | 900 × 675 | `5a12f376fb6894b72ed72a56618e8182bc08e6d6b5eaf462dde09394b8a9362b` |
 
-After verification, integrate into DiaryReading and ReadingComprehension without changing the D1 registry, passage text, question handling or illustration mapping. Run mobile CI and verify the portrait preview on device. Ayanda's standalone story illustration still needs separate approval and normal G4-03 import.
+D3 integrates the assets into DiaryReading without changing the D1 registry, passage text, question handling or illustration mapping. The illustrated frame disappears if its story image fails to load. Native expandable paper and layered cover remain rather than stretching a fixed page. The two signs have baked genre labels with native accessibility labels. Run mobile CI and verify the portrait preview on device. Ayanda's standalone story illustration still needs separate approval and normal G4-03 import.
