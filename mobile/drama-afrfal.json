@@ -216,11 +216,6 @@
         "prompt": "Wat was die geluid op die solder werklik?"
       },
       {
-        "id": "AFRFAL-G7-T3-02-01-Q3",
-        "format": "match",
-        "prompt": "Pas elke karakter by sy beskrywing."
-      },
-      {
         "id": "AFRFAL-G7-T3-02-01-Q4",
         "format": "choose_one",
         "prompt": "Watter atmosfeer skep die begin van die drama?"
@@ -254,6 +249,12 @@
         "format": "written",
         "prompt": "Vergelyk Anele en Jamie se karakters in die radiodrama.",
         "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q3",
+        "format": "match",
+        "prompt": "Pas elke karakter by sy beskrywing.",
+        "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
   },
