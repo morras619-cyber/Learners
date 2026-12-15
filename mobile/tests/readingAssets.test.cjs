@@ -82,7 +82,13 @@ test("restricted graphics stay unused except the reviewed newspaper header icon"
     assert.ok(!code.includes(name), name + " must stay unused until approved for a context");
 });
 
-test("information pilot reserves only the reviewed artwork folder before upload", () => {
-  assert.deepEqual(fs.readdirSync(path.join(folder, "information")).sort(), ["README.md", "index.js"]);
-  assert.ok(fs.readFileSync(path.join(folder, "information", "index.js"), "utf8").includes("baobab: null"));
+test("approved information artwork is pinned to the founder-uploaded file", () => {
+  const information = path.join(folder, "information");
+  assert.deepEqual(fs.readdirSync(information).sort(), ["README.md", "index.js", "information-baobab.webp"]);
+  const data = fs.readFileSync(path.join(information, "information-baobab.webp"));
+  assert.equal(data.length, 99464);
+  assert.deepEqual(webpSize(data), [600, 480]);
+  const blob = crypto.createHash("sha1").update("blob " + data.length + "\0").update(data).digest("hex");
+  assert.equal(blob, "e52e90d01795f647273eb8ef6fdfbcd906d01251");
+  assert.ok(fs.readFileSync(path.join(information, "index.js"), "utf8").includes('require("./information-baobab.webp")'));
 });
