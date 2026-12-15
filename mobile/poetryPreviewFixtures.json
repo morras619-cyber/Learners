@@ -1,86 +1,5 @@
 [
   {
-    "id": "ENGHL-G4-T3-02-04-Q1",
-    "source": "data/questions/enghl/grade4.json",
-    "key": "t3-poem",
-    "language": "en",
-    "format": "choose_one",
-    "prompt": "Which word rhymes with 'tall'?",
-    "options": [
-      {
-        "key": "a",
-        "text": "wall"
-      },
-      {
-        "key": "b",
-        "text": "wide"
-      },
-      {
-        "key": "c",
-        "text": "weed"
-      },
-      {
-        "key": "d",
-        "text": "night"
-      }
-    ],
-    "hint": "Which word ends with the same sound as 'tall'?"
-  },
-  {
-    "id": "AFRHL-G4-T2-02-01-Q1",
-    "source": "data/questions/afrhl/grade4.json",
-    "key": "t2-gedig",
-    "language": "af",
-    "format": "choose_one",
-    "prompt": "Watter woord rym met 'vol'?",
-    "options": [
-      {
-        "key": "a",
-        "text": "rol"
-      },
-      {
-        "key": "b",
-        "text": "groei"
-      },
-      {
-        "key": "c",
-        "text": "damme"
-      },
-      {
-        "key": "d",
-        "text": "drink"
-      }
-    ],
-    "hint": "Woorde wat rym, eindig met dieselfde klank."
-  },
-  {
-    "id": "ENGHL-G7-T1-02-02-Q5",
-    "source": "data/questions/enghl/grade7.json",
-    "key": "t1-wind",
-    "language": "en",
-    "format": "best_explanation",
-    "prompt": "Why is the word 'slowly' printed with spaces between its letters?",
-    "options": [
-      {
-        "key": "a",
-        "text": "Because the spread-out letters make the reader slow down, as the wind does"
-      },
-      {
-        "key": "b",
-        "text": "Because the poet wanted the poem to fill more of the page"
-      },
-      {
-        "key": "c",
-        "text": "Because the word is a new stanza with its own rhyme"
-      },
-      {
-        "key": "d",
-        "text": "Because the wind is spelling its name in the sky"
-      }
-    ],
-    "hint": "Typography is how the words look on the page. What happens when you read those letters?"
-  },
-  {
     "id": "ENGHL-G3-T3-03-06-Q5",
     "source": "data/questions/enghl/grade3.json",
     "key": "riddle",
@@ -102,33 +21,6 @@
       }
     ],
     "hint": "What is big and grey and has a trunk?"
-  },
-  {
-    "id": "ENGFAL-G5-T2-02-01-Q4",
-    "source": "data/questions/engfal/grade5.json",
-    "key": "t2-rain",
-    "language": "en",
-    "format": "choose_one",
-    "prompt": "Which line would best end the poem?",
-    "options": [
-      {
-        "key": "a",
-        "text": "the children play in the warm sun."
-      },
-      {
-        "key": "b",
-        "text": "the rain begins to fall once more."
-      },
-      {
-        "key": "c",
-        "text": "the children run outside and shout!"
-      },
-      {
-        "key": "d",
-        "text": "the dog lies down beside the door."
-      }
-    ],
-    "hint": "Every pair of lines in this poem rhymes. Which word must the last line rhyme with?"
   },
   {
     "id": "ENGHL-G4-T2-02-01-Q1",
@@ -158,6 +50,114 @@
     "hint": "Say each word aloud and listen to its end sound."
   },
   {
+    "id": "ENGHL-G4-T3-02-04-Q1",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with 'tall'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "wall"
+      },
+      {
+        "key": "b",
+        "text": "wide"
+      },
+      {
+        "key": "c",
+        "text": "weed"
+      },
+      {
+        "key": "d",
+        "text": "night"
+      }
+    ],
+    "hint": "Which word ends with the same sound as 'tall'?"
+  },
+  {
+    "id": "ENGHL-G7-T1-02-02-Q5",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-wind",
+    "language": "en",
+    "format": "best_explanation",
+    "prompt": "Why is the word 'slowly' printed with spaces between its letters?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Because the spread-out letters make the reader slow down, as the wind does"
+      },
+      {
+        "key": "b",
+        "text": "Because the poet wanted the poem to fill more of the page"
+      },
+      {
+        "key": "c",
+        "text": "Because the word is a new stanza with its own rhyme"
+      },
+      {
+        "key": "d",
+        "text": "Because the wind is spelling its name in the sky"
+      }
+    ],
+    "hint": "Typography is how the words look on the page. What happens when you read those letters?"
+  },
+  {
+    "id": "ENGFAL-G5-T2-02-01-Q4",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t2-rain",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line would best end the poem?",
+    "options": [
+      {
+        "key": "a",
+        "text": "the children play in the warm sun."
+      },
+      {
+        "key": "b",
+        "text": "the rain begins to fall once more."
+      },
+      {
+        "key": "c",
+        "text": "the children run outside and shout!"
+      },
+      {
+        "key": "d",
+        "text": "the dog lies down beside the door."
+      }
+    ],
+    "hint": "Every pair of lines in this poem rhymes. Which word must the last line rhyme with?"
+  },
+  {
+    "id": "AFRHL-G4-T2-02-01-Q1",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'vol'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "rol"
+      },
+      {
+        "key": "b",
+        "text": "groei"
+      },
+      {
+        "key": "c",
+        "text": "damme"
+      },
+      {
+        "key": "d",
+        "text": "drink"
+      }
+    ],
+    "hint": "Woorde wat rym, eindig met dieselfde klank."
+  },
+  {
     "id": "AFRFAL-G4-T2-02-01-Q1",
     "source": "data/questions/afrfal/grade4.json",
     "key": "t2-lied",
@@ -183,5 +183,1970 @@
       }
     ],
     "hint": "Lees die eerste strofe. Watter woord eindig met dieselfde klank?"
+  },
+  {
+    "id": "ENGHL-G2-T2-03-03-Q2",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "rain-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with roof?",
+    "options": [
+      {
+        "key": "a",
+        "text": "proof"
+      },
+      {
+        "key": "b",
+        "text": "rain"
+      },
+      {
+        "key": "c",
+        "text": "puddles"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G2-T4-03-04-Q1",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "my-cat",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with grey?",
+    "options": [
+      {
+        "key": "a",
+        "text": "day"
+      },
+      {
+        "key": "b",
+        "text": "sun"
+      },
+      {
+        "key": "c",
+        "text": "soft"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G2-T2-03-03-Q6",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "dish-song",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line rhymes with plate?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Dry, dry, dry the cup,"
+      },
+      {
+        "key": "b",
+        "text": "Now we put the dishes up!"
+      },
+      {
+        "key": "c",
+        "text": "Splash, splash, don't be late."
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G2-T4-03-04-Q6",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "wind-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the wind like?",
+    "options": [
+      {
+        "key": "a",
+        "text": "a leaf"
+      },
+      {
+        "key": "b",
+        "text": "a giant"
+      },
+      {
+        "key": "c",
+        "text": "a tree"
+      }
+    ],
+    "hint": "Read the first line."
+  },
+  {
+    "id": "ENGHL-G3-T1-03-05-Q1",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "wind",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with strong?",
+    "options": [
+      {
+        "key": "a",
+        "text": "long"
+      },
+      {
+        "key": "b",
+        "text": "loud"
+      },
+      {
+        "key": "c",
+        "text": "kite"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G3-T3-03-04-Q1",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "sea",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with out?",
+    "options": [
+      {
+        "key": "a",
+        "text": "about"
+      },
+      {
+        "key": "b",
+        "text": "call"
+      },
+      {
+        "key": "c",
+        "text": "in"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G3-T1-03-05-Q4",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "rain",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with street?",
+    "options": [
+      {
+        "key": "a",
+        "text": "roof"
+      },
+      {
+        "key": "b",
+        "text": "puddles"
+      },
+      {
+        "key": "c",
+        "text": "feet"
+      }
+    ],
+    "hint": "Say street. Which word in the poem ends the same?"
+  },
+  {
+    "id": "ENGHL-G3-T3-03-06-Q6",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "yellow",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which words start every line?",
+    "options": [
+      {
+        "key": "a",
+        "text": "small and light"
+      },
+      {
+        "key": "b",
+        "text": "the sun"
+      },
+      {
+        "key": "c",
+        "text": "Yellow is"
+      }
+    ],
+    "hint": "Look at the start of each line."
+  },
+  {
+    "id": "ENGHL-G4-T2-02-01-Q4",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t2-rainsong",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which two words from the song rhyme?",
+    "options": [
+      {
+        "key": "a",
+        "text": "high and goodbye"
+      },
+      {
+        "key": "b",
+        "text": "roof and rain"
+      },
+      {
+        "key": "c",
+        "text": "dusty and days"
+      },
+      {
+        "key": "d",
+        "text": "tank and thirsty"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound. Say each pair aloud."
+  },
+  {
+    "id": "ENGHL-G4-T3-02-04-Q5",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-taxirank",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word from the poem has three syllables?",
+    "options": [
+      {
+        "key": "a",
+        "text": "bananas"
+      },
+      {
+        "key": "b",
+        "text": "hooters"
+      },
+      {
+        "key": "c",
+        "text": "engines"
+      },
+      {
+        "key": "d",
+        "text": "vendors"
+      }
+    ],
+    "hint": "Clap each word slowly and count the claps."
+  },
+  {
+    "id": "ENGHL-G5-T2-02-01-Q1",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which pair of words rhyme in the poem?",
+    "options": [
+      {
+        "key": "a",
+        "text": "humming / coming"
+      },
+      {
+        "key": "b",
+        "text": "honking / shouting"
+      },
+      {
+        "key": "c",
+        "text": "fruit / feet"
+      },
+      {
+        "key": "d",
+        "text": "shut / squeeze"
+      }
+    ],
+    "hint": "Look at the ends of lines 1 and 3."
+  },
+  {
+    "id": "ENGHL-G5-T3-02-05-Q1",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line has alliteration?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The crickets click their castanets"
+      },
+      {
+        "key": "b",
+        "text": "The moon climbs up the thorn tree"
+      },
+      {
+        "key": "c",
+        "text": "The jackal sings his song"
+      },
+      {
+        "key": "d",
+        "text": "I drift away to sleep"
+      }
+    ],
+    "hint": "Look for the same first sound."
+  },
+  {
+    "id": "ENGHL-G5-T2-02-01-Q4",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-tin-roof",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word in the poem rhymes with 'tin'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "drummer"
+      },
+      {
+        "key": "b",
+        "text": "rattle"
+      },
+      {
+        "key": "c",
+        "text": "rain"
+      },
+      {
+        "key": "d",
+        "text": "din"
+      }
+    ],
+    "hint": "Rhyming words end with the same sound."
+  },
+  {
+    "id": "ENGHL-G5-T3-02-05-Q4",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-hadeda",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which lines rhyme in the first verse of 'The Hadeda'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "lines 1 and 3, and lines 2 and 4"
+      },
+      {
+        "key": "b",
+        "text": "lines 1 and 2, and lines 3 and 4"
+      },
+      {
+        "key": "c",
+        "text": "only lines 3 and 4"
+      },
+      {
+        "key": "d",
+        "text": "none of the lines"
+      }
+    ],
+    "hint": "Read the last word of each line in the first verse."
+  },
+  {
+    "id": "ENGHL-G6-T2-02-03-Q1",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line contains a simile?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The sky grumbles low like a hungry lion"
+      },
+      {
+        "key": "b",
+        "text": "The wind whips washing off the line"
+      },
+      {
+        "key": "c",
+        "text": "One fat drop falls"
+      },
+      {
+        "key": "d",
+        "text": "And frogs begin their evening show"
+      }
+    ],
+    "hint": "A simile compares using 'like' or 'as'."
+  },
+  {
+    "id": "ENGHL-G6-T4-02-03-Q1",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Grandfather's hands are maps of old roads.' What figure of speech is this?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metaphor"
+      },
+      {
+        "key": "b",
+        "text": "simile"
+      },
+      {
+        "key": "c",
+        "text": "onomatopoeia"
+      },
+      {
+        "key": "d",
+        "text": "alliteration"
+      }
+    ],
+    "hint": "Does it use 'like' or 'as'?"
+  },
+  {
+    "id": "ENGHL-G6-T2-02-03-Q4",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-poem2",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "In the first stanza, which lines rhyme?",
+    "options": [
+      {
+        "key": "a",
+        "text": "lines 1 and 3, and lines 2 and 4"
+      },
+      {
+        "key": "b",
+        "text": "only lines 1 and 4"
+      },
+      {
+        "key": "c",
+        "text": "lines 1 and 2, and lines 3 and 4"
+      },
+      {
+        "key": "d",
+        "text": "none of the lines"
+      }
+    ],
+    "hint": "Say the last word of each line aloud."
+  },
+  {
+    "id": "ENGHL-G6-T4-02-03-Q4",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-harbour",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which words does the poet repeat at the start of lines to build a pattern?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The nets"
+      },
+      {
+        "key": "b",
+        "text": "With snoek"
+      },
+      {
+        "key": "c",
+        "text": "Before the"
+      },
+      {
+        "key": "d",
+        "text": "And night"
+      }
+    ],
+    "hint": "Look at how each stanza begins."
+  },
+  {
+    "id": "ENGHL-G7-T1-02-02-Q1",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Thunder grumbles like an old man's chest.' What figure of speech is this?",
+    "options": [
+      {
+        "key": "a",
+        "text": "simile"
+      },
+      {
+        "key": "b",
+        "text": "metaphor"
+      },
+      {
+        "key": "c",
+        "text": "alliteration"
+      },
+      {
+        "key": "d",
+        "text": "rhyme"
+      }
+    ],
+    "hint": "Which two things are compared, and how is the comparison made?"
+  },
+  {
+    "id": "ENGHL-G7-T2-02-02-Q4",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Her hands are maps of all her years.' What does this metaphor suggest?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Her hands show the story of her long life"
+      },
+      {
+        "key": "b",
+        "text": "Her hands have real maps drawn on them"
+      },
+      {
+        "key": "c",
+        "text": "She likes to travel"
+      },
+      {
+        "key": "d",
+        "text": "She is a teacher of geography"
+      }
+    ],
+    "hint": "A map shows where you have been."
+  },
+  {
+    "id": "ENGHL-G7-T3-02-01-Q4",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Taxis hoot their hurried song.' Which figure of speech gives the taxis a human action?",
+    "options": [
+      {
+        "key": "a",
+        "text": "personification"
+      },
+      {
+        "key": "b",
+        "text": "alliteration"
+      },
+      {
+        "key": "c",
+        "text": "simile"
+      },
+      {
+        "key": "d",
+        "text": "rhyme"
+      }
+    ],
+    "hint": "Can taxis really sing?"
+  },
+  {
+    "id": "ENGHL-G7-T4-02-01-Q8",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-market",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Bargains are struck and the whole street shakes.' Which figure of speech is 'the whole street shakes'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "simile"
+      },
+      {
+        "key": "b",
+        "text": "onomatopoeia"
+      },
+      {
+        "key": "c",
+        "text": "alliteration"
+      },
+      {
+        "key": "d",
+        "text": "hyperbole"
+      }
+    ],
+    "hint": "Could a busy market really make a street move?"
+  },
+  {
+    "id": "ENGFAL-G4-T2-02-01-Q2",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the poem about?",
+    "options": [
+      {
+        "key": "a",
+        "text": "rain falling and then stopping"
+      },
+      {
+        "key": "b",
+        "text": "a frog's house"
+      },
+      {
+        "key": "c",
+        "text": "going to the beach"
+      },
+      {
+        "key": "d",
+        "text": "a broken roof"
+      }
+    ],
+    "hint": "What happens in the poem?"
+  },
+  {
+    "id": "ENGFAL-G4-T3-02-04-Q1",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What colour is the cat?",
+    "options": [
+      {
+        "key": "a",
+        "text": "grey"
+      },
+      {
+        "key": "b",
+        "text": "black"
+      },
+      {
+        "key": "c",
+        "text": "white"
+      },
+      {
+        "key": "d",
+        "text": "orange"
+      }
+    ],
+    "hint": "Read the first line."
+  },
+  {
+    "id": "ENGFAL-G4-T2-02-01-Q4",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t2-limerick",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Lines 1, 2 and 5 rhyme. Which words end those lines?",
+    "options": [
+      {
+        "key": "a",
+        "text": "monkey, bananas, none"
+      },
+      {
+        "key": "b",
+        "text": "two, you, me"
+      },
+      {
+        "key": "c",
+        "text": "lived, liked, left"
+      },
+      {
+        "key": "d",
+        "text": "tree, tea, me"
+      }
+    ],
+    "hint": "Look at the last word of each of those lines. Say them aloud."
+  },
+  {
+    "id": "ENGFAL-G4-T3-02-04-Q4",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-market",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word in the poem rhymes with 'hat'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "flat"
+      },
+      {
+        "key": "b",
+        "text": "hot"
+      },
+      {
+        "key": "c",
+        "text": "home"
+      },
+      {
+        "key": "d",
+        "text": "laughs"
+      }
+    ],
+    "hint": "Rhyming words have the same end sound. Say each word aloud."
+  },
+  {
+    "id": "ENGFAL-G5-T2-02-01-Q1",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'The ball flies high, a little bird across the sky.' What is this?",
+    "options": [
+      {
+        "key": "a",
+        "text": "a metaphor"
+      },
+      {
+        "key": "b",
+        "text": "a question"
+      },
+      {
+        "key": "c",
+        "text": "a proverb"
+      },
+      {
+        "key": "d",
+        "text": "an instruction"
+      }
+    ],
+    "hint": "It says the ball IS a bird."
+  },
+  {
+    "id": "ENGFAL-G5-T3-02-05-Q1",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Its arms reach up to touch the blue.' What are the tree's 'arms'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "its branches"
+      },
+      {
+        "key": "b",
+        "text": "real arms"
+      },
+      {
+        "key": "c",
+        "text": "its roots"
+      },
+      {
+        "key": "d",
+        "text": "its fruit"
+      }
+    ],
+    "hint": "Trees do not have real arms."
+  },
+  {
+    "id": "ENGFAL-G5-T3-02-05-Q4",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-taxi",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "The poem has rhyme and a steady beat. How does this help the listener?",
+    "options": [
+      {
+        "key": "a",
+        "text": "It makes the poem much longer to read."
+      },
+      {
+        "key": "b",
+        "text": "It tells the listener the price of the oranges."
+      },
+      {
+        "key": "c",
+        "text": "It makes the poem fun to say and remember."
+      },
+      {
+        "key": "d",
+        "text": "It shows that the poem is really a play."
+      }
+    ],
+    "hint": "Think of a song you know well. Why is it easy to sing along?"
+  },
+  {
+    "id": "ENGFAL-G6-T2-02-03-Q1",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'Clickety-clack' and 'whoo' are examples of:",
+    "options": [
+      {
+        "key": "a",
+        "text": "onomatopoeia (words that sound like the noise)"
+      },
+      {
+        "key": "b",
+        "text": "similes"
+      },
+      {
+        "key": "c",
+        "text": "proverbs"
+      },
+      {
+        "key": "d",
+        "text": "questions"
+      }
+    ],
+    "hint": "Say the words aloud."
+  },
+  {
+    "id": "ENGFAL-G6-T4-02-03-Q1",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What does the hat help the speaker remember?",
+    "options": [
+      {
+        "key": "a",
+        "text": "the grandfather"
+      },
+      {
+        "key": "b",
+        "text": "the rain"
+      },
+      {
+        "key": "c",
+        "text": "a shop"
+      },
+      {
+        "key": "d",
+        "text": "a lane"
+      }
+    ],
+    "hint": "Whose hat is it?"
+  },
+  {
+    "id": "ENGFAL-G6-T2-02-03-Q4",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-poem-storm",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word in the poem rhymes with 'line'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "wind"
+      },
+      {
+        "key": "b",
+        "text": "rain"
+      },
+      {
+        "key": "c",
+        "text": "shakes"
+      },
+      {
+        "key": "d",
+        "text": "pine"
+      }
+    ],
+    "hint": "Say the words aloud. Which one ends with the same sound as 'line'?"
+  },
+  {
+    "id": "ENGFAL-G6-T4-02-03-Q4",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-poem-market",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line uses alliteration?",
+    "options": [
+      {
+        "key": "a",
+        "text": "the sun floats up like a gold balloon."
+      },
+      {
+        "key": "b",
+        "text": "and busy people come and go."
+      },
+      {
+        "key": "c",
+        "text": "At night the stalls are packed away;"
+      },
+      {
+        "key": "d",
+        "text": "with crates of carrots, corn and cakes."
+      }
+    ],
+    "hint": "Alliteration repeats the same first sound in words close together."
+  },
+  {
+    "id": "ENGFAL-G7-T1-02-02-Q1",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'The sun is a golden coin on the hill.' What figure of speech is this?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metaphor"
+      },
+      {
+        "key": "b",
+        "text": "simile"
+      },
+      {
+        "key": "c",
+        "text": "alliteration"
+      },
+      {
+        "key": "d",
+        "text": "onomatopoeia"
+      }
+    ],
+    "hint": "Does it use 'like' or 'as'?"
+  },
+  {
+    "id": "ENGFAL-G7-T1-02-02-Q4",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem-rain",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'The sky is a lid of burning tin.' What does this metaphor tell us about the weather?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The sky has turned into real metal"
+      },
+      {
+        "key": "b",
+        "text": "It is cold, and grey clouds cover the whole sky"
+      },
+      {
+        "key": "c",
+        "text": "Somebody is cooking food outside in a pot"
+      },
+      {
+        "key": "d",
+        "text": "It is very hot, and no rain can get through"
+      }
+    ],
+    "hint": "Think about how a tin lid feels in the sun, and what a lid does to a pot."
+  },
+  {
+    "id": "ENGFAL-G7-T2-02-02-Q7",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-poem-kettle",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the poem really describing?",
+    "options": [
+      {
+        "key": "a",
+        "text": "an old man who is angry with his neighbours"
+      },
+      {
+        "key": "b",
+        "text": "a kettle boiling and making steam"
+      },
+      {
+        "key": "c",
+        "text": "a train leaving the station"
+      },
+      {
+        "key": "d",
+        "text": "a cold storm on a winter's day"
+      }
+    ],
+    "hint": "The poet describes a thing as if it were a person. Which real thing hisses and puffs out steam?"
+  },
+  {
+    "id": "ENGFAL-G7-T3-02-01-Q7",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-poem-candle",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "'It paints our shadows on the night.' What does the candle really do?",
+    "options": [
+      {
+        "key": "a",
+        "text": "It colours the walls with real paint"
+      },
+      {
+        "key": "b",
+        "text": "It goes out because of the wind"
+      },
+      {
+        "key": "c",
+        "text": "It makes the room too bright for any shadows"
+      },
+      {
+        "key": "d",
+        "text": "Its light makes shadows appear in the dark"
+      }
+    ],
+    "hint": "Think about what happens when a small flame shines on people in a dark room."
+  },
+  {
+    "id": "ENGFAL-G7-T4-02-01-Q7",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-poem-sea",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line has personification?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The seagulls scream, the wind blows free"
+      },
+      {
+        "key": "b",
+        "text": "The waves rush in with foaming hands"
+      },
+      {
+        "key": "c",
+        "text": "We build a castle, wide and tall"
+      }
+    ],
+    "hint": "Think about which of these things could really do what the line says."
+  },
+  {
+    "id": "AFRHL-G2-T4-04-03-Q1",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlaggedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met my?",
+    "options": [
+      {
+        "key": "a",
+        "text": "vry"
+      },
+      {
+        "key": "b",
+        "text": "vlag"
+      },
+      {
+        "key": "c",
+        "text": "hoog"
+      }
+    ],
+    "hint": "Kyk na die einde van die eerste twee reëls."
+  },
+  {
+    "id": "AFRHL-G2-T4-04-09-Q1",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bang",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoe voel die kind eers?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Bang"
+      },
+      {
+        "key": "b",
+        "text": "Bly"
+      },
+      {
+        "key": "c",
+        "text": "Moeg"
+      }
+    ],
+    "hint": "Lees die titel."
+  },
+  {
+    "id": "AFRHL-G2-T4-04-03-Q4",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "landgedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met strand?",
+    "options": [
+      {
+        "key": "a",
+        "text": "hand"
+      },
+      {
+        "key": "b",
+        "text": "tale"
+      },
+      {
+        "key": "c",
+        "text": "see"
+      }
+    ],
+    "hint": "Kyk na die einde van die reëls."
+  },
+  {
+    "id": "AFRHL-G3-T1-03-05-Q1",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "reen",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoeveel strofes het die gedig?",
+    "options": [
+      {
+        "key": "a",
+        "text": "2"
+      },
+      {
+        "key": "b",
+        "text": "4"
+      },
+      {
+        "key": "c",
+        "text": "8"
+      }
+    ],
+    "hint": "'n Strofe is 'n groepie reëls. Daar is 'n oop reël tussen strofes."
+  },
+  {
+    "id": "AFRHL-G3-T3-03-02-Q1",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "wind",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met hoek?",
+    "options": [
+      {
+        "key": "a",
+        "text": "boek"
+      },
+      {
+        "key": "b",
+        "text": "hoed"
+      },
+      {
+        "key": "c",
+        "text": "wind"
+      }
+    ],
+    "hint": "Lees die eerste strofe."
+  },
+  {
+    "id": "AFRHL-G4-T3-02-04-Q1",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'brood'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "oggendrood"
+      },
+      {
+        "key": "b",
+        "text": "deeg"
+      },
+      {
+        "key": "c",
+        "text": "sag"
+      },
+      {
+        "key": "d",
+        "text": "hande"
+      }
+    ],
+    "hint": "Watter woord eindig met dieselfde klank?"
+  },
+  {
+    "id": "AFRHL-G4-T2-02-01-Q5",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t2-gedig2",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Die wind is 'n dartel perd vandag.' Watter soort beeldspraak is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "vergelyking"
+      },
+      {
+        "key": "b",
+        "text": "alliterasie"
+      },
+      {
+        "key": "c",
+        "text": "idioom"
+      },
+      {
+        "key": "d",
+        "text": "metafoor"
+      }
+    ],
+    "hint": "Kyk of die reël 'soos' gebruik, of sê dat die een ding die ander IS."
+  },
+  {
+    "id": "AFRHL-G4-T3-02-04-Q5",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-gedig2",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord in die gedig rym met 'kitaar'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "kind"
+      },
+      {
+        "key": "b",
+        "text": "daar"
+      },
+      {
+        "key": "c",
+        "text": "hand"
+      },
+      {
+        "key": "d",
+        "text": "sak"
+      }
+    ],
+    "hint": "Sê 'kitaar' hardop en luister na die laaste klank."
+  },
+  {
+    "id": "AFRHL-G5-T1-02-05-Q1",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'groen'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "doen"
+      },
+      {
+        "key": "b",
+        "text": "werf"
+      },
+      {
+        "key": "c",
+        "text": "voëls"
+      },
+      {
+        "key": "d",
+        "text": "krom"
+      }
+    ],
+    "hint": "Watter woord eindig met dieselfde klank?"
+  },
+  {
+    "id": "AFRHL-G5-T2-02-01-Q1",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Die see is 'n reus.' Watter soort beeldspraak is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metafoor"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "alliterasie"
+      },
+      {
+        "key": "d",
+        "text": "oksimoron"
+      }
+    ],
+    "hint": "Word die see met iets vergelyk, of word gesê die see IS iets?"
+  },
+  {
+    "id": "AFRHL-G5-T3-02-05-Q1",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'voet'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "groet"
+      },
+      {
+        "key": "b",
+        "text": "wolkie"
+      },
+      {
+        "key": "c",
+        "text": "veld"
+      },
+      {
+        "key": "d",
+        "text": "son"
+      }
+    ],
+    "hint": "Sê elke woord hardop saam met 'voet'."
+  },
+  {
+    "id": "AFRHL-G5-T1-02-05-Q4",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-reen",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'speel'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "spoel"
+      },
+      {
+        "key": "b",
+        "text": "wolke"
+      },
+      {
+        "key": "c",
+        "text": "sing"
+      },
+      {
+        "key": "d",
+        "text": "keel"
+      }
+    ],
+    "hint": "Sê die woorde hardop en luister na die einde van elke woord."
+  },
+  {
+    "id": "AFRHL-G5-T2-02-01-Q5",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-donkie",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Sy ore draai soos antennas rond.' Watter soort beeldspraak is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "vergelyking"
+      },
+      {
+        "key": "b",
+        "text": "metafoor"
+      },
+      {
+        "key": "c",
+        "text": "personifikasie"
+      },
+      {
+        "key": "d",
+        "text": "alliterasie"
+      }
+    ],
+    "hint": "Kyk na die woord tussen 'draai' en 'antennas'."
+  },
+  {
+    "id": "AFRHL-G5-T3-02-05-Q6",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-wind",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'blare'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "boere"
+      },
+      {
+        "key": "b",
+        "text": "blaas"
+      },
+      {
+        "key": "c",
+        "text": "wasgoed"
+      },
+      {
+        "key": "d",
+        "text": "hare"
+      }
+    ],
+    "hint": "Sê die woorde hardop en luister na die laaste klanke."
+  },
+  {
+    "id": "AFRHL-G6-T1-02-05-Q1",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Die wind is 'n dief in die nag.' Watter soort beeldspraak is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metafoor"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "alliterasie"
+      },
+      {
+        "key": "d",
+        "text": "onomatopee"
+      }
+    ],
+    "hint": "Hoe word die wind en die dief in die reël met mekaar verbind?"
+  },
+  {
+    "id": "AFRHL-G6-T2-02-03-Q1",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Ouma se kombuis is 'n warm drukkie.' Watter soort beeldspraak is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metafoor"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "onomatopee"
+      },
+      {
+        "key": "d",
+        "text": "personifikasie"
+      }
+    ],
+    "hint": "Hoe word die kombuis en die drukkie in die reël met mekaar verbind?"
+  },
+  {
+    "id": "AFRHL-G6-T4-02-03-Q2",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter poëtiese kenmerk is in 'die donderweer dreun en dreig'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "alliterasie"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "rym"
+      },
+      {
+        "key": "d",
+        "text": "metafoor"
+      }
+    ],
+    "hint": "Lees die reël hardop. Wat hoor jy telkens weer?"
+  },
+  {
+    "id": "AFRHL-G6-T1-02-05-Q8",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-bakkie",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat wil die digter in die laaste twee reëls oor die bakkie sê?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Die bakkie moet so gou as moontlik weggegooi word"
+      },
+      {
+        "key": "b",
+        "text": "Oom Kobus is bang vir uile en bere in die nag"
+      },
+      {
+        "key": "c",
+        "text": "Die bakkie ry baie vinnig op die grondpad"
+      },
+      {
+        "key": "d",
+        "text": "Al is hy oud en raserig, kan Oom Kobus op hom staatmaak"
+      }
+    ],
+    "hint": "Lees die woorde 'maar' en 'keer op keer' in die laaste twee reëls. Wat gebeur elke keer?"
+  },
+  {
+    "id": "AFRHL-G6-T2-02-03-Q6",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t2-vragmotor",
+    "language": "af",
+    "format": "best_explanation",
+    "prompt": "Hoekom noem die digter die vragmotor 'n olifant van staal?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Om te wys dat dit groot, swaar en sterk is"
+      },
+      {
+        "key": "b",
+        "text": "Om te wys dat dit 'n slurp en groot ore het"
+      },
+      {
+        "key": "c",
+        "text": "Om te wys dat dit deur 'n wildtuin ry"
+      }
+    ],
+    "hint": "Dink aan hoe 'n olifant lyk en beweeg, en waarvan staal gemaak is. Wat het die vragmotor met albei gemeen?"
+  },
+  {
+    "id": "AFRHL-G7-T1-02-02-Q3",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Ma se stem is 'n kombers.' Watter stylfiguur is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "metafoor"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "personifikasie"
+      },
+      {
+        "key": "d",
+        "text": "alliterasie"
+      }
+    ],
+    "hint": "Kyk hoe Ma se stem en die kombers in die reël aan mekaar gekoppel word."
+  },
+  {
+    "id": "AFRHL-G7-T2-02-02-Q4",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter reël word in elke strofe van die gedig 'Skooltoe' herhaal?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Skooltoe, skooltoe, elke dag,"
+      },
+      {
+        "key": "b",
+        "text": "die stof is rooi, die son is wyd."
+      },
+      {
+        "key": "c",
+        "text": "die taxi toet en stoot verby."
+      },
+      {
+        "key": "d",
+        "text": "Ek loop die pad, die pad loop my,"
+      }
+    ],
+    "hint": "Soek die reël wat drie keer voorkom."
+  },
+  {
+    "id": "AFRHL-G7-T3-02-01-Q7",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'hy speel met die meisie se hare' Watter stylfiguur is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "personifikasie"
+      },
+      {
+        "key": "b",
+        "text": "vergelyking"
+      },
+      {
+        "key": "c",
+        "text": "alliterasie"
+      },
+      {
+        "key": "d",
+        "text": "metafoor"
+      }
+    ],
+    "hint": "Wie is 'hy', en kan so iets regtig speel?"
+  },
+  {
+    "id": "AFRHL-G7-T4-02-01-Q8",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "'Toet! Toet!' Watter stylfiguur is dit?",
+    "options": [
+      {
+        "key": "a",
+        "text": "klanknabootsing (onomatopee)"
+      },
+      {
+        "key": "b",
+        "text": "alliterasie"
+      },
+      {
+        "key": "c",
+        "text": "personifikasie"
+      },
+      {
+        "key": "d",
+        "text": "vergelyking"
+      }
+    ],
+    "hint": "Sê die woorde hardop. Waaraan laat dit jou dink?"
+  },
+  {
+    "id": "AFRFAL-G4-T3-02-04-Q1",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'hand'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "sand"
+      },
+      {
+        "key": "b",
+        "text": "wit"
+      },
+      {
+        "key": "c",
+        "text": "koek"
+      },
+      {
+        "key": "d",
+        "text": "room"
+      }
+    ],
+    "hint": "Lees die eerste twee reëls."
+  },
+  {
+    "id": "AFRFAL-G4-T2-02-01-Q6",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t2-wind",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Waaroor gaan die gedig?",
+    "options": [
+      {
+        "key": "a",
+        "text": "'n hoed wat in die pad verlore raak"
+      },
+      {
+        "key": "b",
+        "text": "'n wind wat eers wild waai en dan gaan lê"
+      },
+      {
+        "key": "c",
+        "text": "'n seun wat elke middag by die see gaan swem"
+      },
+      {
+        "key": "d",
+        "text": "bome wat in die herfs hul blare verloor"
+      }
+    ],
+    "hint": "Lees die eerste reël van elke strofe. Oor wie gaan albei strofes?"
+  },
+  {
+    "id": "AFRFAL-G4-T3-02-04-Q6",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-mark",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoeveel lettergrepe het die woord 'waatlemoen'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "2"
+      },
+      {
+        "key": "b",
+        "text": "3"
+      },
+      {
+        "key": "c",
+        "text": "4"
+      },
+      {
+        "key": "d",
+        "text": "10"
+      }
+    ],
+    "hint": "Klap die woord stadig en tel die klappe."
+  },
+  {
+    "id": "AFRFAL-G5-T1-02-05-Q1",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'dag'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "lag"
+      },
+      {
+        "key": "b",
+        "text": "lui"
+      },
+      {
+        "key": "c",
+        "text": "draai"
+      },
+      {
+        "key": "d",
+        "text": "vinnig"
+      }
+    ],
+    "hint": "Lees die eerste strofe. Watter woord eindig met dieselfde klank?"
+  },
+  {
+    "id": "AFRFAL-G5-T2-02-01-Q1",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'hare'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "blare"
+      },
+      {
+        "key": "b",
+        "text": "deure"
+      },
+      {
+        "key": "c",
+        "text": "seun"
+      },
+      {
+        "key": "d",
+        "text": "wind"
+      }
+    ],
+    "hint": "Lees die eerste strofe."
+  },
+  {
+    "id": "AFRFAL-G5-T3-02-05-Q1",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'neus'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "keus"
+      },
+      {
+        "key": "b",
+        "text": "lag"
+      },
+      {
+        "key": "c",
+        "text": "bed"
+      },
+      {
+        "key": "d",
+        "text": "slaap"
+      }
+    ],
+    "hint": "Lees die tweede strofe."
+  },
+  {
+    "id": "AFRFAL-G6-T1-02-05-Q1",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'uit'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "fluit"
+      },
+      {
+        "key": "b",
+        "text": "oë"
+      },
+      {
+        "key": "c",
+        "text": "gou"
+      },
+      {
+        "key": "d",
+        "text": "hard"
+      }
+    ],
+    "hint": "Lees die eerste strofe."
+  },
+  {
+    "id": "AFRFAL-G6-T2-02-03-Q2",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat is die see se 'wit hare' wat hy teen die rotse gooi?",
+    "options": [
+      {
+        "key": "a",
+        "text": "die wit skuim van die golwe"
+      },
+      {
+        "key": "b",
+        "text": "'n ou man se hare"
+      },
+      {
+        "key": "c",
+        "text": "wolke"
+      },
+      {
+        "key": "d",
+        "text": "sand"
+      }
+    ],
+    "hint": "Wat is wit as die see teen die rotse slaan?"
+  },
+  {
+    "id": "AFRFAL-G6-T4-02-03-Q2",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'kraak'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "smaak"
+      },
+      {
+        "key": "b",
+        "text": "lug"
+      },
+      {
+        "key": "c",
+        "text": "kaggel"
+      },
+      {
+        "key": "d",
+        "text": "buig"
+      }
+    ],
+    "hint": "Lees die laaste strofe."
+  },
+  {
+    "id": "AFRFAL-G6-T1-02-05-Q6",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-markdag",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord in die eerste strofe rym met 'glas'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "reg"
+      },
+      {
+        "key": "b",
+        "text": "tas"
+      },
+      {
+        "key": "c",
+        "text": "weg"
+      },
+      {
+        "key": "d",
+        "text": "wind"
+      }
+    ],
+    "hint": "Sê die woorde aan die einde van die reëls hardop. Watter een klink aan die einde soos 'glas'?"
+  },
+  {
+    "id": "AFRFAL-G6-T2-02-03-Q7",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-wolke",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "In die eerste strofe is die wolke skape. Wie of wat is die herder?",
+    "options": [
+      {
+        "key": "a",
+        "text": "die lug"
+      },
+      {
+        "key": "b",
+        "text": "die reën"
+      },
+      {
+        "key": "c",
+        "text": "die wind"
+      },
+      {
+        "key": "d",
+        "text": "die son"
+      }
+    ],
+    "hint": "Soek die reël met die woord 'herder'."
+  },
+  {
+    "id": "AFRFAL-G6-T4-02-03-Q6",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-trein",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "In watter reël is daar 'n vergelyking?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Tjoeke-tjoeke-tjoek! Hier kom die trein"
+      },
+      {
+        "key": "b",
+        "text": "hy fluit vir die koeie: toe-toet!"
+      },
+      {
+        "key": "c",
+        "text": "die reis was lank, maar goed."
+      },
+      {
+        "key": "d",
+        "text": "hy blaas en hy blaas soos 'n os"
+      }
+    ],
+    "hint": "'n Vergelyking sê iets is soos iets anders."
+  },
+  {
+    "id": "AFRFAL-G7-T1-02-02-Q1",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter reël is 'n refrein (word herhaal)?",
+    "options": [
+      {
+        "key": "a",
+        "text": "In Ma se kombuis is dit altyd warm"
+      },
+      {
+        "key": "b",
+        "text": "die ketel sing, die potte sug"
+      },
+      {
+        "key": "c",
+        "text": "die deur staan oop"
+      },
+      {
+        "key": "d",
+        "text": "vir buurvrou, maat of vreemde gas"
+      }
+    ],
+    "hint": "Watter reël kom meer as een keer voor?"
+  },
+  {
+    "id": "AFRFAL-G7-T2-02-02-Q4",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter kenmerk van die gedig 'Die taxi' word in elke strofe herhaal?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Die taxi kom, die taxi gaan"
+      },
+      {
+        "key": "b",
+        "text": "die toeter blaas"
+      },
+      {
+        "key": "c",
+        "text": "elke gat, elke draai"
+      },
+      {
+        "key": "d",
+        "text": "wat drome dra"
+      }
+    ],
+    "hint": "Lees die eerste reël van elke strofe."
   }
 ]

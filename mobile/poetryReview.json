@@ -1,5 +1,395 @@
 [
   {
+    "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "rain-poem",
+    "language": "en",
+    "title": "Rain",
+    "text": "Pitter, patter, on the roof,\nRain is falling, here's the proof.\nPuddles here and puddles there,\nSplashing, splashing everywhere!",
+    "subtype": null,
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with roof?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "Is Rain a poem or story?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What is falling on the roof?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-03-Q8",
+        "format": "true_false",
+        "prompt": "The poem is about sunshine."
+      },
+      {
+        "id": "ENGHL-G2-T2-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with there?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q2",
+        "format": "choose_one",
+        "prompt": "What makes the puddles?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "Which words copy the rain's sound?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "my-cat",
+    "language": "en",
+    "title": "My cat",
+    "text": "My cat is soft, my cat is grey,\nShe sleeps in the sun for most of the day.\nAt night she creeps without a sound,\nAnd chases moths around and around.",
+    "subtype": null,
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G2-T4-03-04-Q1",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with grey?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "Where does the cat sleep?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q3",
+        "format": "choose_one",
+        "prompt": "What kind of text is it?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q4",
+        "format": "choose_one",
+        "prompt": "Which words show she is quiet?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q5",
+        "format": "choose_one",
+        "prompt": "What colour is the cat?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Which word tells how she moves?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with sound?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "What does the cat chase?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "dish-song",
+    "language": "en",
+    "title": "The dish song",
+    "text": "Wash, wash, wash the plate,\nSplash, splash, don't be late.\nDry, dry, dry the cup,\nNow we put the dishes up!",
+    "subtype": "song",
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-03-03-Q6",
+        "format": "choose_one",
+        "prompt": "Which line rhymes with plate?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-03-Q7",
+        "format": "choose_one",
+        "prompt": "Poems and songs often have what?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-06-Q4",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with cup?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-06-Q7",
+        "format": "order",
+        "prompt": "Put the song lines in order."
+      },
+      {
+        "id": "ENGHL-G2-T2-03-06-Q8",
+        "format": "true_false",
+        "prompt": "The song is about washing dishes."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "wind-poem",
+    "language": "en",
+    "title": "The wind",
+    "text": "The wind is a giant who sings in the trees,\nHe tugs at the washing and tickles our knees.\nHe chases the leaves in a swirl and a spin,\nThen tiptoes away when the night settles in.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G2-T4-03-04-Q6",
+        "format": "choose_one",
+        "prompt": "What is the wind like?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q7",
+        "format": "choose_all",
+        "prompt": "Which pairs of words rhyme?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-04-Q8",
+        "format": "true_false",
+        "prompt": "Tiptoes means walks very quietly."
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q4",
+        "format": "choose_one",
+        "prompt": "What does the wind tug at?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "How does the wind leave?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q7",
+        "format": "choose_one",
+        "prompt": "How is a poem set out?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-06-Q8",
+        "format": "true_false",
+        "prompt": "The wind tickles our knees."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-WIND-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "wind",
+    "language": "en",
+    "title": "The wind",
+    "text": "The wind is loud,\nThe wind is strong,\nIt pulls my kite\nAll day long.\n\nIt shakes the trees\nAnd bends the grass,\nThen whispers softly\nAs I pass.",
+    "subtype": null,
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-05-Q1",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with strong?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-05-Q2",
+        "format": "choose_one",
+        "prompt": "What does the wind pull?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-05-Q3",
+        "format": "choose_one",
+        "prompt": "Why is this a poem?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q3",
+        "format": "choose_one",
+        "prompt": "Which words start two lines?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q4",
+        "format": "choose_one",
+        "prompt": "Why does the poet say whispers?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-SEA-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "sea",
+    "language": "en",
+    "title": "At the sea",
+    "text": "Waves come in,\nWaves go out,\nSeagulls call\nAnd fly about.\n\nI dig in sand,\nI build a wall,\nThe sea comes in\nAnd takes it all.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-11-Q4",
+        "format": "true_false",
+        "prompt": "Two lines start with Waves."
+      },
+      {
+        "id": "ENGHL-G3-T3-03-04-Q1",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with out?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "What happens to the wall?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-04-Q3",
+        "format": "choose_one",
+        "prompt": "How many verses does it have?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-04-Q4",
+        "format": "true_false",
+        "prompt": "Each verse has four lines."
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Who is speaking in the poem?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "Which word tells what gulls do?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with wall?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-RAIN-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "rain",
+    "language": "en",
+    "title": "Rain",
+    "text": "Pitter, patter, on the roof,\nPitter, patter, on the street,\nLittle puddles everywhere,\nSplashing round my feet.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-05-Q4",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with street?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-05-Q5",
+        "format": "best_explanation",
+        "prompt": "Why say pitter, patter?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-05-Q8",
+        "format": "true_false",
+        "prompt": "This poem is about sunshine."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q5",
+        "format": "choose_all",
+        "prompt": "Tap the sound words."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q6",
+        "format": "true_false",
+        "prompt": "The last line starts with Pitter."
+      },
+      {
+        "id": "ENGHL-G3-T3-03-04-Q8",
+        "format": "choose_one",
+        "prompt": "Which word means small rain pools?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-YELLOW-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "yellow",
+    "language": "en",
+    "title": "Yellow",
+    "text": "Yellow is the sun at noon,\nYellow is a lemon, sour and bright,\nYellow is a mealie in the pot,\nYellow is a chick, small and light.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G3-T3-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "Which words start every line?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q7",
+        "format": "best_explanation",
+        "prompt": "Why do lines start the same?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-06-Q8",
+        "format": "true_false",
+        "prompt": "The poem says lemons are sour."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-RIDDLE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "riddle",
+    "language": "en",
+    "title": "What am I?",
+    "text": "I have a trunk,\nBut I am not a tree.\nI am big and grey,\nCome and look at me!\nWhat am I?",
+    "subtype": "verse_riddle",
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G3-T3-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "What is the riddle's answer?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t2-limerick",
+    "language": "en",
+    "title": "A Limerick",
+    "text": "There once was a goat, very small,\nWho loved to eat bags from the mall.\nHe chewed up a hat,\nAnd a big yellow mat,\nThen said, \"I'm not hungry at all!\"",
+    "subtype": "limerick",
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G4-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with 'hat' in the limerick?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "How many syllables does 'yellow' have?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why is the last line funny?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q7",
+        "format": "true_false",
+        "prompt": "True or false: In the limerick, lines 3 and 4 are shorter than the other lines."
+      }
+    ]
+  },
+  {
     "passageId": "ENGHL-G4-CORE-T3-POEM-EN",
     "source": "data/questions/enghl/grade4.json",
     "key": "t3-poem",
@@ -27,34 +417,398 @@
     ]
   },
   {
-    "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
-    "source": "data/questions/afrhl/grade4.json",
-    "key": "t2-gedig",
-    "language": "af",
-    "title": "Reën op die sinkdak",
-    "text": "Tik-tik-tik op die sinkdak,\ndie reën het vannag gekom.\nDie kat kruip agter die stoof weg,\ndie hond lê stil en stom.\n\nTik-tik-tik op die sinkdak,\ndie damme loop weer vol.\nDie mielies drink en lag en groei,\ndie paddas spring en rol.\n\nTik-tik-tik op die sinkdak,\nek lê lekker warm en stil.\nDie reën sing sag 'n slaapliedjie\nso lank as wat hy wil.",
+    "passageId": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t2-rainsong",
+    "language": "en",
+    "title": "Rain on the Roof (a song)",
+    "text": "Pitter, patter, on the roof,\nThe rain comes down, and here's the proof:\nThe tank is full, the dam is high,\nThe thirsty mealies say goodbye\nTo dusty days and cracking ground.\nOpen the umbrella! Hear that sound!",
+    "subtype": "song",
+    "neutralHeader": true,
+    "questions": [
+      {
+        "id": "ENGHL-G4-T2-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Which two words from the song rhyme?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "What is the song mostly about?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'Dusty days and cracking ground.' What picture does this line make in your mind?"
+      },
+      {
+        "id": "ENGHL-G4-T2-02-01-Q8",
+        "format": "match",
+        "prompt": "Match each word from the song to its number of syllables."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-taxirank",
+    "language": "en",
+    "title": "Morning at the Taxi Rank",
+    "text": "Hooters hoot and engines hum,\n\"Town! Town!\" the drivers drum.\nMamas carry loaves of bread,\nBabies sleeping, nodding head.\n\nVendors sell bananas sweet,\nHot vetkoek, mealies, things to eat.\nThen whoosh! The taxis start to go,\nAnd the empty rank is calm and slow.",
     "subtype": null,
     "neutralHeader": false,
     "questions": [
       {
-        "id": "AFRHL-G4-T2-02-01-Q1",
+        "id": "ENGHL-G4-T3-02-04-Q5",
         "format": "choose_one",
-        "prompt": "Watter woord rym met 'vol'?"
+        "prompt": "Which word from the poem has three syllables?"
       },
       {
-        "id": "AFRHL-G4-T2-02-01-Q2",
+        "id": "ENGHL-G4-T3-02-04-Q6",
         "format": "choose_one",
-        "prompt": "'Die reën sing sag 'n slaapliedjie.' Watter soort beeldspraak is dit?"
+        "prompt": "'Hooters hoot and engines hum.' What does this line help you hear?"
       },
       {
-        "id": "AFRHL-G4-T2-02-01-Q3",
-        "format": "choose_one",
-        "prompt": "Hoe voel die spreker aan die einde van die gedig?"
+        "id": "ENGHL-G4-T3-02-04-Q7",
+        "format": "true_false",
+        "prompt": "True or false: At the end of the poem, the rank is still busy and noisy."
       },
       {
-        "id": "AFRHL-G4-T2-02-01-Q4",
+        "id": "ENGHL-G4-T3-02-04-Q8",
         "format": "choose_one",
-        "prompt": "Hoeveel lettergrepe het die woord 'slaapliedjie'?"
+        "prompt": "How does the first stanza make the taxi rank feel?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T2-POEM-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "The Taxi Rank",
+    "text": "Hooters honking, engines humming,\nHawkers shouting, \"Fruit! Fresh fruit!\"\nFeet are hurrying, people coming,\nSomeone's whistling a cheerful toot.\n\nThe taxi fills, the door slides shut,\nWe squeeze in close, all side by side,\nThen off we bounce through bump and rut -\nThe city sways along our ride.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Which pair of words rhyme in the poem?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "'Hooters honking, engines humming' - what effect do these words have?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "How does the speaker probably feel about the taxi ride?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-POEM-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-poem",
+    "language": "en",
+    "title": "Night in the Bushveld",
+    "text": "The moon climbs up the thorn tree,\nThe jackal sings his song,\nThe crickets click their castanets\nThe whole night long.\n\nThe fire crackles softly,\nThe stars begin to peep,\nAnd wrapped up in my blanket\nI drift away to sleep.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Which line has alliteration?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "'The stars begin to peep.' What does this mean?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Which word rhymes with 'song'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-tin-roof",
+    "language": "en",
+    "title": "Rain on a Tin Roof",
+    "text": "Tap and rattle, tap and rattle,\nRaindrops dancing on the tin,\nEvery drop a tiny drummer\nBeating out a cheerful din.\n\nGogo's tomatoes lift their heads,\nThe dusty yard turns green again,\nThe frogs wake up inside their beds\nAnd sing a thank-you to the rain.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Which word in the poem rhymes with 'tin'?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "'Every drop a tiny drummer.' What does this line help you imagine?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Why do Gogo's tomatoes 'lift their heads'?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The mood of this poem is gloomy and sad."
+      },
+      {
+        "id": "ENGHL-G5-T2-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "The poem has a steady beat: 'TAP and RAT-tle, TAP and RAT-tle'. What effect does this rhythm have on the listener?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-hadeda",
+    "language": "en",
+    "title": "The Hadeda",
+    "text": "Before the sun has fully woken,\nThe hadeda begins to cry:\n\"HA-HA-HADEDA!\" The silence broken,\nHe flaps across the pale grey sky.\n\nHe lands upon the dewy lawn\nAnd pokes the soil with curving beak.\nThe neighbours groan, \"It's only dawn!\"\nHe answers with another shriek.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "Which lines rhyme in the first verse of 'The Hadeda'?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "'HA-HA-HADEDA!' is in capital letters. What effect does this have on the listener?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q6",
+        "format": "true_false",
+        "prompt": "True or false: The neighbours are happy to hear the hadeda at dawn."
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q7",
+        "format": "choose_one",
+        "prompt": "'He answers with another shriek.' What is a 'shriek'?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-05-Q8",
+        "format": "choose_one",
+        "prompt": "If the poem had one more verse, which ending would fit best?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "Highveld Storm",
+    "text": "The sky grumbles low like a hungry lion,\nClouds crowd close in a crackling crowd.\nThe wind whips washing off the line,\nAnd thunder drums its war song loud.\n\nThen - silence. One fat drop falls.\nThe dusty yard drinks deep and slow.\nThe red earth sighs, the cricket calls,\nAnd frogs begin their evening show.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G6-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Which line contains a simile?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "'The red earth sighs.' Which figure of speech is this?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q3",
+        "format": "match",
+        "prompt": "Match each pair of words to how they sound in the poem."
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "How does the mood change at the end of 'Highveld Storm'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-poem",
+    "language": "en",
+    "title": "Grandfather's Hands",
+    "text": "Grandfather's hands are maps of old roads,\nEach line a journey, each scar a story.\nThey have carried water, lifted heavy loads,\nAnd planted maize in the morning glory.\n\nNow they shake a little when he pours the tea,\nBut still they are steady when they hold me.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G6-T4-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "'Grandfather's hands are maps of old roads.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q2",
+        "format": "best_explanation",
+        "prompt": "What does the poet mean by 'each scar a story'?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "How does the speaker feel about Grandfather?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T2-POEM2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-poem2",
+    "language": "en",
+    "title": "Taxi Rank at Dawn",
+    "text": "The taxis yawn and stretch awake,\nTheir engines cough, their windows shake.\nThe rank is a beehive, buzzing loud,\nWith hooters calling to the crowd.\n\nA vendor sings of mielies, hot,\nHer voice a kettle on the pot.\nAnd all the city, grey and wide,\nRubs sleepy eyes and steps outside.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G6-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "In the first stanza, which lines rhyme?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'The rank is a beehive, buzzing loud.' What does this metaphor tell you about the taxi rank?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q6",
+        "format": "match",
+        "prompt": "Match each line from the poem to its figure of speech."
+      },
+      {
+        "id": "ENGHL-G6-T2-02-03-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The poem describes the taxi rank late at night."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-harbour",
+    "language": "en",
+    "title": "Harbour Morning",
+    "text": "Before the sun, before the gulls,\nThe boats slip out across the bay.\nSlap, slap, the water hits the hulls,\nAnd night is folding into day.\n\nThe nets come up like silver rain,\nWith snoek all slippery and strong.\nThe fishermen sing out again\nTheir salty, sea-blown morning song.\n\nBefore the shops, before the crowd,\nThe harbour hums and laughs out loud.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G6-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Which words does the poet repeat at the start of lines to build a pattern?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'The nets come up like silver rain.' What picture does this simile create?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q6",
+        "format": "match",
+        "prompt": "Match each part of the poem to the device it uses."
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "How is the poem organised?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-03-Q8",
+        "format": "true_false",
+        "prompt": "True or false: The poem shows the harbour as a lively, happy place in the early morning."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "title": "Highveld Storm",
+    "text": "The sky is a bruise of purple and grey,\nthe wind whips the washing away, away.\nThunder grumbles like an old man's chest,\nthe birds fly home to find their nest.\n\nThen down it comes, a silver sheet,\nit drums on roofs and floods the street.\nAnd when it's gone, the earth breathes deep,\nand every puddle holds the sky to keep.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "'Thunder grumbles like an old man's chest.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "'The sky is a bruise of purple and grey.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "How many stanzas does the poem have?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-02-Q4",
+        "format": "best_explanation",
+        "prompt": "What is the mood at the end of the poem?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "Grandmother's Hands",
+    "text": "Her hands are maps of all her years,\nwith rivers of veins and valleys of tears.\nThey kneaded bread, they planted maize,\nthey held me close on winter days.\n\nNow slow and soft, they rest a while,\nbut still they wave, and still they smile.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G7-T2-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "'Her hands are maps of all her years.' What does this metaphor suggest?"
+      },
+      {
+        "id": "ENGHL-G7-T2-02-02-Q5",
+        "format": "choose_all",
+        "prompt": "Choose ALL the pairs of words that rhyme in the poem."
+      },
+      {
+        "id": "ENGHL-G7-T2-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What is the main message of the poem 'Grandmother's Hands'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-POEM-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-poem",
+    "language": "en",
+    "title": "City Night",
+    "text": "Taxis hoot their hurried song,\nthe city hums the whole night long.\nNeon lights blink red and blue,\na siren wails, then fades from view.\n\nHigh above, a lonely moon\nwatches, hums a silent tune.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "'Taxis hoot their hurried song.' Which figure of speech gives the taxis a human action?"
       }
     ]
   },
@@ -81,19 +835,206 @@
     ]
   },
   {
-    "passageId": "ENGHL-G3-CORE-RIDDLE-EN",
-    "source": "data/questions/enghl/grade3.json",
-    "key": "riddle",
+    "passageId": "ENGHL-G7-CORE-T4-MARKET-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-market",
     "language": "en",
-    "title": "What am I?",
-    "text": "I have a trunk,\nBut I am not a tree.\nI am big and grey,\nCome and look at me!\nWhat am I?",
-    "subtype": "verse_riddle",
-    "neutralHeader": true,
+    "title": "Poem: Morning Market",
+    "text": "Crates of tomatoes, as red as a fire,\nonions in nets piled higher and higher;\na vendor sings out, \"Two bunches, ten rand!\"\nwith coins in a tin and dust on her hand.\n\nTaxis arrive and the pavement wakes,\nbargains are struck and the whole street shakes.\nBy noon the crates are empty and bare,\nbut the song of the morning still hangs in the air.",
+    "subtype": null,
+    "neutralHeader": false,
     "questions": [
       {
-        "id": "ENGHL-G3-T3-03-06-Q5",
+        "id": "ENGHL-G7-T4-02-01-Q8",
         "format": "choose_one",
-        "prompt": "What is the riddle's answer?"
+        "prompt": "'Bargains are struck and the whole street shakes.' Which figure of speech is 'the whole street shakes'?"
+      },
+      {
+        "id": "ENGHL-G7-T4-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "What is the mood of the poem 'Morning Market'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "The Rain",
+    "text": "Pitter, patter, on the roof,\nthe rain comes down, here is the proof.\nPuddles grow upon the ground,\nfrogs are jumping all around.\n\nThe sun comes out, the rain is done,\nnow let's go out and have some fun!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q1",
+        "format": "choose_all",
+        "prompt": "Choose ALL the pairs of words that rhyme."
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What is the poem about?"
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "How many syllables are in 'puddles'?"
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "In 'The Rain', what makes the sound 'pitter, patter'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-POEM-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-poem",
+    "language": "en",
+    "title": "My Cat",
+    "text": "My cat is soft, my cat is grey,\nshe sleeps in the sun for most of the day.\nAt night she wakes and starts to play,\nthen in the morning she runs away!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "What colour is the cat?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q2",
+        "format": "choose_all",
+        "prompt": "Choose ALL the words that rhyme with 'grey'."
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "When does the cat play?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t2-limerick",
+    "language": "en",
+    "title": "The Monkey (a limerick)",
+    "text": "A monkey who lived in a tree\nliked bananas for breakfast and tea.\nHe ate twenty-two,\nthen a few more for you,\nand then there were none left for me!",
+    "subtype": "limerick",
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Lines 1, 2 and 5 rhyme. Which words end those lines?"
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "How many syllables are in the word 'bananas'?"
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "What kind of feeling does this limerick give most readers?"
+      },
+      {
+        "id": "ENGFAL-G4-T2-02-01-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The monkey kept some bananas for the speaker."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-market",
+    "language": "en",
+    "title": "Market Day",
+    "text": "On Saturday we go to town,\nthe sun is hot, the road is brown.\nTomatoes red and mealies sweet,\nand spinach green and fresh to eat.\n\nGogo laughs and buys a hat,\na big one, yellow, round and flat.\nWe walk back home along the way\nand sing about our market day.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Which word in the poem rhymes with 'hat'?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "How many syllables are in the word 'tomatoes'?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "How do the speaker and Gogo feel about market day?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q7",
+        "format": "choose_all",
+        "prompt": "Choose ALL the foods that the poem says are at the market."
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-04-Q8",
+        "format": "best_explanation",
+        "prompt": "Why does this poem have rhyming words and a strong beat?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T2-POEM-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "Soccer Saturday",
+    "text": "Kick, kick, the ball flies high,\na little bird across the sky.\nWe run, we shout, we jump, we play,\nwe love our soccer Saturday!\n\nThe goalie dives, the ball goes in,\nour whole team cheers, we win, we win!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "'The ball flies high, a little bird across the sky.' What is this?"
+      },
+      {
+        "id": "ENGFAL-G5-T2-02-01-Q2",
+        "format": "choose_all",
+        "prompt": "Choose ALL the pairs that rhyme in the poem."
+      },
+      {
+        "id": "ENGFAL-G5-T2-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "How does the team feel at the end?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T3-POEM-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-poem",
+    "language": "en",
+    "title": "The Baobab",
+    "text": "The baobab stands old and wide,\nwith a hundred stories locked inside.\nIts arms reach up to touch the blue,\nit gives us shade and fruit to chew.\n\nThe children sit beneath its crown,\nand wait for the sun to settle down.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T3-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "'Its arms reach up to touch the blue.' What are the tree's 'arms'?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "What does 'the blue' mean in the poem?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-05-Q3",
+        "format": "choose_all",
+        "prompt": "Choose ALL the things the tree gives the children."
       }
     ]
   },
@@ -135,34 +1076,1065 @@
     ]
   },
   {
-    "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
-    "source": "data/questions/enghl/grade4.json",
-    "key": "t2-limerick",
+    "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-taxi",
     "language": "en",
-    "title": "A Limerick",
-    "text": "There once was a goat, very small,\nWho loved to eat bags from the mall.\nHe chewed up a hat,\nAnd a big yellow mat,\nThen said, \"I'm not hungry at all!\"",
-    "subtype": "limerick",
+    "title": "The Taxi Rank",
+    "text": "Hoot, hoot! The taxis call,\nthe rank is busy, big and small.\nA man sells oranges, round and bright,\nas golden as the morning light.\n\nThe drivers shout, \"Two more! Two more!\"\nand people squeeze in through the door.\nThen off they rumble down the road,\neach taxi with its happy load.",
+    "subtype": null,
     "neutralHeader": false,
     "questions": [
       {
-        "id": "ENGHL-G4-T2-02-01-Q1",
+        "id": "ENGFAL-G5-T3-02-05-Q4",
         "format": "choose_one",
-        "prompt": "Which word rhymes with 'hat' in the limerick?"
+        "prompt": "The poem has rhyme and a steady beat. How does this help the listener?"
       },
       {
-        "id": "ENGHL-G4-T2-02-01-Q2",
+        "id": "ENGFAL-G5-T3-02-05-Q5",
+        "format": "choose_all",
+        "prompt": "Choose ALL the pairs of words that rhyme in the second stanza."
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-05-Q6",
         "format": "choose_one",
-        "prompt": "How many syllables does 'yellow' have?"
+        "prompt": "'As golden as the morning light.' What does this line describe?"
       },
       {
-        "id": "ENGHL-G4-T2-02-01-Q3",
-        "format": "best_explanation",
-        "prompt": "Why is the last line funny?"
+        "id": "ENGFAL-G5-T3-02-05-Q7",
+        "format": "choose_one",
+        "prompt": "'People squeeze in through the door.' What does this tell you about the taxi?"
       },
       {
-        "id": "ENGHL-G4-T2-02-01-Q7",
+        "id": "ENGFAL-G5-T3-02-05-Q8",
         "format": "true_false",
-        "prompt": "True or false: In the limerick, lines 3 and 4 are shorter than the other lines."
+        "prompt": "True or false: The man at the rank sells apples."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-poem",
+    "language": "en",
+    "title": "The Train",
+    "text": "Clickety-clack, clickety-clack,\nthe train runs fast along the track.\nA silver snake through fields of gold,\npast sleeping towns and mountains old.\n\nIt whistles - whoo! - across the plain,\nthen disappears into the rain.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "'Clickety-clack' and 'whoo' are examples of:"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "'A silver snake through fields of gold.' What is the silver snake?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "What does 'fields of gold' probably describe?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-poem",
+    "language": "en",
+    "title": "My Grandfather's Hat",
+    "text": "My grandfather's hat hangs on the door,\nhe gave it to me when I turned four.\nIt smells of wood smoke, dust and rain,\nof walking home down the old lane.\n\nI put it on, it's far too wide,\nbut I feel him standing at my side.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What does the hat help the speaker remember?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "'I put it on, it's far too wide.' What can you infer?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "In this poem, the hat is a symbol of:"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-poem-storm",
+    "language": "en",
+    "title": "Summer Storm",
+    "text": "The thunder grumbles like a bear,\nthe wind goes racing here and there.\nIt grabs the washing off the line\nand shakes the branches of the pine.\n\nThe rain comes tapping, tap, tap, tap,\nthen thunder gives a final clap.\nThe sun peeps out, the storm is done,\nand puddles sparkle in the sun.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Which word in the poem rhymes with 'line'?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'The thunder grumbles like a bear.' Which figure of speech is this?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "'It grabs the washing off the line.' What does this line mean?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q7",
+        "format": "true_false",
+        "prompt": "True or false: When the poem ends, the storm is still going."
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-03-Q8",
+        "format": "choose_all",
+        "prompt": "Choose ALL the lines that use onomatopoeia (words that sound like the noise)."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-poem-market",
+    "language": "en",
+    "title": "Market Morning",
+    "text": "Early, early, the market wakes,\nwith crates of carrots, corn and cakes.\nThe traders hum a happy tune,\nthe sun floats up like a gold balloon.\n\nBeep-beep! A taxi hoots hello,\nand busy people come and go.\nAt night the stalls are packed away;\nthe market sleeps till the next day.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Which line uses alliteration?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'the sun floats up like a gold balloon' - what picture does this give?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "How is this poem built?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q7",
+        "format": "true_false",
+        "prompt": "True or false: 'the market wakes' and 'the market sleeps' make the market sound like a person."
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-03-Q8",
+        "format": "choose_all",
+        "prompt": "Choose ALL the poetic devices in the line 'Early, early, the market wakes'."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem",
+    "language": "en",
+    "title": "Morning in the Township",
+    "text": "The rooster shouts to wake the day,\nthe taxis start to hoot and play.\nThe sun is a golden coin on the hill,\nthe air is fresh, the street is still.\n\nThen doors swing open, children run,\nwith school bags bouncing in the sun.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "'The sun is a golden coin on the hill.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "'The rooster shouts to wake the day.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What is the mood of the poem?"
+      },
+      {
+        "id": "ENGFAL-G7-T4-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Which pair of words rhymes in 'Morning in the Township'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-POEM-RAIN-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-poem-rain",
+    "language": "en",
+    "title": "Waiting for Rain",
+    "text": "The fields are brown, the dam is low,\nthe cattle stand, too tired to go.\nThe sky is a lid of burning tin,\nit will not let the rain come in.\n\nThen thunder rumbles, deep and slow,\nlike a drum the mountains know.\nThe first drops dance on dusty ground,\nand children laugh at every sound.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "'The sky is a lid of burning tin.' What does this metaphor tell us about the weather?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q5",
+        "format": "match",
+        "prompt": "Match each part of the poem to the feature it shows."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "How does the mood change from the first stanza to the second?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T2-POEM-KETTLE-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-poem-kettle",
+    "language": "en",
+    "title": "The Kettle",
+    "text": "The kettle is a grumpy man,\nhe mutters as loud as he can.\nHe hisses, huffs and starts to shout,\nthen steam comes puffing from his spout.\n\nBut pour his tea on a winter's day,\nand all the cold just melts away.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T2-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "What is the poem really describing?"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "How many stanzas does the poem have?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-POEM-CANDLE-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-poem-candle",
+    "language": "en",
+    "title": "Load-shedding Night",
+    "text": "The lights go out at half past eight,\nthe fridge goes still, the TV must wait.\nWe light a candle, small and bright;\nit paints our shadows on the night.\n\nGogo tells stories, slow and deep,\nof rivers, stars and hills that sleep.\nNobody misses the TV screen:\nthe best of nights there's ever been.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "'It paints our shadows on the night.' What does the candle really do?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Why does the speaker call it 'the best of nights there's ever been'?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T4-POEM-SEA-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-poem-sea",
+    "language": "en",
+    "title": "At the Sea",
+    "text": "The waves rush in with foaming hands\nand pull the shells across the sands.\nThe seagulls scream, the wind blows free,\nthe sun spills gold across the sea.\n\nWe build a castle, wide and tall;\nthe tide comes in and takes it all.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T4-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Which line has personification?"
+      },
+      {
+        "id": "ENGFAL-G7-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Which words describe the rhyme in this poem?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VLAGGEDIG-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlaggedig",
+    "language": "af",
+    "title": "My vlag",
+    "text": "My vlag waai hoog en vry,\nhy hoort aan jou en my.\nSes kleure, helder en mooi,\ndie wind laat hom swaai en gooi.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met my?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "Wat laat die vlag swaai?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-03-Q3",
+        "format": "choose_one",
+        "prompt": "Hoeveel reëls het die gedig?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-BANG-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bang",
+    "language": "af",
+    "title": "Bang",
+    "text": "Die nag is donker,\ndie wind waai hard.\nEk kruip onder my kombers,\nmy hart klop vinnig.\nMa kom sit by my,\nnou is ek nie meer bang nie.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-09-Q1",
+        "format": "choose_one",
+        "prompt": "Hoe voel die kind eers?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q2",
+        "format": "choose_one",
+        "prompt": "Wie help die kind?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q3",
+        "format": "choose_one",
+        "prompt": "Wat klop vinnig?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-LANDGEDIG-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "landgedig",
+    "language": "af",
+    "title": "My land",
+    "text": "My land is groot en wyd,\nmet berge, see en strand.\nOns praat baie tale,\nmaar ons hou mekaar se hand.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met strand?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "Wat beteken wyd?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G3-CORE-REEN-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "reen",
+    "language": "af",
+    "title": "Reën",
+    "text": "Drup-drup op die dak,\ndie reën val op die tak.\nDie padda in die vlei\nkwaak: \"Lekker reën vir my!\"\n\nDie blomme drink en drink,\nhul blare blink en blink.\nDan kom die son weer deur,\ndie reënboog het elke kleur.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G3-T1-03-05-Q1",
+        "format": "choose_one",
+        "prompt": "Hoeveel strofes het die gedig?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met dak?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q3",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met deur?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q4",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die gedig?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q5",
+        "format": "choose_one",
+        "prompt": "Wie kwaak in die gedig?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q6",
+        "format": "true_false",
+        "prompt": "Die padda hou van die reën."
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel reëls het elke strofe?"
+      },
+      {
+        "id": "AFRHL-G3-T1-03-05-Q8",
+        "format": "choose_one",
+        "prompt": "Wat kom ná die reën?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G3-CORE-WIND-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "wind",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n stout kind,\nhy fluit om die hoek.\nHy ruk aan my hoed\nen blaai deur my boek.\n\nHy jaag die blare\noor die stoep en die grond,\nen waai die wasgoed\nop die draad in die rond.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G3-T3-03-02-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met hoek?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q2",
+        "format": "choose_one",
+        "prompt": "Waarmee vergelyk die digter die wind?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat beteken: die wind fluit?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel reëls het die gedig?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q5",
+        "format": "true_false",
+        "prompt": "Die gedig beskryf 'n stil dag."
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys die wind is ondeund?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q7",
+        "format": "choose_one",
+        "prompt": "Waaraan ruk die wind?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-02-Q8",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met grond?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Reën op die sinkdak",
+    "text": "Tik-tik-tik op die sinkdak,\ndie reën het vannag gekom.\nDie kat kruip agter die stoof weg,\ndie hond lê stil en stom.\n\nTik-tik-tik op die sinkdak,\ndie damme loop weer vol.\nDie mielies drink en lag en groei,\ndie paddas spring en rol.\n\nTik-tik-tik op die sinkdak,\nek lê lekker warm en stil.\nDie reën sing sag 'n slaapliedjie\nso lank as wat hy wil.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G4-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'vol'?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "'Die reën sing sag 'n slaapliedjie.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel die spreker aan die einde van die gedig?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel lettergrepe het die woord 'slaapliedjie'?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "My ouma se hande",
+    "text": "My ouma se hande is sag soos brood,\nhulle knie die deeg in die oggendrood.\nMy ouma se hande is bruin soos die grond,\nhulle plant die mielies die hele jaar rond.\n\nMy ouma se hande is oud en vol plooi,\nmaar hulle vleg nog my hare so mooi.\nEn as ek seerkry, of as ek huil,\nis ouma se hande die plek waar ek skuil.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G4-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'brood'?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "'My ouma se hande is sag soos brood.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel die spreker oor ouma?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel lettergrepe het die woord 'oggendrood'?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t2-gedig2",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n dartel perd vandag,\nhy galop oor die vlakte en lag.\nHy ruk aan die wasgoed, hy gryp na my hoed,\nhy fluit deur die heining met wilde moed.\n\nHy jaag die blare in kringe rond,\nhy blaas die stof van die droë grond.\nMaar teen die aand, as die son gaan sak,\nrus hy moeg in die ou boom se tak.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G4-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "'Die wind is 'n dartel perd vandag.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord in die gedig rym met 'rond'?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die gedig?"
+      },
+      {
+        "id": "AFRHL-G4-T2-02-01-Q8",
+        "format": "true_false",
+        "prompt": "Die woord 'heining' het twee lettergrepe: hei-ning."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-gedig2",
+    "language": "af",
+    "title": "Markdag",
+    "text": "Saterdag is markdag, die plein is al vol,\ndie vlaggies wapper, die waentjies rol.\nDaar's appels so rooi soos die son as hy sak,\nen pampoene, hoog op 'n ou bakkie gepak.\n\nDie musikant speel op sy blink kitaar,\ndie mense dans en lag, hier en daar.\nEn ek, met my hand in Oupa se hand,\nis die gelukkigste kind in die hele land.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G4-T3-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Watter woord in die gedig rym met 'kitaar'?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe breek jy die woord 'pampoene' in lettergrepe op?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Watter gevoel wys die laaste twee reëls?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-04-Q8",
+        "format": "true_false",
+        "prompt": "Die reël 'Daar's appels so rooi soos die son as hy sak' bevat 'n vergelyking."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Die ou boom op die werf",
+    "text": "Die ou boom op die werf\nstaan krom en wyd en groen;\nhy hou sy arms vir die voëls,\nsoos hy al jare doen.\n\nDie kinders swaai aan sy takke,\ndie honde slaap in sy skaduwee.\nEn as die somerwind kom waai,\ndan fluister hy sy liedjie mee.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'groen'?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "'hy hou sy arms vir die voëls' - wat is die boom se 'arms'?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Watter reël is 'n voorbeeld van personifikasie?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Die see",
+    "text": "Die see is 'n reus wat nooit wil slaap,\nhy brul en hy rol en hy rek en hy gaap.\nHy gooi met sy golwe die skulpe op strand,\nen vat weer sy speelgoed terug met sy hand.\n\nMaar saans as die son in die water verdwyn,\nword hy rustig en sag, en sy stem word fyn.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "'Die see is 'n reus.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'strand'?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe verander die see aan die einde van die gedig?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q4",
+        "format": "true_false",
+        "prompt": "Die herhaling van 'en hy' in die tweede reël gee die gedig 'n vinnige, rollende ritme, soos golwe."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "Wintermôre",
+    "text": "Die ryp lê wit oor die veld,\ndie gras kraak onder my voet.\nMy asem maak 'n wolkie\nwat die opkomende son groet.\n\nMy vingers is soos yskasblokkies,\nmy neus is rooi en nat,\nmaar in my maag is Ma se pap\n'n warm, tevrede kat.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T3-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'voet'?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "'My vingers is soos yskasblokkies.' Wat sê dit oor die spreker se vingers?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Watter seisoen beskryf die gedig?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "'Die gras kraak onder my voet.' Hoekom kraak die gras?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q5",
+        "format": "best_explanation",
+        "prompt": "'In my maag is Ma se pap 'n warm, tevrede kat.' Wat wil die digter hiermee sê?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-reen",
+    "language": "af",
+    "title": "Reën op die sinkdak",
+    "text": "Tik-tik-tik, die druppels val,\neers net sag, dan hard oral.\nDie dak is 'n trom, die wolke speel,\ndie ou wind sing saam uit sy keel.\n\nDie tuin staan stil en hou asem op,\ndie blare drink tot by die top.\nEn as die son weer laggend kom,\nblink al die plassies rondom.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'speel'?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is die effek van die woorde 'Tik-tik-tik' aan die begin van die gedig?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-05-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom noem die digter die dak 'n trom?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-05-Q7",
+        "format": "true_false",
+        "prompt": "In die tweede strofe word die tuin beskryf asof dit 'n mens is wat wag."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-donkie",
+    "language": "af",
+    "title": "Die donkie",
+    "text": "Daar staan die donkie by die hek,\nhy kou sy gras en strek sy nek.\nSy ore draai soos antennas rond,\nhy hoor die kewer op die grond.\n\nDie son is warm, die dag is lank,\nhy maak sy oë toe by die plank.\nMaar as die boer die emmer bring,\ndan hardloop hy en balk en spring!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "'Sy ore draai soos antennas rond.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Hoekom hardloop die donkie aan die einde van die gedig?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Watter woordpaar rym in die tweede strofe?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-01-Q8",
+        "format": "true_false",
+        "prompt": "In die eerste strofe is die donkie haastig en opgewonde."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T3-WIND-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-wind",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n kind wat nooit stil kan staan,\nhy fluit om die hoeke, hy jaag in die laan.\nHy ruk aan die wasgoed, hy gooi met die blare,\nhy krul ouma Sanna se netjiese hare.\n\nMaar saans, as die maan oor die koppie verskyn,\nkruip hy moeg in die riete, en sy stem word fyn.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G5-T3-02-05-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'blare'?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q7",
+        "format": "best_explanation",
+        "prompt": "Die eerste strofe het 'n vinnige, huppelende ritme. Watter effek het dit op die leser?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-05-Q8",
+        "format": "true_false",
+        "prompt": "Die reël 'hy krul ouma Sanna se netjiese hare' laat die wind iets doen wat 'n mens doen."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n dief in die nag,\nhy steel die blare van die boom.\nHy klop aan elke venster sag\nen fluister in my droom.\n\nHy jaag die wolke wild en vry,\nhy speel met Ma se wasgoedlyn.\nTeen oggend gaan hy moeg opsy,\nen dan kom die son en skyn.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G6-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "'Die wind is 'n dief in die nag.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord in die gedig rym met 'boom'?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-05-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die reëls waarin die wind iets doen wat net 'n mens kan doen (personifikasie)."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-05-Q4",
+        "format": "true_false",
+        "prompt": "Die gedig het 'n rymskema abab: die eerste en derde reël rym, en die tweede en vierde reël rym."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Ouma se kombuis",
+    "text": "Ouma se kombuis is 'n warm drukkie\nas die winter buite brul en blaas.\nDie ketel fluit sy vrolike liedjie,\ndie tafel kreun onder brood en kaas.\n\nHaar hande knie die deeg so sag\nsoos wolke wat oor die berge gly.\nEn as ek vra: \"Mag ek nog een kry?\"\ndan lag sy net haar sonskynlag.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G6-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "'Ouma se kombuis is 'n warm drukkie.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Watter reël bevat 'n vergelyking?"
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Wat bedoel die digter met 'die tafel kreun onder brood en kaas'?"
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q4",
+        "format": "true_false",
+        "prompt": "Die woorde 'brul en blaas' is 'n voorbeeld van alliterasie."
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Watter woord in die gedig rym met 'gly'?"
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Wat wys die woord 'sonskynlag' in die laaste reël oor Ouma?"
+      },
+      {
+        "id": "AFRHL-G6-T2-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Die digter stel die koue buite en die warmte binne die kombuis teenoor mekaar."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "title": "Storm",
+    "text": "Drup, drup, drup op die sinkdak,\ndie donderweer dreun en dreig.\nDie bome buig soos ou mense\nwat moeg is en wil gaan rus.\n\nWoe-oe! roep die wind deur die skrefie,\nklap! sê die deur in die gang.\nMaar onder my warm kombers\nis ek glad nie bang nie.\n\nDrup, drup, drup op die sinkdak,\ndie storm trek verder weg.\nMôre is die wêreld skoon gewas\nen blink soos 'n nuwe sent.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G6-T4-02-03-Q1",
+        "format": "choose_all",
+        "prompt": "Kies AL die woorde wat 'n klank naboots (onomatopee)."
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Watter poëtiese kenmerk is in 'die donderweer dreun en dreig'?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom herhaal die digter die reël 'Drup, drup, drup op die sinkdak'?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "'Die bome buig soos ou mense.' Watter soort beeldspraak is dit?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q5",
+        "format": "best_explanation",
+        "prompt": "Hoe voel die spreker in die tweede strofe?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe lyk die struktuur van die gedig 'Storm'?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "'Môre is die wêreld skoon gewas / en blink soos 'n nuwe sent.' Wat sê die digter oor die wêreld ná die storm?"
+      },
+      {
+        "id": "AFRHL-G6-T4-02-03-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom skryf die digter 'die storm trek verder weg' in die laaste strofe?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-bakkie",
+    "language": "af",
+    "title": "Die ou bakkie",
+    "text": "Oom Kobus se bakkie is 'n moeë ou muil\nwat kreun as hy klim teen die bult.\nHy hoes in die oggend, hy proes en hy pruil,\nmaar wag op die pad met geduld.\n\nSy ligte knip-knip soos 'n uil in die nag,\nsy enjin brom diep soos 'n beer.\nHy rammel en ratel, maar ry met 'n lag\nen bring hulle veilig tuis, keer op keer.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G6-T1-02-05-Q6",
+        "format": "true_false",
+        "prompt": "In die eerste strofe word die bakkie gepersonifieer: hy hoes, proes en pruil soos 'n mens."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-05-Q7",
+        "format": "match",
+        "prompt": "Pas elke stukkie uit 'Die ou bakkie' by die stylfiguur wat dit gebruik."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-05-Q8",
+        "format": "choose_one",
+        "prompt": "Wat wil die digter in die laaste twee reëls oor die bakkie sê?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T2-VRAGMOTOR-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t2-vragmotor",
+    "language": "af",
+    "title": "Die vragmotor",
+    "text": "Die vragmotor is 'n olifant van staal\nwat dreun langs die pad deur die nag.\nSy ligte soek die weg deur die mis, grys en vaal,\nen hy bring vir die dorpe hul brood teen dag.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G6-T2-02-03-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom noem die digter die vragmotor 'n olifant van staal?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Ma se stem",
+    "text": "Soggens is Ma se stem 'n wekker\nwat rinkel deur die gang:\nOpstaan, opstaan, die son is op!\nEn ek is nie meer bang.\n\nSmiddae is Ma se stem 'n kombers\nwat my toemaak as ek val:\nOpstaan, opstaan, die son is op!\nSy sê dit oor en oor, oral.\n\nSaans is Ma se stem 'n kers\nwat brand teen die donker nag.\nOpstaan, opstaan, die son kom op,\nfluister sy, en ek kan wag.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G7-T1-02-02-Q2",
+        "format": "match",
+        "prompt": "Pas elke beeld by die tyd van die dag in die gedig."
+      },
+      {
+        "id": "AFRHL-G7-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "'Ma se stem is 'n kombers.' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-02-Q4",
+        "format": "best_explanation",
+        "prompt": "Wat is die implisiete (nie direk gesê nie) boodskap van die gedig?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-02-Q7",
+        "format": "match",
+        "prompt": "Pas elke woord by die woord waarmee dit in die gedig 'Ma se stem' rym."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Skooltoe",
+    "text": "Ek loop die pad, die pad loop my,\ndie stof is rooi, die son is wyd.\nSkooltoe, skooltoe, elke dag,\nmet boeke en met brood en tyd.\n\nDie hoenders skrop, die hond blaf hard,\ndie taxi toet en stoot verby.\nSkooltoe, skooltoe, elke dag,\ndie wêreld word 'n bietjie my.\n\nEn eendag, as ek groot is, gaan\nek verder as die pad kan gaan.\nSkooltoe, skooltoe, elke dag,\ntot ek my drome kan verstaan.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G7-T2-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Watter reël word in elke strofe van die gedig 'Skooltoe' herhaal?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-02-Q5",
+        "format": "best_explanation",
+        "prompt": "Wat beteken 'die pad loop my' in die eerste reël?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "In die eerste strofe van 'Skooltoe', watter woord rym met 'wyd'?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T3-GEDIG-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n stout seun\nwat aan die wasgoed ruk,\nwat deure laat klap\nen blare van die takke pluk.\n\nHy fluit deur die sleutelgat,\nhy speel met die meisie se hare,\nhy JAAG die wolke oor die berg\nsoos 'n trop wilde perde.\n\nMaar saans, as die son gaan slaap,\nlê hy stil soos 'n kat\nen spin\ns a g\nop die stoep.",
+    "subtype": "typographic_poem",
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G7-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "'hy speel met die meisie se hare' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom is die woord 's a g' in die laaste strofe met spasies tussen die letters gedruk?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T4-GEDIG-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "title": "Oggend in die stad",
+    "text": "Die stad word wakker,\ngaap met duisend deure,\nrek sy strate uit\nen vryf die slaap uit sy vensters.\n\nToet! Toet!\nDie taxi's sing hul oggendlied,\ndie bakker roep sy brood uit\nen die son skuif stadig nader.\n\nTeen agtuur is die stad\n'n bynes vol geraas.\nNet die ou duiwe op die stasie\nsit nog rustig, sonder haas.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRHL-G7-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "'Toet! Toet!' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRHL-G7-T4-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "'Teen agtuur is die stad 'n bynes vol geraas.' Watter stylfiguur is dit?"
       }
     ]
   },
@@ -174,7 +2146,7 @@
     "title": "Die reën kom",
     "text": "Tik, tik, tik op die dak,\ndie reën val sag en stil.\nDie blomme drink, die paddas lag,\ndie dam drink soveel hy wil.\n\nTik, tik, tik op die ruit,\ndie wolke huil vandag.\nMôre skyn die son weer uit,\nen ons speel buite en lag.",
     "subtype": "song",
-    "neutralHeader": false,
+    "neutralHeader": true,
     "questions": [
       {
         "id": "AFRFAL-G4-T2-02-01-Q1",
@@ -195,6 +2167,509 @@
         "id": "AFRFAL-G4-T2-02-01-Q4",
         "format": "choose_one",
         "prompt": "Hoe gaan die weer môre wees, volgens die lied?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-GEDIG-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "My ouma",
+    "text": "My ouma het 'n sagte hand,\nso sag soos warm somersand.\nSy bak vir my 'n koek met room,\nsy vertel 'n storie as ek droom.\n\nMy ouma sing 'n ou, ou lied,\nsy troos my as ek huil van verdriet.\nEk het haar lief, ek sê dit gou:\nmy ouma is die beste vrou!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'hand'?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "'So sag soos warm somersand.' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel die kind oor sy of haar ouma?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel strofes het die gedig?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T2-WIND-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t2-wind",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Woe-oe-oe, die wind is hier,\nhy dans en draai met groot plesier.\nHy gryp Pa se hoed en vlieg daarmee\nhoog oor die bome na die see.\n\nWoe-oe-oe, die wind is moeg,\nhy gaan lê stil, al is dit vroeg.\nDie blare slaap, die see is glad,\nen Pa se hoed lê in die pad.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T2-02-01-Q5",
+        "format": "choose_all",
+        "prompt": "Kies AL die woordpare wat in die gedig rym."
+      },
+      {
+        "id": "AFRFAL-G4-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die gedig?"
+      },
+      {
+        "id": "AFRFAL-G4-T2-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel lettergrepe het die woord 'plesier'?"
+      },
+      {
+        "id": "AFRFAL-G4-T2-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Hoe voel die wind in die eerste strofe?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-MARK-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-mark",
+    "language": "af",
+    "title": "Die mark",
+    "text": "Op Saterdag, so vroeg soos sewe,\nis daar by die mark al lewe.\nDie tannies roep: \"Koop pere, koop!\"\nen kinders lag en kinders loop.\n\nDie perskes blink so geel soos goud,\ndie waatlemoen lê op die hout.\nTeen twaalfuur is die mark verby,\nnet een pampoen het oorgebly.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q5",
+        "format": "true_false",
+        "prompt": "Die woorde 'goud' en 'hout' rym, al eindig hulle met verskillende letters."
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Hoeveel lettergrepe het die woord 'waatlemoen'?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Hoe weet ons dat die mense baie by die mark gekoop het?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-04-Q8",
+        "format": "choose_one",
+        "prompt": "Watter woorde beskryf die gevoel by die mark die beste?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "My fiets",
+    "text": "My fiets is rooi, my fiets is vinnig,\nek ry daarmee na skool elke dag.\nDie wiele draai, die klokkie lui:\ntring-tring! en almal lag.\n\nEk trap die heuwel op, so swaar,\nen sweet loop teen my wang.\nDan vlieg ek af, die wind is koel,\nek sing my eie fietsgesang.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'dag'?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is 'tring-tring!' in die gedig?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel die spreker as hy die heuwel op trap?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q4",
+        "format": "true_false",
+        "prompt": "Die woorde 'wang' en 'fietsgesang' rym."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe voel die spreker as hy teen die heuwel afry?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q6",
+        "format": "choose_one",
+        "prompt": "'Dan vlieg ek af.' Wat beteken 'vlieg' hier?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die digter 'tring-tring!' in die gedig gesit?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-05-Q8",
+        "format": "true_false",
+        "prompt": "Die spreker ry elke dag met sy fiets skool toe."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Die wind",
+    "text": "Die wind is 'n stout klein seun,\nhy speel met my hoed en my hare.\nHy klop aan die vensters en deure,\nhy fluit deur die bome se blare.\n\nHy jaag die wolke oor die lug,\nhy waai die wasgoed van die lyn.\nMaar saans word hy moeg en lê hy stil,\nen dan is die aand so stil en fyn.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'hare'?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "'Die wind is 'n stout klein seun.' Wat is dit?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die dinge wat die wind in die gedig doen."
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Wanneer word die wind stil?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Watter reël laat die wind iets doen wat 'n mens doen?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'En dan is die aand so stil en fyn.' Wat beteken 'fyn' hier?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom noem die digter die wind 'n stout klein seun?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-01-Q8",
+        "format": "true_false",
+        "prompt": "In albei strofes rym die tweede en die vierde reël."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t3-gedig",
+    "language": "af",
+    "title": "Saterdagoggend",
+    "text": "Saterdagoggend, geen wekker wat lui,\ndie son kruip stadig by my venster in.\nEk hoor Ma se pan wat spat en sis:\npannekoek! Nou kan die dag begin.\n\nBoetie spring op my bed en lag,\ndie hond kom lek my neus.\nEk wil nog slaap, maar pannekoek\nis vir my die beste keus!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'neus'?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "Watter reël het personifikasie?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Wat maak Ma in die gedig?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q4",
+        "format": "true_false",
+        "prompt": "Die spreker wil eers nog slaap."
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "Watter woorde klink soos die geluid van die pan?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom lui daar geen wekker in die eerste reël nie?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q7",
+        "format": "choose_one",
+        "prompt": "Hoe voel die spreker oor die Saterdagoggend?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-05-Q8",
+        "format": "match",
+        "prompt": "Pas elke reël by die sintuig wat dit die meeste gebruik."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Die stad word wakker",
+    "text": "Die stad gaap en vryf sy oë,\ndie strate rek hul arms uit.\nDie taxi's toet: toet-toet! Kom gou!\n'n Hond blaf hard, 'n fluitjie fluit.\n\nDie son is 'n goue bal\nwat oor die dakke rol.\nDie mense stroom soos water,\ndie busse is propvol.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'uit'?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "'Die stad gaap en vryf sy oë.' Wat is dit?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q3",
+        "format": "match",
+        "prompt": "Pas elke reël by die stylfiguur."
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "Watter tyd van die dag beskryf die gedig?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q5",
+        "format": "best_explanation",
+        "prompt": "'Die mense stroom soos water.' Wat sê dit oor die mense?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Die see",
+    "text": "Die see is 'n reus wat nooit slaap nie,\nhy brul en hy rol en hy slaan;\nhy gooi sy wit hare teen die rotse\nen trek weer terug na die maan.\n\nMaar soggens is hy 'n kat wat spin,\nhy lek saggies aan my voet.\nHy vat my sandkasteel as geskenk\nen sê dankie met skuim so soet.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q1",
+        "format": "match",
+        "prompt": "Pas elke strofe by die beeld van die see."
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is die see se 'wit hare' wat hy teen die rotse gooi?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'voet'?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q4",
+        "format": "best_explanation",
+        "prompt": "Hoekom vergelyk die digter die see soggens met 'n kat?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'hy brul en hy rol en hy slaan' Wat is die effek van die herhaling van 'en hy' in hierdie reël?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q6",
+        "format": "true_false",
+        "prompt": "In die tweede strofe bou die see vir die spreker 'n sandkasteel."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-gedig",
+    "language": "af",
+    "title": "Die storm",
+    "text": "Woe-oe-oe! roep die wind om die huis,\ndie vensters klap-klap-klap.\nDie donderweer rol soos 'n trom,\ndie reën sê tik-tik-tap.\n\nDie bliksem blits deur die swart, swart lug,\ndie bome buig en kraak.\nMaar binne by die warm kaggel\ndrink ons sop: o, wat 'n smaak!",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q1",
+        "format": "match",
+        "prompt": "Pas elke reël by die poëtiese kenmerk."
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'kraak'?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe verander die gevoel in die laaste twee reëls?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q4",
+        "format": "best_explanation",
+        "prompt": "Hoekom gebruik die digter woorde soos 'woe-oe-oe' en 'tik-tik-tap'?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q5",
+        "format": "true_false",
+        "prompt": "Die gedig het twee strofes van vier reëls elk."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-MARKDAG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-markdag",
+    "language": "af",
+    "title": "Markdag",
+    "text": "Vroeg-vroeg staan die stalletjies reg,\ndie appels blink soos glas.\nDie wind loop deur die paadjies weg\nen ruk aan tannie Mina se tas.\n\nDie piesangs is 'n geel gelag\nwat in die mandjies lê.\nOns koop en kuier heel die dag\ntot die son totsiens sê.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord in die eerste strofe rym met 'glas'?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q7",
+        "format": "choose_one",
+        "prompt": "'Die piesangs is 'n geel gelag.' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-05-Q8",
+        "format": "true_false",
+        "prompt": "In die laaste reël sê die son totsiens. Dit is personifikasie."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T2-WOLKE-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-wolke",
+    "language": "af",
+    "title": "Wolke",
+    "text": "Die wolke is skape wat wei\nop die blou weiveld van die lug.\nDie wind is die herder wat lei:\nhy fluit, en hulle draf terug.\n\nTeen die aand word die skape swaar,\nhulle drom saam, grys en nat.\nDie reën dans oor die dakke daar:\ndrup-drup, drup-drup op elke pad.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "In die eerste strofe is die wolke skape. Wie of wat is die herder?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-03-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom word die skape teen die aand 'swaar' en 'grys'?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T4-TREIN-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-trein",
+    "language": "af",
+    "title": "Die trein",
+    "text": "Tjoeke-tjoeke-tjoek! Hier kom die trein,\nhy blaas en hy blaas soos 'n os.\nSy wiele rol ritmies, rol ritmies voort\ntot ver oor die veld en die bos.\n\nHy kruip deur die koppies, hy klim teen die kop,\nhy fluit vir die koeie: toe-toet!\nDan sug hy en staan by die stasie stil:\ndie reis was lank, maar goed.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "In watter reël is daar 'n vergelyking?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Watter reëls rym in die eerste strofe?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-03-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom sê die digter die trein 'sug' by die stasie?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-gedig",
+    "language": "af",
+    "title": "Ma se kombuis",
+    "text": "In Ma se kombuis is dit altyd warm,\ndie ketel sing, die potte sug.\nHaar hande is twee besige voëls\nwat oor die tafel vlieg en terug.\n\nIn Ma se kombuis is daar altyd plek,\nvir buurvrou, maat of vreemde gas.\nDie deur staan oop, die stoof brand rooi,\ndie brood rys in die blik soos 'n mens wat wakker word.\n\nIn Ma se kombuis is dit altyd warm,\nselfs as die winter teen die venster klop.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Watter reël is 'n refrein (word herhaal)?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "'Haar hande is twee besige voëls.' Watter stylfiguur is dit?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Watter atmosfeer skep die gedig?"
+      },
+      {
+        "id": "AFRFAL-G7-T4-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Eksamenhersiening: In 'Ma se kombuis', wat beteken 'die winter teen die venster klop'?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "title": "Die taxi",
+    "text": "Die taxi kom, die taxi gaan,\ndie toeter blaas: kom-kom-kom!\nDie bestuurder ken elke straat,\nelke gat, elke draai, elke drom.\n\nDie taxi kom, die taxi gaan,\nvol skoolkinders, ma's en pa's,\n'n ouma met 'n hoender in 'n sak\nen 'n tannie met haar handsak vas.\n\nDie taxi kom, die taxi gaan,\ndie hele stad se hart klop hier:\n'n wit bussie op 'n stowwerige pad\nwat drome dra van plek tot plek.",
+    "subtype": null,
+    "neutralHeader": false,
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T2-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Watter kenmerk van die gedig 'Die taxi' word in elke strofe herhaal?"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-02-Q5",
+        "format": "best_explanation",
+        "prompt": "Wat bedoel die digter met 'wat drome dra van plek tot plek'?"
+      },
+      {
+        "id": "AFRFAL-G7-T4-02-04-Q4",
+        "format": "true_false",
+        "prompt": "Eksamenhersiening: In 'Die taxi' word die taxi beskryf as die plek waar 'die hele stad se hart klop'."
       }
     ]
   }

@@ -53,3 +53,19 @@ Commit 04cdd2a2e0cfa83831156a660a8e5d4be7da18d6 implements PoetryReading.js in t
 ## Native iPhone acceptance — 2026-12-15
 
 Founder confirmed testing the updated Expo Go preview on iPhone and approved it. Preview run: 49542725386 (request commit 44bc1d05af6321fb0cdd0922a505589a28c4ebb4). Mobile validation run 49542223502 passed lint, mobile tests and both iOS/Android exports. Corrected reading verification run 49542373606 passed the frozen registry and targeted tests. The approved poetry visual standard and native pilot acceptance are complete. The seven pilot passages/23 reviewed core questions remain enabled; the remaining 75 poetry passages require question-level visual eligibility review before expanding routing. This is founder device acceptance, not an independent screenshot audit of every sample, full accessibility test or production release. Preserve shared diary-standard controls, board finish/lettering/position and source-faithful stanza rendering for subsequent genres. No runtime or content changes made by this acceptance entry.
+
+## Full poetry template rollout — RG3B.2 completion
+
+Reviewed the exact frozen 82 poetry records, 343 core question prompts/answer representations and 25 companion written prompts/model answers. The same approved native renderer is now selected by the reviewed title/text/prompt/format allowlist for **all 82 passages** and **338/343 core questions**. No new visual assets, source text, marking rules, or frozen registry changes. All 82 poems are accessible in the no-login preview, with the original seven featured and subject filters. No-hints, help, written and separate exam delivery continue unchanged. No automated activation from the classification registry.
+
+Per-question decision ledger: [poetry-question-visual-audit.json](poetry-question-visual-audit.json) (368 unique IDs). Four genre-sensitive/riddle records and three songs use neutral reading headers for the entire passage, avoiding genre disclosure across linked questions and misleading song labels. All other eligible records use the approved poetry board. Stanzas, line breaks, punctuation and deliberate spacing are rendered as native original text; no new thematic art, highlighting, counting or interpretive cues. Physical line wrapping on narrow/large-text devices still needs screenshot review, especially where line count is assessed.
+
+Five core questions deliberately remain on their old path (all affected poems have other eligible questions):
+
+- ENGHL-G4-T3-02-04-Q4: title-only prediction: full text delivery not independently verified
+- ENGHL-G7-T3-02-01-Q8: RG2 existing rhyme scheme notation issue
+- AFRHL-G5-T1-02-05-Q8: title-only prediction: full text delivery not independently verified
+- AFRHL-G6-T1-02-05-Q5: title-only prediction: full text delivery not independently verified
+- AFRHL-G7-T1-02-02-Q1: RG2 existing refrain wording issue
+
+Title-only prediction questions require separate validation of the existing full-text delivery; holding them does not fix that pre-existing issue. The two RG2 content issues are not silently corrected. The known possible `nek lê` typo remains unchanged. Written questions (25) have been inspected but not newly wired to the tap reader. No production deployment. Full CI and native regression status are recorded separately; no independent device testing of all 82 is claimed.

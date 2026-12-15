@@ -72,6 +72,7 @@ function DiarySample({ fixture, onClose }) {
 export default function DiaryPreviewLauncher({ onClose }) {
   const [connected, setConnected] = useState(false);
   const [selected, setSelected] = useState(null);
+  const [poetrySubject, setPoetrySubject] = useState("featured");
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
   if (selected) return <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
   const rank = (f) => f.id === "ENGFAL-G4-T1-02-02-Q7" ? 0 : f.id === "ENGHL-G4-T1-02-02-Q7" ? 1 : 2;
@@ -88,8 +89,30 @@ export default function DiaryPreviewLauncher({ onClose }) {
             f.id.startsWith("ENGFAL-G7") ? "Zinhle's diary entry" : e.title;
           return <Action key={f.id} label={`Grade ${grade} · ${label}`} onPress={() => setSelected(f)} />;
         })}
-        <Text style={s.title}>Poetry</Text>
-        {poetryFixtures.map((f) => {
+        <Text style={s.title}>Poetry · 82 passages</Text>
+        <Text style={s.body}>Choose a subject to browse every poem, or start with the seven original examples.</Text>
+        {[
+          ["featured", "Featured poetry (7)"],
+          ["enghl", "English Home Language (26)"],
+          ["engfal", "English First Additional Language (17)"],
+          ["afrhl", "Afrikaans Home Language (24)"],
+          ["afrfal", "Afrikaans First Additional Language (15)"],
+        ].map(([subject, label]) => (
+          <Pressable
+            key={subject}
+            accessibilityRole="button"
+            accessibilityState={{ selected: poetrySubject === subject }}
+            style={[s.filter, poetrySubject === subject && s.filterSelected]}
+            onPress={() => setPoetrySubject(subject)}
+          >
+            <Text style={[s.actionText, poetrySubject === subject && s.filterTextSelected]}>
+              {label}
+            </Text>
+          </Pressable>
+        ))}
+        {poetryFixtures.filter((f, i) =>
+          poetrySubject === "featured" ? i < 7 : f.source.split("/")[2] === poetrySubject,
+        ).map((f) => {
           const e = poetryEntries.find((entry) => entry.source === f.source && entry.key === f.key);
           const grade = f.id.match(/-G([1-7])-/)[1];
           return <Action key={f.id} label={`Grade ${grade} · ${e.title}`} onPress={() => setSelected(f)} />;
@@ -108,6 +131,9 @@ const s = StyleSheet.create({
   body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, color: "#193C38" },
   action: { borderRadius: 14, backgroundColor: "#FFB84D", padding: 14 },
   actionText: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: "#193C38" },
+  filter: { borderRadius: 14, borderWidth: 1, borderColor: "#C7DAD3", backgroundColor: "#FFF7E6", padding: 12 },
+  filterSelected: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  filterTextSelected: { color: "#FFF7E6" },
   header: { backgroundColor: "#105B56", flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
   close: { backgroundColor: "#FFF7E6", borderRadius: 14, padding: 8 },
   track: { flex: 1, height: 12, backgroundColor: "#A9D0C9", borderRadius: 9, overflow: "hidden" },
