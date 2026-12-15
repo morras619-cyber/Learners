@@ -1,9 +1,9 @@
 // BMR3: read-only verification of the reconciliation candidate against frozen source refs.
-// Run in the repository with full Git history: node scripts/review/bmr3-reading.cjs
-const assert = require("node:assert/strict");
-const { execFileSync } = require("node:child_process");
-const { createHash } = require("node:crypto");
-const { readFileSync, writeFileSync } = require("node:fs");
+// Run in the repository with full Git history: node scripts/review/bmr3-reading.mjs
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const base = "628d0e5303c0ac99350f11caba66222c05f1c0c0";
 const mobile = "5d975439fb430b56259ad658837d60cd752ae466";

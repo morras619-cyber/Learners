@@ -26,9 +26,9 @@ jobs:
         run: npm run review:questions
       - name: Format only known affected files
         run: |
-          npx prettier --write data/questions/afrfal/grade7-written.json data/questions/afrfal/grade7.json data/questions/afrhl/grade6-written.json docs/mobile/integration/15-technical-ownership-handover.md docs/mobile/integration/16-creative-direction-charter.md docs/mobile/integration/17-reading-comprehension-redesign.md docs/mobile/integration/18-reading-graphics-production-handoff.md docs/mobile/integration/19-reading-content-reconciliation.md scripts/review/bmr3-reading.cjs .github/workflows/bmr3-reading-reconciliation.yml .github/workflows/bmr3-regenerate-review.yml vercel.json
+          npx prettier --write data/questions/afrfal/grade7-written.json data/questions/afrfal/grade7.json data/questions/afrhl/grade6-written.json docs/mobile/integration/15-technical-ownership-handover.md docs/mobile/integration/16-creative-direction-charter.md docs/mobile/integration/17-reading-comprehension-redesign.md docs/mobile/integration/18-reading-graphics-production-handoff.md docs/mobile/integration/19-reading-content-reconciliation.md scripts/review/bmr3-reading.mjs .github/workflows/bmr3-reading-reconciliation.yml .github/workflows/bmr3-regenerate-review.yml vercel.json
       - name: Verify no semantic changes and exact presentation compatibility
-        run: node scripts/review/bmr3-reading.cjs
+        run: node scripts/review/bmr3-reading.mjs
       - name: Remove temporary audit report
         run: rm -f bmr3-reading-report.json
       - name: Verify formatting before publishing
@@ -54,7 +54,7 @@ jobs:
           files=()
           while IFS= read -r -d '' f; do
             case "$f" in
-              docs/review/questions/*.md|data/questions/afrfal/grade7-written.json|data/questions/afrfal/grade7.json|data/questions/afrhl/grade6-written.json|docs/mobile/integration/15-technical-ownership-handover.md|docs/mobile/integration/16-creative-direction-charter.md|docs/mobile/integration/17-reading-comprehension-redesign.md|docs/mobile/integration/18-reading-graphics-production-handoff.md|docs/mobile/integration/19-reading-content-reconciliation.md|scripts/review/bmr3-reading.cjs) files+=("$f") ;;
+              docs/review/questions/*.md|data/questions/afrfal/grade7-written.json|data/questions/afrfal/grade7.json|data/questions/afrhl/grade6-written.json|docs/mobile/integration/15-technical-ownership-handover.md|docs/mobile/integration/16-creative-direction-charter.md|docs/mobile/integration/17-reading-comprehension-redesign.md|docs/mobile/integration/18-reading-graphics-production-handoff.md|docs/mobile/integration/19-reading-content-reconciliation.md|scripts/review/bmr3-reading.mjs) files+=("$f") ;;
               *) echo "Unexpected changed path: $f"; exit 1 ;;
             esac
           done < "$scratch/changed"
@@ -110,7 +110,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: node scripts/review/bmr3-reading.cjs
+      - run: node scripts/review/bmr3-reading.mjs
       - run: rm -f bmr3-reading-report.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
