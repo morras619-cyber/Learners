@@ -1,8 +1,8 @@
 # Learners Product and Educational Standards Charter
 
-Version 0.8 — 15 December 2026 | Living document | CPA1–CPA8 research baseline complete; awaiting founder approval
+Version 1.0 — 15 December 2026 | Living document | Founder-approved standards charter; CPA1–CPA8 research baseline
 
-**Purpose:** Build an exceptionally trustworthy South African Grades 1–7 learning product that children enjoy and parents consider worth paying for. This charter preserves research, founder decisions, standards, evidence and open questions. It supplements, never silently overrides, [educational standards](educational-standards.md), [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md), [project status](../../PROJECT_STATUS.md), [learning philosophy](../learners-philosophy.md) and the [product strategy](../product-strategy/00-README.md). Raise conflicts to the founder. Proposed additions require founder approval before implementation; this is not permission to deploy, expand scope or approve content.
+**Purpose:** Build an exceptionally trustworthy South African Grades 1–7 learning product that children enjoy and parents consider worth paying for. This charter preserves research, founder decisions, standards, evidence and open questions. It supplements, never silently overrides, [educational standards](educational-standards.md), [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md), [project status](../../PROJECT_STATUS.md), [learning philosophy](../learners-philosophy.md) and the [product strategy](../product-strategy/00-README.md). Raise conflicts to the founder. Founder approved the charter on 15 December 2026. Standards and priorities are binding guidance alongside the existing project rules; individual proposals, milestones, spending, content approval, experimental activation, merging and deployment still require their own approval.
 
 ## 1. Non-negotiable mission
 
@@ -190,7 +190,7 @@ Priority P0 = safety/release blocker, P1 = signature experience/pilot prerequisi
 
 | Milestone | Priority / dependency | Deliverable and measurable acceptance | Decision / owner |
 | --- | --- | --- | --- |
-| SR0 — Standards governance | P0; CPA8 complete | Review charter v0.8; reconcile existing instructions; link charter from AGENTS.md and CLAUDE.md and PR checklist without altering generated Next.js rules; one agreed source of priorities and change log | Founder approve charter, then docs-only integration |
+| SR0 — Standards governance | P0; CPA8 complete | Founder approved charter v1.0 on 15 December 2026; reconcile existing instructions; link charter from AGENTS.md and CLAUDE.md and PR checklist without altering generated Next.js rules; one agreed source of priorities and change log | Founder approve charter, then docs-only integration |
 | SR1 — Finish BMR | P0; immediately | BMR4 read-only preflight exact candidate content fingerprint and correct preview host/database; BMR5 explicit fingerprint approval before import; BMR6 actual connected profiles and all approved genre routes; BMR7 canonical content and parity regression gates | Dev + independent reviewer; founder separately approves merge/import/deploy |
 | SR2 — Curriculum/marking release readiness | P0; read-only audit may overlap SR1; changes after baseline stabilised | Recount current coverage against dated audit; reconcile 48 gap IDs, nine suspected marking errors and 25 conflicts, including already-resolved cases; no known incorrect keys or unsupported advertised objectives; every released item source-linked; teacher review record, both languages, age and assessment scope | Qualified teachers, independent content reviewer; founder approves source decisions, corrections and release coverage |
 | SR3 — Technical and privacy release readiness | P0; after SR1 baseline; design may overlap | Family isolation and consent/withdrawal/export/delete tests, real-data hosting/consent/legal signoff, secure auth and device linking, backups/restoration drill, no reset on deploy, accessible mobile/web and representative low-end Android/slow network checks; document performance budgets from baseline; no known critical defects | Dev/security reviewer + legal adviser; founder approves hosting, costs and real-data gate |
@@ -245,7 +245,7 @@ Before any PR, read existing standards/CLAUDE.md/AGENTS.md/PROJECT_STATUS.md and
 ## 12. Open research and workstreams
 
 - CPA1–8 public/internal baseline complete; equivalent paid or logged-in competitor tests, current pricing/reviews, content sampling, retention sessions and real child/parent research remain outstanding. Do not publish comparative superiority.
-- CPA8 strategic roadmap complete; founder review and governance integration next.
+- CPA8 strategic roadmap complete; founder approved the charter on 15 December 2026; governance integration follows. BMR4 is the immediate development priority.
 - BMR3 reconciliation, registry, 2,684/2,684 unit tests and 11/11 marking tests passed; comprehensive CI on regenerated commit passed (run 49601058254, full-ci job 152746228610). Separate standard CI run 49601057883 also completed successfully at CPA8 check; all three green. No merge or deployment. BMR4 read-only preflight; BMR5 controlled deployment with approval; BMR6 connected learner verification; BMR7 permanent synchronisation. No unrelated changes to BMR while drafting.
 - Confirm current curriculum corrections against latest branch, obtain official source clarity, commission qualified teacher review and legal/consent readiness, define pilot and measurable outcomes. All costs require approval.
 - Public-source follow-up links in CPA1 and internal source references throughout are research entry points. Preserve exact dated observations from future testing in audit appendix.
@@ -258,4 +258,6 @@ Before any PR, read existing standards/CLAUDE.md/AGENTS.md/PROJECT_STATUS.md and
 
 - 2026-12-15 v0.7: Added 13 competitive gaps, signature journey, decision gates, priorities, comparison queue and risk controls; recorded successful BMR3 comprehensive CI.
 
-- 2026-12-15 v0.8: Completed CPA8 roadmap (SR0–SR10), ownership, dependencies, acceptance criteria, pilot and launch gates, BMR checklist and charter governance. All BMR3 workflows green; awaiting founder approval of charter.
+- 2026-12-15 v0.8: Completed CPA8 roadmap (SR0–SR10), ownership, dependencies, acceptance criteria, pilot and launch gates, BMR checklist and charter governance. All BMR3 workflows green; charter submitted for founder approval.
+
+- 2026-12-15 v1.0: Founder explicitly approved the standards charter and directed work to BMR4. Approval governs standards, not blanket authorisation for feature implementation, content approval, spending, merges or deployment.
