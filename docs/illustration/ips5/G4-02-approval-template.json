@@ -81,7 +81,12 @@
       "inputFile": "g4-afrfal-ntombi-se-nuwe-skool-v01.png",
       "exactContentSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
       "questionSetSha256": "41fa8039403960fefc2ee867a6c792510ae616d4190f1b5252818f59f53bc934",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "469102dc8cd0eeff529a0412d0f4613e40224e0298fcde20a50b9caf07dfeb3a",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Ntombi alone on a wooden bench eating a sandwich during school break, with other pupils playing in the background; Annie has not approached her. Founder approved standalone image.",
+      "reviewNote": "Lonely expression illustrates opening emotion and may provide a clue to the first comprehension question; later friendship and jumping sequence concealed."
     },
     {
       "source": "data/questions/enghl/grade4.json",
