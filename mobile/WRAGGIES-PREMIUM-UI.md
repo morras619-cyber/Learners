@@ -37,3 +37,7 @@ Founder uploaded the approved transparent 1100 × 390 WebP. Remove the legacy Up
 ## Calendar sizing and stacking polish
 
 Following the founder's 00:23 screenshot, reduce the calendar graphic to 90% of its previous width at its original aspect ratio. Increase rope overlap to 10% of graphic height and place the entire feature grid above the calendar in sibling paint order (grid zIndex 2, calendar zIndex 0). The outer tiles conceal the rope ends, while the remaining ropes connect the board visually. Slightly reduce the calendar-only text sizes. The asset, tile components, other dashboard regions and calendar navigation are unchanged. Geometry and source checks do not constitute iPhone visual approval.
+
+## Founder approval — 16 December 2026
+
+The main menu was explicitly visually approved at commit 88780abfdef436ee37fd4efea69885a5b761e30b. See WRAGGIES-VISUAL-STANDARD.md and wraggies-dashboard-baseline.json for the authoritative approved version and rollout checklist. Prior pending visual sign-off notes are historical. PC1 is the first non-home redesign; all other pages remain pending approval.

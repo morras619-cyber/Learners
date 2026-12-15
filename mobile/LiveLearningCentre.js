@@ -4,12 +4,12 @@ import {
   View,
   Text,
   Pressable,
-  ImageBackground,
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import SubjectCarousel from "./SubjectCarousel";
+import PracticeCentreHeading from "./PracticeCentreHeading";
 import AdventureHeader from "./AdventureHeader";
 import LivePractice from "./LivePractice";
 import LiveCheckup from "./LiveCheckup";
@@ -235,16 +235,7 @@ export default function LiveLearningCentre({
     <View style={s.root}>
       {subject && button(t("Back", "Terug"), back)}
       {!subject ? (
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          resizeMode="cover"
-          imageStyle={s.gradeBoardImage}
-          style={s.gradeBoard}
-        >
-          <Text style={[s.label, { color: "#FFF7E6", fontSize: 25 }]}>
-            {t("Grade", "Graad")} {profile.gradeNumber}
-          </Text>
-        </ImageBackground>
+        <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
       ) : (
         <AdventureHeader
           title={data?.topic?.title || data?.subject?.name || t("Learning Centre", "Leersentrum")}
@@ -283,14 +274,7 @@ export default function LiveLearningCentre({
           )}
           {!subject ? (
             <>
-              <OpenPractice
-                api={api}
-                token={token}
-                lang={lang}
-                onOpen={openSession}
-                onExpired={onExpired}
-              />
-              <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
+              <Text accessibilityRole="header" style={s.subjectHeading}>{t("Choose your subject", "Kies jou vak")}</Text>
               {subjects.length ? (
                 <SubjectCarousel
                   subjects={subjects}
@@ -303,6 +287,13 @@ export default function LiveLearningCentre({
                   {t("No subjects available.", "Geen vakke beskikbaar nie.")}
                 </Text>
               )}
+              <OpenPractice
+                api={api}
+                token={token}
+                lang={lang}
+                onOpen={openSession}
+                onExpired={onExpired}
+              />
             </>
           ) : topic ? (
             <View style={s.panel}>
@@ -435,20 +426,7 @@ export default function LiveLearningCentre({
 const s = StyleSheet.create({
   root: { gap: 12 },
   diagnostic: { gap: 10, padding: 12, borderRadius: 14, backgroundColor: "#E7F1ED" },
-  gradeBoard: {
-    alignSelf: "center",
-    minWidth: 150,
-    minHeight: 56,
-    marginTop: 10,
-    paddingHorizontal: 24,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: "#D9A364",
-    overflow: "hidden",
-  },
-  gradeBoardImage: { borderRadius: 12 },
+  subjectHeading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.ink, textAlign: "center" },
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",

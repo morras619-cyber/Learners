@@ -1,7 +1,7 @@
 import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
 import SubjectCarousel from "./SubjectCarousel";
-import { ImageBackground } from "react-native";
+import PracticeCentreHeading from "./PracticeCentreHeading";
 import LessonScreen from "./LessonScreen";
 import AdventureHeader from "./AdventureHeader";
 import { View, Text, Pressable, StyleSheet, useWindowDimensions, Image } from "react-native";
@@ -53,21 +53,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
         </Pressable>
       )}
       {!active ? (
-        <ImageBackground
-          source={require("./assets/worlds/grade.webp")}
-          resizeMode="contain"
-          style={{
-            height: 90,
-            marginTop: 12,
-            justifyContent: "center",
-            alignItems: "center",
-            paddingTop: 20,
-          }}
-        >
-          <Text style={{ fontFamily: "NunitoSans_800ExtraBold", fontSize: 25, color: "#FFF7E6" }}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-        </ImageBackground>
+        <PracticeCentreHeading lang={lang} grade={grade} />
       ) : (
         <AdventureHeader
           title={heading}

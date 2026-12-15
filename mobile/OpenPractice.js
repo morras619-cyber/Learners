@@ -1,6 +1,8 @@
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { premium } from "./PremiumUI";
 
 export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
   const [result, setResult] = useState(null);
@@ -22,8 +24,8 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
   }, [api, token]);
   if (!result?.length) return null;
   return (
-    <View style={{ gap: 8 }}>
-      <Text style={{ fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal }}>
+    <View style={s.group}>
+      <Text accessibilityRole="header" style={s.heading}>
         {t("Carry on", "Gaan voort")}
       </Text>
       {result.map((round) => (
@@ -31,13 +33,24 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
           key={round.sessionId}
           accessibilityRole="button"
           onPress={() => onOpen(round.sessionId)}
-          style={{ padding: 12, borderRadius: 12, backgroundColor: WRAGGIES.softGold }}
+          style={({ pressed }) => [s.round, pressed && premium.pressed]}
         >
-          <Text style={{ fontFamily: "NunitoSans_700Bold", color: WRAGGIES.ink }}>
-            {round.topic.title} · {round.index}/{round.total}
-          </Text>
+          <View style={s.roundCopy}>
+            <Text style={s.title}>{round.topic.title}</Text>
+            <Text style={s.progress}>{round.index}/{round.total}</Text>
+          </View>
+          <Ionicons name="play-circle-outline" size={25} color={WRAGGIES.teal} />
         </Pressable>
       ))}
     </View>
   );
 }
+
+const s = StyleSheet.create({
+  group: { ...premium.creamCard, marginTop: 6, gap: 9 },
+  heading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: WRAGGIES.teal },
+  round: { ...premium.creamCard, backgroundColor: WRAGGIES.softGold, flexDirection: "row", alignItems: "center", gap: 8, padding: 10 },
+  roundCopy: { flex: 1, minWidth: 0, gap: 3 },
+  title: { fontFamily: "NunitoSans_700Bold", fontSize: 14, color: WRAGGIES.ink },
+  progress: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: WRAGGIES.ink },
+});

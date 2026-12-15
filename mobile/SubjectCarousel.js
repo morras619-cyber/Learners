@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
+import { graphics, graphicsReady, GraphicBackdrop, useGraphicSurface, premium } from "./PremiumUI";
 const { geometry, indexAt, subjectArtKey } = require("./subjectCarousel.cjs");
 const worlds = {
   math: require("./assets/worlds/math.webp"),
@@ -32,7 +33,7 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
   const motion = useLearningMotion();
   const { fontScale, height } = useWindowDimensions();
   const { card, step, inset } = geometry(width);
-  const artHeight = Math.max(130, Math.min(260, card * 0.92, height * 0.29));
+  const artHeight = Math.max(130, Math.min(210, card * 0.83, height * 0.25));
   const t = (en, af) => (lang ? af : en);
   useEffect(() => {
     float.setValue(0);
@@ -156,10 +157,7 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
                   <Text style={[s.name, { fontSize: fontScale > 1.3 ? 18 : 22 }]}>
                     {item.names[lang]}
                   </Text>
-                  <View style={s.cta}>
-                    <Text style={s.ctaText}>{t("Explore subject", "Verken vak")}</Text>
-                    <Ionicons name="arrow-forward" size={20} color={WRAGGIES.ink} />
-                  </View>
+                  <SubjectActionFace label={t("Explore subject", "Verken vak")} />
                 </Pressable>
               </View>
             );
@@ -192,30 +190,49 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
     </View>
   );
 }
+// Decorative action face inside the existing single subject-card Pressable.
+// It never adds a nested button or changes swipe/selection behaviour.
+function SubjectActionFace({ label }) {
+  const surface = useGraphicSurface();
+  const showGraphic = graphicsReady;
+  return (
+    <View onLayout={surface.onLayout} style={[s.cta, showGraphic && surface.loaded && s.ctaLoaded]}>
+      {showGraphic && <GraphicBackdrop source={graphics.gold} surface={surface} />}
+      <Text style={s.ctaText}>{label}</Text>
+      <Ionicons name="arrow-forward" size={20} color={WRAGGIES.ink} />
+    </View>
+  );
+}
 const s = StyleSheet.create({
   root: { gap: 6 },
   card: { backgroundColor: "transparent" },
   press: { padding: 6, gap: 6 },
   artFrame: { overflow: "visible", alignItems: "center", justifyContent: "center" },
   name: {
+    ...premium.plaque,
+    alignSelf: "stretch",
     fontFamily: "NunitoSans_800ExtraBold",
     color: WRAGGIES.ink,
-    backgroundColor: "#FFF0CC",
+    backgroundColor: "#FFF7E6",
     borderRadius: 14,
     padding: 10,
     textAlign: "center",
     paddingHorizontal: 6,
   },
   cta: {
+    ...premium.goldButton,
     backgroundColor: WRAGGIES.gold,
     borderRadius: 14,
-    minHeight: 48,
-    padding: 10,
+    minHeight: 56,
+    paddingHorizontal: 14,
+    paddingTop: 9,
+    paddingBottom: 13,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
   },
+  ctaLoaded: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0, shadowOpacity: 0, elevation: 0 },
   ctaText: {
     color: WRAGGIES.ink,
     fontFamily: "NunitoSans_800ExtraBold",
