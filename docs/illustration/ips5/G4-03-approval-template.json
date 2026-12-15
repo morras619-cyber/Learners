@@ -10,7 +10,11 @@
       "inputFile": "g4-afrhl-die-legende-van-nandi-se-fontein-v01.png",
       "exactContentSha256": "d2569d9f7cd88257f632282ee4d4436840606ed9df8ef9a90cff4de2d196e698",
       "questionSetSha256": "f543a7c887619a2f7b9c5607804099ba064ae410aa87bb70bbe20732e2e51b32",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "06958200f3f43c1477beede945f3dc5e3e4aa0bfa646a07d3695642905d27e61",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Nandi in dry valley with small blue bird on shoulder, village in background; no water source or discovery shown. Approved final PNG."
     },
     {
       "source": "data/questions/afrhl/grade4.json",
