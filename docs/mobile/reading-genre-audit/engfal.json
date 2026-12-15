@@ -1,0 +1,4498 @@
+{
+  "sourceCommit": "711df9d939ee1f6f46b31a7a282c49f6ff1b0345",
+  "subject": "engfal",
+  "summary": {
+    "files": 9,
+    "records": 194,
+    "uniqueIds": 194,
+    "qCount": 860,
+    "counts": {
+      "story": {
+        "total": 77,
+        "art": 7,
+        "review": 1,
+        "template": 3
+      },
+      "recount": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "data": {
+        "total": 11,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "recipe": {
+        "total": 4,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "notice": {
+        "total": 4,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "poetry": {
+        "total": 17,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "weather": {
+        "total": 6,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "dialogue": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "instructions": {
+        "total": 10,
+        "art": 0,
+        "review": 1,
+        "template": 0
+      },
+      "information": {
+        "total": 12,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "advertisement": {
+        "total": 6,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "drama": {
+        "total": 8,
+        "art": 0,
+        "review": 0,
+        "template": 3
+      },
+      "newspaper": {
+        "total": 8,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "diary": {
+        "total": 2,
+        "art": 1,
+        "review": 0,
+        "template": 2
+      },
+      "report": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "email": {
+        "total": 3,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "letter": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "review": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "comic": {
+        "total": 3,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "directions": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "magazine": {
+        "total": 2,
+        "art": 0,
+        "review": 1,
+        "template": 0
+      },
+      "form": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "infographic": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "map": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "mixed": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "cartoon": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "mindmap": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "social_media": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "minutes": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      }
+    },
+    "unresolved": [],
+    "crossBank": [
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-01-W1",
+        "key": "t1-news"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-01-W2",
+        "key": "t1-news"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-01-W3",
+        "key": "t1-news"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-02-W1",
+        "key": "t1-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-02-W2",
+        "key": "t1-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-03-W1",
+        "key": "t1-persuade"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-04-W1",
+        "key": "t1-story"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T1-02-05-W1",
+        "key": "t1-play"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-01-W1",
+        "key": "t2-instructions"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-01-W2",
+        "key": "t2-instructions"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-02-W1",
+        "key": "t2-story"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-02-W2",
+        "key": "t2-story"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-03-W1",
+        "key": "t2-poem"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-03-W2",
+        "key": "t2-poem"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-04-W1",
+        "key": "t2-map"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T2-02-04-W2",
+        "key": "t2-map"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-01-W1",
+        "key": "t3-fable"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-01-W2",
+        "key": "t3-fable"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-02-W1",
+        "key": "t3-notes"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-04-W1",
+        "key": "t3-review"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-05-W1",
+        "key": "t3-comic"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T3-02-05-W2",
+        "key": "t3-comic"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T4-02-01-W1",
+        "key": "t4-myth"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T4-02-01-W2",
+        "key": "t4-myth"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T4-02-02-W1",
+        "key": "t4-directions"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T4-02-02-W2",
+        "key": "t4-directions"
+      },
+      {
+        "source": "data/questions/engfal/grade6-written.json",
+        "id": "ENGFAL-G6-T4-02-03-W1",
+        "key": "t4-poem"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-01-W1",
+        "key": "t1-story"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-01-W2",
+        "key": "t1-story"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-01-W3",
+        "key": "t1-story"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-02-W1",
+        "key": "t1-poem"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-02-W2",
+        "key": "t1-poem"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-03-W1",
+        "key": "t1-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-03-W2",
+        "key": "t1-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-04-W1",
+        "key": "t1-taxi"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-04-W2",
+        "key": "t1-taxi"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-05-W1",
+        "key": "t1-magazine"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T1-02-05-W2",
+        "key": "t1-magazine"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-01-W1",
+        "key": "t2-poster"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-01-W2",
+        "key": "t2-poster"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-02-W1",
+        "key": "t2-recipe"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-02-W2",
+        "key": "t2-recipe"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-03-W1",
+        "key": "t2-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-03-W2",
+        "key": "t2-novel"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-04-W1",
+        "key": "t2-form"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T2-02-04-W2",
+        "key": "t2-form"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-01-W1",
+        "key": "t3-radio"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-01-W2",
+        "key": "t3-radio"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-02-W1",
+        "key": "t3-research"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-02-W2",
+        "key": "t3-research"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-03-W1",
+        "key": "t3-folk"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-03-W2",
+        "key": "t3-folk"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-04-W1",
+        "key": "t3-story"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T3-02-05-W1",
+        "key": "t3-infographic"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T4-02-01-W1",
+        "key": "t4-map"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T4-02-02-W1",
+        "key": "t4-agenda"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T4-02-03-W1",
+        "key": "t4-email"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T4-02-04-W1",
+        "key": "t4-cartoon"
+      },
+      {
+        "source": "data/questions/engfal/grade7-written.json",
+        "id": "ENGFAL-G7-T4-02-04-W2",
+        "key": "t4-graph"
+      }
+    ],
+    "badMaps": [],
+    "unlinked": [],
+    "conflicts": []
+  },
+  "records": [
+    {
+      "passageId": "ENGFAL-G1-CORE-HELLO-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "hello",
+      "language": "en",
+      "title": "At the park",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-01-Q1",
+        "ENGFAL-G1-T1-03-01-Q2",
+        "ENGFAL-G1-T1-03-01-Q3",
+        "ENGFAL-G1-T1-03-01-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-CAKE-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "cake",
+      "language": "en",
+      "title": "Kayla's birthday",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-02-Q1",
+        "ENGFAL-G1-T1-03-02-Q2",
+        "ENGFAL-G1-T1-03-02-Q3",
+        "ENGFAL-G1-T1-03-02-Q7",
+        "ENGFAL-G1-T1-03-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-KITE-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "kite",
+      "language": "en",
+      "title": "The kite",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-09-Q1",
+        "ENGFAL-G1-T1-03-09-Q2",
+        "ENGFAL-G1-T1-03-09-Q3",
+        "ENGFAL-G1-T1-03-09-Q6",
+        "ENGFAL-G1-T1-03-09-Q7",
+        "ENGFAL-G1-T4-03-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-RAIN-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "rain",
+      "language": "en",
+      "title": "Rain",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-10-Q1",
+        "ENGFAL-G1-T1-03-10-Q2",
+        "ENGFAL-G1-T1-03-10-Q3",
+        "ENGFAL-G1-T1-03-10-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-PAINT-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "paint",
+      "language": "en",
+      "title": "Lost brush",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-01-Q1",
+        "ENGFAL-G1-T4-03-01-Q2",
+        "ENGFAL-G1-T4-03-01-Q3",
+        "ENGFAL-G1-T4-03-01-Q8",
+        "ENGFAL-G1-T4-03-06-Q1",
+        "ENGFAL-G1-T4-03-06-Q2",
+        "ENGFAL-G1-T4-03-06-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-MANGO-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "mango",
+      "language": "en",
+      "title": "The mango tree",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-02-Q1",
+        "ENGFAL-G1-T4-03-02-Q2",
+        "ENGFAL-G1-T4-03-02-Q3",
+        "ENGFAL-G1-T4-03-07-Q1",
+        "ENGFAL-G1-T4-03-07-Q2",
+        "ENGFAL-G1-T4-03-07-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-JERSEY-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "jersey",
+      "language": "en",
+      "title": "Too small",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-03-Q1",
+        "ENGFAL-G1-T4-03-03-Q2",
+        "ENGFAL-G1-T4-03-03-Q3",
+        "ENGFAL-G1-T4-03-03-Q8",
+        "ENGFAL-G1-T4-03-08-Q1",
+        "ENGFAL-G1-T4-03-08-Q2",
+        "ENGFAL-G1-T4-03-08-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-BISCUITS-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "biscuits",
+      "language": "en",
+      "title": "Baking day",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-04-Q1",
+        "ENGFAL-G1-T4-03-04-Q2",
+        "ENGFAL-G1-T4-03-04-Q3",
+        "ENGFAL-G1-T4-03-09-Q1",
+        "ENGFAL-G1-T4-03-09-Q2",
+        "ENGFAL-G1-T4-03-09-Q3",
+        "ENGFAL-G1-T4-03-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-RAINBOW-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "rainbow",
+      "language": "en",
+      "title": "After the rain",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-04-Q8",
+        "ENGFAL-G1-T4-03-05-Q1",
+        "ENGFAL-G1-T4-03-05-Q2",
+        "ENGFAL-G1-T4-03-05-Q3",
+        "ENGFAL-G1-T4-03-05-Q8",
+        "ENGFAL-G1-T4-03-09-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Simple event sequence, not an explanation of rainbow formation."
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-SWINGS-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "swings",
+      "language": "en",
+      "title": "The swings",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-01-Q4",
+        "ENGFAL-G1-T1-03-01-Q5",
+        "ENGFAL-G1-T1-03-01-Q6",
+        "ENGFAL-G1-T1-03-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-PARTY-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "party",
+      "language": "en",
+      "title": "Sipho's birthday",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-02-Q4",
+        "ENGFAL-G1-T1-03-02-Q5",
+        "ENGFAL-G1-T1-03-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-PUPPY-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "puppy",
+      "language": "en",
+      "title": "A new puppy",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-09-Q4",
+        "ENGFAL-G1-T1-03-09-Q5",
+        "ENGFAL-G1-T1-03-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-MUD-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "mud",
+      "language": "en",
+      "title": "Muddy feet",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T1-03-10-Q4",
+        "ENGFAL-G1-T1-03-10-Q5",
+        "ENGFAL-G1-T1-03-10-Q6",
+        "ENGFAL-G1-T1-03-10-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-GOAT-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "goat",
+      "language": "en",
+      "title": "The lost goat",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-01-Q4",
+        "ENGFAL-G1-T4-03-01-Q5",
+        "ENGFAL-G1-T4-03-01-Q6",
+        "ENGFAL-G1-T4-03-01-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-BALL-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "ball",
+      "language": "en",
+      "title": "The window",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-02-Q4",
+        "ENGFAL-G1-T4-03-02-Q5",
+        "ENGFAL-G1-T4-03-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-SWEETS-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "sweets",
+      "language": "en",
+      "title": "Sharing",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-02-Q7",
+        "ENGFAL-G1-T4-03-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-BUS-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "bus",
+      "language": "en",
+      "title": "The late bus",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-03-Q4",
+        "ENGFAL-G1-T4-03-03-Q5",
+        "ENGFAL-G1-T4-03-03-Q6",
+        "ENGFAL-G1-T4-03-03-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-BEACH-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "beach",
+      "language": "en",
+      "title": "At the beach",
+      "genre": "recount",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-04-Q4",
+        "ENGFAL-G1-T4-03-04-Q5",
+        "ENGFAL-G1-T4-03-04-Q6",
+        "ENGFAL-G1-T4-03-04-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "First-person description of outing and finding shell."
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-SHOP-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "shop",
+      "language": "en",
+      "title": "At the shop",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-05-Q4",
+        "ENGFAL-G1-T4-03-05-Q5",
+        "ENGFAL-G1-T4-03-05-Q6",
+        "ENGFAL-G1-T4-03-05-Q7",
+        "ENGFAL-G1-T4-03-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-GARDEN-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "garden",
+      "language": "en",
+      "title": "Gogo's garden",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-06-Q4",
+        "ENGFAL-G1-T4-03-06-Q5",
+        "ENGFAL-G1-T4-03-06-Q6",
+        "ENGFAL-G1-T4-03-06-Q7",
+        "ENGFAL-G1-T4-03-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-QUEUE-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "queue",
+      "language": "en",
+      "title": "The slide",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-07-Q4",
+        "ENGFAL-G1-T4-03-07-Q5",
+        "ENGFAL-G1-T4-03-07-Q6",
+        "ENGFAL-G1-T4-03-07-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-DOG-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "dog",
+      "language": "en",
+      "title": "Waiting",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-08-Q4",
+        "ENGFAL-G1-T4-03-08-Q5",
+        "ENGFAL-G1-T4-03-08-Q6",
+        "ENGFAL-G1-T4-03-08-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G1-CORE-CAT-EN",
+      "source": "data/questions/engfal/grade1.json",
+      "sourceBlobSha": "d0c421afe4ad9513ace3c85acd050bc63b73bec2",
+      "key": "cat",
+      "language": "en",
+      "title": "Kiki",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G1-T4-03-09-Q4",
+        "ENGFAL-G1-T4-03-09-Q5",
+        "ENGFAL-G1-T4-03-09-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Character has a need and is fed."
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-BOX-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "box",
+      "language": "en",
+      "title": "The big box",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T1-04-03-Q1",
+        "ENGFAL-G2-T1-04-03-Q2",
+        "ENGFAL-G2-T1-04-03-Q3",
+        "ENGFAL-G2-T1-04-04-Q1",
+        "ENGFAL-G2-T1-04-04-Q2",
+        "ENGFAL-G2-T1-04-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-PAPER-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "paper",
+      "language": "en",
+      "title": "The torn picture",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-01-Q1",
+        "ENGFAL-G2-T4-04-01-Q2",
+        "ENGFAL-G2-T4-04-01-Q3",
+        "ENGFAL-G2-T4-04-01-Q4",
+        "ENGFAL-G2-T4-04-01-Q5",
+        "ENGFAL-G2-T4-04-02-Q1",
+        "ENGFAL-G2-T4-04-02-Q2",
+        "ENGFAL-G2-T4-04-02-Q3",
+        "ENGFAL-G2-T4-04-02-Q4",
+        "ENGFAL-G2-T4-04-02-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-QUEEN-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "queen",
+      "language": "en",
+      "title": "A strong queen",
+      "genre": "story",
+      "subtype": "historical_narrative",
+      "review": "needs_content_review",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-03-Q1",
+        "ENGFAL-G2-T4-04-03-Q2",
+        "ENGFAL-G2-T4-04-03-Q3",
+        "ENGFAL-G2-T4-04-03-Q4",
+        "ENGFAL-G2-T4-04-03-Q5",
+        "ENGFAL-G2-T4-04-04-Q1",
+        "ENGFAL-G2-T4-04-04-Q2",
+        "ENGFAL-G2-T4-04-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Narrative about Amina; factual status not independently established."
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-BULLY-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "bully",
+      "language": "en",
+      "title": "Speak up",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-05-Q1",
+        "ENGFAL-G2-T4-04-05-Q2",
+        "ENGFAL-G2-T4-04-05-Q3",
+        "ENGFAL-G2-T4-04-05-Q4",
+        "ENGFAL-G2-T4-04-05-Q5",
+        "ENGFAL-G2-T4-04-06-Q1",
+        "ENGFAL-G2-T4-04-06-Q2",
+        "ENGFAL-G2-T4-04-06-Q3",
+        "ENGFAL-G2-T4-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-PLASTIC-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "plastic",
+      "language": "en",
+      "title": "Clean beach",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-07-Q1",
+        "ENGFAL-G2-T4-04-07-Q2",
+        "ENGFAL-G2-T4-04-07-Q3",
+        "ENGFAL-G2-T4-04-07-Q4",
+        "ENGFAL-G2-T4-04-07-Q5",
+        "ENGFAL-G2-T4-04-08-Q1",
+        "ENGFAL-G2-T4-04-08-Q2",
+        "ENGFAL-G2-T4-04-08-Q3",
+        "ENGFAL-G2-T4-04-08-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-PHONES-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "phones",
+      "language": "en",
+      "title": "Who has a phone?",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-06-08-Q1",
+        "ENGFAL-G2-T4-06-08-Q2",
+        "ENGFAL-G2-T4-06-08-Q3",
+        "ENGFAL-G2-T4-06-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-FRUIT-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "fruit",
+      "language": "en",
+      "title": "Fruit we like",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-06-09-Q1",
+        "ENGFAL-G2-T4-06-09-Q2",
+        "ENGFAL-G2-T4-06-09-Q3",
+        "ENGFAL-G2-T4-06-09-Q7",
+        "ENGFAL-G2-T4-06-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-PARTY-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "party",
+      "language": "en",
+      "title": "A party for Gogo",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T1-04-03-Q4",
+        "ENGFAL-G2-T1-04-03-Q5",
+        "ENGFAL-G2-T1-04-03-Q6",
+        "ENGFAL-G2-T1-04-03-Q7",
+        "ENGFAL-G2-T1-04-03-Q8",
+        "ENGFAL-G2-T1-04-04-Q4",
+        "ENGFAL-G2-T1-04-04-Q5",
+        "ENGFAL-G2-T1-04-04-Q6",
+        "ENGFAL-G2-T1-04-04-Q7",
+        "ENGFAL-G2-T1-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-KITE-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "kite",
+      "language": "en",
+      "title": "The stuck kite",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-01-Q6",
+        "ENGFAL-G2-T4-04-01-Q7",
+        "ENGFAL-G2-T4-04-01-Q8",
+        "ENGFAL-G2-T4-04-02-Q6",
+        "ENGFAL-G2-T4-04-02-Q7",
+        "ENGFAL-G2-T4-04-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-STATUE-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "statue",
+      "language": "en",
+      "title": "The clay statue",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-03-Q6",
+        "ENGFAL-G2-T4-04-03-Q7",
+        "ENGFAL-G2-T4-04-03-Q8",
+        "ENGFAL-G2-T4-04-04-Q4",
+        "ENGFAL-G2-T4-04-04-Q5",
+        "ENGFAL-G2-T4-04-04-Q6",
+        "ENGFAL-G2-T4-04-04-Q7",
+        "ENGFAL-G2-T4-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Narrative of class making statue after reading about teacher."
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-GLASSES-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "glasses",
+      "language": "en",
+      "title": "New glasses",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-05-Q6",
+        "ENGFAL-G2-T4-04-05-Q7",
+        "ENGFAL-G2-T4-04-05-Q8",
+        "ENGFAL-G2-T4-04-06-Q4",
+        "ENGFAL-G2-T4-04-06-Q5",
+        "ENGFAL-G2-T4-04-06-Q6",
+        "ENGFAL-G2-T4-04-06-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-SONG-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "song",
+      "language": "en",
+      "title": "A song for Sunrise Home",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-04-07-Q6",
+        "ENGFAL-G2-T4-04-07-Q7",
+        "ENGFAL-G2-T4-04-07-Q8",
+        "ENGFAL-G2-T4-04-08-Q4",
+        "ENGFAL-G2-T4-04-08-Q5",
+        "ENGFAL-G2-T4-04-08-Q6",
+        "ENGFAL-G2-T4-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-PETS-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "pets",
+      "language": "en",
+      "title": "Our pets",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-06-08-Q4",
+        "ENGFAL-G2-T4-06-08-Q5",
+        "ENGFAL-G2-T4-06-08-Q6",
+        "ENGFAL-G2-T4-06-08-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G2-CORE-TRANSPORT-EN",
+      "source": "data/questions/engfal/grade2.json",
+      "sourceBlobSha": "95967bb04ccb852df9d3b7917239bf34f7168c48",
+      "key": "transport",
+      "language": "en",
+      "title": "How we come to school",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G2-T4-06-09-Q4",
+        "ENGFAL-G2-T4-06-09-Q5",
+        "ENGFAL-G2-T4-06-09-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-KITE-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "kite",
+      "language": "en",
+      "title": "The red kite",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T1-04-01-Q1",
+        "ENGFAL-G3-T1-04-01-Q2",
+        "ENGFAL-G3-T1-04-01-Q3",
+        "ENGFAL-G3-T1-04-01-Q4",
+        "ENGFAL-G3-T1-04-01-Q5",
+        "ENGFAL-G3-T1-04-01-Q6",
+        "ENGFAL-G3-T1-04-01-Q7",
+        "ENGFAL-G3-T1-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-STORM-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "storm",
+      "language": "en",
+      "title": "Dark clouds",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-01-Q1",
+        "ENGFAL-G3-T4-04-01-Q2",
+        "ENGFAL-G3-T4-04-01-Q3",
+        "ENGFAL-G3-T4-04-01-Q4",
+        "ENGFAL-G3-T4-04-01-Q5",
+        "ENGFAL-G3-T4-04-01-Q6",
+        "ENGFAL-G3-T4-04-01-Q7",
+        "ENGFAL-G3-T4-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-GARDEN-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "garden",
+      "language": "en",
+      "title": "Our school garden",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-02-Q1",
+        "ENGFAL-G3-T4-04-02-Q2",
+        "ENGFAL-G3-T4-04-02-Q3",
+        "ENGFAL-G3-T4-04-02-Q4",
+        "ENGFAL-G3-T4-04-02-Q5",
+        "ENGFAL-G3-T4-04-02-Q6",
+        "ENGFAL-G3-T4-04-02-Q7",
+        "ENGFAL-G3-T4-04-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-PUPPY-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "puppy",
+      "language": "en",
+      "title": "The puppy at the gate",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-03-Q1",
+        "ENGFAL-G3-T4-04-03-Q2",
+        "ENGFAL-G3-T4-04-03-Q3",
+        "ENGFAL-G3-T4-04-03-Q4",
+        "ENGFAL-G3-T4-04-03-Q5",
+        "ENGFAL-G3-T4-04-03-Q6",
+        "ENGFAL-G3-T4-04-03-Q7",
+        "ENGFAL-G3-T4-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-SPELLING-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "spelling",
+      "language": "en",
+      "title": "The spelling test",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-04-Q1",
+        "ENGFAL-G3-T4-04-04-Q2",
+        "ENGFAL-G3-T4-04-04-Q3",
+        "ENGFAL-G3-T4-04-04-Q4",
+        "ENGFAL-G3-T4-04-04-Q5",
+        "ENGFAL-G3-T4-04-04-Q6",
+        "ENGFAL-G3-T4-04-04-Q7",
+        "ENGFAL-G3-T4-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-NEWGIRL-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "newgirl",
+      "language": "en",
+      "title": "The new girl",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-05-Q1",
+        "ENGFAL-G3-T4-04-05-Q2",
+        "ENGFAL-G3-T4-04-05-Q3",
+        "ENGFAL-G3-T4-04-05-Q4",
+        "ENGFAL-G3-T4-04-05-Q5",
+        "ENGFAL-G3-T4-04-05-Q6",
+        "ENGFAL-G3-T4-04-05-Q7",
+        "ENGFAL-G3-T4-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-BAG-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "bag",
+      "language": "en",
+      "title": "The purple bag",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-06-Q1",
+        "ENGFAL-G3-T4-04-06-Q2",
+        "ENGFAL-G3-T4-04-06-Q3",
+        "ENGFAL-G3-T4-04-06-Q4",
+        "ENGFAL-G3-T4-04-06-Q5",
+        "ENGFAL-G3-T4-04-06-Q6",
+        "ENGFAL-G3-T4-04-06-Q7",
+        "ENGFAL-G3-T4-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-STARS-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "stars",
+      "language": "en",
+      "title": "A night on the farm",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-07-Q1",
+        "ENGFAL-G3-T4-04-07-Q2",
+        "ENGFAL-G3-T4-04-07-Q3",
+        "ENGFAL-G3-T4-04-07-Q4",
+        "ENGFAL-G3-T4-04-07-Q5",
+        "ENGFAL-G3-T4-04-07-Q6",
+        "ENGFAL-G3-T4-04-07-Q7",
+        "ENGFAL-G3-T4-04-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G3-CORE-MUSEUM-EN",
+      "source": "data/questions/engfal/grade3.json",
+      "sourceBlobSha": "5faeef145d2f71601630fd1bd992b5e8e07e791b",
+      "key": "museum",
+      "language": "en",
+      "title": "Our trip to the museum",
+      "genre": "recount",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G3-T4-04-08-Q1",
+        "ENGFAL-G3-T4-04-08-Q2",
+        "ENGFAL-G3-T4-04-08-Q3",
+        "ENGFAL-G3-T4-04-08-Q4",
+        "ENGFAL-G3-T4-04-08-Q5",
+        "ENGFAL-G3-T4-04-08-Q6",
+        "ENGFAL-G3-T4-04-08-Q7",
+        "ENGFAL-G3-T4-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "First-person chronological school trip."
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-TABLE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-table",
+      "language": "en",
+      "title": "Our class pets",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-01-Q1",
+        "ENGFAL-G4-T1-02-01-Q2",
+        "ENGFAL-G4-T1-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-NOVELETTE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-novelette",
+      "language": "en",
+      "title": "From 'Thabo and the Lost Goat'",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-02-Q1",
+        "ENGFAL-G4-T1-02-02-Q2",
+        "ENGFAL-G4-T1-02-02-Q3",
+        "ENGFAL-G4-T1-02-02-Q4",
+        "ENGFAL-G4-T1-02-02-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-engfal-thabo-and-the-lost-goat-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The New Ball",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-03-Q1",
+        "ENGFAL-G4-T1-02-03-Q2",
+        "ENGFAL-G4-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-engfal-the-new-ball-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-RECIPE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-recipe",
+      "language": "en",
+      "title": "Recipe: Banana smoothie",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-04-Q1",
+        "ENGFAL-G4-T1-02-04-Q2",
+        "ENGFAL-G4-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-POSTER-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-poster",
+      "language": "en",
+      "title": "Poster: School Fun Day",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-05-Q1",
+        "ENGFAL-G4-T1-02-05-Q2",
+        "ENGFAL-G4-T1-02-05-Q3",
+        "ENGFAL-G4-T1-02-05-Q4",
+        "ENGFAL-G4-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-poem",
+      "language": "en",
+      "title": "The Rain",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-01-Q1",
+        "ENGFAL-G4-T2-02-01-Q2",
+        "ENGFAL-G4-T2-02-01-Q3",
+        "ENGFAL-G4-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-WEATHER-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-weather",
+      "language": "en",
+      "title": "Weather for Saturday",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-02-Q1",
+        "ENGFAL-G4-T2-02-02-Q2",
+        "ENGFAL-G4-T2-02-02-Q3",
+        "ENGFAL-G4-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-DIALOGUE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-dialogue",
+      "language": "en",
+      "title": "At the shop",
+      "genre": "dialogue",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-03-Q1",
+        "ENGFAL-G4-T2-02-03-Q2",
+        "ENGFAL-G4-T2-02-03-Q3",
+        "ENGFAL-G4-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-ROAD-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-road",
+      "language": "en",
+      "title": "How to cross the road safely",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-04-Q1",
+        "ENGFAL-G4-T2-02-04-Q2",
+        "ENGFAL-G4-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MYTH-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-myth",
+      "language": "en",
+      "title": "Why the Sun and Moon Live in the Sky (a myth)",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-01-Q1",
+        "ENGFAL-G4-T3-02-01-Q2",
+        "ENGFAL-G4-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-NOTES-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-notes",
+      "language": "en",
+      "title": "Research notes: What is a poem?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-02-Q1",
+        "ENGFAL-G4-T3-02-02-Q2",
+        "ENGFAL-G4-T3-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-POEM-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-poem",
+      "language": "en",
+      "title": "My Cat",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-04-Q1",
+        "ENGFAL-G4-T3-02-04-Q2",
+        "ENGFAL-G4-T3-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-ADVERT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-advert",
+      "language": "en",
+      "title": "Advert: YUMMY Juice",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-05-Q1",
+        "ENGFAL-G4-T3-02-05-Q2",
+        "ENGFAL-G4-T3-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-STORY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-story",
+      "language": "en",
+      "title": "The Lost Shoe",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-01-Q1",
+        "ENGFAL-G4-T4-02-01-Q2",
+        "ENGFAL-G4-T4-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-engfal-the-lost-shoe-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-PLAY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-play",
+      "language": "en",
+      "title": "The Big Carrot (a short play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-02-Q1",
+        "ENGFAL-G4-T4-02-02-Q2",
+        "ENGFAL-G4-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "drama",
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-news",
+      "language": "en",
+      "title": "Learners plant 100 trees",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-03-Q1",
+        "ENGFAL-G4-T4-02-03-Q2",
+        "ENGFAL-G4-T4-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-TRANSPORT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-transport",
+      "language": "en",
+      "title": "How Grade 4 learners get to school",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-01-Q4",
+        "ENGFAL-G4-T1-02-01-Q5",
+        "ENGFAL-G4-T1-02-01-Q6",
+        "ENGFAL-G4-T1-02-01-Q7",
+        "ENGFAL-G4-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-DIARY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-diary",
+      "language": "en",
+      "title": "From the novelette 'Ayanda's New School': Ayanda's diary",
+      "genre": "diary",
+      "subtype": "personal",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-02-Q6",
+        "ENGFAL-G4-T1-02-02-Q7",
+        "ENGFAL-G4-T1-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "diary",
+      "illustration": "g4-engfal-ayandas-diary-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-BUS-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-bus",
+      "language": "en",
+      "title": "A Seat on the Bus",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-03-Q4",
+        "ENGFAL-G4-T1-02-03-Q5",
+        "ENGFAL-G4-T1-02-03-Q6",
+        "ENGFAL-G4-T1-02-03-Q7",
+        "ENGFAL-G4-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-FRUITSALAD-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-fruitsalad",
+      "language": "en",
+      "title": "Recipe: Easy fruit salad (for 4 people)",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-04-Q4",
+        "ENGFAL-G4-T1-02-04-Q5",
+        "ENGFAL-G4-T1-02-04-Q6",
+        "ENGFAL-G4-T1-02-04-Q7",
+        "ENGFAL-G4-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T1-NOTICE-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t1-notice",
+      "language": "en",
+      "title": "Notice",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T1-02-05-Q5",
+        "ENGFAL-G4-T1-02-05-Q6",
+        "ENGFAL-G4-T1-02-05-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-limerick",
+      "language": "en",
+      "title": "The Monkey (a limerick)",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-01-Q4",
+        "ENGFAL-G4-T2-02-01-Q5",
+        "ENGFAL-G4-T2-02-01-Q6",
+        "ENGFAL-G4-T2-02-01-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-COLDFRONT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-coldfront",
+      "language": "en",
+      "title": "Weather report: Monday 10 June",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-02-Q4",
+        "ENGFAL-G4-T2-02-02-Q5",
+        "ENGFAL-G4-T2-02-02-Q6",
+        "ENGFAL-G4-T2-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-JERSEY-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-jersey",
+      "language": "en",
+      "title": "The Lost Jersey (a dialogue)",
+      "genre": "dialogue",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-03-Q4",
+        "ENGFAL-G4-T2-02-03-Q5",
+        "ENGFAL-G4-T2-02-03-Q6",
+        "ENGFAL-G4-T2-02-03-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-HANDWASH-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t2-handwash",
+      "language": "en",
+      "title": "How to wash your hands",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T2-02-04-Q4",
+        "ENGFAL-G4-T2-02-04-Q5",
+        "ENGFAL-G4-T2-02-04-Q6",
+        "ENGFAL-G4-T2-02-04-Q7",
+        "ENGFAL-G4-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-OWL-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-owl",
+      "language": "en",
+      "title": "Why Owl Sleeps in the Day (a myth)",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-01-Q4",
+        "ENGFAL-G4-T3-02-01-Q5",
+        "ENGFAL-G4-T3-02-01-Q6",
+        "ENGFAL-G4-T3-02-01-Q7",
+        "ENGFAL-G4-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MYTHNOTES-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-mythnotes",
+      "language": "en",
+      "title": "Research notes: Myths and legends",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-02-Q4",
+        "ENGFAL-G4-T3-02-02-Q5",
+        "ENGFAL-G4-T3-02-02-Q6",
+        "ENGFAL-G4-T3-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-market",
+      "language": "en",
+      "title": "Market Day",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-04-Q4",
+        "ENGFAL-G4-T3-02-04-Q5",
+        "ENGFAL-G4-T3-02-04-Q6",
+        "ENGFAL-G4-T3-02-04-Q7",
+        "ENGFAL-G4-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-SHOES-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t3-shoes",
+      "language": "en",
+      "title": "Advert: STEPWELL School Shoes",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T3-02-05-Q4",
+        "ENGFAL-G4-T3-02-05-Q5",
+        "ENGFAL-G4-T3-02-05-Q6",
+        "ENGFAL-G4-T3-02-05-Q7",
+        "ENGFAL-G4-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-STORM-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-storm",
+      "language": "en",
+      "title": "The Big Storm",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-01-Q4",
+        "ENGFAL-G4-T4-02-01-Q5",
+        "ENGFAL-G4-T4-02-01-Q6",
+        "ENGFAL-G4-T4-02-01-Q7",
+        "ENGFAL-G4-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-TALENT-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-talent",
+      "language": "en",
+      "title": "The Talent Show (a short play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-02-Q4",
+        "ENGFAL-G4-T4-02-02-Q5",
+        "ENGFAL-G4-T4-02-02-Q6",
+        "ENGFAL-G4-T4-02-02-Q7",
+        "ENGFAL-G4-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "drama",
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "source": "data/questions/engfal/grade4.json",
+      "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+      "key": "t4-blankets",
+      "language": "en",
+      "title": "Learners collect 500 blankets for winter",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G4-T4-02-03-Q4",
+        "ENGFAL-G4-T4-02-03-Q5",
+        "ENGFAL-G4-T4-02-03-Q6",
+        "ENGFAL-G4-T4-02-03-Q7",
+        "ENGFAL-G4-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-INFO-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-info",
+      "language": "en",
+      "title": "Our school garden (with a picture)",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-01-Q1",
+        "ENGFAL-G5-T1-02-01-Q2",
+        "ENGFAL-G5-T1-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NOVELLA-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-novella",
+      "language": "en",
+      "title": "From 'Zinzi and the Talking Drum'",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-02-Q1",
+        "ENGFAL-G5-T1-02-02-Q2",
+        "ENGFAL-G5-T1-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The Spelling Test",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-03-Q1",
+        "ENGFAL-G5-T1-02-03-Q2",
+        "ENGFAL-G5-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-news",
+      "language": "en",
+      "title": "Library opens in Khayelitsha",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-04-Q1",
+        "ENGFAL-G5-T1-02-04-Q2",
+        "ENGFAL-G5-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-PLANT-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-plant",
+      "language": "en",
+      "title": "How to plant a seed",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-05-Q1",
+        "ENGFAL-G5-T1-02-05-Q2",
+        "ENGFAL-G5-T1-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-POEM-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-poem",
+      "language": "en",
+      "title": "Soccer Saturday",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-01-Q1",
+        "ENGFAL-G5-T2-02-01-Q2",
+        "ENGFAL-G5-T2-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-WEATHER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-weather",
+      "language": "en",
+      "title": "Weather report for Monday",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-02-Q1",
+        "ENGFAL-G5-T2-02-02-Q2",
+        "ENGFAL-G5-T2-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-PLAY-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-play",
+      "language": "en",
+      "title": "The Missing Lunchbox (a play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-03-Q1",
+        "ENGFAL-G5-T2-02-03-Q2",
+        "ENGFAL-G5-T2-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-REPORT-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-report",
+      "language": "en",
+      "title": "Report: Our favourite fruit",
+      "genre": "report",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-04-Q1",
+        "ENGFAL-G5-T2-02-04-Q2",
+        "ENGFAL-G5-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-LEGEND-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-legend",
+      "language": "en",
+      "title": "The Legend of Naledi's Spring",
+      "genre": "story",
+      "subtype": "legend",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-01-Q1",
+        "ENGFAL-G5-T3-02-01-Q2",
+        "ENGFAL-G5-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-NOTES-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-notes",
+      "language": "en",
+      "title": "Research notes: What is folklore?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-02-Q1",
+        "ENGFAL-G5-T3-02-02-Q2",
+        "ENGFAL-G5-T3-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-ADVERT-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-advert",
+      "language": "en",
+      "title": "Advert: SUPER STAR Bicycles",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-04-Q1",
+        "ENGFAL-G5-T3-02-04-Q2",
+        "ENGFAL-G5-T3-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-POEM-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-poem",
+      "language": "en",
+      "title": "The Baobab",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-05-Q1",
+        "ENGFAL-G5-T3-02-05-Q2",
+        "ENGFAL-G5-T3-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-FABLE-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-fable",
+      "language": "en",
+      "title": "The Hare and the Tortoise",
+      "genre": "story",
+      "subtype": "fable",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-01-Q1",
+        "ENGFAL-G5-T4-02-01-Q2",
+        "ENGFAL-G5-T4-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-DIAGRAM-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-diagram",
+      "language": "en",
+      "title": "The water cycle (with a diagram)",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-02-Q1",
+        "ENGFAL-G5-T4-02-02-Q2",
+        "ENGFAL-G5-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-GRAPH-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-graph",
+      "language": "en",
+      "title": "Bar graph: Books read in a month",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-03-Q1",
+        "ENGFAL-G5-T4-02-03-Q2",
+        "ENGFAL-G5-T4-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-PENGUIN-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-penguin",
+      "language": "en",
+      "title": "The African Penguin (with a picture and a map)",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-01-Q4",
+        "ENGFAL-G5-T1-02-01-Q5",
+        "ENGFAL-G5-T1-02-01-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-EMAIL-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-email",
+      "language": "en",
+      "title": "An email from Emily",
+      "genre": "email",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-01-Q7",
+        "ENGFAL-G5-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-FARM-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-farm",
+      "language": "en",
+      "title": "From 'A Summer on Kloof Farm'",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-02-Q4",
+        "ENGFAL-G5-T1-02-02-Q5",
+        "ENGFAL-G5-T1-02-02-Q6",
+        "ENGFAL-G5-T1-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-KITE-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-kite",
+      "language": "en",
+      "title": "The Torn Kite",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-03-Q4",
+        "ENGFAL-G5-T1-02-03-Q5",
+        "ENGFAL-G5-T1-02-03-Q6",
+        "ENGFAL-G5-T1-02-03-Q7",
+        "ENGFAL-G5-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-river",
+      "language": "en",
+      "title": "Learners clean up river",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-04-Q4",
+        "ENGFAL-G5-T1-02-04-Q5",
+        "ENGFAL-G5-T1-02-04-Q6",
+        "ENGFAL-G5-T1-02-04-Q7",
+        "ENGFAL-G5-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-FEEDER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t1-feeder",
+      "language": "en",
+      "title": "How to make a bird feeder",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T1-02-05-Q4",
+        "ENGFAL-G5-T1-02-05-Q5",
+        "ENGFAL-G5-T1-02-05-Q6",
+        "ENGFAL-G5-T1-02-05-Q7",
+        "ENGFAL-G5-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-rain",
+      "language": "en",
+      "title": "Rain on the Tin Roof (the last line is missing)",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-01-Q4",
+        "ENGFAL-G5-T2-02-01-Q5",
+        "ENGFAL-G5-T2-02-01-Q6",
+        "ENGFAL-G5-T2-02-01-Q7",
+        "ENGFAL-G5-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-FORECAST-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-forecast",
+      "language": "en",
+      "title": "Weather for Wednesday (with a map)",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-02-Q4",
+        "ENGFAL-G5-T2-02-02-Q5",
+        "ENGFAL-G5-T2-02-02-Q6",
+        "ENGFAL-G5-T2-02-02-Q7",
+        "ENGFAL-G5-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-POWER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-power",
+      "language": "en",
+      "title": "The Cake for Fun Day (a play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-03-Q4",
+        "ENGFAL-G5-T2-02-03-Q5",
+        "ENGFAL-G5-T2-02-03-Q6",
+        "ENGFAL-G5-T2-02-03-Q7",
+        "ENGFAL-G5-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-LITTER-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t2-litter",
+      "language": "en",
+      "title": "Report: Litter on Clean-Up Day (with a bar graph)",
+      "genre": "report",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T2-02-04-Q4",
+        "ENGFAL-G5-T2-02-04-Q5",
+        "ENGFAL-G5-T2-02-04-Q6",
+        "ENGFAL-G5-T2-02-04-Q7",
+        "ENGFAL-G5-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-HADEDA-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-hadeda",
+      "language": "en",
+      "title": "Why Hadeda Calls at Sunrise (a myth)",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-01-Q4",
+        "ENGFAL-G5-T3-02-01-Q5",
+        "ENGFAL-G5-T3-02-01-Q6",
+        "ENGFAL-G5-T3-02-01-Q7",
+        "ENGFAL-G5-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-RESEARCH-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-research",
+      "language": "en",
+      "title": "Research notes: Poems and plays",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-02-Q4",
+        "ENGFAL-G5-T3-02-02-Q5",
+        "ENGFAL-G5-T3-02-02-Q6",
+        "ENGFAL-G5-T3-02-02-Q7",
+        "ENGFAL-G5-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-FUNRUN-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-funrun",
+      "language": "en",
+      "title": "Advert: Family Fun Run",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-04-Q4",
+        "ENGFAL-G5-T3-02-04-Q5",
+        "ENGFAL-G5-T3-02-04-Q6",
+        "ENGFAL-G5-T3-02-04-Q7",
+        "ENGFAL-G5-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t3-taxi",
+      "language": "en",
+      "title": "The Taxi Rank",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T3-02-05-Q4",
+        "ENGFAL-G5-T3-02-05-Q5",
+        "ENGFAL-G5-T3-02-05-Q6",
+        "ENGFAL-G5-T3-02-05-Q7",
+        "ENGFAL-G5-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-ROCK-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-rock",
+      "language": "en",
+      "title": "The Legend of the Singing Rock",
+      "genre": "story",
+      "subtype": "legend",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-01-Q4",
+        "ENGFAL-G5-T4-02-01-Q5",
+        "ENGFAL-G5-T4-02-01-Q6",
+        "ENGFAL-G5-T4-02-01-Q7",
+        "ENGFAL-G5-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-FROG-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-frog",
+      "language": "en",
+      "title": "The life cycle of a frog (with a diagram)",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-02-Q4",
+        "ENGFAL-G5-T4-02-02-Q5",
+        "ENGFAL-G5-T4-02-02-Q6",
+        "ENGFAL-G5-T4-02-02-Q7",
+        "ENGFAL-G5-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T4-TREES-EN",
+      "source": "data/questions/engfal/grade5.json",
+      "sourceBlobSha": "1c1be4e4b34993c77753b18ddd29ae29b5000195",
+      "key": "t4-trees",
+      "language": "en",
+      "title": "Arbor Day: trees planted by each grade",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G5-T4-02-03-Q4",
+        "ENGFAL-G5-T4-02-03-Q5",
+        "ENGFAL-G5-T4-02-03-Q6",
+        "ENGFAL-G5-T4-02-03-Q7",
+        "ENGFAL-G5-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-news",
+      "language": "en",
+      "title": "Girls' team goes to the national finals",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-01-Q1",
+        "ENGFAL-G6-T1-02-01-Q2",
+        "ENGFAL-G6-T1-02-01-Q3",
+        "ENGFAL-G6-T1-02-01-Q4"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-02-01-W1",
+        "ENGFAL-G6-T1-02-01-W2",
+        "ENGFAL-G6-T1-02-01-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NOVEL-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-novel",
+      "language": "en",
+      "title": "From 'The Secret Path' - Chapter 3",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-02-Q1",
+        "ENGFAL-G6-T1-02-02-Q2",
+        "ENGFAL-G6-T1-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-02-02-W1",
+        "ENGFAL-G6-T1-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-PERSUADE-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-persuade",
+      "language": "en",
+      "title": "Letter: Let us have a longer break!",
+      "genre": "letter",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-03-Q1",
+        "ENGFAL-G6-T1-02-03-Q2",
+        "ENGFAL-G6-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The Phone",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-04-Q1",
+        "ENGFAL-G6-T1-02-04-Q2",
+        "ENGFAL-G6-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-02-04-W1"
+      ],
+      "existingReviewedTemplate": "story",
+      "illustration": "the-phone-v01.webp"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-PLAY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-play",
+      "language": "en",
+      "title": "The Science Project (a play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-05-Q1",
+        "ENGFAL-G6-T1-02-05-Q2",
+        "ENGFAL-G6-T1-02-05-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-02-05-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-INSTRUCTIONS-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-instructions",
+      "language": "en",
+      "title": "How to make a bird feeder",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-01-Q1",
+        "ENGFAL-G6-T2-02-01-Q2",
+        "ENGFAL-G6-T2-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T2-02-01-W1",
+        "ENGFAL-G6-T2-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-STORY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-story",
+      "language": "en",
+      "title": "Granny's Radio",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-02-Q1",
+        "ENGFAL-G6-T2-02-02-Q2",
+        "ENGFAL-G6-T2-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T2-02-02-W1",
+        "ENGFAL-G6-T2-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-poem",
+      "language": "en",
+      "title": "The Train",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-03-Q1",
+        "ENGFAL-G6-T2-02-03-Q2",
+        "ENGFAL-G6-T2-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T2-02-03-W1",
+        "ENGFAL-G6-T2-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-MAP-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-map",
+      "language": "en",
+      "title": "Weather map (described in words)",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-04-Q1",
+        "ENGFAL-G6-T2-02-04-Q2",
+        "ENGFAL-G6-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T2-02-04-W1",
+        "ENGFAL-G6-T2-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-FABLE-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-fable",
+      "language": "en",
+      "title": "The Crow and the Water Jug (a fable)",
+      "genre": "story",
+      "subtype": "fable",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-01-Q1",
+        "ENGFAL-G6-T3-02-01-Q2",
+        "ENGFAL-G6-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T3-02-01-W1",
+        "ENGFAL-G6-T3-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-NOTES-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-notes",
+      "language": "en",
+      "title": "Research notes: Parts of a play",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-02-Q1",
+        "ENGFAL-G6-T3-02-02-Q2",
+        "ENGFAL-G6-T3-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T3-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-REVIEW-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-review",
+      "language": "en",
+      "title": "Review: 'Mama's Kitchen' at the Civic Theatre",
+      "genre": "review",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-04-Q1",
+        "ENGFAL-G6-T3-02-04-Q2",
+        "ENGFAL-G6-T3-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T3-02-04-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-COMIC-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-comic",
+      "language": "en",
+      "title": "Comic strip (described in words)",
+      "genre": "comic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-05-Q1",
+        "ENGFAL-G6-T3-02-05-Q2",
+        "ENGFAL-G6-T3-02-05-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T3-02-05-W1",
+        "ENGFAL-G6-T3-02-05-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-MYTH-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-myth",
+      "language": "en",
+      "title": "How the Tortoise Got Its Shell (a myth)",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-01-Q1",
+        "ENGFAL-G6-T4-02-01-Q2",
+        "ENGFAL-G6-T4-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T4-02-01-W1",
+        "ENGFAL-G6-T4-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-DIRECTIONS-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-directions",
+      "language": "en",
+      "title": "Directions to Sophie's party",
+      "genre": "directions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-02-Q1",
+        "ENGFAL-G6-T4-02-02-Q2",
+        "ENGFAL-G6-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T4-02-02-W1",
+        "ENGFAL-G6-T4-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-poem",
+      "language": "en",
+      "title": "My Grandfather's Hat",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-03-Q1",
+        "ENGFAL-G6-T4-02-03-Q2",
+        "ENGFAL-G6-T4-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T4-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-news-river",
+      "language": "en",
+      "title": "Learners clean up the river",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-01-Q5",
+        "ENGFAL-G6-T1-02-01-Q6",
+        "ENGFAL-G6-T1-02-01-Q7",
+        "ENGFAL-G6-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NOVEL-ROOM-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-novel-room",
+      "language": "en",
+      "title": "From 'Nandi and the Locked Room' - Chapter 5",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-02-Q4",
+        "ENGFAL-G6-T1-02-02-Q5",
+        "ENGFAL-G6-T1-02-02-Q6",
+        "ENGFAL-G6-T1-02-02-Q7",
+        "ENGFAL-G6-T1-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-POSTER-SPLASH-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-poster-splash",
+      "language": "en",
+      "title": "Poster: Dassie Dash Splash Park (described in words)",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-03-Q4",
+        "ENGFAL-G6-T1-02-03-Q5",
+        "ENGFAL-G6-T1-02-03-Q6",
+        "ENGFAL-G6-T1-02-03-Q7",
+        "ENGFAL-G6-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-STORY-DRAWING-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-story-drawing",
+      "language": "en",
+      "title": "The New Boy",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-04-Q4",
+        "ENGFAL-G6-T1-02-04-Q5",
+        "ENGFAL-G6-T1-02-04-Q6",
+        "ENGFAL-G6-T1-02-04-Q7",
+        "ENGFAL-G6-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-PLAY-LUNCHBOX-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t1-play-lunchbox",
+      "language": "en",
+      "title": "The Missing Lunchbox (a play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T1-02-05-Q4",
+        "ENGFAL-G6-T1-02-05-Q5",
+        "ENGFAL-G6-T1-02-05-Q6",
+        "ENGFAL-G6-T1-02-05-Q7",
+        "ENGFAL-G6-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-RECIPE-FRUIT-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-recipe-fruit",
+      "language": "en",
+      "title": "Recipe: Fruit salad cups",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-01-Q4",
+        "ENGFAL-G6-T2-02-01-Q5",
+        "ENGFAL-G6-T2-02-01-Q6",
+        "ENGFAL-G6-T2-02-01-Q7",
+        "ENGFAL-G6-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-STORY-RAIN-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-story-rain",
+      "language": "en",
+      "title": "Lindiwe and the Rain",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-02-Q4",
+        "ENGFAL-G6-T2-02-02-Q5",
+        "ENGFAL-G6-T2-02-02-Q6",
+        "ENGFAL-G6-T2-02-02-Q7",
+        "ENGFAL-G6-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-poem-storm",
+      "language": "en",
+      "title": "Summer Storm",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-03-Q4",
+        "ENGFAL-G6-T2-02-03-Q5",
+        "ENGFAL-G6-T2-02-03-Q6",
+        "ENGFAL-G6-T2-02-03-Q7",
+        "ENGFAL-G6-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-WEATHER-WEEKEND-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t2-weather-weekend",
+      "language": "en",
+      "title": "Weekend weather",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T2-02-04-Q4",
+        "ENGFAL-G6-T2-02-04-Q5",
+        "ENGFAL-G6-T2-02-04-Q6",
+        "ENGFAL-G6-T2-02-04-Q7",
+        "ENGFAL-G6-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-FABLE-WEAVER-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-fable-weaver",
+      "language": "en",
+      "title": "Weaver and Sparrow (a fable)",
+      "genre": "story",
+      "subtype": "fable",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-01-Q4",
+        "ENGFAL-G6-T3-02-01-Q5",
+        "ENGFAL-G6-T3-02-01-Q6",
+        "ENGFAL-G6-T3-02-01-Q7",
+        "ENGFAL-G6-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-NOTES-FOLKLORE-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-notes-folklore",
+      "language": "en",
+      "title": "Research notes: Kinds of folklore",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-02-Q4",
+        "ENGFAL-G6-T3-02-02-Q5",
+        "ENGFAL-G6-T3-02-02-Q7",
+        "ENGFAL-G6-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-REVIEW-LION-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-review-lion",
+      "language": "en",
+      "title": "Review: 'The Lion Who Lost His Roar'",
+      "genre": "review",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-04-Q4",
+        "ENGFAL-G6-T3-02-04-Q5",
+        "ENGFAL-G6-T3-02-04-Q6",
+        "ENGFAL-G6-T3-02-04-Q7",
+        "ENGFAL-G6-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T3-COMIC-BUS-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t3-comic-bus",
+      "language": "en",
+      "title": "Comic strip: The beach bus (described in words)",
+      "genre": "comic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T3-02-05-Q4",
+        "ENGFAL-G6-T3-02-05-Q5",
+        "ENGFAL-G6-T3-02-05-Q6",
+        "ENGFAL-G6-T3-02-05-Q7",
+        "ENGFAL-G6-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-MYTH-FIREFLY-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-myth-firefly",
+      "language": "en",
+      "title": "How Firefly Got Her Light (a myth)",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-01-Q4",
+        "ENGFAL-G6-T4-02-01-Q5",
+        "ENGFAL-G6-T4-02-01-Q6",
+        "ENGFAL-G6-T4-02-01-Q7",
+        "ENGFAL-G6-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-INSTR-SPEKBOOM-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-instr-spekboom",
+      "language": "en",
+      "title": "How to plant a spekboom cutting",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-02-Q4",
+        "ENGFAL-G6-T4-02-02-Q5",
+        "ENGFAL-G6-T4-02-02-Q6",
+        "ENGFAL-G6-T4-02-02-Q7",
+        "ENGFAL-G6-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "source": "data/questions/engfal/grade6.json",
+      "sourceBlobSha": "48bb85044d9dfaacf89b883c04303a35403d00e0",
+      "key": "t4-poem-market",
+      "language": "en",
+      "title": "Market Morning",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G6-T4-02-03-Q4",
+        "ENGFAL-G6-T4-02-03-Q5",
+        "ENGFAL-G6-T4-02-03-Q6",
+        "ENGFAL-G6-T4-02-03-Q7",
+        "ENGFAL-G6-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-STORY-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The New Girl",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-01-Q1",
+        "ENGFAL-G7-T1-02-01-Q2",
+        "ENGFAL-G7-T1-02-01-Q3",
+        "ENGFAL-G7-T1-02-01-Q4"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-01-W1",
+        "ENGFAL-G7-T1-02-01-W2",
+        "ENGFAL-G7-T1-02-01-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-poem",
+      "language": "en",
+      "title": "Morning in the Township",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-02-Q1",
+        "ENGFAL-G7-T1-02-02-Q2",
+        "ENGFAL-G7-T1-02-02-Q3",
+        "ENGFAL-G7-T4-02-04-Q7"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-02-W1",
+        "ENGFAL-G7-T1-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NOVEL-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-novel",
+      "language": "en",
+      "title": "From 'The Lion's Footprint' - Chapter 1",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-03-Q1",
+        "ENGFAL-G7-T1-02-03-Q2",
+        "ENGFAL-G7-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-03-W1",
+        "ENGFAL-G7-T1-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-TAXI-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-taxi",
+      "language": "en",
+      "title": "The Taxi Ride",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-04-Q1",
+        "ENGFAL-G7-T1-02-04-Q2",
+        "ENGFAL-G7-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-04-W1",
+        "ENGFAL-G7-T1-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Driver transports eggs carefully; narrative resolution."
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-magazine",
+      "language": "en",
+      "title": "Too much screen time?",
+      "genre": "magazine",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-05-Q1",
+        "ENGFAL-G7-T1-02-05-Q2",
+        "ENGFAL-G7-T1-02-05-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-05-W1",
+        "ENGFAL-G7-T1-02-05-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-POSTER-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-poster",
+      "language": "en",
+      "title": "Poster: Stop bullying!",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-01-Q1",
+        "ENGFAL-G7-T2-02-01-Q2",
+        "ENGFAL-G7-T2-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T2-02-01-W1",
+        "ENGFAL-G7-T2-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-RECIPE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-recipe",
+      "language": "en",
+      "title": "Recipe: Pap and chakalaka",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-02-Q1",
+        "ENGFAL-G7-T2-02-02-Q2",
+        "ENGFAL-G7-T2-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T2-02-02-W1",
+        "ENGFAL-G7-T2-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-NOVEL-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-novel",
+      "language": "en",
+      "title": "From 'Running Home' - Chapter 7",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-03-Q1",
+        "ENGFAL-G7-T2-02-03-Q2",
+        "ENGFAL-G7-T2-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T2-02-03-W1",
+        "ENGFAL-G7-T2-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-FORM-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-form",
+      "language": "en",
+      "title": "School sports registration form",
+      "genre": "form",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-04-Q1",
+        "ENGFAL-G7-T2-02-04-Q2",
+        "ENGFAL-G7-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T2-02-04-W1",
+        "ENGFAL-G7-T2-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-RADIO-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-radio",
+      "language": "en",
+      "title": "Lost Signal (a radio drama)",
+      "genre": "drama",
+      "subtype": "radio",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-01-Q1",
+        "ENGFAL-G7-T3-02-01-Q2",
+        "ENGFAL-G7-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T3-02-01-W1",
+        "ENGFAL-G7-T3-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-RESEARCH-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-research",
+      "language": "en",
+      "title": "Research notes: Penguins of Boulders Beach",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-02-Q1",
+        "ENGFAL-G7-T3-02-02-Q2",
+        "ENGFAL-G7-T3-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T3-02-02-W1",
+        "ENGFAL-G7-T3-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-FOLK-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-folk",
+      "language": "en",
+      "title": "Why the Hyena Laughs (a folktale)",
+      "genre": "story",
+      "subtype": "folktale",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-03-Q1",
+        "ENGFAL-G7-T3-02-03-Q2",
+        "ENGFAL-G7-T3-02-03-Q3",
+        "ENGFAL-G7-T3-02-03-Q7",
+        "ENGFAL-G7-T3-02-03-Q8"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T3-02-03-W1",
+        "ENGFAL-G7-T3-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-STORY-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-story",
+      "language": "en",
+      "title": "The Old Bicycle",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-04-Q1",
+        "ENGFAL-G7-T3-02-04-Q2",
+        "ENGFAL-G7-T3-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T3-02-04-W1"
+      ],
+      "existingReviewedTemplate": "story",
+      "illustration": "the-old-bicycle-v02.webp"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-INFOGRAPHIC-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-infographic",
+      "language": "en",
+      "title": "Infographic: Save electricity at home",
+      "genre": "infographic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-05-Q1",
+        "ENGFAL-G7-T3-02-05-Q2",
+        "ENGFAL-G7-T3-02-05-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T3-02-05-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-MAP-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-map",
+      "language": "en",
+      "title": "Map of the town centre (described in words)",
+      "genre": "map",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-01-Q1",
+        "ENGFAL-G7-T4-02-01-Q2",
+        "ENGFAL-G7-T4-02-01-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-01-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-AGENDA-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-agenda",
+      "language": "en",
+      "title": "Notice and agenda: Learner Council meeting",
+      "genre": "mixed",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-02-Q1",
+        "ENGFAL-G7-T4-02-02-Q2",
+        "ENGFAL-G7-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-EMAIL-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-email",
+      "language": "en",
+      "title": "Email to a pen pal",
+      "genre": "email",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-03-Q1",
+        "ENGFAL-G7-T4-02-03-Q2",
+        "ENGFAL-G7-T4-02-03-Q3"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-CARTOON-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-cartoon",
+      "language": "en",
+      "title": "Cartoon (described in words)",
+      "genre": "cartoon",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-04-Q1",
+        "ENGFAL-G7-T4-02-04-Q2"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-04-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-GRAPH-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-graph",
+      "language": "en",
+      "title": "Graph (described in words): Rainfall in Durban",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-04-Q3",
+        "ENGFAL-G7-T4-02-04-Q4"
+      ],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-STORY-KITE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-story-kite",
+      "language": "en",
+      "title": "The Kite in the Thorn Tree",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-01-Q5",
+        "ENGFAL-G7-T1-02-01-Q6",
+        "ENGFAL-G7-T1-02-01-Q7",
+        "ENGFAL-G7-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-RAIN-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-poem-rain",
+      "language": "en",
+      "title": "Waiting for Rain",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-02-Q4",
+        "ENGFAL-G7-T1-02-02-Q5",
+        "ENGFAL-G7-T1-02-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-COMIC-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-comic",
+      "language": "en",
+      "title": "Comic strip (described in words)",
+      "genre": "comic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-02-Q7",
+        "ENGFAL-G7-T1-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NOVEL-RIVER-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-novel-river",
+      "language": "en",
+      "title": "From 'Across the Flooded River' - Chapter 3",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-03-Q4",
+        "ENGFAL-G7-T1-02-03-Q5",
+        "ENGFAL-G7-T1-02-03-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-RESEARCH-STEPS-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-research-steps",
+      "language": "en",
+      "title": "How to do a research project",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-03-Q7",
+        "ENGFAL-G7-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-STORY-MARKET-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-story-market",
+      "language": "en",
+      "title": "Saturday at the Market",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-04-Q4",
+        "ENGFAL-G7-T1-02-04-Q5",
+        "ENGFAL-G7-T1-02-04-Q6",
+        "ENGFAL-G7-T1-02-04-Q7",
+        "ENGFAL-G7-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t1-news-garden",
+      "language": "en",
+      "title": "Learners grow food for their school",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T1-02-05-Q4",
+        "ENGFAL-G7-T1-02-05-Q5",
+        "ENGFAL-G7-T1-02-05-Q6",
+        "ENGFAL-G7-T1-02-05-Q7",
+        "ENGFAL-G7-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-ADVERT-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-advert",
+      "language": "en",
+      "title": "Advertisement: Kopano Oats",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-01-Q4",
+        "ENGFAL-G7-T2-02-01-Q5",
+        "ENGFAL-G7-T2-02-01-Q6",
+        "ENGFAL-G7-T2-02-01-Q7",
+        "ENGFAL-G7-T2-02-01-Q8",
+        "ENGFAL-G7-T4-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-SPEKBOOM-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-spekboom",
+      "language": "en",
+      "title": "How to grow a spekboom from a cutting",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-02-Q4",
+        "ENGFAL-G7-T2-02-02-Q5",
+        "ENGFAL-G7-T2-02-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-POEM-KETTLE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-poem-kettle",
+      "language": "en",
+      "title": "The Kettle",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-02-Q7",
+        "ENGFAL-G7-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-NOVEL-SPAZA-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-novel-spaza",
+      "language": "en",
+      "title": "From 'Gogo's Corner Shop' - Chapter 2",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-03-Q4",
+        "ENGFAL-G7-T2-02-03-Q5",
+        "ENGFAL-G7-T2-02-03-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-CARTOON-BIN-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-cartoon-bin",
+      "language": "en",
+      "title": "Cartoon (described in words)",
+      "genre": "cartoon",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-03-Q7",
+        "ENGFAL-G7-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-LIBRARY-FORM-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t2-library-form",
+      "language": "en",
+      "title": "Library membership application form",
+      "genre": "form",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T2-02-04-Q4",
+        "ENGFAL-G7-T2-02-04-Q5",
+        "ENGFAL-G7-T2-02-04-Q6",
+        "ENGFAL-G7-T2-02-04-Q7",
+        "ENGFAL-G7-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-PLAY-TROPHY-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-play-trophy",
+      "language": "en",
+      "title": "The Missing Trophy (a short play)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-01-Q4",
+        "ENGFAL-G7-T3-02-01-Q5",
+        "ENGFAL-G7-T3-02-01-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "drama",
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-POEM-CANDLE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-poem-candle",
+      "language": "en",
+      "title": "Load-shedding Night",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-01-Q7",
+        "ENGFAL-G7-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-RESEARCH-BAOBAB-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-research-baobab",
+      "language": "en",
+      "title": "Research notes: The baobab tree",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-02-Q4",
+        "ENGFAL-G7-T3-02-02-Q5",
+        "ENGFAL-G7-T3-02-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-FOLK-CHAMELEON-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-folk-chameleon",
+      "language": "en",
+      "title": "Why Chameleon Changes Colour (a folktale)",
+      "genre": "story",
+      "subtype": "folktale",
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-02-Q7",
+        "ENGFAL-G7-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-MINDMAP-WATER-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-mindmap-water",
+      "language": "en",
+      "title": "Mind map: Saving water in our town",
+      "genre": "mindmap",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-03-Q4",
+        "ENGFAL-G7-T3-02-03-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-STORY-SOLO-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-story-solo",
+      "language": "en",
+      "title": "The Solo",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-04-Q4",
+        "ENGFAL-G7-T3-02-04-Q5",
+        "ENGFAL-G7-T3-02-04-Q6",
+        "ENGFAL-G7-T3-02-04-Q7",
+        "ENGFAL-G7-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "story",
+      "illustration": "the-solo-v02.webp"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-POSTS-WATER-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t3-posts-water",
+      "language": "en",
+      "title": "Posts on a town's social media page",
+      "genre": "social_media",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T3-02-05-Q4",
+        "ENGFAL-G7-T3-02-05-Q5",
+        "ENGFAL-G7-T3-02-05-Q6",
+        "ENGFAL-G7-T3-02-05-Q7",
+        "ENGFAL-G7-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-MAP-VILLAGE-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-map-village",
+      "language": "en",
+      "title": "Map of a village and directions to the clinic",
+      "genre": "map",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-01-Q4",
+        "ENGFAL-G7-T4-02-01-Q5",
+        "ENGFAL-G7-T4-02-01-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-POEM-SEA-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-poem-sea",
+      "language": "en",
+      "title": "At the Sea",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-01-Q7",
+        "ENGFAL-G7-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-MINUTES-ECO-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-minutes-eco",
+      "language": "en",
+      "title": "Minutes of the Eco Club meeting",
+      "genre": "minutes",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-02-Q4",
+        "ENGFAL-G7-T4-02-02-Q5",
+        "ENGFAL-G7-T4-02-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-PIE-TRAVEL-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-pie-travel",
+      "language": "en",
+      "title": "Pie chart (described in words): How learners travel to school",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-02-Q7",
+        "ENGFAL-G7-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-DIARY-SPELLING-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-diary-spelling",
+      "language": "en",
+      "title": "Diary entry",
+      "genre": "diary",
+      "subtype": "personal",
+      "review": "existing_template_review",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-03-Q4",
+        "ENGFAL-G7-T4-02-03-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "diary",
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-FLYER-CLEANUP-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-flyer-cleanup",
+      "language": "en",
+      "title": "Flyer: Community clean-up day",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-03-Q6",
+        "ENGFAL-G7-T4-02-03-Q7",
+        "ENGFAL-G7-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-LINE-TEMP-EN",
+      "source": "data/questions/engfal/grade7.json",
+      "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+      "key": "t4-line-temp",
+      "language": "en",
+      "title": "Line graph (described in words): Temperature on one day",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "ENGFAL-G7-T4-02-04-Q5",
+        "ENGFAL-G7-T4-02-04-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-WRITTEN-T1-SUMMARY-EN",
+      "source": "data/questions/engfal/grade6-written.json",
+      "sourceBlobSha": "03d9f31d619dfcce89536eb3a26d05cf9e64ad5e",
+      "key": "t1-summary",
+      "language": "en",
+      "title": "Learners grow food for their village",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T1-03-01-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G6-WRITTEN-T4-SUMMARY-EN",
+      "source": "data/questions/engfal/grade6-written.json",
+      "sourceBlobSha": "03d9f31d619dfcce89536eb3a26d05cf9e64ad5e",
+      "key": "t4-summary",
+      "language": "en",
+      "title": "Grow a bean in a jar",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "ENGFAL-G6-T4-03-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
+      "source": "data/questions/engfal/grade7-written.json",
+      "sourceBlobSha": "43e3776eadade4c7e526befb52e4fe8b9eed3564",
+      "key": "t1-summary",
+      "language": "en",
+      "title": "The library that comes to you",
+      "genre": "magazine",
+      "subtype": "feature_opinion",
+      "review": "needs_content_review",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T1-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Feature-style exposition ending with explicit opinion; publication format not specified."
+    },
+    {
+      "passageId": "ENGFAL-G7-WRITTEN-T2-SUMMARY-EN",
+      "source": "data/questions/engfal/grade7-written.json",
+      "sourceBlobSha": "43e3776eadade4c7e526befb52e4fe8b9eed3564",
+      "key": "t2-summary",
+      "language": "en",
+      "title": "From kitchen scraps to rich compost",
+      "genre": "instructions",
+      "subtype": "expository_procedure",
+      "review": "needs_content_review",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T2-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Explains compost benefits and how to make it; mixed exposition and procedure."
+    },
+    {
+      "passageId": "ENGFAL-G7-WRITTEN-T4-SUMMARY-EN",
+      "source": "data/questions/engfal/grade7-written.json",
+      "sourceBlobSha": "43e3776eadade4c7e526befb52e4fe8b9eed3564",
+      "key": "t4-summary",
+      "language": "en",
+      "title": "Email: Beach clean-up",
+      "genre": "email",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "ENGFAL-G7-T4-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    }
+  ],
+  "auditStatus": "Proposed classification inventory; not approved for runtime use. All source records inventoried; genre assignments are preliminary, based on keys, titles, text openings, existing reviewed registries and full text for flagged examples. Further full-text and linked-question review required before enabling templates."
+}

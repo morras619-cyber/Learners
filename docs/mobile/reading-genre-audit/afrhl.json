@@ -1,0 +1,5946 @@
+{
+  "sourceCommit": "711df9d939ee1f6f46b31a7a282c49f6ff1b0345",
+  "subject": "afrhl",
+  "summary": {
+    "files": 9,
+    "records": 261,
+    "uniqueIds": 261,
+    "qCount": 1226,
+    "counts": {
+      "story": {
+        "total": 96,
+        "art": 8,
+        "review": 1,
+        "template": 2
+      },
+      "information": {
+        "total": 43,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "weather": {
+        "total": 7,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "notice": {
+        "total": 8,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "rules": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "instructions": {
+        "total": 14,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "poetry": {
+        "total": 24,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "description": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "advertisement": {
+        "total": 12,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "schedule": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "data": {
+        "total": 6,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "newspaper": {
+        "total": 9,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "reference": {
+        "total": 4,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "recount": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "drama": {
+        "total": 8,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "recipe": {
+        "total": 3,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "dialogue": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "email": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "report": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "message": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "diary": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 1
+      },
+      "map": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "review": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "comic": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "directions": {
+        "total": 2,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "cartoon": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "speech": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "social_media": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "minutes": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "rubric": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      },
+      "infographic": {
+        "total": 1,
+        "art": 0,
+        "review": 0,
+        "template": 0
+      }
+    },
+    "unresolved": [],
+    "crossBank": [
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-01-W1",
+        "key": "t1-koerant"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-01-W2",
+        "key": "t1-koerant"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-01-W3",
+        "key": "t1-koerant"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-02-W1",
+        "key": "t1-novelle"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-02-W2",
+        "key": "t1-novelle"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-03-W1",
+        "key": "t1-advertensie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-03-W2",
+        "key": "t1-advertensie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-04-W1",
+        "key": "t1-drama"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T1-02-05-W1",
+        "key": "t1-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-01-W1",
+        "key": "t2-resep"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-01-W2",
+        "key": "t2-resep"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-02-W1",
+        "key": "t2-storie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-02-W2",
+        "key": "t2-storie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-03-W1",
+        "key": "t2-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-04-W1",
+        "key": "t2-weer"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T2-02-04-W2",
+        "key": "t2-weer"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T3-02-01-W1",
+        "key": "t3-fabel"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T3-02-01-W2",
+        "key": "t3-fabel"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T3-02-02-W1",
+        "key": "t3-navorsing"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T3-02-04-W1",
+        "key": "t3-resensie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T3-02-05-W1",
+        "key": "t3-strokie"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T4-02-01-W1",
+        "key": "t4-legende"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T4-02-01-W2",
+        "key": "t4-legende"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T4-02-02-W1",
+        "key": "t4-rigting"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T4-02-02-W2",
+        "key": "t4-rigting"
+      },
+      {
+        "source": "data/questions/afrhl/grade6-written.json",
+        "id": "AFRHL-G6-T4-02-03-W1",
+        "key": "t4-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-01-W1",
+        "key": "t1-kortverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-01-W2",
+        "key": "t1-kortverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-01-W3",
+        "key": "t1-kortverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-02-W1",
+        "key": "t1-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-02-W2",
+        "key": "t1-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-02-W3",
+        "key": "t1-strokie"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-03-W1",
+        "key": "t1-roman"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-03-W2",
+        "key": "t1-roman"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-04-W1",
+        "key": "t1-pikkewyne"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-04-W2",
+        "key": "t1-pikkewyne"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-04-W3",
+        "key": "t1-pikkewyne"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T1-02-05-W1",
+        "key": "t1-toespraak"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-01-W1",
+        "key": "t2-plakkaat"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-01-W2",
+        "key": "t2-plakkaat"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-02-W1",
+        "key": "t2-resep"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-02-W2",
+        "key": "t2-gedig"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-03-W1",
+        "key": "t2-roman"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-03-W2",
+        "key": "t2-roman"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-04-W1",
+        "key": "t2-vorm"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T2-02-04-W2",
+        "key": "t2-vorm"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-01-W1",
+        "key": "t3-radiodrama"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-01-W2",
+        "key": "t3-radiodrama"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-02-W1",
+        "key": "t3-volksverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-03-W1",
+        "key": "t3-navorsing"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-04-W1",
+        "key": "t3-kortverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-04-W2",
+        "key": "t3-kortverhaal"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-05-W1",
+        "key": "t3-twiets"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T3-02-05-W2",
+        "key": "t3-twiets"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T4-02-01-W1",
+        "key": "t4-kaart"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T4-02-01-W2",
+        "key": "t4-kaart"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T4-02-02-W1",
+        "key": "t4-notule"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T4-02-03-W1",
+        "key": "t4-strooibiljet"
+      },
+      {
+        "source": "data/questions/afrhl/grade7-written.json",
+        "id": "AFRHL-G7-T4-02-04-W1",
+        "key": "t4-grafiek"
+      }
+    ],
+    "badMaps": [],
+    "unlinked": [],
+    "conflicts": []
+  },
+  "records": [
+    {
+      "passageId": "AFRHL-G1-CORE-BAL-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "bal",
+      "language": "af",
+      "title": "Die rooi bal",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T1-04-13-Q4",
+        "AFRHL-G1-T2-04-14-Q1",
+        "AFRHL-G1-T2-04-14-Q2",
+        "AFRHL-G1-T2-04-14-Q3",
+        "AFRHL-G1-T2-04-29-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-MAX-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "max",
+      "language": "af",
+      "title": "Max",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T1-04-14-Q6",
+        "AFRHL-G1-T2-04-15-Q1",
+        "AFRHL-G1-T2-04-15-Q2",
+        "AFRHL-G1-T2-04-15-Q3",
+        "AFRHL-G1-T2-04-27-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KOS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "kos",
+      "language": "af",
+      "title": "Anja se brood",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-19-Q1",
+        "AFRHL-G1-T2-04-19-Q2",
+        "AFRHL-G1-T2-04-19-Q3",
+        "AFRHL-G1-T2-04-30-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PARTYTJIE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "partytjie",
+      "language": "af",
+      "title": "Die partytjie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-21-Q1",
+        "AFRHL-G1-T2-04-21-Q2",
+        "AFRHL-G1-T2-04-21-Q3",
+        "AFRHL-G1-T2-04-31-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KOBUS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "kobus",
+      "language": "af",
+      "title": "Kobus se hond",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "existing_template_review",
+      "questionIds": [
+        "AFRHL-G1-T3-04-05-Q1",
+        "AFRHL-G1-T3-04-05-Q2",
+        "AFRHL-G1-T3-04-05-Q3",
+        "AFRHL-G1-T3-04-06-Q1",
+        "AFRHL-G1-T3-04-06-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "story",
+      "illustration": "kobus-se-hond-v02.webp"
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KLASIE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "klasie",
+      "language": "af",
+      "title": "Klasie se maniere",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-03-Q1",
+        "AFRHL-G1-T3-04-03-Q2",
+        "AFRHL-G1-T3-04-03-Q3",
+        "AFRHL-G1-T3-04-07-Q1",
+        "AFRHL-G1-T3-04-07-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PLANTJIE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "plantjie",
+      "language": "af",
+      "title": "Mia se plantjie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-23-Q8",
+        "AFRHL-G1-T3-04-09-Q1",
+        "AFRHL-G1-T3-04-09-Q2",
+        "AFRHL-G1-T3-04-09-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PLAKKAAT-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "plakkaat",
+      "language": "af",
+      "title": "Wat het plante nodig?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-08-Q1",
+        "AFRHL-G1-T3-04-08-Q2",
+        "AFRHL-G1-T3-04-08-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-MUIS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "muis",
+      "language": "af",
+      "title": "Die muis en die kaas",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T1-04-14-Q8",
+        "AFRHL-G1-T3-04-12-Q1",
+        "AFRHL-G1-T3-04-12-Q3",
+        "AFRHL-G1-T4-04-04-Q1",
+        "AFRHL-G1-T4-04-04-Q2",
+        "AFRHL-G1-T4-04-04-Q3",
+        "AFRHL-G1-T4-04-09-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-REEN-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "reen",
+      "language": "af",
+      "title": "Reën",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-26-Q5",
+        "AFRHL-G1-T3-04-13-Q1",
+        "AFRHL-G1-T3-04-13-Q3",
+        "AFRHL-G1-T3-04-14-Q1",
+        "AFRHL-G1-T3-04-14-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-BUS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "bus",
+      "language": "af",
+      "title": "Die bus",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T1-04-15-Q4",
+        "AFRHL-G1-T2-04-24-Q6",
+        "AFRHL-G1-T2-04-32-Q3",
+        "AFRHL-G1-T2-04-33-Q3",
+        "AFRHL-G1-T4-04-05-Q1",
+        "AFRHL-G1-T4-04-05-Q2",
+        "AFRHL-G1-T4-04-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-HUIS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "huis",
+      "language": "af",
+      "title": "Die nuwe huis",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T1-04-15-Q5",
+        "AFRHL-G1-T4-04-03-Q2",
+        "AFRHL-G1-T4-04-03-Q3",
+        "AFRHL-G1-T4-04-03-Q5",
+        "AFRHL-G1-T4-04-06-Q1",
+        "AFRHL-G1-T4-04-06-Q2",
+        "AFRHL-G1-T4-04-06-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-GOUELOKKIES-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "gouelokkies",
+      "language": "af",
+      "title": "Gouelokkies",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-23-Q4",
+        "AFRHL-G1-T2-04-24-Q4",
+        "AFRHL-G1-T4-04-02-Q1",
+        "AFRHL-G1-T4-04-02-Q2",
+        "AFRHL-G1-T4-04-02-Q3",
+        "AFRHL-G1-T4-04-02-Q4",
+        "AFRHL-G1-T4-04-02-Q5",
+        "AFRHL-G1-T4-04-02-Q6",
+        "AFRHL-G1-T4-04-02-Q7",
+        "AFRHL-G1-T4-04-02-Q8",
+        "AFRHL-G1-T4-04-09-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-VIS-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "vis",
+      "language": "af",
+      "title": "Ben se vis",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-06-Q3",
+        "AFRHL-G1-T3-04-11-Q1",
+        "AFRHL-G1-T3-04-11-Q2",
+        "AFRHL-G1-T3-04-11-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-VLIEER-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "vlieer",
+      "language": "af",
+      "title": "Die vlieër",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-12-Q7",
+        "AFRHL-G1-T2-04-12-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-OUMA-KOEK-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "ouma-koek",
+      "language": "af",
+      "title": "Die koek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-13-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PIKKEWYN-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "pikkewyn",
+      "language": "af",
+      "title": "Kim en die pikkewyn",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-14-Q7",
+        "AFRHL-G1-T2-04-14-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-HOENDER-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "hoender",
+      "language": "af",
+      "title": "Tom se hoender",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-15-Q6",
+        "AFRHL-G1-T2-04-15-Q7",
+        "AFRHL-G1-T2-04-15-Q8",
+        "AFRHL-G1-T2-04-33-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PIETER-PET-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "pieter-pet",
+      "language": "af",
+      "title": "Waar is die pet?",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-19-Q4",
+        "AFRHL-G1-T2-04-19-Q5",
+        "AFRHL-G1-T2-04-19-Q6",
+        "AFRHL-G1-T2-04-19-Q7",
+        "AFRHL-G1-T2-04-19-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SOKKER-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "sokker",
+      "language": "af",
+      "title": "Die wedstryd",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-21-Q4",
+        "AFRHL-G1-T2-04-21-Q5",
+        "AFRHL-G1-T2-04-21-Q6",
+        "AFRHL-G1-T2-04-21-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-BROOD-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "brood",
+      "language": "af",
+      "title": "Oupa en Anika bak brood",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-25-Q4",
+        "AFRHL-G1-T2-04-25-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SWEM-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "swem",
+      "language": "af",
+      "title": "Nomsa gaan swem",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-29-Q6",
+        "AFRHL-G1-T2-04-33-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KAT-BOOM-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "kat-boom",
+      "language": "af",
+      "title": "Die kat in die boom",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-30-Q6",
+        "AFRHL-G1-T2-04-30-Q7",
+        "AFRHL-G1-T2-04-31-Q6",
+        "AFRHL-G1-T2-04-31-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-WINKEL-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "winkel",
+      "language": "af",
+      "title": "Na die winkel",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T2-04-32-Q6",
+        "AFRHL-G1-T2-04-32-Q7",
+        "AFRHL-G1-T2-04-32-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SAM-TREIN-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "sam-trein",
+      "language": "af",
+      "title": "Riyaad wag",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-03-Q4",
+        "AFRHL-G1-T3-04-03-Q5",
+        "AFRHL-G1-T3-04-03-Q6",
+        "AFRHL-G1-T3-04-03-Q7",
+        "AFRHL-G1-T3-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-LWAZI-BOEK-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "lwazi-boek",
+      "language": "af",
+      "title": "Waar is Lwazi se boek?",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-05-Q4",
+        "AFRHL-G1-T3-04-05-Q5",
+        "AFRHL-G1-T3-04-05-Q6",
+        "AFRHL-G1-T3-04-05-Q7",
+        "AFRHL-G1-T3-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-NINA-HOND-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "nina-hond",
+      "language": "af",
+      "title": "Nina se hondjie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-06-Q4",
+        "AFRHL-G1-T3-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PLANTE-GEE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "plante-gee",
+      "language": "af",
+      "title": "Hoekom het ons plante nodig?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-08-Q4",
+        "AFRHL-G1-T3-04-08-Q5",
+        "AFRHL-G1-T3-04-08-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-JAN-BLOM-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "jan-blom",
+      "language": "af",
+      "title": "Jan se blom",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-09-Q4",
+        "AFRHL-G1-T3-04-09-Q5",
+        "AFRHL-G1-T3-04-09-Q7",
+        "AFRHL-G1-T3-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KAMP-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "kamp",
+      "language": "af",
+      "title": "Die klas gaan kamp",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-11-Q4",
+        "AFRHL-G1-T3-04-11-Q5",
+        "AFRHL-G1-T3-04-11-Q6",
+        "AFRHL-G1-T3-04-11-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-WEER-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "weer",
+      "language": "af",
+      "title": "Die weer",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-11-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-BALLON-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "ballon",
+      "language": "af",
+      "title": "Zoë se ballon",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-12-Q4",
+        "AFRHL-G1-T3-04-12-Q8",
+        "AFRHL-G1-T3-04-13-Q4",
+        "AFRHL-G1-T3-04-13-Q7",
+        "AFRHL-G1-T4-04-09-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SKILPAD-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "skilpad",
+      "language": "af",
+      "title": "Die skilpad",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T3-04-14-Q4",
+        "AFRHL-G1-T3-04-14-Q5",
+        "AFRHL-G1-T3-04-14-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SOORTE-HUISE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "soorte-huise",
+      "language": "af",
+      "title": "Soorte huise",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T4-04-01-Q6",
+        "AFRHL-G1-T4-04-01-Q7",
+        "AFRHL-G1-T4-04-01-Q8",
+        "AFRHL-G1-T4-04-03-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-PANNEKOEK-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "pannekoek",
+      "language": "af",
+      "title": "Pannekoek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T4-04-04-Q4",
+        "AFRHL-G1-T4-04-04-Q5",
+        "AFRHL-G1-T4-04-04-Q6",
+        "AFRHL-G1-T4-04-04-Q7",
+        "AFRHL-G1-T4-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-OUPA-HOED-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "oupa-hoed",
+      "language": "af",
+      "title": "Oupa se hoed",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T4-04-05-Q4",
+        "AFRHL-G1-T4-04-05-Q5",
+        "AFRHL-G1-T4-04-05-Q6",
+        "AFRHL-G1-T4-04-05-Q7",
+        "AFRHL-G1-T4-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-SPORE-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "spore",
+      "language": "af",
+      "title": "Spore in die bos",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T4-04-06-Q4",
+        "AFRHL-G1-T4-04-06-Q5",
+        "AFRHL-G1-T4-04-06-Q6",
+        "AFRHL-G1-T4-04-06-Q7",
+        "AFRHL-G1-T4-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G1-CORE-KONSERT-AF",
+      "source": "data/questions/afrhl/grade1.json",
+      "sourceBlobSha": "44f85bb7874e70ad056b06b438bc17164188f58a",
+      "key": "konsert",
+      "language": "af",
+      "title": "Skoolkonsert",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G1-T4-04-09-Q4",
+        "AFRHL-G1-T4-04-09-Q5",
+        "AFRHL-G1-T4-04-09-Q6",
+        "AFRHL-G1-T4-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-REELS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "reels",
+      "language": "af",
+      "title": "Ons klasreëls",
+      "genre": "rules",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-01-Q1",
+        "AFRHL-G2-T1-04-01-Q2",
+        "AFRHL-G2-T1-04-01-Q3",
+        "AFRHL-G2-T1-04-05-Q1",
+        "AFRHL-G2-T1-04-05-Q2",
+        "AFRHL-G2-T1-04-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOELIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "boelie",
+      "language": "af",
+      "title": "Pieter en Lindi",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-02-Q1",
+        "AFRHL-G2-T1-04-02-Q2",
+        "AFRHL-G2-T1-04-02-Q3",
+        "AFRHL-G2-T1-04-06-Q1",
+        "AFRHL-G2-T1-04-06-Q2",
+        "AFRHL-G2-T1-04-06-Q3",
+        "AFRHL-G2-T1-04-08-Q1",
+        "AFRHL-G2-T1-04-08-Q2",
+        "AFRHL-G2-T1-04-08-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-MAATS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "maats",
+      "language": "af",
+      "title": "Goeie maats",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-03-Q1",
+        "AFRHL-G2-T1-04-03-Q2",
+        "AFRHL-G2-T1-04-03-Q3",
+        "AFRHL-G2-T1-04-09-Q1",
+        "AFRHL-G2-T1-04-09-Q2",
+        "AFRHL-G2-T1-04-09-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-KAARTJIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "kaartjie",
+      "language": "af",
+      "title": "Maak 'n kaartjie",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-07-Q1",
+        "AFRHL-G2-T1-04-07-Q2",
+        "AFRHL-G2-T1-04-07-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-DAGNAG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "dagnag",
+      "language": "af",
+      "title": "Dag en nag",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-10-Q1",
+        "AFRHL-G2-T1-04-10-Q2",
+        "AFRHL-G2-T1-04-10-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SARA-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "sara",
+      "language": "af",
+      "title": "Sara se hond",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-01-Q1",
+        "AFRHL-G2-T2-04-01-Q2",
+        "AFRHL-G2-T2-04-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-THABO-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "thabo",
+      "language": "af",
+      "title": "Thabo en Mia",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-02-Q1",
+        "AFRHL-G2-T2-04-02-Q2",
+        "AFRHL-G2-T2-04-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-WATER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "water",
+      "language": "af",
+      "title": "Spaar water!",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-03-Q1",
+        "AFRHL-G2-T2-04-03-Q2",
+        "AFRHL-G2-T2-04-03-Q3",
+        "AFRHL-G2-T2-04-04-Q1",
+        "AFRHL-G2-T2-04-04-Q2",
+        "AFRHL-G2-T2-04-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BEN-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "ben",
+      "language": "af",
+      "title": "Ben is altyd siek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-05-Q3",
+        "AFRHL-G2-T2-04-06-Q1",
+        "AFRHL-G2-T2-04-06-Q2",
+        "AFRHL-G2-T2-04-06-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-HENNETJIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "hennetjie",
+      "language": "af",
+      "title": "Die klein rooi hennetjie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-07-Q1",
+        "AFRHL-G2-T2-04-07-Q2",
+        "AFRHL-G2-T2-04-07-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SEISOENE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "seisoene",
+      "language": "af",
+      "title": "Die vier seisoene",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-08-Q1",
+        "AFRHL-G2-T2-04-08-Q2",
+        "AFRHL-G2-T2-04-08-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-WINTER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "winter",
+      "language": "af",
+      "title": "Diere in die winter",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-10-Q1",
+        "AFRHL-G2-T2-04-10-Q2",
+        "AFRHL-G2-T2-04-10-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SKUILING-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "skuiling",
+      "language": "af",
+      "title": "Waar woon die diere?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-11-Q1",
+        "AFRHL-G2-T2-04-11-Q2",
+        "AFRHL-G2-T2-04-11-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-GROOTVYF-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "grootvyf",
+      "language": "af",
+      "title": "Die Groot Vyf",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-01-Q1",
+        "AFRHL-G2-T3-04-01-Q2",
+        "AFRHL-G2-T3-04-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SEE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "see",
+      "language": "af",
+      "title": "Diere in die see",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-02-Q1",
+        "AFRHL-G2-T3-04-02-Q2",
+        "AFRHL-G2-T3-04-02-Q3",
+        "AFRHL-G2-T3-04-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-GROND-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "grond",
+      "language": "af",
+      "title": "Grond",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-05-Q1",
+        "AFRHL-G2-T3-04-05-Q2",
+        "AFRHL-G2-T3-04-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-MOL-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "mol",
+      "language": "af",
+      "title": "Mol",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-04-Q1",
+        "AFRHL-G2-T3-04-06-Q1",
+        "AFRHL-G2-T3-04-06-Q2",
+        "AFRHL-G2-T3-04-06-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VERVOER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "vervoer",
+      "language": "af",
+      "title": "Op die pad",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-07-Q1",
+        "AFRHL-G2-T3-04-07-Q2",
+        "AFRHL-G2-T3-04-08-Q1",
+        "AFRHL-G2-T3-04-08-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VERKEER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "verkeer",
+      "language": "af",
+      "title": "Die verkeerslig",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-10-Q1",
+        "AFRHL-G2-T3-04-10-Q2",
+        "AFRHL-G2-T3-04-10-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-PAD-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "pad",
+      "language": "af",
+      "title": "Anke stap skool toe",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-09-Q1",
+        "AFRHL-G2-T3-04-09-Q3",
+        "AFRHL-G2-T3-04-11-Q1",
+        "AFRHL-G2-T3-04-11-Q2",
+        "AFRHL-G2-T3-04-11-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-KIKI-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "kiki",
+      "language": "af",
+      "title": "Kiki in die boom",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-01-Q1",
+        "AFRHL-G2-T4-04-01-Q2",
+        "AFRHL-G2-T4-04-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "vlag",
+      "language": "af",
+      "title": "Ons vlag",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-02-Q1",
+        "AFRHL-G2-T4-04-02-Q2",
+        "AFRHL-G2-T4-04-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAGGEDIG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "vlaggedig",
+      "language": "af",
+      "title": "My vlag",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-03-Q1",
+        "AFRHL-G2-T4-04-03-Q2",
+        "AFRHL-G2-T4-04-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-PRAAT-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "praat",
+      "language": "af",
+      "title": "Ons praat met mekaar",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-04-Q1",
+        "AFRHL-G2-T4-04-04-Q2",
+        "AFRHL-G2-T4-04-05-Q1",
+        "AFRHL-G2-T4-04-05-Q2",
+        "AFRHL-G2-T4-04-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SEETOE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "seetoe",
+      "language": "af",
+      "title": "Ons gaan see toe",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-06-Q1",
+        "AFRHL-G2-T4-04-06-Q2",
+        "AFRHL-G2-T4-04-06-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-NAGAPIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "nagapie",
+      "language": "af",
+      "title": "Die nagapie",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-07-Q1",
+        "AFRHL-G2-T4-04-07-Q2",
+        "AFRHL-G2-T4-04-07-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-NAGDIERE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "nagdiere",
+      "language": "af",
+      "title": "Diere van die nag",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-08-Q1",
+        "AFRHL-G2-T4-04-08-Q2",
+        "AFRHL-G2-T4-04-08-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BANG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "bang",
+      "language": "af",
+      "title": "Bang",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-09-Q1",
+        "AFRHL-G2-T4-04-09-Q2",
+        "AFRHL-G2-T4-04-09-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-WERKIES-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "werkies",
+      "language": "af",
+      "title": "Ons klas se werkies",
+      "genre": "description",
+      "subtype": "duties_list",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-01-Q4",
+        "AFRHL-G2-T1-04-01-Q5",
+        "AFRHL-G2-T1-04-01-Q6",
+        "AFRHL-G2-T1-04-01-Q7",
+        "AFRHL-G2-T1-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "List of class duties and teacher's thanks; not dated schedule."
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-NUWEMAAT-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "nuwemaat",
+      "language": "af",
+      "title": "Die nuwe meisie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-07-Q4",
+        "AFRHL-G2-T1-04-07-Q5",
+        "AFRHL-G2-T1-04-07-Q6",
+        "AFRHL-G2-T1-04-07-Q7",
+        "AFRHL-G2-T1-04-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BIBLIOTEEK-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "biblioteek",
+      "language": "af",
+      "title": "Reëls in die biblioteek",
+      "genre": "rules",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-05-Q4",
+        "AFRHL-G2-T1-04-05-Q5",
+        "AFRHL-G2-T1-04-05-Q6",
+        "AFRHL-G2-T1-04-05-Q7",
+        "AFRHL-G2-T1-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BUURMAN-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "buurman",
+      "language": "af",
+      "title": "Oom Piet se hek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-10-Q4",
+        "AFRHL-G2-T1-04-10-Q5",
+        "AFRHL-G2-T1-04-10-Q6",
+        "AFRHL-G2-T1-04-10-Q7",
+        "AFRHL-G2-T1-04-10-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BRIL-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "bril",
+      "language": "af",
+      "title": "Ali se bril",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-02-Q4",
+        "AFRHL-G2-T1-04-02-Q5",
+        "AFRHL-G2-T1-04-02-Q6",
+        "AFRHL-G2-T1-04-02-Q8",
+        "AFRHL-G2-T1-04-08-Q4",
+        "AFRHL-G2-T1-04-08-Q5",
+        "AFRHL-G2-T1-04-08-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BALSPEL-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "balspel",
+      "language": "af",
+      "title": "Wie speel met die bal?",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-06-Q4",
+        "AFRHL-G2-T1-04-06-Q5",
+        "AFRHL-G2-T1-04-06-Q6",
+        "AFRHL-G2-T1-04-06-Q7",
+        "AFRHL-G2-T1-04-06-Q8",
+        "AFRHL-G2-T1-04-08-Q7",
+        "AFRHL-G2-T1-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-KRYT-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "kryt",
+      "language": "af",
+      "title": "Lisa en Tumi",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-03-Q4",
+        "AFRHL-G2-T1-04-03-Q5",
+        "AFRHL-G2-T1-04-03-Q6",
+        "AFRHL-G2-T1-04-03-Q7",
+        "AFRHL-G2-T1-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-DRIEMAATS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "driemaats",
+      "language": "af",
+      "title": "Drie maats",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T1-04-04-Q6",
+        "AFRHL-G2-T1-04-04-Q7",
+        "AFRHL-G2-T1-04-04-Q8",
+        "AFRHL-G2-T1-04-09-Q4",
+        "AFRHL-G2-T1-04-09-Q5",
+        "AFRHL-G2-T1-04-09-Q6",
+        "AFRHL-G2-T1-04-09-Q7",
+        "AFRHL-G2-T1-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VERJAAR-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "verjaar",
+      "language": "af",
+      "title": "Mieke word sewe",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-01-Q4",
+        "AFRHL-G2-T2-04-01-Q5",
+        "AFRHL-G2-T2-04-01-Q6",
+        "AFRHL-G2-T2-04-01-Q7",
+        "AFRHL-G2-T2-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-TUIN-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "tuin",
+      "language": "af",
+      "title": "Oupa se groentetuin",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-02-Q4",
+        "AFRHL-G2-T2-04-02-Q5",
+        "AFRHL-G2-T2-04-02-Q6",
+        "AFRHL-G2-T2-04-02-Q7",
+        "AFRHL-G2-T2-04-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-DROOGTE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "droogte",
+      "language": "af",
+      "title": "Die leë dam",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-03-Q4",
+        "AFRHL-G2-T2-04-03-Q5",
+        "AFRHL-G2-T2-04-03-Q6",
+        "AFRHL-G2-T2-04-03-Q7",
+        "AFRHL-G2-T2-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-WENKE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "wenke",
+      "language": "af",
+      "title": "Wenke om water te spaar",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-04-Q4",
+        "AFRHL-G2-T2-04-04-Q5",
+        "AFRHL-G2-T2-04-04-Q6",
+        "AFRHL-G2-T2-04-04-Q7",
+        "AFRHL-G2-T2-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-STALLETJIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "stalletjie",
+      "language": "af",
+      "title": "Mama Joy se stalletjie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-05-Q4",
+        "AFRHL-G2-T2-04-05-Q5",
+        "AFRHL-G2-T2-04-05-Q6",
+        "AFRHL-G2-T2-04-05-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-ONTBYT-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "ontbyt",
+      "language": "af",
+      "title": "Joshua eet ontbyt",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-06-Q4",
+        "AFRHL-G2-T2-04-06-Q5",
+        "AFRHL-G2-T2-04-06-Q6",
+        "AFRHL-G2-T2-04-06-Q7",
+        "AFRHL-G2-T2-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-ROOMYS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "roomys",
+      "language": "af",
+      "title": "Mia se roomys",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-07-Q4",
+        "AFRHL-G2-T2-04-07-Q5",
+        "AFRHL-G2-T2-04-07-Q6",
+        "AFRHL-G2-T2-04-07-Q7",
+        "AFRHL-G2-T2-04-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-REENDAG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "reendag",
+      "language": "af",
+      "title": "Ná die reën",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "needs_content_review",
+      "questionIds": [
+        "AFRHL-G2-T2-04-08-Q4",
+        "AFRHL-G2-T2-04-08-Q5",
+        "AFRHL-G2-T2-04-08-Q6",
+        "AFRHL-G2-T2-04-08-Q7",
+        "AFRHL-G2-T2-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Rain followed by morning events; narrative/description borderline."
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SOMERWINTER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "somerwinter",
+      "language": "af",
+      "title": "Somer en winter",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-09-Q4",
+        "AFRHL-G2-T2-04-09-Q6",
+        "AFRHL-G2-T2-04-09-Q7",
+        "AFRHL-G2-T2-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SWAELTJIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "swaeltjie",
+      "language": "af",
+      "title": "Die swaeltjies",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-10-Q4",
+        "AFRHL-G2-T2-04-10-Q5",
+        "AFRHL-G2-T2-04-10-Q6",
+        "AFRHL-G2-T2-04-10-Q7",
+        "AFRHL-G2-T2-04-10-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-WEWER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "wewer",
+      "language": "af",
+      "title": "Die wewervoël",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T2-04-11-Q4",
+        "AFRHL-G2-T2-04-11-Q5",
+        "AFRHL-G2-T2-04-11-Q6",
+        "AFRHL-G2-T2-04-11-Q7",
+        "AFRHL-G2-T2-04-11-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-RENOSTER-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "renoster",
+      "language": "af",
+      "title": "Die renoster",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-01-Q4",
+        "AFRHL-G2-T3-04-01-Q5",
+        "AFRHL-G2-T3-04-01-Q6",
+        "AFRHL-G2-T3-04-01-Q7",
+        "AFRHL-G2-T3-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SKILPADJIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "skilpadjie",
+      "language": "af",
+      "title": "Klein Seeskilpad",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-02-Q4",
+        "AFRHL-G2-T3-04-02-Q5",
+        "AFRHL-G2-T3-04-02-Q6",
+        "AFRHL-G2-T3-04-02-Q7",
+        "AFRHL-G2-T3-04-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Personified turtle journey."
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SEEFEITE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "seefeite",
+      "language": "af",
+      "title": "Hoe word seediere beskerm?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-03-Q4",
+        "AFRHL-G2-T3-04-03-Q5",
+        "AFRHL-G2-T3-04-03-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-AKWARIUM-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "akwarium",
+      "language": "af",
+      "title": "Kom na die akwarium!",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-03-Q7",
+        "AFRHL-G2-T3-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-KLASWEEK-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "klasweek",
+      "language": "af",
+      "title": "Ons klas se week",
+      "genre": "schedule",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-04-Q4",
+        "AFRHL-G2-T3-04-04-Q5",
+        "AFRHL-G2-T3-04-04-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-GRONDSOORTE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "grondsoorte",
+      "language": "af",
+      "title": "Drie soorte grond",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-05-Q4",
+        "AFRHL-G2-T3-04-05-Q5",
+        "AFRHL-G2-T3-04-05-Q6",
+        "AFRHL-G2-T3-04-05-Q7",
+        "AFRHL-G2-T3-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-MIERE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "miere",
+      "language": "af",
+      "title": "Die miernes",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-06-Q4",
+        "AFRHL-G2-T3-04-06-Q5",
+        "AFRHL-G2-T3-04-06-Q6",
+        "AFRHL-G2-T3-04-06-Q7",
+        "AFRHL-G2-T3-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-GRAFIEK-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "grafiek",
+      "language": "af",
+      "title": "Hoe kom ons klas skool toe?",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-07-Q4",
+        "AFRHL-G2-T3-04-07-Q5",
+        "AFRHL-G2-T3-04-07-Q6",
+        "AFRHL-G2-T3-04-07-Q7",
+        "AFRHL-G2-T3-04-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-REIS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "reis",
+      "language": "af",
+      "title": "Hoe reis ons?",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-08-Q4",
+        "AFRHL-G2-T3-04-08-Q5",
+        "AFRHL-G2-T3-04-08-Q6",
+        "AFRHL-G2-T3-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-FIETS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "fiets",
+      "language": "af",
+      "title": "Leah se nuwe fiets",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-09-Q4",
+        "AFRHL-G2-T3-04-09-Q5",
+        "AFRHL-G2-T3-04-09-Q6",
+        "AFRHL-G2-T3-04-09-Q7",
+        "AFRHL-G2-T3-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-PADTEKENS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "padtekens",
+      "language": "af",
+      "title": "Padtekens",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-10-Q4",
+        "AFRHL-G2-T3-04-10-Q5",
+        "AFRHL-G2-T3-04-10-Q6",
+        "AFRHL-G2-T3-04-10-Q7",
+        "AFRHL-G2-T3-04-10-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-GORDEL-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "gordel",
+      "language": "af",
+      "title": "Stefan se gordel",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T3-04-11-Q4",
+        "AFRHL-G2-T3-04-11-Q5",
+        "AFRHL-G2-T3-04-11-Q6",
+        "AFRHL-G2-T3-04-11-Q7",
+        "AFRHL-G2-T3-04-11-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-TEKKIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "tekkie",
+      "language": "af",
+      "title": "Waar is Anika se tekkie?",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-01-Q4",
+        "AFRHL-G2-T4-04-01-Q5",
+        "AFRHL-G2-T4-04-01-Q6",
+        "AFRHL-G2-T4-04-01-Q7",
+        "AFRHL-G2-T4-04-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAG1994-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "vlag1994",
+      "language": "af",
+      "title": "Ons vlag se storie",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-02-Q4",
+        "AFRHL-G2-T4-04-02-Q5",
+        "AFRHL-G2-T4-04-02-Q6",
+        "AFRHL-G2-T4-04-02-Q7",
+        "AFRHL-G2-T4-04-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-LANDGEDIG-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "landgedig",
+      "language": "af",
+      "title": "My land",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-03-Q4",
+        "AFRHL-G2-T4-04-03-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOME-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "bome",
+      "language": "af",
+      "title": "Skool plant 100 bome",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-03-Q6",
+        "AFRHL-G2-T4-04-03-Q7",
+        "AFRHL-G2-T4-04-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-OUPABRIEF-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "oupabrief",
+      "language": "af",
+      "title": "'n Brief vir Oupa",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-04-Q4",
+        "AFRHL-G2-T4-04-04-Q5",
+        "AFRHL-G2-T4-04-04-Q6",
+        "AFRHL-G2-T4-04-04-Q7",
+        "AFRHL-G2-T4-04-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Story about writing a letter, not the actual letter."
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-SAM-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "sam",
+      "language": "af",
+      "title": "Lisa en Sam",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-05-Q4",
+        "AFRHL-G2-T4-04-05-Q5",
+        "AFRHL-G2-T4-04-05-Q6",
+        "AFRHL-G2-T4-04-05-Q7",
+        "AFRHL-G2-T4-04-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-STRAND-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "strand",
+      "language": "af",
+      "title": "Chloe by die see",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-06-Q4",
+        "AFRHL-G2-T4-04-06-Q5",
+        "AFRHL-G2-T4-04-06-Q6",
+        "AFRHL-G2-T4-04-06-Q7",
+        "AFRHL-G2-T4-04-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-KLEINNAGAPIE-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "kleinnagapie",
+      "language": "af",
+      "title": "Klein Nagapie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-07-Q4",
+        "AFRHL-G2-T4-04-07-Q5",
+        "AFRHL-G2-T4-04-07-Q6",
+        "AFRHL-G2-T4-04-07-Q7",
+        "AFRHL-G2-T4-04-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLERMUIS-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "vlermuis",
+      "language": "af",
+      "title": "Vlermuis",
+      "genre": "information",
+      "subtype": "animal_behaviour",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-08-Q4",
+        "AFRHL-G2-T4-04-08-Q5",
+        "AFRHL-G2-T4-04-08-Q6",
+        "AFRHL-G2-T4-04-08-Q7",
+        "AFRHL-G2-T4-04-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "Explains typical bat activity and echolocation."
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-NAGSKOF-AF",
+      "source": "data/questions/afrhl/grade2.json",
+      "sourceBlobSha": "86f44c0334ec8f4f2268bba0d01d08f53b26733e",
+      "key": "nagskof",
+      "language": "af",
+      "title": "Hulle werk in die nag",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G2-T4-04-09-Q4",
+        "AFRHL-G2-T4-04-09-Q5",
+        "AFRHL-G2-T4-04-09-Q6",
+        "AFRHL-G2-T4-04-09-Q7",
+        "AFRHL-G2-T4-04-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-HONDJIE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "hondjie",
+      "language": "af",
+      "title": "Naledi en die hondjie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-03-Q1",
+        "AFRHL-G3-T1-03-03-Q2",
+        "AFRHL-G3-T1-03-03-Q3",
+        "AFRHL-G3-T1-03-03-Q4",
+        "AFRHL-G3-T1-03-03-Q5",
+        "AFRHL-G3-T1-03-03-Q6",
+        "AFRHL-G3-T1-03-03-Q7",
+        "AFRHL-G3-T1-03-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-BOONTJIE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "boontjie",
+      "language": "af",
+      "title": "Plant 'n boontjie",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-04-Q1",
+        "AFRHL-G3-T1-03-04-Q2",
+        "AFRHL-G3-T1-03-04-Q3",
+        "AFRHL-G3-T1-03-04-Q4",
+        "AFRHL-G3-T1-03-04-Q5",
+        "AFRHL-G3-T1-03-04-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-POUSE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "pouse",
+      "language": "af",
+      "title": "Voor pouse",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-04-Q7",
+        "AFRHL-G3-T1-03-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "reen",
+      "language": "af",
+      "title": "Reën",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-05-Q1",
+        "AFRHL-G3-T1-03-05-Q2",
+        "AFRHL-G3-T1-03-05-Q3",
+        "AFRHL-G3-T1-03-05-Q4",
+        "AFRHL-G3-T1-03-05-Q5",
+        "AFRHL-G3-T1-03-05-Q6",
+        "AFRHL-G3-T1-03-05-Q7",
+        "AFRHL-G3-T1-03-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-VLIEER-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "vlieer",
+      "language": "af",
+      "title": "Pieter se vlieër",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-06-Q1",
+        "AFRHL-G3-T1-03-06-Q2",
+        "AFRHL-G3-T1-03-06-Q3",
+        "AFRHL-G3-T1-03-06-Q4",
+        "AFRHL-G3-T1-03-06-Q5",
+        "AFRHL-G3-T1-03-06-Q6",
+        "AFRHL-G3-T1-03-06-Q7",
+        "AFRHL-G3-T1-03-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-KRAP-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "krap",
+      "language": "af",
+      "title": "By die see",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T1-03-07-Q3",
+        "AFRHL-G3-T1-03-07-Q6",
+        "AFRHL-G3-T1-03-07-Q7",
+        "AFRHL-G3-T1-03-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-BIBLIOTEEK-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "biblioteek",
+      "language": "af",
+      "title": "Kom lees by die biblioteek!",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-02-Q1",
+        "AFRHL-G3-T2-03-02-Q2",
+        "AFRHL-G3-T2-03-02-Q3",
+        "AFRHL-G3-T2-03-02-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-FIETSE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "fietse",
+      "language": "af",
+      "title": "Fietse te koop",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-02-Q5",
+        "AFRHL-G3-T2-03-02-Q6",
+        "AFRHL-G3-T2-03-02-Q7",
+        "AFRHL-G3-T2-03-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-KOEK-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "koek",
+      "language": "af",
+      "title": "Die koek vir Oupa",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "existing_template_review",
+      "questionIds": [
+        "AFRHL-G3-T2-03-03-Q1",
+        "AFRHL-G3-T2-03-03-Q2",
+        "AFRHL-G3-T2-03-03-Q3",
+        "AFRHL-G3-T2-03-03-Q4",
+        "AFRHL-G3-T2-03-03-Q5",
+        "AFRHL-G3-T2-03-03-Q6",
+        "AFRHL-G3-T2-03-03-Q7",
+        "AFRHL-G3-T2-03-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "story",
+      "illustration": "die-koek-vir-oupa-v02.webp"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-ROOSTER-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "rooster",
+      "language": "af",
+      "title": "Graad 3 se week",
+      "genre": "schedule",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-04-Q1",
+        "AFRHL-G3-T2-03-04-Q2",
+        "AFRHL-G3-T2-03-04-Q3",
+        "AFRHL-G3-T2-03-04-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WEER-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "weer",
+      "language": "af",
+      "title": "Die weer hierdie week",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-04-Q5",
+        "AFRHL-G3-T2-03-04-Q6",
+        "AFRHL-G3-T2-03-04-Q7",
+        "AFRHL-G3-T2-03-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-INHOUD-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "inhoud",
+      "language": "af",
+      "title": "Diere van Suid-Afrika: Inhoudsopgawe",
+      "genre": "reference",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-06-Q1",
+        "AFRHL-G3-T2-03-06-Q2",
+        "AFRHL-G3-T2-03-06-Q3",
+        "AFRHL-G3-T2-03-06-Q6",
+        "AFRHL-G3-T2-03-06-Q7",
+        "AFRHL-G3-T2-03-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-BYE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "bye",
+      "language": "af",
+      "title": "Bye",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-07-Q1",
+        "AFRHL-G3-T2-03-07-Q2",
+        "AFRHL-G3-T2-03-07-Q3",
+        "AFRHL-G3-T2-03-07-Q4",
+        "AFRHL-G3-T2-03-07-Q5",
+        "AFRHL-G3-T2-03-07-Q6",
+        "AFRHL-G3-T2-03-07-Q7",
+        "AFRHL-G3-T2-03-07-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-KAMEELPERD-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "kameelperd",
+      "language": "af",
+      "title": "Die trotse kameelperd",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-03-08-Q1",
+        "AFRHL-G3-T2-03-08-Q2",
+        "AFRHL-G3-T2-03-08-Q3",
+        "AFRHL-G3-T2-03-08-Q4",
+        "AFRHL-G3-T2-03-08-Q5",
+        "AFRHL-G3-T2-03-08-Q6",
+        "AFRHL-G3-T2-03-08-Q7",
+        "AFRHL-G3-T2-03-08-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-TUMI-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "tumi",
+      "language": "af",
+      "title": "Tumi se nuus",
+      "genre": "recount",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T2-04-11-Q3",
+        "AFRHL-G3-T2-04-11-Q4",
+        "AFRHL-G3-T2-04-11-Q5",
+        "AFRHL-G3-T2-04-11-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null,
+      "genreNote": "First-person past events; preserve deliberate spelling/punctuation errors."
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "wind",
+      "language": "af",
+      "title": "Die wind",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-02-Q1",
+        "AFRHL-G3-T3-03-02-Q2",
+        "AFRHL-G3-T3-03-02-Q3",
+        "AFRHL-G3-T3-03-02-Q4",
+        "AFRHL-G3-T3-03-02-Q5",
+        "AFRHL-G3-T3-03-02-Q6",
+        "AFRHL-G3-T3-03-02-Q7",
+        "AFRHL-G3-T3-03-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-VRUGTE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "vrugte",
+      "language": "af",
+      "title": "Ons klas se gunsteling vrugte",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-03-Q1",
+        "AFRHL-G3-T3-03-03-Q2",
+        "AFRHL-G3-T3-03-03-Q3",
+        "AFRHL-G3-T3-03-03-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-KONSERT-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "konsert",
+      "language": "af",
+      "title": "Skoolkonsert",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-03-Q5",
+        "AFRHL-G3-T3-03-03-Q6",
+        "AFRHL-G3-T3-03-03-Q7",
+        "AFRHL-G3-T3-03-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-SKOOLTUIN-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "skooltuin",
+      "language": "af",
+      "title": "Die skooltuin",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-04-Q1",
+        "AFRHL-G3-T3-03-04-Q2",
+        "AFRHL-G3-T3-03-04-Q3",
+        "AFRHL-G3-T3-03-04-Q4",
+        "AFRHL-G3-T3-03-04-Q5",
+        "AFRHL-G3-T3-03-04-Q6",
+        "AFRHL-G3-T3-03-04-Q7",
+        "AFRHL-G3-T3-03-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-TRUI-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "trui",
+      "language": "af",
+      "title": "Die rooi trui",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-06-Q1",
+        "AFRHL-G3-T3-03-06-Q2",
+        "AFRHL-G3-T3-03-06-Q3",
+        "AFRHL-G3-T3-03-06-Q4",
+        "AFRHL-G3-T3-03-06-Q5",
+        "AFRHL-G3-T3-03-06-Q6",
+        "AFRHL-G3-T3-03-06-Q7",
+        "AFRHL-G3-T3-03-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WOORDEBOEK-K-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "woordeboek-k",
+      "language": "af",
+      "title": "Uit 'n woordeboek",
+      "genre": "reference",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-07-Q1",
+        "AFRHL-G3-T3-03-07-Q2",
+        "AFRHL-G3-T3-03-07-Q3",
+        "AFRHL-G3-T3-03-07-Q4",
+        "AFRHL-G3-T3-03-07-Q5",
+        "AFRHL-G3-T3-03-07-Q6",
+        "AFRHL-G3-T3-03-07-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-TONEEL-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "toneel",
+      "language": "af",
+      "title": "Die verlore sleutel",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-09-Q1",
+        "AFRHL-G3-T3-03-09-Q2",
+        "AFRHL-G3-T3-03-09-Q3",
+        "AFRHL-G3-T3-03-09-Q4",
+        "AFRHL-G3-T3-03-09-Q5",
+        "AFRHL-G3-T3-03-09-Q6",
+        "AFRHL-G3-T3-03-09-Q7",
+        "AFRHL-G3-T3-03-09-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-PIKKEWYN-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "pikkewyn",
+      "language": "af",
+      "title": "Die Afrika-pikkewyn",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-03-17-Q1",
+        "AFRHL-G3-T3-03-17-Q2",
+        "AFRHL-G3-T3-03-17-Q3",
+        "AFRHL-G3-T3-03-17-Q4",
+        "AFRHL-G3-T3-03-17-Q5",
+        "AFRHL-G3-T3-03-17-Q6",
+        "AFRHL-G3-T3-03-17-Q7",
+        "AFRHL-G3-T3-03-17-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WOORDEBOEK-S-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "woordeboek-s",
+      "language": "af",
+      "title": "Woordeboekbladsy: s",
+      "genre": "reference",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T3-04-12-Q1",
+        "AFRHL-G3-T3-04-12-Q2",
+        "AFRHL-G3-T3-04-12-Q4",
+        "AFRHL-G3-T3-04-12-Q5",
+        "AFRHL-G3-T3-04-12-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-BEURSIE-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "beursie",
+      "language": "af",
+      "title": "Die beursie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-03-02-Q1",
+        "AFRHL-G3-T4-03-02-Q2",
+        "AFRHL-G3-T4-03-02-Q3",
+        "AFRHL-G3-T4-03-02-Q4",
+        "AFRHL-G3-T4-03-02-Q5",
+        "AFRHL-G3-T4-03-02-Q6",
+        "AFRHL-G3-T4-03-02-Q7",
+        "AFRHL-G3-T4-03-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-SUPERSAP-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "supersap",
+      "language": "af",
+      "title": "Super-Sap!",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-03-04-Q1",
+        "AFRHL-G3-T4-03-04-Q2",
+        "AFRHL-G3-T4-03-04-Q3",
+        "AFRHL-G3-T4-03-04-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-RUSOORD-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "rusoord",
+      "language": "af",
+      "title": "Stilwater Rusoord",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-03-04-Q5",
+        "AFRHL-G3-T4-03-04-Q6",
+        "AFRHL-G3-T4-03-04-Q7",
+        "AFRHL-G3-T4-03-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-HEK-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "hek",
+      "language": "af",
+      "title": "Die oop hek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-03-05-Q1",
+        "AFRHL-G3-T4-03-05-Q2",
+        "AFRHL-G3-T4-03-05-Q3",
+        "AFRHL-G3-T4-03-05-Q4",
+        "AFRHL-G3-T4-03-05-Q5",
+        "AFRHL-G3-T4-03-05-Q6",
+        "AFRHL-G3-T4-03-05-Q7",
+        "AFRHL-G3-T4-03-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WOORDEBOEK-B-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "woordeboek-b",
+      "language": "af",
+      "title": "Woordeboekbladsy: b",
+      "genre": "reference",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-03-06-Q1",
+        "AFRHL-G3-T4-03-06-Q2",
+        "AFRHL-G3-T4-03-06-Q3",
+        "AFRHL-G3-T4-03-06-Q4",
+        "AFRHL-G3-T4-03-06-Q6",
+        "AFRHL-G3-T4-03-06-Q7",
+        "AFRHL-G3-T4-03-06-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-TEKS-BOOM-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "teks-boom",
+      "language": "af",
+      "title": "Lees die teks",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-04-06-Q2",
+        "AFRHL-G3-T4-04-06-Q3",
+        "AFRHL-G3-T4-04-06-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-TEKS-SKOENLAPPER-AF",
+      "source": "data/questions/afrhl/grade3.json",
+      "sourceBlobSha": "87d56b38d773cbefcefbdf7139714654305a08bc",
+      "key": "teks-skoenlapper",
+      "language": "af",
+      "title": "Lees die teks",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G3-T4-04-06-Q5",
+        "AFRHL-G3-T4-04-06-Q6",
+        "AFRHL-G3-T4-04-06-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-TABEL-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-tabel",
+      "language": "af",
+      "title": "Ons klas se gunstelingvrugte",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-01-Q1",
+        "AFRHL-G4-T1-02-01-Q2",
+        "AFRHL-G4-T1-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-NOVELETTE-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-novelette",
+      "language": "af",
+      "title": "Uit 'Mariska en die verlore hondjie' - Hoofstuk 2",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-02-Q1",
+        "AFRHL-G4-T1-02-02-Q2",
+        "AFRHL-G4-T1-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-VERHAAL-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-verhaal",
+      "language": "af",
+      "title": "Die verjaarsdagkoek",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-03-Q1",
+        "AFRHL-G4-T1-02-03-Q2",
+        "AFRHL-G4-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-die-verjaarsdagkoek-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-RESEP-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-resep",
+      "language": "af",
+      "title": "Maklike vrugteslaai (vir 4 mense)",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-04-Q1",
+        "AFRHL-G4-T1-02-04-Q2",
+        "AFRHL-G4-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-KENNISGEWING-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-kennisgewing",
+      "language": "af",
+      "title": "Kennisgewing",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-05-Q1",
+        "AFRHL-G4-T1-02-05-Q2",
+        "AFRHL-G4-T1-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-gedig",
+      "language": "af",
+      "title": "Reën op die sinkdak",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-01-Q1",
+        "AFRHL-G4-T2-02-01-Q2",
+        "AFRHL-G4-T2-02-01-Q3",
+        "AFRHL-G4-T2-02-01-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-WEER-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-weer",
+      "language": "af",
+      "title": "Weervoorspelling vir môre",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-02-Q1",
+        "AFRHL-G4-T2-02-02-Q2",
+        "AFRHL-G4-T2-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-DIALOOG-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-dialoog",
+      "language": "af",
+      "title": "In die biblioteek",
+      "genre": "dialogue",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-03-Q1",
+        "AFRHL-G4-T2-02-03-Q2",
+        "AFRHL-G4-T2-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-INSTRUKSIES-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-instruksies",
+      "language": "af",
+      "title": "Hoe om veilig die pad oor te steek",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-04-Q1",
+        "AFRHL-G4-T2-02-04-Q2",
+        "AFRHL-G4-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-MITE-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-mite",
+      "language": "af",
+      "title": "Hoekom die uil snags wakker bly",
+      "genre": "story",
+      "subtype": "myth",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-01-Q1",
+        "AFRHL-G4-T3-02-01-Q2",
+        "AFRHL-G4-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-NAVORSING-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-navorsing",
+      "language": "af",
+      "title": "Navorsingsnotas: Volksverhale",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-02-Q1",
+        "AFRHL-G4-T3-02-02-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-gedig",
+      "language": "af",
+      "title": "My ouma se hande",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-04-Q1",
+        "AFRHL-G4-T3-02-04-Q2",
+        "AFRHL-G4-T3-02-04-Q3",
+        "AFRHL-G4-T3-02-04-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-ADVERTENSIE-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-advertensie",
+      "language": "af",
+      "title": "Advertensie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-05-Q1",
+        "AFRHL-G4-T3-02-05-Q2",
+        "AFRHL-G4-T3-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-VERHAAL-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-verhaal",
+      "language": "af",
+      "title": "Die verlore sleutel",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-01-Q1",
+        "AFRHL-G4-T4-02-01-Q2",
+        "AFRHL-G4-T4-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-die-verlore-sleutel-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-TONEEL-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-toneel",
+      "language": "af",
+      "title": "By die bushalte",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-02-Q1",
+        "AFRHL-G4-T4-02-02-Q2",
+        "AFRHL-G4-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-koerant",
+      "language": "af",
+      "title": "Leerders plant 100 bome",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-03-Q1",
+        "AFRHL-G4-T4-02-03-Q2",
+        "AFRHL-G4-T4-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-VERVOER-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-vervoer",
+      "language": "af",
+      "title": "Hoe kom Graad 4B skool toe?",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-01-Q4",
+        "AFRHL-G4-T1-02-01-Q5",
+        "AFRHL-G4-T1-02-01-Q6",
+        "AFRHL-G4-T1-02-01-Q7",
+        "AFRHL-G4-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-NOVELETTE2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-novelette2",
+      "language": "af",
+      "title": "Uit 'Lara en die nuwe skool' - Hoofstuk 1",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-02-Q4",
+        "AFRHL-G4-T1-02-02-Q5",
+        "AFRHL-G4-T1-02-02-Q6",
+        "AFRHL-G4-T1-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-lara-en-die-nuwe-skool-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-KORTVERHAAL2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-kortverhaal2",
+      "language": "af",
+      "title": "Oupa se vlieër",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-03-Q4",
+        "AFRHL-G4-T1-02-03-Q5",
+        "AFRHL-G4-T1-02-03-Q6",
+        "AFRHL-G4-T1-02-03-Q7",
+        "AFRHL-G4-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": "g4-afrhl-oupa-se-vlieer-v01.webp"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-RESEP2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-resep2",
+      "language": "af",
+      "title": "Piesang-hawermuffins (12 muffins)",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-04-Q4",
+        "AFRHL-G4-T1-02-04-Q5",
+        "AFRHL-G4-T1-02-04-Q6",
+        "AFRHL-G4-T1-02-04-Q7",
+        "AFRHL-G4-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T1-PLAKKAAT-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t1-plakkaat",
+      "language": "af",
+      "title": "Plakkaat",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T1-02-05-Q4",
+        "AFRHL-G4-T1-02-05-Q5",
+        "AFRHL-G4-T1-02-05-Q6",
+        "AFRHL-G4-T1-02-05-Q7",
+        "AFRHL-G4-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-gedig2",
+      "language": "af",
+      "title": "Die wind",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-01-Q5",
+        "AFRHL-G4-T2-02-01-Q6",
+        "AFRHL-G4-T2-02-01-Q7",
+        "AFRHL-G4-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-WEER2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-weer2",
+      "language": "af",
+      "title": "Die week se weer in Soetwater",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-02-Q4",
+        "AFRHL-G4-T2-02-02-Q5",
+        "AFRHL-G4-T2-02-02-Q6",
+        "AFRHL-G4-T2-02-02-Q7",
+        "AFRHL-G4-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-DIALOOG2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-dialoog2",
+      "language": "af",
+      "title": "By die markstalletjie",
+      "genre": "dialogue",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-03-Q4",
+        "AFRHL-G4-T2-02-03-Q5",
+        "AFRHL-G4-T2-02-03-Q6",
+        "AFRHL-G4-T2-02-03-Q7",
+        "AFRHL-G4-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-HANDEWAS-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t2-handewas",
+      "language": "af",
+      "title": "Hoe om jou hande goed te was",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T2-02-04-Q4",
+        "AFRHL-G4-T2-02-04-Q5",
+        "AFRHL-G4-T2-02-04-Q6",
+        "AFRHL-G4-T2-02-04-Q7",
+        "AFRHL-G4-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-LEGENDE-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-legende",
+      "language": "af",
+      "title": "Die legende van Nandi se fontein",
+      "genre": "story",
+      "subtype": "legend",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-01-Q4",
+        "AFRHL-G4-T3-02-01-Q5",
+        "AFRHL-G4-T3-02-01-Q6",
+        "AFRHL-G4-T3-02-01-Q7",
+        "AFRHL-G4-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-NAVORSING2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-navorsing2",
+      "language": "af",
+      "title": "Navorsingsnotas: Drama",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-02-Q4",
+        "AFRHL-G4-T3-02-02-Q5",
+        "AFRHL-G4-T3-02-02-Q7",
+        "AFRHL-G4-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-gedig2",
+      "language": "af",
+      "title": "Markdag",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-04-Q5",
+        "AFRHL-G4-T3-02-04-Q6",
+        "AFRHL-G4-T3-02-04-Q7",
+        "AFRHL-G4-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-ADVERTENSIE2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t3-advertensie2",
+      "language": "af",
+      "title": "Advertensie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T3-02-05-Q4",
+        "AFRHL-G4-T3-02-05-Q5",
+        "AFRHL-G4-T3-02-05-Q6",
+        "AFRHL-G4-T3-02-05-Q7",
+        "AFRHL-G4-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-VERHAAL2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-verhaal2",
+      "language": "af",
+      "title": "Die talentkompetisie",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-01-Q4",
+        "AFRHL-G4-T4-02-01-Q5",
+        "AFRHL-G4-T4-02-01-Q6",
+        "AFRHL-G4-T4-02-01-Q7",
+        "AFRHL-G4-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-TONEEL2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-toneel2",
+      "language": "af",
+      "title": "Waar is Gemmer?",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-02-Q4",
+        "AFRHL-G4-T4-02-02-Q5",
+        "AFRHL-G4-T4-02-02-Q6",
+        "AFRHL-G4-T4-02-02-Q7",
+        "AFRHL-G4-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "source": "data/questions/afrhl/grade4.json",
+      "sourceBlobSha": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+      "key": "t4-koerant2",
+      "language": "af",
+      "title": "Skoolspan wen skaaktrofee",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G4-T4-02-03-Q4",
+        "AFRHL-G4-T4-02-03-Q5",
+        "AFRHL-G4-T4-02-03-Q6",
+        "AFRHL-G4-T4-02-03-Q7",
+        "AFRHL-G4-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-EPOS-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-epos",
+      "language": "af",
+      "title": "E-pos",
+      "genre": "email",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-01-Q1",
+        "AFRHL-G5-T1-02-01-Q2",
+        "AFRHL-G5-T1-02-01-Q3",
+        "AFRHL-G5-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-NOVELLE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-novelle",
+      "language": "af",
+      "title": "Uit 'Die Geheim van Spookdam' - Hoofstuk 4",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-02-Q1",
+        "AFRHL-G5-T1-02-02-Q2"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-STORIE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-storie",
+      "language": "af",
+      "title": "Die wal van die dam",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-03-Q1",
+        "AFRHL-G5-T1-02-03-Q2",
+        "AFRHL-G5-T1-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-koerant",
+      "language": "af",
+      "title": "Jong uitvinder wen toekenning",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-04-Q1",
+        "AFRHL-G5-T1-02-04-Q2",
+        "AFRHL-G5-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-GEDIG-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-gedig",
+      "language": "af",
+      "title": "Die ou boom op die werf",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-05-Q1",
+        "AFRHL-G5-T1-02-05-Q2",
+        "AFRHL-G5-T1-02-05-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-gedig",
+      "language": "af",
+      "title": "Die see",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-01-Q1",
+        "AFRHL-G5-T2-02-01-Q2",
+        "AFRHL-G5-T2-02-01-Q3",
+        "AFRHL-G5-T2-02-01-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-WEER-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-weer",
+      "language": "af",
+      "title": "Weerberig vir Woensdag",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-02-Q1",
+        "AFRHL-G5-T2-02-02-Q2",
+        "AFRHL-G5-T2-02-02-Q3",
+        "AFRHL-G5-T2-02-02-Q4",
+        "AFRHL-G5-T2-02-02-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DRAMA-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-drama",
+      "language": "af",
+      "title": "Die Verlore Hoed (Toneel 1)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-03-Q1",
+        "AFRHL-G5-T2-02-03-Q2",
+        "AFRHL-G5-T2-02-03-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-VERSLAG-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-verslag",
+      "language": "af",
+      "title": "Verslag: Hoe kom ons leerders skool toe?",
+      "genre": "report",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-04-Q1",
+        "AFRHL-G5-T2-02-04-Q2",
+        "AFRHL-G5-T2-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-LEGENDE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-legende",
+      "language": "af",
+      "title": "Die legende van Rooiklip",
+      "genre": "story",
+      "subtype": "legend",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-01-Q1",
+        "AFRHL-G5-T3-02-01-Q2",
+        "AFRHL-G5-T3-02-01-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-NAVORSING-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-navorsing",
+      "language": "af",
+      "title": "Navorsingsnotas: Drama",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-02-Q1",
+        "AFRHL-G5-T3-02-02-Q2",
+        "AFRHL-G5-T3-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-ADVERTENSIE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-advertensie",
+      "language": "af",
+      "title": "Advertensie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-04-Q1",
+        "AFRHL-G5-T3-02-04-Q2",
+        "AFRHL-G5-T3-02-04-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-gedig",
+      "language": "af",
+      "title": "Wintermôre",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-05-Q1",
+        "AFRHL-G5-T3-02-05-Q2",
+        "AFRHL-G5-T3-02-05-Q3",
+        "AFRHL-G5-T3-02-05-Q4",
+        "AFRHL-G5-T3-02-05-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-FABEL-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-fabel",
+      "language": "af",
+      "title": "Bobbejaan en die vyeboom",
+      "genre": "story",
+      "subtype": "fable",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-01-Q1",
+        "AFRHL-G5-T4-02-01-Q2",
+        "AFRHL-G5-T4-02-01-Q3",
+        "AFRHL-G5-T4-02-01-Q4",
+        "AFRHL-G5-T4-02-01-Q5"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-SIKLUS-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-siklus",
+      "language": "af",
+      "title": "Die lewensiklus van 'n skoenlapper",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-02-Q1",
+        "AFRHL-G5-T4-02-02-Q2",
+        "AFRHL-G5-T4-02-02-Q3"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-WATER-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-water",
+      "language": "af",
+      "title": "Hoeveel water gebruik 'n gesin?",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-03-Q1",
+        "AFRHL-G5-T4-02-03-Q2",
+        "AFRHL-G5-T4-02-03-Q3",
+        "AFRHL-G5-T4-02-03-Q4"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-SMS-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-sms",
+      "language": "af",
+      "title": "Sms-gesprek",
+      "genre": "message",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-01-Q4",
+        "AFRHL-G5-T1-02-01-Q5",
+        "AFRHL-G5-T1-02-01-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-DAGBOEK-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-dagboek",
+      "language": "af",
+      "title": "Mia se dagboek",
+      "genre": "diary",
+      "subtype": "personal",
+      "review": "existing_template_review",
+      "questionIds": [
+        "AFRHL-G5-T1-02-02-Q5",
+        "AFRHL-G5-T1-02-02-Q6",
+        "AFRHL-G5-T1-02-02-Q7",
+        "AFRHL-G5-T1-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": "diary",
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOEK-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-koek",
+      "language": "af",
+      "title": "Anke se verrassing",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-03-Q4",
+        "AFRHL-G5-T1-02-03-Q5",
+        "AFRHL-G5-T1-02-03-Q6",
+        "AFRHL-G5-T1-02-03-Q7",
+        "AFRHL-G5-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-bome",
+      "language": "af",
+      "title": "Leerders plant 500 bome",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-04-Q4",
+        "AFRHL-G5-T1-02-04-Q5",
+        "AFRHL-G5-T1-02-04-Q6",
+        "AFRHL-G5-T1-02-04-Q7",
+        "AFRHL-G5-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t1-reen",
+      "language": "af",
+      "title": "Reën op die sinkdak",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T1-02-05-Q4",
+        "AFRHL-G5-T1-02-05-Q5",
+        "AFRHL-G5-T1-02-05-Q6",
+        "AFRHL-G5-T1-02-05-Q7",
+        "AFRHL-G5-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-donkie",
+      "language": "af",
+      "title": "Die donkie",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-01-Q5",
+        "AFRHL-G5-T2-02-01-Q6",
+        "AFRHL-G5-T2-02-01-Q7",
+        "AFRHL-G5-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-KAMP-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-kamp",
+      "language": "af",
+      "title": "Weer vir die skoolkamp by Boskloof",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-02-Q6",
+        "AFRHL-G5-T2-02-02-Q7",
+        "AFRHL-G5-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-BIBLIOTEEK-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-biblioteek",
+      "language": "af",
+      "title": "Die verlore leesboek (Toneel 2)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-03-Q4",
+        "AFRHL-G5-T2-02-03-Q5",
+        "AFRHL-G5-T2-02-03-Q6",
+        "AFRHL-G5-T2-02-03-Q7",
+        "AFRHL-G5-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-LEES-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t2-lees",
+      "language": "af",
+      "title": "Verslag: Hoeveel boeke het ons in die leesweek gelees?",
+      "genre": "report",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T2-02-04-Q4",
+        "AFRHL-G5-T2-02-04-Q5",
+        "AFRHL-G5-T2-02-04-Q6",
+        "AFRHL-G5-T2-02-04-Q7",
+        "AFRHL-G5-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-UIL-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-uil",
+      "language": "af",
+      "title": "Hoekom die uil snags wakker bly",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-01-Q4",
+        "AFRHL-G5-T3-02-01-Q5",
+        "AFRHL-G5-T3-02-01-Q6",
+        "AFRHL-G5-T3-02-01-Q7",
+        "AFRHL-G5-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-POESIE-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-poesie",
+      "language": "af",
+      "title": "Navorsingsnotas: Poësie",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-02-Q4",
+        "AFRHL-G5-T3-02-02-Q5",
+        "AFRHL-G5-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-KARNAVAL-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-karnaval",
+      "language": "af",
+      "title": "Advertensie: Groot Skoolkarnaval",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-04-Q4",
+        "AFRHL-G5-T3-02-04-Q5",
+        "AFRHL-G5-T3-02-04-Q6",
+        "AFRHL-G5-T3-02-04-Q7",
+        "AFRHL-G5-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-WIND-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t3-wind",
+      "language": "af",
+      "title": "Die wind",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T3-02-05-Q6",
+        "AFRHL-G5-T3-02-05-Q7",
+        "AFRHL-G5-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-NOLWAZI-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-nolwazi",
+      "language": "af",
+      "title": "Die meisie wat vir die reën gesing het",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-01-Q6",
+        "AFRHL-G5-T4-02-01-Q7",
+        "AFRHL-G5-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-TENK-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-tenk",
+      "language": "af",
+      "title": "Hoe 'n reënwatertenk werk",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-02-Q4",
+        "AFRHL-G5-T4-02-02-Q5",
+        "AFRHL-G5-T4-02-02-Q6",
+        "AFRHL-G5-T4-02-02-Q7",
+        "AFRHL-G5-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T4-KAART-AF",
+      "source": "data/questions/afrhl/grade5.json",
+      "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+      "key": "t4-kaart",
+      "language": "af",
+      "title": "Besoekerskaart: Uilkop-natuurreservaat",
+      "genre": "map",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G5-T4-02-03-Q5",
+        "AFRHL-G5-T4-02-03-Q6",
+        "AFRHL-G5-T4-02-03-Q7",
+        "AFRHL-G5-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-koerant",
+      "language": "af",
+      "title": "Graad 6's bou 'n hotel vir bye",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-01-Q1",
+        "AFRHL-G6-T1-02-01-Q2",
+        "AFRHL-G6-T1-02-01-Q3",
+        "AFRHL-G6-T1-02-01-Q4",
+        "AFRHL-G6-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T1-02-01-W1",
+        "AFRHL-G6-T1-02-01-W2",
+        "AFRHL-G6-T1-02-01-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-NOVELLE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-novelle",
+      "language": "af",
+      "title": "Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-02-Q1",
+        "AFRHL-G6-T1-02-02-Q2",
+        "AFRHL-G6-T1-02-02-Q3",
+        "AFRHL-G6-T1-02-02-Q4",
+        "AFRHL-G6-T1-02-02-Q5",
+        "AFRHL-G6-T1-02-02-Q6",
+        "AFRHL-G6-T1-02-02-Q7",
+        "AFRHL-G6-T1-02-02-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T1-02-02-W1",
+        "AFRHL-G6-T1-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-ADVERTENSIE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-advertensie",
+      "language": "af",
+      "title": "Advertensie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-03-Q1",
+        "AFRHL-G6-T1-02-03-Q2",
+        "AFRHL-G6-T1-02-03-Q3",
+        "AFRHL-G6-T1-02-03-Q4"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T1-02-03-W1",
+        "AFRHL-G6-T1-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-DRAMA-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-drama",
+      "language": "af",
+      "title": "Waar is Bolla? (Toneel 1)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-04-Q1",
+        "AFRHL-G6-T1-02-04-Q2",
+        "AFRHL-G6-T1-02-04-Q3",
+        "AFRHL-G6-T1-02-04-Q5",
+        "AFRHL-G6-T1-02-04-Q6",
+        "AFRHL-G6-T1-02-04-Q7",
+        "AFRHL-G6-T1-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T1-02-04-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-gedig",
+      "language": "af",
+      "title": "Die wind",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-05-Q1",
+        "AFRHL-G6-T1-02-05-Q2",
+        "AFRHL-G6-T1-02-05-Q3",
+        "AFRHL-G6-T1-02-05-Q4"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T1-02-05-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-RESEP-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-resep",
+      "language": "af",
+      "title": "Piesangbrood (8 snye)",
+      "genre": "recipe",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-01-Q1",
+        "AFRHL-G6-T2-02-01-Q2",
+        "AFRHL-G6-T2-02-01-Q3",
+        "AFRHL-G6-T2-02-01-Q4",
+        "AFRHL-G6-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T2-02-01-W1",
+        "AFRHL-G6-T2-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-STORIE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-storie",
+      "language": "af",
+      "title": "Tweede",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-02-Q1",
+        "AFRHL-G6-T2-02-02-Q2",
+        "AFRHL-G6-T2-02-02-Q3",
+        "AFRHL-G6-T2-02-02-Q4",
+        "AFRHL-G6-T2-02-02-Q5",
+        "AFRHL-G6-T2-02-02-Q6",
+        "AFRHL-G6-T2-02-02-Q7",
+        "AFRHL-G6-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T2-02-02-W1",
+        "AFRHL-G6-T2-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-gedig",
+      "language": "af",
+      "title": "Ouma se kombuis",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-03-Q1",
+        "AFRHL-G6-T2-02-03-Q2",
+        "AFRHL-G6-T2-02-03-Q3",
+        "AFRHL-G6-T2-02-03-Q4",
+        "AFRHL-G6-T2-02-03-Q5",
+        "AFRHL-G6-T2-02-03-Q7",
+        "AFRHL-G6-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T2-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-WEER-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-weer",
+      "language": "af",
+      "title": "Weerberig vir môre, Woensdag",
+      "genre": "weather",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-04-Q1",
+        "AFRHL-G6-T2-02-04-Q2",
+        "AFRHL-G6-T2-02-04-Q3",
+        "AFRHL-G6-T2-02-04-Q4",
+        "AFRHL-G6-T2-02-04-Q5",
+        "AFRHL-G6-T2-02-04-Q6",
+        "AFRHL-G6-T2-02-04-Q7",
+        "AFRHL-G6-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T2-02-04-W1",
+        "AFRHL-G6-T2-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T3-FABEL-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t3-fabel",
+      "language": "af",
+      "title": "Die meerkat wat nie wou wag nie (fabel)",
+      "genre": "story",
+      "subtype": "fable",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T3-02-01-Q1",
+        "AFRHL-G6-T3-02-01-Q2",
+        "AFRHL-G6-T3-02-01-Q3",
+        "AFRHL-G6-T3-02-01-Q4",
+        "AFRHL-G6-T3-02-01-Q5",
+        "AFRHL-G6-T3-02-01-Q6",
+        "AFRHL-G6-T3-02-01-Q7",
+        "AFRHL-G6-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T3-02-01-W1",
+        "AFRHL-G6-T3-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T3-NAVORSING-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t3-navorsing",
+      "language": "af",
+      "title": "Navorsingsnotas: volksverhale",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T3-02-02-Q1",
+        "AFRHL-G6-T3-02-02-Q2",
+        "AFRHL-G6-T3-02-02-Q4",
+        "AFRHL-G6-T3-02-02-Q5",
+        "AFRHL-G6-T3-02-02-Q6",
+        "AFRHL-G6-T3-02-02-Q7",
+        "AFRHL-G6-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T3-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T3-RESENSIE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t3-resensie",
+      "language": "af",
+      "title": "Resensie: 'Die Towerpot'",
+      "genre": "review",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T3-02-04-Q1",
+        "AFRHL-G6-T3-02-04-Q2",
+        "AFRHL-G6-T3-02-04-Q3",
+        "AFRHL-G6-T3-02-04-Q4",
+        "AFRHL-G6-T3-02-04-Q5",
+        "AFRHL-G6-T3-02-04-Q6",
+        "AFRHL-G6-T3-02-04-Q7",
+        "AFRHL-G6-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T3-02-04-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T3-STROKIE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t3-strokie",
+      "language": "af",
+      "title": "Strokiesprent: Net nog een video",
+      "genre": "comic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T3-02-05-Q1",
+        "AFRHL-G6-T3-02-05-Q2",
+        "AFRHL-G6-T3-02-05-Q3",
+        "AFRHL-G6-T3-02-05-Q4",
+        "AFRHL-G6-T3-02-05-Q5",
+        "AFRHL-G6-T3-02-05-Q6",
+        "AFRHL-G6-T3-02-05-Q7",
+        "AFRHL-G6-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T3-02-05-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-LEGENDE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t4-legende",
+      "language": "af",
+      "title": "Die legende van Reënvoëlkloof",
+      "genre": "story",
+      "subtype": "legend",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T4-02-01-Q1",
+        "AFRHL-G6-T4-02-01-Q2",
+        "AFRHL-G6-T4-02-01-Q3",
+        "AFRHL-G6-T4-02-01-Q4",
+        "AFRHL-G6-T4-02-01-Q5",
+        "AFRHL-G6-T4-02-01-Q6",
+        "AFRHL-G6-T4-02-01-Q7",
+        "AFRHL-G6-T4-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T4-02-01-W1",
+        "AFRHL-G6-T4-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-RIGTING-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t4-rigting",
+      "language": "af",
+      "title": "Van die skool na die biblioteek",
+      "genre": "directions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T4-02-02-Q1",
+        "AFRHL-G6-T4-02-02-Q2",
+        "AFRHL-G6-T4-02-02-Q3",
+        "AFRHL-G6-T4-02-02-Q4"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T4-02-02-W1",
+        "AFRHL-G6-T4-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t4-gedig",
+      "language": "af",
+      "title": "Storm",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T4-02-03-Q1",
+        "AFRHL-G6-T4-02-03-Q2",
+        "AFRHL-G6-T4-02-03-Q3",
+        "AFRHL-G6-T4-02-03-Q4",
+        "AFRHL-G6-T4-02-03-Q5",
+        "AFRHL-G6-T4-02-03-Q6",
+        "AFRHL-G6-T4-02-03-Q7",
+        "AFRHL-G6-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T4-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-boekbus",
+      "language": "af",
+      "title": "Boekbus bring stories na plaasskole",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-01-Q5",
+        "AFRHL-G6-T1-02-01-Q6",
+        "AFRHL-G6-T1-02-01-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-PLAKKAAT-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-plakkaat",
+      "language": "af",
+      "title": "Plakkaat",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-03-Q5",
+        "AFRHL-G6-T1-02-03-Q6",
+        "AFRHL-G6-T1-02-03-Q7",
+        "AFRHL-G6-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t1-bakkie",
+      "language": "af",
+      "title": "Die ou bakkie",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T1-02-05-Q5",
+        "AFRHL-G6-T1-02-05-Q6",
+        "AFRHL-G6-T1-02-05-Q7",
+        "AFRHL-G6-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-EIERDOP-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-eierdop",
+      "language": "af",
+      "title": "Plant 'n boontjie in 'n eierdop",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-01-Q5",
+        "AFRHL-G6-T2-02-01-Q6",
+        "AFRHL-G6-T2-02-01-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-VRAGMOTOR-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t2-vragmotor",
+      "language": "af",
+      "title": "Die vragmotor",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T2-02-03-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-REENMETER-AF",
+      "source": "data/questions/afrhl/grade6.json",
+      "sourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+      "key": "t4-reenmeter",
+      "language": "af",
+      "title": "Maak 'n eenvoudige reënmeter",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G6-T4-02-02-Q5",
+        "AFRHL-G6-T4-02-02-Q6",
+        "AFRHL-G6-T4-02-02-Q7",
+        "AFRHL-G6-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-KORTVERHAAL-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-kortverhaal",
+      "language": "af",
+      "title": "Die tweede kans",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-01-Q1",
+        "AFRHL-G7-T1-02-01-Q2",
+        "AFRHL-G7-T1-02-01-Q3",
+        "AFRHL-G7-T1-02-01-Q4",
+        "AFRHL-G7-T1-02-01-Q5",
+        "AFRHL-G7-T1-02-01-Q6",
+        "AFRHL-G7-T1-02-01-Q7",
+        "AFRHL-G7-T1-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-01-W1",
+        "AFRHL-G7-T1-02-01-W2",
+        "AFRHL-G7-T1-02-01-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-gedig",
+      "language": "af",
+      "title": "Ma se stem",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-02-Q1",
+        "AFRHL-G7-T1-02-02-Q2",
+        "AFRHL-G7-T1-02-02-Q3",
+        "AFRHL-G7-T1-02-02-Q4",
+        "AFRHL-G7-T1-02-02-Q7"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-02-W1",
+        "AFRHL-G7-T1-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-STROKIE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-strokie",
+      "language": "af",
+      "title": "Spotprent: Die nuwe speelgrond",
+      "genre": "cartoon",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-02-Q5",
+        "AFRHL-G7-T1-02-02-Q6",
+        "AFRHL-G7-T1-02-02-Q8",
+        "AFRHL-G7-T4-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-02-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-ROMAN-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-roman",
+      "language": "af",
+      "title": "Uit die roman 'Seisoen van Stof' - Hoofstuk 3",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-03-Q1",
+        "AFRHL-G7-T1-02-03-Q2",
+        "AFRHL-G7-T1-02-03-Q3",
+        "AFRHL-G7-T1-02-03-Q4",
+        "AFRHL-G7-T1-02-03-Q5",
+        "AFRHL-G7-T1-02-03-Q6",
+        "AFRHL-G7-T1-02-03-Q7",
+        "AFRHL-G7-T1-02-03-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-03-W1",
+        "AFRHL-G7-T1-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-PIKKEWYNE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-pikkewyne",
+      "language": "af",
+      "title": "Die pikkewyne van Boulders",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-04-Q1",
+        "AFRHL-G7-T1-02-04-Q2",
+        "AFRHL-G7-T1-02-04-Q3"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-04-W1",
+        "AFRHL-G7-T1-02-04-W2",
+        "AFRHL-G7-T1-02-04-W3"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-TOESPRAAK-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-toespraak",
+      "language": "af",
+      "title": "Toespraak deur die hoofleier",
+      "genre": "speech",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-05-Q1",
+        "AFRHL-G7-T1-02-05-Q2",
+        "AFRHL-G7-T1-02-05-Q3",
+        "AFRHL-G7-T1-02-05-Q4"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-05-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-PLAKKAAT-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-plakkaat",
+      "language": "af",
+      "title": "Plakkaat",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-01-Q1",
+        "AFRHL-G7-T2-02-01-Q2",
+        "AFRHL-G7-T2-02-01-Q3",
+        "AFRHL-G7-T2-02-01-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-01-W1",
+        "AFRHL-G7-T2-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-RESEP-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-resep",
+      "language": "af",
+      "title": "Hoe om 'n eenvoudige waterfilter te maak",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-02-Q1",
+        "AFRHL-G7-T2-02-02-Q2",
+        "AFRHL-G7-T2-02-02-Q3"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-gedig",
+      "language": "af",
+      "title": "Skooltoe",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-02-Q4",
+        "AFRHL-G7-T2-02-02-Q5",
+        "AFRHL-G7-T2-02-02-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-02-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-ROMAN-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-roman",
+      "language": "af",
+      "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
+      "genre": "story",
+      "subtype": "novel_extract",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-03-Q1",
+        "AFRHL-G7-T2-02-03-Q2",
+        "AFRHL-G7-T2-02-03-Q3",
+        "AFRHL-G7-T2-02-03-Q4",
+        "AFRHL-G7-T2-02-03-Q5",
+        "AFRHL-G7-T2-02-03-Q6"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-03-W1",
+        "AFRHL-G7-T2-02-03-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-VORM-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-vorm",
+      "language": "af",
+      "title": "Hoe om 'n aansoekvorm in te vul",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-04-Q1",
+        "AFRHL-G7-T2-02-04-Q2",
+        "AFRHL-G7-T2-02-04-Q3",
+        "AFRHL-G7-T2-02-04-Q4",
+        "AFRHL-G7-T2-02-04-Q5",
+        "AFRHL-G7-T2-02-04-Q6",
+        "AFRHL-G7-T2-02-04-Q7",
+        "AFRHL-G7-T2-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-04-W1",
+        "AFRHL-G7-T2-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-RADIODRAMA-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-radiodrama",
+      "language": "af",
+      "title": "Radiodrama: 'Stemme in die Storm'",
+      "genre": "drama",
+      "subtype": "radio",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-01-Q1",
+        "AFRHL-G7-T3-02-01-Q2",
+        "AFRHL-G7-T3-02-01-Q3",
+        "AFRHL-G7-T3-02-01-Q4"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T3-02-01-W1",
+        "AFRHL-G7-T3-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-VOLKSVERHAAL-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-volksverhaal",
+      "language": "af",
+      "title": "Hoekom die skilpad 'n dop dra (volksverhaal)",
+      "genre": "story",
+      "subtype": "folktale",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-02-Q1",
+        "AFRHL-G7-T3-02-02-Q2",
+        "AFRHL-G7-T3-02-02-Q3",
+        "AFRHL-G7-T3-02-02-Q4",
+        "AFRHL-G7-T3-02-02-Q7",
+        "AFRHL-G7-T3-02-02-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T3-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-NAVORSING-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-navorsing",
+      "language": "af",
+      "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-03-Q1",
+        "AFRHL-G7-T3-02-03-Q2",
+        "AFRHL-G7-T3-02-03-Q3",
+        "AFRHL-G7-T3-02-03-Q4",
+        "AFRHL-G7-T3-02-03-Q5",
+        "AFRHL-G7-T3-02-03-Q6",
+        "AFRHL-G7-T3-02-03-Q7"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T3-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-KORTVERHAAL-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-kortverhaal",
+      "language": "af",
+      "title": "Die rooi fiets",
+      "genre": "story",
+      "subtype": "short_narrative",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-04-Q1",
+        "AFRHL-G7-T3-02-04-Q2",
+        "AFRHL-G7-T3-02-04-Q3",
+        "AFRHL-G7-T3-02-04-Q4",
+        "AFRHL-G7-T3-02-04-Q5",
+        "AFRHL-G7-T3-02-04-Q6",
+        "AFRHL-G7-T3-02-04-Q7",
+        "AFRHL-G7-T3-02-04-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T3-02-04-W1",
+        "AFRHL-G7-T3-02-04-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-TWIETS-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-twiets",
+      "language": "af",
+      "title": "Twiets van die munisipaliteit",
+      "genre": "social_media",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-05-Q1",
+        "AFRHL-G7-T3-02-05-Q2",
+        "AFRHL-G7-T3-02-05-Q3",
+        "AFRHL-G7-T3-02-05-Q4",
+        "AFRHL-G7-T3-02-05-Q7",
+        "AFRHL-G7-T3-02-05-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T3-02-05-W1",
+        "AFRHL-G7-T3-02-05-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-KAART-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-kaart",
+      "language": "af",
+      "title": "Kaart van die natuurreservaat, in woorde",
+      "genre": "map",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-01-Q1",
+        "AFRHL-G7-T4-02-01-Q2",
+        "AFRHL-G7-T4-02-01-Q3",
+        "AFRHL-G7-T4-02-01-Q4",
+        "AFRHL-G7-T4-02-01-Q5",
+        "AFRHL-G7-T4-02-01-Q6",
+        "AFRHL-G7-T4-02-01-Q7"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T4-02-01-W1",
+        "AFRHL-G7-T4-02-01-W2"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-NOTULE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-notule",
+      "language": "af",
+      "title": "Notule van die Ekoklub se vergadering",
+      "genre": "minutes",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-02-Q1",
+        "AFRHL-G7-T4-02-02-Q2",
+        "AFRHL-G7-T4-02-02-Q3",
+        "AFRHL-G7-T4-02-02-Q4",
+        "AFRHL-G7-T4-02-02-Q6",
+        "AFRHL-G7-T4-02-02-Q7"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T4-02-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-STROOIBILJET-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-strooibiljet",
+      "language": "af",
+      "title": "Strooibiljet",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-03-Q1",
+        "AFRHL-G7-T4-02-03-Q2",
+        "AFRHL-G7-T4-02-03-Q3",
+        "AFRHL-G7-T4-02-03-Q4",
+        "AFRHL-G7-T4-02-03-Q8"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T4-02-03-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-GRAFIEK-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-grafiek",
+      "language": "af",
+      "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
+      "genre": "data",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-04-Q1",
+        "AFRHL-G7-T4-02-04-Q2",
+        "AFRHL-G7-T4-02-04-Q3",
+        "AFRHL-G7-T4-02-04-Q4",
+        "AFRHL-G7-T4-02-04-Q5"
+      ],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T4-02-04-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BYE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-bye",
+      "language": "af",
+      "title": "Bye: klein werkers met 'n groot taak",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-04-Q5",
+        "AFRHL-G7-T1-02-04-Q6",
+        "AFRHL-G7-T1-02-04-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t1-berig",
+      "language": "af",
+      "title": "Koerantberig",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T1-02-05-Q5",
+        "AFRHL-G7-T1-02-05-Q6",
+        "AFRHL-G7-T1-02-05-Q7",
+        "AFRHL-G7-T1-02-05-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-ADVERTENSIE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-advertensie",
+      "language": "af",
+      "title": "Advertensie",
+      "genre": "advertisement",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-01-Q4",
+        "AFRHL-G7-T2-02-01-Q5",
+        "AFRHL-G7-T2-02-01-Q6",
+        "AFRHL-G7-T2-02-01-Q7",
+        "AFRHL-G7-T4-02-04-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-ROETE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-roete",
+      "language": "af",
+      "title": "Rigtingaanwysing: van die skool na die gemeenskapsbiblioteek",
+      "genre": "directions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-02-Q6",
+        "AFRHL-G7-T2-02-02-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-STROKIE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t2-strokie",
+      "language": "af",
+      "title": "Strokiesprent: Die groot wedstryd (vier prente)",
+      "genre": "comic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T2-02-03-Q7",
+        "AFRHL-G7-T2-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-DRAMA-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-drama",
+      "language": "af",
+      "title": "Jeugdrama: 'Die talentkompetisie' (toneel 2)",
+      "genre": "drama",
+      "subtype": "stage",
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-01-Q5",
+        "AFRHL-G7-T3-02-01-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-GEDIG-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-gedig",
+      "language": "af",
+      "title": "Die wind",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-01-Q7",
+        "AFRHL-G7-T3-02-01-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-VOLKSVERHALE-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-volksverhale",
+      "language": "af",
+      "title": "Navorsingsnotas: Volksverhale",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-02-Q5",
+        "AFRHL-G7-T3-02-02-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-RUBRIEK-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-rubriek",
+      "language": "af",
+      "title": "Nasienrubriek: Radiodrama-teks (30 punte)",
+      "genre": "rubric",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-03-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-INFOGRAFIKA-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t3-infografika",
+      "language": "af",
+      "title": "Infografika: Waar gebruik ons skool water? (in woorde)",
+      "genre": "infographic",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T3-02-05-Q5",
+        "AFRHL-G7-T3-02-05-Q6"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-GEDIG-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-gedig",
+      "language": "af",
+      "title": "Oggend in die stad",
+      "genre": "poetry",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-01-Q8",
+        "AFRHL-G7-T4-02-04-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-KENNISGEWING-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-kennisgewing",
+      "language": "af",
+      "title": "Kennisgewing",
+      "genre": "notice",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-02-Q5",
+        "AFRHL-G7-T4-02-02-Q8"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-EPOS-AF",
+      "source": "data/questions/afrhl/grade7.json",
+      "sourceBlobSha": "df6d85ff00b6854b58268873aad7628b4ba22f53",
+      "key": "t4-epos",
+      "language": "af",
+      "title": "E-pos",
+      "genre": "email",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [
+        "AFRHL-G7-T4-02-03-Q5",
+        "AFRHL-G7-T4-02-03-Q6",
+        "AFRHL-G7-T4-02-03-Q7"
+      ],
+      "writtenQuestionIds": [],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G6-WRITTEN-OPSOM-WURMPLAAS-AF",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "sourceBlobSha": "23597b17abb6810b63c39d59242521d114ccba7a",
+      "key": "opsom-wurmplaas",
+      "language": "af",
+      "title": "Bou jou eie wurmplaas",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "AFRHL-G6-T4-03-02-W1"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-WRITTEN-OPSOM-MIS-AF",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "sourceBlobSha": "78240e143c902705eba6329583810cbc8429e917",
+      "key": "opsom-mis",
+      "language": "af",
+      "title": "Water uit die mis",
+      "genre": "newspaper",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T1-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-WRITTEN-OPSOM-VORM-AF",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "sourceBlobSha": "78240e143c902705eba6329583810cbc8429e917",
+      "key": "opsom-vorm",
+      "language": "af",
+      "title": "Hoe vul jy 'n vorm reg in?",
+      "genre": "instructions",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T2-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    },
+    {
+      "passageId": "AFRHL-G7-WRITTEN-OPSOM-SPEKBOOM-AF",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "sourceBlobSha": "78240e143c902705eba6329583810cbc8429e917",
+      "key": "opsom-spekboom",
+      "language": "af",
+      "title": "Die spekboom: klein blare, groot taak",
+      "genre": "information",
+      "subtype": null,
+      "review": "provisional",
+      "questionIds": [],
+      "writtenQuestionIds": [
+        "AFRHL-G7-T4-02-04-W9"
+      ],
+      "existingReviewedTemplate": null,
+      "illustration": null
+    }
+  ],
+  "auditStatus": "Proposed classification inventory; not approved for runtime use. All source records inventoried; genre assignments are preliminary, based on keys, titles, text openings, existing reviewed registries and full text for flagged examples. Further full-text and linked-question review required before enabling templates."
+}
