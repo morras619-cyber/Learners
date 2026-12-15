@@ -1,0 +1,290 @@
+[
+  {
+    "passageId": "ENGHL-G4-CORE-T4-PLAY-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-play",
+    "language": "en",
+    "title": "The Lost Shoe (a short play)",
+    "text": "CHARACTERS: Arjun, his mother\n\n(It is morning. ARJUN hops around the kitchen with only one shoe on.)\n\nARJUN: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nARJUN: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!",
+    "subtype": "stage",
+    "passageSha256": "6e4486cad9992caf189c677a6cf0d54ee3b0bf363c43a492782bc472d0b97a8e",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Where was the lost shoe?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "In 'The Lost Shoe', how should the actor playing Arjun say his first line?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Who are the characters in this play?",
+        "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "In a play, what do the words in brackets, like (calmly), tell you?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T4-SHOP-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-shop",
+    "language": "en",
+    "title": "Lunch for Two (a short play)",
+    "text": "CHARACTERS: Thabo, Aaliyah, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and AALIYAH count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nAALIYAH: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nAALIYAH: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two.",
+    "subtype": "stage",
+    "passageSha256": "0c2dd1e727b765801cddf21b878502f6ab30da85396dd480d43198473c8ae06a",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Where does the play take place?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "How does Aaliyah feel when Mr Nkosi talks about the vetkoek?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q7",
+        "format": "best_explanation",
+        "prompt": "Why does Mr Nkosi suggest a pie and a vetkoek?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "How can a reader tell which character says each line?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T2-PLAY-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-play",
+    "language": "en",
+    "title": "The Broken Window (a short play)",
+    "text": "CHARACTERS: Kabelo, Sipho, Mrs Botha (a neighbour)\n\n(A quiet street. KABELO kicks a soccer ball hard. CRASH! The ball flies through MRS BOTHA's window.)\n\nSIPHO: (whispering) Run!\n\nKABELO: (shaking his head) No. That's not right.\n\n(MRS BOTHA opens her door, holding the ball.)\n\nKABELO: (looking at the ground) I'm sorry, Mrs Botha. I kicked it. I'll help pay for the glass.\n\nMRS BOTHA: (her face softening) Thank you for being honest. You can wash my car on Saturdays until it's paid.",
+    "subtype": "stage",
+    "passageSha256": "5e2c2ffce0c070a54383cd0c10bd1353fb14fc7044a50cee6434712971398280",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What caused the window to break?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What was the effect of Kabelo telling the truth?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "'Her face softening' tells us that Mrs Botha..."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T2-LUNCHBOX-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-lunchbox",
+    "language": "en",
+    "title": "The Missing Lunchbox (a short play)",
+    "text": "CHARACTERS: Zinhle, Riyaad, Mr Dube (a teacher)\n\n(A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)\n\nZINHLE: (frantically) It was right here! My lunchbox has vanished!\n\nRIYAAD: (calmly, pointing at the doorway) Look. Muddy paw prints.\n\n(MR DUBE comes in, holding a chewed, empty lunchbox.)\n\nMR DUBE: (trying not to smile) I found this outside, next to the caretaker's puppy.\n\nZINHLE: (groaning) My cheese sandwich!\n\nRIYAAD: (opening his own lunchbox) Here. We can share mine.",
+    "subtype": "stage",
+    "passageSha256": "739b6abd563edaa739f12f94e31190241e8a93aa16a0dafb93da4305d6cf2b88",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Zinhle speaks 'frantically'. How is she searching?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Why was the lunchbox empty?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Why does Mr Dube try not to smile?"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "What do Riyaad's words and actions show about his character?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "What does the stage direction 'Rain drums against the windows' tell us about the setting?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-PLAY-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-play",
+    "language": "en",
+    "title": "The Missing Lunchbox (a short play)",
+    "text": "CHARACTERS: ZINHLE, a learner; SIPHO, her younger brother; MRS DLAMINI, their mother\n\n(A kitchen, early morning. ZINHLE searches the table.)\n\nZINHLE: (worried) Ma, have you seen my lunchbox? The blue one?\n\nMRS DLAMINI: (packing a bag) Did you leave it in the car again?\n\nZINHLE: No! I always put it on the table.\n\n(SIPHO walks in, chewing. He hides something behind his back.)\n\nSIPHO: Morning, everyone! (He smiles too widely.)\n\nMRS DLAMINI: (folding her arms) Sipho. What is behind your back?\n\nSIPHO: (slowly showing a blue lunchbox) I was only... checking that it was still fresh?",
+    "subtype": "stage",
+    "passageSha256": "4b481b1c24c373375aa2aeb5208368d42b57dd9cccd99d63038c9623c9c950ea",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q2",
+        "format": "best_explanation",
+        "prompt": "Why does Sipho smile 'too widely' when he walks in?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Which sentence best summarises the play?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "In a play, what are the words in brackets, such as (packing a bag)?",
+        "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q8",
+        "format": "choose_one",
+        "prompt": "Before reading, look only at the title 'The Missing Lunchbox'. Which prediction does the title support best?",
+        "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-W1",
+        "format": "written",
+        "prompt": "Look at the words in brackets in the play. What are they called, and why are they there?",
+        "reason": "Written or unsupported response"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-PLAY2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-play2",
+    "language": "en",
+    "title": "The Radio Competition (a short play)",
+    "text": "CHARACTERS: GRANDPA ZOLA; AYANDA, his granddaughter; JAMIE, Ayanda's friend\n\n(A small lounge. An old radio sits on a shelf. GRANDPA ZOLA dozes in his armchair.)\n\nAYANDA: (whispering) Jamie, the competition starts at four. The first caller who names the song wins a bicycle.\n\nJAMIE: (looking at the clock) It's one minute to four!\n\n(The radio crackles. A song begins.)\n\nGRANDPA ZOLA: (opening one eye) That's 'Sunrise over Soweto'. I danced to it at my wedding.\n\nAYANDA: (grabbing the phone) Grandpa, you're a genius!\n\nJAMIE: (pacing up and down) Hurry! Hurry!\n\nAYANDA: (into the phone, out of breath) Hello? It's 'Sunrise over Soweto'! ... (Her face falls.) Oh. The second caller. Thank you anyway.\n\n(Silence. Then GRANDPA ZOLA starts to hum. JAMIE begins to sway. AYANDA laughs and pulls Grandpa to his feet.)\n\nGRANDPA ZOLA: Come. The prize was never the bicycle. The prize is the music.\n\n(They dance as the lights fade.)",
+    "subtype": "stage",
+    "passageSha256": "801f98cd0146b5474251680759fb907096feff46289b3974d5b61534ad7f2dd8",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "'GRANDPA ZOLA dozes in his armchair.' What does 'dozes' mean?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q6",
+        "format": "best_explanation",
+        "prompt": "Which is the best explanation of what Grandpa Zola means by 'The prize is the music'?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q7",
+        "format": "true_false",
+        "prompt": "True or false: Ayanda wins the bicycle."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "'(Her face falls.)' What does this stage direction tell the actor playing Ayanda to show?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-DRAMA-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-drama",
+    "language": "en",
+    "title": "The Phone (a short youth drama)",
+    "text": "CHARACTERS: NALEDI (13), her older brother TSHEPO (16), MOTHER\n\nSCENE: A small kitchen in the evening. NALEDI sits at the table with her schoolbooks. TSHEPO enters, looking at his phone.\n\nTSHEPO: (without looking up) Have you seen my charger?\nNALEDI: (sighing) You took it to your room. Again.\nMOTHER: (entering with shopping bags) Tshepo! Put that phone down and help me.\nTSHEPO: In a minute, Ma. I'm busy.\nMOTHER: (firmly) Busy? Your sister has done her homework, washed the dishes and fed the dog. What have you done?\n(TSHEPO slowly lowers the phone. He looks at NALEDI, then at the bags.)\nTSHEPO: (quietly) Sorry, Ma. (He takes the bags.) Naledi... thanks for feeding the dog. It was my turn.\nNALEDI: (smiling) You can do the dishes tomorrow, then.\n(MOTHER shakes her head, but she is smiling too.)",
+    "subtype": "stage",
+    "passageSha256": "7e1a3a169993f88b37b1bcc4e505d794a9a8638f3367e8724c90fb5d277e6d49",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What are the words in brackets, like '(sighing)', called?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What is the conflict in the drama?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "How does Tshepo change by the end?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T3-02-01-W1",
+        "format": "written",
+        "prompt": "What are the words in brackets in the drama called, and why are they included?",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-01-W2",
+        "format": "written",
+        "prompt": "How does Tshepo change from the beginning to the end of the scene?",
+        "reason": "Written or unsupported response"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-RADIO-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-radio",
+    "language": "en",
+    "title": "Radio drama: The Lost Tickets (an extract)",
+    "text": "SOUND: Trains rumbling. A whistle blows. Many people talking at once.\n\nNARRATOR: It is Friday afternoon at a busy train station. Lwazi, who is twelve, and his grandfather are going to visit their cousins in another town. Today Lwazi is in charge of the tickets.\n\nGRANDFATHER: (calmly) Lwazi, the train leaves in five minutes. The tickets, please.\n\nLWAZI: (searching his pockets, his voice rising) They were here! I put them in my jacket, I'm sure I did...\n\nSOUND: Quick footsteps coming closer.\n\nGIRL: (out of breath) Excuse me! Are these yours? They fell out of your pocket near the cafe.\n\nLWAZI: (with a long breath out) Yes! Thank you! Thank you so much!\n\nGRANDFATHER: (chuckling) Next time, young man, use the zip on your pocket.\n\nSOUND: The train whistle blows twice. Doors slide shut.",
+    "subtype": "radio",
+    "passageSha256": "7ec9752396721026a9e31dd6c499b44354fcfa1a8844ca7227cb6b495d189dcf",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "How do Lwazi's feelings change during the extract?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T3-02-01-Q5",
+        "format": "best_explanation",
+        "prompt": "Why does the radio drama use the lines marked SOUND?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "What is the narrator's job in this radio drama?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
+  }
+]
