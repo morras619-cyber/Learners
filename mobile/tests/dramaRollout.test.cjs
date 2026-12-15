@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { dramaEntries, dramaForQuestion, dramaRows, dramaSegments } = require("../dramaPresentation.cjs");
+const { dramaEntries, dramaRows, dramaSegments } = require("../dramaPresentation.cjs");
 const { readingLayout, joinPassage } = require("../readingPassage.cjs");
 const root = path.join(__dirname, "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
