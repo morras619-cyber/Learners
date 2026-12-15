@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import PreviewConnection from "./PreviewConnection";
 import { Question } from "./LivePractice";
+import ReadingComprehension from "./ReadingComprehension";
 import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
 import { InformationHeader, InformationPassage } from "./InformationReading";
 import { newspaperReady } from "./assets/reading/newspaper";
@@ -17,6 +18,7 @@ const newspaperFixtures = require("./newspaperPreviewFixtures.json");
 const { informationEntries, informationMetadata } = require("./informationPresentation.cjs");
 const informationFixtures = require("./informationPreviewFixtures.json");
 const { readingLayout, parsePassage } = require("./readingPassage.cjs");
+const { storyEntries } = require("./storyPresentation.cjs");
 
 function Action({ label, onPress }) {
   return (
@@ -79,6 +81,31 @@ function InformationSample({ entry, onClose }) {
     </SafeAreaView>
   );
 }
+// Use the actual shared reader for all stories; no learner data or fabricated answers.
+function StorySample({ entry, onClose }) {
+  const [memory] = useState(() => new Map());
+  const af = entry.language === "af";
+  const layout = {
+    ...parsePassage({ title: entry.title, text: entry.text }),
+    story: true, storyLanguage: entry.language,
+    ...(entry.art ? { illustration: entry.art } : { storyPlaceholder: true }),
+  };
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={[s.header, { backgroundColor: "#FFF7E6" }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={[s.close, { backgroundColor: "transparent" }]}>
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={[s.track, { backgroundColor: "#D0E7E1" }]}><View style={[s.fill, { backgroundColor: "#105B56" }]} /></View>
+        <Text style={[s.counter, { color: "#105B56" }]}>4/10</Text>
+      </View>
+      <ReadingComprehension lang={af ? 1 : 0} layout={layout} showsDraft={true} memory={memory}
+        question={<View style={{ gap: 12 }}><Text style={s.body}>{entry.questions[0]?.prompt}</Text>
+          <Text style={s.body}>{af ? "Slegs visuele voorskou." : "Visual preview only — answer controls are disabled."}</Text></View>}
+        confirmDisabled={true} />
+    </SafeAreaView>
+  );
+}
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
   const entry = [...entries, ...poetryEntries, ...newspaperEntries, ...informationEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
@@ -138,7 +165,10 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [selected, setSelected] = useState(null);
   const [poetrySubject, setPoetrySubject] = useState("featured");
   const [informationSubject, setInformationSubject] = useState("enghl");
+  const [storySubject, setStorySubject] = useState("enghl");
+  const [storyGrade, setStoryGrade] = useState("1");
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
+  if (selected?.storyEntry) return <StorySample key={selected.storyEntry.passageId} entry={selected.storyEntry} onClose={() => setSelected(null)} />;
   if (selected?.informationEntry) return <InformationSample key={selected.informationEntry.passageId} entry={selected.informationEntry} onClose={() => setSelected(null)} />;
   if (selected) return selected.readingOnly ? <WrittenNewspaperSample key={selected.id} fixture={selected} onClose={() => setSelected(null)} /> : <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
   const rank = (f) => f.id === "ENGFAL-G4-T1-02-02-Q7" ? 0 : f.id === "ENGHL-G4-T1-02-02-Q7" ? 1 : 2;
@@ -210,6 +240,30 @@ export default function DiaryPreviewLauncher({ onClose }) {
           const fixture = e.art === "baobab" ? informationFixtures[0] : { informationEntry: e };
           return <Action key={e.passageId} label={`Grade ${grade} · ${e.title}`} onPress={() => setSelected(fixture)} />;
         })}
+        <Text style={s.title}>Short stories · {storyEntries.length} passages</Text>
+        <Text style={s.body}>Choose a subject and grade. Approved banners are retained; missing artwork has a fixed 2:1 placeholder.</Text>
+        {[
+          ["enghl", "English Home Language"], ["engfal", "English First Additional Language"],
+          ["afrhl", "Afrikaans Home Language"], ["afrfal", "Afrikaans First Additional Language"],
+        ].map(([subject, label]) => (
+          <Pressable key={subject} accessibilityRole="button" accessibilityState={{ selected: storySubject === subject }}
+            style={[s.filter, storySubject === subject && s.filterSelected]} onPress={() => setStorySubject(subject)}>
+            <Text style={[s.actionText, storySubject === subject && s.filterTextSelected]}>
+              {label} ({storyEntries.filter((e) => e.source.split("/")[2] === subject).length})
+            </Text>
+          </Pressable>
+        ))}
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+          {["1", "2", "3", "4", "5", "6", "7"].map((grade) => (
+            <Pressable key={grade} accessibilityRole="button" accessibilityState={{ selected: storyGrade === grade }}
+              style={[s.filter, storyGrade === grade && s.filterSelected]} onPress={() => setStoryGrade(grade)}>
+              <Text style={[s.actionText, storyGrade === grade && s.filterTextSelected]}>{grade}</Text>
+            </Pressable>
+          ))}
+        </View>
+        {storyEntries.filter((e) => e.source.split("/")[2] === storySubject && e.passageId.includes("-G" + storyGrade + "-")).map((e) =>
+          <Action key={e.passageId} label={e.title + (e.art ? " · Illustrated" : "")} onPress={() => setSelected({ storyEntry: e })} />
+        )}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>
