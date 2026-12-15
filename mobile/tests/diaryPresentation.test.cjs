@@ -194,6 +194,8 @@ test("diary rules omit unsafe or unavailable line metrics", () => {
   assert.deepEqual(diaryRuleOffsets([{ y: -1, height: 26 }]), []);
   assert.deepEqual(diaryRuleOffsets([{ y: 0, height: 0 }]), []);
   assert.deepEqual(diaryRuleOffsets(undefined), []);
+  assert.deepEqual(diaryRuleOffsets([{ y: 0, height: 100 }, { y: 25, height: 26 }]), []);
+  assert.deepEqual(diaryRuleOffsets([{ y: 50, height: 20 }, { y: 0, height: 20 }]), []);
 });
 
 test("live diary uses per-paragraph native measurements instead of fixed page rules", () => {
