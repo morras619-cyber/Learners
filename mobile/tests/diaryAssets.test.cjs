@@ -61,7 +61,8 @@ test("diary uses approved signs, rings and clip, not fixed page or placeholder a
 
 test("diary retains the approved teal reading progress header", () => {
   const source = fs.readFileSync(path.join(__dirname, "..", "LivePractice.js"), "utf8");
-  assert.ok(source.includes("readingShown && !!reading.illustration && !reading.diary"));
+  // Both real story banners and placeholders use the illustrated header, but diaries never do.
+  assert.ok(source.includes("readingShown && (!!reading.illustration || reading.storyPlaceholder === true) && !reading.diary"));
   assert.ok(
     source.includes(
       'readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" }',
