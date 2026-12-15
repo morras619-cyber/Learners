@@ -26,6 +26,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Mascot from "./Mascot";
 import { DramaHeader, DramaPassage } from "./DramaReading";
 import { StoryHeader, StoryPassage } from "./StoryReading";
+import { DiaryHeader, DiaryPassage } from "./DiaryReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 const { bannerSize } = require("./illustratedReadingLayout.cjs");
@@ -161,12 +162,19 @@ export default function ReadingComprehension({
   const reading = tab === "reading";
   const drama = layout.drama === true;
   const story = layout.story === true;
+  const diary = layout.diary === "personal" || layout.diary === "observation-log";
   const illustrated = story && !!layout.illustration;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
-    <View style={[s.root, illustrated && s.illustratedRoot, hidden && { display: "none" }]}>
+    <View style={[s.root, (illustrated || diary) && s.illustratedRoot, hidden && { display: "none" }]}>
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {illustrated ? (
+        {diary ? (
+          <DiaryHeader
+            width={Math.max(1, frameWidth - gutter * 2)}
+            compact={compact}
+            label={words.diaryBoard}
+          />
+        ) : illustrated ? (
           <Text accessibilityRole="header" style={s.illustratedHeading}>
             {words.board}
           </Text>
@@ -201,7 +209,7 @@ export default function ReadingComprehension({
             </View>
           </>
         )}
-        <Text style={[s.instruction, illustrated && s.illustratedInstruction]}>
+        <Text style={[s.instruction, (illustrated || diary) && s.illustratedInstruction]}>
           {words.instruction}
         </Text>
         {showsDraft && (
@@ -211,19 +219,19 @@ export default function ReadingComprehension({
               : "Prototype - content not yet teacher-reviewed"}
           </Text>
         )}
-        <View accessibilityRole="tablist" style={[s.tabs, illustrated && s.illustratedTabs]}>
+        <View accessibilityRole="tablist" style={[s.tabs, (illustrated || diary) && s.illustratedTabs]}>
           <Tab
             label={words.readingTab}
             icon="book-outline"
             selected={reading}
-            illustrated={illustrated}
+            illustrated={illustrated || diary}
             onPress={() => setTab("reading")}
           />
           <Tab
             label={words.questionTab}
             icon="help-circle-outline"
             selected={!reading}
-            illustrated={illustrated}
+            illustrated={illustrated || diary}
             onPress={() => setTab("question")}
           />
         </View>
@@ -232,7 +240,11 @@ export default function ReadingComprehension({
       <ScrollView
         ref={readingRef}
         style={[s.scroll, !reading && s.gone]}
-        contentContainerStyle={[frame, s.scrollContent, illustrated && s.illustratedScrollContent]}
+        contentContainerStyle={[
+          frame,
+          s.scrollContent,
+          (illustrated || diary) && s.illustratedScrollContent,
+        ]}
         onScroll={remember("reading")}
         scrollEventThrottle={100}
         nestedScrollEnabled
@@ -242,10 +254,17 @@ export default function ReadingComprehension({
         }}
       >
         <View
-          style={[s.card, story && !illustrated && s.storyCard, illustrated && s.illustratedCard]}
+          style={[
+            s.card,
+            story && !illustrated && s.storyCard,
+            illustrated && s.illustratedCard,
+            diary && s.diaryCard,
+          ]}
         >
           {drama ? (
             <DramaPassage layout={layout} />
+          ) : diary ? (
+            <DiaryPassage layout={layout} frameWidth={frameWidth} gutter={gutter} fontScale={fontScale} />
           ) : story ? (
             <StoryPassage layout={layout} imageSize={imageSize} />
           ) : (
@@ -292,14 +311,14 @@ export default function ReadingComprehension({
         </View>
       </ScrollView>
       <View style={[frame, s.footer, { paddingBottom: footerPadding }]}>
-        {roomy && !illustrated && (
+        {roomy && !illustrated && !diary && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
             <Image source={FOLIAGE_RIGHT} style={s.foliageRight} resizeMode="contain" />
           </View>
         )}
         <View style={s.footerRow}>
-          {roomy && !illustrated && !!buddy && (
+          {roomy && !illustrated && !diary && !!buddy && (
             <View
               pointerEvents="none"
               style={[s.mascotSlot, { transform: [{ translateY: footerPadding - 8 }] }]}
@@ -364,6 +383,7 @@ const s = StyleSheet.create({
   illustratedTabLabel: { color: "white" },
   illustratedScrollContent: { paddingTop: 4, paddingBottom: 12 },
   illustratedCard: { padding: 12, gap: 10 },
+  diaryCard: { padding: 8, backgroundColor: C.cream, shadowOpacity: 0, elevation: 0 },
   headerBand: {
     position: "absolute",
     top: 0,

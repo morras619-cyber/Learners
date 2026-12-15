@@ -441,6 +441,8 @@ export default function LivePractice({
     ? readingLayout(question, {
         allowDrama: view.noHints === false && !view.help,
         allowStory: view.noHints === false && !view.help,
+        // Same normal-reading gate as approved illustrations, including help.
+        allowDiary: view.noHints === false,
         // Normal reading includes pictures; existing no-hints challenges stay unchanged.
         allowIllustration: view.noHints === false,
       })
@@ -449,7 +451,7 @@ export default function LivePractice({
   if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
   // The reading frame draws its own title board and prototype notice.
   const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
-  const illustrated = readingShown && !!reading.illustration;
+  const illustrated = readingShown && (!!reading.illustration || !!reading.diary);
   // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
   // the inner passage/question scrolls, not the entire page and its progress/footer.
   const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
