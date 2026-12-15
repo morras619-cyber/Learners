@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ENGHL-G5-T1-02-05-Q2",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-instructions",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What do you do straight after folding up the bottom strips?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Open the middle and press it flat into a square"
+      },
+      {
+        "key": "b",
+        "text": "Fold the paper in half"
+      },
+      {
+        "key": "c",
+        "text": "Sail the boat"
+      },
+      {
+        "key": "d",
+        "text": "Cut the paper"
+      }
+    ],
+    "hint": "Find the step after step 3."
+  }
+]
