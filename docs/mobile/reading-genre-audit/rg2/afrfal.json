@@ -9,9 +9,9 @@
     "errors": [],
     "flagged": 1,
     "structuralPass": 139,
-    "targetedGenreReviewed": 69,
-    "semanticPending": 71,
-    "targetedQuestionRows": 339,
+    "targetedGenreReviewed": 89,
+    "semanticPending": 51,
+    "targetedQuestionRows": 461,
     "originalFlagged": 1,
     "currentFlagged": 0,
     "genreCounts": {
@@ -3622,7 +3622,7 @@
       "title": "Die brilpikkewyn",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-01-Q1",
         "AFRFAL-G5-T1-02-01-Q2",
@@ -3649,10 +3649,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-SMS-AF",
@@ -3662,8 +3665,8 @@
       "language": "af",
       "title": "SMS'e tussen Emma en Ma",
       "genre": "message",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "sms_conversation",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-01-Q4",
         "AFRFAL-G5-T1-02-01-Q5",
@@ -3690,10 +3693,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "message",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Preserve timestamps and alternating speakers.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-DAGBOEK-AF",
@@ -3763,7 +3769,9 @@
       "verificationNotes": [],
       "originalGenre": "diary",
       "runtimeEligible": false,
-      "semanticDecision": "Personal diary, confirmed by complete source entry and linked question prompts. Preserve original dates, greeting, entries, signature and source wording; no decorative invented details."
+      "semanticDecision": "Personal diary, confirmed by complete source entry and linked question prompts. Preserve original dates, greeting, entries, signature and source wording; no decorative invented details.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-VLIEER-AF",
@@ -3774,7 +3782,7 @@
       "title": "Kagiso se vlieër",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-03-Q1",
         "AFRFAL-G5-T1-02-03-Q2",
@@ -3826,10 +3834,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
@@ -3840,7 +3851,7 @@
       "title": "Leerders maak strand skoon",
       "genre": "newspaper",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-04-Q1",
         "AFRFAL-G5-T1-02-04-Q2",
@@ -3894,10 +3905,13 @@
         "news_byline"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "newspaper",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
@@ -3908,7 +3922,7 @@
       "title": "My fiets",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-05-Q1",
         "AFRFAL-G5-T1-02-05-Q2",
@@ -3966,10 +3980,13 @@
           "answer": "Omdat die leser die klokkie dan amper kan hoor"
         }
       ],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
@@ -3980,7 +3997,7 @@
       "title": "Die wind",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T2-02-01-Q1",
         "AFRFAL-G5-T2-02-01-Q2",
@@ -4032,10 +4049,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T2-WEER-AF",
@@ -4046,7 +4066,7 @@
       "title": "Weerberig: Maandag 12 Mei",
       "genre": "weather",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T2-02-02-Q1",
         "AFRFAL-G5-T2-02-02-Q2",
@@ -4098,10 +4118,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "weather",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T2-DRAMA-AF",
@@ -4112,7 +4135,7 @@
       "title": "Waar is Rakker? (toneel)",
       "genre": "drama",
       "subtype": "stage",
-      "review": "existing_template_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T2-02-03-Q1",
         "AFRFAL-G5-T2-02-03-Q2",
@@ -4166,10 +4189,13 @@
         "script"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "drama",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T2-VERSLAG-AF",
@@ -4179,8 +4205,8 @@
       "language": "af",
       "title": "Verslag: Hoe kom Graad 5 by die skool?",
       "genre": "report",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "survey_report",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T2-02-04-Q1",
         "AFRFAL-G5-T2-02-04-Q2",
@@ -4232,10 +4258,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "report",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Survey, interpretation, recommendation.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T3-VOLKSVERHAAL-AF",
@@ -4245,8 +4274,8 @@
       "language": "af",
       "title": "Hoekom die uil snags wakker is",
       "genre": "story",
-      "subtype": "folktale",
-      "review": "provisional",
+      "subtype": "myth",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T3-02-01-Q1",
         "AFRFAL-G5-T3-02-01-Q2",
@@ -4298,10 +4327,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Linked comprehension calls it a folktale and research-notes question identifies it specifically as a myth.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T3-NAVORSING-AF",
@@ -4312,7 +4344,7 @@
       "title": "Navorsingsnotas: Volksverhale",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T3-02-02-Q1",
         "AFRFAL-G5-T3-02-02-Q2",
@@ -4364,10 +4396,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T3-ADVERTENSIE-AF",
@@ -4378,7 +4413,7 @@
       "title": "Advertensie",
       "genre": "advertisement",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T3-02-04-Q1",
         "AFRFAL-G5-T3-02-04-Q2",
@@ -4430,10 +4465,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
@@ -4444,7 +4482,7 @@
       "title": "Saterdagoggend",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T3-02-05-Q1",
         "AFRFAL-G5-T3-02-05-Q2",
@@ -4496,10 +4534,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T4-LEGENDE-AF",
@@ -4510,7 +4551,7 @@
       "title": "Thembi en die Reënvoël",
       "genre": "story",
       "subtype": "legend",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T4-02-01-Q1",
         "AFRFAL-G5-T4-02-01-Q2",
@@ -4562,10 +4603,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T4-PADDA-AF",
@@ -4575,8 +4619,8 @@
       "language": "af",
       "title": "Die lewensiklus van 'n padda",
       "genre": "information",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "process_diagram",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T4-02-02-Q1",
         "AFRFAL-G5-T4-02-02-Q2",
@@ -4628,10 +4672,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Five labelled stages; preserve original arrow sequence.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T4-GRAFIEK-AF",
@@ -4641,8 +4688,8 @@
       "language": "af",
       "title": "Graad 5B se gunsteling-vrugte",
       "genre": "data",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "bar_graph",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T4-02-03-Q1",
         "AFRFAL-G5-T4-02-03-Q2",
@@ -4684,10 +4731,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "data",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Each square equals one learner; preserve exact symbol counts.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T1-EPOS-AF",
@@ -4698,7 +4748,7 @@
       "title": "E-pos van juf. Dlamini",
       "genre": "email",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T1-02-01-Q7",
         "AFRFAL-G5-T1-02-01-Q8"
@@ -4722,10 +4772,13 @@
         "email"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "email",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-CORE-T4-BIBLIOTEEK-AF",
@@ -4736,7 +4789,7 @@
       "title": "Graad 5C se biblioteekboeke in Mei",
       "genre": "data",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRFAL-G5-T4-02-03-Q7",
         "AFRFAL-G5-T4-02-03-Q8"
@@ -4758,10 +4811,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "data",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
@@ -7494,8 +7550,8 @@
       "language": "af",
       "title": "Verslag: Ons besoek aan 'n melkplaas",
       "genre": "report",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "visit_recount_report",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "AFRFAL-G5-T2-02-04-W1"
@@ -7512,10 +7568,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "report",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit report title, byline and written summary prompt; includes chronological visit account.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G5-WRITTEN-OPSOM-BYE-AF",
@@ -7526,7 +7585,7 @@
       "title": "Bye: klein insekte met 'n groot taak",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "AFRFAL-G5-T4-02-03-W1"
@@ -7543,10 +7602,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing complete stored passage and all linked question prompts/answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade5",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRFAL-G6-WRITTEN-OPSOM-VOERDER-AF",
@@ -7673,5 +7735,5 @@
       "runtimeEligible": false
     }
   ],
-  "auditStatus": "RG2B checkpoint: Grades 1–4 genre reviewed; Grade 5–7 pending except RG2A targeted records. No runtime eligibility."
+  "auditStatus": "RG2B checkpoint: Grades 1–5 genre reviewed; Grades 6–7 pending except RG2A targeted records. No runtime eligibility."
 }
