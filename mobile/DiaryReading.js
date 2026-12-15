@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { StoryBanner } from "./StoryReading";
-const { diaryBlocks, diaryGeometry, diaryOpeningCount } = require("./diaryPresentation.cjs");
+const { diaryBlocks, diaryGeometry, diaryOpeningCount, diaryRuleOffsets } = require("./diaryPresentation.cjs");
 
 const SIGN_EN = require("./assets/reading/diary/diary-sign-en.webp");
 const SIGN_AF = require("./assets/reading/diary/diary-sign-af.webp");
@@ -10,7 +10,6 @@ const RING = require("./assets/reading/diary/diary-binding-ring.webp");
 const CLIP = require("./assets/reading/diary/diary-paperclip.webp");
 const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
 const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
-const RULES = Array.from({ length: 160 }, (_, i) => i);
 const LINE_HEIGHT = 26;
 
 export function DiaryHeader({ width, compact, label }) {
@@ -59,23 +58,52 @@ function DiaryIllustration({ filename, imageSize, beside }) {
   );
 }
 
-function Notebook({ layout, fontScale, split, imageSize }) {
+// Each paragraph has its own measured rules. No assumptions about wrapped lines,
+// paragraph gaps, mixed font styles or the width beside a photograph.
+function RuledParagraph({ lines }) {
+  const [offsets, setOffsets] = useState([]);
+  return (
+    <View style={s.ruledParagraph}>
+      <View
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={s.rules}
+      >
+        {offsets.map((top, i) => (
+          <View key={i} style={[s.rule, { top }]} />
+        ))}
+      </View>
+      <Text
+        style={s.body}
+        onTextLayout={(event) => {
+          const next = diaryRuleOffsets(event.nativeEvent.lines);
+          setOffsets((previous) =>
+            previous.length === next.length && previous.every((value, i) => value === next[i])
+              ? previous
+              : next,
+          );
+        }}
+      >
+        {lines.map((line, j) => (
+          <Text key={j} style={line.role === "body" ? undefined : s[line.role]}>
+            {j ? "\n" : ""}
+            {line.raw}
+          </Text>
+        ))}
+      </Text>
+    </View>
+  );
+}
+
+function Notebook({ layout, split, imageSize }) {
   const [paperHeight, setPaperHeight] = useState(0);
   const blocks = diaryBlocks(layout.paragraphs, layout.diary);
-  const spacing = LINE_HEIGHT * Math.max(1, fontScale || 1);
   const observation = layout.diary === "observation-log";
   const beside = split && !observation && !!layout.illustration;
   const opening = beside ? diaryOpeningCount(blocks) : blocks.length;
-  const renderBlocks = (parts, offset = 0) => parts.map((lines, i) => (
-    <Text key={i + offset} style={s.body}>
-      {lines.map((line, j) => (
-        <Text key={j} style={line.role === "body" ? undefined : s[line.role]}>
-          {j ? "\n" : ""}
-          {line.raw}
-        </Text>
-      ))}
-    </Text>
-  ));
+  const renderBlocks = (parts, offset = 0) =>
+    parts.map((lines, i) => <RuledParagraph key={i + offset} lines={lines} />);
   const ringCount = Math.max(0, Math.min(80, Math.floor((paperHeight - 38) / 40) + 1));
   return (
     <View style={[s.cover, observation && s.logCover]}>
@@ -83,16 +111,6 @@ function Notebook({ layout, fontScale, split, imageSize }) {
         style={[s.paper, observation && s.logPaper]}
         onLayout={(event) => setPaperHeight(event.nativeEvent.layout.height)}
       >
-        <View
-          pointerEvents="none"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={s.rules}
-        >
-          {RULES.filter((i) => (i + 1) * spacing < paperHeight).map((i) => (
-            <View key={i} style={[s.rule, { top: (i + 1) * spacing }]} />
-          ))}
-        </View>
         <View style={s.blocks}>
           <View style={beside ? s.openingRow : s.blocks}>
             <View style={[s.blocks, beside && s.openingText]}>
@@ -133,7 +151,12 @@ export function DiaryPassage({ layout, frameWidth, gutter, fontScale }) {
           {layout.title}
         </Text>
       )}
-      <Notebook layout={layout} fontScale={fontScale} split={split} imageSize={imageSize} />
+      <Notebook
+        key={JSON.stringify([layout.title, layout.paragraphs.map((p) => p.raw), frameWidth, gutter, fontScale, split, layout.illustration])}
+        layout={layout}
+        split={split}
+        imageSize={imageSize}
+      />
     </View>
   );
 }
@@ -172,6 +195,7 @@ const s = StyleSheet.create({
     overflow: "hidden",
   },
   logPaper: { paddingLeft: 16 },
+  ruledParagraph: { paddingBottom: 2, overflow: "hidden" },
   rules: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
   rule: {
     position: "absolute",
