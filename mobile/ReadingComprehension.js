@@ -166,7 +166,7 @@ export default function ReadingComprehension({
   const drama = layout.drama === true;
   const story = layout.story === true;
   const diary = layout.diary === "personal" || layout.diary === "observation-log";
-  const illustrated = story && !!layout.illustration;
+  const illustrated = story && (!!layout.illustration || layout.storyPlaceholder === true);
   const poetry = !!layout.poetry;
   const newspaper = !!layout.newspaper;
   const information = !!layout.information;
