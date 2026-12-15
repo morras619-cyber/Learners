@@ -1,6 +1,6 @@
 # RG3B.3 — Newspaper presentation candidate
 
-Status: design candidate awaiting founder approval. Baseline: RG2C-v1 and the fully approved diary/poetry visual standard; source commit 5536cf9a059d8ff74c2dea5c0a39fd3d7d180efa.
+Status: original browser candidate rejected; founder reference governs redesign (see correction below). Baseline: RG2C-v1 and the fully approved diary/poetry visual standard; source commit 5536cf9a059d8ff74c2dea5c0a39fd3d7d180efa.
 
 ## Inventory
 
@@ -37,3 +37,17 @@ The standalone browser prototype reuses the prior textured board asset and share
 ## Next gates
 
 Founder approval of the design, then native renderer pilot and real device verification. Review all 35 records and 140 linked questions before wider routing; keep written-only and separate exam paths explicit, not falsely counted as tap coverage. Maintain exact-source allowlist, lossless content reconstruction, existing marking and freeze verifier. No source/registry/asset/runtime changes in this phase. Full newspaper question-level review and visual inspection remain outstanding.
+
+## Founder correction — authoritative newspaper visual reference (2026-12-15)
+
+**The previous browser candidate is rejected. Do not implement it.** The founder re-supplied the original illustrated newspaper mockup (IMG_3740.jpeg, 1096 × 1290, conversation attachment) and explicitly requires that design, not a simplified editorial/text card. This correction supersedes the proposed presentation above, including the blanket single-column and text-only picture policies. The original reference is the visual acceptance target; the image itself has not been copied into this repository.
+
+Required visual hierarchy from the supplied reference:
+- Existing teal progress/close header; rich, dimensional green foliage immediately below it, framing the warm realistic wooden sign.
+- Distinct raised newspaper icon (folded newspaper with NEWS masthead) on the left of the sign, brass studs, thick raised lettering matching the approved muted-cream diary/poetry finish; no generic open-book emblem.
+- Large centered dark-teal Nunito Sans headline, generous but controlled spacing; beneath it a compact centered publication/date metadata row with calendar icon and separator where those fields actually exist in the source. No invented publication, date or facts in live curriculum.
+- Thin understated divider, warm cream paper, softly rounded outer card, subtle dimensional shading. Article text in a readable left-aligned column beside a substantial right-hand, portrait-oriented, rounded and cream-framed illustration rendered in the polished 3D animated Learners style. The illustration is a primary design element, not a small icon or placeholder. The source reference shows roughly equal text/image widths and a prominent image of children cleaning a park.
+- Preserve established functional reading/question navigation and CTA outside the article surface; the reference crop does not show these controls. They must not compete visually with the article.
+- Responsive behavior: preserve the paired layout when width and text scale permit; if necessary, reflow at narrow widths/accessibility sizes rather than shrink text illegibly. The exact threshold needs device validation. No generic text-only design substituted for the intended visual experience.
+
+Illustrations must be passage-specific, with review against the actual source and associated questions, including existing picture descriptions. Do not add facts, dates, headlines, or answer-revealing cues that are not justified by the source; when a picture is itself assessed, verify faithful representation and accessible original description. Hold any unapproved or unsafe image/question combination on its existing delivery until resolved; do not claim the design is complete with missing illustrations. The example article in the reference is a visual sample, not authorization to add its fictional copy to the frozen question bank. Preserve source order, title, byline and marking. All 35 passages and 140 question IDs remain in scope for review. Native implementation has not started. Next deliverable is a high-fidelity reference-matched mockup with real curriculum content and its matching illustration, followed by founder visual acceptance and native integration.
