@@ -10,6 +10,7 @@ const {
   diaryBlocks,
   joinDiaryBlocks,
   diaryGeometry,
+  diaryOpeningCount,
 } = require("../diaryPresentation.cjs");
 const { answerFor } = require("../livePractice.cjs");
 
@@ -137,16 +138,17 @@ test("bilingual label, narrow and large-text layouts, existing answer contract",
     [430, 16],
     [720, 16],
   ]) {
-    const available = width - 2 * gutter - 18;
+    const available = width - 2 * gutter - 80;
     for (const scale of [1, 1.2, 1.5, 2]) {
       const result = diaryGeometry(width, gutter, scale, true);
-      assert.equal(result.imageSize.height, result.imageSize.width / 2);
+      assert.equal(result.imageSize.height, Math.round(result.imageSize.width * 1.25));
       assert.ok(result.imageSize.width + 12 <= available);
-      if (width < 620 || scale > 1.2) assert.equal(result.split, false);
-      if (result.split) assert.ok(available - result.imageSize.width - 24 >= 320);
+      if (width === 320 || scale > 1.2) assert.equal(result.split, false);
+      if (result.split) assert.ok(available - result.imageSize.width - 22 >= 150);
     }
   }
   assert.equal(diaryGeometry(720, 16, 1, true).split, true);
+  assert.equal(diaryGeometry(390, 16, 1, true).split, true);
   assert.equal(diaryGeometry(720, 16, 1, false).imageSize.width, 0);
   const e = reviewed[0];
   const q = { ...input(e, e.questions[0]) };
@@ -164,4 +166,14 @@ test("live native reader uses the reviewed diary component without changing subm
   assert.ok(diary.includes("NunitoSans_400Regular"));
   assert.ok(diary.includes("<StoryBanner"));
   assert.ok(read("LivePractice.js").includes("allowDiary: view.noHints === false"));
+});
+
+test("portrait photograph opening preserves every original paragraph in order", () => {
+  for (const e of reviewed) {
+    const layout = readingLayout(input(e, e.questions[0]), { allowDiary: true });
+    const blocks = diaryBlocks(layout.paragraphs, layout.diary);
+    const opening = diaryOpeningCount(blocks);
+    assert.ok(opening > 0 && opening <= blocks.length);
+    assert.equal(joinDiaryBlocks([...blocks.slice(0, opening), ...blocks.slice(opening)]), e.text);
+  }
 });

@@ -1,6 +1,6 @@
 # Diary reading — approved visual direction (2026-12-15)
 
-Status: founder approved visual style; implementation not started.
+Status: native reader implemented; founder approved initial on-device notebook and wooden header. Portrait photo integration and final device review remain open.
 Design references: Ayanda's Diary portrait notebook mockup (generation 51ec9aa6-6f58-4684-bc2a-c9d4381873e6) and landscape split mockup (6cff4efd-a53c-4834-86c6-beef52b91c6e). These are reference identifiers, not repository image assets.
 
 ## Approved design
@@ -26,3 +26,7 @@ No source/question changes, paid APIs, schema migration or production deployment
 The portrait Ayanda's Diary notebook mockup is the canonical visual target for D3 and D4, confirmed again by the founder with an uploaded copy. The earlier landscape concept is secondary, not a replacement for the portrait target. Uploaded reference: 1199 × 1312 WebP, SHA-256 `9129840dcceb0add895c6325d140194d8939fdee1c97d33cf2dd9cc02f3aa674`. The reference bytes are not in the repository; this fingerprint identifies the supplied image.
 
 Required visual hierarchy: teal progress bar; wooden diary-and-pencil sign with live bilingual label; foliage corners; centered deep-teal passage title above the notebook; purple notebook cover, layered cream paper, subtle rules, gold spiral rings down the left; distinct italic date and greeting; framed story artwork with paperclip where space permits. On narrow screens, adapt image placement and notebook decoration to avoid reducing text legibility or obscuring content. Preserve the exact source text and live navigation; do not render the mockup as a static screen. Decorative hearts are optional rather than a universal diary motif. D3 must use this portrait reference, with visual acceptance on device in D4.
+
+## D4 portrait standard clarification
+
+Founder confirmed the exact portrait reference again after seeing the live notebook. The textured illustrated wooden DIARY board establishes the quality standard for all wooden boards in future work, not an authorization to replace all current boards in this patch. The story-specific photograph belongs inside the notebook, beside the opening text on a normal-width phone, in a white portrait frame with pink clip. Use an approximately 4:5 viewport and a carefully reviewed crop of the existing source artwork; never alter passage wording or hide text. Remaining paragraphs use the full paper width. Narrow screens and larger text put the photograph inside the notebook below the text. The actual app and the local development preview share DiaryReading and the exact illustration registry. No preview-only asset substitution. Ayanda's standalone artwork approval and import remain separate; visual acceptance still requires a fresh device screenshot.

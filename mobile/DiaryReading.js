@@ -2,12 +2,14 @@
 import React, { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { StoryBanner } from "./StoryReading";
-const { diaryBlocks, diaryGeometry } = require("./diaryPresentation.cjs");
+const { diaryBlocks, diaryGeometry, diaryOpeningCount } = require("./diaryPresentation.cjs");
 
 const SIGN_EN = require("./assets/reading/diary/diary-sign-en.webp");
 const SIGN_AF = require("./assets/reading/diary/diary-sign-af.webp");
 const RING = require("./assets/reading/diary/diary-binding-ring.webp");
 const CLIP = require("./assets/reading/diary/diary-paperclip.webp");
+const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
+const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
 const RULES = Array.from({ length: 160 }, (_, i) => i);
 const LINE_HEIGHT = 26;
 
@@ -15,6 +17,12 @@ export function DiaryHeader({ width, compact, label }) {
   const signWidth = Math.min(width * 0.88, compact ? 228 : 310);
   return (
     <View accessible accessibilityRole="header" accessibilityLabel={label} style={s.header}>
+      {!compact && (
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.foliage}>
+          <Image source={FOLIAGE_LEFT} style={s.leafLeft} resizeMode="contain" />
+          <Image source={FOLIAGE_RIGHT} style={s.leafRight} resizeMode="contain" />
+        </View>
+      )}
       <Image
         source={label === "Dagboek" ? SIGN_AF : SIGN_EN}
         style={{ width: signWidth, height: (signWidth * 333) / 1000 }}
@@ -26,15 +34,16 @@ export function DiaryHeader({ width, compact, label }) {
   );
 }
 
-function DiaryIllustration({ filename, imageSize }) {
+function DiaryIllustration({ filename, imageSize, beside }) {
   if (!filename || !imageSize.width) return null;
   return (
     <StoryBanner
       key={filename}
       filename={filename}
       imageSize={imageSize}
+      resizeMode="cover"
       renderFrame={(image) => (
-        <View style={s.picture}>
+        <View style={[s.picture, beside && s.pictureBeside]}>
           {image}
           <Image
             source={CLIP}
@@ -50,11 +59,23 @@ function DiaryIllustration({ filename, imageSize }) {
   );
 }
 
-function Notebook({ layout, fontScale }) {
+function Notebook({ layout, fontScale, split, imageSize }) {
   const [paperHeight, setPaperHeight] = useState(0);
   const blocks = diaryBlocks(layout.paragraphs, layout.diary);
   const spacing = LINE_HEIGHT * Math.max(1, fontScale || 1);
   const observation = layout.diary === "observation-log";
+  const beside = split && !observation && !!layout.illustration;
+  const opening = beside ? diaryOpeningCount(blocks) : blocks.length;
+  const renderBlocks = (parts, offset = 0) => parts.map((lines, i) => (
+    <Text key={i + offset} style={s.body}>
+      {lines.map((line, j) => (
+        <Text key={j} style={line.role === "body" ? undefined : s[line.role]}>
+          {j ? "\n" : ""}
+          {line.raw}
+        </Text>
+      ))}
+    </Text>
+  ));
   const ringCount = Math.max(0, Math.min(80, Math.floor((paperHeight - 38) / 40) + 1));
   return (
     <View style={[s.cover, observation && s.logCover]}>
@@ -73,16 +94,18 @@ function Notebook({ layout, fontScale }) {
           ))}
         </View>
         <View style={s.blocks}>
-          {blocks.map((lines, i) => (
-            <Text key={i} style={s.body}>
-              {lines.map((line, j) => (
-                <Text key={j} style={line.role === "body" ? undefined : s[line.role]}>
-                  {j ? "\n" : ""}
-                  {line.raw}
-                </Text>
-              ))}
-            </Text>
-          ))}
+          <View style={beside ? s.openingRow : s.blocks}>
+            <View style={[s.blocks, beside && s.openingText]}>
+              {renderBlocks(blocks.slice(0, opening))}
+            </View>
+            {beside && (
+              <DiaryIllustration filename={layout.illustration} imageSize={imageSize} beside />
+            )}
+          </View>
+          {renderBlocks(blocks.slice(opening), opening)}
+          {!!layout.illustration && !beside && (
+            <DiaryIllustration filename={layout.illustration} imageSize={imageSize} />
+          )}
         </View>
       </View>
       {!observation && (
@@ -110,14 +133,7 @@ export function DiaryPassage({ layout, frameWidth, gutter, fontScale }) {
           {layout.title}
         </Text>
       )}
-      <View style={[s.page, split && s.split]}>
-        <View style={split ? s.leftColumn : s.singleColumn}>
-          <Notebook layout={layout} fontScale={fontScale} />
-        </View>
-        {!!layout.illustration && (
-          <DiaryIllustration filename={layout.illustration} imageSize={imageSize} />
-        )}
-      </View>
+      <Notebook layout={layout} fontScale={fontScale} split={split} imageSize={imageSize} />
     </View>
   );
 }
@@ -125,9 +141,11 @@ export function DiaryPassage({ layout, frameWidth, gutter, fontScale }) {
 const s = StyleSheet.create({
   header: { alignItems: "center", justifyContent: "center" },
   page: { gap: 12, minWidth: 0 },
-  split: { flexDirection: "row", alignItems: "flex-start" },
-  leftColumn: { flex: 1, minWidth: 0 },
-  singleColumn: { minWidth: 0 },
+  foliage: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
+  leafLeft: { position: "absolute", top: 0, left: 0, width: 58, height: 58 },
+  leafRight: { position: "absolute", top: 0, right: 0, width: 58, height: 58 },
+  openingRow: { flexDirection: "row", alignItems: "flex-start" },
+  openingText: { flex: 1, minWidth: 0 },
   cover: {
     backgroundColor: "#9846BA",
     padding: 5,
@@ -202,5 +220,6 @@ const s = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  clip: { position: "absolute", right: 12, top: -15, width: 25, height: 35 },
+  pictureBeside: { alignSelf: "flex-start", marginLeft: 10, marginTop: 8 },
+  clip: { position: "absolute", right: 12, top: -10, width: 20, height: 28 },
 });

@@ -46,15 +46,26 @@ function joinDiaryBlocks(blocks) {
   return blocks.map((lines) => lines.map((line) => line.raw).join("\n")).join("\n\n");
 }
 
-// frameWidth includes outer gutters. The diary card has 8dp padding + border
-// on each side. A split layout is optional and only used when both columns fit.
+// Width budget includes card, cover, paper and binding padding. Preserve a readable
+// text column before placing the portrait inside the notebook.
 function diaryGeometry(frameWidth, gutter, fontScale, hasImage) {
-  const available = Math.max(0, Math.floor(frameWidth - 2 * gutter - 18));
-  const split = !!hasImage && available >= 620 && fontScale <= 1.2;
-  const imageWidth = hasImage
-    ? Math.max(0, Math.min(split ? 240 : 360, available - (split ? 0 : 32)))
+  const available = Math.max(0, Math.floor(frameWidth - 2 * gutter - 80));
+  const width = hasImage
+    ? Math.max(0, Math.min(190, Math.floor(available * 0.34)))
     : 0;
-  return { split, imageSize: { width: imageWidth, height: imageWidth / 2 } };
+  const split = !!hasImage && fontScale <= 1.2 && available - width - 22 >= 150;
+  const imageWidth = split ? width : Math.max(0, Math.min(180, available - 12));
+  return {
+    split,
+    imageSize: { width: hasImage ? imageWidth : 0, height: hasImage ? Math.round(imageWidth * 1.25) : 0 },
+  };
 }
 
-module.exports = { diaryForQuestion, diaryBlocks, joinDiaryBlocks, diaryGeometry };
+// Keep each original paragraph intact. A standard date/greeting opening uses the
+// first body paragraph alongside the photograph; later paragraphs return to full width.
+function diaryOpeningCount(blocks) {
+  const firstBody = blocks.findIndex((lines) => lines.some((line) => line.role === "body"));
+  return firstBody === -1 ? blocks.length : firstBody + 1;
+}
+
+module.exports = { diaryForQuestion, diaryBlocks, joinDiaryBlocks, diaryGeometry, diaryOpeningCount };
