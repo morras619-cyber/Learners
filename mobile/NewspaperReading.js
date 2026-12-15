@@ -1,5 +1,5 @@
 // RG3B.3 approved illustrated newspaper. Artwork and original native text remain separate.
-import React from "react";
+import React, { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { newspaperArtwork } from "./assets/reading/newspaper";
@@ -28,12 +28,14 @@ function Body({ paragraphs }) {
   return paragraphs.map((raw, i) => <Text key={i} style={s.body}>{raw}</Text>);
 }
 export function NewspaperPassage({ layout, width, fontScale }) {
+  const [measuredWidth, setMeasuredWidth] = useState(0);
   const parts = newspaperParts(layout);
   if (!parts) return null;
-  const { beside, imageWidth, leadCount } = newspaperGeometry(width, fontScale);
+  const paperWidth = Math.max(1, Math.min(width, measuredWidth || width));
+  const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth, leadCount } = newspaperGeometry(paperWidth, fontScale);
   const image = newspaperArtwork[layout.newspaper.art];
   return (
-    <View style={s.paper}>
+    <View style={s.paper} onLayout={(e) => { const next = Math.floor(e.nativeEvent.layout.width); if (next > 0) setMeasuredWidth(next); }}>
       <Text accessibilityRole="header" style={s.title}>{layout.title}</Text>
       <View style={s.meta}>
         <Ionicons name="person-outline" size={17} color="#105B56" />
@@ -41,14 +43,16 @@ export function NewspaperPassage({ layout, width, fontScale }) {
       </View>
       <View style={s.rule} />
       <View style={beside ? s.row : s.stacked}>
-        <View style={beside ? s.column : s.stacked}>
-          <Body paragraphs={parts.body.slice(0, beside ? leadCount : parts.body.length)} />
-        </View>
-        <View style={[s.picture, { width: imageWidth }]}>
+        {beside && (
+          <View style={[s.column, { width: textWidth }]}>
+            <Body paragraphs={parts.body.slice(0, leadCount)} />
+          </View>
+        )}
+        <View style={[s.picture, { width: frameWidth }]}>
           <Image
             source={image}
-            style={s.image}
-            resizeMode="cover"
+            style={[s.image, { width: bitmapWidth, height: bitmapHeight }]}
+            resizeMode="contain"
             accessible={false}
             accessibilityElementsHidden
             importantForAccessibility="no"
@@ -56,7 +60,7 @@ export function NewspaperPassage({ layout, width, fontScale }) {
           <Text style={s.caption}>{parts.caption}</Text>
         </View>
       </View>
-      {beside && <Body paragraphs={parts.body.slice(leadCount)} />}
+      <Body paragraphs={parts.body.slice(leadCount)} />
     </View>
   );
 }
@@ -67,6 +71,9 @@ const s = StyleSheet.create({
   leafLeft: { position: "absolute", top: 0, left: 0, width: 58, height: 58 },
   leafRight: { position: "absolute", top: 0, right: 0, width: 58, height: 58 },
   paper: {
+    alignSelf: "stretch",
+    minWidth: 0,
+    maxWidth: "100%",
     borderRadius: 20,
     backgroundColor: "#FFF9ED",
     borderColor: "#E6D5B6",
@@ -84,13 +91,18 @@ const s = StyleSheet.create({
   meta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },
   byline: { fontFamily: "NunitoSans_700Bold", color: "#193C38", fontSize: 15, flexShrink: 1 },
   rule: { height: 1, backgroundColor: "#E5D3B0" },
-  row: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-  column: { flex: 1, minWidth: 0, gap: 12 },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: 12, minWidth: 0, maxWidth: "100%" },
+  column: { flexShrink: 0, minWidth: 0, gap: 12 },
   stacked: { gap: 12 },
   body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, lineHeight: 23, color: "#193C38" },
   picture: {
     borderRadius: 16,
     padding: 5,
+    borderWidth: 1,
+    borderColor: "#FFFDF4",
+    flexGrow: 0,
+    flexShrink: 0,
+    maxWidth: "100%",
     backgroundColor: "#FFFDF4",
     shadowColor: "#7C5D34",
     shadowOpacity: 0.15,
@@ -99,6 +111,6 @@ const s = StyleSheet.create({
     elevation: 2,
     alignSelf: "center",
   },
-  image: { width: "100%", aspectRatio: 546 / 656, borderRadius: 11 },
+  image: { flexGrow: 0, flexShrink: 0, borderRadius: 11 },
   caption: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 12, lineHeight: 17, padding: 5, textAlign: "center" },
 });

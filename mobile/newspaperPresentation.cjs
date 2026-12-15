@@ -26,9 +26,15 @@ function joinNewspaperParts(parts) {
   return [parts.byline, ...parts.body, parts.caption].join("\n\n");
 }
 function newspaperGeometry(width, fontScale) {
-  const innerWidth = Math.max(1, width - 28);
+  // All dimensions are native layout points. Account for both the paper and
+  // photo-frame padding/border; never let intrinsic bitmap size drive flex layout.
+  const innerWidth = Math.max(1, Math.floor(width) - 28);
   const beside = innerWidth >= 302 && fontScale <= 1.1;
-  const imageWidth = beside ? Math.floor((innerWidth - 12) * 0.48) : innerWidth;
-  return { beside, imageWidth, leadCount: innerWidth >= 510 && beside ? 5 : 2 };
+  const gap = 12;
+  const frameWidth = beside ? Math.floor((innerWidth - gap) * 0.46) : Math.min(innerWidth, 320);
+  const bitmapWidth = Math.max(1, frameWidth - 12);
+  const bitmapHeight = Math.round(bitmapWidth * 656 / 546);
+  const textWidth = beside ? innerWidth - gap - frameWidth : innerWidth;
+  return { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth, innerWidth, gap, leadCount: beside ? (innerWidth >= 510 ? 5 : 1) : 0 };
 }
 module.exports = { newspaperForQuestion, newspaperParts, joinNewspaperParts, newspaperGeometry };

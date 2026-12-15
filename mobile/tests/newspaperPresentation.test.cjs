@@ -43,11 +43,29 @@ test("image/text layout remains readable and reflows at narrow widths or large t
   assert.equal(newspaperGeometry(358, 1).beside, true);
   assert.equal(newspaperGeometry(288, 1).beside, false);
   assert.equal(newspaperGeometry(358, 1.5).beside, false);
-  for (const width of [288, 328, 358, 600]) {
-    const g = newspaperGeometry(width, 1);
-    assert.ok(g.imageWidth > 0 && g.imageWidth <= width - 28);
-    if (g.beside) assert.ok(width - 28 - 12 - g.imageWidth >= 150);
+  for (const width of [288, 320, 328, 330, 343, 358, 375, 393, 430, 600, 688]) {
+    for (const scale of [1, 1.1, 1.5]) {
+      const g = newspaperGeometry(width, scale);
+      assert.ok(g.frameWidth > 0 && g.frameWidth <= width - 28);
+      assert.equal(g.bitmapWidth + 12, g.frameWidth);
+      assert.ok(Math.abs(g.bitmapHeight - g.bitmapWidth * 656 / 546) <= 0.5);
+      if (g.beside) {
+        assert.equal(g.textWidth + g.gap + g.frameWidth, g.innerWidth);
+        assert.ok(g.textWidth >= 150);
+        assert.ok(g.leadCount > 0);
+      } else {
+        assert.equal(g.leadCount, 0);
+        assert.equal(g.textWidth, g.innerWidth);
+      }
+    }
   }
+  assert.equal(newspaperGeometry(358, 1).leadCount, 1);
+  const renderer = read("mobile/NewspaperReading.js");
+  assert.ok(renderer.includes('resizeMode="contain"'));
+  assert.ok(!renderer.includes('resizeMode="cover"'));
+  assert.ok(renderer.includes("width: bitmapWidth, height: bitmapHeight"));
+  assert.ok(renderer.includes("width: frameWidth"));
+  assert.ok(renderer.includes("width: textWidth"));
 });
 test("preview uses the exact photo-purpose question with no marking key", () => {
   assert.equal(fixtures.length, 1);
