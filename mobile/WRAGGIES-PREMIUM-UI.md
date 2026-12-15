@@ -33,3 +33,7 @@ Replace the old Upcoming school tests board with the approved text-free calendar
 ## Calendar artwork activated
 
 Founder uploaded the approved transparent 1100 × 390 WebP. Remove the legacy Upcoming school tests wooden board in all layouts. Render exactly one My calendar entry; accessible non-three-column or image-error layouts use a cream native calendar entry, not the retired wooden board. Three-column layout retains the previously calculated rope attachment and existing calendar navigation. The school calendar is not connected to data yet. Visual verification remains pending.
+
+## Calendar sizing and stacking polish
+
+Following the founder's 00:23 screenshot, reduce the calendar graphic to 90% of its previous width at its original aspect ratio. Increase rope overlap to 10% of graphic height and place the entire feature grid above the calendar in sibling paint order (grid zIndex 2, calendar zIndex 0). The outer tiles conceal the rope ends, while the remaining ropes connect the board visually. Slightly reduce the calendar-only text sizes. The asset, tile components, other dashboard regions and calendar navigation are unchanged. Geometry and source checks do not constitute iPhone visual approval.

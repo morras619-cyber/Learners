@@ -32,17 +32,19 @@ function dashboardTileMetrics(windowWidth, columns, fontScale = 1) {
 }
 module.exports.dashboardTileMetrics = dashboardTileMetrics;
 
-// Approved calendar artwork: 1100 × 390 after transparent-edge trimming.
-// Rope centers are approximately 15.5% and 84.5% of the full width,
-// inside the left and right third-column tiles. The grid gap is 10pt;
-// a -15pt top margin overlaps the tile feet by 5pt.
+// Approved calendar artwork: 1100 × 390, including the two ropes.
+// Keep its aspect ratio, center at 90% of the previous width, and tuck
+// the upper rope ends behind the grid (which has a higher sibling zIndex).
+// The dashboard gap is 10pt; overlap scales with the graphic height.
 function calendarBoardMetrics(windowWidth, columns, fontScale = 1) {
   if (!Number.isFinite(windowWidth) || columns !== 3 || fontScale > 1.25) return null;
-  const width = Math.floor(Math.min(1100, windowWidth) - 24);
-  if (width < 326) return null;
+  const available = Math.floor(Math.min(1100, windowWidth) - 24);
+  if (available < 326) return null;
+  const width = Math.round(available * .90);
   const height = Math.round(width * 390 / 1100);
+  const ropeOverlap = Math.round(height * .10);
   return {
-    frame: { width, height, marginTop: -15, paddingLeft: Math.round(width * .35),
+    frame: { width, height, marginTop: -(10 + ropeOverlap), paddingLeft: Math.round(width * .35),
       paddingRight: Math.round(width * .23), paddingTop: Math.round(height * .27),
       paddingBottom: Math.round(height * .12) },
     image: { width, height },

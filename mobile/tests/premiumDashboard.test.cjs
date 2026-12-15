@@ -151,6 +151,8 @@ test("calendar board attaches below outer tiles and has a real calendar route", 
   assert.match(home, /require\("\.\/assets\/premium\/calendar\.webp"\)/);
   assert.match(home, /source\?\.width > 1/);
   assert.match(home, /<CalendarBoard lang=\{lang\} open=\{open\}/);
+  assert.match(home, /grid: \{[^}]*position: "relative", zIndex: 2/);
+  assert.match(home, /hangingCalendar: \{[^}]*position: "relative", zIndex: 0/);
   assert.match(home, /onPress=\{\(\) => open\("calendar"\)\}/);
   assert.match(read("App.js"), /page === "calendar"/);
   assert.match(read("LiveLearner.js"), /page === "calendar"/);
@@ -164,9 +166,17 @@ test("calendar board attaches below outer tiles and has a real calendar route", 
   for (const width of [350, 375, 390, 430, 768, 1100, 1440]) {
     const m = calendarBoardMetrics(width, homeLayout(width).columns);
     assert.ok(m);
-    assert.equal(m.frame.marginTop + 10, -5);
-    assert.ok(m.frame.width * .155 < m.frame.width / 3);
-    assert.ok(m.frame.width * .845 > m.frame.width * 2 / 3);
+    const available = Math.floor(Math.min(1100, width) - 24);
+    const inset = (available - m.frame.width) / 2;
+    const leftRope = inset + m.frame.width * .155;
+    const rightRope = inset + m.frame.width * .845;
+    const tileWidth = Math.floor((available - 14) / 3);
+    assert.equal(m.frame.width, Math.round(available * .90));
+    assert.equal(m.frame.height, Math.round(m.frame.width * 390 / 1100));
+    assert.equal(m.frame.marginTop + 10, -Math.round(m.frame.height * .10));
+    assert.ok(-m.frame.marginTop - 10 < m.frame.height * .18);
+    assert.ok(leftRope > tileWidth * .15 && leftRope < tileWidth * .85);
+    assert.ok(rightRope > available - tileWidth * .85 && rightRope < available - tileWidth * .15);
     assert.equal(m.image.width, m.frame.width);
     assert.equal(m.image.height, m.frame.height);
     assert.ok(m.frame.paddingLeft + m.frame.paddingRight < m.frame.width);
