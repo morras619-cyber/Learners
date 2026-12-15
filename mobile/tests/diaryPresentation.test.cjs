@@ -5,7 +5,12 @@ const path = require("node:path");
 const reviewed = require("../diaryReview.json");
 const registry = require("../storyIllustrationRegistry.json");
 const { readingLayout, joinPassage, chrome } = require("../readingPassage.cjs");
-const { diaryForQuestion, diaryBlocks, joinDiaryBlocks, diaryGeometry } = require("../diaryPresentation.cjs");
+const {
+  diaryForQuestion,
+  diaryBlocks,
+  joinDiaryBlocks,
+  diaryGeometry,
+} = require("../diaryPresentation.cjs");
 const { answerFor } = require("../livePractice.cjs");
 
 const root = path.join(__dirname, "..", "..");
@@ -27,11 +32,13 @@ test("all eight reviewed passages and every linked tap question match the source
     assert.equal(e.text, p.text);
     assert.deepEqual(
       e.questions,
-      b.questions.filter((q) => q.passage === e.key).map((q) => ({
-        id: q.id,
-        format: q.format,
-        prompt: q[e.language].prompt,
-      })),
+      b.questions
+        .filter((q) => q.passage === e.key)
+        .map((q) => ({
+          id: q.id,
+          format: q.format,
+          prompt: q[e.language].prompt,
+        })),
     );
     for (const q of e.questions) {
       ids.add(q.id);
@@ -81,7 +88,10 @@ test("unknown, changed, ambiguous-title and non-tap inputs cannot select diary p
     }
   }
   assert.equal(
-    diaryForQuestion(input({ title: "Letter", text: "Dear Diary\n\nHello" }, reviewed[0].questions[0]), true),
+    diaryForQuestion(
+      input({ title: "Letter", text: "Dear Diary\n\nHello" }, reviewed[0].questions[0]),
+      true,
+    ),
     null,
   );
   const nomsa = reviewed.find((e) => e.key === "t4-diary");
@@ -91,7 +101,10 @@ test("unknown, changed, ambiguous-title and non-tap inputs cannot select diary p
   assert.equal(source.passage, nomsa.key);
   assert.equal(source.en.prompt, written.prompt);
   assert.equal(source.format, "written");
-  assert.equal(readingLayout({ type: "written", prompt: written.prompt }, { allowDiary: true }), null);
+  assert.equal(
+    readingLayout({ type: "written", prompt: written.prompt }, { allowDiary: true }),
+    null,
+  );
 });
 
 test("a registered illustration coexists with diary layout and never overrides its genre", () => {
@@ -118,7 +131,12 @@ test("a registered illustration coexists with diary layout and never overrides i
 test("bilingual label, narrow and large-text layouts, existing answer contract", () => {
   assert.equal(chrome(0).diaryBoard, "Diary");
   assert.equal(chrome(1).diaryBoard, "Dagboek");
-  for (const [width, gutter] of [[320, 12], [390, 16], [430, 16], [720, 16]]) {
+  for (const [width, gutter] of [
+    [320, 12],
+    [390, 16],
+    [430, 16],
+    [720, 16],
+  ]) {
     const available = width - 2 * gutter - 18;
     for (const scale of [1, 1.2, 1.5, 2]) {
       const result = diaryGeometry(width, gutter, scale, true);

@@ -7,27 +7,27 @@ Date: 2026-12-15. Source snapshot: `8d3bf37f2efaab261ff01aa11f1cc155cb93c3c5`. D
 Reviewed all 28 core Grade 1–7 language banks (Afrikaans HL/FAL and English HL/FAL) and all ten existing companion written banks, 38 JSON files in total. Scanned stored passage keys, titles, text, dated lines and linked question wording/options/explanations for diary/dagboek and related terms; examined candidate texts and remaining titles; separately checked all written-bank passage references. Counts refer to stored passage-language records, not unique literary works or exam snapshots.
 
 | Subject | Core banks | Written banks | Stored passage-language records |
-| --- | ---: | ---: | ---: |
-| AFR HL | 7 | 2 | 261 |
-| AFR FAL | 7 | 4 | 140 |
-| ENG HL | 7 | 2 | 252 |
-| ENG FAL | 7 | 2 | 194 |
-| Total | 28 | 10 | 847 |
+| ------- | ---------: | ------------: | ------------------------------: |
+| AFR HL  |          7 |             2 |                             261 |
+| AFR FAL |          7 |             4 |                             140 |
+| ENG HL  |          7 |             2 |                             252 |
+| ENG FAL |          7 |             2 |                             194 |
+| Total   |         28 |            10 |                             847 |
 
 ## Results
 
 Seven personal diary passages (25 linked supported tap questions), one weather observation diary (six tap questions), and one separately linked written question. No personal diary passages identified in Grades 1, 2 or 6. Two Grade 4 diaries are the initial design pilot; Grade 3, 5 and 7 entries require the same lossless handling.
 
-| Source | Key | Kind | Tap | Written |
-| --- | --- | --- | ---: | ---: |
-| `data/questions/afrfal/grade3.json` | `g3t4-dagboek` | personal | 5 | 0 |
-| `data/questions/enghl/grade3.json` | `diary` | observation-log | 6 | 0 |
-| `data/questions/enghl/grade4.json` | `t1-diary` | personal | 3 | 0 |
-| `data/questions/engfal/grade4.json` | `t1-diary` | personal | 3 | 0 |
-| `data/questions/afrhl/grade5.json` | `t1-dagboek` | personal | 4 | 0 |
-| `data/questions/afrfal/grade5.json` | `t1-dagboek` | personal | 7 | 0 |
-| `data/questions/enghl/grade7.json` | `t4-diary` | personal | 1 | 1 |
-| `data/questions/engfal/grade7.json` | `t4-diary-spelling` | personal | 2 | 0 |
+| Source                              | Key                 | Kind            | Tap | Written |
+| ----------------------------------- | ------------------- | --------------- | --: | ------: |
+| `data/questions/afrfal/grade3.json` | `g3t4-dagboek`      | personal        |   5 |       0 |
+| `data/questions/enghl/grade3.json`  | `diary`             | observation-log |   6 |       0 |
+| `data/questions/enghl/grade4.json`  | `t1-diary`          | personal        |   3 |       0 |
+| `data/questions/engfal/grade4.json` | `t1-diary`          | personal        |   3 |       0 |
+| `data/questions/afrhl/grade5.json`  | `t1-dagboek`        | personal        |   4 |       0 |
+| `data/questions/afrfal/grade5.json` | `t1-dagboek`        | personal        |   7 |       0 |
+| `data/questions/enghl/grade7.json`  | `t4-diary`          | personal        |   1 |       1 |
+| `data/questions/engfal/grade7.json` | `t4-diary-spelling` | personal        |   2 |       0 |
 
 The data-only registry [mobile/diaryReview.json](../../../mobile/diaryReview.json) records exact source/key/language/title/text and linked question IDs, formats and prompts, with source blob SHA and structural notes. All identities and 31 tap question IDs are unique; all tap formats are supported by the existing reading frame. The separate Grade 7 ENG HL written question ENGHL-G7-T4-02-03-W2 refers to Nomsa's diary in the core bank; the existing mobile readingLayout currently accepts only tap questions. D2 must not silently change written-answer handling.
 

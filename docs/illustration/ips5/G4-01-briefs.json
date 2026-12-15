@@ -100,15 +100,8 @@
         }
       ],
       "scene": "Francois and Lize in a home kitchen before baking, with flour, sugar, eggs and milk on a worktop. Empty cake tin and oven in background.",
-      "sourceFacts": [
-        "Francois",
-        "sister Lize",
-        "flour, sugar, eggs, milk",
-        "home baking"
-      ],
-      "artisticChoices": [
-        "warm domestic kitchen, approximate ages and clothing unspecified"
-      ],
+      "sourceFacts": ["Francois", "sister Lize", "flour, sugar, eggs, milk", "home baking"],
+      "artisticChoices": ["warm domestic kitchen, approximate ages and clothing unspecified"],
       "exclude": [
         "sunken or finished cake",
         "custard, fruit dessert or mother's reaction",
@@ -149,15 +142,8 @@
         }
       ],
       "scene": "Broad daylight woodland scene with Uil perched on a branch and Arend and a few other birds at a distance, before any storm or nest-building.",
-      "sourceFacts": [
-        "Uil",
-        "Arend",
-        "other woodland birds",
-        "daylight"
-      ],
-      "artisticChoices": [
-        "woodland species and lighting unspecified; mythic but naturalistic"
-      ],
+      "sourceFacts": ["Uil", "Arend", "other woodland birds", "daylight"],
+      "artisticChoices": ["woodland species and lighting unspecified; mythic but naturalistic"],
       "exclude": [
         "night scene",
         "storm, ruined nest or nest repair",
@@ -199,12 +185,7 @@
         }
       ],
       "scene": "Over-the-shoulder view of Mia seated in a classroom, reaching toward her schoolbag. Books and desks create a recognisable school setting. Bag contents remain concealed.",
-      "sourceFacts": [
-        "Mia",
-        "schoolbag",
-        "books",
-        "classroom"
-      ],
+      "sourceFacts": ["Mia", "schoolbag", "books", "classroom"],
       "artisticChoices": [
         "classroom design and clothing unspecified; teacher may remain out of frame"
       ],
@@ -249,21 +230,9 @@
         }
       ],
       "scene": "Sipho playing with one red ball on a quiet residential street before it crosses the wall. Use a wide scene with garden walls and houses, no moving cars.",
-      "sourceFacts": [
-        "Sipho",
-        "one red ball",
-        "street",
-        "garden wall"
-      ],
-      "artisticChoices": [
-        "daytime, residential setting, clothing and ball design unspecified"
-      ],
-      "exclude": [
-        "ball over the wall",
-        "dog",
-        "Mrs Pillay",
-        "returned ball or visible fear"
-      ],
+      "sourceFacts": ["Sipho", "one red ball", "street", "garden wall"],
+      "artisticChoices": ["daytime, residential setting, clothing and ball design unspecified"],
+      "exclude": ["ball over the wall", "dog", "Mrs Pillay", "returned ball or visible fear"],
       "reviewNote": "Do not show why he is afraid or how the story resolves.",
       "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Sipho playing with one red ball on a quiet residential street before it crosses the wall. Use a wide scene with garden walls and houses, no moving cars.\nRequired context: Sipho; one red ball; street; garden wall.\nDesign choices: daytime, residential setting, clothing and ball design unspecified.\nExclude: ball over the wall; dog; Mrs Pillay; returned ball or visible fear.",
       "visualApproved": false,
@@ -311,9 +280,7 @@
         "long tail",
         "open field behind school"
       ],
-      "artisticChoices": [
-        "windy daylight, school in distant background, clothing unspecified"
-      ],
+      "artisticChoices": ["windy daylight, school in distant background, clothing unspecified"],
       "exclude": [
         "kite already high in sky",
         "broken string",
@@ -360,15 +327,8 @@
         }
       ],
       "scene": "Sipho and Kagiso at the edge of a school sports field preparing for a match. Low-key wide view with football boots and distant spectators, before play begins.",
-      "sourceFacts": [
-        "Sipho",
-        "best friend Kagiso",
-        "school sports field",
-        "match preparation"
-      ],
-      "artisticChoices": [
-        "school football kit, field layout and spectators' clothing unspecified"
-      ],
+      "sourceFacts": ["Sipho", "best friend Kagiso", "school sports field", "match preparation"],
+      "artisticChoices": ["school football kit, field layout and spectators' clothing unspecified"],
       "exclude": [
         "shaking hands or overt nervousness",
         "slip or fall",
@@ -410,15 +370,8 @@
         }
       ],
       "scene": "A hen perched on a farm roof near Bloemfontein at dusk, with a jackal standing calmly at ground level in the middle distance.",
-      "sourceFacts": [
-        "hen",
-        "farm near Bloemfontein",
-        "roof",
-        "jackal"
-      ],
-      "artisticChoices": [
-        "farm architecture and exact species details unspecified"
-      ],
+      "sourceFacts": ["hen", "farm near Bloemfontein", "roof", "jackal"],
+      "artisticChoices": ["farm architecture and exact species details unspecified"],
       "exclude": [
         "dogs",
         "jackal fleeing or scared",
@@ -470,10 +423,7 @@
         }
       ],
       "scene": "Thabo searching a rural homestead path, looking ahead; use a wide view with ordinary buildings and vegetation, but no distinct search destination.",
-      "sourceFacts": [
-        "Thabo",
-        "search for Gogo's little white goat"
-      ],
+      "sourceFacts": ["Thabo", "search for Gogo's little white goat"],
       "artisticChoices": [
         "rural homestead setting and clothing are artistic choices; no specific place is asserted"
       ],
@@ -519,12 +469,7 @@
         }
       ],
       "scene": "Grace at the edge of a school playground at break, with Sam, Ayesha and other children loosely scattered in the background. Her hands and the gift remain out of sight, with an open composition.",
-      "sourceFacts": [
-        "Grace",
-        "school playground",
-        "break time",
-        "Sam and Ayesha"
-      ],
+      "sourceFacts": ["Grace", "school playground", "break time", "Sam and Ayesha"],
       "artisticChoices": [
         "school clothing, playground design and character appearances unspecified"
       ],

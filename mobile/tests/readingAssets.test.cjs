@@ -29,7 +29,13 @@ function webpSize(buffer) {
 
 test("every runtime file matches the approved manifest (bytes and size)", () => {
   assert.equal(manifest.length, 9);
-  assert.deepEqual(fs.readdirSync(folder).filter((name) => name !== "diary").sort(), manifest.map((item) => item.file).sort());
+  assert.deepEqual(
+    fs
+      .readdirSync(folder)
+      .filter((name) => name !== "diary")
+      .sort(),
+    manifest.map((item) => item.file).sort(),
+  );
   for (const item of manifest) {
     const buffer = fs.readFileSync(path.join(folder, item.file));
     assert.equal(buffer.length, item.bytes, item.file);

@@ -102,12 +102,7 @@ function Notebook({ layout, fontScale }) {
 }
 
 export function DiaryPassage({ layout, frameWidth, gutter, fontScale }) {
-  const { split, imageSize } = diaryGeometry(
-    frameWidth,
-    gutter,
-    fontScale,
-    !!layout.illustration,
-  );
+  const { split, imageSize } = diaryGeometry(frameWidth, gutter, fontScale, !!layout.illustration);
   return (
     <View style={s.page}>
       {!!layout.title && (

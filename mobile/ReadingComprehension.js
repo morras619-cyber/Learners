@@ -166,7 +166,9 @@ export default function ReadingComprehension({
   const illustrated = story && !!layout.illustration;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
-    <View style={[s.root, (illustrated || diary) && s.illustratedRoot, hidden && { display: "none" }]}>
+    <View
+      style={[s.root, (illustrated || diary) && s.illustratedRoot, hidden && { display: "none" }]}
+    >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
         {diary ? (
           <DiaryHeader
@@ -219,7 +221,10 @@ export default function ReadingComprehension({
               : "Prototype - content not yet teacher-reviewed"}
           </Text>
         )}
-        <View accessibilityRole="tablist" style={[s.tabs, (illustrated || diary) && s.illustratedTabs]}>
+        <View
+          accessibilityRole="tablist"
+          style={[s.tabs, (illustrated || diary) && s.illustratedTabs]}
+        >
           <Tab
             label={words.readingTab}
             icon="book-outline"
@@ -264,7 +269,12 @@ export default function ReadingComprehension({
           {drama ? (
             <DramaPassage layout={layout} />
           ) : diary ? (
-            <DiaryPassage layout={layout} frameWidth={frameWidth} gutter={gutter} fontScale={fontScale} />
+            <DiaryPassage
+              layout={layout}
+              frameWidth={frameWidth}
+              gutter={gutter}
+              fontScale={fontScale}
+            />
           ) : story ? (
             <StoryPassage layout={layout} imageSize={imageSize} />
           ) : (
