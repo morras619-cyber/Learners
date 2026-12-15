@@ -459,7 +459,7 @@ export default function LivePractice({
   // The reading frame draws its own title board and prototype notice.
   const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
   // Diary uses the teal reading header from the approved notebook mockup.
-  const illustrated = readingShown && !!reading.illustration && !reading.diary;
+  const illustrated = readingShown && (!!reading.illustration || reading.storyPlaceholder === true) && !reading.diary;
   // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
   // the inner passage/question scrolls, not the entire page and its progress/footer.
   const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
