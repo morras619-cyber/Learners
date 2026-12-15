@@ -12,7 +12,7 @@
 // paragraphs, shown exactly as stored. This module knows nothing about answers or marking.
 
 const { dramaForQuestion } = require("./dramaPresentation.cjs");
-const { storyForQuestion } = require("./storyPresentation.cjs");
+const { storyEntryForQuestion } = require("./storyPresentation.cjs");
 const { illustrationForQuestion } = require("./storyIllustrations.cjs");
 const { diaryForQuestion } = require("./diaryPresentation.cjs");
 const { poetryForQuestion } = require("./poetryPresentation.cjs");
@@ -106,12 +106,17 @@ function readingLayout(
       layout.information = information;
       return layout;
     }
-    if (!diary && storyForQuestion(question, allowStory)) layout.story = true;
+    const story = !diary && storyEntryForQuestion(question, allowStory);
+    if (story) {
+      layout.story = true;
+      layout.storyLanguage = story.language;
+    }
     const illustration = illustrationForQuestion(question, allowIllustration);
     if (illustration) {
       if (!diary) layout.story = true;
       layout.illustration = illustration;
     }
+    if (story && !layout.illustration) layout.storyPlaceholder = true;
   }
   return layout;
 }
