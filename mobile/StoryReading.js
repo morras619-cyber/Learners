@@ -37,6 +37,7 @@ const BANNERS = {
   "g4-enghl-the-new-girl-v01.webp": require("./assets/story-illustrations/g4-enghl-the-new-girl-v01.webp"),
   "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp": require("./assets/story-illustrations/g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp"),
   "g4-engfal-the-lost-shoe-v01.webp": require("./assets/story-illustrations/g4-engfal-the-lost-shoe-v01.webp"),
+  "g4-engfal-ayandas-diary-v01.webp": require("./assets/story-illustrations/g4-engfal-ayandas-diary-v01.webp"),
 };
 
 export function StoryHeader({ width, compact, label }) {

@@ -1063,5 +1063,37 @@
     "approvedInputSha256": "a4e5e411f8dcd7a34ed07d776836ba69488f24d1a36ea4f12fff044b0877262e",
     "approvedQuestionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
     "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-diary",
+    "language": "en",
+    "title": "From the novelette 'Ayanda's New School': Ayanda's diary",
+    "text": "Monday, 3 February\n\nDear Diary\n\nToday was my first day at my new school in Mthatha. I did not know anybody. At break I sat alone under a tree. I felt shy and lonely.\n\nThen a girl called Sophie sat next to me. She shared her orange with me and showed me the library. Now I have a friend!\n\nTomorrow I will take two apples to school, one for me and one for Sophie.",
+    "filename": "g4-engfal-ayandas-diary-v01.webp",
+    "sha256": "afe6cb1280e5e19b9e3cc0587dfd7b058eb8b88fbdf2064188bf6b1dc63f9a68",
+    "bytes": 67442,
+    "exactContentSha256": "5f7d87d1713b0138dd6b2bbfab1793f2f44d6181366843754bbd08be28eee853",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q6",
+        "prompt": "This text is a diary, not an ordinary story. Choose ALL the clues that show it is a diary.",
+        "format": "choose_all"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q7",
+        "prompt": "How did Ayanda feel at break, before Sophie came?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q8",
+        "prompt": "Use the summary frame. Match each question to its answer from the diary.",
+        "format": "match"
+      }
+    ],
+    "approvedInputSha256": "ea57337a3fdedc7773dd708e9454595d6e8e8f548670910c6dfef7ba25974580",
+    "approvedQuestionSetSha256": "a84f2d69b1ac1d55a95f1c054d503aeb7973f9686d542d3691db85084061e3dd",
+    "batchId": "D4-AYANDA-01",
+    "layout": "diary-portrait"
   }
 ]
