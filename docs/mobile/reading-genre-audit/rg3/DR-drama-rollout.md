@@ -15,3 +15,7 @@ All 31 passages are available in the no-login development catalogue, filtered by
 
 ## DR4 — Verification
 Focused checks: all 31 source texts reconstruct exactly, all 145 eligibility routes match, and stage/sound/cast labels preserve every original character. Full source-hash, question-route and existing asset-hash regression tests added or retained. Automated GitHub validation and founder iPhone approval are pending.
+
+## Final founder device acceptance — 2026-12-15
+
+The preview run 49580169147 passed npm test and both export checks, and the founder explicitly approved the Drama collection on iPhone. DR1–DR4 close for collection presentation. All 31 passages retain the approved theatre design, including the radio sound-cue treatment; the existing 54 assessment delivery exceptions remain unchanged. No new artwork, source or marking changes are authorized by this approval.
