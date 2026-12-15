@@ -27,6 +27,16 @@ const BANNERS = {
   "g4-enghl-the-clever-hen-v01.webp": require("./assets/story-illustrations/g4-enghl-the-clever-hen-v01.webp"),
   "g4-engfal-thabo-and-the-lost-goat-v01.webp": require("./assets/story-illustrations/g4-engfal-thabo-and-the-lost-goat-v01.webp"),
   "g4-engfal-the-new-ball-v01.webp": require("./assets/story-illustrations/g4-engfal-the-new-ball-v01.webp"),
+  "g4-afrhl-die-verlore-sleutel-v01.webp": require("./assets/story-illustrations/g4-afrhl-die-verlore-sleutel-v01.webp"),
+  "g4-afrhl-lara-en-die-nuwe-skool-v01.webp": require("./assets/story-illustrations/g4-afrhl-lara-en-die-nuwe-skool-v01.webp"),
+  "g4-afrhl-oupa-se-vlieer-v01.webp": require("./assets/story-illustrations/g4-afrhl-oupa-se-vlieer-v01.webp"),
+  "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp": require("./assets/story-illustrations/g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp"),
+  "g4-afrfal-die-verlore-tand-v01.webp": require("./assets/story-illustrations/g4-afrfal-die-verlore-tand-v01.webp"),
+  "g4-afrfal-ntombi-se-nuwe-skool-v01.webp": require("./assets/story-illustrations/g4-afrfal-ntombi-se-nuwe-skool-v01.webp"),
+  "g4-enghl-how-the-zebra-got-its-stripes-v01.webp": require("./assets/story-illustrations/g4-enghl-how-the-zebra-got-its-stripes-v01.webp"),
+  "g4-enghl-the-new-girl-v01.webp": require("./assets/story-illustrations/g4-enghl-the-new-girl-v01.webp"),
+  "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp": require("./assets/story-illustrations/g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp"),
+  "g4-engfal-the-lost-shoe-v01.webp": require("./assets/story-illustrations/g4-engfal-the-lost-shoe-v01.webp"),
 };
 
 export function StoryHeader({ width, compact, label }) {

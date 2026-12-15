@@ -718,5 +718,350 @@
     "approvedInputSha256": "8c981204606b845fac651800f91a328f4c18a4fd42b4763144ddacea0919d179",
     "approvedQuestionSetSha256": "1fae47660e247b179b0e4a0f99cde658eb4c76e917157368432a33b250ef2152",
     "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-verhaal",
+    "language": "af",
+    "title": "Die verlore sleutel",
+    "text": "Ouma Rosie kon haar huissleutel nêrens kry nie. Sy het in haar handsak gesoek, onder die mat en selfs in die suikerpot.\n\n\"Ek sal help soek,\" het haar kleinseun, Pieter, gesê. Hy het soos 'n speurder rondgeloop met 'n vergrootglas wat hy by die skool gemaak het.\n\nEers het hy in die kombuis gesoek, toe in die tuin. Daar, langs die blombedding, het iets in die son geblink. Dit was die sleutel! Ouma het dit laat val toe sy die rose natgegooi het.\n\n\"Jy is my held,\" het Ouma gesê en vir hom 'n stuk melktert gegee. Pieter het van oor tot oor geglimlag.",
+    "filename": "g4-afrhl-die-verlore-sleutel-v01.webp",
+    "sha256": "3b506dfe7bc96f97c1f08d0368c081907a25bcf5c19efbe823063b933b7ec326",
+    "bytes": 146212,
+    "exactContentSha256": "11d12d21efdc74d48f921ed19ac361b2c0e688adb531b77dd69471d794c8e21b",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-01-Q1",
+        "prompt": "Som die verhaal op met die skryfraam. Pas elke vraag by sy antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-01-Q2",
+        "prompt": "'Pieter het van oor tot oor geglimlag.' Wat beteken dit?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-01-Q3",
+        "prompt": "Hoe het die sleutel in die tuin beland?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "761a15cff2cb2e5f3cce9c544fd2d31f3dda703db94d254c446005ee39a78e91",
+    "approvedQuestionSetSha256": "d2e0e11a61c1a0a741374b74282ab5823292fc8939bb9daeb151994b6cb65b17",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-novelette2",
+    "language": "af",
+    "title": "Uit 'Lara en die nuwe skool' - Hoofstuk 1",
+    "text": "Dit was Maandagoggend, die eerste skooldag van die jaar. Lara het voor die hek van haar nuwe skool gestaan. Haar maag was vol skoenlappers. Sy het niemand hier geken nie, want haar gesin het eers in Desember na die dorp getrek.\n\nIn die klas het sy heel agter gaan sit. Toe die klok vir pouse lui, het sy alleen onder 'n boom gaan sit en haar toebroodjie uitgehaal.\n\n'n Meisie met twee lang vlegsels het nader gestap. \"Hallo, ek is Mieke,\" het sy gesê. \"Ek het gesien jy teken 'n perd agterop jou boek. Ek is ook mal oor perde. Kan ek by jou sit?\"\n\nLara het geglimlag en opgeskuif. Skielik was die skoenlappers weg.",
+    "filename": "g4-afrhl-lara-en-die-nuwe-skool-v01.webp",
+    "sha256": "d021cbbf66019b7c703330ecff11950976bea9605acd05f7511a0f251745192f",
+    "bytes": 147576,
+    "exactContentSha256": "4541ac8eec58a98c41e321bf8842e26ce52ce82aeb683d9433f5dbc35b0beeee",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-02-Q4",
+        "prompt": "Hoe voel Lara toe sy voor die skoolhek staan?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q5",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag oor die uittreksel by die antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q6",
+        "prompt": "Rangskik die hoofgebeure in die volgorde waarin dit in die uittreksel gebeur.",
+        "format": "order"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q7",
+        "prompt": "Hoekom is die skoenlappers aan die einde weg?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "c5d1a53239a57128a845677c3c8baef1833aba7a2696de56f5d32faf6384ef63",
+    "approvedQuestionSetSha256": "2a7d0a6d4b31353e8a81366bc1e2e9ddf9a9e6a109c53fd73a30d6484068723e",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-kortverhaal2",
+    "language": "af",
+    "title": "Oupa se vlieër",
+    "text": "Oupa Jakob en Ruan het die hele Saterdagoggend in die motorhuis gewerk. Hulle het twee dun latte vasgebind, rooi papier oor die raam gespan en 'n lang stert van lappies gemaak.\n\nDie middag het hulle na die oop veld agter die dorp gestap. Die wind het sterk gewaai. Ruan het gehardloop, en die vlieër het hoër en hoër geklim totdat dit net 'n rooi kolletjie teen die blou lug was.\n\nToe ruk die wind die tou uit Ruan se hande! Die vlieër het oor die veld gedwarrel en in 'n doringboom vasgehaak.\n\nRuan se gesig het betrek. Maar Oupa het net gelag. \"Kom ons haal die leer by die huis,\" het hy gesê. \"'n Goeie vlieër gee nie so maklik op nie, en ons ook nie.\"\n\n'n Halfuur later het die rooi kolletjie weer hoog bo die veld gedans.",
+    "filename": "g4-afrhl-oupa-se-vlieer-v01.webp",
+    "sha256": "016801f35b8f91ab6cacb058990a4918d894e322e10113c0bc0031beb83944db",
+    "bytes": 131256,
+    "exactContentSha256": "5ff2fe8f49a06f0f7a31693767b5de5b87a5b89b2d1dec7398870086be72ea61",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-03-Q4",
+        "prompt": "'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q5",
+        "prompt": "Wat kan jy uit die storie aflei oor Oupa Jakob?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q6",
+        "prompt": "Die vlieër het in die doringboom beland omdat Ruan die tou self gelos het.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q7",
+        "prompt": "'... totdat dit net 'n rooi kolletjie teen die blou lug was.' Watter prentjie vorm jy in jou gedagtes?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q8",
+        "prompt": "Kies AL die dinge wat Oupa en Ruan gebruik het om die vlieër te maak.",
+        "format": "choose_all"
+      }
+    ],
+    "approvedInputSha256": "92ab95165907783bf107a722353935d096c0b23a3ab5396eac2f7623395ef061",
+    "approvedQuestionSetSha256": "2567a2778a780cd2d4b25c99aaac085483ebd144add73e43ef16f67c094e5e8f",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-mite",
+    "language": "af",
+    "title": "Hoekom die haas 'n gesplete lip het",
+    "text": "Lank, lank gelede het die Maan vir Haas 'n boodskap gegee. \"Gaan sê vir die diere: net soos ek elke maand weer groot word, sal die reën ook elke jaar weer kom.\"\n\nMaar Haas was haastig. Hy het nie mooi geluister nie. Hy het vir die diere gesê: \"Die Maan sê die reën sal nie weer kom nie.\"\n\nDie diere was bekommerd, en die Maan was baie teleurgesteld. Sy het met haar silwer vinger aan Haas se lip geraak. Toe het sy lip in twee gedeel. Daarom het die haas tot vandag toe 'n gesplete lip.\n\nMoraal: Luister mooi voordat jy praat.",
+    "filename": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp",
+    "sha256": "e406186a87598e6b28609d5efc4ed3ed6bf4943b8f347a0472623642ed517c6a",
+    "bytes": 150200,
+    "exactContentSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q1",
+        "prompt": "Watter boodskap moes Haas vir die diere gee?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q2",
+        "prompt": "Wat is die moraal van die verhaal?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q3",
+        "prompt": "Kies AL die gebeure wat nie in die regte lewe kan gebeur nie (onrealisties).",
+        "format": "choose_all"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q4",
+        "prompt": "Hoekom het Haas vir die diere 'n ander boodskap gegee as wat die Maan gesê het?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "6862282da3d907cf894af5a97e750a97817bd4b239ff0bea4f5f9f264c8d6a2d",
+    "approvedQuestionSetSha256": "b588a944f3dab81abd6ef536cc2a62e17a2dbe1fa250d428d739cecc78cf4d67",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-kortverhaal",
+    "language": "af",
+    "title": "Die verlore tand",
+    "text": "Diya se tand was los. Sy het dit heeldag met haar tong gedruk.\n\nBy die skool het sy 'n appel geëet. Krak! Die tand het uitgeval, reg in die appel.\n\n\"My tand!\" het Diya geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.\n\nDiya en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Diya was hartseer.\n\nToe sien Ayanda iets wit tussen die gras blink. \"Hier is dit!\" het sy geskree.\n\nDaardie aand het Diya die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.",
+    "filename": "g4-afrfal-die-verlore-tand-v01.webp",
+    "sha256": "ed65f482e32209cc5b9d3741312bdc98db71e2a588a6a5509984726c4c013c39",
+    "bytes": 148556,
+    "exactContentSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q1",
+        "prompt": "Beantwoord die vrae oor die storie.",
+        "format": "match"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q2",
+        "prompt": "'Krak!' Watter soort woord is dit?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q3",
+        "prompt": "Hoe voel Diya aan die einde van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q4",
+        "prompt": "Hoekom het Diya die tand onder haar kussing gesit?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "4ee6a8753683a7409a21e559fbd0ffd25f889dd016d7f351fd3fbbbc408edb0a",
+    "approvedQuestionSetSha256": "3ffc317de05769e295696c325866cbb867a74dbc1ddac9587737b24400eef0e7",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle2",
+    "language": "af",
+    "title": "Uit 'Ntombi se nuwe skool' - Hoofstuk 2",
+    "text": "Dit was Ntombi se eerste dag by haar nuwe skool. Pouse het sy alleen op 'n bankie gesit en haar toebroodjie geëet. Die ander kinders het op die speelgrond gespeel en gelag.\n\n'n Meisie met lang vlegsels het nader gekom. \"Hallo, ek is Annie,\" het sy gesê. \"Wil jy saam met ons touspring?\"\n\nNtombi het eers geskrik, maar toe geknik. Sy het die tou gevat en twintig keer gespring sonder om te struikel.\n\n\"Jy is goed!\" het Annie gelag. Toe die klok lui, het Ntombi en Annie hand aan hand klas toe gestap.",
+    "filename": "g4-afrfal-ntombi-se-nuwe-skool-v01.webp",
+    "sha256": "3e4dc0e8caba6bda341a21366bda6fbc94d9a907eb8d938af045549a04373829",
+    "bytes": 144610,
+    "exactContentSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q5",
+        "prompt": "Hoe voel Ntombi heel aan die begin van die uittreksel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q6",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag by die antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q7",
+        "prompt": "Rangskik die hoofgebeure van die uittreksel.",
+        "format": "order"
+      }
+    ],
+    "approvedInputSha256": "469102dc8cd0eeff529a0412d0f4613e40224e0298fcde20a50b9caf07dfeb3a",
+    "approvedQuestionSetSha256": "41fa8039403960fefc2ee867a6c792510ae616d4190f1b5252818f59f53bc934",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "How the Zebra Got Its Stripes",
+    "text": "Long ago, when the world was new, all the animals were plain. Zebra was pure white, and he was very proud of his clean coat.\n\nOne hot day, Baboon guarded the only waterhole. He had made a big fire next to it. \"This water is mine!\" he shouted.\n\nZebra was thirsty. \"Let me drink!\" he said, and he kicked Baboon so hard that Baboon flew onto the rocks. But Zebra stumbled back through the fire. The flames burnt black lines all over his white coat.\n\nFrom that day on, Zebra has had black stripes. And Baboon still has a bare, red patch where he landed on the hot rocks.",
+    "filename": "g4-enghl-how-the-zebra-got-its-stripes-v01.webp",
+    "sha256": "2c11100ba429a16102ff2a1dad0337d614140578e3e1d63699359e0bd08f42af",
+    "bytes": 145490,
+    "exactContentSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-01-Q1",
+        "prompt": "What does this myth explain?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q2",
+        "prompt": "Where does most of the story happen?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q3",
+        "prompt": "True or false: A zebra really got its stripes from walking through a fire.",
+        "format": "true_false"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q8",
+        "prompt": "True or false: In the myth, Baboon shared the waterhole with the other animals.",
+        "format": "true_false"
+      }
+    ],
+    "approvedInputSha256": "fb19a48c200cf7ddd50aa7dbd2bbd0dd808a8bc147d74c9053a984e550e1a575",
+    "approvedQuestionSetSha256": "26597cf9396b66fbcb7e58872df77a61f31f23e91f541644bd7e68920d932803",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The New Girl",
+    "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class.",
+    "filename": "g4-enghl-the-new-girl-v01.webp",
+    "sha256": "59c6a6ae773093b05e2c0c690296a161d41865977095a2f3579eafb6dde27467",
+    "bytes": 151170,
+    "exactContentSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-01-Q1",
+        "prompt": "Why did Naledi go to talk to Amahle?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q2",
+        "prompt": "Where does the story happen?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q3",
+        "prompt": "What is the message of the story?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q8",
+        "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week.",
+        "format": "true_false"
+      }
+    ],
+    "approvedInputSha256": "804636c6e76460ee5f4e867b5bb20cf114e4537c7806d23d5954e82b2cda0a98",
+    "approvedQuestionSetSha256": "1c595226af313e78adaa3683d68b3ca9416a9cc6e8dcefc93b1ebaf4fb9fde9a",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "Why the Sun and Moon Live in the Sky (a myth)",
+    "text": "Long ago, the Sun and the Moon lived on the earth. Their best friend was the Sea.\n\nOne day the Sun said, \"Sea, please visit our house.\" The Sea came with all the fish and crabs. The water rose higher and higher.\n\nThe Sun and the Moon climbed onto the roof. The water kept rising. At last they jumped up into the sky.\n\nAnd that is why the Sun and the Moon live in the sky today.",
+    "filename": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp",
+    "sha256": "b3d509570962280759d85c52579baef8a91a08ed2227ce3aae571b2ec9d575d3",
+    "bytes": 145604,
+    "exactContentSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q1",
+        "prompt": "Where did the Sun and the Moon live long ago?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q2",
+        "prompt": "Put the events in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q3",
+        "prompt": "Why is this story a myth?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "183381cc24d49826a9c62bb2468bfd8d304d50cfe3499d985f2d589c1198d3a3",
+    "approvedQuestionSetSha256": "780dd65d643fe08d2aff59caba3bba6c63d2059b821deaa38dfd13db896ccf37",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The Lost Shoe",
+    "text": "Emma had only one school shoe. The other one was gone!\n\nShe looked under her bed. She looked in the kitchen. She even looked in the dog's basket.\n\n\"Hurry, Emma! The taxi is coming!\" Mama called.\n\nThen Emma saw Bobo, the puppy, under the table. He was chewing something black.\n\n\"My shoe!\" Emma cried. Bobo wagged his tail. The shoe was wet, but it was not broken.\n\nThat night, Emma put both shoes on a high shelf.",
+    "filename": "g4-engfal-the-lost-shoe-v01.webp",
+    "sha256": "19e58ab20ea1fd25ba9b91acee5d3c5edb42689e647178f3b0007fccb405607a",
+    "bytes": 132350,
+    "exactContentSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q1",
+        "prompt": "Who took Emma's shoe?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q2",
+        "prompt": "Where did Emma look first?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q3",
+        "prompt": "Why did Emma put her shoes on a high shelf?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "a4e5e411f8dcd7a34ed07d776836ba69488f24d1a36ea4f12fff044b0877262e",
+    "approvedQuestionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
+    "batchId": "G4-02"
   }
 ]
