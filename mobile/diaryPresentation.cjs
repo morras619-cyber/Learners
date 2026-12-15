@@ -68,4 +68,24 @@ function diaryOpeningCount(blocks) {
   return firstBody === -1 ? blocks.length : firstBody + 1;
 }
 
-module.exports = { diaryForQuestion, diaryBlocks, joinDiaryBlocks, diaryGeometry, diaryOpeningCount };
+// Rules follow native wrapped line boxes, never a page-wide fixed grid.
+// Invalid or overlapping boxes are omitted rather than drawing through text.
+function diaryRuleOffsets(lines) {
+  if (!Array.isArray(lines)) return [];
+  const valid = (line) =>
+    line && Number.isFinite(line.y) && Number.isFinite(line.height) &&
+    line.y >= 0 && line.height > 0;
+  if (!lines.every(valid)) return [];
+  const offsets = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const bottom = lines[i].y + lines[i].height;
+    const next = lines[i + 1];
+    if (!Number.isFinite(bottom) || (next && next.y < bottom)) continue;
+    if (offsets.length && bottom <= offsets[offsets.length - 1]) continue;
+    // The rule ends at the next line boundary; it never enters its box.
+    offsets.push(bottom);
+  }
+  return offsets;
+}
+
+module.exports = { diaryForQuestion, diaryBlocks, joinDiaryBlocks, diaryGeometry, diaryOpeningCount, diaryRuleOffsets };
