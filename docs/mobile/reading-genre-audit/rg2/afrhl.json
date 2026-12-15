@@ -9,9 +9,9 @@
     "errors": [],
     "flagged": 1,
     "structuralPass": 260,
-    "targetedGenreReviewed": 225,
-    "semanticPending": 36,
-    "targetedQuestionRows": 1048,
+    "targetedGenreReviewed": 261,
+    "semanticPending": 0,
+    "targetedQuestionRows": 1226,
     "originalFlagged": 1,
     "currentFlagged": 0,
     "genreCounts": {
@@ -11858,7 +11858,7 @@
       "title": "Die tweede kans",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-01-Q1",
         "AFRHL-G7-T1-02-01-Q2",
@@ -11926,10 +11926,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
@@ -11940,7 +11943,7 @@
       "title": "Ma se stem",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-02-Q1",
         "AFRHL-G7-T1-02-02-Q2",
@@ -11988,10 +11991,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-STROKIE-AF",
@@ -12002,7 +12008,7 @@
       "title": "Spotprent: Die nuwe speelgrond",
       "genre": "cartoon",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-02-Q5",
         "AFRHL-G7-T1-02-02-Q6",
@@ -12040,10 +12046,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "cartoon",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-ROMAN-AF",
@@ -12054,7 +12063,7 @@
       "title": "Uit die roman 'Seisoen van Stof' - Hoofstuk 3",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-03-Q1",
         "AFRHL-G7-T1-02-03-Q2",
@@ -12117,10 +12126,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-PIKKEWYNE-AF",
@@ -12131,7 +12143,7 @@
       "title": "Die pikkewyne van Boulders",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-04-Q1",
         "AFRHL-G7-T1-02-04-Q2",
@@ -12174,10 +12186,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-TOESPRAAK-AF",
@@ -12187,8 +12202,8 @@
       "language": "af",
       "title": "Toespraak deur die hoofleier",
       "genre": "speech",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "persuasive_speech",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-05-Q1",
         "AFRHL-G7-T1-02-05-Q2",
@@ -12226,10 +12241,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "speech",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Speech addresses listeners and argues for action.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-PLAKKAAT-AF",
@@ -12239,8 +12257,8 @@
       "language": "af",
       "title": "Plakkaat",
       "genre": "advertisement",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "advertising_poster",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-01-Q1",
         "AFRHL-G7-T2-02-01-Q2",
@@ -12283,10 +12301,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Paid club membership promotion with persuasive claims.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-RESEP-AF",
@@ -12297,7 +12318,7 @@
       "title": "Hoe om 'n eenvoudige waterfilter te maak",
       "genre": "instructions",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-02-Q1",
         "AFRHL-G7-T2-02-02-Q2",
@@ -12330,10 +12351,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "instructions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
@@ -12344,7 +12368,7 @@
       "title": "Skooltoe",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-02-Q4",
         "AFRHL-G7-T2-02-02-Q5",
@@ -12377,10 +12401,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-ROMAN-AF",
@@ -12391,7 +12418,7 @@
       "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-03-Q1",
         "AFRHL-G7-T2-02-03-Q2",
@@ -12444,10 +12471,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-VORM-AF",
@@ -12457,8 +12487,8 @@
       "language": "af",
       "title": "Hoe om 'n aansoekvorm in te vul",
       "genre": "instructions",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "form_completion_instructions",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-04-Q1",
         "AFRHL-G7-T2-02-04-Q2",
@@ -12521,10 +12551,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "instructions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Numbered directions about completing a form, not a form itself.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-RADIODRAMA-AF",
@@ -12535,7 +12568,7 @@
       "title": "Radiodrama: 'Stemme in die Storm'",
       "genre": "drama",
       "subtype": "radio",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-01-Q1",
         "AFRHL-G7-T3-02-01-Q2",
@@ -12586,10 +12619,13 @@
           "answer": "Die luisteraar kan nie sien wat gebeur nie"
         }
       ],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "drama",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-VOLKSVERHAAL-AF",
@@ -12600,7 +12636,7 @@
       "title": "Hoekom die skilpad 'n dop dra (volksverhaal)",
       "genre": "story",
       "subtype": "folktale",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-02-Q1",
         "AFRHL-G7-T3-02-02-Q2",
@@ -12648,10 +12684,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-NAVORSING-AF",
@@ -12661,8 +12700,8 @@
       "language": "af",
       "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
       "genre": "information",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "mind_map_notes",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-03-Q1",
         "AFRHL-G7-T3-02-03-Q2",
@@ -12715,10 +12754,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit central topic and four branches; questions assess branch placement and mind-map structure.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-KORTVERHAAL-AF",
@@ -12729,7 +12771,7 @@
       "title": "Die rooi fiets",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-04-Q1",
         "AFRHL-G7-T3-02-04-Q2",
@@ -12792,10 +12834,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-TWIETS-AF",
@@ -12805,8 +12850,8 @@
       "language": "af",
       "title": "Twiets van die munisipaliteit",
       "genre": "social_media",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "posts_with_notice_and_reply",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-05-Q1",
         "AFRHL-G7-T3-02-05-Q2",
@@ -12859,10 +12904,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "social_media",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Timestamped notice, advice, complaint, reply and update.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-KAART-AF",
@@ -12872,8 +12920,8 @@
       "language": "af",
       "title": "Kaart van die natuurreservaat, in woorde",
       "genre": "map",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "map_description",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-01-Q1",
         "AFRHL-G7-T4-02-01-Q2",
@@ -12931,10 +12979,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "map",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Map described through routes, directions, symbols and seasonal restrictions.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-NOTULE-AF",
@@ -12945,7 +12996,7 @@
       "title": "Notule van die Ekoklub se vergadering",
       "genre": "minutes",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-02-Q1",
         "AFRHL-G7-T4-02-02-Q2",
@@ -12993,10 +13044,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "minutes",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-STROOIBILJET-AF",
@@ -13006,8 +13060,8 @@
       "language": "af",
       "title": "Strooibiljet",
       "genre": "notice",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "event_flyer",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-03-Q1",
         "AFRHL-G7-T4-02-03-Q2",
@@ -13050,10 +13104,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "notice",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Event invitation with venue, time, offers and fundraising purpose.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-GRAFIEK-AF",
@@ -13063,8 +13120,8 @@
       "language": "af",
       "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
       "genre": "data",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "bar_graph",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-04-Q1",
         "AFRHL-G7-T4-02-04-Q2",
@@ -13107,10 +13164,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "data",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit bar graph with values and labels.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-BYE-AF",
@@ -13121,7 +13181,7 @@
       "title": "Bye: klein werkers met 'n groot taak",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-04-Q5",
         "AFRHL-G7-T1-02-04-Q6",
@@ -13148,10 +13208,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
@@ -13162,7 +13225,7 @@
       "title": "Koerantberig",
       "genre": "newspaper",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T1-02-05-Q5",
         "AFRHL-G7-T1-02-05-Q6",
@@ -13196,10 +13259,13 @@
         "news_byline"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "newspaper",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-ADVERTENSIE-AF",
@@ -13210,7 +13276,7 @@
       "title": "Advertensie",
       "genre": "advertisement",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-01-Q4",
         "AFRHL-G7-T2-02-01-Q5",
@@ -13247,10 +13313,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-ROETE-AF",
@@ -13261,7 +13330,7 @@
       "title": "Rigtingaanwysing: van die skool na die gemeenskapsbiblioteek",
       "genre": "directions",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-02-Q6",
         "AFRHL-G7-T2-02-02-Q7"
@@ -13283,10 +13352,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "directions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T2-STROKIE-AF",
@@ -13297,7 +13369,7 @@
       "title": "Strokiesprent: Die groot wedstryd (vier prente)",
       "genre": "comic",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T2-02-03-Q7",
         "AFRHL-G7-T2-02-03-Q8"
@@ -13321,10 +13393,13 @@
         "comic"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "comic",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-DRAMA-AF",
@@ -13335,7 +13410,7 @@
       "title": "Jeugdrama: 'Die talentkompetisie' (toneel 2)",
       "genre": "drama",
       "subtype": "stage",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-01-Q5",
         "AFRHL-G7-T3-02-01-Q6"
@@ -13357,10 +13432,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "drama",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-GEDIG-AF",
@@ -13370,8 +13448,8 @@
       "language": "af",
       "title": "Die wind",
       "genre": "poetry",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "typographic_poem",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-01-Q7",
         "AFRHL-G7-T3-02-01-Q8"
@@ -13393,10 +13471,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Letter spacing and capitalisation are meaningful and explicitly assessed.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-VOLKSVERHALE-AF",
@@ -13406,8 +13487,8 @@
       "language": "af",
       "title": "Navorsingsnotas: Volksverhale",
       "genre": "information",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "research_notes",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-02-Q5",
         "AFRHL-G7-T3-02-02-Q6"
@@ -13429,10 +13510,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Notes distinguish explanation from personal opinion.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-RUBRIEK-AF",
@@ -13443,7 +13527,7 @@
       "title": "Nasienrubriek: Radiodrama-teks (30 punte)",
       "genre": "rubric",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-03-Q8"
       ],
@@ -13460,10 +13544,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "rubric",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T3-INFOGRAFIKA-AF",
@@ -13474,7 +13561,7 @@
       "title": "Infografika: Waar gebruik ons skool water? (in woorde)",
       "genre": "infographic",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T3-02-05-Q5",
         "AFRHL-G7-T3-02-05-Q6"
@@ -13496,10 +13583,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "infographic",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-GEDIG-AF",
@@ -13510,7 +13600,7 @@
       "title": "Oggend in die stad",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-01-Q8",
         "AFRHL-G7-T4-02-04-Q7"
@@ -13532,10 +13622,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-KENNISGEWING-AF",
@@ -13545,8 +13638,8 @@
       "language": "af",
       "title": "Kennisgewing",
       "genre": "notice",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "meeting_notice",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-02-Q5",
         "AFRHL-G7-T4-02-02-Q8"
@@ -13568,10 +13661,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "notice",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Meeting announcement includes attendance instructions.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-CORE-T4-EPOS-AF",
@@ -13581,8 +13677,8 @@
       "language": "af",
       "title": "E-pos",
       "genre": "email",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "formal_request_email",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "AFRHL-G7-T4-02-03-Q5",
         "AFRHL-G7-T4-02-03-Q6",
@@ -13611,10 +13707,13 @@
         "email"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "email",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Formal salutation, subject, request and closing.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G6-WRITTEN-OPSOM-WURMPLAAS-AF",
@@ -13659,7 +13758,7 @@
       "title": "Water uit die mis",
       "genre": "newspaper",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "AFRHL-G7-T1-02-04-W9"
@@ -13676,10 +13775,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "newspaper",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-WRITTEN-OPSOM-VORM-AF",
@@ -13689,8 +13791,8 @@
       "language": "af",
       "title": "Hoe vul jy 'n vorm reg in?",
       "genre": "instructions",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "form_completion_instructions",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "AFRHL-G7-T2-02-04-W9"
@@ -13707,10 +13809,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "instructions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Procedural guidance rather than a fillable form.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "AFRHL-G7-WRITTEN-OPSOM-SPEKBOOM-AF",
@@ -13721,7 +13826,7 @@
       "title": "Die spekboom: klein blare, groot taak",
       "genre": "information",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "AFRHL-G7-T4-02-04-W9"
@@ -13738,11 +13843,14 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-afrhl",
+      "visualReview": "pending_per_question"
     }
   ],
-  "auditStatus": "RG2B checkpoint: Grades 1–5 and Grade 6 Afrikaans HL reviewed; Grade 7 pending except RG2A targeted records. No runtime eligibility."
+  "auditStatus": "RG2B: Grades 1–7 Afrikaans HL genre reviewed. No runtime eligibility."
 }

@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 790,
-  "targetedQuestionRows": 3568,
-  "remainingSemanticPassages": 57,
-  "remainingSemanticQuestions": 299,
+  "targetedGenreReviewed": 826,
+  "targetedQuestionRows": 3746,
+  "remainingSemanticPassages": 21,
+  "remainingSemanticQuestions": 121,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -257,9 +257,9 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 260,
-      "targetedGenreReviewed": 225,
-      "semanticPending": 36,
-      "targetedQuestionRows": 1048,
+      "targetedGenreReviewed": 261,
+      "semanticPending": 0,
+      "targetedQuestionRows": 1226,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
@@ -344,7 +344,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL and FAL (partial Grade 7 checkpoint)",
+    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL/FAL and Afrikaans HL (partial Grade 7 checkpoint)",
     "perGrade": {
       "1": {
         "records": 85,
@@ -377,8 +377,8 @@
         "newlyReviewed": 120
       }
     },
-    "newlyReviewed": 771,
-    "newlyReviewedQuestions": 3484,
+    "newlyReviewed": 807,
+    "newlyReviewedQuestions": 3662,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1642,6 +1642,110 @@
         "from": null,
         "to": "event_invitation_email",
         "reason": "Email requesting participation in supervised beach clean-up, with safety rules and consent deadline."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T1-TOESPRAAK-AF",
+        "title": "Toespraak deur die hoofleier",
+        "genre": "speech",
+        "from": null,
+        "to": "persuasive_speech",
+        "reason": "Speech addresses listeners and argues for action."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T2-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Paid club membership promotion with persuasive claims."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T2-VORM-AF",
+        "title": "Hoe om 'n aansoekvorm in te vul",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Numbered directions about completing a form, not a form itself."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+        "genre": "information",
+        "from": null,
+        "to": "mind_map_notes",
+        "reason": "Explicit central topic and four branches; questions assess branch placement and mind-map structure."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-TWIETS-AF",
+        "title": "Twiets van die munisipaliteit",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_notice_and_reply",
+        "reason": "Timestamped notice, advice, complaint, reply and update."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die natuurreservaat, in woorde",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Map described through routes, directions, symbols and seasonal restrictions."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-STROOIBILJET-AF",
+        "title": "Strooibiljet",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Event invitation with venue, time, offers and fundraising purpose."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-GRAFIEK-AF",
+        "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph with values and labels."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-GEDIG-AF",
+        "title": "Die wind",
+        "genre": "poetry",
+        "from": null,
+        "to": "typographic_poem",
+        "reason": "Letter spacing and capitalisation are meaningful and explicitly assessed."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-VOLKSVERHALE-AF",
+        "title": "Navorsingsnotas: Volksverhale",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Notes distinguish explanation from personal opinion."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-KENNISGEWING-AF",
+        "title": "Kennisgewing",
+        "genre": "notice",
+        "from": null,
+        "to": "meeting_notice",
+        "reason": "Meeting announcement includes attendance instructions."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-EPOS-AF",
+        "title": "E-pos",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal salutation, subject, request and closing."
+      },
+      {
+        "id": "AFRHL-G7-WRITTEN-OPSOM-VORM-AF",
+        "title": "Hoe vul jy 'n vorm reg in?",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Procedural guidance rather than a fillable form."
       }
     ],
     "questionContentFlags": {
@@ -1672,10 +1776,11 @@
     "partialGrade7": {
       "completedSubjects": [
         "enghl",
-        "engfal"
+        "engfal",
+        "afrhl"
       ],
-      "newlyReviewed": 92,
-      "newlyReviewedQuestions": 347
+      "newlyReviewed": 128,
+      "newlyReviewedQuestions": 525
     }
   }
 }
