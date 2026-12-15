@@ -11,6 +11,7 @@ const {
   joinDiaryBlocks,
   diaryGeometry,
   diaryOpeningCount,
+  diaryRuleOffsets,
 } = require("../diaryPresentation.cjs");
 const { answerFor } = require("../livePractice.cjs");
 
@@ -176,4 +177,29 @@ test("portrait photograph opening preserves every original paragraph in order", 
     assert.ok(opening > 0 && opening <= blocks.length);
     assert.equal(joinDiaryBlocks([...blocks.slice(0, opening), ...blocks.slice(opening)]), e.text);
   }
+});
+
+test("diary rules use actual line boxes, including irregular spacing and large text", () => {
+  assert.deepEqual(
+    diaryRuleOffsets([{ y: 2, height: 26 }, { y: 28, height: 31 }, { y: 65, height: 40 }]),
+    [28, 59, 105],
+  );
+  assert.deepEqual(diaryRuleOffsets([{ y: 0, height: 52 }, { y: 52, height: 52 }]), [52, 104]);
+  assert.deepEqual(diaryRuleOffsets([{ y: 4, height: 26 }]), [30]);
+});
+
+test("diary rules omit unsafe or unavailable line metrics", () => {
+  assert.deepEqual(diaryRuleOffsets([{ y: 0, height: 30 }, { y: 25, height: 26 }]), [51]);
+  assert.deepEqual(diaryRuleOffsets([{ y: 0, height: NaN }]), []);
+  assert.deepEqual(diaryRuleOffsets([{ y: -1, height: 26 }]), []);
+  assert.deepEqual(diaryRuleOffsets([{ y: 0, height: 0 }]), []);
+  assert.deepEqual(diaryRuleOffsets(undefined), []);
+});
+
+test("live diary uses per-paragraph native measurements instead of fixed page rules", () => {
+  const source = fs.readFileSync(path.join(root, "mobile/DiaryReading.js"), "utf8");
+  assert.ok(source.includes("onTextLayout"));
+  assert.ok(source.includes("diaryRuleOffsets(event.nativeEvent.lines)"));
+  assert.ok(source.includes("<RuledParagraph"));
+  assert.ok(!source.includes("RULES.filter"));
 });
