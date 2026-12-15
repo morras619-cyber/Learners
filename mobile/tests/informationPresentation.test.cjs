@@ -102,3 +102,38 @@ test("measured line flow fills the gap without orphaning a heading or losing sou
   assert.equal(informationCaption("Één boom."), "Één boom.");
   assert.equal(informationCaption(""), "");
 });
+
+test("all 79 frozen information passages reconcile exactly and preserve their assessment routes", () => {
+  const { informationEntries, informationMetadata } = require("../informationPresentation.cjs");
+  const { parsePassage } = require("../readingPassage.cjs");
+  const registry = ["enghl", "engfal", "afrhl", "afrfal"].flatMap((subject) =>
+    JSON.parse(read("docs/mobile/reading-genre-audit/rg2/" + subject + ".json")).records.filter((r) => r.genre === "information"));
+  assert.equal(informationEntries.length, 79);
+  assert.deepEqual(informationEntries.map((x) => x.passageId).sort(), registry.map((x) => x.passageId).sort());
+  const bankCache = new Map();
+  const bank = (p) => { if (!bankCache.has(p)) bankCache.set(p, JSON.parse(read(p))); return bankCache.get(p); };
+  let eligible = 0, held = 0;
+  for (const entry of informationEntries) {
+    const r = registry.find((item) => item.passageId === entry.passageId);
+    assert.deepEqual({ title: entry.title, text: entry.text }, bank(entry.source).passages[entry.key][entry.language]);
+    assert.deepEqual([...entry.questions, ...entry.held].map((q) => q.id).sort(), [...new Set([...r.questionIds, ...r.writtenQuestionIds])].sort());
+    const parsed = parsePassage({ title: entry.title, text: entry.text });
+    assert.ok(parsed, entry.passageId);
+    const parts = informationParts({ ...parsed, information: informationMetadata(entry) });
+    assert.equal(joinInformationParts(parts), entry.text);
+    for (const q of [...entry.questions, ...entry.held]) {
+      const source = bank(r.questionSources.find((x) => x.id === q.id).source).questions.find((x) => x.id === q.id);
+      const question = { type: "tap", prompt: source[entry.language].prompt, tap: { format: source.format, passage: { title: entry.title, text: entry.text } } };
+      const layout = readingLayout(question, flags);
+      if (entry.questions.includes(q)) { assert.equal(layout?.information?.art, entry.art, q.id); eligible++; }
+      else { assert.equal(layout?.information, undefined, q.id); held++; }
+    }
+  }
+  assert.equal(eligible, 297);
+  assert.equal(held, 21);
+  assert.equal(informationEntries.filter((entry) => entry.art === "baobab").length, 1);
+  const renderer = read("mobile/InformationReading.js");
+  assert.ok(renderer.includes('af ? "Binnekort" : "Coming soon"'));
+  assert.ok(renderer.includes("process_diagram"));
+  assert.ok(read("mobile/DiaryPreviewLauncher.js").includes("informationEntries.filter"));
+});
