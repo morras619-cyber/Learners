@@ -13,7 +13,8 @@ test("premium dashboard keeps selected mascot, shared responsive grid and naviga
   assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\}/);
   assert.match(home, /responsive\.tileWidth/);
   assert.match(home, /premium\.tileCaption/);
-  assert.match(home, /<WoodenSign light>/);
+  assert.match(home, /<CalendarBoard lang=\{lang\}/);
+  assert.doesNotMatch(home, /Upcoming school tests|Komende skooltoetse|<WoodenSign light>/);
   assert.match(home, /Daily missions are not connected yet/);
   assert.match(home, /School calendar not connected yet/);
   assert.match(home, /AsyncStorage\.setItem\(key, "done"\)/);
@@ -156,6 +157,10 @@ test("calendar board attaches below outer tiles and has a real calendar route", 
   const data = fs.readFileSync(path.join(__dirname, "../assets/premium/calendar.webp"));
   assert.equal(data.toString("ascii", 0, 4), "RIFF");
   assert.equal(data.toString("ascii", 8, 12), "WEBP");
+  assert.equal(data.toString("ascii", 12, 16), "VP8X");
+  assert.ok(data[20] & 0x10, "Calendar artwork must retain transparency");
+  assert.equal(data.readUIntLE(24, 3) + 1, 1100);
+  assert.equal(data.readUIntLE(27, 3) + 1, 390);
   for (const width of [350, 375, 390, 430, 768, 1100, 1440]) {
     const m = calendarBoardMetrics(width, homeLayout(width).columns);
     assert.ok(m);

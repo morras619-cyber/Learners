@@ -29,3 +29,7 @@ Founder screenshot at 23:43 confirms all six tiles visible but poor mascot groun
 ## Calendar artwork integration
 
 Replace the old Upcoming school tests board with the approved text-free calendar asset when available. The app uses a 1100 × 390 transparent WebP with ropes aligned to the two outer columns, 5pt overlap with the tile grid and dynamic bilingual text inside the blank central area. The one-pixel WebP is a bootstrap placeholder only; the previous calendar board is retained until the real graphic is uploaded. Two-column and large-text layouts keep the native board, since their outer tiles cannot support both ropes. The arrow opens the calendar placeholder page, not invented school data. No changes to the approved mascot, mission, feature tiles or other graphic assets. Device sign-off pending.
+
+## Calendar artwork activated
+
+Founder uploaded the approved transparent 1100 × 390 WebP. Remove the legacy Upcoming school tests wooden board in all layouts. Render exactly one My calendar entry; accessible non-three-column or image-error layouts use a cream native calendar entry, not the retired wooden board. Three-column layout retains the previously calculated rope attachment and existing calendar navigation. The school calendar is not connected to data yet. Visual verification remains pending.

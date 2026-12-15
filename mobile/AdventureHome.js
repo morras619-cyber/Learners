@@ -283,21 +283,21 @@ function CalendarBoard({ lang, open, width, fontScale, responsive }) {
   const metrics = calendarBoardMetrics(width, responsive.columns, fontScale);
   const title = t("My calendar", "My kalender");
   const status = t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.");
-  // The one-pixel bootstrap asset is intentionally invisible until the founder
-  // uploads the approved WebP. Non-three-column / large-text layouts keep a
-  // readable native board so the decorative ropes never hang without supports.
+  // Use the approved artwork on the three-column grid. For larger text,
+  // other column counts or an image failure, offer a single accessible
+  // calendar entry without a second wooden board.
   if (!metrics || !(source?.width > 1) || failed) {
     return (
-      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => open("calendar")}>
-        <WoodenSign light>
-          <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
-            <Image source={art.plan} style={s.calendarArt} resizeMode="contain" accessible={false} />
-            <View style={s.calendarCopy}>
-              <Text style={[s.label, s.calendarTitle]}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
-              <Text style={[s.note, s.calendarNote]}>{status}</Text>
-            </View>
+      <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityHint={status}
+        onPress={() => open("calendar")} style={premium.creamCard}>
+        <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
+          <Ionicons name="calendar-outline" size={30} color={WRAGGIES.ink} />
+          <View style={s.calendarCopy}>
+            <Text style={[s.label, s.calendarTitle]}>{title}</Text>
+            <Text style={[s.note, s.calendarNote]}>{status}</Text>
           </View>
-        </WoodenSign>
+          <Ionicons name="chevron-forward" size={20} color={WRAGGIES.ink} />
+        </View>
       </Pressable>
     );
   }
