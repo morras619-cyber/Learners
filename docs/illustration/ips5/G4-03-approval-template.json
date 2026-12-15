@@ -54,7 +54,12 @@
       "inputFile": "g4-afrfal-hoekom-die-uil-snags-roep-v01.png",
       "exactContentSha256": "eff0ee3b3d66099cf3a86f490b97f769a41d34a1e4ff1fdb31eb464dc6e4eb49",
       "questionSetSha256": "f14637cf720aa55033fe03946ca65317689694a985ce7eb3274b9b35e826b019",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "2f6e68ed47912656992fabfa8156fd08ef6d765ab13f37c69fb08b6ad65e2da5",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Proud owl singing with outstretched wings in sunlit woodland, wearing a maroon vest and bow tie; other birds nearby. No nighttime punishment shown.",
+      "reviewNote": "Founder approved; clothing is an artistic choice, and other birds' reactions may hint at the conflict."
     },
     {
       "source": "data/questions/enghl/grade4.json",
