@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
 import {
@@ -193,7 +194,7 @@ export default function SubjectOverview({
 const s = StyleSheet.create({
   root: { gap: 12, paddingBottom: 22 },
   back: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
-  backText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: WRAGGIES.teal },
+  backText: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 17, color: WRAGGIES.teal },
   hero: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 220 },
   stacked: { flexDirection: "column", alignItems: "stretch" },
   heroShape: {
@@ -221,7 +222,7 @@ const s = StyleSheet.create({
   },
   title: {
     color: "#FFF7E6",
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     fontSize: 21,
     textAlign: "center",
     textShadowColor: "#083A37",
@@ -238,7 +239,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 15,
     marginTop: -8,
     color: WRAGGIES.teal,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     fontSize: 16,
     textAlign: "center",
   },
@@ -262,7 +263,7 @@ const s = StyleSheet.create({
   noticeText: { flex: 1, color: "#526D67", fontFamily: "NunitoSans_400Regular", fontSize: 13 },
   section: {
     color: WRAGGIES.teal,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     fontSize: 22,
     textAlign: "center",
     marginVertical: 3,
@@ -320,7 +321,7 @@ const s = StyleSheet.create({
     transform: [{ rotate: "-3deg" }],
   },
   cardFooter: { flexDirection: "row", alignItems: "center", gap: 5 },
-  term: { flex: 1, fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.teal },
+  term: { flex: 1, fontFamily: DISPLAY_SEMIBOLD, fontSize: 19, color: WRAGGIES.teal },
   chevron: {
     width: 30,
     height: 30,
@@ -341,6 +342,6 @@ const s = StyleSheet.create({
     marginTop: 6,
   },
   continueCopy: { flexShrink: 1 },
-  continueText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.teal },
+  continueText: { fontFamily: DISPLAY_BOLD, fontSize: 19, color: WRAGGIES.teal },
   continueDetail: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: WRAGGIES.ink },
 });

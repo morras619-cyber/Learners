@@ -1,3 +1,4 @@
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
@@ -211,7 +212,7 @@ const s = StyleSheet.create({
   name: {
     ...premium.plaque,
     alignSelf: "stretch",
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     color: WRAGGIES.ink,
     backgroundColor: "#FFF7E6",
     borderRadius: 14,
@@ -235,7 +236,7 @@ const s = StyleSheet.create({
   ctaLoaded: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0, shadowOpacity: 0, elevation: 0 },
   ctaText: {
     color: WRAGGIES.ink,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     fontSize: 16,
     flexShrink: 1,
     textAlign: "center",

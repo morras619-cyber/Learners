@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { Image, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import { graphics } from "./PremiumUI";
@@ -23,6 +24,6 @@ const s = StyleSheet.create({
   board: { alignSelf: "center", position: "relative", justifyContent: "center", alignItems: "center", gap: 2 },
   fallback: { backgroundColor: "#8D5029", borderRadius: 16, padding: 14, maxWidth: "100%", marginTop: 8 },
   art: { position: "absolute", top: 0, left: 0 },
-  title: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 20, color: "#FFF7E6", textAlign: "center", textShadowColor: "#583319", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
-  grade: { fontFamily: "NunitoSans_700Bold", fontSize: 15, color: "#FFF7E6", textAlign: "center" },
+  title: { fontFamily: DISPLAY_BOLD, fontSize: 20, color: "#FFF7E6", textAlign: "center", textShadowColor: "#583319", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
+  grade: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 15, color: "#FFF7E6", textAlign: "center" },
 });

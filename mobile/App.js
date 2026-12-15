@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { premium } from "./PremiumUI";
 // M22_LAYOUT
@@ -8,6 +9,8 @@ import {
   NunitoSans_700Bold,
   NunitoSans_800ExtraBold,
 } from "@expo-google-fonts/nunito-sans";
+import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
+import { DISPLAY_TRIAL } from "./displayTypography";
 // M21_LAYOUT
 import AdventureHome from "./AdventureHome";
 import LearningCentre from "./LearningCentre";
@@ -49,6 +52,7 @@ export default function App() {
     NunitoSans_400Regular,
     NunitoSans_700Bold,
     NunitoSans_800ExtraBold,
+    ...(DISPLAY_TRIAL ? { Fredoka_600SemiBold, Fredoka_700Bold } : {}),
   });
   if (!loaded && !error) return null;
   return (
@@ -433,14 +437,14 @@ const s = StyleSheet.create({
     gap: 10,
   },
   language: { ...premium.goldButton },
-  white: { color: WRAGGIES.ink, fontFamily: "NunitoSans_700Bold" },
+  white: { color: WRAGGIES.ink, fontFamily: DISPLAY_SEMIBOLD },
   content: { padding: 18, gap: 16, backgroundColor: C.cream, flexGrow: 1 },
   preview: { fontSize: 10, color: C.muted, fontFamily: "NunitoSans_700Bold", letterSpacing: 0.6 },
   welcome: { flexDirection: "row", alignItems: "center" },
   buddy: { width: 115, height: 132, resizeMode: "contain" },
   largeBuddy: { width: 180, height: 210, alignSelf: "center", resizeMode: "contain" },
   kicker: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: C.muted, letterSpacing: 1 },
-  h1: { fontSize: 30, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  h1: { fontSize: 30, fontFamily: DISPLAY_BOLD, color: C.ink },
   h2: { fontSize: 19, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
   body: { fontSize: 15, lineHeight: 22, color: C.muted },
   hero: { backgroundColor: C.teal, borderRadius: 24, padding: 20, gap: 10 },
@@ -450,7 +454,7 @@ const s = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 1,
   },
-  heroTitle: { fontSize: 27, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
+  heroTitle: { fontSize: 27, fontFamily: DISPLAY_BOLD, color: "white" },
   heroBody: { color: "#E2F0EA", fontSize: 15, lineHeight: 22 },
   button: {
     backgroundColor: C.yellow,
@@ -461,12 +465,12 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   secondary: { backgroundColor: "#E4F1E8" },
-  buttonText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  buttonText: { fontSize: 16, fontFamily: DISPLAY_SEMIBOLD, color: C.ink },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 10 },
   tile: { borderRadius: 20, padding: 14, minHeight: 140, gap: 7 },
   emoji: { fontSize: 28 },
   bigEmoji: { fontSize: 64, textAlign: "center" },
-  tileTitle: { fontSize: 17, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  tileTitle: { fontSize: 17, fontFamily: DISPLAY_SEMIBOLD, color: C.ink },
   small: { fontSize: 13, lineHeight: 18, color: C.muted },
   card: { backgroundColor: "white", borderRadius: 20, padding: 18, gap: 12 },
   choice: { backgroundColor: "#F2F4EF", padding: 16, borderRadius: 14, minHeight: 48 },
@@ -481,5 +485,5 @@ const s = StyleSheet.create({
   },
   active: { backgroundColor: "#E4F1E8" },
   navIcon: { fontSize: 24, color: C.teal, fontFamily: "NunitoSans_700Bold" },
-  navText: { fontSize: 10, fontFamily: "NunitoSans_700Bold", color: C.ink, textAlign: "center" },
+  navText: { fontSize: 10, fontFamily: DISPLAY_SEMIBOLD, color: C.ink, textAlign: "center" },
 });

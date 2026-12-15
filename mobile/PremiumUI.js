@@ -1,3 +1,4 @@
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { Image, ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
 import { WRAGGIES } from "./brandTheme";
@@ -164,5 +165,5 @@ const s = StyleSheet.create({
   topLeft: { top: 7, left: 7 }, topRight: { top: 7, right: 7 },
   bottomLeft: { bottom: 7, left: 7 }, bottomRight: { bottom: 7, right: 7 },
   grade: { alignSelf: "center", paddingHorizontal: 14, paddingVertical: 4 },
-  gradeText: { color: WRAGGIES.ink, fontFamily: "NunitoSans_800ExtraBold", fontSize: 15, textAlign: "center" },
+  gradeText: { color: WRAGGIES.ink, fontFamily: DISPLAY_SEMIBOLD, fontSize: 15, textAlign: "center" },
 });

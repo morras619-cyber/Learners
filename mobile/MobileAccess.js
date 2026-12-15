@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton } from "./PremiumUI";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
@@ -336,7 +337,7 @@ const s = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   logo: { width: 58, height: 64, resizeMode: "contain" },
   card: { backgroundColor: "#FFF7E6", padding: 20, borderRadius: 24, gap: 16 },
-  title: { fontSize: 25, color: WRAGGIES.ink, fontFamily: "NunitoSans_800ExtraBold" },
+  title: { fontSize: 25, color: WRAGGIES.ink, fontFamily: DISPLAY_BOLD },
   body: { fontSize: 16, color: "#526D67" },
   input: {
     backgroundColor: "white",
@@ -348,7 +349,7 @@ const s = StyleSheet.create({
     color: WRAGGIES.ink,
   },
   button: { backgroundColor: WRAGGIES.gold, borderColor: WRAGGIES.teal, borderWidth: 1, padding: 14, borderRadius: 14, alignItems: "center" },
-  label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: "NunitoSans_800ExtraBold" },
+  label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: DISPLAY_SEMIBOLD },
   child: {
     flexDirection: "row",
     alignItems: "center",

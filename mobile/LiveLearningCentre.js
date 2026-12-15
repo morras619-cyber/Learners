@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
@@ -426,10 +427,10 @@ export default function LiveLearningCentre({
 const s = StyleSheet.create({
   root: { gap: 12 },
   diagnostic: { gap: 10, padding: 12, borderRadius: 14, backgroundColor: "#E7F1ED" },
-  subjectHeading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.ink, textAlign: "center" },
+  subjectHeading: { fontFamily: DISPLAY_BOLD, fontSize: 19, color: WRAGGIES.ink, textAlign: "center" },
   label: {
     fontSize: 16,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     color: WRAGGIES.ink,
     textAlign: "center",
   },

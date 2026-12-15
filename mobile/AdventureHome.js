@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel, useGraphicSurface } from "./PremiumUI";
 import { Ionicons } from "@expo/vector-icons";
@@ -346,16 +347,16 @@ const s = StyleSheet.create({
   stackedSign: { flex: 0, width: "100%", alignSelf: "center" },
   greetingText: {
     fontSize: 23,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     color: "#FFF7E6",
     textAlign: "center",
     textShadowColor: "#583319", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2,
   },
   mission: { ...premium.tealPanel, zIndex: 1 },
   ribbon: { ...premium.plaque },
-  ribbonText: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
+  ribbonText: { fontSize: 11, fontFamily: DISPLAY_BOLD, color: WRAGGIES.ink },
   missionRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  missionTitle: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
+  missionTitle: { fontSize: 23, fontFamily: DISPLAY_BOLD, color: "white" },
   missionBody: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 13,
@@ -364,7 +365,7 @@ const s = StyleSheet.create({
   },
   pizza: { width: 84, height: 78, borderRadius: 12 },
   start: { ...premium.goldButton },
-  startText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
+  startText: { fontSize: 16, fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7, position: "relative", zIndex: 2 },
   liveMissionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   missionStack: { flexDirection: "column", alignItems: "stretch" },
@@ -385,14 +386,14 @@ const s = StyleSheet.create({
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     color: WRAGGIES.ink,
     textAlign: "center",
   },
   hangingCalendar: { alignSelf: "center", justifyContent: "center", position: "relative", zIndex: 0, flexShrink: 0, gap: 2 },
   hangingCalendarLoading: { backgroundColor: "#995628", borderRadius: 18 },
   hangingCalendarImage: { position: "absolute", top: 0, left: 0 },
-  hangingCalendarTitle: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 15, color: "#FFF7E6" },
+  hangingCalendarTitle: { fontFamily: DISPLAY_BOLD, fontSize: 15, color: "#FFF7E6" },
   hangingCalendarStatus: { fontFamily: "NunitoSans_400Regular", fontSize: 11, color: "#FFF7E6" },
   calendar: { ...premium.creamCard },
   calendarRow: { flexDirection: "row", alignItems: "center", gap: 9, width: "100%" },

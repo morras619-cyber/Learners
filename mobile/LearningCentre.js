@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
 import SubjectCarousel from "./SubjectCarousel";
@@ -204,7 +205,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
 }
 const s = StyleSheet.create({
   root: { gap: 8 },
-  title: { fontSize: 28, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal },
+  title: { fontSize: 28, fontFamily: DISPLAY_BOLD, color: WRAGGIES.teal },
   body: { fontSize: 14, lineHeight: 21, color: "#526D67", fontFamily: "NunitoSans_400Regular" },
   notice: { padding: 7, borderRadius: 14, backgroundColor: "#FFF0CC" },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 12 },
@@ -232,7 +233,7 @@ const s = StyleSheet.create({
   hero: { width: "100%", height: 150, borderRadius: 20 },
   label: {
     fontSize: 16,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     color: WRAGGIES.ink,
     textAlign: "center",
     paddingHorizontal: 6,

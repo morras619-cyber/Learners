@@ -1,3 +1,4 @@
+import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton, premium } from "./PremiumUI";
 import React, { useRef, useState } from "react";
@@ -120,6 +121,6 @@ const s = StyleSheet.create({
   learningPanel: { paddingTop: 0 },
   homeButton: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
   button: { flexDirection: "row", gap: 4, paddingHorizontal: 9 },
-  label: { fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink, textAlign: "center" },
+  label: { fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 16 },
 });

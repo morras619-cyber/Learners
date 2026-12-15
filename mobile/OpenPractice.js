@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
@@ -48,9 +49,9 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
 
 const s = StyleSheet.create({
   group: { ...premium.creamCard, marginTop: 6, gap: 9 },
-  heading: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: WRAGGIES.teal },
+  heading: { fontFamily: DISPLAY_BOLD, fontSize: 17, color: WRAGGIES.teal },
   round: { ...premium.creamCard, backgroundColor: WRAGGIES.softGold, flexDirection: "row", alignItems: "center", gap: 8, padding: 10 },
   roundCopy: { flex: 1, minWidth: 0, gap: 3 },
-  title: { fontFamily: "NunitoSans_700Bold", fontSize: 14, color: WRAGGIES.ink },
+  title: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 14, color: WRAGGIES.ink },
   progress: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: WRAGGIES.ink },
 });
