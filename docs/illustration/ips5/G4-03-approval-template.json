@@ -114,7 +114,12 @@
       "inputFile": "g4-enghl-the-night-the-lights-went-out-v01.png",
       "exactContentSha256": "33e61b82205737ed9529b9e0f296d8b80fc7b9deb17b99d6aaf1511f249cbe8f",
       "questionSetSha256": "d18790376c3e63aa5ecf5b32c4f5dff5ee32f7f3bfba06498b2c5be8b64de388",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "20d8babe8975113a23ecc399f5ec8614c4671f3c6a52886d30b8555c1238c4ff",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Priya and younger cousin Ravi holding hands in a darkened home illuminated by moonlight; unlit neighboring houses outside. Founder approved.",
+      "reviewNote": "Plush dog is an artistic addition, not mentioned in passage; no torch, candle, or shadow animals shown."
     },
     {
       "source": "data/questions/engfal/grade4.json",
