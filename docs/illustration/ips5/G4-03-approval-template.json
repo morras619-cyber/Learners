@@ -84,7 +84,12 @@
       "inputFile": "g4-enghl-the-kite-on-the-hill-v01.png",
       "exactContentSha256": "da1fce3bf70a2c643ff49814447290fb5540b37b12382dbcfc37a75828fcf2dd",
       "questionSetSha256": "85c2d89b27bae139e931d2630271e74ec3fdea1e30a84d383d0b42c3540ad5bf",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "d7c25fb6c370978a3d191d2b11fa5d143a9bb7d905040a752d3fa85508562b82",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Zanele holding the string and Ayanda running with the newspaper kite on a grassy hill above houses, before launch. Founder approved; original file SHA-256 and dimensions measured.",
+      "reviewNote": "Newspaper print is decorative; no plot outcome shown."
     },
     {
       "source": "data/questions/enghl/grade4.json",
