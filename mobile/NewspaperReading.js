@@ -8,7 +8,7 @@ import { PoetryHeader } from "./PoetryReading";
 const NEWS_ICON = require("./assets/reading/category-news.webp");
 const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
 const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
-const { newspaperParts, newspaperGeometry } = require("./newspaperPresentation.cjs");
+const { newspaperParts, newspaperGeometry, newspaperFlow } = require("./newspaperPresentation.cjs");
 
 export function NewspaperHeader({ width, compact, label }) {
   // Reuse the already approved shared sign and muted raised text, not a second board.
@@ -24,31 +24,79 @@ export function NewspaperHeader({ width, compact, label }) {
     </View>
   );
 }
-function Body({ paragraphs }) {
-  return paragraphs.map((raw, i) => <Text key={i} style={s.body}>{raw}</Text>);
+function Body({ text }) {
+  return text.trim() ? <Text style={s.body}>{text.trim()}</Text> : null;
 }
 export function NewspaperPassage({ layout, width, fontScale }) {
   const [measuredWidth, setMeasuredWidth] = useState(0);
+  const [measure, setMeasure] = useState(null);
+  const [photo, setPhoto] = useState(null);
   const parts = newspaperParts(layout);
   if (!parts) return null;
   const paperWidth = Math.max(1, Math.min(width, measuredWidth || width));
-  const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth, leadCount } = newspaperGeometry(paperWidth, fontScale);
+  const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth } = newspaperGeometry(paperWidth, fontScale);
   const image = newspaperArtwork[layout.newspaper.art];
+  const bodyText = parts.body.join("\n\n");
+  const measurementKey = JSON.stringify([layout.title, bodyText, textWidth, frameWidth, fontScale]);
+  const pictureHeight = photo?.key === measurementKey ? photo.height : bitmapHeight + 64;
+  const flow = beside ? newspaperFlow(parts.body, measure?.key === measurementKey ? measure.lines : [], pictureHeight) : { lead: "", rest: bodyText };
   return (
     <View style={s.paper} onLayout={(e) => { const next = Math.floor(e.nativeEvent.layout.width); if (next > 0) setMeasuredWidth(next); }}>
       <Text accessibilityRole="header" style={s.title}>{layout.title}</Text>
       <View style={s.meta}>
-        <Ionicons name="person-outline" size={17} color="#105B56" />
-        <Text style={s.byline}>{parts.byline}</Text>
+        <View style={s.metaItem}>
+          <Ionicons name="person-outline" size={16} color="#105B56" />
+          <Text style={s.byline}>{parts.byline}</Text>
+        </View>
+        {!!parts.location && (
+          <>
+            <View style={s.metaDivider} />
+            <View style={s.metaItem}>
+              <Ionicons name="location-outline" size={16} color="#105B56" />
+              <Text style={s.byline}>{parts.location}</Text>
+            </View>
+          </>
+        )}
       </View>
       <View style={s.rule} />
+      {beside && (
+        <View
+          key={measurementKey}
+          style={[s.measure, { width: textWidth }]}
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Text
+            style={s.body}
+            onTextLayout={(event) => {
+              const lines = event.nativeEvent.lines.map(({ text, y, height }) => ({ text, y, height }));
+              setMeasure((previous) =>
+                previous?.key === measurementKey && JSON.stringify(previous.lines) === JSON.stringify(lines)
+                  ? previous
+                  : { key: measurementKey, lines },
+              );
+            }}
+          >
+            {bodyText}
+          </Text>
+        </View>
+      )}
       <View style={beside ? s.row : s.stacked}>
         {beside && (
           <View style={[s.column, { width: textWidth }]}>
-            <Body paragraphs={parts.body.slice(0, leadCount)} />
+            <Body text={flow.lead} />
           </View>
         )}
-        <View style={[s.picture, { width: frameWidth }]}>
+        <View
+          style={[s.picture, { width: frameWidth }]}
+          onLayout={(event) => {
+            const height = event.nativeEvent.layout.height;
+            if (height > 0) setPhoto((previous) =>
+              previous?.key === measurementKey && previous.height === height ? previous : { key: measurementKey, height },
+            );
+          }}
+        >
           <Image
             source={image}
             style={[s.image, { width: bitmapWidth, height: bitmapHeight }]}
@@ -57,10 +105,10 @@ export function NewspaperPassage({ layout, width, fontScale }) {
             accessibilityElementsHidden
             importantForAccessibility="no"
           />
-          <Text style={s.caption}>{parts.caption}</Text>
+          <Text style={s.caption}>{parts.captionText}</Text>
         </View>
       </View>
-      <Body paragraphs={parts.body.slice(leadCount)} />
+      <Body text={flow.rest} />
     </View>
   );
 }
@@ -88,11 +136,14 @@ const s = StyleSheet.create({
     textAlign: "center",
     color: "#105B56",
   },
-  meta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },
-  byline: { fontFamily: "NunitoSans_700Bold", color: "#193C38", fontSize: 15, flexShrink: 1 },
+  meta: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 9, rowGap: 5 },
+  metaItem: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%", flexShrink: 1 },
+  metaDivider: { width: 1, height: 17, backgroundColor: "#A79B83" },
+  byline: { fontFamily: "NunitoSans_700Bold", color: "#193C38", fontSize: 13, flexShrink: 1 },
   rule: { height: 1, backgroundColor: "#E5D3B0" },
   row: { flexDirection: "row", alignItems: "flex-start", gap: 12, minWidth: 0, maxWidth: "100%" },
-  column: { flexShrink: 0, minWidth: 0, gap: 12 },
+  column: { flexShrink: 0, minWidth: 0 },
+  measure: { position: "absolute", top: 0, left: 0, opacity: 0 },
   stacked: { gap: 12 },
   body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, lineHeight: 23, color: "#193C38" },
   picture: {
@@ -109,8 +160,8 @@ const s = StyleSheet.create({
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 3 },
     elevation: 2,
-    alignSelf: "center",
+    alignSelf: "flex-start",
   },
   image: { flexGrow: 0, flexShrink: 0, borderRadius: 11 },
-  caption: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 12, lineHeight: 17, padding: 5, textAlign: "center" },
+  caption: { fontFamily: "NunitoSans_400Regular", fontStyle: "italic", color: "#193C38", fontSize: 12, lineHeight: 16, padding: 5, textAlign: "center" },
 });

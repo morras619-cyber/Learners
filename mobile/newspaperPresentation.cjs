@@ -20,7 +20,10 @@ function newspaperParts(layout) {
   if (layout.paragraphs[0]?.kind !== "byline" || layout.paragraphs.at(-1)?.kind !== "picture") {
     return null;
   }
-  return { byline: raw[0], body: raw.slice(1, -1), caption: raw.at(-1) };
+  const body = raw.slice(1, -1);
+  // Only expose a dateline that actually occurs at the start of the source.
+  const location = /^([\p{Lu}][\p{Lu} .'-]{1,48})\s+[-–—]\s+/u.exec(body[0] || "")?.[1].trim() || "";
+  return { byline: raw[0], body, location, caption: raw.at(-1), captionText: layout.paragraphs.at(-1).text };
 }
 function joinNewspaperParts(parts) {
   return [parts.byline, ...parts.body, parts.caption].join("\n\n");
@@ -35,6 +38,33 @@ function newspaperGeometry(width, fontScale) {
   const bitmapWidth = Math.max(1, frameWidth - 12);
   const bitmapHeight = Math.round(bitmapWidth * 656 / 546);
   const textWidth = beside ? innerWidth - gap - frameWidth : innerWidth;
-  return { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth, innerWidth, gap, leadCount: beside ? (innerWidth >= 510 ? 5 : 1) : 0 };
+  return { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth, innerWidth, gap };
 }
-module.exports = { newspaperForQuestion, newspaperParts, joinNewspaperParts, newspaperGeometry };
+// Consume measured native lines in order, matching every non-space character
+// against the exact source. A split is allowed only at a word boundary.
+// The returned slices reconstruct the original body without any lost characters.
+function newspaperFlow(body, lines, availableHeight) {
+  const source = body.join("\n\n");
+  const firstParagraphEnd = body[0]?.length || 0;
+  const fallback = body.slice(0, Math.min(2, body.length)).join("\n\n").length;
+  let offset = 0;
+  let split = 0;
+  const whitespace = (ch) => ch !== undefined && /\s/u.test(ch);
+  for (const line of lines || []) {
+    if (typeof line.text !== "string" || !Number.isFinite(line.y) || !Number.isFinite(line.height)) break;
+    if (line.y + line.height > availableHeight + 2) break;
+    for (const ch of line.text) {
+      if (whitespace(ch)) continue;
+      while (whitespace(source[offset])) offset++;
+      if (source[offset] !== ch) {
+        const end = split || fallback;
+        return { lead: source.slice(0, end), rest: source.slice(end), measured: false };
+      }
+      offset++;
+    }
+    if (offset === source.length || whitespace(source[offset])) split = offset;
+  }
+  const end = Math.min(source.length, split || (lines?.length ? firstParagraphEnd : fallback));
+  return { lead: source.slice(0, end), rest: source.slice(end), measured: split > 0 };
+}
+module.exports = { newspaperForQuestion, newspaperParts, joinNewspaperParts, newspaperGeometry, newspaperFlow };

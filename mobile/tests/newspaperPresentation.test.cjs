@@ -5,7 +5,7 @@ const path = require("node:path");
 const entries = require("../newspaperReview.json");
 const fixtures = require("../newspaperPreviewFixtures.json");
 const { readingLayout, joinPassage } = require("../readingPassage.cjs");
-const { newspaperParts, joinNewspaperParts, newspaperGeometry } = require("../newspaperPresentation.cjs");
+const { newspaperParts, joinNewspaperParts, newspaperGeometry, newspaperFlow } = require("../newspaperPresentation.cjs");
 const root = path.join(__dirname, "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const e = entries[0];
@@ -52,14 +52,11 @@ test("image/text layout remains readable and reflows at narrow widths or large t
       if (g.beside) {
         assert.equal(g.textWidth + g.gap + g.frameWidth, g.innerWidth);
         assert.ok(g.textWidth >= 150);
-        assert.ok(g.leadCount > 0);
       } else {
-        assert.equal(g.leadCount, 0);
         assert.equal(g.textWidth, g.innerWidth);
       }
     }
   }
-  assert.equal(newspaperGeometry(358, 1).leadCount, 1);
   const renderer = read("mobile/NewspaperReading.js");
   assert.ok(renderer.includes('resizeMode="contain"'));
   assert.ok(!renderer.includes('resizeMode="cover"'));
@@ -87,4 +84,39 @@ test("newspaper reuses approved shared board, diary foliage and one verified ill
   assert.ok(assets.includes('require("./newspaper-bottle-garden.webp")'));
   assert.ok(!assets.includes("newspaper-board-en"));
   assert.ok(!reader.includes("boardEn"));
+});
+
+test("metadata and caption are presentation-only and preserve the raw source", () => {
+  const layout = readingLayout(input(e.questions[0]), flags);
+  const parts = newspaperParts(layout);
+  assert.equal(parts.location, "MTHATHA");
+  assert.equal(parts.byline, "By Nomsa Khumalo");
+  assert.equal(parts.captionText, "Learners water rows of spinach growing in cut plastic bottles.");
+  assert.equal(joinNewspaperParts(parts), e.text);
+  const renderer = read("mobile/NewspaperReading.js");
+  assert.ok(renderer.includes("parts.location"));
+  assert.ok(renderer.includes("parts.captionText"));
+  assert.ok(renderer.includes('fontStyle: "italic"'));
+  assert.ok(!renderer.includes("{parts.caption}"));
+});
+
+test("measured newspaper lines flow beside the picture, then continue at full width without losing text", () => {
+  const body = ["First paragraph has four words.", "Second paragraph continues for several lines.", "Last paragraph."];
+  const source = body.join("\n\n");
+  const lines = ["First paragraph", "has four words.", "", "Second paragraph", "continues for", "several lines.", "", "Last paragraph."].map((text, i) => ({ text, y: i * 23, height: 23 }));
+  const flow = newspaperFlow(body, lines, 115);
+  assert.equal(flow.lead, "First paragraph has four words.\n\nSecond paragraph continues for");
+  assert.equal(flow.lead + flow.rest, source);
+  assert.equal(flow.measured, true);
+  for (const height of [23, 46, 69, 92, 115, 138, 184, 230]) {
+    const parts = newspaperFlow(body, lines, height);
+    assert.equal(parts.lead + parts.rest, source);
+  }
+  const missing = newspaperFlow(body, [], 150);
+  assert.equal(missing.lead + missing.rest, source);
+  assert.ok(missing.lead.includes("Second paragraph"));
+  const bad = newspaperFlow(body, [{ text: "bad", y: 0, height: 23 }], 150);
+  assert.equal(bad.lead + bad.rest, source);
+  assert.equal(bad.measured, false);
+  assert.ok(read("mobile/NewspaperReading.js").includes("onTextLayout"));
 });
