@@ -9,3 +9,7 @@ Founder approved the concept after viewing a free Afrikaans Grade 1 addition pro
 ## 15 December 2026 — Learning Theatre visual and performance direction
 
 Founder wants the existing polished 3D-style graphics, a reusable consistent schoolboard and the child's selected mascot as host, and reported some stutter in the free prototype. Requested a saved asset and technical plan. [Specification](14-learning-theatre-visual-technical-plan.md) proposes 2.5D reusable stage and poses, existing asset reuse, selected-host registry, responsive layout, preloading/native motion and audio synchronisation, device profiling and approval gates. No claim stutter fixed; no runtime changes. BMR5 final CI passed; BMR6 next.
+
+## 15 December 2026 — CPA9 marketing-only clarification
+
+Founder explicitly clarified: Afrikaans-first refers to marketing; work just as hard on English subjects and retain the full bilingual app. No curriculum, quality, development priority or language parity changes. Requested focused audit. See [CPA9 Afrikaans market opportunity](15-cpa9-afrikaans-market-opportunity.md). Public research and commercial experiments are proposals; no spend or app changes authorised.
