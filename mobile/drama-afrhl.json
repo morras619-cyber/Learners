@@ -1,0 +1,321 @@
+[
+  {
+    "passageId": "AFRHL-G3-CORE-TONEEL-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "toneel",
+    "language": "af",
+    "title": "Die verlore sleutel",
+    "text": "KARAKTERS: Ma, Tumelo, Leah\n(Ma staan by die voordeur. Sy soek in haar handsak.)\nMA: Waar is my sleutel? Ons is laat!\nTUMELO: Het Ma in die kombuis gekyk?\nMA: Ja, en in die motor.\nLEAH: (lag) Ma, kyk na Ma se hand!\nMA: (skaam) O, hier is dit!",
+    "subtype": "stage",
+    "passageSha256": "d5c534cd653ed54c63b5290524ae5c3fe303a4bdeac8e4cdb08b4be55229a568",
+    "questions": [
+      {
+        "id": "AFRHL-G3-T3-03-09-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is die karakters?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q2",
+        "format": "choose_one",
+        "prompt": "Wat soek Ma?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q4",
+        "format": "choose_one",
+        "prompt": "Waar is die sleutel?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q5",
+        "format": "choose_one",
+        "prompt": "Wie sien die sleutel eerste?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q6",
+        "format": "true_false",
+        "prompt": "Tumelo sê: Ons is laat!"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q7",
+        "format": "choose_one",
+        "prompt": "Hoe voel Ma aan die einde?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q8",
+        "format": "choose_one",
+        "prompt": "Hoe weet jy wie praat?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G3-T3-03-09-Q3",
+        "format": "choose_one",
+        "prompt": "Wat wys die woorde tussen hakies?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T4-TONEEL-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-toneel",
+    "language": "af",
+    "title": "By die bushalte",
+    "text": "Karakters: NALEDI (10 jaar), MNR. BOTHA (die busbestuurder)\n\n(Dit is vroeg in die oggend. Naledi staan alleen by die bushalte. Sy kyk rond.)\n\nNALEDI: (bekommerd) O nee, waar is my buskaartjie?\nMNR. BOTHA: (maak die deur oop) Goeiemôre! Klim maar in.\nNALEDI: (sag) Meneer, ek kan nie my kaartjie kry nie.\nMNR. BOTHA: (glimlag) Is dit dalk die een wat by jou skoen uitsteek?\nNALEDI: (kyk af en lag) Ag, ek het dit daar gebêre sodat ek dit nie verloor nie!\n\n(Sy klim in en die bus ry weg.)",
+    "subtype": "stage",
+    "passageSha256": "96e4cbf0090c7ce70202b7a06b6fc2653f037dc9bd47138a29a14951d151fe18",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Waar speel die toneelstuk af?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel Naledi aan die einde?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G4-T4-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat wys die woorde tussen hakies, soos (bekommerd)?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T4-TONEEL2-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-toneel2",
+    "language": "af",
+    "title": "Waar is Gemmer?",
+    "text": "Karakters: LIAM (11 jaar), SANNIE (9 jaar, sy suster), TANNIE MARTA (die buurvrou)\n\nTONEEL 1\n(Die kombuis. Dit is Saterdagmiddag. Sannie kyk onder die tafel.)\n\nSANNIE: (benoud) Liam! Ek kan vir Gemmer nêrens kry nie!\nLIAM: (sit sy boek neer) Het jy in die wasgoedmandjie gekyk? Hy slaap graag daar.\nSANNIE: Ja, en onder die bed ook.\n\nTONEEL 2\n(Die agterplaas. Tannie Marta loer oor die muur.)\n\nTANNIE MARTA: Soek julle 'n rooi kat met 'n wit stert?\nLIAM EN SANNIE: (saam) Ja!\nTANNIE MARTA: (lag) Hy sit al die hele middag op my dak en kyk na die duiwe.\nSANNIE: (klap hande) Gemmer! Kom af, jou stoute kat!",
+    "subtype": "multi_scene_stage",
+    "passageSha256": "f28b7d7b31fcbd576e4020c3439ff86e6aed926445be5721c40476e8d4bd08d8",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Waar speel Toneel 2 af?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is die probleem in hierdie toneelstuk?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys 'LIAM EN SANNIE: (saam)'?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q7",
+        "format": "choose_all",
+        "prompt": "Kies AL die maniere waarop hierdie toneelstuk anders lyk as 'n gewone storie."
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q8",
+        "format": "true_false",
+        "prompt": "Liam dink eers die kat slaap dalk in die wasgoedmandjie."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T2-DRAMA-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-drama",
+    "language": "af",
+    "title": "Die Verlore Hoed (Toneel 1)",
+    "text": "Karakters: OUPA JOE, NANDI (sy kleindogter), DIE WIND (gespeel deur 'n kind in 'n blou kleed)\n\n(Op die strand. Oupa Joe sit op 'n bank met 'n groot strooihoed op.)\n\nOUPA JOE: Ah, niks is beter as 'n rustige dag by die see nie.\nDIE WIND: (draai in 'n kring en blaas) Whoe-oe-oe!\n(Oupa Joe se hoed vlieg van sy kop af.)\nOUPA JOE: (spring op) My hoed! My gelukshoed!\nNANDI: (hardloop agter die hoed aan) Ek sal dit kry, Oupa!\nDIE WIND: (lag) Vang my as jy kan!\nNANDI: (gryp die hoed net voor die water) Hier is hy, Oupa! Hou hom nou styf vas.\nOUPA JOE: (glimlag) Wat sal ek tog sonder jou doen, my kind?",
+    "subtype": "stage",
+    "passageSha256": "ddff7014a18f87a1b1c9344f55d66c25be527f5593128db90f928b528032f78a",
+    "questions": [
+      {
+        "id": "AFRHL-G5-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom vlieg Oupa Joe se hoed weg?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "In hierdie drama is die wind 'n karakter wat praat en lag. Wat noem ons dit?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Wat wys Oupa Joe se laaste sin oor hoe hy oor Nandi voel?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T2-BIBLIOTEEK-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t2-biblioteek",
+    "language": "af",
+    "title": "Die verlore leesboek (Toneel 2)",
+    "text": "Karakters: RUAN, ZOË (sy suster), MEV. PILLAY (die bibliotekaresse)\n\n(In die skoolbiblioteek. Dit is stil. Ruan kruip op sy knieë tussen die rakke.)\n\nRUAN: (fluister) Waar is dit? Ek het dit gister hier neergesit!\nZOË: (kom in met haar arms vol boeke) Wat soek jy op die vloer?\nRUAN: My leesboek. As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.\nMEV. PILLAY: (hou 'n boek omhoog en glimlag) Soek iemand dalk 'Die Blou Draak'? Iemand het dit in die terugbringboks gesit.\nRUAN: (spring op en klap sy hande) Mevrou Pillay, u is 'n towenaar!\nZOË: (rol haar oë) Ek het mos gesê boeke hoort in jou skooltas.",
+    "subtype": "stage",
+    "passageSha256": "365527d576085df2f2aeca9596a6bc9483ec544901c77207b9e2fc984d46cbcb",
+    "questions": [
+      {
+        "id": "AFRHL-G5-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Waar speel hierdie toneel af?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Ruan 'kruip op sy knieë tussen die rakke'. Wat wys hierdie woorde van hom?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom noem Ruan vir mev. Pillay 'n towenaar?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Wat sal gebeur as Ruan nie sy boek kry nie?"
+      },
+      {
+        "id": "AFRHL-G5-T2-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Zoë is baie verbaas dat Ruan sy boek verloor het."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T1-DRAMA-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-drama",
+    "language": "af",
+    "title": "Waar is Bolla? (Toneel 1)",
+    "text": "KARAKTERS: Pieter (11), Lerato (12, sy suster), Ma\n\n(Die kombuis. Dit is Saterdagoggend. Lerato sit by die tafel en eet pap. Pieter storm by die deur in.)\n\nPIETER: (uitasem) Lerato! Het jy vir Bolla gesien?\nLERATO: (sonder om op te kyk) Nee. Hy slaap seker weer onder jou bed.\nPIETER: Ek het oral gesoek! Die hek staan oop!\nLERATO: (staan vinnig op) Die hek? Maar ek het dit gisteraand ... (Sy bly skielik stil.)\nMA: (kom in met 'n wasgoedmandjie) Wat is al die lawaai?\nPIETER: Bolla is weg, Ma!\nLERATO: (sag) Ma, ek dink ... ek het vergeet om die hek toe te maak.\n(Stilte. Dan hoor hulle 'n blaf buite die venster.)\nPIETER: (hardloop na die venster) Hy is by mev. Daniels se hek! Hy speel met haar kat!\nMA: (glimlag) Gaan haal hom, julle twee. En Lerato, dankie dat jy die waarheid gepraat het.",
+    "subtype": "stage",
+    "passageSha256": "cb0cbe6f1e09c499ee46fcf6aff4121f7c29173a51511ed172685cf744ca788d",
+    "questions": [
+      {
+        "id": "AFRHL-G6-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Watter tema pas die beste by hierdie toneel?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom bly Lerato skielik stil?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q6",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die toneel (die intrige) in volgorde."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q7",
+        "format": "match",
+        "prompt": "Pas elke deel van die toneelteks by wat dit vir die leser sê."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q8",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf die toon aan die einde van die toneel die beste?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G6-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Wat wys die woorde tussen hakies, soos (uitasem) en (sag)?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Wat wys die toneelaanwysings (uitasem) en (hardloop na die venster) oor Pieter?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-W1",
+        "format": "written",
+        "prompt": "Hoekom bly Lerato skielik stil? Wat wys haar laaste woorde oor haar karakter?",
+        "reason": "Written or unsupported response"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T3-RADIODRAMA-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-radiodrama",
+    "language": "af",
+    "title": "Radiodrama: 'Stemme in die Storm'",
+    "text": "KLANKEFFEK: Wind wat huil. 'n Deur wat klap.\n\nVERTELLER: Dit is middernag op die vuurtoring by Kaap Agulhas. Ouma Ria sit by die radio. Haar kleinseun, Kian, kan nie slaap nie.\n\nKIAN: (bang) Ouma, hoor Ouma die see? Dit klink of dit ons wil insluk.\nOUMA RIA: (kalm) Die see raas al vir duisende jare, Kian. Die toring staan al honderd jaar.\n\nKLANKEFFEK: 'n Radio wat kraak.\n\nSTEM OOR DIE RADIO: (dringend) Mayday, mayday! Hier is die vissersboot Seemeeu. Ons enjin is dood. Ons dryf na die rotse!\n\nOUMA RIA: (staan vinnig op) Kian, gee vir my die verkyker. Vinnig!\nKIAN: Maar Ouma, Oupa het altyd die lig gedoen ...\nOUMA RIA: (sag maar ferm) Oupa is vanaand nie hier nie. Maar ons is.\n\nKLANKEFFEK: Voetstappe op 'n ystertrap. Musiek wat stadig sterker word.",
+    "subtype": "radio",
+    "passageSha256": "9601e3e66cc2e40ffc50ae5a6b926ae3541fc211ac0b4b722d39dc6e0abbf2fe",
+    "questions": [
+      {
+        "id": "AFRHL-G7-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is die konflik in die drama?"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "'Oupa is vanaand nie hier nie. Maar ons is.' Wat wys hierdie woorde oor Ouma Ria?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G7-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom het 'n radiodrama klankeffekte nodig?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is die werk van die VERTELLER in die radiodrama?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-01-W1",
+        "format": "written",
+        "prompt": "Hoe help die klankeffekte die luisteraar om te weet waar en wanneer die drama afspeel? Gee een voorbeeld.",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-01-W2",
+        "format": "written",
+        "prompt": "“Oupa is vanaand nie hier nie. Maar ons is.” Wat wys dit oor Ouma Ria se karakter?",
+        "reason": "Written or unsupported response"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T3-DRAMA-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-drama",
+    "language": "af",
+    "title": "Jeugdrama: 'Die talentkompetisie' (toneel 2)",
+    "text": "Die skoolsaal, die middag van die talentkompetisie. AALIYAH sit agter die gordyn op 'n stoel. NEO kom ingestap met 'n kitaar.\n\nNEO: (opgewonde) Aaliyah! Hulle roep jou naam oor vyf minute!\nAALIYAH: (kyk na die grond) Ek gaan nie op nie, Neo. Wat as ek die woorde vergeet?\nNEO: (gaan sit langs haar) Jy het die hele week geoefen. Ek het jou gehoor. Jy sing soos 'n voël.\nAALIYAH: Voor jou, ja. Maar daar sit driehonderd mense.\nNEO: (dink 'n oomblik) Sing dan net vir my. Kyk na my op die eerste ry, en vergeet van die ander.\nAALIYAH: (staan stadig op en haal diep asem) Net vir jou?\nNEO: (glimlag) Net vir my.\n\nDie lig op die verhoog word helderder. Musiek begin speel.",
+    "subtype": "stage",
+    "passageSha256": "38ad75c042b73643157c57e7826c90b8b988e52af462d375f565941e0d12967b",
+    "questions": [
+      {
+        "id": "AFRHL-G7-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat is die konflik in hierdie toneel?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G7-T3-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Wat wys die toneelaanwysing '(kyk na die grond)' oor Aaliyah?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
+  }
+]
