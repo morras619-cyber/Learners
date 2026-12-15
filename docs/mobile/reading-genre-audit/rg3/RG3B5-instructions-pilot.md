@@ -10,3 +10,6 @@ Reuse the approved Information wooden board, book logo, foliage and shared readi
 
 ## Preview and validation
 No-login preview uses the real Q2 prompt and options, no stored responses. Actual connected learner reading uses existing question controls and marking. Tests cover exact frozen passage hash, question routes, parser reconstruction, source numbering and shared UI/gates. CI and founder iPhone acceptance pending. Only this one passage is activated; remaining 39 Instructions passages are not yet rolled out.
+
+## Founder device approval — 2026-12-15
+Corrected preview run 49586570348 passed npm test and both export checks. Founder approved the native Instructions pilot on iPhone. The remaining 39 passages await collection rollout. Founder separately reported a connected learner falling back to the generic story reader; investigation confirmed the screenshot's Sarah spelling matches the integration branch, whereas the current mobile registry contains Emma. This content-version mismatch is separate from Instructions visual approval and requires integration reconciliation before claiming connected collection acceptance.
