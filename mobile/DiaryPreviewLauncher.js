@@ -4,6 +4,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import PreviewConnection from "./PreviewConnection";
+import { BrandHero } from "./BrandLogo";
 import { Question } from "./LivePractice";
 import ReadingComprehension from "./ReadingComprehension";
 import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
@@ -202,7 +203,8 @@ export default function DiaryPreviewLauncher({ onClose }) {
   return (
     <SafeAreaView style={s.safe}>
       <ScrollView contentContainerStyle={s.menu}>
-        <Text style={s.title}>Learners development preview</Text>
+        <BrandHero />
+        <Text style={s.title}>Development preview</Text>
         <Text style={s.body}>Diary and poetry device check — no login required. Real curriculum samples, no account data or saved results.</Text>
         {[...fixtures].sort((a, b) => rank(a) - rank(b)).map((f) => {
           const e = entries.find((entry) => entry.source === f.source && entry.key === f.key);

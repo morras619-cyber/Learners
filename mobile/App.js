@@ -11,6 +11,7 @@ import AdventureHome from "./AdventureHome";
 import LearningCentre from "./LearningCentre";
 import QuestionScreen from "./QuestionScreen";
 import MobileAccess from "./MobileAccess";
+import { BrandWordmark } from "./BrandLogo";
 const AccountAccess =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
     ? require("./DiaryPreviewLauncher").default
@@ -41,7 +42,6 @@ const C = {
   ink: "#193C38",
   muted: "#526D67",
 };
-const lion = require("./assets/mascots/optimised/lion.webp");
 export default function App() {
   const [loaded, error] = useFonts({
     NunitoSans_400Regular,
@@ -147,8 +147,7 @@ function Learner() {
     <SafeAreaView edges={["top", "left", "right"]} style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.teal} />
       <View style={s.header}>
-        <Image source={lion} style={s.logo} />
-        <Text style={s.brand}>Learners</Text>
+        <BrandWordmark />
         <Pressable accessibilityRole="button" onPress={() => L(1 - lang)} style={s.language}>
           <Text style={s.white}>{lang ? "AF" : "EN"} ⇄</Text>
         </Pressable>
@@ -425,8 +424,6 @@ const s = StyleSheet.create({
     paddingVertical: 8,
     gap: 10,
   },
-  logo: { width: 42, height: 42, resizeMode: "contain" },
-  brand: { color: "white", fontSize: 25, fontFamily: "NunitoSans_800ExtraBold", flex: 1 },
   language: { padding: 12, borderRadius: 14, backgroundColor: "#28736D" },
   white: { color: "white", fontFamily: "NunitoSans_700Bold" },
   content: { padding: 18, gap: 16, backgroundColor: C.cream, flexGrow: 1 },

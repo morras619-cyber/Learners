@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
 import LiveLearner from "./LiveLearner";
+import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
@@ -199,10 +200,9 @@ export default function MobileAccess({
       <ImageBackground source={require("./assets/adventure/landscape.webp")} style={{ flex: 1 }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
           <View style={s.top}>
-            <Image source={buddies.lion} style={s.logo} />
-            <Text style={s.brand}>Learners</Text>
             <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
           </View>
+          <BrandHero />
           <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
             {!api ? (
@@ -331,9 +331,8 @@ function ActionButton({ label, onPress, disabled }) {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#105B56" },
   content: { padding: 18, gap: 24, width: "100%", maxWidth: 680, alignSelf: "center" },
-  top: { flexDirection: "row", alignItems: "center", gap: 10 },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   logo: { width: 58, height: 64, resizeMode: "contain" },
-  brand: { flex: 1, color: "white", fontSize: 26, fontFamily: "NunitoSans_800ExtraBold" },
   card: { backgroundColor: "#FFF7E6", padding: 20, borderRadius: 24, gap: 16 },
   title: { fontSize: 25, color: "#193C38", fontFamily: "NunitoSans_800ExtraBold" },
   body: { fontSize: 16, color: "#526D67" },

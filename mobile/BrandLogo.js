@@ -1,0 +1,24 @@
+import React from "react";
+import { Image, StyleSheet, View } from "react-native";
+
+const wordmark = require("./assets/brand/Wraggies-Wordmark.png");
+const hero = require("./assets/brand/Wraggies-Hero-Logo.png");
+const label = "Wraggies — Nou verstaan ek!";
+
+export function BrandWordmark() {
+  return (
+    <View style={s.headerSlot}>
+      <Image source={wordmark} style={s.wordmark} accessible accessibilityLabel={label} />
+    </View>
+  );
+}
+
+export function BrandHero() {
+  return <Image source={hero} style={s.hero} accessible accessibilityLabel={label} />;
+}
+
+const s = StyleSheet.create({
+  headerSlot: { flex: 1, minWidth: 0, justifyContent: "center" },
+  wordmark: { width: "100%", maxWidth: 180, height: 54, resizeMode: "contain" },
+  hero: { width: "100%", maxWidth: 440, aspectRatio: 2, resizeMode: "contain", alignSelf: "center" },
+});

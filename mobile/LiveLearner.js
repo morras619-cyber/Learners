@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
-  Image,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AdventureHome from "./AdventureHome";
+import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
 const { centres } = require("./model.cjs");
 
@@ -31,8 +31,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
       {!practice && (
         <View style={s.header}>
-          <Image source={require("./assets/mascots/optimised/lion.webp")} style={s.logo} />
-          <Text style={s.brand}>Learners</Text>
+          <BrandWordmark />
           {page !== "home" && (
             <Pressable
               accessibilityRole="button"
@@ -112,8 +111,6 @@ const s = StyleSheet.create({
   practicePanel: { flex: 1, padding: 0 },
   safe: { flex: 1, backgroundColor: "#105B56" },
   header: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
-  logo: { width: 42, height: 48, resizeMode: "contain" },
-  brand: { flex: 1, color: "white", fontSize: 24, fontFamily: "NunitoSans_800ExtraBold" },
   background: { flex: 1, backgroundColor: "#FFF7E6" },
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },

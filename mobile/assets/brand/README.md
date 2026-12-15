@@ -1,12 +1,16 @@
 # Wraggies mobile brand assets
 
-Founder approved the two original logo designs on 15 December 2026. The approved PNG masters are saved in the founder's Library; they are not yet in this repository.
+Founder approved both original designs on 15 December 2026. The founder uploaded the exact PNG
+masters; their Git blob hashes match the approved Library originals.
 
-Upload these exact filenames to this directory:
+| File | Git blob SHA-1 | Use |
+| --- | --- | --- |
+| `Wraggies-Hero-Logo.png` | `eb99defd4a44cab8344f86a9c56f6ac73f44223d` | Welcome/account access and development launcher |
+| `Wraggies-Wordmark.png` | `529ffe09e735df08ae904f98251bf79ef502be56` | Connected learner and local app headers |
 
-- `Wraggies-Hero-Logo.png` — illustrated logo with the corrected numbered calculator; use on the mobile welcome screen, with the existing access controls retained.
-- `Wraggies-Wordmark.png` — approved text-only 3D logo with the tagline `Nou verstaan ek!`; use in compact app headers in place of the old Learners label and decorative lion logo.
+Both are 1774 × 887 RGBA PNGs. `BrandLogo.js` uses local static assets, accessible labels,
+responsive contain sizing and existing safe areas. The artwork, selected learner companion,
+reading templates, language settings, backend, storage keys, Expo identifiers and account controls
+are unchanged. No production deployment or separate launcher icon change is authorised.
 
-Preserve the approved artwork, transparency and aspect ratio. Use local static assets, accessible labels, responsive contain sizing and existing safe areas. Do not stretch or recreate the logos. The selected learner companion and reading templates remain unchanged.
-
-After the binary files have been uploaded and checked, wire them into `mobile/App.js` and `mobile/MobileAccess.js`, and verify the actual connected learner path as well as the local preview. Keep the Expo slug, owner, EAS project ID, package identifiers, storage keys and backend integration unchanged. A separate square launcher icon is not part of this approval. No production deployment is authorised.
+Automated checks and connected-device visual verification are required before approval.
