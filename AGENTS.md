@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Learners standards charter (founder-approved 15 December 2026)
+
+Before planning, implementing, reviewing or declaring a milestone complete, read the
+[approved Learners Product and Educational Standards Charter](https://github.com/morras619-cyber/Learners/blob/learners-product-standards/docs/standards/learners-product-standards.md).
+The canonical document lives on the `learners-product-standards` branch; in a Git checkout,
+fetch that branch and read `docs/standards/learners-product-standards.md` there. Use the current
+founder-approved version, not an unapproved revision. Do not rely on memory or a summary.
+The charter supplements existing educational standards, project status and founder decisions.
+Flag any conflict. Approval of the charter is not approval of individual features, content,
+expenses, experimental activation, merges or deployment. Follow the charter's evidence,
+release gates and Definition of Done, and record any outstanding limitations.
