@@ -249,15 +249,15 @@ Written for this app, not copied from a book.
 
 **Sms-gesprek**
 
-> Lerato (19:05): Hallo Pieter! Moenie vergeet nie: die koekverkoping is môremiddag om 14:00 in die skoolsaal.
+> Marli (19:05): Hallo Pieter! Moenie vergeet nie: die koekverkoping is môremiddag om 14:00 in die skoolsaal.
 >
 > Pieter (19:08): Ai, ek het heeltemal vergeet! Wat moet ek bring?
 >
-> Lerato (19:10): Twaalf koekies, asb. Die geld gaan vir nuwe biblioteekboeke.
+> Marli (19:10): Twaalf koekies, asb. Die geld gaan vir nuwe biblioteekboeke.
 >
 > Pieter (19:12): Reg so! Ek en Oupa bak vanaand. Sien jou môre.
 >
-> Lerato (19:13): Baie dankie!
+> Marli (19:13): Baie dankie!
 
 ### Passage t1-dagboek
 
@@ -275,15 +275,15 @@ Written for this app, not copied from a book.
 
 ### Passage t1-koek
 
-**Ayanda se verrassing**
+**Anke se verrassing**
 
-> Dit was Saterdagoggend, en die huis was nog stil. Ayanda het op haar tone kombuis toe gesluip. Vandag was Ma se verjaarsdag, en sy wou vir Ma 'n koek bak.
+> Dit was Saterdagoggend, en die huis was nog stil. Anke het op haar tone kombuis toe gesluip. Vandag was Ma se verjaarsdag, en sy wou vir Ma 'n koek bak.
 >
-> Sy het die resep haastig gelees en die bakke uitgehaal. Die suiker en die sout het in twee blikke gestaan wat presies eenders gelyk het. Ayanda het vinnig een gegryp en 'n koppie in die beslag gegooi.
+> Sy het die resep haastig gelees en die bakke uitgehaal. Die suiker en die sout het in twee blikke gestaan wat presies eenders gelyk het. Anke het vinnig een gegryp en 'n koppie in die beslag gegooi.
 >
-> Toe die koek uit die oond kom, het dit pragtig gelyk. Haar boetie, Lunga, het 'n stukkie geproe, en sy gesig het vertrek. "Dis sout!" het hy gefluister.
+> Toe die koek uit die oond kom, het dit pragtig gelyk. Haar boetie, Stefan, het 'n stukkie geproe, en sy gesig het vertrek. "Dis sout!" het hy gefluister.
 >
-> Ayanda se oë het vol trane geskiet. Maar Lunga het haar hand gevat. "Kom ons bak pannekoek," het hy gesê. "Dit kan ons maak."
+> Anke se oë het vol trane geskiet. Maar Stefan het haar hand gevat. "Kom ons bak pannekoek," het hy gesê. "Dit kan ons maak."
 >
 > Toe Ma in die kombuis kom, het sy die skewe stapel pannekoek gesien en geglimlag. "Dit is die beste verjaarsdagontbyt nog," het sy gesê.
 
@@ -345,15 +345,15 @@ Written for this app, not copied from a book.
 
 **Die verlore leesboek (Toneel 2)**
 
-> Karakters: LWAZI, ZOË (sy suster), MEV. PILLAY (die bibliotekaresse)
+> Karakters: RUAN, ZOË (sy suster), MEV. PILLAY (die bibliotekaresse)
 >
-> (In die skoolbiblioteek. Dit is stil. Lwazi kruip op sy knieë tussen die rakke.)
+> (In die skoolbiblioteek. Dit is stil. Ruan kruip op sy knieë tussen die rakke.)
 >
-> LWAZI: (fluister) Waar is dit? Ek het dit gister hier neergesit!\
+> RUAN: (fluister) Waar is dit? Ek het dit gister hier neergesit!\
 > ZOË: (kom in met haar arms vol boeke) Wat soek jy op die vloer?\
-> LWAZI: My leesboek. As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.\
+> RUAN: My leesboek. As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.\
 > MEV. PILLAY: (hou 'n boek omhoog en glimlag) Soek iemand dalk 'Die Blou Draak'? Iemand het dit in die terugbringboks gesit.\
-> LWAZI: (spring op en klap sy hande) Mevrou Pillay, u is 'n towenaar!\
+> RUAN: (spring op en klap sy hande) Mevrou Pillay, u is 'n towenaar!\
 > ZOË: (rol haar oë) Ek het mos gesê boeke hoort in jou skooltas.
 
 ### Passage t2-lees
@@ -516,14 +516,14 @@ Written for this app, not copied from a book.
 |                                 | Afrikaans                                                                                             |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Passage                         | t1-sms                                                                                                |
-| Question                        | Wat is die doel van Lerato se eerste boodskap?                                                        |
+| Question                        | Wat is die doel van Marli se eerste boodskap?                                                         |
 | Option a ✔                      | om Pieter aan die koekverkoping te herinner                                                           |
 | Option b                        | om Pieter te nooi om saam met haar koekies te bak                                                     |
 | Option c                        | om te vertel hoeveel geld die koekverkoping ingebring het                                             |
 | Option d                        | om Pieter te vra watter boeke hy in die biblioteek wil hê                                             |
 | Answer                          | om Pieter aan die koekverkoping te herinner                                                           |
-| Hint                            | Lees die eerste boodskap weer. Watter woorde wys wat Lerato wil hê Pieter moet doen?                  |
-| Why (after answering)           | Lerato skryf 'Moenie vergeet nie' en noem die tyd en plek: sy herinner Pieter aan die koekverkoping.  |
+| Hint                            | Lees die eerste boodskap weer. Watter woorde wys wat Marli wil hê Pieter moet doen?                   |
+| Why (after answering)           | Marli skryf 'Moenie vergeet nie' en noem die tyd en plek: sy herinner Pieter aan die koekverkoping.   |
 | Mix-up if b: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (bv. om te herinner, te nooi, in te lig of te oorreed) met 'n ander doel. |
 | Mix-up if c: NOT_IN_TEXT        | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
 | Mix-up if d: NOT_IN_TEXT        | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
@@ -550,10 +550,10 @@ Written for this app, not copied from a book.
 | Passage                           | t1-sms                                                                                                                              |
 | Question                          | Wat is die hoofgedagte van die sms-gesprek?                                                                                         |
 | Option a                          | Pieter en sy oupa gaan vanaand saam koekies bak                                                                                     |
-| Option b ✔                        | Lerato en Pieter reël wat hy vir die koekverkoping moet bring                                                                       |
+| Option b ✔                        | Marli en Pieter reël wat hy vir die koekverkoping moet bring                                                                        |
 | Option c                          | Die skool het geld nodig vir nuwe biblioteekboeke                                                                                   |
-| Option d                          | Lerato bring twaalf koekies na die skoolsaal toe                                                                                    |
-| Answer                            | Lerato en Pieter reël wat hy vir die koekverkoping moet bring                                                                       |
+| Option d                          | Marli bring twaalf koekies na die skoolsaal toe                                                                                     |
+| Answer                            | Marli en Pieter reël wat hy vir die koekverkoping moet bring                                                                        |
 | Hint                              | Waaroor gaan al die boodskappe saam, nie net een nie?                                                                               |
 | Why (after answering)             | Al die boodskappe gaan oor die koekverkoping: wanneer dit is, wat Pieter moet bring en wat hy gaan doen. Die ander is besonderhede. |
 | Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                 |
@@ -772,44 +772,44 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G5-T1-02-03-Q4: Choose one
 
-|                            | Afrikaans                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| Passage                    | t1-koek                                                                       |
-| Question                   | Waar en wanneer speel die storie af?                                          |
-| Option a                   | in 'n bakkery, op Ma se verjaarsdag                                           |
-| Option b                   | in die kombuis, op 'n Sondagaand                                              |
-| Option c                   | in die tuin, op 'n Saterdagmiddag                                             |
-| Option d ✔                 | in die kombuis, op 'n Saterdagoggend                                          |
-| Answer                     | in die kombuis, op 'n Saterdagoggend                                          |
-| Hint                       | Die eerste paragraaf vertel van die tyd en die plek.                          |
-| Why (after answering)      | Die storie begin op 'n Saterdagoggend, en Ayanda sluip kombuis toe om te bak. |
-| Mix-up if a: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.     |
-| Mix-up if b: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.     |
-| Mix-up if c: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.     |
+|                            | Afrikaans                                                                   |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Passage                    | t1-koek                                                                     |
+| Question                   | Waar en wanneer speel die storie af?                                        |
+| Option a                   | in 'n bakkery, op Ma se verjaarsdag                                         |
+| Option b                   | in die kombuis, op 'n Sondagaand                                            |
+| Option c                   | in die tuin, op 'n Saterdagmiddag                                           |
+| Option d ✔                 | in die kombuis, op 'n Saterdagoggend                                        |
+| Answer                     | in die kombuis, op 'n Saterdagoggend                                        |
+| Hint                       | Die eerste paragraaf vertel van die tyd en die plek.                        |
+| Why (after answering)      | Die storie begin op 'n Saterdagoggend, en Anke sluip kombuis toe om te bak. |
+| Mix-up if a: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.   |
+| Mix-up if b: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.   |
+| Mix-up if c: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.   |
 
 ### AFRHL-G5-T1-02-03-Q5: Choose one
 
-|                               | Afrikaans                                                                                            |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Passage                       | t1-koek                                                                                              |
-| Question                      | Hoekom het Ayanda sout in die koek gegooi?                                                           |
-| Option a ✔                    | Die blikke het eenders gelyk, en sy was haastig                                                      |
-| Option b                      | Die resep het gesê sy moet 'n koppie sout ingooi                                                     |
-| Option c                      | Lunga het die twee blikke omgeruil terwyl sy nie kyk nie                                             |
-| Option d                      | Sy wou 'n soutkoek maak omdat Ma baie daarvan hou                                                    |
-| Answer                        | Die blikke het eenders gelyk, en sy was haastig                                                      |
-| Hint                          | Lees die tweede paragraaf. Wat het dit maklik gemaak om die twee deurmekaar te kry?                  |
-| Why (after answering)         | Die suiker- en soutblik het presies eenders gelyk, en Ayanda het haastig gewerk: dit is die oorsaak. |
-| Mix-up if b: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met die gevolg of met iets anders wat in die teks gebeur.    |
-| Mix-up if c: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
-| Mix-up if d: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
+|                               | Afrikaans                                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| Passage                       | t1-koek                                                                                            |
+| Question                      | Hoekom het Anke sout in die koek gegooi?                                                           |
+| Option a ✔                    | Die blikke het eenders gelyk, en sy was haastig                                                    |
+| Option b                      | Die resep het gesê sy moet 'n koppie sout ingooi                                                   |
+| Option c                      | Stefan het die twee blikke omgeruil terwyl sy nie kyk nie                                          |
+| Option d                      | Sy wou 'n soutkoek maak omdat Ma baie daarvan hou                                                  |
+| Answer                        | Die blikke het eenders gelyk, en sy was haastig                                                    |
+| Hint                          | Lees die tweede paragraaf. Wat het dit maklik gemaak om die twee deurmekaar te kry?                |
+| Why (after answering)         | Die suiker- en soutblik het presies eenders gelyk, en Anke het haastig gewerk: dit is die oorsaak. |
+| Mix-up if b: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met die gevolg of met iets anders wat in die teks gebeur.  |
+| Mix-up if c: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
+| Mix-up if d: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
 
 ### AFRHL-G5-T1-02-03-Q6: Choose one
 
 |                                  | Afrikaans                                                                                                                          |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                          | t1-koek                                                                                                                            |
-| Question                         | Lunga se gesig het 'vertrek'. Wat beteken 'vertrek' hier?                                                                          |
+| Question                         | Stefan se gesig het 'vertrek'. Wat beteken 'vertrek' hier?                                                                         |
 | Option a                         | hy het die kombuis verlaat                                                                                                         |
 | Option b ✔                       | sy gesig het gekrul van die slegte smaak                                                                                           |
 | Option c                         | hy het hardop begin lag                                                                                                            |
@@ -826,31 +826,31 @@ Written for this app, not copied from a book.
 |                                    | Afrikaans                                                                    |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | Passage                            | t1-koek                                                                      |
-| Question                           | Watter woord beskryf Lunga die beste?                                        |
+| Question                           | Watter woord beskryf Stefan die beste?                                       |
 | Option a                           | selfsugtig                                                                   |
 | Option b                           | lui                                                                          |
 | Option c ✔                         | behulpsaam                                                                   |
 | Option d                           | skaam                                                                        |
 | Answer                             | behulpsaam                                                                   |
-| Hint                               | Kyk wat Lunga doen toe sy suster se oë vol trane skiet.                      |
-| Why (after answering)              | Lunga vat Ayanda se hand en kom met 'n nuwe plan: hy is behulpsaam.          |
+| Hint                               | Kyk wat Stefan doen toe sy suster se oë vol trane skiet.                     |
+| Why (after answering)              | Stefan vat Anke se hand en kom met 'n nuwe plan: hy is behulpsaam.           |
 | Mix-up if a: CHARACTER_TRAIT_MIXED | Kies 'n eienskap wat nie pas by wat die karakter in die teks doen of sê nie. |
 | Mix-up if b: CHARACTER_TRAIT_MIXED | Kies 'n eienskap wat nie pas by wat die karakter in die teks doen of sê nie. |
 | Mix-up if d: CHARACTER_TRAIT_MIXED | Kies 'n eienskap wat nie pas by wat die karakter in die teks doen of sê nie. |
 
 ### AFRHL-G5-T1-02-03-Q8: Put in order
 
-|                       | Afrikaans                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-koek                                                                                                     |
-| Question              | Rangskik die gebeure in die volgorde waarin hulle in die storie gebeur.                                     |
-| Option a (place 2)    | Sy gooi sout in die beslag.                                                                                 |
-| Option b (place 4)    | Die kinders bak pannekoek.                                                                                  |
-| Option c (place 1)    | Ayanda sluip kombuis toe.                                                                                   |
-| Option d (place 3)    | Lunga proe die koek.                                                                                        |
-| Answer                | Ayanda sluip kombuis toe. → Sy gooi sout in die beslag. → Lunga proe die koek. → Die kinders bak pannekoek. |
-| Hint                  | Volg die storie van die begin tot die einde.                                                                |
-| Why (after answering) | Eers sluip Ayanda kombuis toe, dan gooi sy sout in, dan proe Lunga, en laastens bak hulle pannekoek.        |
+|                       | Afrikaans                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-koek                                                                                                    |
+| Question              | Rangskik die gebeure in die volgorde waarin hulle in die storie gebeur.                                    |
+| Option a (place 2)    | Sy gooi sout in die beslag.                                                                                |
+| Option b (place 4)    | Die kinders bak pannekoek.                                                                                 |
+| Option c (place 1)    | Anke sluip kombuis toe.                                                                                    |
+| Option d (place 3)    | Stefan proe die koek.                                                                                      |
+| Answer                | Anke sluip kombuis toe. → Sy gooi sout in die beslag. → Stefan proe die koek. → Die kinders bak pannekoek. |
+| Hint                  | Volg die storie van die begin tot die einde.                                                               |
+| Why (after answering) | Eers sluip Anke kombuis toe, dan gooi sy sout in, dan proe Stefan, en laastens bak hulle pannekoek.        |
 
 ## AFRHL-G5-T1-02-04
 
@@ -2033,8 +2033,8 @@ The gap is shown as `___`.
 | -------------------------- | ----------------------------------------------------------------------------------------- |
 | Passage                    | t2-biblioteek                                                                             |
 | Question                   | Waar speel hierdie toneel af?                                                             |
-| Option a                   | in Lwazi se klaskamer                                                                     |
-| Option b                   | by Zoë en Lwazi se huis                                                                   |
+| Option a                   | in Ruan se klaskamer                                                                      |
+| Option b                   | by Zoë en Ruan se huis                                                                    |
 | Option c                   | in 'n boekwinkel in die dorp                                                              |
 | Option d ✔                 | in die skoolbiblioteek                                                                    |
 | Answer                     | in die skoolbiblioteek                                                                    |
@@ -2049,13 +2049,13 @@ The gap is shown as `___`.
 |                                | Afrikaans                                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------------------------ |
 | Passage                        | t2-biblioteek                                                                              |
-| Question                       | Lwazi 'kruip op sy knieë tussen die rakke'. Wat wys hierdie woorde van hom?                |
+| Question                       | Ruan 'kruip op sy knieë tussen die rakke'. Wat wys hierdie woorde van hom?                 |
 | Option a ✔                     | Hy soek baie hard na iets                                                                  |
 | Option b                       | Hy speel wegkruipertjie met Zoë                                                            |
 | Option c                       | Hy is moeg en wil op die vloer slaap                                                       |
 | Option d                       | Hy het sy knie in die biblioteek seergemaak                                                |
 | Answer                         | Hy soek baie hard na iets                                                                  |
-| Hint                           | Lees wat Lwazi net daarna fluister.                                                        |
+| Hint                           | Lees wat Ruan net daarna fluister.                                                         |
 | Why (after answering)          | Hy kruip op die vloer en vra 'Waar is dit?': die woorde wys hy soek ernstig na sy boek.    |
 | Mix-up if b: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie. |
 | Mix-up if c: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie. |
@@ -2063,34 +2063,34 @@ The gap is shown as `___`.
 
 ### AFRHL-G5-T2-02-03-Q6: Best explanation
 
-|                              | Afrikaans                                                                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Passage                      | t2-biblioteek                                                                                                |
-| Question                     | Hoekom noem Lwazi vir mev. Pillay 'n towenaar?                                                               |
-| Option a                     | Omdat sy regtig towerkuns in die biblioteek kan doen                                                         |
-| Option b ✔                   | Omdat sy sy verlore boek skielik te voorskyn gebring het                                                     |
-| Option c                     | Omdat sy 'n boek oor 'n blou draak geskryf het                                                               |
-| Option d                     | Omdat sy hom gehelp het om sy verslag klaar te skryf                                                         |
-| Answer                       | Omdat sy sy verlore boek skielik te voorskyn gebring het                                                     |
-| Hint                         | Wat het mev. Pillay net voor dit omhoog gehou?                                                               |
-| Why (after answering)        | Die boek wat Lwazi oral gesoek het, verskyn skielik in mev. Pillay se hand. Dit voel vir hom soos towerkuns. |
-| Mix-up if a: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                 |
-| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                    |
-| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                    |
+|                              | Afrikaans                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                      | t2-biblioteek                                                                                               |
+| Question                     | Hoekom noem Ruan vir mev. Pillay 'n towenaar?                                                               |
+| Option a                     | Omdat sy regtig towerkuns in die biblioteek kan doen                                                        |
+| Option b ✔                   | Omdat sy sy verlore boek skielik te voorskyn gebring het                                                    |
+| Option c                     | Omdat sy 'n boek oor 'n blou draak geskryf het                                                              |
+| Option d                     | Omdat sy hom gehelp het om sy verslag klaar te skryf                                                        |
+| Answer                       | Omdat sy sy verlore boek skielik te voorskyn gebring het                                                    |
+| Hint                         | Wat het mev. Pillay net voor dit omhoog gehou?                                                              |
+| Why (after answering)        | Die boek wat Ruan oral gesoek het, verskyn skielik in mev. Pillay se hand. Dit voel vir hom soos towerkuns. |
+| Mix-up if a: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                |
+| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
+| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
 
 ### AFRHL-G5-T2-02-03-Q7: Choose one
 
 |                               | Afrikaans                                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------------------------- |
 | Passage                       | t2-biblioteek                                                                                     |
-| Question                      | Wat sal gebeur as Lwazi nie sy boek kry nie?                                                      |
+| Question                      | Wat sal gebeur as Ruan nie sy boek kry nie?                                                       |
 | Option a                      | Zoë sal vir hom 'n nuwe leesboek moet koop                                                        |
 | Option b                      | Mev. Pillay sal die biblioteek vir die dag sluit                                                  |
 | Option c ✔                    | Hy sal nie sy boekverslag kan klaarmaak nie                                                       |
 | Option d                      | Hy sal die boek in die terugbringboks moet sit                                                    |
 | Answer                        | Hy sal nie sy boekverslag kan klaarmaak nie                                                       |
 | Hint                          | Soek die sin wat met 'As' begin.                                                                  |
-| Why (after answering)         | Lwazi sê: 'As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.' Dit is die gevolg.    |
+| Why (after answering)         | Ruan sê: 'As ek dit nie kry nie, kan ek nie my boekverslag klaarmaak nie.' Dit is die gevolg.     |
 | Mix-up if a: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                         |
 | Mix-up if b: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                         |
 | Mix-up if d: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met die gevolg of met iets anders wat in die teks gebeur. |
@@ -2100,7 +2100,7 @@ The gap is shown as `___`.
 |                             | Afrikaans                                                                                                      |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Passage                     | t2-biblioteek                                                                                                  |
-| Question                    | Zoë is baie verbaas dat Lwazi sy boek verloor het.                                                             |
+| Question                    | Zoë is baie verbaas dat Ruan sy boek verloor het.                                                              |
 | Answer                      | Onwaar                                                                                                         |
 | Hint                        | Lees Zoë se laaste woorde en die aanwysing tussen hakies.                                                      |
 | Why (after answering)       | Nie waar nie: Zoë rol haar oë en sê 'Ek het mos gesê'. Sy het al voorheen gesê hy moet sy boeke in sy tas hou. |

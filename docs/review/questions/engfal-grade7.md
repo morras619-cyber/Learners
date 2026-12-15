@@ -126,15 +126,15 @@ Written for this app, not copied from a book.
 
 **From 'Running Home' - Chapter 7**
 
-> The race had started badly. Karabo tripped at the first corner and fell. By the time she got up, everyone was far ahead.
+> The race had started badly. Emily tripped at the first corner and fell. By the time she got up, everyone was far ahead.
 >
-> Her knee was bleeding. She wanted to stop. Then she saw her younger brother, Kgosi, at the side of the track. He was jumping up and down and shouting her name.
+> Her knee was bleeding. She wanted to stop. Then she saw her younger brother, Oliver, at the side of the track. He was jumping up and down and shouting her name.
 >
-> Karabo thought of the hours they had trained together on the dusty road behind their house. She gritted her teeth and ran.
+> Emily thought of the hours they had trained together on the dusty road behind their house. She gritted her teeth and ran.
 >
-> One by one, she passed the other runners. At the last bend, only one girl was ahead. Karabo pushed with everything she had left.
+> One by one, she passed the other runners. At the last bend, only one girl was ahead. Emily pushed with everything she had left.
 >
-> She did not win. She came second. But when Kgosi ran to hug her, she felt like a champion.
+> She did not win. She came second. But when Oliver ran to hug her, she felt like a champion.
 
 ### Passage t2-form
 
@@ -156,15 +156,15 @@ Written for this app, not copied from a book.
 
 **Lost Signal (a radio drama)**
 
-> CHARACTERS: THABO (13), his friend NANDI (13), RADIO ANNOUNCER
+> CHARACTERS: ETHAN (13), his friend CHLOE (13), RADIO ANNOUNCER
 >
 > SOUND: Wind howling. Footsteps on gravel.\
-> THABO: (out of breath) Nandi, my phone has no signal. We're lost.\
-> NANDI: (calmly) Don't panic. Remember what Mr Botha said on the hike: follow the river downhill.\
+> ETHAN: (out of breath) Chloe, my phone has no signal. We're lost.\
+> CHLOE: (calmly) Don't panic. Remember what Mr Botha said on the hike: follow the river downhill.\
 > SOUND: Running water, getting louder.\
-> THABO: (relieved) There it is! The river!\
+> ETHAN: (relieved) There it is! The river!\
 > SOUND: A car engine in the distance.\
-> NANDI: Listen! That's the road. We're nearly back.\
+> CHLOE: Listen! That's the road. We're nearly back.\
 > RADIO ANNOUNCER: (fading in) ...and two learners who got lost on the mountain trail have been found safe...
 
 ### Passage t3-research
@@ -304,19 +304,19 @@ Written for this app, not copied from a book.
 
 **The Kite in the Thorn Tree**
 
-> Sizwe spent the whole weekend making a kite from newspaper, thin sticks and string. On Monday after school, he ran onto the sports field to fly it.
+> Liam spent the whole weekend making a kite from newspaper, thin sticks and string. On Monday after school, he ran onto the sports field to fly it.
 >
 > The wind was strong, and the kite rose higher and higher. Then a sudden gust tore the string from his hands. The kite sailed away and got stuck high in the branches of the big thorn tree near the gate.
 >
-> Sizwe's shoulders dropped. "Two days of work, gone," he whispered.
+> Liam's shoulders dropped. "Two days of work, gone," he whispered.
 >
-> His friends had loud ideas. "Shake the tree!" said Thabang. "Throw your shoe at it!" said Kagiso. But Sizwe knew that the thorns would tear the paper.
+> His friends had loud ideas. "Shake the tree!" said Jack. "Throw your shoe at it!" said Arjun. But Liam knew that the thorns would tear the paper.
 >
 > Lebo, a quiet girl from his class, had watched everything. Most days, nobody asked for her opinion. "The caretaker has a long pole with a hook," she said softly. "He uses it to clean the gutters."
 >
 > Mr Ndlovu, the caretaker, brought the pole. Lebo showed him the kite's string, which was hanging between two branches. He hooked the string and gently pulled the kite down. It had only one small hole.
 >
-> The next day, Sizwe flew his kite again. This time, he asked Lebo to hold the string.
+> The next day, Liam flew his kite again. This time, he asked Lebo to hold the string.
 
 ### Passage t1-poem-rain
 
@@ -336,13 +336,13 @@ Written for this app, not copied from a book.
 
 **Comic strip (described in words)**
 
-> Frame 1: Andile sits at his desk with a pile of homework. The clock on the wall shows 4 o'clock. His speech bubble says: "Easy! I'll do it later."
+> Frame 1: Daniel sits at his desk with a pile of homework. The clock on the wall shows 4 o'clock. His speech bubble says: "Easy! I'll do it later."
 >
-> Frame 2: Andile lies on the couch, watching TV and eating chips. The clock shows 7 o'clock.
+> Frame 2: Daniel lies on the couch, watching TV and eating chips. The clock shows 7 o'clock.
 >
-> Frame 3: The clock shows 10 o'clock. Andile's eyes are wide and his hair stands up. He shouts: "WHAT?! It's due TOMORROW?!"
+> Frame 3: The clock shows 10 o'clock. Daniel's eyes are wide and his hair stands up. He shouts: "WHAT?! It's due TOMORROW?!"
 >
-> Frame 4: Andile is fast asleep on top of his open books. A small thought bubble shows a pillow.
+> Frame 4: Daniel is fast asleep on top of his open books. A small thought bubble shows a pillow.
 
 ### Passage t1-novel-river
 
@@ -513,16 +513,16 @@ Written for this app, not copied from a book.
 
 **The Missing Trophy (a short play)**
 
-> CHARACTERS: LINDA (12), JABU (13), MS NAIDOO (their teacher)
+> CHARACTERS: LINDA (12), RIYAAD (13), MS NAIDOO (their teacher)
 >
 > SCENE: A classroom after school. A glass cabinet stands open. It is empty.
 >
-> LINDA: (pointing at the cabinet) Jabu! The soccer trophy is gone!\
-> JABU: (scratching his head) Gone? But I saw it there at lunch time.\
+> LINDA: (pointing at the cabinet) Riyaad! The soccer trophy is gone!\
+> RIYAAD: (scratching his head) Gone? But I saw it there at lunch time.\
 > LINDA: Somebody must have taken it. We must tell Ms Naidoo.\
 > (MS NAIDOO enters, carrying the trophy and a cloth.)\
 > MS NAIDOO: (smiling) Is this what you two are looking for? I took it out to polish it for tomorrow's prize-giving.\
-> JABU: (laughing) Linda was ready to call the police!\
+> RIYAAD: (laughing) Linda was ready to call the police!\
 > LINDA: (folding her arms) I was not! ...Well, maybe a little.
 
 ### Passage t3-poem-candle
@@ -604,13 +604,13 @@ Written for this app, not copied from a book.
 
 **The Solo**
 
-> Naledi had the best voice in the school choir, but she was terrified of singing alone.
+> Mila had the best voice in the school choir, but she was terrified of singing alone.
 >
 > When Mr Fortuin chose her for the solo at the spring concert, her hands went cold. "Please choose someone else," she begged. But Mr Fortuin only said, "I believe in you."
 >
-> For two weeks, Naledi practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.
+> For two weeks, Mila practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.
 >
-> On the night of the concert, the hall was full. Naledi walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.
+> On the night of the concert, the hall was full. Mila walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.
 >
 > She closed her eyes and began to sing. Her voice was soft at first, then clear and strong.
 >
@@ -798,12 +798,12 @@ Written for this app, not copied from a book.
 | ------------------------ | ------------------------------------------------------------------------------------------------------ |
 | Passage                  | t1-story-kite                                                                                          |
 | Question                 | What is the main conflict (problem) in this story?                                                     |
-| Option a ✔               | Sizwe's kite is stuck high in a tree                                                                   |
-| Option b                 | Sizwe and Thabang argue about whose kite is better                                                     |
-| Option c                 | Lebo does not want to help Sizwe at all                                                                |
+| Option a ✔               | Liam's kite is stuck high in a tree                                                                    |
+| Option b                 | Liam and Jack argue about whose kite is better                                                         |
+| Option c                 | Lebo does not want to help Liam at all                                                                 |
 | Option d                 | The caretaker will not let anyone use his long pole                                                    |
-| Answer                   | Sizwe's kite is stuck high in a tree                                                                   |
-| Hint                     | What goes badly for Sizwe, and what do the characters try to solve?                                    |
+| Answer                   | Liam's kite is stuck high in a tree                                                                    |
+| Hint                     | What goes badly for Liam, and what do the characters try to solve?                                     |
 | Why (after answering)    | The gust of wind carries the kite into the thorn tree. The rest of the story is about getting it down. |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                           |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                           |
@@ -820,7 +820,7 @@ Written for this app, not copied from a book.
 | Option c                           | She does not care what happens to the kite                                                           |
 | Option d                           | She is too shy to say anything at all                                                                |
 | Answer                             | She thinks carefully before she acts                                                                 |
-| Hint                               | Compare Lebo's idea with the loud ideas of Thabang and Kagiso.                                       |
+| Hint                               | Compare Lebo's idea with the loud ideas of Jack and Arjun.                                           |
 | Why (after answering)              | Lebo watched, thought about what would work, and suggested a safe way that would not tear the paper. |
 | Mix-up if a: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.             |
 | Mix-up if c: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.             |
@@ -828,31 +828,31 @@ Written for this app, not copied from a book.
 
 ### ENGFAL-G7-T1-02-01-Q7: True or false
 
-|                                 | English                                                                                                                    |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Passage                         | t1-story-kite                                                                                                              |
-| Question                        | True or false: Thabang's and Kagiso's ideas would probably have damaged the kite.                                          |
-| Answer                          | True                                                                                                                       |
-| Hint                            | Think about what the thorns could do to a paper kite.                                                                      |
-| Why (after answering)           | True. Sizwe knew that the thorns would tear the paper, so shaking the tree or throwing a shoe could have damaged the kite. |
-| Mix-up if false: DETAIL_MISREAD | Picks a different detail from the text, table or graph than the one the question asks about.                               |
+|                                 | English                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t1-story-kite                                                                                                             |
+| Question                        | True or false: Jack's and Arjun's ideas would probably have damaged the kite.                                             |
+| Answer                          | True                                                                                                                      |
+| Hint                            | Think about what the thorns could do to a paper kite.                                                                     |
+| Why (after answering)           | True. Liam knew that the thorns would tear the paper, so shaking the tree or throwing a shoe could have damaged the kite. |
+| Mix-up if false: DETAIL_MISREAD | Picks a different detail from the text, table or graph than the one the question asks about.                              |
 
 ### ENGFAL-G7-T1-02-01-Q8: Choose one
 
-|                                  | English                                                                                                                  |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Passage                          | t1-story-kite                                                                                                            |
-| Question                         | Which sentence is the best summary of the story?                                                                         |
-| Option a                         | Sizwe makes his kite from newspaper, thin sticks and string over a whole weekend.                                        |
-| Option b                         | Thabang wants Sizwe to shake the tree, and Kagiso wants him to throw a shoe.                                             |
-| Option c ✔                       | Lebo's idea helps get Sizwe's kite out of a tree, and the next day he asks her to hold the string.                       |
-| Option d                         | Mr Ndlovu, the school caretaker, uses his long pole with a hook every single week to clean all the gutters.              |
-| Answer                           | Lebo's idea helps get Sizwe's kite out of a tree, and the next day he asks her to hold the string.                       |
-| Hint                             | A summary gives the main events from the beginning to the end, not small details.                                        |
-| Why (after answering)            | The main events are: the kite gets stuck, Lebo's idea gets it down, and the next day Sizwe asks Lebo to hold the string. |
-| Mix-up if a: SUMMARY_DETAIL_KEPT | Keeps a small detail, an example or an opinion where a summary needs only the main idea.                                 |
-| Mix-up if b: SUMMARY_DETAIL_KEPT | Keeps a small detail, an example or an opinion where a summary needs only the main idea.                                 |
-| Mix-up if d: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                                             |
+|                                  | English                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Passage                          | t1-story-kite                                                                                                           |
+| Question                         | Which sentence is the best summary of the story?                                                                        |
+| Option a                         | Liam makes his kite from newspaper, thin sticks and string over a whole weekend.                                        |
+| Option b                         | Jack wants Liam to shake the tree, and Arjun wants him to throw a shoe.                                                 |
+| Option c ✔                       | Lebo's idea helps get Liam's kite out of a tree, and the next day he asks her to hold the string.                       |
+| Option d                         | Mr Ndlovu, the school caretaker, uses his long pole with a hook every single week to clean all the gutters.             |
+| Answer                           | Lebo's idea helps get Liam's kite out of a tree, and the next day he asks her to hold the string.                       |
+| Hint                             | A summary gives the main events from the beginning to the end, not small details.                                       |
+| Why (after answering)            | The main events are: the kite gets stuck, Lebo's idea gets it down, and the next day Liam asks Lebo to hold the string. |
+| Mix-up if a: SUMMARY_DETAIL_KEPT | Keeps a small detail, an example or an opinion where a summary needs only the main idea.                                |
+| Mix-up if b: SUMMARY_DETAIL_KEPT | Keeps a small detail, an example or an opinion where a summary needs only the main idea.                                |
+| Mix-up if d: NOT_IN_TEXT         | Chooses an answer that sounds likely but that the text does not say or show.                                            |
 
 ## ENGFAL-G7-T1-02-02
 
@@ -958,11 +958,11 @@ Written for this app, not copied from a book.
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | Passage                        | t1-comic                                                                                                                       |
 | Question                       | In frame 3, what do the capital letters and the marks '?!' show?                                                               |
-| Option a                       | Andile is asking a calm, polite question                                                                                       |
-| Option b ✔                     | Andile is shocked and shouting                                                                                                 |
-| Option c                       | Andile is whispering so nobody hears him                                                                                       |
-| Option d                       | Andile is reading his homework out loud                                                                                        |
-| Answer                         | Andile is shocked and shouting                                                                                                 |
+| Option a                       | Daniel is asking a calm, polite question                                                                                       |
+| Option b ✔                     | Daniel is shocked and shouting                                                                                                 |
+| Option c                       | Daniel is whispering so nobody hears him                                                                                       |
+| Option d                       | Daniel is reading his homework out loud                                                                                        |
+| Answer                         | Daniel is shocked and shouting                                                                                                 |
 | Hint                           | How would words in capitals sound if you said them?                                                                            |
 | Why (after answering)          | Capital letters show loud words, and '?!' shows a surprised, shocked question. His wide eyes and standing hair show shock too. |
 | Mix-up if a: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs.                                   |
@@ -980,8 +980,8 @@ Written for this app, not copied from a book.
 | Option c ✔                        | Don't leave your work until the last minute                                                                                                   |
 | Option d                          | Homework should only be done at 10 o'clock at night                                                                                           |
 | Answer                            | Don't leave your work until the last minute                                                                                                   |
-| Hint                              | What went badly for Andile, and why did it happen?                                                                                            |
-| Why (after answering)             | Andile said he would do it 'later', watched TV instead, and fell asleep on his books. The cartoonist warns readers not to put off their work. |
+| Hint                              | What went badly for Daniel, and why did it happen?                                                                                            |
+| Why (after answering)             | Daniel said he would do it 'later', watched TV instead, and fell asleep on his books. The cartoonist warns readers not to put off their work. |
 | Mix-up if a: THEME_MIXED          | Picks a lesson or message that the whole text does not show.                                                                                  |
 | Mix-up if b: THEME_MIXED          | Picks a lesson or message that the whole text does not show.                                                                                  |
 | Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                                        |
@@ -2228,7 +2228,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t2-novel                                                                     |
-| Question                 | What happened to Karabo at the start of the race?                            |
+| Question                 | What happened to Emily at the start of the race?                             |
 | Option a ✔               | She tripped and fell                                                         |
 | Option b                 | She was disqualified                                                         |
 | Option c                 | She lost her shoe                                                            |
@@ -2249,7 +2249,7 @@ The gap is shown as `___`.
 | Option a ✔                   | She was determined to keep going                                            |
 | Option b                     | She had toothache                                                           |
 | Option c                     | She was eating                                                              |
-| Option d                     | She was angry with Kgosi                                                    |
+| Option d                     | She was angry with Oliver                                                   |
 | Answer                       | She was determined to keep going                                            |
 | Hint                         | What did she do next?                                                       |
 | Why (after answering)        | Gritting your teeth shows determination: she decided to keep running.       |
@@ -2260,7 +2260,7 @@ The gap is shown as `___`.
 |                          | English                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
 | Passage                  | t2-novel                                                                                      |
-| Question                 | Why did Karabo feel like a champion even though she came second?                              |
+| Question                 | Why did Emily feel like a champion even though she came second?                               |
 | Option a ✔               | Her brother was proud of her and she did not give up                                          |
 | Option b                 | She won a gold medal                                                                          |
 | Option c                 | The other girl fell                                                                           |
@@ -2998,13 +2998,13 @@ The gap is shown as `___`.
 | --------------------- | ----------------------------------------- |
 | Passage               | t3-radio                                  |
 | Question              | Which character stays calm?               |
-| Option a ✔            | Nandi                                     |
-| Option b              | Thabo                                     |
+| Option a ✔            | Chloe                                     |
+| Option b              | Ethan                                     |
 | Option c              | the announcer                             |
 | Option d              | Mr Botha                                  |
-| Answer                | Nandi                                     |
+| Answer                | Chloe                                     |
 | Hint                  | Look at the stage directions in brackets. |
-| Why (after answering) | Nandi speaks '(calmly)' and gives a plan. |
+| Why (after answering) | Chloe speaks '(calmly)' and gives a plan. |
 
 ### ENGFAL-G7-T3-02-01-Q3: Choose one
 
@@ -3013,7 +3013,7 @@ The gap is shown as `___`.
 | Passage                  | t3-radio                                                                     |
 | Question                 | What is the conflict in the drama?                                           |
 | Option a ✔               | The two learners are lost on a mountain                                      |
-| Option b                 | Thabo and Nandi have a fight                                                 |
+| Option b                 | Ethan and Chloe have a fight                                                 |
 | Option c                 | The radio is broken                                                          |
 | Option d                 | The river is flooding                                                        |
 | Answer                   | The two learners are lost on a mountain                                      |
@@ -3048,7 +3048,7 @@ The gap is shown as `___`.
 | Question                 | How is the conflict in the play solved?                                               |
 | Option a                 | The police come and find the trophy hidden in another classroom                       |
 | Option b ✔               | Ms Naidoo shows that she took the trophy to polish it                                 |
-| Option c                 | Jabu admits that he hid it at lunch time                                              |
+| Option c                 | Riyaad admits that he hid it at lunch time                                            |
 | Option d                 | Linda finds it at the back of the cabinet                                             |
 | Answer                   | Ms Naidoo shows that she took the trophy to polish it                                 |
 | Hint                     | Who comes into the room, and what is she carrying?                                    |
@@ -3059,20 +3059,20 @@ The gap is shown as `___`.
 
 ### ENGFAL-G7-T3-02-01-Q6: Choose one
 
-|                                    | English                                                                                                                     |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Passage                            | t3-play-trophy                                                                                                              |
-| Question                           | What does Linda's last line show about her?                                                                                 |
-| Option a                           | She is angry with Ms Naidoo for taking the trophy                                                                           |
-| Option b                           | She never changes her mind about anything                                                                                   |
-| Option c ✔                         | She can admit that she overreacted a little                                                                                 |
-| Option d                           | She wants to win the trophy herself                                                                                         |
-| Answer                             | She can admit that she overreacted a little                                                                                 |
-| Hint                               | Read both halves of her last line. What changes after the dots?                                                             |
-| Why (after answering)              | First she says 'I was not!', then '...Well, maybe a little.' She admits Jabu was partly right, so she can laugh at herself. |
-| Mix-up if a: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.                                    |
-| Mix-up if b: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.                                    |
-| Mix-up if d: NOT_IN_TEXT           | Chooses an answer that sounds likely but that the text does not say or show.                                                |
+|                                    | English                                                                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Passage                            | t3-play-trophy                                                                                                                |
+| Question                           | What does Linda's last line show about her?                                                                                   |
+| Option a                           | She is angry with Ms Naidoo for taking the trophy                                                                             |
+| Option b                           | She never changes her mind about anything                                                                                     |
+| Option c ✔                         | She can admit that she overreacted a little                                                                                   |
+| Option d                           | She wants to win the trophy herself                                                                                           |
+| Answer                             | She can admit that she overreacted a little                                                                                   |
+| Hint                               | Read both halves of her last line. What changes after the dots?                                                               |
+| Why (after answering)              | First she says 'I was not!', then '...Well, maybe a little.' She admits Riyaad was partly right, so she can laugh at herself. |
+| Mix-up if a: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.                                      |
+| Mix-up if b: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.                                      |
+| Mix-up if d: NOT_IN_TEXT           | Chooses an answer that sounds likely but that the text does not say or show.                                                  |
 
 ### ENGFAL-G7-T3-02-01-Q7: Choose one
 
@@ -3406,20 +3406,20 @@ The gap is shown as `___`.
 
 ### ENGFAL-G7-T3-02-04-Q4: Choose one
 
-|                          | English                                                                                 |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| Passage                  | t3-story-solo                                                                           |
-| Question                 | What kind of conflict does Naledi face?                                                 |
-| Option a ✔               | a struggle inside herself with her fear                                                 |
-| Option b                 | a fight with her friend Pieter                                                          |
-| Option c                 | an argument with the whole choir                                                        |
-| Option d                 | a problem with the weather on the concert night                                         |
-| Answer                   | a struggle inside herself with her fear                                                 |
-| Hint                     | Who or what stands in Naledi's way? Is it another person, or something in her own mind? |
-| Why (after answering)    | Nobody is against Naledi. Her problem is her own fear of singing alone.                 |
-| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.            |
-| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.            |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.            |
+|                          | English                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Passage                  | t3-story-solo                                                                         |
+| Question                 | What kind of conflict does Mila face?                                                 |
+| Option a ✔               | a struggle inside herself with her fear                                               |
+| Option b                 | a fight with her friend Pieter                                                        |
+| Option c                 | an argument with the whole choir                                                      |
+| Option d                 | a problem with the weather on the concert night                                       |
+| Answer                   | a struggle inside herself with her fear                                               |
+| Hint                     | Who or what stands in Mila's way? Is it another person, or something in her own mind? |
+| Why (after answering)    | Nobody is against Mila. Her problem is her own fear of singing alone.                 |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.          |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.          |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.          |
 
 ### ENGFAL-G7-T3-02-04-Q5: Choose one
 
@@ -3440,34 +3440,34 @@ The gap is shown as `___`.
 
 ### ENGFAL-G7-T3-02-04-Q6: Choose one
 
-|                          | English                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Passage                  | t3-story-solo                                                                                        |
-| Question                 | What is Pieter's role in the story?                                                                  |
-| Option a                 | He sings the solo instead of Naledi                                                                  |
-| Option b                 | He teaches Naledi the words of the song                                                              |
-| Option c ✔               | He supports and encourages Naledi                                                                    |
-| Option d                 | He asks Mr Fortuin to choose somebody else                                                           |
-| Answer                   | He supports and encourages Naledi                                                                    |
-| Hint                     | Look at what Pieter does at practice and at the concert.                                             |
-| Why (after answering)    | Pieter claps after every practice song and gives Naledi a thumbs-up at the concert. He supports her. |
-| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                         |
-| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                         |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                         |
+|                          | English                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| Passage                  | t3-story-solo                                                                                      |
+| Question                 | What is Pieter's role in the story?                                                                |
+| Option a                 | He sings the solo instead of Mila                                                                  |
+| Option b                 | He teaches Mila the words of the song                                                              |
+| Option c ✔               | He supports and encourages Mila                                                                    |
+| Option d                 | He asks Mr Fortuin to choose somebody else                                                         |
+| Answer                   | He supports and encourages Mila                                                                    |
+| Hint                     | Look at what Pieter does at practice and at the concert.                                           |
+| Why (after answering)    | Pieter claps after every practice song and gives Mila a thumbs-up at the concert. He supports her. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
 
 ### ENGFAL-G7-T3-02-04-Q7: Put in order
 
-|                       | English                                                                                                                                               |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t3-story-solo                                                                                                                                         |
-| Question              | Put these events of the plot in order.                                                                                                                |
-| Option a (place 2)    | Naledi practises in the empty classroom                                                                                                               |
-| Option b (place 1)    | Mr Fortuin chooses Naledi for the solo                                                                                                                |
-| Option c (place 4)    | The audience stands up and cheers                                                                                                                     |
-| Option d (place 3)    | Naledi sees Pieter's thumbs-up                                                                                                                        |
-| Answer                | Mr Fortuin chooses Naledi for the solo → Naledi practises in the empty classroom → Naledi sees Pieter's thumbs-up → The audience stands up and cheers |
-| Hint                  | Beginning, middle, climax, end.                                                                                                                       |
-| Why (after answering) | She is chosen, she practises, she sees Pieter at the concert and sings, and then the audience cheers.                                                 |
+|                       | English                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t3-story-solo                                                                                                                                   |
+| Question              | Put these events of the plot in order.                                                                                                          |
+| Option a (place 2)    | Mila practises in the empty classroom                                                                                                           |
+| Option b (place 1)    | Mr Fortuin chooses Mila for the solo                                                                                                            |
+| Option c (place 4)    | The audience stands up and cheers                                                                                                               |
+| Option d (place 3)    | Mila sees Pieter's thumbs-up                                                                                                                    |
+| Answer                | Mr Fortuin chooses Mila for the solo → Mila practises in the empty classroom → Mila sees Pieter's thumbs-up → The audience stands up and cheers |
+| Hint                  | Beginning, middle, climax, end.                                                                                                                 |
+| Why (after answering) | She is chosen, she practises, she sees Pieter at the concert and sings, and then the audience cheers.                                           |
 
 ### ENGFAL-G7-T3-02-04-Q8: True or false
 
@@ -3476,8 +3476,8 @@ The gap is shown as `___`.
 | Passage                        | t3-story-solo                                                                                                                       |
 | Question                       | True or false: 'The Solo' is told by a first-person narrator.                                                                       |
 | Answer                         | False                                                                                                                               |
-| Hint                           | Look at the words the narrator uses for Naledi outside the speech marks.                                                            |
-| Why (after answering)          | False. The narrator calls Naledi 'she' and 'her', so it is a third-person narrator.                                                 |
+| Hint                           | Look at the words the narrator uses for Mila outside the speech marks.                                                              |
+| Why (after answering)          | False. The narrator calls Mila 'she' and 'her', so it is a third-person narrator.                                                   |
 | Mix-up if true: NARRATOR_MIXED | Mixes up a first-person narrator (who tells the story as 'I') and a third-person narrator (who calls the characters 'he' or 'she'). |
 
 ## ENGFAL-G7-T3-02-05

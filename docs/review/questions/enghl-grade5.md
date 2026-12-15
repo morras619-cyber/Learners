@@ -345,13 +345,13 @@ Written for this app, not copied from a book.
 
 **The Missing Lunchbox (a short play)**
 
-> CHARACTERS: Zinhle, Ruan, Mr Dube (a teacher)
+> CHARACTERS: Zinhle, Riyaad, Mr Dube (a teacher)
 >
 > (A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)
 >
 > ZINHLE: (frantically) It was right here! My lunchbox has vanished!
 >
-> RUAN: (calmly, pointing at the doorway) Look. Muddy paw prints.
+> RIYAAD: (calmly, pointing at the doorway) Look. Muddy paw prints.
 >
 > (MR DUBE comes in, holding a chewed, empty lunchbox.)
 >
@@ -359,7 +359,7 @@ Written for this app, not copied from a book.
 >
 > ZINHLE: (groaning) My cheese sandwich!
 >
-> RUAN: (opening his own lunchbox) Here. We can share mine.
+> RIYAAD: (opening his own lunchbox) Here. We can share mine.
 
 ### Passage t2-litter
 
@@ -2026,7 +2026,7 @@ The gap is shown as `___`.
 | Passage                          | t2-lunchbox                                                                                                        |
 | Question                         | Zinhle speaks 'frantically'. How is she searching?                                                                 |
 | Option a                         | slowly and calmly                                                                                                  |
-| Option b                         | while she laughs loudly at Ruan's joke                                                                             |
+| Option b                         | while she laughs loudly at Riyaad's joke                                                                           |
 | Option c                         | with her eyes closed                                                                                               |
 | Option d ✔                       | in a hurried and worried way                                                                                       |
 | Answer                           | in a hurried and worried way                                                                                       |
@@ -2043,7 +2043,7 @@ The gap is shown as `___`.
 | Passage                  | t2-lunchbox                                                                                                 |
 | Question                 | Why was the lunchbox empty?                                                                                 |
 | Option a ✔               | The puppy ate the food.                                                                                     |
-| Option b                 | Ruan ate the sandwich.                                                                                      |
+| Option b                 | Riyaad ate the sandwich.                                                                                    |
 | Option c                 | Zinhle forgot to pack it.                                                                                   |
 | Option d                 | The rain washed it out.                                                                                     |
 | Answer                   | The puppy ate the food.                                                                                     |
@@ -2059,7 +2059,7 @@ The gap is shown as `___`.
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Passage                      | t2-lunchbox                                                                                                      |
 | Question                     | Why does Mr Dube try not to smile?                                                                               |
-| Option a                     | Because he is cross with Ruan for taking Zinhle's lunchbox away                                                  |
+| Option a                     | Because he is cross with Riyaad for taking Zinhle's lunchbox away                                                |
 | Option b ✔                   | Because he finds the puppy's trick funny, but Zinhle is upset                                                    |
 | Option c                     | Because he ate the cheese sandwich himself                                                                       |
 | Option d                     | Because he has a sore tooth and cannot smile                                                                     |
@@ -2075,14 +2075,14 @@ The gap is shown as `___`.
 |                              | English                                                                                                    |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Passage                      | t2-lunchbox                                                                                                |
-| Question                     | What do Ruan's words and actions show about his character?                                                 |
+| Question                     | What do Riyaad's words and actions show about his character?                                               |
 | Option a                     | He is selfish with his food.                                                                               |
 | Option b                     | He is afraid of the puppy.                                                                                 |
 | Option c ✔                   | He is kind and willing to share.                                                                           |
 | Option d                     | He is rude and unkind to the teacher.                                                                      |
 | Answer                       | He is kind and willing to share.                                                                           |
-| Hint                         | Read Ruan's last line and stage direction.                                                                 |
-| Why (after answering)        | Ruan opens his own lunchbox and says, 'We can share mine.' This shows he is kind.                          |
+| Hint                         | Read Riyaad's last line and stage direction.                                                               |
+| Why (after answering)        | Riyaad opens his own lunchbox and says, 'We can share mine.' This shows he is kind.                        |
 | Mix-up if a: FEELING_MISREAD | Reads a character's or speaker's feeling (or a poem's mood) in a way the words in the text do not support. |
 | Mix-up if b: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |
 | Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                               |

@@ -22,13 +22,13 @@ Written for this app, not copied from a book.
 
 **Max**
 
-> Lerato het 'n kat. Die kat se naam is Max. Max lê in die son. Max is 'n vet kat.
+> Lisa het 'n kat. Die kat se naam is Max. Max lê in die son. Max is 'n vet kat.
 
 ### Passage kos
 
-**Naledi se brood**
+**Anja se brood**
 
-> Naledi sit haar brood op die trap. 'n Hond hardloop verby. Die hond eet die brood! Naledi is hartseer. Musa gee vir haar 'n appel.
+> Anja sit haar brood op die trap. 'n Hond hardloop verby. Die hond eet die brood! Anja is hartseer. Luca gee vir haar 'n appel.
 
 ### Passage partytjie
 
@@ -85,7 +85,7 @@ Written for this app, not copied from a book.
 
 **Die nuwe huis**
 
-> Pa en Ma bou 'n huis van bakstene. Sipho dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.
+> Pa en Ma bou 'n huis van bakstene. Stefan dra die bakstene. Die huis kry 'n rooi dak. Nou is die huis klaar.
 
 ### Passage gouelokkies
 
@@ -137,9 +137,9 @@ Written for this app, not copied from a book.
 
 ### Passage brood
 
-**Oupa en Lindiwe bak brood**
+**Oupa en Anika bak brood**
 
-> Oupa en Lindiwe bak brood. Lindiwe meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.
+> Oupa en Anika bak brood. Anika meng die meel. Oupa sit die brood in die oond. Die brood ruik lekker.
 
 ### Passage swem
 
@@ -161,9 +161,9 @@ Written for this app, not copied from a book.
 
 ### Passage sam-trein
 
-**Sam wag**
+**Riyaad wag**
 
-> Sam wag vir die trein. Die trein is laat. Sam kyk elke keer op sy horlosie. Toe die trein kom, glimlag Sam.
+> Riyaad wag vir die trein. Die trein is laat. Riyaad kyk elke keer op sy horlosie. Toe die trein kom, glimlag Riyaad.
 
 ### Passage lwazi-boek
 
@@ -237,7 +237,7 @@ Written for this app, not copied from a book.
 
 **Oupa se hoed**
 
-> Die wind waai Oupa se hoed af. Die hoed rol in die dam. Sipho haal 'n stok. Hy trek die hoed uit. Oupa lag.
+> Die wind waai Oupa se hoed af. Die hoed rol in die dam. Pieter haal 'n stok. Hy trek die hoed uit. Oupa lag.
 
 ### Passage spore
 
@@ -990,7 +990,7 @@ The child sees the pictures without their words.
 | ------------------------ | ------------------------------------------------------------------------------ |
 | Passage                  | huis                                                                           |
 | Question                 | Watter sin lees ons laaste?                                                    |
-| Option a                 | Sipho dra die bakstene.                                                        |
+| Option a                 | Stefan dra die bakstene.                                                       |
 | Option b ✔               | Nou is die huis klaar.                                                         |
 | Option c                 | Die huis kry 'n rooi dak.                                                      |
 | Answer                   | Nou is die huis klaar.                                                         |
@@ -2799,7 +2799,7 @@ The child sees the pictures without their words.
 | Passage               | max                     |
 | Question              | Wat is die kat se naam? |
 | Option a ✔            | Max                     |
-| Option b              | Lerato                  |
+| Option b              | Lisa                    |
 | Option c              | Sipho                   |
 | Answer                | Max                     |
 | Hint                  | Lees die tweede sin.    |
@@ -2901,42 +2901,42 @@ The child sees the pictures without their words.
 
 ### AFRHL-G1-T2-04-19-Q1: Choose one
 
-|                       | Afrikaans                                               |
-| --------------------- | ------------------------------------------------------- |
-| Passage               | kos                                                     |
-| Question              | Hoe voel Naledi?                                        |
-| Option a ✔            | 😢 hartseer                                             |
-| Option b              | 😀 bly                                                  |
-| Option c              | 😠 kwaad                                                |
-| Answer                | hartseer                                                |
-| Hint                  | Wat het die hond met haar brood gedoen?                 |
-| Why (after answering) | Naledi is hartseer, want die hond het haar brood geëet. |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Passage               | kos                                                   |
+| Question              | Hoe voel Anja?                                        |
+| Option a ✔            | 😢 hartseer                                           |
+| Option b              | 😀 bly                                                |
+| Option c              | 😠 kwaad                                              |
+| Answer                | hartseer                                              |
+| Hint                  | Wat het die hond met haar brood gedoen?               |
+| Why (after answering) | Anja is hartseer, want die hond het haar brood geëet. |
 
 ### AFRHL-G1-T2-04-19-Q2: Choose one
 
 |                       | Afrikaans                      |
 | --------------------- | ------------------------------ |
 | Passage               | kos                            |
-| Question              | Hoekom is Naledi hartseer?     |
+| Question              | Hoekom is Anja hartseer?       |
 | Option a ✔            | Die hond eet haar brood        |
 | Option b              | Sy het 'n appel                |
-| Option c              | Musa speel                     |
+| Option c              | Luca speel                     |
 | Answer                | Die hond eet haar brood        |
 | Hint                  | Wat gebeur met haar brood?     |
 | Why (after answering) | Die hond het haar brood geëet. |
 
 ### AFRHL-G1-T2-04-19-Q3: Choose one
 
-|                       | Afrikaans                                          |
-| --------------------- | -------------------------------------------------- |
-| Passage               | kos                                                |
-| Question              | Wat doen Musa?                                     |
-| Option a ✔            | Hy gee haar 'n appel                               |
-| Option b              | Hy eet haar brood                                  |
-| Option c              | Hy hardloop weg                                    |
-| Answer                | Hy gee haar 'n appel                               |
-| Hint                  | Lees die laaste sin.                               |
-| Why (after answering) | Musa gee vir Naledi 'n appel. Hy is 'n goeie maat. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Passage               | kos                                              |
+| Question              | Wat doen Luca?                                   |
+| Option a ✔            | Hy gee haar 'n appel                             |
+| Option b              | Hy eet haar brood                                |
+| Option c              | Hy hardloop weg                                  |
+| Answer                | Hy gee haar 'n appel                             |
+| Hint                  | Lees die laaste sin.                             |
+| Why (after answering) | Luca gee vir Anja 'n appel. Hy is 'n goeie maat. |
 
 ### AFRHL-G1-T2-04-19-Q4: Choose one
 
@@ -3374,12 +3374,12 @@ The gap is shown as `___`.
 | ---------------------------- | ----------------------------------------------------------- |
 | Passage                      | brood                                                       |
 | Question                     | Wie meng die meel?                                          |
-| Option a ✔                   | Lindiwe                                                     |
+| Option a ✔                   | Anika                                                       |
 | Option b                     | Oupa                                                        |
 | Option c                     | Ouma                                                        |
-| Answer                       | Lindiwe                                                     |
+| Answer                       | Anika                                                       |
 | Hint                         | Lees die tweede sin.                                        |
-| Why (after answering)        | Lindiwe meng die meel.                                      |
+| Why (after answering)        | Anika meng die meel.                                        |
 | Mix-up if b: KARAKTER_VERWAR | Het verwar wie wie is, of wie wat in die storie gedoen het. |
 | Mix-up if c: STORIE_DETAIL   | Het 'n besonderheid gekies wat die storie nie so sê nie.    |
 
@@ -3391,7 +3391,7 @@ The gap is shown as `___`.
 | Question                        | Oupa meng die meel.                                         |
 | Answer                          | Onwaar                                                      |
 | Hint                            | Wie doen wat in die storie?                                 |
-| Why (after answering)           | Lindiwe meng die meel. Oupa sit die brood in die oond.      |
+| Why (after answering)           | Anika meng die meel. Oupa sit die brood in die oond.        |
 | Mix-up if true: KARAKTER_VERWAR | Het verwar wie wie is, of wie wat in die storie gedoen het. |
 
 ### AFRHL-G1-T2-04-25-Q6: Word bank
@@ -3902,16 +3902,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T2-04-30-Q3: Put in order
 
-|                       | Afrikaans                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| Passage               | kos                                                                             |
-| Question              | Sit die storie in volgorde.                                                     |
-| Option a (place 1)    | Naledi sit haar brood neer.                                                     |
-| Option b (place 2)    | Die hond eet die brood.                                                         |
-| Option c (place 3)    | Musa gee haar 'n appel.                                                         |
-| Answer                | Naledi sit haar brood neer. → Die hond eet die brood. → Musa gee haar 'n appel. |
-| Hint                  | Wat het eerste gebeur?                                                          |
-| Why (after answering) | Naledi sit haar brood neer, die hond eet dit, toe gee Musa vir haar 'n appel.   |
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Passage               | kos                                                                           |
+| Question              | Sit die storie in volgorde.                                                   |
+| Option a (place 1)    | Anja sit haar brood neer.                                                     |
+| Option b (place 2)    | Die hond eet die brood.                                                       |
+| Option c (place 3)    | Luca gee haar 'n appel.                                                       |
+| Answer                | Anja sit haar brood neer. → Die hond eet die brood. → Luca gee haar 'n appel. |
+| Hint                  | Wat het eerste gebeur?                                                        |
+| Why (after answering) | Anja sit haar brood neer, die hond eet dit, toe gee Luca vir haar 'n appel.   |
 
 ### AFRHL-G1-T2-04-30-Q4: Choose one
 
@@ -6381,13 +6381,13 @@ The gap is shown as `___`.
 |                        | Afrikaans                                                                  |
 | ---------------------- | -------------------------------------------------------------------------- |
 | Passage                | sam-trein                                                                  |
-| Question               | Wat dink Sam terwyl hy wag?                                                |
+| Question               | Wat dink Riyaad terwyl hy wag?                                             |
 | Option a               | Ek is honger.                                                              |
 | Option b ✔             | Wanneer kom die trein?                                                     |
 | Option c               | Ek wil swem.                                                               |
 | Answer                 | Wanneer kom die trein?                                                     |
-| Hint                   | Hoekom kyk Sam op sy horlosie?                                             |
-| Why (after answering)  | Sam kyk elke keer op sy horlosie: hy wonder wanneer die trein kom.         |
+| Hint                   | Hoekom kyk Riyaad op sy horlosie?                                          |
+| Why (after answering)  | Riyaad kyk elke keer op sy horlosie: hy wonder wanneer die trein kom.      |
 | Mix-up if a: AFLEIDING | Het 'n afleiding gemaak wat die leidrade in die storie nie ondersteun nie. |
 | Mix-up if c: AFLEIDING | Het 'n afleiding gemaak wat die leidrade in die storie nie ondersteun nie. |
 
@@ -6396,13 +6396,13 @@ The gap is shown as `___`.
 |                             | Afrikaans                                                |
 | --------------------------- | -------------------------------------------------------- |
 | Passage                     | sam-trein                                                |
-| Question                    | Hoekom glimlag Sam?                                      |
+| Question                    | Hoekom glimlag Riyaad?                                   |
 | Option a                    | Die trein is laat                                        |
 | Option b                    | Sy horlosie is stukkend                                  |
 | Option c ✔                  | Die trein het gekom                                      |
 | Answer                      | Die trein het gekom                                      |
 | Hint                        | Lees die laaste sin.                                     |
-| Why (after answering)       | Sam glimlag toe die trein kom.                           |
+| Why (after answering)       | Riyaad glimlag toe die trein kom.                        |
 | Mix-up if a: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie.           |
 | Mix-up if b: STORIE_DETAIL  | Het 'n besonderheid gekies wat die storie nie so sê nie. |
 
@@ -6411,13 +6411,13 @@ The gap is shown as `___`.
 |                            | Afrikaans                                                                         |
 | -------------------------- | --------------------------------------------------------------------------------- |
 | Passage                    | sam-trein                                                                         |
-| Question                   | Hoe voel Sam aan die einde?                                                       |
+| Question                   | Hoe voel Riyaad aan die einde?                                                    |
 | Option a ✔                 | 😀 bly                                                                            |
 | Option b                   | 😠 kwaad                                                                          |
 | Option c                   | 😨 bang                                                                           |
 | Answer                     | bly                                                                               |
-| Hint                       | Wat doen Sam toe die trein kom?                                                   |
-| Why (after answering)      | Sam glimlag: hy is bly.                                                           |
+| Hint                       | Wat doen Riyaad toe die trein kom?                                                |
+| Why (after answering)      | Riyaad glimlag: hy is bly.                                                        |
 | Mix-up if b: GEVOEL_VERWAR | Het twee gevoelswoorde verwar, of 'n gevoel gekies wat nie by die storie pas nie. |
 | Mix-up if c: GEVOEL_VERWAR | Het twee gevoelswoorde verwar, of 'n gevoel gekies wat nie by die storie pas nie. |
 
@@ -6426,24 +6426,24 @@ The gap is shown as `___`.
 |                            | Afrikaans                                                                  |
 | -------------------------- | -------------------------------------------------------------------------- |
 | Passage                    | sam-trein                                                                  |
-| Question                   | Sam wag lank vir die trein.                                                |
+| Question                   | Riyaad wag lank vir die trein.                                             |
 | Answer                     | Waar                                                                       |
 | Hint                       | Is die trein betyds of laat?                                               |
-| Why (after answering)      | Die trein is laat, so Sam wag lank.                                        |
+| Why (after answering)      | Die trein is laat, so Riyaad wag lank.                                     |
 | Mix-up if false: AFLEIDING | Het 'n afleiding gemaak wat die leidrade in die storie nie ondersteun nie. |
 
 ### AFRHL-G1-T3-04-03-Q8: Choose all that apply
 
-|                       | Afrikaans                                              |
-| --------------------- | ------------------------------------------------------ |
-| Passage               | sam-trein                                              |
-| Question              | Wat wys Sam wag lank?                                  |
-| Option a ✔            | Sam kyk op sy horlosie.                                |
-| Option b              | Sam glimlag.                                           |
-| Option c ✔            | Die trein is laat.                                     |
-| Answer                | Sam kyk op sy horlosie., Die trein is laat.            |
-| Hint                  | Soek die leidrade in die storie.                       |
-| Why (after answering) | Die trein is laat en Sam kyk elke keer op sy horlosie. |
+|                       | Afrikaans                                                 |
+| --------------------- | --------------------------------------------------------- |
+| Passage               | sam-trein                                                 |
+| Question              | Wat wys Riyaad wag lank?                                  |
+| Option a ✔            | Riyaad kyk op sy horlosie.                                |
+| Option b              | Riyaad glimlag.                                           |
+| Option c ✔            | Die trein is laat.                                        |
+| Answer                | Riyaad kyk op sy horlosie., Die trein is laat.            |
+| Hint                  | Soek die leidrade in die storie.                          |
+| Why (after answering) | Die trein is laat en Riyaad kyk elke keer op sy horlosie. |
 
 ## AFRHL-G1-T3-04-04
 
@@ -11025,16 +11025,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-03-Q3: Choose one
 
-|                       | Afrikaans               |
-| --------------------- | ----------------------- |
-| Passage               | huis                    |
-| Question              | Wat dra Sipho?          |
-| Option a ✔            | Die bakstene            |
-| Option b              | Die dak                 |
-| Option c              | Die deur                |
-| Answer                | Die bakstene            |
-| Hint                  | Lees die tweede sin.    |
-| Why (after answering) | Sipho dra die bakstene. |
+|                       | Afrikaans                |
+| --------------------- | ------------------------ |
+| Passage               | huis                     |
+| Question              | Wat dra Stefan?          |
+| Option a ✔            | Die bakstene             |
+| Option b              | Die dak                  |
+| Option c              | Die deur                 |
+| Answer                | Die bakstene             |
+| Hint                  | Lees die tweede sin.     |
+| Why (after answering) | Stefan dra die bakstene. |
 
 ### AFRHL-G1-T4-04-03-Q4: Choose one
 
@@ -11260,7 +11260,7 @@ The gap is shown as `___`.
 | Passage                         | oupa-hoed                                                                       |
 | Question                        | Wat is die probleem?                                                            |
 | Option a ✔                      | Oupa se hoed waai af                                                            |
-| Option b                        | Sipho het 'n stok                                                               |
+| Option b                        | Pieter het 'n stok                                                              |
 | Option c                        | Oupa lag                                                                        |
 | Answer                          | Oupa se hoed waai af                                                            |
 | Hint                            | Lees die eerste sin.                                                            |
@@ -11273,13 +11273,13 @@ The gap is shown as `___`.
 |                             | Afrikaans                                      |
 | --------------------------- | ---------------------------------------------- |
 | Passage                     | oupa-hoed                                      |
-| Question                    | Hoekom haal Sipho 'n stok?                     |
+| Question                    | Hoekom haal Pieter 'n stok?                    |
 | Option a                    | Om vir Oupa te gee                             |
 | Option b ✔                  | Om die hoed uit te trek                        |
 | Option c                    | Om vuur te maak                                |
 | Answer                      | Om die hoed uit te trek                        |
 | Hint                        | Lees die vierde sin.                           |
-| Why (after answering)       | Sipho trek die hoed met die stok uit die dam.  |
+| Why (after answering)       | Pieter trek die hoed met die stok uit die dam. |
 | Mix-up if a: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie. |
 | Mix-up if c: OORSAAK_GEVOLG | Het 'n rede gekies wat die storie nie gee nie. |
 
@@ -11296,16 +11296,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-05-Q7: Put in order
 
-|                       | Afrikaans                                                    |
-| --------------------- | ------------------------------------------------------------ |
-| Passage               | oupa-hoed                                                    |
-| Question              | Sit die storie in volgorde.                                  |
-| Option a (place 3)    | Oupa lag.                                                    |
-| Option b (place 1)    | Die wind waai die hoed af.                                   |
-| Option c (place 2)    | Sipho haal 'n stok.                                          |
-| Answer                | Die wind waai die hoed af. → Sipho haal 'n stok. → Oupa lag. |
-| Hint                  | Wat het eerste gebeur?                                       |
-| Why (after answering) | Die hoed waai af, Sipho haal 'n stok en Oupa lag.            |
+|                       | Afrikaans                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| Passage               | oupa-hoed                                                     |
+| Question              | Sit die storie in volgorde.                                   |
+| Option a (place 3)    | Oupa lag.                                                     |
+| Option b (place 1)    | Die wind waai die hoed af.                                    |
+| Option c (place 2)    | Pieter haal 'n stok.                                          |
+| Answer                | Die wind waai die hoed af. → Pieter haal 'n stok. → Oupa lag. |
+| Hint                  | Wat het eerste gebeur?                                        |
+| Why (after answering) | Die hoed waai af, Pieter haal 'n stok en Oupa lag.            |
 
 ### AFRHL-G1-T4-04-05-Q8: Choose one
 
@@ -11339,16 +11339,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G1-T4-04-06-Q2: Put in order
 
-|                       | Afrikaans                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| Passage               | huis                                                                |
-| Question              | Sit die storie in volgorde.                                         |
-| Option a (place 1)    | Sipho dra die bakstene.                                             |
-| Option b (place 2)    | Die huis kry 'n dak.                                                |
-| Option c (place 3)    | Die huis is klaar.                                                  |
-| Answer                | Sipho dra die bakstene. → Die huis kry 'n dak. → Die huis is klaar. |
-| Hint                  | Wat het eerste gebeur?                                              |
-| Why (after answering) | Sipho dra die bakstene, die huis kry 'n dak, dan is dit klaar.      |
+|                       | Afrikaans                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| Passage               | huis                                                                 |
+| Question              | Sit die storie in volgorde.                                          |
+| Option a (place 1)    | Stefan dra die bakstene.                                             |
+| Option b (place 2)    | Die huis kry 'n dak.                                                 |
+| Option c (place 3)    | Die huis is klaar.                                                   |
+| Answer                | Stefan dra die bakstene. → Die huis kry 'n dak. → Die huis is klaar. |
+| Hint                  | Wat het eerste gebeur?                                               |
+| Why (after answering) | Stefan dra die bakstene, die huis kry 'n dak, dan is dit klaar.      |
 
 ### AFRHL-G1-T4-04-06-Q3: True or false
 

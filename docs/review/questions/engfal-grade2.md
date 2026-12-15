@@ -16,13 +16,13 @@ Written for this app, not copied from a book.
 
 **The big box**
 
-> A big box comes to Sipho's house. It has holes in the top. Something inside goes, "Woof!" Sipho smiles.
+> A big box comes to Ethan's house. It has holes in the top. Something inside goes, "Woof!" Ethan smiles.
 
 ### Passage paper
 
 **The torn picture**
 
-> Zweli drew a lion for the classroom wall. In the night, the wind tore it. Zweli was sad. His friend Ayo said, "Let's fix it!" They used tape. Now the lion is on the wall again.
+> Daniel drew a lion for the classroom wall. In the night, the wind tore it. Daniel was sad. His friend Ayo said, "Let's fix it!" They used tape. Now the lion is on the wall again.
 
 ### Passage queen
 
@@ -40,7 +40,7 @@ Written for this app, not copied from a book.
 
 **Clean beach**
 
-> Mpho saw plastic bottles on the beach. "The fish can get sick!" she said. She made a short video. Her class watched it. On Saturday, they all came to clean the beach.
+> Hannah saw plastic bottles on the beach. "The fish can get sick!" she said. She made a short video. Her class watched it. On Saturday, they all came to clean the beach.
 
 ### Passage phones
 
@@ -69,7 +69,7 @@ Written for this app, not copied from a book.
 
 **The stuck kite**
 
-> Tumi's kite was stuck in a tall tree. She could not reach it. Tumi was sad. Her friend Bongi had an idea. "Let's ask Mr Nkosi for his long broom!" Mr Nkosi came with the broom. He pushed the kite, and it fell down. "Thank you!" said the girls.
+> Leah's kite was stuck in a tall tree. She could not reach it. Leah was sad. Her friend Kayla had an idea. "Let's ask Mr Nkosi for his long broom!" Mr Nkosi came with the broom. He pushed the kite, and it fell down. "Thank you!" said the girls.
 
 ### Passage statue
 
@@ -81,7 +81,7 @@ Written for this app, not copied from a book.
 
 **New glasses**
 
-> Lerato has new glasses. At school, Tom laughed and said, "Four eyes!" Lerato looked at the floor. Her friend Sam said, "Stop it, Tom. Glasses help Lerato to see." Tom's face went red. Later he said, "Sorry, Lerato. Your glasses are nice."
+> Emma has new glasses. At school, Tom laughed and said, "Four eyes!" Emma looked at the floor. Her friend Sam said, "Stop it, Tom. Glasses help Emma to see." Tom's face went red. Later he said, "Sorry, Emma. Your glasses are nice."
 
 ### Passage song
 
@@ -1250,14 +1250,14 @@ The gap is shown as `___`.
 |                       | English                 |
 | --------------------- | ----------------------- |
 | Passage               | box                     |
-| Question              | How does Sipho feel?    |
+| Question              | How does Ethan feel?    |
 | Option a ✔            | happy                   |
 | Option b              | sad                     |
 | Option c              | angry                   |
 | Option d              | scared                  |
 | Answer                | happy                   |
 | Hint                  | Read the last sentence. |
-| Why (after answering) | Sipho smiles.           |
+| Why (after answering) | Ethan smiles.           |
 
 ### ENGFAL-G2-T1-04-04-Q2: Choose one
 
@@ -1267,11 +1267,11 @@ The gap is shown as `___`.
 | Question                 | Where does the box go?                                                       |
 | Option a                 | to the shop                                                                  |
 | Option b                 | to school                                                                    |
-| Option c ✔               | to Sipho's house                                                             |
+| Option c ✔               | to Ethan's house                                                             |
 | Option d                 | to the park                                                                  |
-| Answer                   | to Sipho's house                                                             |
+| Answer                   | to Ethan's house                                                             |
 | Hint                     | Read the first line of the story again.                                      |
-| Why (after answering)    | The story says: A big box comes to Sipho's house.                            |
+| Why (after answering)    | The story says: A big box comes to Ethan's house.                            |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -1282,12 +1282,12 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------------------------------- |
 | Passage               | box                                                                 |
 | Question              | Put the story in order.                                             |
-| Option a (place 3)    | Sipho smiles.                                                       |
+| Option a (place 3)    | Ethan smiles.                                                       |
 | Option b (place 1)    | A big box comes.                                                    |
 | Option c (place 2)    | Something goes, "Woof!"                                             |
-| Answer                | A big box comes. → Something goes, "Woof!" → Sipho smiles.          |
+| Answer                | A big box comes. → Something goes, "Woof!" → Ethan smiles.          |
 | Hint                  | What happens first in the story?                                    |
-| Why (after answering) | First the box comes. Then something goes "Woof!" Then Sipho smiles. |
+| Why (after answering) | First the box comes. Then something goes "Woof!" Then Ethan smiles. |
 
 ### ENGFAL-G2-T1-04-04-Q4: Put in order
 
@@ -10909,14 +10909,14 @@ The gap is shown as `___`.
 |                       | English                  |
 | --------------------- | ------------------------ |
 | Passage               | paper                    |
-| Question              | What did Zweli draw?     |
+| Question              | What did Daniel draw?    |
 | Option a ✔            | a lion                   |
 | Option b              | a tiger                  |
 | Option c              | a house                  |
 | Option d              | a tree                   |
 | Answer                | a lion                   |
 | Hint                  | Read the first sentence. |
-| Why (after answering) | Zweli drew a lion.       |
+| Why (after answering) | Daniel drew a lion.      |
 
 ### ENGFAL-G2-T4-04-01-Q2: Choose one
 
@@ -10937,10 +10937,10 @@ The gap is shown as `___`.
 |                             | English                                                                      |
 | --------------------------- | ---------------------------------------------------------------------------- |
 | Passage                     | paper                                                                        |
-| Question                    | Zweli was happy when it tore.                                                |
+| Question                    | Daniel was happy when it tore.                                               |
 | Answer                      | False                                                                        |
 | Hint                        | Read the story again.                                                        |
-| Why (after answering)       | No. The story says Zweli was sad.                                            |
+| Why (after answering)       | No. The story says Daniel was sad.                                           |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ### ENGFAL-G2-T4-04-01-Q4: Choose one
@@ -10955,7 +10955,7 @@ The gap is shown as `___`.
 | Option d                 | on a tree                                                                    |
 | Answer                   | on the classroom wall                                                        |
 | Hint                     | Read the first sentence.                                                     |
-| Why (after answering)    | Zweli drew the lion for the classroom wall.                                  |
+| Why (after answering)    | Daniel drew the lion for the classroom wall.                                 |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -10989,7 +10989,7 @@ The gap is shown as `___`.
 | Option d ✔               | in a tall tree                                                               |
 | Answer                   | in a tall tree                                                               |
 | Hint                     | Read the first sentence.                                                     |
-| Why (after answering)    | The story says: Tumi's kite was stuck in a tall tree.                        |
+| Why (after answering)    | The story says: Leah's kite was stuck in a tall tree.                        |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -11000,13 +11000,13 @@ The gap is shown as `___`.
 | ---------------------------- | ---------------------------------------------------------------------------- |
 | Passage                      | kite                                                                         |
 | Question                     | Who had an idea?                                                             |
-| Option a ✔                   | Bongi                                                                        |
-| Option b                     | Tumi                                                                         |
+| Option a ✔                   | Kayla                                                                        |
+| Option b                     | Leah                                                                         |
 | Option c                     | Mr Nkosi                                                                     |
 | Option d                     | Zweli                                                                        |
-| Answer                       | Bongi                                                                        |
+| Answer                       | Kayla                                                                        |
 | Hint                         | Read the story again.                                                        |
-| Why (after answering)        | The story says: Her friend Bongi had an idea.                                |
+| Why (after answering)        | The story says: Her friend Kayla had an idea.                                |
 | Mix-up if b: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
 | Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
 | Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -11043,7 +11043,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | paper                                                                        |
-| Question                 | Who helped Zweli?                                                            |
+| Question                 | Who helped Daniel?                                                           |
 | Option a                 | Sipho                                                                        |
 | Option b ✔               | Ayo                                                                          |
 | Option c                 | the teacher                                                                  |
@@ -11057,16 +11057,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T4-04-02-Q3: Put in order
 
-|                       | English                                                                 |
-| --------------------- | ----------------------------------------------------------------------- |
-| Passage               | paper                                                                   |
-| Question              | Put the story in order.                                                 |
-| Option a (place 2)    | The wind tore it.                                                       |
-| Option b (place 3)    | They fixed it with tape.                                                |
-| Option c (place 1)    | Zweli drew a lion.                                                      |
-| Answer                | Zweli drew a lion. → The wind tore it. → They fixed it with tape.       |
-| Hint                  | What happened first in the story?                                       |
-| Why (after answering) | Zweli drew a lion. Then the wind tore it. Then they fixed it with tape. |
+|                       | English                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| Passage               | paper                                                                    |
+| Question              | Put the story in order.                                                  |
+| Option a (place 2)    | The wind tore it.                                                        |
+| Option b (place 3)    | They fixed it with tape.                                                 |
+| Option c (place 1)    | Daniel drew a lion.                                                      |
+| Answer                | Daniel drew a lion. → The wind tore it. → They fixed it with tape.       |
+| Hint                  | What happened first in the story?                                        |
+| Why (after answering) | Daniel drew a lion. Then the wind tore it. Then they fixed it with tape. |
 
 ### ENGFAL-G2-T4-04-02-Q4: Choose one
 
@@ -11106,11 +11106,11 @@ The gap is shown as `___`.
 | Passage               | kite                                                                 |
 | Question              | Put the story in order.                                              |
 | Option a (place 3)    | The kite fell down.                                                  |
-| Option b (place 2)    | Bongi had an idea.                                                   |
+| Option b (place 2)    | Kayla had an idea.                                                   |
 | Option c (place 1)    | The kite was stuck.                                                  |
-| Answer                | The kite was stuck. → Bongi had an idea. → The kite fell down.       |
+| Answer                | The kite was stuck. → Kayla had an idea. → The kite fell down.       |
 | Hint                  | What happened first in the story?                                    |
-| Why (after answering) | The kite was stuck. Then Bongi had an idea. Then the kite fell down. |
+| Why (after answering) | The kite was stuck. Then Kayla had an idea. Then the kite fell down. |
 
 ### ENGFAL-G2-T4-04-02-Q7: Choose one
 
@@ -11134,7 +11134,7 @@ The gap is shown as `___`.
 |                              | English                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------- |
 | Passage                      | kite                                                                         |
-| Question                     | Tumi and Bongi said thank you.                                               |
+| Question                     | Leah and Kayla said thank you.                                               |
 | Answer                       | True                                                                         |
 | Hint                         | Read the last sentence.                                                      |
 | Why (after answering)        | Yes. "Thank you!" said the girls.                                            |
@@ -11464,14 +11464,14 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | glasses                                                                      |
-| Question                 | Why does Lerato wear glasses?                                                |
+| Question                 | Why does Emma wear glasses?                                                  |
 | Option a                 | to look funny                                                                |
 | Option b                 | to keep the sun out                                                          |
 | Option c                 | to play a game                                                               |
 | Option d ✔               | to help her see                                                              |
 | Answer                   | to help her see                                                              |
 | Hint                     | What did Sam say about glasses?                                              |
-| Why (after answering)    | Sam said: Glasses help Lerato to see.                                        |
+| Why (after answering)    | Sam said: Glasses help Emma to see.                                          |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -11481,10 +11481,10 @@ The gap is shown as `___`.
 |                                     | English                                                                                       |
 | ----------------------------------- | --------------------------------------------------------------------------------------------- |
 | Passage                             | glasses                                                                                       |
-| Question                            | Sam was unkind to Lerato.                                                                     |
+| Question                            | Sam was unkind to Emma.                                                                       |
 | Answer                              | False                                                                                         |
 | Hint                                | What did Sam do?                                                                              |
-| Why (after answering)               | No. Sam was kind. He spoke up for Lerato.                                                     |
+| Why (after answering)               | No. Sam was kind. He spoke up for Emma.                                                       |
 | Mix-up if true: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
 
 ## ENGFAL-G2-T4-04-06
@@ -11540,10 +11540,10 @@ The gap is shown as `___`.
 |                              | English                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------- |
 | Passage                      | glasses                                                                      |
-| Question                     | Who laughed at Lerato?                                                       |
+| Question                     | Who laughed at Emma?                                                         |
 | Option a ✔                   | Tom                                                                          |
 | Option b                     | Sam                                                                          |
-| Option c                     | Lerato                                                                       |
+| Option c                     | Emma                                                                         |
 | Option d                     | the teacher                                                                  |
 | Answer                       | Tom                                                                          |
 | Hint                         | Read the story again.                                                        |
@@ -11564,23 +11564,23 @@ The gap is shown as `___`.
 | Option d                     | Glasses help me see.                                                         |
 | Answer                       | Your glasses are nice.                                                       |
 | Hint                         | Read the last sentence.                                                      |
-| Why (after answering)        | At the end Tom said, "Sorry, Lerato. Your glasses are nice."                 |
+| Why (after answering)        | At the end Tom said, "Sorry, Emma. Your glasses are nice."                   |
 | Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
 | Mix-up if d: CHARACTER_MIXED | Mixes up the people in the story: who did or said what.                      |
 
 ### ENGFAL-G2-T4-04-06-Q6: Put in order
 
-|                       | English                                                          |
-| --------------------- | ---------------------------------------------------------------- |
-| Passage               | glasses                                                          |
-| Question              | Put the story in order.                                          |
-| Option a (place 3)    | Tom said sorry.                                                  |
-| Option b (place 2)    | Sam told Tom to stop.                                            |
-| Option c (place 1)    | Tom laughed at Lerato.                                           |
-| Answer                | Tom laughed at Lerato. → Sam told Tom to stop. → Tom said sorry. |
-| Hint                  | What happened first in the story?                                |
-| Why (after answering) | Tom laughed. Sam told him to stop. Later Tom said sorry.         |
+|                       | English                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| Passage               | glasses                                                        |
+| Question              | Put the story in order.                                        |
+| Option a (place 3)    | Tom said sorry.                                                |
+| Option b (place 2)    | Sam told Tom to stop.                                          |
+| Option c (place 1)    | Tom laughed at Emma.                                           |
+| Answer                | Tom laughed at Emma. → Sam told Tom to stop. → Tom said sorry. |
+| Hint                  | What happened first in the story?                              |
+| Why (after answering) | Tom laughed. Sam told him to stop. Later Tom said sorry.       |
 
 ### ENGFAL-G2-T4-04-06-Q7: True or false
 
@@ -11590,7 +11590,7 @@ The gap is shown as `___`.
 | Question                             | Tom was sorry in the end.                                                                     |
 | Answer                               | True                                                                                          |
 | Hint                                 | What did Tom say later?                                                                       |
-| Why (after answering)                | Yes. Tom said, "Sorry, Lerato."                                                               |
+| Why (after answering)                | Yes. Tom said, "Sorry, Emma."                                                                 |
 | Mix-up if false: FEELING_CLUE_MISSED | Does not yet use clues in the story (what people do or say) to tell how someone feels or why. |
 
 ### ENGFAL-G2-T4-04-06-Q8: Choose one
@@ -11614,17 +11614,17 @@ The gap is shown as `___`.
 
 ### ENGFAL-G2-T4-04-07-Q1: Choose one
 
-|                       | English                                |
-| --------------------- | -------------------------------------- |
-| Passage               | plastic                                |
-| Question              | What was on the beach?                 |
-| Option a ✔            | plastic bottles                        |
-| Option b              | shells                                 |
-| Option c              | fish                                   |
-| Option d              | toys                                   |
-| Answer                | plastic bottles                        |
-| Hint                  | Read the first sentence.               |
-| Why (after answering) | Mpho saw plastic bottles on the beach. |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Passage               | plastic                                  |
+| Question              | What was on the beach?                   |
+| Option a ✔            | plastic bottles                          |
+| Option b              | shells                                   |
+| Option c              | fish                                     |
+| Option d              | toys                                     |
+| Answer                | plastic bottles                          |
+| Hint                  | Read the first sentence.                 |
+| Why (after answering) | Hannah saw plastic bottles on the beach. |
 
 ### ENGFAL-G2-T4-04-07-Q2: Choose one
 
@@ -11645,7 +11645,7 @@ The gap is shown as `___`.
 |                              | English                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------- |
 | Passage                      | plastic                                                                      |
-| Question                     | Mpho's class watched the video.                                              |
+| Question                     | Hannah's class watched the video.                                            |
 | Answer                       | True                                                                         |
 | Hint                         | Read the story again.                                                        |
 | Why (after answering)        | Yes. The story says: Her class watched it.                                   |
@@ -11656,13 +11656,13 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | plastic                                                                      |
-| Question                 | What did Mpho say?                                                           |
+| Question                 | What did Hannah say?                                                         |
 | Option a                 | Let's swim!                                                                  |
 | Option b                 | I like plastic!                                                              |
 | Option c                 | Look at the shells!                                                          |
 | Option d ✔               | The fish can get sick!                                                       |
 | Answer                   | The fish can get sick!                                                       |
-| Hint                     | Find what Mpho said.                                                         |
+| Hint                     | Find what Hannah said.                                                       |
 | Why (after answering)    | The story says: "The fish can get sick!" she said.                           |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
@@ -11673,10 +11673,10 @@ The gap is shown as `___`.
 |                             | English                                                                      |
 | --------------------------- | ---------------------------------------------------------------------------- |
 | Passage                     | plastic                                                                      |
-| Question                    | Mpho saw the bottles at school.                                              |
+| Question                    | Hannah saw the bottles at school.                                            |
 | Answer                      | False                                                                        |
 | Hint                        | Read the story again.                                                        |
-| Why (after answering)       | No. Mpho saw the bottles on the beach.                                       |
+| Why (after answering)       | No. Hannah saw the bottles on the beach.                                     |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ### ENGFAL-G2-T4-04-07-Q6: Choose one
@@ -11737,7 +11737,7 @@ The gap is shown as `___`.
 |                       | English                   |
 | --------------------- | ------------------------- |
 | Passage               | plastic                   |
-| Question              | What did Mpho make?       |
+| Question              | What did Hannah make?     |
 | Option a ✔            | a short video             |
 | Option b              | a poster                  |
 | Option c              | a song                    |
@@ -11752,27 +11752,27 @@ The gap is shown as `___`.
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | plastic                                                                      |
 | Question                 | Who came to clean the beach?                                                 |
-| Option a                 | only Mpho                                                                    |
-| Option b ✔               | Mpho and her class                                                           |
+| Option a                 | only Hannah                                                                  |
+| Option b ✔               | Hannah and her class                                                         |
 | Option c                 | nobody                                                                       |
-| Answer                   | Mpho and her class                                                           |
+| Answer                   | Hannah and her class                                                         |
 | Hint                     | Read the last line of the story.                                             |
-| Why (after answering)    | The story says they all came: Mpho and her class.                            |
+| Why (after answering)    | The story says they all came: Hannah and her class.                          |
 | Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ### ENGFAL-G2-T4-04-08-Q3: Put in order
 
-|                       | English                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| Passage               | plastic                                                                                |
-| Question              | Put the story in order.                                                                |
-| Option a (place 1)    | Mpho saw plastic on the beach.                                                         |
-| Option b (place 3)    | They all cleaned the beach.                                                            |
-| Option c (place 2)    | She made a short video.                                                                |
-| Answer                | Mpho saw plastic on the beach. → She made a short video. → They all cleaned the beach. |
-| Hint                  | What happened first in the story?                                                      |
-| Why (after answering) | Mpho saw the plastic. She made a video. Then they all cleaned the beach.               |
+|                       | English                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Passage               | plastic                                                                                  |
+| Question              | Put the story in order.                                                                  |
+| Option a (place 1)    | Hannah saw plastic on the beach.                                                         |
+| Option b (place 3)    | They all cleaned the beach.                                                              |
+| Option c (place 2)    | She made a short video.                                                                  |
+| Answer                | Hannah saw plastic on the beach. → She made a short video. → They all cleaned the beach. |
+| Hint                  | What happened first in the story?                                                        |
+| Why (after answering) | Hannah saw the plastic. She made a video. Then they all cleaned the beach.               |
 
 ### ENGFAL-G2-T4-04-08-Q4: Put in order
 

@@ -184,7 +184,7 @@
     "t1-story": {
       "en": {
         "title": "The Spelling Test",
-        "text": "Kabelo was worried. Tomorrow was the big spelling test, and he found spelling hard.\n\nHis sister Mpho had an idea. She wrote each word on a small card. \"Let's play a game,\" she said.\n\nThey played the game after supper. Mpho showed a card, and Kabelo spelt the word. When he got it right, he got a point.\n\nThe next day, Kabelo wrote every word carefully. He got 18 out of 20!\n\n\"Thank you, Mpho,\" he said. \"Your game helped me a lot.\""
+        "text": "Ethan was worried. Tomorrow was the big spelling test, and he found spelling hard.\n\nHis sister Sophie had an idea. She wrote each word on a small card. \"Let's play a game,\" she said.\n\nThey played the game after supper. Sophie showed a card, and Ethan spelt the word. When he got it right, he got a point.\n\nThe next day, Ethan wrote every word carefully. He got 18 out of 20!\n\n\"Thank you, Sophie,\" he said. \"Your game helped me a lot.\""
       }
     },
     "t1-news": {
@@ -214,7 +214,7 @@
     "t2-play": {
       "en": {
         "title": "The Missing Lunchbox (a play)",
-        "text": "CHARACTERS: Sizwe, Amy, Teacher\n\n(A classroom at break time.)\nSIZWE: (looking in his bag) My lunchbox is gone!\nAMY: Did you leave it on the bus?\nSIZWE: (shaking his head) No. I had it in class.\nTEACHER: (holding up a blue lunchbox) Is this yours, Sizwe? I found it in the library.\nSIZWE: (smiling) Yes! Thank you, Miss!\nAMY: (laughing) You always forget things in the library!"
+        "text": "CHARACTERS: Jack, Amy, Teacher\n\n(A classroom at break time.)\nJACK: (looking in his bag) My lunchbox is gone!\nAMY: Did you leave it on the bus?\nJACK: (shaking his head) No. I had it in class.\nTEACHER: (holding up a blue lunchbox) Is this yours, Jack? I found it in the library.\nJACK: (smiling) Yes! Thank you, Miss!\nAMY: (laughing) You always forget things in the library!"
       }
     },
     "t2-report": {
@@ -273,8 +273,8 @@
     },
     "t1-email": {
       "en": {
-        "title": "An email from Lerato",
-        "text": "From: Lerato\nTo: Mr Mokoena\nSubject: Class trip on Friday\n\nDear Mr Mokoena\n\nThank you for planning our class trip to the science centre. I have one question. Must we bring our own lunch, or will there be food to buy at the centre?\n\nKind regards\nLerato (Grade 5B)"
+        "title": "An email from Emily",
+        "text": "From: Emily\nTo: Mr Mokoena\nSubject: Class trip on Friday\n\nDear Mr Mokoena\n\nThank you for planning our class trip to the science centre. I have one question. Must we bring our own lunch, or will there be food to buy at the centre?\n\nKind regards\nEmily (Grade 5B)"
       }
     },
     "t1-farm": {
@@ -286,7 +286,7 @@
     "t1-kite": {
       "en": {
         "title": "The Torn Kite",
-        "text": "Ayanda and her little brother Kagiso made a kite from newspaper, sticks and string. It was red and yellow, with a long tail made of plastic bags.\n\nOn Saturday the wind was strong. The kite flew high above the soccer field. Kagiso clapped his hands. \"It's touching the clouds!\" he shouted.\n\nSuddenly a gust of wind pulled the string out of Ayanda's hands. The kite crashed into a thorn tree and tore.\n\nKagiso started to cry. Ayanda looked at the torn kite. Then she smiled. \"Don't worry,\" she said. \"We still have newspaper and glue. Tomorrow we will make a bigger one.\"\n\nKagiso wiped his eyes. \"Can it have two tails?\" he asked."
+        "text": "Chloe and her little brother Oliver made a kite from newspaper, sticks and string. It was red and yellow, with a long tail made of plastic bags.\n\nOn Saturday the wind was strong. The kite flew high above the soccer field. Oliver clapped his hands. \"It's touching the clouds!\" he shouted.\n\nSuddenly a gust of wind pulled the string out of Chloe's hands. The kite crashed into a thorn tree and tore.\n\nOliver started to cry. Chloe looked at the torn kite. Then she smiled. \"Don't worry,\" she said. \"We still have newspaper and glue. Tomorrow we will make a bigger one.\"\n\nOliver wiped his eyes. \"Can it have two tails?\" he asked."
       }
     },
     "t1-river": {
@@ -316,7 +316,7 @@
     "t2-power": {
       "en": {
         "title": "The Cake for Fun Day (a play)",
-        "text": "CHARACTERS: Gogo Thoko, Lwazi (her grandson), Zanele (Lwazi's friend)\n\n(Gogo Thoko's kitchen, late in the afternoon. Gogo sits at the table, looking sad.)\nLWAZI: (rushing in) Gogo, why are you sitting in the dark?\nGOGO THOKO: (sighing) The power is off again, my boy. Now I cannot bake the cake for the school fun day.\nZANELE: (excitedly) We can help! There is a gas stove at my house.\nLWAZI: (picking up the mixing bowl) Come, Gogo! We will carry everything to Zanele's house.\nGOGO THOKO: (standing up slowly and smiling) You children are clever. Let's go, before the sun sets!"
+        "text": "CHARACTERS: Gogo Thoko, Lwazi (her grandson), Aaliyah (Lwazi's friend)\n\n(Gogo Thoko's kitchen, late in the afternoon. Gogo sits at the table, looking sad.)\nLWAZI: (rushing in) Gogo, why are you sitting in the dark?\nGOGO THOKO: (sighing) The power is off again, my boy. Now I cannot bake the cake for the school fun day.\nAALIYAH: (excitedly) We can help! There is a gas stove at my house.\nLWAZI: (picking up the mixing bowl) Come, Gogo! We will carry everything to Aaliyah's house.\nGOGO THOKO: (standing up slowly and smiling) You children are clever. Let's go, before the sun sets!"
       }
     },
     "t2-litter": {
@@ -502,15 +502,15 @@
       "format": "choose_one",
       "passage": "t1-email",
       "en": {
-        "prompt": "What is the main message of Lerato's email?",
+        "prompt": "What is the main message of Emily's email?",
         "options": {
           "a": "She says that she is too ill to go on the trip.",
           "b": "She invites Mr Mokoena to a party at the science centre.",
           "c": "She tells Mr Mokoena what she saw at the science centre.",
           "d": "She asks about lunch on the trip."
         },
-        "hint": "What does Lerato want Mr Mokoena to tell her?",
-        "why": "Lerato thanks Mr Mokoena and asks one question: must the class bring lunch, or can they buy food there?"
+        "hint": "What does Emily want Mr Mokoena to tell her?",
+        "why": "Emily thanks Mr Mokoena and asks one question: must the class bring lunch, or can they buy food there?"
       },
       "answer": "d",
       "mixUps": {
@@ -727,7 +727,7 @@
       "format": "choose_one",
       "passage": "t1-story",
       "en": {
-        "prompt": "Why was Kabelo worried?",
+        "prompt": "Why was Ethan worried?",
         "options": {
           "a": "He found spelling hard and had a test",
           "b": "He lost his cards",
@@ -747,9 +747,9 @@
       "en": {
         "prompt": "Put the events in the order they happened.",
         "options": {
-          "a": "Kabelo gets 18 out of 20",
-          "b": "Kabelo is worried about the test",
-          "c": "Mpho makes word cards",
+          "a": "Ethan gets 18 out of 20",
+          "b": "Ethan is worried about the test",
+          "c": "Sophie makes word cards",
           "d": "They play the game after supper"
         },
         "hint": "Beginning, middle, end.",
@@ -763,7 +763,7 @@
       "format": "choose_one",
       "passage": "t1-story",
       "en": {
-        "prompt": "Which word best describes Mpho?",
+        "prompt": "Which word best describes Sophie?",
         "options": {
           "a": "helpful",
           "b": "lazy",
@@ -771,7 +771,7 @@
           "d": "shy"
         },
         "hint": "What did she do for her brother?",
-        "why": "Mpho made a game to help Kabelo, so she is helpful."
+        "why": "Sophie made a game to help Ethan, so she is helpful."
       },
       "answer": "a"
     },
@@ -784,12 +784,12 @@
         "prompt": "What made the kite crash into the tree?",
         "options": {
           "a": "The wind pulled the string away.",
-          "b": "Kagiso threw a stone at the kite.",
+          "b": "Oliver threw a stone at the kite.",
           "c": "The long plastic tail was too heavy for the kite.",
           "d": "It started to rain over the soccer field."
         },
         "hint": "Find the word 'Suddenly'. What happened just before the crash?",
-        "why": "A gust of wind pulled the string out of Ayanda's hands, so the kite flew away and crashed into a thorn tree."
+        "why": "A gust of wind pulled the string out of Chloe's hands, so the kite flew away and crashed into a thorn tree."
       },
       "answer": "a",
       "mixUps": {
@@ -804,7 +804,7 @@
       "format": "choose_one",
       "passage": "t1-kite",
       "en": {
-        "prompt": "'A gust of wind pulled the string out of Ayanda's hands.' What is a gust?",
+        "prompt": "'A gust of wind pulled the string out of Chloe's hands.' What is a gust?",
         "options": {
           "a": "a kind of bird that flies very high",
           "b": "a sudden, strong wind",
@@ -827,7 +827,7 @@
       "format": "choose_one",
       "passage": "t1-kite",
       "en": {
-        "prompt": "Where were Ayanda and Kagiso when they flew the kite?",
+        "prompt": "Where were Chloe and Oliver when they flew the kite?",
         "options": {
           "a": "in their classroom",
           "b": "on the beach",
@@ -853,12 +853,12 @@
         "prompt": "Put the events of the story in order.",
         "options": {
           "a": "The kite flies high in the strong wind.",
-          "b": "Ayanda plans to make a bigger kite.",
-          "c": "Ayanda and Kagiso make a kite.",
+          "b": "Chloe plans to make a bigger kite.",
+          "c": "Chloe and Oliver make a kite.",
           "d": "The kite tears in a thorn tree."
         },
         "hint": "A plot has a beginning, a problem and an ending.",
-        "why": "First they make the kite. Then it flies high. Then it tears in the tree (the problem). At the end, Ayanda plans a bigger kite."
+        "why": "First they make the kite. Then it flies high. Then it tears in the tree (the problem). At the end, Chloe plans a bigger kite."
       },
       "answer": ["c", "a", "d", "b"]
     },
@@ -868,9 +868,9 @@
       "format": "true_false",
       "passage": "t1-kite",
       "en": {
-        "prompt": "True or false: After the kite tore, Ayanda did not want to make another kite.",
-        "hint": "Read what Ayanda says after she smiles.",
-        "why": "False. Ayanda said, 'Tomorrow we will make a bigger one.' She did not give up."
+        "prompt": "True or false: After the kite tore, Chloe did not want to make another kite.",
+        "hint": "Read what Chloe says after she smiles.",
+        "why": "False. Chloe said, 'Tomorrow we will make a bigger one.' She did not give up."
       },
       "answer": "false",
       "mixUps": {
@@ -2388,14 +2388,14 @@
       "format": "choose_one",
       "passage": "t2-power",
       "en": {
-        "prompt": "How should the actor who plays Zanele say 'We can help!'?",
+        "prompt": "How should the actor who plays Aaliyah say 'We can help!'?",
         "options": {
           "a": "slowly and sadly",
           "b": "in a whisper",
           "c": "angrily",
           "d": "excitedly"
         },
-        "hint": "Look at the word in brackets before Zanele's words.",
+        "hint": "Look at the word in brackets before Aaliyah's words.",
         "why": "The stage direction says (excitedly), so the actor should say the line with an excited voice."
       },
       "answer": "d",
@@ -2438,7 +2438,7 @@
         "options": {
           "a": "The school fun day starts as soon as the sun sets.",
           "b": "Soon it will be dark, and the lights do not work.",
-          "c": "The gas stove at Zanele's house only works in the day.",
+          "c": "The gas stove at Aaliyah's house only works in the day.",
           "d": "She wants to watch the sunset."
         },
         "hint": "Think about the problem in the kitchen at the start of the play.",

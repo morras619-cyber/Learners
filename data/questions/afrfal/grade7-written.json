@@ -32,11 +32,11 @@
       "marks": 2,
       "passage": "t1-verhaal",
       "af": {
-        "prompt": "Hoekom was Themba woedend toe hy Kevin op die fiets sien?",
-        "model": "Dit was sy fiets wat hy self gebou het, en hy het gedink Kevin het dit gesteel.",
-        "points": ["Dit was sy (selfgeboude) fiets", "Hy het gedink Kevin het dit gesteel"]
+        "prompt": "Hoekom was Themba woedend toe hy Arjun op die fiets sien?",
+        "model": "Dit was sy fiets wat hy self gebou het, en hy het gedink Arjun het dit gesteel.",
+        "points": ["Dit was sy (selfgeboude) fiets", "Hy het gedink Arjun het dit gesteel"]
       },
-      "pointsEn": ["It was his (self-built) bicycle", "He thought Kevin had stolen it"]
+      "pointsEn": ["It was his (self-built) bicycle", "He thought Arjun had stolen it"]
     },
     {
       "id": "AFRFAL-G7-T1-02-01-W2",
@@ -45,14 +45,14 @@
       "marks": 2,
       "passage": "t1-verhaal",
       "af": {
-        "prompt": "Hoe het Themba geweet dat Kevin nie lieg nie?",
-        "model": "Hy het in Kevin se oë gesien dat hy die waarheid praat. Kevin het ook aangebied om die fiets terug te gee.",
+        "prompt": "Hoe het Themba geweet dat Arjun nie lieg nie?",
+        "model": "Hy het in Arjun se oë gesien dat hy die waarheid praat. Arjun het ook aangebied om die fiets terug te gee.",
         "points": [
-          "Hy het Kevin se oë gesien",
-          "Kevin het aangebied om die fiets terug te gee / het rooi geword"
+          "Hy het Arjun se oë gesien",
+          "Arjun het aangebied om die fiets terug te gee / het rooi geword"
         ]
       },
-      "pointsEn": ["He saw Kevin's eyes", "Kevin offered to give the bicycle back / blushed"]
+      "pointsEn": ["He saw Arjun's eyes", "Arjun offered to give the bicycle back / blushed"]
     },
     {
       "id": "AFRFAL-G7-T1-02-01-W3",
@@ -62,10 +62,10 @@
       "passage": "t1-verhaal",
       "af": {
         "prompt": "Watter twee dinge het Themba daardie somer gekry? Verduidelik.",
-        "model": "Hy het sy fiets teruggekry (en saam met Kevin 'n tweede een gebou), en hy het 'n vriend gekry.",
-        "points": ["Twee fietse / sy fiets terug", "'n Vriend (Kevin)"]
+        "model": "Hy het sy fiets teruggekry (en saam met Arjun 'n tweede een gebou), en hy het 'n vriend gekry.",
+        "points": ["Twee fietse / sy fiets terug", "'n Vriend (Arjun)"]
       },
-      "pointsEn": ["Two bicycles / his bicycle back", "A friend (Kevin)"]
+      "pointsEn": ["Two bicycles / his bicycle back", "A friend (Arjun)"]
     },
     {
       "id": "AFRFAL-G7-T1-02-02-W1",
@@ -88,14 +88,14 @@
       "passage": "t1-strokie",
       "af": {
         "prompt": "Wat is die boodskap van die strokiesprent “Die selfie”?",
-        "model": "Nadia was so besig met die perfekte selfie dat sy die regte reënboog gemis het. Ons moet die oomblik geniet en nie net op ons fone fokus nie.",
+        "model": "Emma was so besig met die perfekte selfie dat sy die regte reënboog gemis het. Ons moet die oomblik geniet en nie net op ons fone fokus nie.",
         "points": [
-          "Nadia mis die reënboog omdat sy net op haar foon fokus",
+          "Emma mis die reënboog omdat sy net op haar foon fokus",
           "Geniet die oomblik / moenie te veel op jou foon wees nie"
         ]
       },
       "pointsEn": [
-        "Nadia misses the rainbow because she only focuses on her phone",
+        "Emma misses the rainbow because she only focuses on her phone",
         "Enjoy the moment / don't focus too much on the phone"
       ]
     },
@@ -512,8 +512,8 @@
       "marks": 2,
       "passage": "t3-radio",
       "af": {
-        "prompt": "Watter klankeffek wys dat dit net die kat was, en hoe het Ruan gevoel?",
-        "model": "'n Kat wat miaau. Ruan was verlig en het gelag.",
+        "prompt": "Watter klankeffek wys dat dit net die kat was, en hoe het Jamie gevoel?",
+        "model": "'n Kat wat miaau. Jamie was verlig en het gelag.",
         "points": ["'n Kat wat miaau", "Verlig (hy het gelag)"]
       },
       "pointsEn": ["A cat meowing", "Relieved (he laughed)"]
@@ -525,11 +525,11 @@
       "marks": 2,
       "passage": "t3-radio",
       "af": {
-        "prompt": "Vergelyk Anele en Ruan se karakters in die radiodrama.",
-        "model": "Anele is dapper en nuuskierig: sy wil gaan kyk. Ruan is bang en wil in sy bed bly.",
-        "points": ["Anele: dapper / nuuskierig", "Ruan: bang / versigtig"]
+        "prompt": "Vergelyk Anele en Jamie se karakters in die radiodrama.",
+        "model": "Anele is dapper en nuuskierig: sy wil gaan kyk. Jamie is bang en wil in sy bed bly.",
+        "points": ["Anele: dapper / nuuskierig", "Jamie: bang / versigtig"]
       },
-      "pointsEn": ["Anele: brave / curious", "Ruan: scared / careful"]
+      "pointsEn": ["Anele: brave / curious", "Jamie: scared / careful"]
     },
     {
       "id": "AFRFAL-G7-T3-02-02-W1",

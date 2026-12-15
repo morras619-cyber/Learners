@@ -28,17 +28,17 @@ Written for this app, not copied from a book.
 
 ### Passage t1-sms
 
-**SMS'e tussen Nomsa en Ma**
+**SMS'e tussen Emma en Ma**
 
-> Nomsa (14:35): Ma, die bus is laat. Ek sal eers om 15:30 by die huis wees.
+> Emma (14:35): Ma, die bus is laat. Ek sal eers om 15:30 by die huis wees.
 >
 > Ma (14:37): Dankie dat jy laat weet. Is jy veilig?
 >
-> Nomsa (14:38): Ja, ek wag saam met juffrou Smit by die skoolhek.
+> Emma (14:38): Ja, ek wag saam met juffrou Smit by die skoolhek.
 >
 > Ma (14:40): Goed so. Sien jou later. Lief vir jou!
 >
-> Nomsa (14:41): Ook lief vir jou, Ma!
+> Emma (14:41): Ook lief vir jou, Ma!
 
 ### Passage t1-dagboek
 
@@ -135,15 +135,15 @@ Written for this app, not copied from a book.
 
 **Waar is Rakker? (toneel)**
 
-> KARAKTERS: Lwazi, Anna, mev. Venter
+> KARAKTERS: Lwazi, Diya, mev. Venter
 >
 > (Die park. Lwazi sit op 'n bankie en huil.)\
-> ANNA: Lwazi, wat makeer?\
+> DIYA: Lwazi, wat makeer?\
 > LWAZI: (vee sy trane af) Ek het die hek oopgelos. Nou is my hond, Rakker, weg!\
-> ANNA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\
+> DIYA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\
 > LWAZI: Hy is klein en bruin, met een wit oor.\
 > (Hulle loop deur die park en roep.)\
-> ANNA EN LWAZI: Rakker! Rakker!\
+> DIYA EN LWAZI: Rakker! Rakker!\
 > (Mev. Venter kom aangestap met 'n klein bruin hond.)\
 > MEV. VENTER: Soek julle dalk hierdie rakker? Hy het my wors uit my mandjie gesteel!\
 > LWAZI: (spring op) Rakker! Jammer, Mevrou. Dankie, dankie!\
@@ -371,14 +371,14 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-sms                                                                    |
-| Question                 | Hoekom stuur Nomsa vir Ma 'n SMS?                                         |
+| Question                 | Hoekom stuur Emma vir Ma 'n SMS?                                          |
 | Option a ✔               | Die bus is laat                                                           |
 | Option b                 | Sy is siek                                                                |
 | Option c                 | Sy wil by 'n maat gaan speel                                              |
 | Option d                 | Sy het haar tas vergeet                                                   |
 | Answer                   | Die bus is laat                                                           |
-| Hint                     | Lees Nomsa se eerste boodskap.                                            |
-| Why (after answering)    | Die bus is laat, en Nomsa wil vir Ma sê sy sal later by die huis wees.    |
+| Hint                     | Lees Emma se eerste boodskap.                                             |
+| Why (after answering)    | Die bus is laat, en Emma wil vir Ma sê sy sal later by die huis wees.     |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -400,17 +400,17 @@ Written for this app, not copied from a book.
 
 ### AFRFAL-G5-T1-02-01-Q6: Choose one
 
-|                       | Afrikaans                                             |
-| --------------------- | ----------------------------------------------------- |
-| Passage               | t1-sms                                                |
-| Question              | Hoe laat sal Nomsa by die huis wees?                  |
-| Option a ✔            | 15:30                                                 |
-| Option b              | 14:35                                                 |
-| Option c              | 14:41                                                 |
-| Option d              | 14:40                                                 |
-| Answer                | 15:30                                                 |
-| Hint                  | Soek die tyd in Nomsa se eerste boodskap.             |
-| Why (after answering) | Nomsa skryf: 'Ek sal eers om 15:30 by die huis wees.' |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Passage               | t1-sms                                               |
+| Question              | Hoe laat sal Emma by die huis wees?                  |
+| Option a ✔            | 15:30                                                |
+| Option b              | 14:35                                                |
+| Option c              | 14:41                                                |
+| Option d              | 14:40                                                |
+| Answer                | 15:30                                                |
+| Hint                  | Soek die tyd in Emma se eerste boodskap.             |
+| Why (after answering) | Emma skryf: 'Ek sal eers om 15:30 by die huis wees.' |
 
 ### AFRFAL-G5-T1-02-01-Q7: Choose one
 
@@ -1794,7 +1794,7 @@ The gap is shown as `___`.
 | Passage                  | t2-drama                                                                  |
 | Question                 | Hoekom is Rakker weg?                                                     |
 | Option a ✔               | Lwazi het die hek oopgelos.                                               |
-| Option b                 | Anna het hom gevat.                                                       |
+| Option b                 | Diya het hom gevat.                                                       |
 | Option c                 | Mev. Venter het hom gekoop.                                               |
 | Option d                 | Hy was honger en het wors gaan soek.                                      |
 | Answer                   | Lwazi het die hek oopgelos.                                               |
@@ -1812,7 +1812,7 @@ The gap is shown as `___`.
 | Question                 | Hoe voel Lwazi aan die begin van die toneel?                              |
 | Option a ✔               | hartseer en bekommerd                                                     |
 | Option b                 | bly en opgewonde                                                          |
-| Option c                 | kwaad vir Anna                                                            |
+| Option c                 | kwaad vir Diya                                                            |
 | Option d                 | lus vir wors                                                              |
 | Answer                   | hartseer en bekommerd                                                     |
 | Hint                     | Wat doen Lwazi op die bankie?                                             |
@@ -1839,7 +1839,7 @@ The gap is shown as `___`.
 | Question                 | Mev. Venter sê: 'Soek julle dalk hierdie rakker?' Hoekom is dit snaaks?                               |
 | Option a ✔               | Omdat die hond Rakker heet en ook 'n rakker (stout) was                                               |
 | Option b                 | Omdat mev. Venter die hond van die buurt al baie lank goed ken                                        |
-| Option c                 | Omdat mev. Venter baie kwaad vir Anna en Lwazi is                                                     |
+| Option c                 | Omdat mev. Venter baie kwaad vir Diya en Lwazi is                                                     |
 | Answer                   | Omdat die hond Rakker heet en ook 'n rakker (stout) was                                               |
 | Hint                     | Wat beteken 'rakker'? En wat is die hond se naam?                                                     |
 | Why (after answering)    | Rakker is die hond se naam, en 'n rakker is ook 'n stout dier of kind. Die hond het die wors gesteel! |
@@ -1868,14 +1868,14 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                       |
 | ---------------------------- | ------------------------------------------------------------------------------- |
 | Passage                      | t2-drama                                                                        |
-| Question                     | Wat doen Anna om Lwazi te help?                                                 |
+| Question                     | Wat doen Diya om Lwazi te help?                                                 |
 | Option a                     | Sy koop vir hom 'n nuwe hond.                                                   |
 | Option b                     | Sy gaan maak die hek by sy huis toe.                                            |
 | Option c                     | Sy gee vir mev. Venter nuwe wors.                                               |
 | Option d ✔                   | Sy soek saam met hom na Rakker.                                                 |
 | Answer                       | Sy soek saam met hom na Rakker.                                                 |
-| Hint                         | Lees wat Anna sê nadat sy hoor Rakker is weg.                                   |
-| Why (after answering)        | Anna sê: 'Ons sal hom soek.' Toe loop sy en Lwazi deur die park en roep Rakker. |
+| Hint                         | Lees wat Diya sê nadat sy hoor Rakker is weg.                                   |
+| Why (after answering)        | Diya sê: 'Ons sal hom soek.' Toe loop sy en Lwazi deur die park en roep Rakker. |
 | Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.       |
 | Mix-up if b: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.        |
 | Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.       |
@@ -1886,11 +1886,11 @@ The gap is shown as `___`.
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Passage               | t2-drama                                                                                                                                           |
 | Question              | Rangskik die gebeure in die volgorde van die toneel.                                                                                               |
-| Option a (place 3)    | Anna en Lwazi roep Rakker in die park.                                                                                                             |
+| Option a (place 3)    | Diya en Lwazi roep Rakker in die park.                                                                                                             |
 | Option b (place 4)    | Mev. Venter kom aan met 'n klein bruin hond.                                                                                                       |
 | Option c (place 2)    | Lwazi sê hoe Rakker lyk.                                                                                                                           |
 | Option d (place 1)    | Lwazi sit op 'n bankie en huil.                                                                                                                    |
-| Answer                | Lwazi sit op 'n bankie en huil. → Lwazi sê hoe Rakker lyk. → Anna en Lwazi roep Rakker in die park. → Mev. Venter kom aan met 'n klein bruin hond. |
+| Answer                | Lwazi sit op 'n bankie en huil. → Lwazi sê hoe Rakker lyk. → Diya en Lwazi roep Rakker in die park. → Mev. Venter kom aan met 'n klein bruin hond. |
 | Hint                  | Begin by die eerste toneelaanwysing en volg die gesprek.                                                                                           |
 | Why (after answering) | Eers huil Lwazi, dan beskryf hy Rakker, dan roep hulle hom, en dan bring mev. Venter die hond.                                                     |
 

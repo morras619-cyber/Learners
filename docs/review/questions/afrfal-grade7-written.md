@@ -18,11 +18,11 @@ Reading passage: t1-verhaal (Die fiets).
 
 |                | Afrikaans                                                                       |
 | -------------- | ------------------------------------------------------------------------------- |
-| Question       | Hoekom was Themba woedend toe hy Kevin op die fiets sien?                       |
-| Model answer   | Dit was sy fiets wat hy self gebou het, en hy het gedink Kevin het dit gesteel. |
-| Marking points | 1. Dit was sy (selfgeboude) fiets; 2. Hy het gedink Kevin het dit gesteel       |
+| Question       | Hoekom was Themba woedend toe hy Arjun op die fiets sien?                       |
+| Model answer   | Dit was sy fiets wat hy self gebou het, en hy het gedink Arjun het dit gesteel. |
+| Marking points | 1. Dit was sy (selfgeboude) fiets; 2. Hy het gedink Arjun het dit gesteel       |
 
-Marking points in English for the parent: 1. It was his (self-built) bicycle; 2. He thought Kevin had stolen it
+Marking points in English for the parent: 1. It was his (self-built) bicycle; 2. He thought Arjun had stolen it
 
 ### AFRFAL-G7-T1-02-01-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -30,11 +30,11 @@ Reading passage: t1-verhaal (Die fiets).
 
 |                | Afrikaans                                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------------------------- |
-| Question       | Hoe het Themba geweet dat Kevin nie lieg nie?                                                              |
-| Model answer   | Hy het in Kevin se oë gesien dat hy die waarheid praat. Kevin het ook aangebied om die fiets terug te gee. |
-| Marking points | 1. Hy het Kevin se oë gesien; 2. Kevin het aangebied om die fiets terug te gee / het rooi geword           |
+| Question       | Hoe het Themba geweet dat Arjun nie lieg nie?                                                              |
+| Model answer   | Hy het in Arjun se oë gesien dat hy die waarheid praat. Arjun het ook aangebied om die fiets terug te gee. |
+| Marking points | 1. Hy het Arjun se oë gesien; 2. Arjun het aangebied om die fiets terug te gee / het rooi geword           |
 
-Marking points in English for the parent: 1. He saw Kevin's eyes; 2. Kevin offered to give the bicycle back / blushed
+Marking points in English for the parent: 1. He saw Arjun's eyes; 2. Arjun offered to give the bicycle back / blushed
 
 ### AFRFAL-G7-T1-02-01-W3: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -43,10 +43,10 @@ Reading passage: t1-verhaal (Die fiets).
 |                | Afrikaans                                                                                      |
 | -------------- | ---------------------------------------------------------------------------------------------- |
 | Question       | Watter twee dinge het Themba daardie somer gekry? Verduidelik.                                 |
-| Model answer   | Hy het sy fiets teruggekry (en saam met Kevin 'n tweede een gebou), en hy het 'n vriend gekry. |
-| Marking points | 1. Twee fietse / sy fiets terug; 2. 'n Vriend (Kevin)                                          |
+| Model answer   | Hy het sy fiets teruggekry (en saam met Arjun 'n tweede een gebou), en hy het 'n vriend gekry. |
+| Marking points | 1. Twee fietse / sy fiets terug; 2. 'n Vriend (Arjun)                                          |
 
-Marking points in English for the parent: 1. Two bicycles / his bicycle back; 2. A friend (Kevin)
+Marking points in English for the parent: 1. Two bicycles / his bicycle back; 2. A friend (Arjun)
 
 ## AFRFAL-G7-T1-02-02
 
@@ -66,13 +66,13 @@ Marking points in English for the parent: 1. Metaphor; 2. Her hands move quickly
 
 Reading passage: t1-strokie (Strokiesprent: Die selfie).
 
-|                | Afrikaans                                                                                                                                     |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Wat is die boodskap van die strokiesprent “Die selfie”?                                                                                       |
-| Model answer   | Nadia was so besig met die perfekte selfie dat sy die regte reënboog gemis het. Ons moet die oomblik geniet en nie net op ons fone fokus nie. |
-| Marking points | 1. Nadia mis die reënboog omdat sy net op haar foon fokus; 2. Geniet die oomblik / moenie te veel op jou foon wees nie                        |
+|                | Afrikaans                                                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Wat is die boodskap van die strokiesprent “Die selfie”?                                                                                      |
+| Model answer   | Emma was so besig met die perfekte selfie dat sy die regte reënboog gemis het. Ons moet die oomblik geniet en nie net op ons fone fokus nie. |
+| Marking points | 1. Emma mis die reënboog omdat sy net op haar foon fokus; 2. Geniet die oomblik / moenie te veel op jou foon wees nie                        |
 
-Marking points in English for the parent: 1. Nadia misses the rainbow because she only focuses on her phone; 2. Enjoy the moment / don't focus too much on the phone
+Marking points in English for the parent: 1. Emma misses the rainbow because she only focuses on her phone; 2. Enjoy the moment / don't focus too much on the phone
 
 ## AFRFAL-G7-T1-02-03
 
@@ -401,11 +401,11 @@ Rules: spelling slips go to the parent.
 
 Reading passage: t3-radio (Radiodrama: Die stem in die nag).
 
-|                | Afrikaans                                                              |
-| -------------- | ---------------------------------------------------------------------- |
-| Question       | Watter klankeffek wys dat dit net die kat was, en hoe het Ruan gevoel? |
-| Model answer   | 'n Kat wat miaau. Ruan was verlig en het gelag.                        |
-| Marking points | 1. 'n Kat wat miaau; 2. Verlig (hy het gelag)                          |
+|                | Afrikaans                                                               |
+| -------------- | ----------------------------------------------------------------------- |
+| Question       | Watter klankeffek wys dat dit net die kat was, en hoe het Jamie gevoel? |
+| Model answer   | 'n Kat wat miaau. Jamie was verlig en het gelag.                        |
+| Marking points | 1. 'n Kat wat miaau; 2. Verlig (hy het gelag)                           |
 
 Marking points in English for the parent: 1. A cat meowing; 2. Relieved (he laughed)
 
@@ -413,13 +413,13 @@ Marking points in English for the parent: 1. A cat meowing; 2. Relieved (he laug
 
 Reading passage: t3-radio (Radiodrama: Die stem in die nag).
 
-|                | Afrikaans                                                                          |
-| -------------- | ---------------------------------------------------------------------------------- |
-| Question       | Vergelyk Anele en Ruan se karakters in die radiodrama.                             |
-| Model answer   | Anele is dapper en nuuskierig: sy wil gaan kyk. Ruan is bang en wil in sy bed bly. |
-| Marking points | 1. Anele: dapper / nuuskierig; 2. Ruan: bang / versigtig                           |
+|                | Afrikaans                                                                           |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Question       | Vergelyk Anele en Jamie se karakters in die radiodrama.                             |
+| Model answer   | Anele is dapper en nuuskierig: sy wil gaan kyk. Jamie is bang en wil in sy bed bly. |
+| Marking points | 1. Anele: dapper / nuuskierig; 2. Jamie: bang / versigtig                           |
 
-Marking points in English for the parent: 1. Anele: brave / curious; 2. Ruan: scared / careful
+Marking points in English for the parent: 1. Anele: brave / curious; 2. Jamie: scared / careful
 
 ## AFRFAL-G7-T3-02-02
 

@@ -46,15 +46,15 @@ Written for this app, not copied from a book.
 
 **The Spelling Test**
 
-> Kabelo was worried. Tomorrow was the big spelling test, and he found spelling hard.
+> Ethan was worried. Tomorrow was the big spelling test, and he found spelling hard.
 >
-> His sister Mpho had an idea. She wrote each word on a small card. "Let's play a game," she said.
+> His sister Sophie had an idea. She wrote each word on a small card. "Let's play a game," she said.
 >
-> They played the game after supper. Mpho showed a card, and Kabelo spelt the word. When he got it right, he got a point.
+> They played the game after supper. Sophie showed a card, and Ethan spelt the word. When he got it right, he got a point.
 >
-> The next day, Kabelo wrote every word carefully. He got 18 out of 20!
+> The next day, Ethan wrote every word carefully. He got 18 out of 20!
 >
-> "Thank you, Mpho," he said. "Your game helped me a lot."
+> "Thank you, Sophie," he said. "Your game helped me a lot."
 
 ### Passage t1-news
 
@@ -110,14 +110,14 @@ Written for this app, not copied from a book.
 
 **The Missing Lunchbox (a play)**
 
-> CHARACTERS: Sizwe, Amy, Teacher
+> CHARACTERS: Jack, Amy, Teacher
 >
 > (A classroom at break time.)\
-> SIZWE: (looking in his bag) My lunchbox is gone!\
+> JACK: (looking in his bag) My lunchbox is gone!\
 > AMY: Did you leave it on the bus?\
-> SIZWE: (shaking his head) No. I had it in class.\
-> TEACHER: (holding up a blue lunchbox) Is this yours, Sizwe? I found it in the library.\
-> SIZWE: (smiling) Yes! Thank you, Miss!\
+> JACK: (shaking his head) No. I had it in class.\
+> TEACHER: (holding up a blue lunchbox) Is this yours, Jack? I found it in the library.\
+> JACK: (smiling) Yes! Thank you, Miss!\
 > AMY: (laughing) You always forget things in the library!
 
 ### Passage t2-report
@@ -244,9 +244,9 @@ Written for this app, not copied from a book.
 
 ### Passage t1-email
 
-**An email from Lerato**
+**An email from Emily**
 
-> From: Lerato\
+> From: Emily\
 > To: Mr Mokoena\
 > Subject: Class trip on Friday
 >
@@ -255,7 +255,7 @@ Written for this app, not copied from a book.
 > Thank you for planning our class trip to the science centre. I have one question. Must we bring our own lunch, or will there be food to buy at the centre?
 >
 > Kind regards\
-> Lerato (Grade 5B)
+> Emily (Grade 5B)
 
 ### Passage t1-farm
 
@@ -275,15 +275,15 @@ Written for this app, not copied from a book.
 
 **The Torn Kite**
 
-> Ayanda and her little brother Kagiso made a kite from newspaper, sticks and string. It was red and yellow, with a long tail made of plastic bags.
+> Chloe and her little brother Oliver made a kite from newspaper, sticks and string. It was red and yellow, with a long tail made of plastic bags.
 >
-> On Saturday the wind was strong. The kite flew high above the soccer field. Kagiso clapped his hands. "It's touching the clouds!" he shouted.
+> On Saturday the wind was strong. The kite flew high above the soccer field. Oliver clapped his hands. "It's touching the clouds!" he shouted.
 >
-> Suddenly a gust of wind pulled the string out of Ayanda's hands. The kite crashed into a thorn tree and tore.
+> Suddenly a gust of wind pulled the string out of Chloe's hands. The kite crashed into a thorn tree and tore.
 >
-> Kagiso started to cry. Ayanda looked at the torn kite. Then she smiled. "Don't worry," she said. "We still have newspaper and glue. Tomorrow we will make a bigger one."
+> Oliver started to cry. Chloe looked at the torn kite. Then she smiled. "Don't worry," she said. "We still have newspaper and glue. Tomorrow we will make a bigger one."
 >
-> Kagiso wiped his eyes. "Can it have two tails?" he asked.
+> Oliver wiped his eyes. "Can it have two tails?" he asked.
 
 ### Passage t1-river
 
@@ -346,13 +346,13 @@ Written for this app, not copied from a book.
 
 **The Cake for Fun Day (a play)**
 
-> CHARACTERS: Gogo Thoko, Lwazi (her grandson), Zanele (Lwazi's friend)
+> CHARACTERS: Gogo Thoko, Lwazi (her grandson), Aaliyah (Lwazi's friend)
 >
 > (Gogo Thoko's kitchen, late in the afternoon. Gogo sits at the table, looking sad.)\
 > LWAZI: (rushing in) Gogo, why are you sitting in the dark?\
 > GOGO THOKO: (sighing) The power is off again, my boy. Now I cannot bake the cake for the school fun day.\
-> ZANELE: (excitedly) We can help! There is a gas stove at my house.\
-> LWAZI: (picking up the mixing bowl) Come, Gogo! We will carry everything to Zanele's house.\
+> AALIYAH: (excitedly) We can help! There is a gas stove at my house.\
+> LWAZI: (picking up the mixing bowl) Come, Gogo! We will carry everything to Aaliyah's house.\
 > GOGO THOKO: (standing up slowly and smiling) You children are clever. Let's go, before the sun sets!
 
 ### Passage t2-litter
@@ -581,14 +581,14 @@ Written for this app, not copied from a book.
 |                            | English                                                                                                  |
 | -------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Passage                    | t1-email                                                                                                 |
-| Question                   | What is the main message of Lerato's email?                                                              |
+| Question                   | What is the main message of Emily's email?                                                               |
 | Option a                   | She says that she is too ill to go on the trip.                                                          |
 | Option b                   | She invites Mr Mokoena to a party at the science centre.                                                 |
 | Option c                   | She tells Mr Mokoena what she saw at the science centre.                                                 |
 | Option d ✔                 | She asks about lunch on the trip.                                                                        |
 | Answer                     | She asks about lunch on the trip.                                                                        |
-| Hint                       | What does Lerato want Mr Mokoena to tell her?                                                            |
-| Why (after answering)      | Lerato thanks Mr Mokoena and asks one question: must the class bring lunch, or can they buy food there?  |
+| Hint                       | What does Emily want Mr Mokoena to tell her?                                                             |
+| Why (after answering)      | Emily thanks Mr Mokoena and asks one question: must the class bring lunch, or can they buy food there?   |
 | Mix-up if a: NOT_IN_TEXT   | Chooses an answer that sounds likely but that the text does not say or show.                             |
 | Mix-up if b: PURPOSE_MIXED | Mixes up what a text or a part of a text is for: to inform, to instruct, to persuade or to tell a story. |
 | Mix-up if c: PURPOSE_MIXED | Mixes up what a text or a part of a text is for: to inform, to instruct, to persuade or to tell a story. |
@@ -746,7 +746,7 @@ Written for this app, not copied from a book.
 |                       | English                                         |
 | --------------------- | ----------------------------------------------- |
 | Passage               | t1-story                                        |
-| Question              | Why was Kabelo worried?                         |
+| Question              | Why was Ethan worried?                          |
 | Option a ✔            | He found spelling hard and had a test           |
 | Option b              | He lost his cards                               |
 | Option c              | He did not like supper                          |
@@ -761,51 +761,51 @@ Written for this app, not copied from a book.
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Passage               | t1-story                                                                                                              |
 | Question              | Put the events in the order they happened.                                                                            |
-| Option a (place 4)    | Kabelo gets 18 out of 20                                                                                              |
-| Option b (place 1)    | Kabelo is worried about the test                                                                                      |
-| Option c (place 2)    | Mpho makes word cards                                                                                                 |
+| Option a (place 4)    | Ethan gets 18 out of 20                                                                                               |
+| Option b (place 1)    | Ethan is worried about the test                                                                                       |
+| Option c (place 2)    | Sophie makes word cards                                                                                               |
 | Option d (place 3)    | They play the game after supper                                                                                       |
-| Answer                | Kabelo is worried about the test → Mpho makes word cards → They play the game after supper → Kabelo gets 18 out of 20 |
+| Answer                | Ethan is worried about the test → Sophie makes word cards → They play the game after supper → Ethan gets 18 out of 20 |
 | Hint                  | Beginning, middle, end.                                                                                               |
 | Why (after answering) | Worried, cards, game, then a good mark.                                                                               |
 
 ### ENGFAL-G5-T1-02-03-Q3: Choose one
 
-|                       | English                                             |
-| --------------------- | --------------------------------------------------- |
-| Passage               | t1-story                                            |
-| Question              | Which word best describes Mpho?                     |
-| Option a ✔            | helpful                                             |
-| Option b              | lazy                                                |
-| Option c              | rude                                                |
-| Option d              | shy                                                 |
-| Answer                | helpful                                             |
-| Hint                  | What did she do for her brother?                    |
-| Why (after answering) | Mpho made a game to help Kabelo, so she is helpful. |
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Passage               | t1-story                                             |
+| Question              | Which word best describes Sophie?                    |
+| Option a ✔            | helpful                                              |
+| Option b              | lazy                                                 |
+| Option c              | rude                                                 |
+| Option d              | shy                                                  |
+| Answer                | helpful                                              |
+| Hint                  | What did she do for her brother?                     |
+| Why (after answering) | Sophie made a game to help Ethan, so she is helpful. |
 
 ### ENGFAL-G5-T1-02-03-Q4: Choose one
 
-|                                 | English                                                                                                      |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Passage                         | t1-kite                                                                                                      |
-| Question                        | What made the kite crash into the tree?                                                                      |
-| Option a ✔                      | The wind pulled the string away.                                                                             |
-| Option b                        | Kagiso threw a stone at the kite.                                                                            |
-| Option c                        | The long plastic tail was too heavy for the kite.                                                            |
-| Option d                        | It started to rain over the soccer field.                                                                    |
-| Answer                          | The wind pulled the string away.                                                                             |
-| Hint                            | Find the word 'Suddenly'. What happened just before the crash?                                               |
-| Why (after answering)           | A gust of wind pulled the string out of Ayanda's hands, so the kite flew away and crashed into a thorn tree. |
-| Mix-up if b: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                 |
-| Mix-up if c: CAUSE_EFFECT_MIXED | Picks something that happened in the text but did not cause the event the question asks about.               |
-| Mix-up if d: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                 |
+|                                 | English                                                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                         | t1-kite                                                                                                     |
+| Question                        | What made the kite crash into the tree?                                                                     |
+| Option a ✔                      | The wind pulled the string away.                                                                            |
+| Option b                        | Oliver threw a stone at the kite.                                                                           |
+| Option c                        | The long plastic tail was too heavy for the kite.                                                           |
+| Option d                        | It started to rain over the soccer field.                                                                   |
+| Answer                          | The wind pulled the string away.                                                                            |
+| Hint                            | Find the word 'Suddenly'. What happened just before the crash?                                              |
+| Why (after answering)           | A gust of wind pulled the string out of Chloe's hands, so the kite flew away and crashed into a thorn tree. |
+| Mix-up if b: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                |
+| Mix-up if c: CAUSE_EFFECT_MIXED | Picks something that happened in the text but did not cause the event the question asks about.              |
+| Mix-up if d: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                |
 
 ### ENGFAL-G5-T1-02-03-Q5: Choose one
 
 |                                 | English                                                                                               |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Passage                         | t1-kite                                                                                               |
-| Question                        | 'A gust of wind pulled the string out of Ayanda's hands.' What is a gust?                             |
+| Question                        | 'A gust of wind pulled the string out of Chloe's hands.' What is a gust?                              |
 | Option a                        | a kind of bird that flies very high                                                                   |
 | Option b ✔                      | a sudden, strong wind                                                                                 |
 | Option c                        | a long piece of string for a kite                                                                     |
@@ -822,7 +822,7 @@ Written for this app, not copied from a book.
 |                             | English                                                                                      |
 | --------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                     | t1-kite                                                                                      |
-| Question                    | Where were Ayanda and Kagiso when they flew the kite?                                        |
+| Question                    | Where were Chloe and Oliver when they flew the kite?                                         |
 | Option a                    | in their classroom                                                                           |
 | Option b                    | on the beach                                                                                 |
 | Option c ✔                  | at the soccer field                                                                          |
@@ -836,27 +836,27 @@ Written for this app, not copied from a book.
 
 ### ENGFAL-G5-T1-02-03-Q7: Put in order
 
-|                       | English                                                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage               | t1-kite                                                                                                                                          |
-| Question              | Put the events of the story in order.                                                                                                            |
-| Option a (place 2)    | The kite flies high in the strong wind.                                                                                                          |
-| Option b (place 4)    | Ayanda plans to make a bigger kite.                                                                                                              |
-| Option c (place 1)    | Ayanda and Kagiso make a kite.                                                                                                                   |
-| Option d (place 3)    | The kite tears in a thorn tree.                                                                                                                  |
-| Answer                | Ayanda and Kagiso make a kite. → The kite flies high in the strong wind. → The kite tears in a thorn tree. → Ayanda plans to make a bigger kite. |
-| Hint                  | A plot has a beginning, a problem and an ending.                                                                                                 |
-| Why (after answering) | First they make the kite. Then it flies high. Then it tears in the tree (the problem). At the end, Ayanda plans a bigger kite.                   |
+|                       | English                                                                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-kite                                                                                                                                        |
+| Question              | Put the events of the story in order.                                                                                                          |
+| Option a (place 2)    | The kite flies high in the strong wind.                                                                                                        |
+| Option b (place 4)    | Chloe plans to make a bigger kite.                                                                                                             |
+| Option c (place 1)    | Chloe and Oliver make a kite.                                                                                                                  |
+| Option d (place 3)    | The kite tears in a thorn tree.                                                                                                                |
+| Answer                | Chloe and Oliver make a kite. → The kite flies high in the strong wind. → The kite tears in a thorn tree. → Chloe plans to make a bigger kite. |
+| Hint                  | A plot has a beginning, a problem and an ending.                                                                                               |
+| Why (after answering) | First they make the kite. Then it flies high. Then it tears in the tree (the problem). At the end, Chloe plans a bigger kite.                  |
 
 ### ENGFAL-G5-T1-02-03-Q8: True or false
 
 |                                       | English                                                                                  |
 | ------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Passage                               | t1-kite                                                                                  |
-| Question                              | True or false: After the kite tore, Ayanda did not want to make another kite.            |
+| Question                              | True or false: After the kite tore, Chloe did not want to make another kite.             |
 | Answer                                | False                                                                                    |
-| Hint                                  | Read what Ayanda says after she smiles.                                                  |
-| Why (after answering)                 | False. Ayanda said, 'Tomorrow we will make a bigger one.' She did not give up.           |
+| Hint                                  | Read what Chloe says after she smiles.                                                   |
+| Why (after answering)                 | False. Chloe said, 'Tomorrow we will make a bigger one.' She did not give up.            |
 | Mix-up if true: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show. |
 
 ## ENGFAL-G5-T1-02-04
@@ -1997,13 +1997,13 @@ The gap is shown as `___`.
 |                                 | English                                                                                                                  |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Passage                         | t2-power                                                                                                                 |
-| Question                        | How should the actor who plays Zanele say 'We can help!'?                                                                |
+| Question                        | How should the actor who plays Aaliyah say 'We can help!'?                                                               |
 | Option a                        | slowly and sadly                                                                                                         |
 | Option b                        | in a whisper                                                                                                             |
 | Option c                        | angrily                                                                                                                  |
 | Option d ✔                      | excitedly                                                                                                                |
 | Answer                          | excitedly                                                                                                                |
-| Hint                            | Look at the word in brackets before Zanele's words.                                                                      |
+| Hint                            | Look at the word in brackets before Aaliyah's words.                                                                     |
 | Why (after answering)           | The stage direction says (excitedly), so the actor should say the line with an excited voice.                            |
 | Mix-up if a: TEXT_FEATURE_MIXED | Mixes up the parts of a kind of text, for example a subject line and a greeting, or a stage direction and a spoken line. |
 | Mix-up if b: NOT_IN_TEXT        | Chooses an answer that sounds likely but that the text does not say or show.                                             |
@@ -2034,7 +2034,7 @@ The gap is shown as `___`.
 | Question                        | Why does Gogo Thoko want to go 'before the sun sets'?                                                 |
 | Option a                        | The school fun day starts as soon as the sun sets.                                                    |
 | Option b ✔                      | Soon it will be dark, and the lights do not work.                                                     |
-| Option c                        | The gas stove at Zanele's house only works in the day.                                                |
+| Option c                        | The gas stove at Aaliyah's house only works in the day.                                               |
 | Option d                        | She wants to watch the sunset.                                                                        |
 | Answer                          | Soon it will be dark, and the lights do not work.                                                     |
 | Hint                            | Think about the problem in the kitchen at the start of the play.                                      |

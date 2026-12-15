@@ -94,7 +94,7 @@ Written for this app, not copied from a book.
 
 **Where is the sock?**
 
-> Kabelo has one blue sock. Where is the other one? He looks under the bed. The cat is sleeping on the sock!
+> Arjun has one blue sock. Where is the other one? He looks under the bed. The cat is sleeping on the sock!
 
 ### Passage beach
 
@@ -106,7 +106,7 @@ Written for this app, not copied from a book.
 
 **The kite**
 
-> Neo makes a kite. He runs on the hill. The wind lifts the kite up high. Then the string breaks! The kite flies away.
+> Liam makes a kite. He runs on the hill. The wind lifts the kite up high. Then the string breaks! The kite flies away.
 
 ### Passage book-sale
 
@@ -4182,11 +4182,11 @@ The child sees the pictures without their words.
 | Passage                         | sock                                                                                                   |
 | Question                        | Who is looking for a sock?                                                                             |
 | Option a                        | the cat                                                                                                |
-| Option b ✔                      | Kabelo                                                                                                 |
+| Option b ✔                      | Arjun                                                                                                  |
 | Option c                        | Gogo                                                                                                   |
-| Answer                          | Kabelo                                                                                                 |
+| Answer                          | Arjun                                                                                                  |
 | Hint                            | Who is the story about?                                                                                |
-| Why (after answering)           | Kabelo is looking for his other sock.                                                                  |
+| Why (after answering)           | Arjun is looking for his other sock.                                                                   |
 | Mix-up if a: CHARACTER_MIX      | Mixed up who is who, or who did what, in the story.                                                    |
 | Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
@@ -4201,7 +4201,7 @@ The child sees the pictures without their words.
 | Option c ✔                      | a lost sock                                                                                            |
 | Answer                          | a lost sock                                                                                            |
 | Hint                            | Think about the whole story, not one part.                                                             |
-| Why (after answering)           | Kabelo is looking for a lost sock.                                                                     |
+| Why (after answering)           | Arjun is looking for a lost sock.                                                                      |
 | Mix-up if a: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if b: MAIN_IDEA          | Chose one small detail instead of what the whole story is about.                                       |
 
@@ -4235,7 +4235,7 @@ The gap is shown as `___`.
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | sock                                                                                                   |
-| Question                        | Where does Kabelo look?                                                                                |
+| Question                        | Where does Arjun look?                                                                                 |
 | Option a                        | in the bath                                                                                            |
 | Option b ✔                      | under the bed                                                                                          |
 | Option c                        | up in the big tree                                                                                     |
@@ -4401,7 +4401,7 @@ The gap is shown as `___`.
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | kite                                                                                                   |
-| Question                        | Where does Neo run?                                                                                    |
+| Question                        | Where does Liam run?                                                                                   |
 | Option a ✔                      | on the hill                                                                                            |
 | Option b                        | in the kitchen                                                                                         |
 | Option c                        | at the shop                                                                                            |
@@ -4417,7 +4417,7 @@ The gap is shown as `___`.
 | ------------------------- | --------------------------------------------------------- |
 | Passage                   | kite                                                      |
 | Question                  | Why does the kite fly away?                               |
-| Option a                  | Neo lets it go.                                           |
+| Option a                  | Liam lets it go.                                          |
 | Option b ✔                | The string breaks.                                        |
 | Option c                  | It starts to rain hard.                                   |
 | Answer                    | The string breaks.                                        |
@@ -4428,16 +4428,16 @@ The gap is shown as `___`.
 
 ### ENGHL-G1-T3-03-05-Q6: Put in order
 
-|                       | English                                                           |
-| --------------------- | ----------------------------------------------------------------- |
-| Passage               | kite                                                              |
-| Question              | Put the story in order.                                           |
-| Option a (place 3)    | The string breaks.                                                |
-| Option b (place 1)    | Neo makes a kite.                                                 |
-| Option c (place 2)    | The wind lifts the kite.                                          |
-| Answer                | Neo makes a kite. → The wind lifts the kite. → The string breaks. |
-| Hint                  | What happened first? Read the story again.                        |
-| Why (after answering) | Neo made a kite, the wind lifted it, then the string broke.       |
+|                       | English                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| Passage               | kite                                                               |
+| Question              | Put the story in order.                                            |
+| Option a (place 3)    | The string breaks.                                                 |
+| Option b (place 1)    | Liam makes a kite.                                                 |
+| Option c (place 2)    | The wind lifts the kite.                                           |
+| Answer                | Liam makes a kite. → The wind lifts the kite. → The string breaks. |
+| Hint                  | What happened first? Read the story again.                         |
+| Why (after answering) | Liam made a kite, the wind lifted it, then the string broke.       |
 
 ### ENGHL-G1-T3-03-05-Q7: True or false
 
@@ -4457,7 +4457,7 @@ The gap is shown as `___`.
 | Passage                         | kite                                                                                                   |
 | Question                        | What lifts the kite up?                                                                                |
 | Option a ✔                      | the wind                                                                                               |
-| Option b                        | Neo's dad                                                                                              |
+| Option b                        | Liam's dad                                                                                             |
 | Option c                        | a bird                                                                                                 |
 | Answer                          | the wind                                                                                               |
 | Hint                            | Read the third sentence.                                                                               |

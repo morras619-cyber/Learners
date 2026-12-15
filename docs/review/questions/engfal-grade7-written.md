@@ -256,11 +256,11 @@ Rules: spelling slips go to the parent.
 
 Reading passage: t2-novel (From 'Running Home' - Chapter 7).
 
-|                | English                                                                                             |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| Question       | What made Karabo decide to keep running after she fell?                                             |
-| Model answer   | She saw her brother Kgosi cheering for her, and she thought of the hours they had trained together. |
-| Marking points | 1. She saw Kgosi cheering / shouting her name; 2. She remembered their training together            |
+|                | English                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------- |
+| Question       | What made Emily decide to keep running after she fell?                                               |
+| Model answer   | She saw her brother Oliver cheering for her, and she thought of the hours they had trained together. |
+| Marking points | 1. She saw Oliver cheering / shouting her name; 2. She remembered their training together            |
 
 ### ENGFAL-G7-T2-02-03-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -268,7 +268,7 @@ Reading passage: t2-novel (From 'Running Home' - Chapter 7).
 
 |                | English                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question       | Karabo came second, but she “felt like a champion”. Explain why.                                                    |
+| Question       | Emily came second, but she “felt like a champion”. Explain why.                                                     |
 | Model answer   | She did not give up even though she fell and hurt her knee, and her brother was proud of her and hugged her.        |
 | Marking points | 1. She did not give up / did her best after falling; 2. Her brother's hug / love / pride mattered more than winning |
 
@@ -361,7 +361,7 @@ Reading passage: t3-radio (Lost Signal (a radio drama)).
 
 |                | English                                                                                    |
 | -------------- | ------------------------------------------------------------------------------------------ |
-| Question       | How did Nandi help Thabo when they were lost?                                              |
+| Question       | How did Chloe help Ethan when they were lost?                                              |
 | Model answer   | She stayed calm and remembered Mr Botha's advice to follow the river downhill.             |
 | Marking points | 1. She stayed calm / told him not to panic; 2. She remembered to follow the river downhill |
 

@@ -28,13 +28,13 @@ Written for this app, not copied from a book.
 
 ### Passage t1-novelette
 
-**Uit 'Lerato en die verlore hondjie' - Hoofstuk 2**
+**Uit 'Mariska en die verlore hondjie' - Hoofstuk 2**
 
-> Lerato het oral gesoek. Sy het onder die bed gekyk, agter die wasgoedlyn en selfs in die ou kruiwa. Maar Kolletjie was nêrens nie.
+> Mariska het oral gesoek. Sy het onder die bed gekyk, agter die wasgoedlyn en selfs in die ou kruiwa. Maar Kolletjie was nêrens nie.
 >
-> Trane het oor haar wange gerol. "Kolletjie is nog so klein," het sy vir haar broer, Tumi, gesê. "Hy ken nie die strate nie."
+> Trane het oor haar wange gerol. "Kolletjie is nog so klein," het sy vir haar broer, Johan, gesê. "Hy ken nie die strate nie."
 >
-> Tumi het haar hand vasgehou. "Kom ons maak plakkate," het hy gesê. "Ons sit dit by die winkel en by die kerk op."
+> Johan het haar hand vasgehou. "Kom ons maak plakkate," het hy gesê. "Ons sit dit by die winkel en by die kerk op."
 >
 > Die volgende oggend het die telefoon gelui. Dit was tannie Sanna van die bakkery. "Ek dink ek het iets van julle hier," het sy gelag. "Hy eet al my broodkrummels op!"
 
@@ -42,13 +42,13 @@ Written for this app, not copied from a book.
 
 **Die verjaarsdagkoek**
 
-> Sipho wou vir sy ma 'n verjaarsdagkoek bak. Hy het alles mooi afgemeet: meel, suiker, eiers en melk. Maar toe hy die koek uit die oond haal, het dit in die middel ingesak soos 'n plat pannekoek.
+> Francois wou vir sy ma 'n verjaarsdagkoek bak. Hy het alles mooi afgemeet: meel, suiker, eiers en melk. Maar toe hy die koek uit die oond haal, het dit in die middel ingesak soos 'n plat pannekoek.
 >
-> Sipho se oë het gebrand. "Nou is alles bederf," het hy gefluister.
+> Francois se oë het gebrand. "Nou is alles bederf," het hy gefluister.
 >
-> Sy suster, Nomsa, het na die koek gekyk. "Nee wat," het sy gesê. "Ons sny dit in blokkies en maak 'n poeding met vla en vrugte."
+> Sy suster, Lize, het na die koek gekyk. "Nee wat," het sy gesê. "Ons sny dit in blokkies en maak 'n poeding met vla en vrugte."
 >
-> Toe Ma daardie aand by die huis kom, het daar 'n groot bak op die tafel gestaan. "Wat 'n heerlike verrassing!" het sy gesê, en sy het vir Sipho en Nomsa 'n drukkie gegee.
+> Toe Ma daardie aand by die huis kom, het daar 'n groot bak op die tafel gestaan. "Wat 'n heerlike verrassing!" het sy gesê, en sy het vir Francois en Lize 'n drukkie gegee.
 
 ### Passage t1-resep
 
@@ -254,27 +254,27 @@ Written for this app, not copied from a book.
 
 ### Passage t1-novelette2
 
-**Uit 'Anele en die nuwe skool' - Hoofstuk 1**
+**Uit 'Lara en die nuwe skool' - Hoofstuk 1**
 
-> Dit was Maandagoggend, die eerste skooldag van die jaar. Anele het voor die hek van haar nuwe skool gestaan. Haar maag was vol skoenlappers. Sy het niemand hier geken nie, want haar gesin het eers in Desember na die dorp getrek.
+> Dit was Maandagoggend, die eerste skooldag van die jaar. Lara het voor die hek van haar nuwe skool gestaan. Haar maag was vol skoenlappers. Sy het niemand hier geken nie, want haar gesin het eers in Desember na die dorp getrek.
 >
 > In die klas het sy heel agter gaan sit. Toe die klok vir pouse lui, het sy alleen onder 'n boom gaan sit en haar toebroodjie uitgehaal.
 >
 > 'n Meisie met twee lang vlegsels het nader gestap. "Hallo, ek is Mieke," het sy gesê. "Ek het gesien jy teken 'n perd agterop jou boek. Ek is ook mal oor perde. Kan ek by jou sit?"
 >
-> Anele het geglimlag en opgeskuif. Skielik was die skoenlappers weg.
+> Lara het geglimlag en opgeskuif. Skielik was die skoenlappers weg.
 
 ### Passage t1-kortverhaal2
 
 **Oupa se vlieër**
 
-> Oupa Jakob en Lwazi het die hele Saterdagoggend in die motorhuis gewerk. Hulle het twee dun latte vasgebind, rooi papier oor die raam gespan en 'n lang stert van lappies gemaak.
+> Oupa Jakob en Ruan het die hele Saterdagoggend in die motorhuis gewerk. Hulle het twee dun latte vasgebind, rooi papier oor die raam gespan en 'n lang stert van lappies gemaak.
 >
-> Die middag het hulle na die oop veld agter die dorp gestap. Die wind het sterk gewaai. Lwazi het gehardloop, en die vlieër het hoër en hoër geklim totdat dit net 'n rooi kolletjie teen die blou lug was.
+> Die middag het hulle na die oop veld agter die dorp gestap. Die wind het sterk gewaai. Ruan het gehardloop, en die vlieër het hoër en hoër geklim totdat dit net 'n rooi kolletjie teen die blou lug was.
 >
-> Toe ruk die wind die tou uit Lwazi se hande! Die vlieër het oor die veld gedwarrel en in 'n doringboom vasgehaak.
+> Toe ruk die wind die tou uit Ruan se hande! Die vlieër het oor die veld gedwarrel en in 'n doringboom vasgehaak.
 >
-> Lwazi se gesig het betrek. Maar Oupa het net gelag. "Kom ons haal die leer by die huis," het hy gesê. "'n Goeie vlieër gee nie so maklik op nie, en ons ook nie."
+> Ruan se gesig het betrek. Maar Oupa het net gelag. "Kom ons haal die leer by die huis," het hy gesê. "'n Goeie vlieër gee nie so maklik op nie, en ons ook nie."
 >
 > 'n Halfuur later het die rooi kolletjie weer hoog bo die veld gedans.
 
@@ -619,7 +619,7 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-novelette                                                              |
-| Question                 | Hoe voel Lerato aan die begin van die uittreksel?                         |
+| Question                 | Hoe voel Mariska aan die begin van die uittreksel?                        |
 | Option a ✔               | hartseer en bekommerd                                                     |
 | Option b                 | bly en opgewonde                                                          |
 | Option c                 | kwaad                                                                     |
@@ -633,19 +633,19 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G4-T1-02-02-Q2: Match
 
-|                       | Afrikaans                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Passage               | t1-novelette                                                                                                       |
-| Question              | Gebruik die skryfraam. Pas elke vraag by sy antwoord.                                                              |
-| Option a              | Wie?                                                                                                               |
-| Option b              | Wat?                                                                                                               |
-| Option c              | Wat is die plan?                                                                                                   |
-| Partner 1             | Hulle maak plakkate                                                                                                |
-| Partner 2             | Lerato en haar broer Tumi                                                                                          |
-| Partner 3             | Hulle soek hul hondjie, Kolletjie                                                                                  |
-| Answer                | Wie? – Lerato en haar broer Tumi; Wat? – Hulle soek hul hondjie, Kolletjie; Wat is die plan? – Hulle maak plakkate |
-| Hint                  | Wie is in die storie, wat gebeur, en wat besluit hulle?                                                            |
-| Why (after answering) | Wie: Lerato en Tumi. Wat: hulle soek Kolletjie. Die plan: hulle maak plakkate.                                     |
+|                       | Afrikaans                                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novelette                                                                                                         |
+| Question              | Gebruik die skryfraam. Pas elke vraag by sy antwoord.                                                                |
+| Option a              | Wie?                                                                                                                 |
+| Option b              | Wat?                                                                                                                 |
+| Option c              | Wat is die plan?                                                                                                     |
+| Partner 1             | Hulle maak plakkate                                                                                                  |
+| Partner 2             | Mariska en haar broer Johan                                                                                          |
+| Partner 3             | Hulle soek hul hondjie, Kolletjie                                                                                    |
+| Answer                | Wie? – Mariska en haar broer Johan; Wat? – Hulle soek hul hondjie, Kolletjie; Wat is die plan? – Hulle maak plakkate |
+| Hint                  | Wie is in die storie, wat gebeur, en wat besluit hulle?                                                              |
+| Why (after answering) | Wie: Mariska en Johan. Wat: hulle soek Kolletjie. Die plan: hulle maak plakkate.                                     |
 
 ### AFRHL-G4-T1-02-02-Q3: Best explanation
 
@@ -655,7 +655,7 @@ Written for this app, not copied from a book.
 | Question                 | Hoekom het tannie Sanna gelag?                                                                         |
 | Option a ✔               | Sy het Kolletjie gekry, en hy het haar broodkrummels opgeëet                                           |
 | Option b                 | Sy het 'n grap in die koerant gelees                                                                   |
-| Option c                 | Tumi het vir haar 'n plakkaat gegee                                                                    |
+| Option c                 | Johan het vir haar 'n plakkaat gegee                                                                   |
 | Answer                   | Sy het Kolletjie gekry, en hy het haar broodkrummels opgeëet                                           |
 | Hint                     | Lees die laaste paragraaf.                                                                             |
 | Why (after answering)    | Tannie Sanna het die hondjie by die bakkery gekry. Hy het haar broodkrummels geëet, en dit was snaaks. |
@@ -664,67 +664,67 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G4-T1-02-02-Q4: Choose one
 
-|                          | Afrikaans                                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
-| Passage                  | t1-novelette2                                                                                 |
-| Question                 | Hoe voel Anele toe sy voor die skoolhek staan?                                                |
-| Option a                 | opgewonde en bly                                                                              |
-| Option b                 | kwaad                                                                                         |
-| Option c                 | verveeld                                                                                      |
-| Option d ✔               | senuweeagtig                                                                                  |
-| Answer                   | senuweeagtig                                                                                  |
-| Hint                     | Wat beteken dit as iemand se maag 'vol skoenlappers' is?                                      |
-| Why (after answering)    | 'n Maag vol skoenlappers beteken jy is senuweeagtig. Anele ken niemand by die nuwe skool nie. |
-| Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                        |
-| Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                        |
-| Mix-up if c: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                        |
+|                          | Afrikaans                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Passage                  | t1-novelette2                                                                                |
+| Question                 | Hoe voel Lara toe sy voor die skoolhek staan?                                                |
+| Option a                 | opgewonde en bly                                                                             |
+| Option b                 | kwaad                                                                                        |
+| Option c                 | verveeld                                                                                     |
+| Option d ✔               | senuweeagtig                                                                                 |
+| Answer                   | senuweeagtig                                                                                 |
+| Hint                     | Wat beteken dit as iemand se maag 'vol skoenlappers' is?                                     |
+| Why (after answering)    | 'n Maag vol skoenlappers beteken jy is senuweeagtig. Lara ken niemand by die nuwe skool nie. |
+| Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                       |
+| Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                       |
+| Mix-up if c: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                       |
 
 ### AFRHL-G4-T1-02-02-Q5: Match
 
-|                       | Afrikaans                                                                                                                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-novelette2                                                                                                                                                                            |
-| Question              | Gebruik die skryfraam. Pas elke vraag oor die uittreksel by die antwoord.                                                                                                                |
-| Option a              | Wanneer begin die uittreksel?                                                                                                                                                            |
-| Option b              | Waar eet Anele pouse?                                                                                                                                                                    |
-| Option c              | Hoekom ken Anele niemand nie?                                                                                                                                                            |
-| Partner 1             | haar gesin het pas na die dorp getrek                                                                                                                                                    |
-| Partner 2             | op die eerste skooldag van die jaar                                                                                                                                                      |
-| Partner 3             | alleen onder 'n boom                                                                                                                                                                     |
-| Answer                | Wanneer begin die uittreksel? – op die eerste skooldag van die jaar; Waar eet Anele pouse? – alleen onder 'n boom; Hoekom ken Anele niemand nie? – haar gesin het pas na die dorp getrek |
-| Hint                  | Soek die woorde wat sê wanneer, waar en hoekom.                                                                                                                                          |
-| Why (after answering) | Wanneer: Maandagoggend, die eerste skooldag. Waar: onder 'n boom. Hoekom: haar gesin het eers in Desember getrek.                                                                        |
+|                       | Afrikaans                                                                                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novelette2                                                                                                                                                                          |
+| Question              | Gebruik die skryfraam. Pas elke vraag oor die uittreksel by die antwoord.                                                                                                              |
+| Option a              | Wanneer begin die uittreksel?                                                                                                                                                          |
+| Option b              | Waar eet Lara pouse?                                                                                                                                                                   |
+| Option c              | Hoekom ken Lara niemand nie?                                                                                                                                                           |
+| Partner 1             | haar gesin het pas na die dorp getrek                                                                                                                                                  |
+| Partner 2             | op die eerste skooldag van die jaar                                                                                                                                                    |
+| Partner 3             | alleen onder 'n boom                                                                                                                                                                   |
+| Answer                | Wanneer begin die uittreksel? – op die eerste skooldag van die jaar; Waar eet Lara pouse? – alleen onder 'n boom; Hoekom ken Lara niemand nie? – haar gesin het pas na die dorp getrek |
+| Hint                  | Soek die woorde wat sê wanneer, waar en hoekom.                                                                                                                                        |
+| Why (after answering) | Wanneer: Maandagoggend, die eerste skooldag. Waar: onder 'n boom. Hoekom: haar gesin het eers in Desember getrek.                                                                      |
 
 ### AFRHL-G4-T1-02-02-Q6: Put in order
 
-|                       | Afrikaans                                                                                                                                           |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-novelette2                                                                                                                                       |
-| Question              | Rangskik die hoofgebeure in die volgorde waarin dit in die uittreksel gebeur.                                                                       |
-| Option a (place 2)    | Sy sit heel agter in die klas.                                                                                                                      |
-| Option b (place 4)    | Mieke kom vra of sy by haar kan sit.                                                                                                                |
-| Option c (place 1)    | Anele staan voor die hek van die nuwe skool.                                                                                                        |
-| Option d (place 3)    | Sy eet alleen onder 'n boom.                                                                                                                        |
-| Answer                | Anele staan voor die hek van die nuwe skool. → Sy sit heel agter in die klas. → Sy eet alleen onder 'n boom. → Mieke kom vra of sy by haar kan sit. |
-| Hint                  | Begin by die oggend en volg die skooldag.                                                                                                           |
-| Why (after answering) | Eers staan Anele by die hek, dan sit sy in die klas, dan gaan sit sy by pouse onder die boom, en toe kom Mieke nader.                               |
+|                       | Afrikaans                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novelette2                                                                                                                                      |
+| Question              | Rangskik die hoofgebeure in die volgorde waarin dit in die uittreksel gebeur.                                                                      |
+| Option a (place 2)    | Sy sit heel agter in die klas.                                                                                                                     |
+| Option b (place 4)    | Mieke kom vra of sy by haar kan sit.                                                                                                               |
+| Option c (place 1)    | Lara staan voor die hek van die nuwe skool.                                                                                                        |
+| Option d (place 3)    | Sy eet alleen onder 'n boom.                                                                                                                       |
+| Answer                | Lara staan voor die hek van die nuwe skool. → Sy sit heel agter in die klas. → Sy eet alleen onder 'n boom. → Mieke kom vra of sy by haar kan sit. |
+| Hint                  | Begin by die oggend en volg die skooldag.                                                                                                          |
+| Why (after answering) | Eers staan Lara by die hek, dan sit sy in die klas, dan gaan sit sy by pouse onder die boom, en toe kom Mieke nader.                               |
 
 ### AFRHL-G4-T1-02-02-Q7: Best explanation
 
-|                               | Afrikaans                                                                                                            |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Passage                       | t1-novelette2                                                                                                        |
-| Question                      | Hoekom is die skoenlappers aan die einde weg?                                                                        |
-| Option a ✔                    | Omdat Anele nou 'n maat het en nie meer senuweeagtig is nie                                                          |
-| Option b                      | Omdat die skoenlappers by die klasvenster uitgevlieg het                                                             |
-| Option c                      | Omdat Anele klaar haar hele toebroodjie geëet het                                                                    |
-| Option d                      | Omdat die klok gelui het en pouse verby was                                                                          |
-| Answer                        | Omdat Anele nou 'n maat het en nie meer senuweeagtig is nie                                                          |
-| Hint                          | Die skoenlappers is nie regte skoenlappers nie. Waarvoor staan hulle?                                                |
-| Why (after answering)         | Die skoenlappers staan vir Anele se senuwees. Toe Mieke vriendelik met haar praat, was sy nie meer senuweeagtig nie. |
-| Mix-up if b: LITERAL_READING  | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                         |
-| Mix-up if c: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met iets anders wat in die teks gebeur.                                      |
-| Mix-up if d: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                            |
+|                               | Afrikaans                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                       | t1-novelette2                                                                                                       |
+| Question                      | Hoekom is die skoenlappers aan die einde weg?                                                                       |
+| Option a ✔                    | Omdat Lara nou 'n maat het en nie meer senuweeagtig is nie                                                          |
+| Option b                      | Omdat die skoenlappers by die klasvenster uitgevlieg het                                                            |
+| Option c                      | Omdat Lara klaar haar hele toebroodjie geëet het                                                                    |
+| Option d                      | Omdat die klok gelui het en pouse verby was                                                                         |
+| Answer                        | Omdat Lara nou 'n maat het en nie meer senuweeagtig is nie                                                          |
+| Hint                          | Die skoenlappers is nie regte skoenlappers nie. Waarvoor staan hulle?                                               |
+| Why (after answering)         | Die skoenlappers staan vir Lara se senuwees. Toe Mieke vriendelik met haar praat, was sy nie meer senuweeagtig nie. |
+| Mix-up if b: LITERAL_READING  | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                        |
+| Mix-up if c: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met iets anders wat in die teks gebeur.                                     |
+| Mix-up if d: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                           |
 
 ### AFRHL-G4-T1-02-02-Q8: Match
 
@@ -749,13 +749,13 @@ Written for this app, not copied from a book.
 | --------------------------------- | ------------------------------------------------------------------------- |
 | Passage                           | t1-verhaal                                                                |
 | Question                          | Wie is die hoofkarakter in die verhaal?                                   |
-| Option a ✔                        | Sipho                                                                     |
-| Option b                          | Nomsa                                                                     |
+| Option a ✔                        | Francois                                                                  |
+| Option b                          | Lize                                                                      |
 | Option c                          | Ma                                                                        |
 | Option d                          | die bakker                                                                |
-| Answer                            | Sipho                                                                     |
+| Answer                            | Francois                                                                  |
 | Hint                              | Oor wie gaan die storie meestal?                                          |
-| Why (after answering)             | Die storie gaan oor Sipho, wat vir sy ma 'n koek wil bak.                 |
+| Why (after answering)             | Die storie gaan oor Francois, wat vir sy ma 'n koek wil bak.              |
 | Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.       |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.       |
 | Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -782,13 +782,13 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-verhaal                                                                |
-| Question                 | Watter woord beskryf Nomsa die beste?                                     |
+| Question                 | Watter woord beskryf Lize die beste?                                      |
 | Option a ✔               | behulpsaam, want sy het 'n plan gemaak om die koek te red                 |
 | Option b                 | lui, want sy het niks gedoen nie                                          |
-| Option c                 | kwaad, want sy het op Sipho geskree                                       |
+| Option c                 | kwaad, want sy het op Francois geskree                                    |
 | Answer                   | behulpsaam, want sy het 'n plan gemaak om die koek te red                 |
-| Hint                     | Wat het Nomsa gesê en gedoen?                                             |
-| Why (after answering)    | Nomsa het 'n plan gemaak: 'n poeding van die koek. Sy is behulpsaam.      |
+| Hint                     | Wat het Lize gesê en gedoen?                                              |
+| Why (after answering)    | Lize het 'n plan gemaak: 'n poeding van die koek. Sy is behulpsaam.       |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
@@ -797,7 +797,7 @@ Written for this app, not copied from a book.
 |                                  | Afrikaans                                                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                          | t1-kortverhaal2                                                                                        |
-| Question                         | 'Lwazi se gesig het betrek.' Wat beteken 'betrek' hier?                                                |
+| Question                         | 'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?                                                 |
 | Option a                         | Hy het hard gelag                                                                                      |
 | Option b ✔                       | Hy het ongelukkig gelyk                                                                                |
 | Option c                         | Hy het sy gesig met water gewas                                                                        |
@@ -816,7 +816,7 @@ Written for this app, not copied from a book.
 | Passage                  | t1-kortverhaal2                                                                  |
 | Question                 | Wat kan jy uit die storie aflei oor Oupa Jakob?                                  |
 | Option a                 | Hy hou nie eintlik van vlieërs nie                                               |
-| Option b                 | Hy is kwaad vir Lwazi oor die tou                                                |
+| Option b                 | Hy is kwaad vir Ruan oor die tou                                                 |
 | Option c ✔               | Hy gee nie maklik moed op nie                                                    |
 | Option d                 | Hy is bang vir hoë plekke soos bome                                              |
 | Answer                   | Hy gee nie maklik moed op nie                                                    |
@@ -828,14 +828,14 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G4-T1-02-03-Q6: True or false
 
-|                               | Afrikaans                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------------- |
-| Passage                       | t1-kortverhaal2                                                                       |
-| Question                      | Die vlieër het in die doringboom beland omdat Lwazi die tou self gelos het.           |
-| Answer                        | Onwaar                                                                                |
-| Hint                          | Lees die sin wat met 'Toe ruk' begin.                                                 |
-| Why (after answering)         | Onwaar: die wind het die tou uit Lwazi se hande geruk. Hy het dit nie self gelos nie. |
-| Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.             |
+|                               | Afrikaans                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| Passage                       | t1-kortverhaal2                                                                      |
+| Question                      | Die vlieër het in die doringboom beland omdat Ruan die tou self gelos het.           |
+| Answer                        | Onwaar                                                                               |
+| Hint                          | Lees die sin wat met 'Toe ruk' begin.                                                |
+| Why (after answering)         | Onwaar: die wind het die tou uit Ruan se hande geruk. Hy het dit nie self gelos nie. |
+| Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.            |
 
 ### AFRHL-G4-T1-02-03-Q7: Choose one
 
@@ -859,7 +859,7 @@ Written for this app, not copied from a book.
 |                       | Afrikaans                                                                                               |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | Passage               | t1-kortverhaal2                                                                                         |
-| Question              | Kies AL die dinge wat Oupa en Lwazi gebruik het om die vlieër te maak.                                  |
+| Question              | Kies AL die dinge wat Oupa en Ruan gebruik het om die vlieër te maak.                                   |
 | Option a ✔            | rooi papier                                                                                             |
 | Option b ✔            | lappies vir die stert                                                                                   |
 | Option c              | 'n leer                                                                                                 |

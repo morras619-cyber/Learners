@@ -40,7 +40,7 @@ Written for this app, not copied from a book.
 
 **Muddy Spot**
 
-> Bongi's dog, Spot, ran into the mud. He was dirty from his nose to his tail. Bongi put Spot in a bath. Spot shook himself, and Bongi got wet too! They both laughed.
+> Sophie's dog, Spot, ran into the mud. He was dirty from his nose to his tail. Sophie put Spot in a bath. Spot shook himself, and Sophie got wet too! They both laughed.
 
 ### Passage lion-mouse
 
@@ -116,9 +116,9 @@ Written for this app, not copied from a book.
 
 ### Passage umbrella
 
-**Kagiso's umbrella**
+**Arjun's umbrella**
 
-> Kagiso saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Kagiso opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry.
+> Arjun saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Arjun opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry.
 
 ### Passage ice-lolly
 
@@ -1395,17 +1395,17 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-03-06-Q5: Put in order
 
-|                       | English                                                                                       |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| Passage               | spot                                                                                          |
-| Question              | Put the story in order.                                                                       |
-| Option a (place 2)    | Bongi put Spot in a bath.                                                                     |
-| Option b (place 4)    | They both laughed.                                                                            |
-| Option c (place 3)    | Spot shook himself.                                                                           |
-| Option d (place 1)    | Spot ran into the mud.                                                                        |
-| Answer                | Spot ran into the mud. → Bongi put Spot in a bath. → Spot shook himself. → They both laughed. |
-| Hint                  | What happened at the start of the story?                                                      |
-| Why (after answering) | Mud, bath, shake, and then they laughed.                                                      |
+|                       | English                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Passage               | spot                                                                                           |
+| Question              | Put the story in order.                                                                        |
+| Option a (place 2)    | Sophie put Spot in a bath.                                                                     |
+| Option b (place 4)    | They both laughed.                                                                             |
+| Option c (place 3)    | Spot shook himself.                                                                            |
+| Option d (place 1)    | Spot ran into the mud.                                                                         |
+| Answer                | Spot ran into the mud. → Sophie put Spot in a bath. → Spot shook himself. → They both laughed. |
+| Hint                  | What happened at the start of the story?                                                       |
+| Why (after answering) | Mud, bath, shake, and then they laughed.                                                       |
 
 ### ENGHL-G2-T1-03-06-Q6: Choose one
 
@@ -1417,8 +1417,8 @@ The child sees the pictures without their words.
 | Option b                    | He went to sleep.                                            |
 | Option c ✔                  | He shook himself.                                            |
 | Answer                      | He shook himself.                                            |
-| Hint                        | Read what happened after Bongi put Spot in the bath.         |
-| Why (after answering)       | Spot shook himself, and Bongi got wet too.                   |
+| Hint                        | Read what happened after Sophie put Spot in the bath.        |
+| Why (after answering)       | Spot shook himself, and Sophie got wet too.                  |
 | Mix-up if a: SEQUENCE_MIXUP | Picks something that happened at another point in the story. |
 | Mix-up if b: NOT_IN_TEXT    | Chooses something the text does not say.                     |
 
@@ -1452,16 +1452,16 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-03-07-Q1: Choose one
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Passage               | spot                                       |
-| Question              | Why did Bongi get wet?                     |
-| Option a ✔            | Spot shook himself.                        |
-| Option b              | It rained.                                 |
-| Option c              | She fell in the river.                     |
-| Answer                | Spot shook himself.                        |
-| Hint                  | Read the fourth sentence.                  |
-| Why (after answering) | Spot shook himself, and Bongi got wet too! |
+|                       | English                                     |
+| --------------------- | ------------------------------------------- |
+| Passage               | spot                                        |
+| Question              | Why did Sophie get wet?                     |
+| Option a ✔            | Spot shook himself.                         |
+| Option b              | It rained.                                  |
+| Option c              | She fell in the river.                      |
+| Answer                | Spot shook himself.                         |
+| Hint                  | Read the fourth sentence.                   |
+| Why (after answering) | Spot shook himself, and Sophie got wet too! |
 
 ### ENGHL-G2-T1-03-07-Q2: Choose one
 
@@ -1564,16 +1564,16 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T1-03-08-Q1: Choose one
 
-|                       | English                     |
-| --------------------- | --------------------------- |
-| Passage               | spot                        |
-| Question              | What is the dog's name?     |
-| Option a ✔            | Spot                        |
-| Option b              | Bongi                       |
-| Option c              | Max                         |
-| Answer                | Spot                        |
-| Hint                  | Read the first sentence.    |
-| Why (after answering) | Bongi's dog is called Spot. |
+|                       | English                      |
+| --------------------- | ---------------------------- |
+| Passage               | spot                         |
+| Question              | What is the dog's name?      |
+| Option a ✔            | Spot                         |
+| Option b              | Sophie                       |
+| Option c              | Max                          |
+| Answer                | Spot                         |
+| Hint                  | Read the first sentence.     |
+| Why (after answering) | Sophie's dog is called Spot. |
 
 ### ENGHL-G2-T1-03-08-Q2: Choose one
 
@@ -3446,14 +3446,14 @@ The gap is shown as `___`.
 
 ### ENGHL-G2-T2-03-07-Q7: True or false
 
-|                                    | English                                                       |
-| ---------------------------------- | ------------------------------------------------------------- |
-| Passage                            | umbrella                                                      |
-| Question                           | Lwazi got wet in the rain.                                    |
-| Answer                             | False                                                         |
-| Hint                               | What did Kagiso do with his umbrella?                         |
-| Why (after answering)              | False. Kagiso shared his umbrella, so they both got home dry. |
-| Mix-up if true: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.             |
+|                                    | English                                                      |
+| ---------------------------------- | ------------------------------------------------------------ |
+| Passage                            | umbrella                                                     |
+| Question                           | Lwazi got wet in the rain.                                   |
+| Answer                             | False                                                        |
+| Hint                               | What did Arjun do with his umbrella?                         |
+| Why (after answering)              | False. Arjun shared his umbrella, so they both got home dry. |
+| Mix-up if true: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.            |
 
 ### ENGHL-G2-T2-03-07-Q8: Choose one
 
@@ -5695,33 +5695,33 @@ The child sees the pictures without their words.
 
 ### ENGHL-G2-T3-03-03-Q1: Choose one
 
-|                                 | English                                                      |
-| ------------------------------- | ------------------------------------------------------------ |
-| Passage                         | umbrella                                                     |
-| Question                        | What if Kagiso forgot his umbrella?                          |
-| Option a ✔                      | He would get wet.                                            |
-| Option b                        | He would stay dry.                                           |
-| Option c                        | It would not rain.                                           |
-| Answer                          | He would get wet.                                            |
-| Hint                            | Think about what happened in the story. What would change?   |
-| Why (after answering)           | It rained hard, so without an umbrella Kagiso would get wet. |
-| Mix-up if b: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.            |
-| Mix-up if c: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.            |
+|                                 | English                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| Passage                         | umbrella                                                    |
+| Question                        | What if Arjun forgot his umbrella?                          |
+| Option a ✔                      | He would get wet.                                           |
+| Option b                        | He would stay dry.                                          |
+| Option c                        | It would not rain.                                          |
+| Answer                          | He would get wet.                                           |
+| Hint                            | Think about what happened in the story. What would change?  |
+| Why (after answering)           | It rained hard, so without an umbrella Arjun would get wet. |
+| Mix-up if b: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.           |
+| Mix-up if c: CAUSE_EFFECT_MIXUP | Does not yet link what happens to why it happens.           |
 
 ### ENGHL-G2-T3-03-03-Q2: Choose one
 
-|                          | English                                          |
-| ------------------------ | ------------------------------------------------ |
-| Passage                  | umbrella                                         |
-| Question                 | Why did Kagiso take his umbrella?                |
-| Option a ✔               | He saw dark clouds.                              |
-| Option b                 | It was sunny.                                    |
-| Option c                 | Lwazi asked him to.                              |
-| Answer                   | He saw dark clouds.                              |
-| Hint                     | Read the first sentence.                         |
-| Why (after answering)    | Kagiso saw dark clouds, so he took his umbrella. |
-| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.         |
-| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say.         |
+|                          | English                                         |
+| ------------------------ | ----------------------------------------------- |
+| Passage                  | umbrella                                        |
+| Question                 | Why did Arjun take his umbrella?                |
+| Option a ✔               | He saw dark clouds.                             |
+| Option b                 | It was sunny.                                   |
+| Option c                 | Lwazi asked him to.                             |
+| Answer                   | He saw dark clouds.                             |
+| Hint                     | Read the first sentence.                        |
+| Why (after answering)    | Arjun saw dark clouds, so he took his umbrella. |
+| Mix-up if b: NOT_IN_TEXT | Chooses something the text does not say.        |
+| Mix-up if c: NOT_IN_TEXT | Chooses something the text does not say.        |
 
 ### ENGHL-G2-T3-03-03-Q3: Choose one
 
@@ -5730,7 +5730,7 @@ The child sees the pictures without their words.
 | Passage                         | umbrella                                                   |
 | Question                        | What if they did not share?                                |
 | Option a ✔                      | Lwazi would get wet.                                       |
-| Option b                        | Kagiso would get wet.                                      |
+| Option b                        | Arjun would get wet.                                       |
 | Option c                        | They would both stay dry.                                  |
 | Answer                          | Lwazi would get wet.                                       |
 | Hint                            | Think about what happened in the story. What would change? |

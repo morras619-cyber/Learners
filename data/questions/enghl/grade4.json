@@ -247,7 +247,7 @@
     "t4-play": {
       "en": {
         "title": "The Lost Shoe (a short play)",
-        "text": "CHARACTERS: Lwazi, his mother\n\n(It is morning. LWAZI hops around the kitchen with only one shoe on.)\n\nLWAZI: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nLWAZI: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!"
+        "text": "CHARACTERS: Arjun, his mother\n\n(It is morning. ARJUN hops around the kitchen with only one shoe on.)\n\nARJUN: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nARJUN: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!"
       }
     },
     "t4-news": {
@@ -337,13 +337,13 @@
     "t4-dark": {
       "en": {
         "title": "The Night the Lights Went Out",
-        "text": "At seven o'clock the lights went off. The whole street was dark. Lindiwe's little cousin, Bongi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nLindiwe found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nBongi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Bongi groaned. \"Can we switch them off again?\" he asked."
+        "text": "At seven o'clock the lights went off. The whole street was dark. Priya's little cousin, Ravi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nPriya found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nRavi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Ravi groaned. \"Can we switch them off again?\" he asked."
       }
     },
     "t4-shop": {
       "en": {
         "title": "Lunch for Two (a short play)",
-        "text": "CHARACTERS: Thabo, Palesa, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and PALESA count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nPALESA: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nPALESA: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
+        "text": "CHARACTERS: Thabo, Aaliyah, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and AALIYAH count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nAALIYAH: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nAALIYAH: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two."
       }
     },
     "t4-bottles": {
@@ -4755,15 +4755,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "Why did Lindiwe make a shadow dog on the wall?",
+        "prompt": "Why did Priya make a shadow dog on the wall?",
         "options": {
-          "a": "to make Bongi less scared of the dark",
-          "b": "to scare Bongi as a joke",
+          "a": "to make Ravi less scared of the dark",
+          "b": "to scare Ravi as a joke",
           "c": "because the torch was broken",
           "d": "to show Gogo a new trick"
         },
-        "hint": "How did Bongi feel when the lights went off?",
-        "why": "Bongi grabbed Lindiwe's hand and whispered that he could not see. Lindiwe made the shadow dog to cheer him up, and he giggled."
+        "hint": "How did Ravi feel when the lights went off?",
+        "why": "Ravi grabbed Priya's hand and whispered that he could not see. Priya made the shadow dog to cheer him up, and he giggled."
       },
       "answer": "a",
       "mixUps": {
@@ -4778,15 +4778,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "How did Bongi feel at the end of the story?",
+        "prompt": "How did Ravi feel at the end of the story?",
         "options": {
           "a": "He was still scared of the dark.",
           "b": "He enjoyed the dark evening and wanted more.",
           "c": "He was glad that the lights were back on at last.",
-          "d": "He was cross with Lindiwe."
+          "d": "He was cross with Priya."
         },
-        "hint": "Read what Bongi asks in the last line.",
-        "why": "Bongi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start."
+        "hint": "Read what Ravi asks in the last line.",
+        "why": "Ravi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start."
       },
       "answer": "b",
       "mixUps": {
@@ -4805,12 +4805,12 @@
         "options": {
           "a": "The lights went off.",
           "b": "Their grandmother told a story about the stars.",
-          "c": "Lindiwe and Bongi made shadow animals.",
+          "c": "Priya and Ravi made shadow animals.",
           "d": "The lights came back on.",
-          "e": "Lindiwe found a torch."
+          "e": "Priya found a torch."
         },
         "hint": "Skim the story from the first paragraph to the last.",
-        "why": "The lights went off, Lindiwe found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on."
+        "why": "The lights went off, Priya found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on."
       },
       "answer": ["a", "e", "c", "b", "d"]
     },
@@ -4820,15 +4820,15 @@
       "format": "choose_one",
       "passage": "t4-dark",
       "en": {
-        "prompt": "'Bongi groaned.' What does 'groaned' show here?",
+        "prompt": "'Ravi groaned.' What does 'groaned' show here?",
         "options": {
           "a": "He laughed loudly.",
           "b": "He fell fast asleep.",
           "c": "He made an unhappy sound.",
           "d": "He sang a song."
         },
-        "hint": "Read what Bongi says straight after. Is he pleased the lights are back?",
-        "why": "To groan is to make a low, unhappy sound. Bongi groaned because the fun in the dark had ended."
+        "hint": "Read what Ravi says straight after. Is he pleased the lights are back?",
+        "why": "To groan is to make a low, unhappy sound. Ravi groaned because the fun in the dark had ended."
       },
       "answer": "c",
       "mixUps": {
@@ -4860,13 +4860,13 @@
       "en": {
         "prompt": "Who are the characters in this play?",
         "options": {
-          "a": "Lwazi and his mother",
+          "a": "Arjun and his mother",
           "b": "a teacher and a learner",
           "c": "two dogs",
           "d": "a doctor and a nurse"
         },
         "hint": "Look at the list at the top.",
-        "why": "The play lists the characters at the top: Lwazi and his mother. Rex the dog appears too."
+        "why": "The play lists the characters at the top: Arjun and his mother. Rex the dog appears too."
       },
       "answer": "a"
     },
@@ -4961,15 +4961,15 @@
       "format": "choose_one",
       "passage": "t4-shop",
       "en": {
-        "prompt": "How does Palesa feel when Mr Nkosi talks about the vetkoek?",
+        "prompt": "How does Aaliyah feel when Mr Nkosi talks about the vetkoek?",
         "options": {
           "a": "worried",
           "b": "pleased and excited",
           "c": "angry",
           "d": "sleepy"
         },
-        "hint": "Look at the stage direction next to Palesa's name.",
-        "why": "Palesa claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
+        "hint": "Look at the stage direction next to Aaliyah's name.",
+        "why": "Aaliyah claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start."
       },
       "answer": "b",
       "mixUps": {
@@ -5007,15 +5007,15 @@
       "format": "choose_one",
       "passage": "t4-play",
       "en": {
-        "prompt": "In 'The Lost Shoe', how should the actor playing Lwazi say his first line?",
+        "prompt": "In 'The Lost Shoe', how should the actor playing Arjun say his first line?",
         "options": {
           "a": "calmly",
           "b": "laughing",
           "c": "whispering",
           "d": "shouting"
         },
-        "hint": "Find Lwazi's first line and read the stage direction just before his words.",
-        "why": "The stage direction before Lwazi's first line says (shouting). Mother speaks calmly, and she laughs only at the end."
+        "hint": "Find Arjun's first line and read the stage direction just before his words.",
+        "why": "The stage direction before Arjun's first line says (shouting). Mother speaks calmly, and she laughs only at the end."
       },
       "answer": "d",
       "mixUps": {

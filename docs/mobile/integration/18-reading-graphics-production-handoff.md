@@ -4,16 +4,16 @@ Founder-approved asset groups 01–05, 14 December 2026. The standalone package 
 
 ## Package inventory
 
-| Runtime filename | Dimensions | Bytes | Alpha |
-| --- | --- | --- | --- |
-| reading-sign.webp | 1280 × 427 | 107274 | Yes |
-| foliage-left.webp | 640 × 468 | 54476 | Yes |
-| foliage-right.webp | 640 × 449 | 53200 | Yes |
-| hint-bulb.webp | 256 × 234 | 21632 | Yes |
-| category-news.webp | 384 × 344 | 32376 | Yes |
-| category-poetry.webp | 384 × 313 | 33490 | Yes |
-| category-weather.webp | 368 × 384 | 28990 | Yes |
-| category-story.webp | 384 × 373 | 39524 | Yes |
+| Runtime filename      | Dimensions | Bytes  | Alpha                  |
+| --------------------- | ---------- | ------ | ---------------------- |
+| reading-sign.webp     | 1280 × 427 | 107274 | Yes                    |
+| foliage-left.webp     | 640 × 468  | 54476  | Yes                    |
+| foliage-right.webp    | 640 × 449  | 53200  | Yes                    |
+| hint-bulb.webp        | 256 × 234  | 21632  | Yes                    |
+| category-news.webp    | 384 × 344  | 32376  | Yes                    |
+| category-poetry.webp  | 384 × 313  | 33490  | Yes                    |
+| category-weather.webp | 368 × 384  | 28990  | Yes                    |
+| category-story.webp   | 384 × 373  | 39524  | Yes                    |
 | heritage-general.webp | 1279 × 720 | 278832 | No (full illustration) |
 
 Total runtime bytes: 649794. Package also includes five unchanged PNG masters, latest approved reference mockup, manifest and placement README. Split assets were separated by component proximity, isolated faint alpha farther than 24 source pixels removed, padded and resized with Lanczos; all WebPs quality 90, alpha retained. All nine decoded successfully and visual contact sheet inspected on brand cream. No native-device verification yet.

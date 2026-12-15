@@ -38,7 +38,7 @@ Written for this app, not copied from a book.
 >
 > Die flitslig het geflikker, en toe was dit donker. Neo het sy asem opgehou. Iewers in die tonnel het water gedrup: drup ... drup ... drup.
 >
-> "Sarah?" het hy gefluister. "Is jy daar?"
+> "Emma?" het hy gefluister. "Is jy daar?"
 >
 > Geen antwoord nie.
 >
@@ -46,9 +46,9 @@ Written for this app, not copied from a book.
 >
 > Skielik het 'n helder lig in sy oë geskyn.
 >
-> "Neo! Hier is jy!" Dit was Sarah, met 'n groot lamp in haar hand. Agter haar het oupa Daniel gestaan.
+> "Neo! Hier is jy!" Dit was Emma, met 'n groot lamp in haar hand. Agter haar het oupa Daniel gestaan.
 >
-> "Ek het Oupa gaan haal," het Sarah gesê. "Hy het vroeër in hierdie myn gewerk. Hy ken elke tonnel."
+> "Ek het Oupa gaan haal," het Emma gesê. "Hy het vroeër in hierdie myn gewerk. Hy ken elke tonnel."
 >
 > Oupa Daniel het geglimlag. "Kom, kinders. Ek wil vir julle iets in die myn wys. Môre kan julle die hele klas daarvan vertel."
 
@@ -83,19 +83,19 @@ Written for this app, not copied from a book.
 
 **Die antwoorde (toneel)**
 
-> KARAKTERS: Kabelo, Mia, mnr. Pretorius (onderwyser)
+> KARAKTERS: Kabelo, Diya, mnr. Pretorius (onderwyser)
 >
-> (Die klaskamer, ná skool. Kabelo en Mia pak hul tasse.)\
-> MIA: (fluister) Kabelo, kyk! Mnr. Pretorius het die wiskundetoets se antwoorde op sy lessenaar gelos.\
+> (Die klaskamer, ná skool. Kabelo en Diya pak hul tasse.)\
+> DIYA: (fluister) Kabelo, kyk! Mnr. Pretorius het die wiskundetoets se antwoorde op sy lessenaar gelos.\
 > KABELO: (kyk om) Niemand is hier nie ... Ons kan gou kyk.\
-> MIA: (huiwer) Ek weet nie. Dit voel nie reg nie.\
-> KABELO: Toe nou, Mia! Net een kykie.\
+> DIYA: (huiwer) Ek weet nie. Dit voel nie reg nie.\
+> KABELO: Toe nou, Diya! Net een kykie.\
 > (Kabelo stap na die lessenaar. Hy steek sy hand uit, maar trek dit dan terug.)\
 > KABELO: (sag) Nee. Jy is reg. As ek kul, weet ek nie of ek die werk regtig verstaan nie.\
 > (Mnr. Pretorius kom in.)\
 > MNR. PRETORIUS: O, julle is nog hier! Sal julle my môre help om die toetse uit te deel?\
-> MIA: (glimlag) Graag, Meneer.\
-> (Kabelo draai die papier op die lessenaar om en stap saam met Mia uit.)
+> DIYA: (glimlag) Graag, Meneer.\
+> (Kabelo draai die papier op die lessenaar om en stap saam met Diya uit.)
 
 ### Passage t1-gedig
 
@@ -363,17 +363,17 @@ Written for this app, not copied from a book.
 
 **Die vermiste boek (toneel)**
 
-> KARAKTERS: Zinzi (11), Bheki (9, haar broer), Ouma Rosa
+> KARAKTERS: Leah (11), James (9, haar broer), Ouma Rosa
 >
-> (Die sitkamer. Saterdagoggend. Boeke lê oral op die vloer. Zinzi soek onder die bank.)\
-> ZINZI: (benoud) Ek kan dit nêrens kry nie! Die biblioteekboek moet Maandag terug.\
-> BHEKI: (sit op die mat en lees) Watter boek?\
-> ZINZI: Die een met die rooi draak op die voorblad. Het jy dit gesien?\
-> BHEKI: (kyk vinnig weg) Nee ... ek weet niks van 'n draak nie.\
-> OUMA ROSA: (kom in met 'n mandjie wasgoed) Bheki, wat lê daar onder jou kussing?\
-> (Bheki trek die boek stadig uit. Sy ore word rooi.)\
-> BHEKI: Ek wou net die einde lees ... Dit is so 'n goeie storie!\
-> ZINZI: (lag) Hoekom het jy nie net gevra nie? Ons kan dit vanaand saam klaar lees.\
+> (Die sitkamer. Saterdagoggend. Boeke lê oral op die vloer. Leah soek onder die bank.)\
+> LEAH: (benoud) Ek kan dit nêrens kry nie! Die biblioteekboek moet Maandag terug.\
+> JAMES: (sit op die mat en lees) Watter boek?\
+> LEAH: Die een met die rooi draak op die voorblad. Het jy dit gesien?\
+> JAMES: (kyk vinnig weg) Nee ... ek weet niks van 'n draak nie.\
+> OUMA ROSA: (kom in met 'n mandjie wasgoed) James, wat lê daar onder jou kussing?\
+> (James trek die boek stadig uit. Sy ore word rooi.)\
+> JAMES: Ek wou net die einde lees ... Dit is so 'n goeie storie!\
+> LEAH: (lag) Hoekom het jy nie net gevra nie? Ons kan dit vanaand saam klaar lees.\
 > OUMA ROSA: (glimlag) En Maandag neem julle twee dit saam terug biblioteek toe.
 
 ### Passage t1-markdag
@@ -684,7 +684,7 @@ Written for this app, not copied from a book.
 | Option b ✔            | Water drup in die stilte.                                                               |
 | Option c ✔            | Neo hoor swaar voetstappe nader kom.                                                    |
 | Option d              | Oupa Daniel glimlag.                                                                    |
-| Option e              | Sarah het 'n groot lamp.                                                                |
+| Option e              | Emma het 'n groot lamp.                                                                 |
 | Answer                | Dit is skielik donker., Water drup in die stilte., Neo hoor swaar voetstappe nader kom. |
 | Hint                  | Wat hoor en sien Neo in die tonnel?                                                     |
 | Why (after answering) | Die donker, die druppende water en die stadige, swaar voetstappe maak dit spannend.     |
@@ -708,20 +708,20 @@ Written for this app, not copied from a book.
 
 ### AFRFAL-G6-T1-02-02-Q3: Choose one
 
-|                                   | Afrikaans                                                              |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| Passage                           | t1-novelle                                                             |
-| Question                          | Wat is die wending (verrassing) in die uittreksel?                     |
-| Option a ✔                        | Die voetstappe was Sarah en oupa Daniel s'n.                           |
-| Option b                          | Die flitslig het gebreek en Neo kon niks meer sien nie.                |
-| Option c                          | Neo het verdwaal.                                                      |
-| Option d                          | Water drup in die tonnel.                                              |
-| Answer                            | Die voetstappe was Sarah en oupa Daniel s'n.                           |
-| Hint                              | Wie se voetstappe was dit?                                             |
-| Why (after answering)             | Neo dink iets gevaarliks kom nader, maar dit is Sarah met oupa Daniel. |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.    |
-| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.    |
-| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.    |
+|                                   | Afrikaans                                                             |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Passage                           | t1-novelle                                                            |
+| Question                          | Wat is die wending (verrassing) in die uittreksel?                    |
+| Option a ✔                        | Die voetstappe was Emma en oupa Daniel s'n.                           |
+| Option b                          | Die flitslig het gebreek en Neo kon niks meer sien nie.               |
+| Option c                          | Neo het verdwaal.                                                     |
+| Option d                          | Water drup in die tonnel.                                             |
+| Answer                            | Die voetstappe was Emma en oupa Daniel s'n.                           |
+| Hint                              | Wie se voetstappe was dit?                                            |
+| Why (after answering)             | Neo dink iets gevaarliks kom nader, maar dit is Emma met oupa Daniel. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.   |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.   |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.   |
 
 ### AFRFAL-G6-T1-02-02-Q4: Match
 
@@ -748,7 +748,7 @@ Written for this app, not copied from a book.
 | Option a ✔               | die geheim van die myn                                                                         |
 | Option b                 | die pad terug na die skool                                                                     |
 | Option c                 | sy nuwe flitslig                                                                               |
-| Option d                 | Sarah se lamp                                                                                  |
+| Option d                 | Emma se lamp                                                                                   |
 | Answer                   | die geheim van die myn                                                                         |
 | Hint                     | Lees die titel en oupa Daniel se laaste sin.                                                   |
 | Why (after answering)    | Oupa Daniel wil die kinders iets in die myn wys: dit pas by die titel, die geheim van die myn. |
@@ -964,7 +964,7 @@ Written for this app, not copied from a book.
 | Question                 | Hoekom besluit Kabelo om nie na die antwoorde te kyk nie?                  |
 | Option a ✔               | Hy wil weet of hy die werk regtig verstaan.                                |
 | Option b                 | Mnr. Pretorius het hom deur die venster dopgehou.                          |
-| Option c                 | Mia het hom gekeer.                                                        |
+| Option c                 | Diya het hom gekeer.                                                       |
 | Option d                 | Die papier was leeg.                                                       |
 | Answer                   | Hy wil weet of hy die werk regtig verstaan.                                |
 | Hint                     | Lees wat Kabelo sag sê.                                                    |
@@ -993,14 +993,14 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-drama                                                                  |
-| Question                 | Watter woord beskryf Mia se karakter die beste?                           |
+| Question                 | Watter woord beskryf Diya se karakter die beste?                          |
 | Option a ✔               | eerlik                                                                    |
 | Option b                 | oneerlik                                                                  |
 | Option c                 | lui                                                                       |
 | Option d                 | kwaad                                                                     |
 | Answer                   | eerlik                                                                    |
-| Hint                     | Wat sê Mia toe Kabelo wil kyk?                                            |
-| Why (after answering)    | Mia sê dit voel nie reg nie: sy is eerlik.                                |
+| Hint                     | Wat sê Diya toe Kabelo wil kyk?                                           |
+| Why (after answering)    | Diya sê dit voel nie reg nie: sy is eerlik.                               |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -1020,14 +1020,14 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
 | Passage                  | t1-boekdrama                                                                              |
-| Question                 | Watter woord beskryf Zinzi se stemming aan die begin van die toneel die beste?            |
+| Question                 | Watter woord beskryf Leah se stemming aan die begin van die toneel die beste?             |
 | Option a                 | vrolik                                                                                    |
 | Option b                 | lui                                                                                       |
 | Option c                 | verveeld                                                                                  |
 | Option d ✔               | bekommerd                                                                                 |
 | Answer                   | bekommerd                                                                                 |
-| Hint                     | Lees die verhoogaanwysing by Zinzi se eerste woorde, en wat sy dan sê.                    |
-| Why (after answering)    | Zinzi is benoud: sy kan die boek nêrens kry nie en dit moet terug. Sy is bekommerd.       |
+| Hint                     | Lees die verhoogaanwysing by Leah se eerste woorde, en wat sy dan sê.                     |
+| Why (after answering)    | Leah is benoud: sy kan die boek nêrens kry nie en dit moet terug. Sy is bekommerd.        |
 | Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat op daardie oomblik in die teks gebeur of gesê word nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
@@ -1037,31 +1037,31 @@ Written for this app, not copied from a book.
 |                              | Afrikaans                                                                                                  |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Passage                      | t1-boekdrama                                                                                               |
-| Question                     | Wat wys die verhoogaanwysing '(Sy ore word rooi.)' oor Bheki?                                              |
+| Question                     | Wat wys die verhoogaanwysing '(Sy ore word rooi.)' oor James?                                              |
 | Option a ✔                   | Hy skaam hom, want hy het nie die waarheid gepraat nie.                                                    |
 | Option b                     | Hy het te lank buite in die son gesit.                                                                     |
 | Option c                     | Hy is kwaad omdat Ouma Rosa die wasgoed inbring.                                                           |
 | Option d                     | Hy is siek en moet gaan lê totdat hy beter voel.                                                           |
 | Answer                       | Hy skaam hom, want hy het nie die waarheid gepraat nie.                                                    |
-| Hint                         | Bheki het eers gesê hy weet niks van die boek nie. Hoe voel iemand as hulle betrap word?                   |
-| Why (after answering)        | Bheki het gesê hy weet niks van die boek nie, maar dit was onder sy kussing. Rooi ore wys dat hy skaam is. |
+| Hint                         | James het eers gesê hy weet niks van die boek nie. Hoe voel iemand as hulle betrap word?                   |
+| Why (after answering)        | James het gesê hy weet niks van die boek nie, maar dit was onder sy kussing. Rooi ore wys dat hy skaam is. |
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                               |
 | Mix-up if c: FEELING_MIX     | Kies 'n gevoel wat nie pas by wat op daardie oomblik in die teks gebeur of gesê word nie.                  |
 | Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                               |
 
 ### AFRFAL-G6-T1-02-04-Q8: Put in order
 
-|                       | Afrikaans                                                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-boekdrama                                                                                                                                                                                 |
-| Question              | Som die toneel op: rangskik die gebeure in die regte volgorde.                                                                                                                               |
-| Option a (place 2)    | Bheki sê hy weet niks van die boek nie.                                                                                                                                                      |
-| Option b (place 4)    | Zinzi stel voor dat hulle die boek saam klaar lees.                                                                                                                                          |
-| Option c (place 1)    | Zinzi soek die biblioteekboek onder die bank.                                                                                                                                                |
-| Option d (place 3)    | Ouma Rosa vra wat onder Bheki se kussing lê.                                                                                                                                                 |
-| Answer                | Zinzi soek die biblioteekboek onder die bank. → Bheki sê hy weet niks van die boek nie. → Ouma Rosa vra wat onder Bheki se kussing lê. → Zinzi stel voor dat hulle die boek saam klaar lees. |
-| Hint                  | Volg die gesprek van die eerste tot die laaste reël.                                                                                                                                         |
-| Why (after answering) | Zinzi soek die boek, Bheki sê hy weet niks, Ouma Rosa vra oor die kussing, en Zinzi stel voor dat hulle saam lees.                                                                           |
+|                       | Afrikaans                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage               | t1-boekdrama                                                                                                                                                                               |
+| Question              | Som die toneel op: rangskik die gebeure in die regte volgorde.                                                                                                                             |
+| Option a (place 2)    | James sê hy weet niks van die boek nie.                                                                                                                                                    |
+| Option b (place 4)    | Leah stel voor dat hulle die boek saam klaar lees.                                                                                                                                         |
+| Option c (place 1)    | Leah soek die biblioteekboek onder die bank.                                                                                                                                               |
+| Option d (place 3)    | Ouma Rosa vra wat onder James se kussing lê.                                                                                                                                               |
+| Answer                | Leah soek die biblioteekboek onder die bank. → James sê hy weet niks van die boek nie. → Ouma Rosa vra wat onder James se kussing lê. → Leah stel voor dat hulle die boek saam klaar lees. |
+| Hint                  | Volg die gesprek van die eerste tot die laaste reël.                                                                                                                                       |
+| Why (after answering) | Leah soek die boek, James sê hy weet niks, Ouma Rosa vra oor die kussing, en Leah stel voor dat hulle saam lees.                                                                           |
 
 ## AFRFAL-G6-T1-02-05
 

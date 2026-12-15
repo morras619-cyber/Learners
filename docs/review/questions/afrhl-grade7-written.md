@@ -18,7 +18,7 @@ Reading passage: t1-kortverhaal (Die tweede kans).
 
 |                | Afrikaans                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------------ |
-| Question       | Hoekom het Karabo geaarsel voordat sy die ou man gehelp het?                               |
+| Question       | Hoekom het Anke geaarsel voordat sy die ou man gehelp het?                                 |
 | Model answer   | Sy was laat vir die wiskundetoets. As sy dadelik begin stap, kon sy die skool betyds haal. |
 | Marking points | 1. Sy was laat vir die (wiskunde)toets; 2. As sy gestap het, kon sy betyds wees            |
 
@@ -28,11 +28,11 @@ Marking points in English for the parent: 1. She was late for the (maths) test; 
 
 Reading passage: t1-kortverhaal (Die tweede kans).
 
-|                | Afrikaans                                                                                                           |
-| -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Question       | “Karabo se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het. |
-| Model answer   | Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.          |
-| Marking points | 1. Sy was baie bang / bekommerd / moedeloos; 2. Sy het gedink sy is in die moeilikheid (oor die gemiste toets)      |
+|                | Afrikaans                                                                                                         |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question       | “Anke se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het. |
+| Model answer   | Sy het baie bang of bekommerd geword. Sy het gedink sy is in die moeilikheid omdat sy die toets gemis het.        |
+| Marking points | 1. Sy was baie bang / bekommerd / moedeloos; 2. Sy het gedink sy is in die moeilikheid (oor die gemiste toets)    |
 
 Marking points in English for the parent: 1. She became very scared / worried / discouraged; 2. She thought she was in trouble (for missing the test)
 
@@ -40,11 +40,11 @@ Marking points in English for the parent: 1. She became very scared / worried / 
 
 Reading passage: t1-kortverhaal (Die tweede kans).
 
-|                | Afrikaans                                                                                                                     |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Watter les leer hierdie verhaal? Verwys na die einde van die verhaal.                                                         |
-| Model answer   | Goedhartigheid word beloon. Karabo het die ou man gehelp al het dit haar iets gekos, en daarom mag sy die toets Vrydag skryf. |
-| Marking points | 1. Om goed te doen / ander te help word beloon; 2. Sy mag die toets later skryf omdat sy gehelp het                           |
+|                | Afrikaans                                                                                                                   |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Watter les leer hierdie verhaal? Verwys na die einde van die verhaal.                                                       |
+| Model answer   | Goedhartigheid word beloon. Anke het die ou man gehelp al het dit haar iets gekos, en daarom mag sy die toets Vrydag skryf. |
+| Marking points | 1. Om goed te doen / ander te help word beloon; 2. Sy mag die toets later skryf omdat sy gehelp het                         |
 
 Marking points in English for the parent: 1. Kindness / helping others is rewarded; 2. She may write the test later because she helped
 
@@ -320,7 +320,7 @@ Reading passage: t2-roman (Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9).
 
 |                | Afrikaans                                                                            |
 | -------------- | ------------------------------------------------------------------------------------ |
-| Question       | Watter bewys het Lindi dat iemand pas in die kelder was?                             |
+| Question       | Watter bewys het Marli dat iemand pas in die kelder was?                             |
 | Model answer   | Die metaalkissie het nie 'n stoffie op gehad nie, terwyl alles anders stowwerig was. |
 | Marking points | 1. Die kissie het geen stof op gehad nie; 2. Alles anders was stowwerig              |
 
@@ -486,11 +486,11 @@ Marking points in English for the parent: 1. Name in capitals followed by a colo
 
 Reading passage: t3-kortverhaal (Die rooi fiets).
 
-|                | Afrikaans                                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Question       | Hoekom het Jabu sy spaargeld vir Pule gegee, en wat wys dit van hom?                                                 |
-| Model answer   | Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Jabu is onselfsugtig en 'n goeie vriend. |
-| Marking points | 1. Pule se ma was siek / geen geld vir die dokter nie; 2. Onselfsugtig / gulhartig / 'n goeie vriend                 |
+|                | Afrikaans                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question       | Hoekom het Stefan sy spaargeld vir Pule gegee, en wat wys dit van hom?                                                 |
+| Model answer   | Pule se ma was siek en hulle het nie geld vir die dokter gehad nie. Dit wys Stefan is onselfsugtig en 'n goeie vriend. |
+| Marking points | 1. Pule se ma was siek / geen geld vir die dokter nie; 2. Onselfsugtig / gulhartig / 'n goeie vriend                   |
 
 Marking points in English for the parent: 1. Pule's mother was ill / no money for the doctor; 2. Unselfish / generous / a good friend
 
@@ -498,11 +498,11 @@ Marking points in English for the parent: 1. Pule's mother was ill / no money fo
 
 Reading passage: t3-kortverhaal (Die rooi fiets).
 
-|                | Afrikaans                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Question       | Hoekom het Jabu gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?                                                  |
-| Model answer   | Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Jabu meer werd as 'n nuwe fiets. |
-| Marking points | 1. Pule het self daaraan gewerk / dit was 'n geskenk; 2. Dit wys dankbaarheid / vriendskap, wat meer werd is as geld                  |
+|                | Afrikaans                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Question       | Hoekom het Stefan gedink die ou blou fiets is die mooiste fiets wat hy nog gesien het?                                                  |
+| Model answer   | Dit was 'n geskenk uit dankbaarheid: Pule het elke aand daaraan gewerk. Die liefde en moeite was vir Stefan meer werd as 'n nuwe fiets. |
+| Marking points | 1. Pule het self daaraan gewerk / dit was 'n geskenk; 2. Dit wys dankbaarheid / vriendskap, wat meer werd is as geld                    |
 
 Marking points in English for the parent: 1. Pule worked on it himself / it was a gift; 2. It shows gratitude / friendship, worth more than money
 

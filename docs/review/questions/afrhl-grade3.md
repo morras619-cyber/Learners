@@ -53,17 +53,17 @@ Written for this app, not copied from a book.
 
 ### Passage vlieer
 
-**Kagiso se vlieër**
+**Pieter se vlieër**
 
-> Kagiso maak 'n vlieër van papier, stokkies en tou. Hy verf dit rooi en geel. Op Saterdag stap hy en sy sussie Lindiwe na die oop veld. Die wind waai sterk. Die vlieër vlieg hoog bo die bome. Skielik raak die tou los! Die vlieër dryf weg en sak in 'n hoë boom neer. Lindiwe kyk op. "Ons kan nie so hoog klim nie," sê sy. Kagiso dink 'n rukkie. Dan glimlag hy. "Ek weet wie 'n lang leer het," sê hy.
+> Pieter maak 'n vlieër van papier, stokkies en tou. Hy verf dit rooi en geel. Op Saterdag stap hy en sy sussie Anke na die oop veld. Die wind waai sterk. Die vlieër vlieg hoog bo die bome. Skielik raak die tou los! Die vlieër dryf weg en sak in 'n hoë boom neer. Anke kyk op. "Ons kan nie so hoog klim nie," sê sy. Pieter dink 'n rukkie. Dan glimlag hy. "Ek weet wie 'n lang leer het," sê hy.
 
 ### Passage krap
 
 **By die see**
 
-> "Kyk, 'n krap!" roep Zanele.\
+> "Kyk, 'n krap!" roep Mieke.\
 > "Waar?" vra haar broer Ruan.\
-> "Daar by die klip," sê Zanele.\
+> "Daar by die klip," sê Mieke.\
 > Ruan lag: "Hy is so klein!"\
 > Ma sê: "Moenie hom optel nie."
 
@@ -88,7 +88,7 @@ Written for this app, not copied from a book.
 
 **Die koek vir Oupa**
 
-> Dit is Oupa Yusuf se verjaarsdag. Ayesha en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Ayesha ruik iets. "Ma, die koek brand!" roep sy. Ma haal die koek gou uit. Die bokant is swart. Ayesha dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. "Dit is die lekkerste koek wat ek nog geëet het!" sê hy.
+> Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. "Ma, die koek brand!" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. "Dit is die lekkerste koek wat ek nog geëet het!" sê hy.
 
 ### Passage rooster
 
@@ -204,12 +204,12 @@ Written for this app, not copied from a book.
 
 **Die verlore sleutel**
 
-> KARAKTERS: Ma, Tumelo, Refilwe\
+> KARAKTERS: Ma, Tumelo, Leah\
 > (Ma staan by die voordeur. Sy soek in haar handsak.)\
 > MA: Waar is my sleutel? Ons is laat!\
 > TUMELO: Het Ma in die kombuis gekyk?\
 > MA: Ja, en in die motor.\
-> REFILWE: (lag) Ma, kyk na Ma se hand!\
+> LEAH: (lag) Ma, kyk na Ma se hand!\
 > MA: (skaam) O, hier is dit!
 
 ### Passage pikkewyn
@@ -231,7 +231,7 @@ Written for this app, not copied from a book.
 
 **Die beursie**
 
-> Op pad huis toe kry Lindiwe en Ricardo 'n beursie op die sypaadjie. Daar is R200 in. "Ons kan lekkers koop!" sê Ricardo. Lindiwe skud haar kop. "Dit is nie ons s'n nie," sê sy. In die beursie is 'n kaartjie met 'n naam en adres: Mevrou Dlamini, Rosestraat 12. Die twee stap saam soontoe. Mevrou Dlamini is baie bly. "Dit is my kosgeld vir die maand," sê sy. Ricardo voel skaam, maar ook trots. "Ons het die regte ding gedoen," sê hy.
+> Op pad huis toe kry Lize en Ricardo 'n beursie op die sypaadjie. Daar is R200 in. "Ons kan lekkers koop!" sê Ricardo. Lize skud haar kop. "Dit is nie ons s'n nie," sê sy. In die beursie is 'n kaartjie met 'n naam en adres: Mevrou Dlamini, Rosestraat 12. Die twee stap saam soontoe. Mevrou Dlamini is baie bly. "Dit is my kosgeld vir die maand," sê sy. Ricardo voel skaam, maar ook trots. "Ons het die regte ding gedoen," sê hy.
 
 ### Passage supersap
 
@@ -1974,13 +1974,13 @@ The gap is shown as `___`.
 |                       | Afrikaans                                                           |
 | --------------------- | ------------------------------------------------------------------- |
 | Passage               | vlieer                                                              |
-| Question              | Wat gaan Kagiso volgende doen?                                      |
+| Question              | Wat gaan Pieter volgende doen?                                      |
 | Option a ✔            | 'n Leer gaan haal                                                   |
 | Option b              | Huis toe gaan en slaap                                              |
 | Option c              | 'n Nuwe bal koop                                                    |
 | Answer                | 'n Leer gaan haal                                                   |
-| Hint                  | Lees wat Kagiso aan die einde sê.                                   |
-| Why (after answering) | Kagiso weet wie 'n lang leer het. Hy gaan seker die leer gaan haal. |
+| Hint                  | Lees wat Pieter aan die einde sê.                                   |
+| Why (after answering) | Pieter weet wie 'n lang leer het. Hy gaan seker die leer gaan haal. |
 
 ### AFRHL-G3-T1-03-06-Q2: Choose one
 
@@ -1990,7 +1990,7 @@ The gap is shown as `___`.
 | Question              | Hoekom vlieg die vlieër so hoog?                             |
 | Option a ✔            | Die wind het sterk gewaai                                    |
 | Option b              | Dit was nag                                                  |
-| Option c              | Lindiwe het dit gegooi                                       |
+| Option c              | Anke het dit gegooi                                          |
 | Answer                | Die wind het sterk gewaai                                    |
 | Hint                  | Wat het die vlieër nodig om te vlieg?                        |
 | Why (after answering) | Die wind het sterk gewaai, en dit het die vlieër hoog gedra. |
@@ -2000,36 +2000,36 @@ The gap is shown as `___`.
 |                       | Afrikaans                                           |
 | --------------------- | --------------------------------------------------- |
 | Passage               | vlieer                                              |
-| Question              | Hoekom glimlag Kagiso aan die einde?                |
+| Question              | Hoekom glimlag Pieter aan die einde?                |
 | Option a ✔            | Hy het 'n plan                                      |
 | Option b              | Die vlieër is stukkend                              |
 | Option c              | Hy is moeg                                          |
 | Answer                | Hy het 'n plan                                      |
-| Hint                  | Wat dink Kagiso net voor hy glimlag?                |
+| Hint                  | Wat dink Pieter net voor hy glimlag?                |
 | Why (after answering) | Hy het aan 'n plan gedink: iemand met 'n lang leer. |
 
 ### AFRHL-G3-T1-03-06-Q4: Choose one
 
-|                       | Afrikaans                                   |
-| --------------------- | ------------------------------------------- |
-| Passage               | vlieer                                      |
-| Question              | Hoekom klim hulle nie self nie?             |
-| Option a ✔            | Die boom is te hoog                         |
-| Option b              | Die boom is nat                             |
-| Option c              | Hulle is te moeg                            |
-| Answer                | Die boom is te hoog                         |
-| Hint                  | Lees wat Lindiwe sê.                        |
-| Why (after answering) | Lindiwe sê: "Ons kan nie so hoog klim nie." |
+|                       | Afrikaans                                |
+| --------------------- | ---------------------------------------- |
+| Passage               | vlieer                                   |
+| Question              | Hoekom klim hulle nie self nie?          |
+| Option a ✔            | Die boom is te hoog                      |
+| Option b              | Die boom is nat                          |
+| Option c              | Hulle is te moeg                         |
+| Answer                | Die boom is te hoog                      |
+| Hint                  | Lees wat Anke sê.                        |
+| Why (after answering) | Anke sê: "Ons kan nie so hoog klim nie." |
 
 ### AFRHL-G3-T1-03-06-Q5: True or false
 
 |                       | Afrikaans                                           |
 | --------------------- | --------------------------------------------------- |
 | Passage               | vlieer                                              |
-| Question              | Kagiso het die vlieër self gemaak.                  |
+| Question              | Pieter het die vlieër self gemaak.                  |
 | Answer                | Waar                                                |
 | Hint                  | Lees die eerste sin.                                |
-| Why (after answering) | Kagiso maak die vlieër van papier, stokkies en tou. |
+| Why (after answering) | Pieter maak die vlieër van papier, stokkies en tou. |
 
 ### AFRHL-G3-T1-03-06-Q6: Choose one
 
@@ -2051,7 +2051,7 @@ The gap is shown as `___`.
 | Passage               | vlieer                                                 |
 | Question              | Wat is 'n goeie nuwe titel?                            |
 | Option a ✔            | Die vlieër in die boom                                 |
-| Option b              | Lindiwe se verjaarsdag                                 |
+| Option b              | Anke se verjaarsdag                                    |
 | Option c              | Die rooi bal                                           |
 | Answer                | Die vlieër in die boom                                 |
 | Hint                  | Waaroor gaan die meeste van die storie?                |
@@ -2098,16 +2098,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-03-07-Q3: Choose one
 
-|                       | Afrikaans                    |
-| --------------------- | ---------------------------- |
-| Passage               | krap                         |
-| Question              | Wat roep Zanele eerste?      |
-| Option a ✔            | Kyk, 'n krap!                |
-| Option b              | Waar?                        |
-| Option c              | Moenie hom optel nie.        |
-| Answer                | Kyk, 'n krap!                |
-| Hint                  | Lees die eerste reël.        |
-| Why (after answering) | Zanele roep: "Kyk, 'n krap!" |
+|                       | Afrikaans                   |
+| --------------------- | --------------------------- |
+| Passage               | krap                        |
+| Question              | Wat roep Mieke eerste?      |
+| Option a ✔            | Kyk, 'n krap!               |
+| Option b              | Waar?                       |
+| Option c              | Moenie hom optel nie.       |
+| Answer                | Kyk, 'n krap!               |
+| Hint                  | Lees die eerste reël.       |
+| Why (after answering) | Mieke roep: "Kyk, 'n krap!" |
 
 ### AFRHL-G3-T1-03-07-Q4: True or false
 
@@ -2137,7 +2137,7 @@ The gap is shown as `___`.
 | Passage               | krap                  |
 | Question              | Wie vra: "Waar?"      |
 | Option a ✔            | Ruan                  |
-| Option b              | Zanele                |
+| Option b              | Mieke                 |
 | Option c              | Ma                    |
 | Answer                | Ruan                  |
 | Hint                  | Lees die tweede reël. |
@@ -2158,13 +2158,13 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T1-03-07-Q8: True or false
 
-|                       | Afrikaans                                            |
-| --------------------- | ---------------------------------------------------- |
-| Passage               | krap                                                 |
-| Question              | Ruan sê: "Daar by die klip."                         |
-| Answer                | Onwaar                                               |
-| Hint                  | Lees die derde reël. Wie praat daar?                 |
-| Why (after answering) | Zanele sê: "Daar by die klip." Ruan vra net: "Waar?" |
+|                       | Afrikaans                                           |
+| --------------------- | --------------------------------------------------- |
+| Passage               | krap                                                |
+| Question              | Ruan sê: "Daar by die klip."                        |
+| Answer                | Onwaar                                              |
+| Hint                  | Lees die derde reël. Wie praat daar?                |
+| Why (after answering) | Mieke sê: "Daar by die klip." Ruan vra net: "Waar?" |
 
 ## AFRHL-G3-T1-04-09
 
@@ -3531,17 +3531,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-03-03-Q1: Put in order
 
-|                       | Afrikaans                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Passage               | koek                                                                                                         |
-| Question              | Sit die gebeure in volgorde.                                                                                 |
-| Option a (place 1)    | Ma sit die koek in die oond.                                                                                 |
-| Option b (place 2)    | Die telefoon lui.                                                                                            |
-| Option c (place 3)    | Ayesha ruik iets.                                                                                            |
-| Option d (place 4)    | Ayesha smeer versiersel oor die koek.                                                                        |
-| Answer                | Ma sit die koek in die oond. → Die telefoon lui. → Ayesha ruik iets. → Ayesha smeer versiersel oor die koek. |
-| Hint                  | Wat gebeur eerste?                                                                                           |
-| Why (after answering) | Die koek gaan in die oond, die telefoon lui, Ayesha ruik die brand, en dan smeer sy versiersel.              |
+|                       | Afrikaans                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Passage               | koek                                                                                                     |
+| Question              | Sit die gebeure in volgorde.                                                                             |
+| Option a (place 1)    | Ma sit die koek in die oond.                                                                             |
+| Option b (place 2)    | Die telefoon lui.                                                                                        |
+| Option c (place 3)    | Anja ruik iets.                                                                                          |
+| Option d (place 4)    | Anja smeer versiersel oor die koek.                                                                      |
+| Answer                | Ma sit die koek in die oond. → Die telefoon lui. → Anja ruik iets. → Anja smeer versiersel oor die koek. |
+| Hint                  | Wat gebeur eerste?                                                                                       |
+| Why (after answering) | Die koek gaan in die oond, die telefoon lui, Anja ruik die brand, en dan smeer sy versiersel.            |
 
 ### AFRHL-G3-T2-03-03-Q2: Choose one
 
@@ -3584,23 +3584,23 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-03-03-Q5: Choose one
 
-|                       | Afrikaans                         |
-| --------------------- | --------------------------------- |
-| Passage               | koek                              |
-| Question              | Vir wie bak hulle die koek?       |
-| Option a ✔            | Oupa Yusuf                        |
-| Option b              | Ma                                |
-| Option c              | Ayesha                            |
-| Answer                | Oupa Yusuf                        |
-| Hint                  | Lees die eerste sin.              |
-| Why (after answering) | Dit is Oupa Yusuf se verjaarsdag. |
+|                       | Afrikaans                        |
+| --------------------- | -------------------------------- |
+| Passage               | koek                             |
+| Question              | Vir wie bak hulle die koek?      |
+| Option a ✔            | Oupa Koos                        |
+| Option b              | Ma                               |
+| Option c              | Anja                             |
+| Answer                | Oupa Koos                        |
+| Hint                  | Lees die eerste sin.             |
+| Why (after answering) | Dit is Oupa Koos se verjaarsdag. |
 
 ### AFRHL-G3-T2-03-03-Q6: Choose one
 
 |                       | Afrikaans                                     |
 | --------------------- | --------------------------------------------- |
 | Passage               | koek                                          |
-| Question              | Hoekom smeer Ayesha versiersel?               |
+| Question              | Hoekom smeer Anja versiersel?                 |
 | Option a ✔            | Om die swart bokant toe te maak               |
 | Option b              | Omdat Oupa nie koek eet nie                   |
 | Option c              | Om die oond skoon te maak                     |
@@ -3620,16 +3620,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T2-03-03-Q8: Choose one
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Passage               | koek                                              |
-| Question              | Wanneer speel die storie af?                      |
-| Option a ✔            | Op Oupa se verjaarsdag                            |
-| Option b              | Op Kersdag                                        |
-| Option c              | Op die eerste skooldag                            |
-| Answer                | Op Oupa se verjaarsdag                            |
-| Hint                  | Lees die eerste sin.                              |
-| Why (after answering) | Die storie speel af op Oupa Yusuf se verjaarsdag. |
+|                       | Afrikaans                                        |
+| --------------------- | ------------------------------------------------ |
+| Passage               | koek                                             |
+| Question              | Wanneer speel die storie af?                     |
+| Option a ✔            | Op Oupa se verjaarsdag                           |
+| Option b              | Op Kersdag                                       |
+| Option c              | Op die eerste skooldag                           |
+| Answer                | Op Oupa se verjaarsdag                           |
+| Hint                  | Lees die eerste sin.                             |
+| Why (after answering) | Die storie speel af op Oupa Koos se verjaarsdag. |
 
 ## AFRHL-G3-T2-03-04
 
@@ -6498,16 +6498,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-03-09-Q1: Choose one
 
-|                       | Afrikaans                               |
-| --------------------- | --------------------------------------- |
-| Passage               | toneel                                  |
-| Question              | Wie is die karakters?                   |
-| Option a ✔            | Ma, Tumelo en Refilwe                   |
-| Option b              | Pa en Ouma                              |
-| Option c              | Juffrou en die klas                     |
-| Answer                | Ma, Tumelo en Refilwe                   |
-| Hint                  | Lees die eerste reël.                   |
-| Why (after answering) | Die karakters is Ma, Tumelo en Refilwe. |
+|                       | Afrikaans                            |
+| --------------------- | ------------------------------------ |
+| Passage               | toneel                               |
+| Question              | Wie is die karakters?                |
+| Option a ✔            | Ma, Tumelo en Leah                   |
+| Option b              | Pa en Ouma                           |
+| Option c              | Juffrou en die klas                  |
+| Answer                | Ma, Tumelo en Leah                   |
+| Hint                  | Lees die eerste reël.                |
+| Why (after answering) | Die karakters is Ma, Tumelo en Leah. |
 
 ### AFRHL-G3-T3-03-09-Q2: Choose one
 
@@ -6537,29 +6537,29 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T3-03-09-Q4: Choose one
 
-|                       | Afrikaans                                                          |
-| --------------------- | ------------------------------------------------------------------ |
-| Passage               | toneel                                                             |
-| Question              | Waar is die sleutel?                                               |
-| Option a ✔            | In Ma se hand                                                      |
-| Option b              | In die kombuis                                                     |
-| Option c              | In die motor                                                       |
-| Answer                | In Ma se hand                                                      |
-| Hint                  | Lees wat Refilwe sê.                                               |
-| Why (after answering) | Refilwe sê Ma moet na haar hand kyk. Die sleutel is in Ma se hand. |
+|                       | Afrikaans                                                       |
+| --------------------- | --------------------------------------------------------------- |
+| Passage               | toneel                                                          |
+| Question              | Waar is die sleutel?                                            |
+| Option a ✔            | In Ma se hand                                                   |
+| Option b              | In die kombuis                                                  |
+| Option c              | In die motor                                                    |
+| Answer                | In Ma se hand                                                   |
+| Hint                  | Lees wat Leah sê.                                               |
+| Why (after answering) | Leah sê Ma moet na haar hand kyk. Die sleutel is in Ma se hand. |
 
 ### AFRHL-G3-T3-03-09-Q5: Choose one
 
-|                       | Afrikaans                               |
-| --------------------- | --------------------------------------- |
-| Passage               | toneel                                  |
-| Question              | Wie sien die sleutel eerste?            |
-| Option a ✔            | Refilwe                                 |
-| Option b              | Tumelo                                  |
-| Option c              | Ma                                      |
-| Answer                | Refilwe                                 |
-| Hint                  | Wie lag en wys?                         |
-| Why (after answering) | Refilwe sien die sleutel in Ma se hand. |
+|                       | Afrikaans                            |
+| --------------------- | ------------------------------------ |
+| Passage               | toneel                               |
+| Question              | Wie sien die sleutel eerste?         |
+| Option a ✔            | Leah                                 |
+| Option b              | Tumelo                               |
+| Option c              | Ma                                   |
+| Answer                | Leah                                 |
+| Hint                  | Wie lag en wys?                      |
+| Why (after answering) | Leah sien die sleutel in Ma se hand. |
 
 ### AFRHL-G3-T3-03-09-Q6: True or false
 
@@ -8136,16 +8136,16 @@ The gap is shown as `___`.
 
 ### AFRHL-G3-T4-03-02-Q2: Choose one
 
-|                       | Afrikaans                                               |
-| --------------------- | ------------------------------------------------------- |
-| Passage               | beursie                                                 |
-| Question              | Hoe sou jy Lindiwe beskryf?                             |
-| Option a ✔            | Eerlik                                                  |
-| Option b              | Lui                                                     |
-| Option c              | Gierig                                                  |
-| Answer                | Eerlik                                                  |
-| Hint                  | Wat sê Lindiwe oor die geld?                            |
-| Why (after answering) | Lindiwe sê die geld is nie hulle s'n nie. Sy is eerlik. |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Passage               | beursie                                              |
+| Question              | Hoe sou jy Lize beskryf?                             |
+| Option a ✔            | Eerlik                                               |
+| Option b              | Lui                                                  |
+| Option c              | Gierig                                               |
+| Answer                | Eerlik                                               |
+| Hint                  | Wat sê Lize oor die geld?                            |
+| Why (after answering) | Lize sê die geld is nie hulle s'n nie. Sy is eerlik. |
 
 ### AFRHL-G3-T4-03-02-Q3: Choose one
 

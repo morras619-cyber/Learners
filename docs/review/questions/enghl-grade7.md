@@ -388,14 +388,14 @@ Written for this app, not copied from a book.
 
 **Comic strip (described in words): The Speech**
 
-> Frame 1: Two girls stand at the school gate. Zanele holds up a poster that says "VOTE THEMBI FOR CLASS CAPTAIN!" Thembi has her arms crossed and is frowning.\
-> Zanele (speech bubble): "You'll win easily!"\
+> Frame 1: Two girls stand at the school gate. Aaliyah holds up a poster that says "VOTE THEMBI FOR CLASS CAPTAIN!" Thembi has her arms crossed and is frowning.\
+> Aaliyah (speech bubble): "You'll win easily!"\
 > Thembi (speech bubble): "But I have to give a speech... in front of EVERYONE?"
 >
 > Frame 2: Thembi stands on the stage behind a microphone. Little lines around her knees show that they are shaking. Drops of sweat fly off her forehead.\
 > Thembi (thought bubble): "What was my first line?!"
 >
-> Frame 3: The hall is full of learners clapping and cheering. Thembi smiles widely with both arms in the air. Zanele is in the front row, holding the poster up high.
+> Frame 3: The hall is full of learners clapping and cheering. Thembi smiles widely with both arms in the air. Aaliyah is in the front row, holding the poster up high.
 >
 > Caption at the bottom: Sometimes the hardest step is the first one.
 
@@ -531,13 +531,13 @@ Written for this app, not copied from a book.
 
 **From the novel 'The Last Move' - Chapter 9**
 
-> Sizwe stared at the chessboard until the pieces blurred. Across the table, the champion from Kimberley drummed her fingers. Tap. Tap. Tap.
+> Daniel stared at the chessboard until the pieces blurred. Across the table, the champion from Kimberley drummed her fingers. Tap. Tap. Tap.
 >
 > Twenty minutes left on the clock. One careless move and it would all be over.
 >
 > He thought of the old board at home, its missing knight replaced by a bottle cap. He thought of Mr Fortuin, who had stayed after school every Tuesday for two years to teach the chess club, even on the days when only three learners came.
 >
-> Sizwe's fingers hovered over his bishop. Then he saw it: a gap, as small as a keyhole, in her defence.
+> Daniel's fingers hovered over his bishop. Then he saw it: a gap, as small as a keyhole, in her defence.
 >
 > He moved. The girl from Kimberley stopped drumming. She leaned forward, frowning. A minute passed. Then another.
 >
@@ -1015,7 +1015,7 @@ Written for this app, not copied from a book.
 | Option a                     | She is cold on the stage                                                                          |
 | Option b ✔                   | She is very nervous                                                                               |
 | Option c                     | She is dancing to music                                                                           |
-| Option d                     | She is angry with Zanele                                                                          |
+| Option d                     | She is angry with Aaliyah                                                                         |
 | Answer                       | She is very nervous                                                                               |
 | Hint                         | Cartoonists use small marks to show how a character feels inside.                                 |
 | Why (after answering)        | Shaking knees and flying sweat are a cartoonist's way of showing fear and nerves before a speech. |
@@ -1030,7 +1030,7 @@ Written for this app, not copied from a book.
 | Passage                         | t1-comic                                                                                                                                  |
 | Question                        | Why is 'EVERYONE' written in capital letters in Frame 1?                                                                                  |
 | Option a                        | because 'everyone' is a proper noun                                                                                                       |
-| Option b                        | because Zanele is the one saying it                                                                                                       |
+| Option b                        | because Aaliyah is the one saying it                                                                                                      |
 | Option c ✔                      | to show that Thembi says it with extra force                                                                                              |
 | Option d                        | because it is the title of the whole comic strip                                                                                          |
 | Answer                          | to show that Thembi says it with extra force                                                                                              |
@@ -2328,7 +2328,7 @@ The gap is shown as `___`.
 | Passage                      | t2-chess                                                                                                    |
 | Question                     | 'Tap. Tap. Tap.' What effect do these short sentences have?                                                 |
 | Option a                     | They show that the girl is playing the drums                                                                |
-| Option b                     | They show that Sizwe is about to fall asleep                                                                |
+| Option b                     | They show that Daniel is about to fall asleep                                                               |
 | Option c                     | They tell the reader how many moves are left                                                                |
 | Option d ✔                   | They build tension, like a clock ticking                                                                    |
 | Answer                       | They build tension, like a clock ticking                                                                    |
@@ -2361,11 +2361,11 @@ The gap is shown as `___`.
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Passage                       | t2-chess                                                                                                                       |
 | Question                      | Why does the girl from Kimberley hold out her hand and say 'Well played'?                                                      |
-| Option a                      | She wants Sizwe to give back a chess piece                                                                                     |
-| Option b ✔                    | She sees that she has lost and congratulates Sizwe                                                                             |
-| Option c                      | She is asking Sizwe for a second game                                                                                          |
-| Option d                      | She is greeting Sizwe before the game starts                                                                                   |
-| Answer                        | She sees that she has lost and congratulates Sizwe                                                                             |
+| Option a                      | She wants Daniel to give back a chess piece                                                                                    |
+| Option b ✔                    | She sees that she has lost and congratulates Daniel                                                                            |
+| Option c                      | She is asking Daniel for a second game                                                                                         |
+| Option d                      | She is greeting Daniel before the game starts                                                                                  |
+| Answer                        | She sees that she has lost and congratulates Daniel                                                                            |
 | Hint                          | Look at what she does after his move: she frowns, waits, then smiles.                                                          |
 | Why (after answering)         | After studying the board for minutes, she smiles and shakes his hand. Players do this when they accept that the other has won. |
 | Mix-up if a: NOT_IN_TEXT      | Chooses an answer that sounds likely but that the text does not say or show.                                                   |

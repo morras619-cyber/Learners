@@ -59,7 +59,7 @@ Reading passage: t1-novelle (Uit 'Die geheim van die ou myn' - Hoofstuk 5).
 
 |                | Afrikaans                                                                        |
 | -------------- | -------------------------------------------------------------------------------- |
-| Question       | Hoe voel Neo in die tonnel voordat Sarah kom? Haal woorde aan wat dit wys.       |
+| Question       | Hoe voel Neo in die tonnel voordat Emma kom? Haal woorde aan wat dit wys.        |
 | Model answer   | Hy is bang. "Neo se hart het gebons" en hy het hom teen die muur vasgedruk.      |
 | Marking points | 1. Bang / angstig; 2. 'n Aanhaling (bv. "se hart het gebons", "sy asem opgehou") |
 

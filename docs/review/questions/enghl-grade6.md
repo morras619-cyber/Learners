@@ -323,13 +323,13 @@ Written for this app, not copied from a book.
 
 **The Radio Competition (a short play)**
 
-> CHARACTERS: GRANDPA ZOLA; AYANDA, his granddaughter; LUNGI, Ayanda's friend
+> CHARACTERS: GRANDPA ZOLA; AYANDA, his granddaughter; JAMIE, Ayanda's friend
 >
 > (A small lounge. An old radio sits on a shelf. GRANDPA ZOLA dozes in his armchair.)
 >
-> AYANDA: (whispering) Lungi, the competition starts at four. The first caller who names the song wins a bicycle.
+> AYANDA: (whispering) Jamie, the competition starts at four. The first caller who names the song wins a bicycle.
 >
-> LUNGI: (looking at the clock) It's one minute to four!
+> JAMIE: (looking at the clock) It's one minute to four!
 >
 > (The radio crackles. A song begins.)
 >
@@ -337,11 +337,11 @@ Written for this app, not copied from a book.
 >
 > AYANDA: (grabbing the phone) Grandpa, you're a genius!
 >
-> LUNGI: (pacing up and down) Hurry! Hurry!
+> JAMIE: (pacing up and down) Hurry! Hurry!
 >
 > AYANDA: (into the phone, out of breath) Hello? It's 'Sunrise over Soweto'! ... (Her face falls.) Oh. The second caller. Thank you anyway.
 >
-> (Silence. Then GRANDPA ZOLA starts to hum. LUNGI begins to sway. AYANDA laughs and pulls Grandpa to his feet.)
+> (Silence. Then GRANDPA ZOLA starts to hum. JAMIE begins to sway. AYANDA laughs and pulls Grandpa to his feet.)
 >
 > GRANDPA ZOLA: Come. The prize was never the bicycle. The prize is the music.
 >

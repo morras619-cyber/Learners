@@ -44,13 +44,13 @@ Written for this app, not copied from a book.
 
 **The New Ball**
 
-> Lerato got a new red ball for her birthday. She took it to school.
+> Grace got a new red ball for her birthday. She took it to school.
 >
 > At break, she played alone. The other children watched her.
 >
-> Then Lerato had an idea. She kicked the ball to Sam. Sam kicked it to Ayesha. Soon everyone was playing together.
+> Then Grace had an idea. She kicked the ball to Sam. Sam kicked it to Ayesha. Soon everyone was playing together.
 >
-> "Sharing is more fun," Lerato said with a big smile.
+> "Sharing is more fun," Grace said with a big smile.
 
 ### Passage t1-recipe
 
@@ -111,13 +111,13 @@ Written for this app, not copied from a book.
 **At the shop**
 
 > Shopkeeper: Good morning! Can I help you?\
-> Musa: Good morning. I want a loaf of bread, please.\
+> Oliver: Good morning. I want a loaf of bread, please.\
 > Shopkeeper: White or brown?\
-> Musa: Brown, please. How much is it?\
+> Oliver: Brown, please. How much is it?\
 > Shopkeeper: It is R18.\
-> Musa: Here is R20.\
+> Oliver: Here is R20.\
 > Shopkeeper: Thank you. Here is your change: R2.\
-> Musa: Thank you. Goodbye!
+> Oliver: Thank you. Goodbye!
 
 ### Passage t2-road
 
@@ -177,17 +177,17 @@ Written for this app, not copied from a book.
 
 **The Lost Shoe**
 
-> Nandi had only one school shoe. The other one was gone!
+> Emma had only one school shoe. The other one was gone!
 >
 > She looked under her bed. She looked in the kitchen. She even looked in the dog's basket.
 >
-> "Hurry, Nandi! The taxi is coming!" Mama called.
+> "Hurry, Emma! The taxi is coming!" Mama called.
 >
-> Then Nandi saw Bobo, the puppy, under the table. He was chewing something black.
+> Then Emma saw Bobo, the puppy, under the table. He was chewing something black.
 >
-> "My shoe!" Nandi cried. Bobo wagged his tail. The shoe was wet, but it was not broken.
+> "My shoe!" Emma cried. Bobo wagged his tail. The shoe was wet, but it was not broken.
 >
-> That night, Nandi put both shoes on a high shelf.
+> That night, Emma put both shoes on a high shelf.
 
 ### Passage t4-play
 
@@ -243,23 +243,23 @@ Written for this app, not copied from a book.
 >
 > Today was my first day at my new school in Mthatha. I did not know anybody. At break I sat alone under a tree. I felt shy and lonely.
 >
-> Then a girl called Zola sat next to me. She shared her orange with me and showed me the library. Now I have a friend!
+> Then a girl called Sophie sat next to me. She shared her orange with me and showed me the library. Now I have a friend!
 >
-> Tomorrow I will take two apples to school, one for me and one for Zola.
+> Tomorrow I will take two apples to school, one for me and one for Sophie.
 
 ### Passage t1-bus
 
 **A Seat on the Bus**
 
-> Every morning, Kabelo took the bus to school. He always sat in the front seat, next to the window. It was his favourite seat.
+> Every morning, Jack took the bus to school. He always sat in the front seat, next to the window. It was his favourite seat.
 >
 > One cold morning, an old man climbed onto the bus. He held a walking stick, and his hands were shaking. All the seats were full.
 >
-> Kabelo looked at his favourite seat. Then he stood up. "Please sit here, Grandpa," he said.
+> Jack looked at his favourite seat. Then he stood up. "Please sit here, Grandpa," he said.
 >
 > The old man smiled. "Thank you, my boy. You are very kind."
 >
-> Kabelo stood for the whole trip. His legs were tired, but he felt warm inside.
+> Jack stood for the whole trip. His legs were tired, but he felt warm inside.
 
 ### Passage t1-fruitsalad
 
@@ -328,15 +328,15 @@ Written for this app, not copied from a book.
 
 **The Lost Jersey (a dialogue)**
 
-> Neo: Mpho, why are you looking under the benches?\
-> Mpho: I can't find my school jersey. It was here after sport.\
-> Neo: What does it look like?\
-> Mpho: It is green, and my name is written inside.\
-> Neo: Let's check the lost property box near the office.\
+> Ethan: Alex, why are you looking under the benches?\
+> Alex: I can't find my school jersey. It was here after sport.\
+> Ethan: What does it look like?\
+> Alex: It is green, and my name is written inside.\
+> Ethan: Let's check the lost property box near the office.\
 > (They walk to the office.)\
-> Mpho: There it is! But it is so dusty.\
-> Neo: Don't worry. You can shake it out. Next time, put it in your bag.\
-> Mpho: Good idea. Thank you for helping me, Neo!
+> Alex: There it is! But it is so dusty.\
+> Ethan: Don't worry. You can shake it out. Next time, put it in your bag.\
+> Alex: Good idea. Thank you for helping me, Ethan!
 
 ### Passage t2-handwash
 
@@ -415,28 +415,28 @@ Written for this app, not copied from a book.
 
 > It was a hot afternoon in Mahikeng. Dark clouds rolled across the sky like angry grey elephants.
 >
-> "A storm is coming!" shouted Lesedi. Her grandmother's washing was still on the line.
+> "A storm is coming!" shouted Lucy. Her grandmother's washing was still on the line.
 >
-> Lesedi ran outside. The wind pulled at the sheets, and the first fat raindrops hit the ground. She grabbed the clothes one by one and pushed them into the basket.
+> Lucy ran outside. The wind pulled at the sheets, and the first fat raindrops hit the ground. She grabbed the clothes one by one and pushed them into the basket.
 >
 > Just as she closed the door, the rain came down like a waterfall.
 >
-> Later her grandmother came home. She saw the dry washing folded on the table and smiled. "You are my little helper," she said, and gave Lesedi a big hug.
+> Later her grandmother came home. She saw the dry washing folded on the table and smiled. "You are my little helper," she said, and gave Lucy a big hug.
 
 ### Passage t4-talent
 
 **The Talent Show (a short play)**
 
-> CHARACTERS: Sizwe, Amahle, Teacher\
+> CHARACTERS: Liam, Chloe, Teacher\
 > SETTING: The school hall, before the talent show.
 >
-> (SIZWE stands behind the curtain. His hands are shaking.)\
-> SIZWE: (quietly) I can't do it. Everyone will laugh at me.\
-> AMAHLE: You sang so well at practice! Just look at me, not at the people.\
-> TEACHER: Sizwe, you are next. Are you ready?\
-> SIZWE: (taking a deep breath) Yes... I am ready.\
-> (SIZWE walks onto the stage and sings. Everyone claps loudly.)\
-> AMAHLE: (cheering) I told you so!
+> (LIAM stands behind the curtain. His hands are shaking.)\
+> LIAM: (quietly) I can't do it. Everyone will laugh at me.\
+> CHLOE: You sang so well at practice! Just look at me, not at the people.\
+> TEACHER: Liam, you are next. Are you ready?\
+> LIAM: (taking a deep breath) Yes... I am ready.\
+> (LIAM walks onto the stage and sings. Everyone claps loudly.)\
+> CHLOE: (cheering) I told you so!
 
 ### Passage t4-blankets
 
@@ -669,68 +669,68 @@ Written for this app, not copied from a book.
 
 ### ENGFAL-G4-T1-02-02-Q7: Choose one
 
-|                              | English                                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
-| Passage                      | t1-diary                                                                                 |
-| Question                     | How did Ayanda feel at break, before Zola came?                                          |
-| Option a                     | excited and happy                                                                        |
-| Option b                     | angry and cross                                                                          |
-| Option c                     | tired and sleepy                                                                         |
-| Option d ✔                   | shy and lonely                                                                           |
-| Answer                       | shy and lonely                                                                           |
-| Hint                         | Read what Ayanda did at break.                                                           |
-| Why (after answering)        | Ayanda sat alone and wrote, 'I felt shy and lonely.' She was happy only after Zola came. |
-| Mix-up if a: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                      |
-| Mix-up if b: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                      |
-| Mix-up if c: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                      |
+|                              | English                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| Passage                      | t1-diary                                                                                   |
+| Question                     | How did Ayanda feel at break, before Sophie came?                                          |
+| Option a                     | excited and happy                                                                          |
+| Option b                     | angry and cross                                                                            |
+| Option c                     | tired and sleepy                                                                           |
+| Option d ✔                   | shy and lonely                                                                             |
+| Answer                       | shy and lonely                                                                             |
+| Hint                         | Read what Ayanda did at break.                                                             |
+| Why (after answering)        | Ayanda sat alone and wrote, 'I felt shy and lonely.' She was happy only after Sophie came. |
+| Mix-up if a: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                        |
+| Mix-up if b: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                        |
+| Mix-up if c: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show.                        |
 
 ### ENGFAL-G4-T1-02-02-Q8: Match
 
-|                       | English                                                                                                                                                   |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-diary                                                                                                                                                  |
-| Question              | Use the summary frame. Match each question to its answer from the diary.                                                                                  |
-| Option a              | Who wrote the diary?                                                                                                                                      |
-| Option b              | When?                                                                                                                                                     |
-| Option c              | Where?                                                                                                                                                    |
-| Option d              | Why was Ayanda happy at the end?                                                                                                                          |
-| Partner 1             | Monday, 3 February                                                                                                                                        |
-| Partner 2             | Zola became her friend                                                                                                                                    |
-| Partner 3             | at a new school in Mthatha                                                                                                                                |
-| Partner 4             | Ayanda                                                                                                                                                    |
-| Answer                | Who wrote the diary? – Ayanda; When? – Monday, 3 February; Where? – at a new school in Mthatha; Why was Ayanda happy at the end? – Zola became her friend |
-| Hint                  | Look at the date, the first paragraph and the second paragraph.                                                                                           |
-| Why (after answering) | Ayanda wrote it on Monday, 3 February, about her new school in Mthatha. She was happy because Zola became her friend.                                     |
+|                       | English                                                                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-diary                                                                                                                                                    |
+| Question              | Use the summary frame. Match each question to its answer from the diary.                                                                                    |
+| Option a              | Who wrote the diary?                                                                                                                                        |
+| Option b              | When?                                                                                                                                                       |
+| Option c              | Where?                                                                                                                                                      |
+| Option d              | Why was Ayanda happy at the end?                                                                                                                            |
+| Partner 1             | Monday, 3 February                                                                                                                                          |
+| Partner 2             | Sophie became her friend                                                                                                                                    |
+| Partner 3             | at a new school in Mthatha                                                                                                                                  |
+| Partner 4             | Ayanda                                                                                                                                                      |
+| Answer                | Who wrote the diary? – Ayanda; When? – Monday, 3 February; Where? – at a new school in Mthatha; Why was Ayanda happy at the end? – Sophie became her friend |
+| Hint                  | Look at the date, the first paragraph and the second paragraph.                                                                                             |
+| Why (after answering) | Ayanda wrote it on Monday, 3 February, about her new school in Mthatha. She was happy because Sophie became her friend.                                     |
 
 ## ENGFAL-G4-T1-02-03
 
 ### ENGFAL-G4-T1-02-03-Q1: Choose one
 
-|                       | English                               |
-| --------------------- | ------------------------------------- |
-| Passage               | t1-story                              |
-| Question              | What did Lerato get for her birthday? |
-| Option a ✔            | a red ball                            |
-| Option b              | a blue bag                            |
-| Option c              | a new book                            |
-| Option d              | a bicycle                             |
-| Answer                | a red ball                            |
-| Hint                  | Read the first sentence.              |
-| Why (after answering) | Lerato got a new red ball.            |
+|                       | English                              |
+| --------------------- | ------------------------------------ |
+| Passage               | t1-story                             |
+| Question              | What did Grace get for her birthday? |
+| Option a ✔            | a red ball                           |
+| Option b              | a blue bag                           |
+| Option c              | a new book                           |
+| Option d              | a bicycle                            |
+| Answer                | a red ball                           |
+| Hint                  | Read the first sentence.             |
+| Why (after answering) | Grace got a new red ball.            |
 
 ### ENGFAL-G4-T1-02-03-Q2: Put in order
 
-|                       | English                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-story                                                                                                |
-| Question              | Put the story in order.                                                                                 |
-| Option a (place 4)    | Everyone plays together                                                                                 |
-| Option b (place 1)    | Lerato gets a new ball                                                                                  |
-| Option c (place 2)    | She plays alone at break                                                                                |
-| Option d (place 3)    | She kicks the ball to Sam                                                                               |
-| Answer                | Lerato gets a new ball → She plays alone at break → She kicks the ball to Sam → Everyone plays together |
-| Hint                  | What happened first?                                                                                    |
-| Why (after answering) | First the ball, then playing alone, then sharing, then everyone plays.                                  |
+|                       | English                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage               | t1-story                                                                                               |
+| Question              | Put the story in order.                                                                                |
+| Option a (place 4)    | Everyone plays together                                                                                |
+| Option b (place 1)    | Grace gets a new ball                                                                                  |
+| Option c (place 2)    | She plays alone at break                                                                               |
+| Option d (place 3)    | She kicks the ball to Sam                                                                              |
+| Answer                | Grace gets a new ball → She plays alone at break → She kicks the ball to Sam → Everyone plays together |
+| Hint                  | What happened first?                                                                                   |
+| Why (after answering) | First the ball, then playing alone, then sharing, then everyone plays.                                 |
 
 ### ENGFAL-G4-T1-02-03-Q3: Choose one
 
@@ -743,77 +743,77 @@ Written for this app, not copied from a book.
 | Option c                          | Break is short                                                         |
 | Option d                          | Play alone                                                             |
 | Answer                            | Sharing is more fun                                                    |
-| Hint                              | Read what Lerato says at the end.                                      |
-| Why (after answering)             | Lerato says, 'Sharing is more fun.'                                    |
+| Hint                              | Read what Grace says at the end.                                       |
+| Why (after answering)             | Grace says, 'Sharing is more fun.'                                     |
 | Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about. |
 
 ### ENGFAL-G4-T1-02-03-Q4: Choose one
 
-|                              | English                                                                                |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| Passage                      | t1-bus                                                                                 |
-| Question                     | 'He felt warm inside.' What does this mean?                                            |
-| Option a ✔                   | He was glad he had helped the old man.                                                 |
-| Option b                     | He was wearing a thick, warm school jersey.                                            |
-| Option c                     | The bus had a heater that was on.                                                      |
-| Option d                     | He was sick and had a fever.                                                           |
-| Answer                       | He was glad he had helped the old man.                                                 |
-| Hint                         | It was a cold morning. Is this about his body or his feelings?                         |
-| Why (after answering)        | 'Warm inside' here means a good, happy feeling. Kabelo was glad he helped the old man. |
-| Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.            |
-| Mix-up if c: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.            |
-| Mix-up if d: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.            |
+|                              | English                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Passage                      | t1-bus                                                                               |
+| Question                     | 'He felt warm inside.' What does this mean?                                          |
+| Option a ✔                   | He was glad he had helped the old man.                                               |
+| Option b                     | He was wearing a thick, warm school jersey.                                          |
+| Option c                     | The bus had a heater that was on.                                                    |
+| Option d                     | He was sick and had a fever.                                                         |
+| Answer                       | He was glad he had helped the old man.                                               |
+| Hint                         | It was a cold morning. Is this about his body or his feelings?                       |
+| Why (after answering)        | 'Warm inside' here means a good, happy feeling. Jack was glad he helped the old man. |
+| Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.          |
+| Mix-up if c: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.          |
+| Mix-up if d: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.          |
 
 ### ENGFAL-G4-T1-02-03-Q5: Choose one
 
-|                                    | English                                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| Passage                            | t1-bus                                                                                    |
-| Question                           | Which word best describes Kabelo?                                                         |
-| Option a                           | lazy                                                                                      |
-| Option b ✔                         | kind                                                                                      |
-| Option c                           | rude                                                                                      |
-| Option d                           | greedy                                                                                    |
-| Answer                             | kind                                                                                      |
-| Hint                               | What did Kabelo do when the old man got on?                                               |
-| Why (after answering)              | Kabelo gave his favourite seat to the old man and stood for the whole trip. That is kind. |
-| Mix-up if a: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.  |
-| Mix-up if c: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.  |
-| Mix-up if d: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show.  |
+|                                    | English                                                                                  |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| Passage                            | t1-bus                                                                                   |
+| Question                           | Which word best describes Jack?                                                          |
+| Option a                           | lazy                                                                                     |
+| Option b ✔                         | kind                                                                                     |
+| Option c                           | rude                                                                                     |
+| Option d                           | greedy                                                                                   |
+| Answer                             | kind                                                                                     |
+| Hint                               | What did Jack do when the old man got on?                                                |
+| Why (after answering)              | Jack gave his favourite seat to the old man and stood for the whole trip. That is kind.  |
+| Mix-up if a: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show. |
+| Mix-up if c: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show. |
+| Mix-up if d: CHARACTER_TRAIT_MIXED | Describes a character with a quality that the character's words and actions do not show. |
 
 ### ENGFAL-G4-T1-02-03-Q6: Choose one
 
-|                                   | English                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Passage                           | t1-bus                                                                                                        |
-| Question                          | What is the story mostly about?                                                                               |
-| Option a                          | A boy likes to sit next to the window.                                                                        |
-| Option b                          | An old man has a walking stick.                                                                               |
-| Option c ✔                        | A boy gives his seat to an old man who needs it.                                                              |
-| Option d                          | A bus is full on a cold morning.                                                                              |
-| Answer                            | A boy gives his seat to an old man who needs it.                                                              |
-| Hint                              | Skim the whole story. What is the most important thing that happens?                                          |
-| Why (after answering)             | The story is mainly about Kabelo giving up his seat. The window seat, the stick and the full bus are details. |
-| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                        |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                        |
-| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                        |
+|                                   | English                                                                                                     |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-bus                                                                                                      |
+| Question                          | What is the story mostly about?                                                                             |
+| Option a                          | A boy likes to sit next to the window.                                                                      |
+| Option b                          | An old man has a walking stick.                                                                             |
+| Option c ✔                        | A boy gives his seat to an old man who needs it.                                                            |
+| Option d                          | A bus is full on a cold morning.                                                                            |
+| Answer                            | A boy gives his seat to an old man who needs it.                                                            |
+| Hint                              | Skim the whole story. What is the most important thing that happens?                                        |
+| Why (after answering)             | The story is mainly about Jack giving up his seat. The window seat, the stick and the full bus are details. |
+| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                      |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                      |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                      |
 
 ### ENGFAL-G4-T1-02-03-Q7: Choose one
 
-|                             | English                                                                                        |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| Passage                     | t1-bus                                                                                         |
-| Question                    | Picture the end of the story in your mind. Which picture fits best?                            |
-| Option a                    | Kabelo sitting by the window, and the old man standing                                         |
-| Option b                    | Kabelo and the old man both walking to school                                                  |
-| Option c                    | An empty bus with only the driver in it                                                        |
-| Option d ✔                  | Kabelo standing, and the old man sitting and smiling                                           |
-| Answer                      | Kabelo standing, and the old man sitting and smiling                                           |
-| Hint                        | Read the last two paragraphs again.                                                            |
-| Why (after answering)       | At the end the old man sits in Kabelo's seat and smiles, and Kabelo stands for the whole trip. |
-| Mix-up if a: SEQUENCE_MIXED | Puts steps or events in a different order from the text.                                       |
-| Mix-up if b: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.                   |
-| Mix-up if c: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.                   |
+|                             | English                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| Passage                     | t1-bus                                                                                     |
+| Question                    | Picture the end of the story in your mind. Which picture fits best?                        |
+| Option a                    | Jack sitting by the window, and the old man standing                                       |
+| Option b                    | Jack and the old man both walking to school                                                |
+| Option c                    | An empty bus with only the driver in it                                                    |
+| Option d ✔                  | Jack standing, and the old man sitting and smiling                                         |
+| Answer                      | Jack standing, and the old man sitting and smiling                                         |
+| Hint                        | Read the last two paragraphs again.                                                        |
+| Why (after answering)       | At the end the old man sits in Jack's seat and smiles, and Jack stands for the whole trip. |
+| Mix-up if a: SEQUENCE_MIXED | Puts steps or events in a different order from the text.                                   |
+| Mix-up if b: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.               |
+| Mix-up if c: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.               |
 
 ### ENGFAL-G4-T1-02-03-Q8: Choose one
 
@@ -1914,38 +1914,38 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T2-02-03-Q1: Choose one
 
-|                       | English                                          |
-| --------------------- | ------------------------------------------------ |
-| Passage               | t2-dialogue                                      |
-| Question              | What does Musa buy?                              |
-| Option a ✔            | a loaf of brown bread                            |
-| Option b              | white bread                                      |
-| Option c              | milk                                             |
-| Option d              | sweets                                           |
-| Answer                | a loaf of brown bread                            |
-| Hint                  | Read what Musa asks for.                         |
-| Why (after answering) | Musa asks for a loaf of bread and chooses brown. |
+|                       | English                                            |
+| --------------------- | -------------------------------------------------- |
+| Passage               | t2-dialogue                                        |
+| Question              | What does Oliver buy?                              |
+| Option a ✔            | a loaf of brown bread                              |
+| Option b              | white bread                                        |
+| Option c              | milk                                               |
+| Option d              | sweets                                             |
+| Answer                | a loaf of brown bread                              |
+| Hint                  | Read what Oliver asks for.                         |
+| Why (after answering) | Oliver asks for a loaf of bread and chooses brown. |
 
 ### ENGFAL-G4-T2-02-03-Q2: Choose one
 
-|                       | English                                                  |
-| --------------------- | -------------------------------------------------------- |
-| Passage               | t2-dialogue                                              |
-| Question              | How much change does Musa get?                           |
-| Option a ✔            | R2                                                       |
-| Option b              | R18                                                      |
-| Option c              | R20                                                      |
-| Option d              | R4                                                       |
-| Answer                | R2                                                       |
-| Hint                  | How much did Musa give, and how much did the bread cost? |
-| Why (after answering) | Musa pays R20 for R18 bread, so he gets R2 change.       |
+|                       | English                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| Passage               | t2-dialogue                                                |
+| Question              | How much change does Oliver get?                           |
+| Option a ✔            | R2                                                         |
+| Option b              | R18                                                        |
+| Option c              | R20                                                        |
+| Option d              | R4                                                         |
+| Answer                | R2                                                         |
+| Hint                  | How much did Oliver give, and how much did the bread cost? |
+| Why (after answering) | Oliver pays R20 for R18 bread, so he gets R2 change.       |
 
 ### ENGFAL-G4-T2-02-03-Q3: True or false
 
 |                       | English                                      |
 | --------------------- | -------------------------------------------- |
 | Passage               | t2-dialogue                                  |
-| Question              | True or false: Musa is polite.               |
+| Question              | True or false: Oliver is polite.             |
 | Answer                | True                                         |
 | Hint                  | Does he say please and thank you?            |
 | Why (after answering) | True. He says please, thank you and goodbye. |
@@ -1955,14 +1955,14 @@ The gap is shown as `___`.
 |                             | English                                                                               |
 | --------------------------- | ------------------------------------------------------------------------------------- |
 | Passage                     | t2-jersey                                                                             |
-| Question                    | Why is Mpho looking under the benches?                                                |
-| Option a                    | He is looking for his friend Neo.                                                     |
+| Question                    | Why is Alex looking under the benches?                                                |
+| Option a                    | He is looking for his friend Ethan.                                                   |
 | Option b                    | He is cleaning the dust under the benches.                                            |
 | Option c ✔                  | He is looking for his school jersey.                                                  |
 | Option d                    | He is hiding from his teacher.                                                        |
 | Answer                      | He is looking for his school jersey.                                                  |
-| Hint                        | Read what Mpho says first.                                                            |
-| Why (after answering)       | Mpho says, 'I can't find my school jersey.' He is looking for it.                     |
+| Hint                        | Read what Alex says first.                                                            |
+| Why (after answering)       | Alex says, 'I can't find my school jersey.' He is looking for it.                     |
 | Mix-up if a: DETAIL_MISREAD | Picks a different detail from the text or table than the one the question asks about. |
 | Mix-up if b: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.          |
 | Mix-up if d: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.          |
@@ -1978,7 +1978,7 @@ The gap is shown as `___`.
 | Option c                        | a box of sports balls that you can play with                                                                                     |
 | Option d ✔                      | a box for lost things that people have found                                                                                     |
 | Answer                          | a box for lost things that people have found                                                                                     |
-| Hint                            | Mpho lost his jersey, and they found it in this box. What else goes in it?                                                       |
+| Hint                            | Alex lost his jersey, and they found it in this box. What else goes in it?                                                       |
 | Why (after answering)           | Things that are lost and then found are put in a lost property box, so the owners can get them back.                             |
 | Mix-up if a: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
 | Mix-up if b: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word or a word that looks alike. |
@@ -1986,52 +1986,52 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T2-02-03-Q6: Choose one
 
-|                          | English                                                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Passage                  | t2-jersey                                                                                             |
-| Question                 | Which value does Neo show in the dialogue?                                                            |
-| Option a ✔               | helpfulness                                                                                           |
-| Option b                 | bravery                                                                                               |
-| Option c                 | honesty                                                                                               |
-| Option d                 | saving money                                                                                          |
-| Answer                   | helpfulness                                                                                           |
-| Hint                     | What does Neo do for Mpho?                                                                            |
-| Why (after answering)    | Neo helps Mpho think of the lost property box and gives him a good idea. Mpho thanks him for helping. |
-| Mix-up if b: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                              |
-| Mix-up if c: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                              |
-| Mix-up if d: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                              |
+|                          | English                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-jersey                                                                                               |
+| Question                 | Which value does Ethan show in the dialogue?                                                            |
+| Option a ✔               | helpfulness                                                                                             |
+| Option b                 | bravery                                                                                                 |
+| Option c                 | honesty                                                                                                 |
+| Option d                 | saving money                                                                                            |
+| Answer                   | helpfulness                                                                                             |
+| Hint                     | What does Ethan do for Alex?                                                                            |
+| Why (after answering)    | Ethan helps Alex think of the lost property box and gives him a good idea. Alex thanks him for helping. |
+| Mix-up if b: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                                |
+| Mix-up if c: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                                |
+| Mix-up if d: VALUE_MIXED | Names a value (such as kindness or honesty) that the text does not show.                                |
 
 ### ENGFAL-G4-T2-02-03-Q7: Put in order
 
-|                       | English                                                                                                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t2-jersey                                                                                                                                                               |
-| Question              | Retell the dialogue. Put the events in order.                                                                                                                           |
-| Option a (place 4)    | Mpho finds his dusty jersey.                                                                                                                                            |
-| Option b (place 2)    | Neo asks what the jersey looks like.                                                                                                                                    |
-| Option c (place 3)    | They walk to the lost property box.                                                                                                                                     |
-| Option d (place 5)    | Mpho thanks Neo for helping.                                                                                                                                            |
-| Option e (place 1)    | Mpho cannot find his jersey.                                                                                                                                            |
-| Answer                | Mpho cannot find his jersey. → Neo asks what the jersey looks like. → They walk to the lost property box. → Mpho finds his dusty jersey. → Mpho thanks Neo for helping. |
-| Hint                  | What is the problem at the start, and how is it solved?                                                                                                                 |
-| Why (after answering) | First the jersey is lost. Neo asks about it, they go to the box, Mpho finds it, and then he thanks Neo.                                                                 |
+|                       | English                                                                                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-jersey                                                                                                                                                                   |
+| Question              | Retell the dialogue. Put the events in order.                                                                                                                               |
+| Option a (place 4)    | Alex finds his dusty jersey.                                                                                                                                                |
+| Option b (place 2)    | Ethan asks what the jersey looks like.                                                                                                                                      |
+| Option c (place 3)    | They walk to the lost property box.                                                                                                                                         |
+| Option d (place 5)    | Alex thanks Ethan for helping.                                                                                                                                              |
+| Option e (place 1)    | Alex cannot find his jersey.                                                                                                                                                |
+| Answer                | Alex cannot find his jersey. → Ethan asks what the jersey looks like. → They walk to the lost property box. → Alex finds his dusty jersey. → Alex thanks Ethan for helping. |
+| Hint                  | What is the problem at the start, and how is it solved?                                                                                                                     |
+| Why (after answering) | First the jersey is lost. Ethan asks about it, they go to the box, Alex finds it, and then he thanks Ethan.                                                                 |
 
 ### ENGFAL-G4-T2-02-03-Q8: Choose one
 
-|                          | English                                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------------------ |
-| Passage                  | t2-dialogue                                                                                      |
-| Question                 | In 'At the shop', why does the shopkeeper ask 'White or brown?'                                  |
-| Option a                 | He wants to know what colour Musa's bag is.                                                      |
-| Option b ✔               | He needs to know which kind of bread Musa wants.                                                 |
-| Option c                 | He has run out of brown bread today.                                                             |
-| Option d                 | He is asking Musa what colour money he has.                                                      |
-| Answer                   | He needs to know which kind of bread Musa wants.                                                 |
-| Hint                     | Read what Musa asked for just before.                                                            |
-| Why (after answering)    | Musa asks for a loaf of bread. There is white and brown bread, so the shopkeeper asks which one. |
-| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                     |
-| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                     |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                     |
+|                          | English                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-dialogue                                                                                        |
+| Question                 | In 'At the shop', why does the shopkeeper ask 'White or brown?'                                    |
+| Option a                 | He wants to know what colour Oliver's bag is.                                                      |
+| Option b ✔               | He needs to know which kind of bread Oliver wants.                                                 |
+| Option c                 | He has run out of brown bread today.                                                               |
+| Option d                 | He is asking Oliver what colour money he has.                                                      |
+| Answer                   | He needs to know which kind of bread Oliver wants.                                                 |
+| Hint                     | Read what Oliver asked for just before.                                                            |
+| Why (after answering)    | Oliver asks for a loaf of bread. There is white and brown bread, so the shopkeeper asks which one. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                       |
 
 ## ENGFAL-G4-T2-02-04
 
@@ -3739,7 +3739,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t4-story                                                                     |
-| Question                 | Who took Nandi's shoe?                                                       |
+| Question                 | Who took Emma's shoe?                                                        |
 | Option a ✔               | Bobo the puppy                                                               |
 | Option b                 | Mama                                                                         |
 | Option c                 | the taxi driver                                                              |
@@ -3754,7 +3754,7 @@ The gap is shown as `___`.
 |                       | English                         |
 | --------------------- | ------------------------------- |
 | Passage               | t4-story                        |
-| Question              | Where did Nandi look first?     |
+| Question              | Where did Emma look first?      |
 | Option a ✔            | under her bed                   |
 | Option b              | in the kitchen                  |
 | Option c              | in the dog's basket             |
@@ -3768,7 +3768,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t4-story                                                                     |
-| Question                 | Why did Nandi put her shoes on a high shelf?                                 |
+| Question                 | Why did Emma put her shoes on a high shelf?                                  |
 | Option a ✔               | So Bobo could not reach them                                                 |
 | Option b                 | Because they were dirty                                                      |
 | Option c                 | Because Mama told her to                                                     |
@@ -3789,7 +3789,7 @@ The gap is shown as `___`.
 | Option a ✔                      | big, dark, heavy clouds that look stormy                                                                                         |
 | Option b                        | real elephants walking in the sky                                                                                                |
 | Option c                        | small white clouds on a sunny day                                                                                                |
-| Option d                        | elephants that are angry with Lesedi                                                                                             |
+| Option d                        | elephants that are angry with Lucy                                                                                               |
 | Answer                          | big, dark, heavy clouds that look stormy                                                                                         |
 | Hint                            | This is a simile. How are the clouds like elephants?                                                                             |
 | Why (after answering)           | Elephants are big, grey and heavy. The simile helps us picture big, dark storm clouds.                                           |
@@ -3799,20 +3799,20 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T4-02-01-Q5: Choose one
 
-|                          | English                                                                                         |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
-| Passage                  | t4-storm                                                                                        |
-| Question                 | Why did Lesedi run outside?                                                                     |
-| Option a                 | to play in the rain                                                                             |
-| Option b ✔               | to bring in the washing before the rain                                                         |
-| Option c                 | to look for her grandmother on the road                                                         |
-| Option d                 | to close the gate                                                                               |
-| Answer                   | to bring in the washing before the rain                                                         |
-| Hint                     | What was still on the line?                                                                     |
-| Why (after answering)    | Her grandmother's washing was still on the line. Lesedi ran out to bring it in before the rain. |
-| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                    |
-| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                    |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                    |
+|                          | English                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| Passage                  | t4-storm                                                                                      |
+| Question                 | Why did Lucy run outside?                                                                     |
+| Option a                 | to play in the rain                                                                           |
+| Option b ✔               | to bring in the washing before the rain                                                       |
+| Option c                 | to look for her grandmother on the road                                                       |
+| Option d                 | to close the gate                                                                             |
+| Answer                   | to bring in the washing before the rain                                                       |
+| Hint                     | What was still on the line?                                                                   |
+| Why (after answering)    | Her grandmother's washing was still on the line. Lucy ran out to bring it in before the rain. |
+| Mix-up if a: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                  |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                  |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                  |
 
 ### ENGFAL-G4-T4-02-01-Q6: Choose one
 
@@ -3833,35 +3833,35 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T4-02-01-Q7: Put in order
 
-|                       | English                                                                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t4-storm                                                                                                                                                            |
-| Question              | Retell the story. Put the events in order.                                                                                                                          |
-| Option a (place 1)    | Lesedi sees that a storm is coming.                                                                                                                                 |
-| Option b (place 2)    | Lesedi takes the washing off the line.                                                                                                                              |
-| Option c (place 3)    | The rain pours down.                                                                                                                                                |
-| Option d (place 5)    | Grandmother hugs Lesedi.                                                                                                                                            |
-| Option e (place 4)    | Grandmother finds the dry washing.                                                                                                                                  |
-| Answer                | Lesedi sees that a storm is coming. → Lesedi takes the washing off the line. → The rain pours down. → Grandmother finds the dry washing. → Grandmother hugs Lesedi. |
-| Hint                  | What is the problem, what does Lesedi do, and how does it end?                                                                                                      |
-| Why (after answering) | The storm comes, Lesedi saves the washing, the rain pours, then Grandmother finds it dry and hugs her.                                                              |
+|                       | English                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-storm                                                                                                                                                      |
+| Question              | Retell the story. Put the events in order.                                                                                                                    |
+| Option a (place 1)    | Lucy sees that a storm is coming.                                                                                                                             |
+| Option b (place 2)    | Lucy takes the washing off the line.                                                                                                                          |
+| Option c (place 3)    | The rain pours down.                                                                                                                                          |
+| Option d (place 5)    | Grandmother hugs Lucy.                                                                                                                                        |
+| Option e (place 4)    | Grandmother finds the dry washing.                                                                                                                            |
+| Answer                | Lucy sees that a storm is coming. → Lucy takes the washing off the line. → The rain pours down. → Grandmother finds the dry washing. → Grandmother hugs Lucy. |
+| Hint                  | What is the problem, what does Lucy do, and how does it end?                                                                                                  |
+| Why (after answering) | The storm comes, Lucy saves the washing, the rain pours, then Grandmother finds it dry and hugs her.                                                          |
 
 ### ENGFAL-G4-T4-02-01-Q8: Best explanation
 
-|                              | English                                                                                            |
-| ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Passage                      | t4-storm                                                                                           |
-| Question                     | Why did Grandmother call Lesedi her 'little helper'?                                               |
-| Option a                     | Because Lesedi washed all the clothes by herself.                                                  |
-| Option b                     | Because Lesedi is the smallest person in the town.                                                 |
-| Option c                     | Because Lesedi closed all the windows in the house.                                                |
-| Option d ✔                   | Because Lesedi brought in the washing so it stayed dry.                                            |
-| Answer                       | Because Lesedi brought in the washing so it stayed dry.                                            |
-| Hint                         | What did Grandmother see when she came home?                                                       |
-| Why (after answering)        | Grandmother saw the dry washing folded on the table. Lesedi had helped by saving it from the rain. |
-| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                       |
-| Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                        |
-| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                       |
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage                      | t4-storm                                                                                         |
+| Question                     | Why did Grandmother call Lucy her 'little helper'?                                               |
+| Option a                     | Because Lucy washed all the clothes by herself.                                                  |
+| Option b                     | Because Lucy is the smallest person in the town.                                                 |
+| Option c                     | Because Lucy closed all the windows in the house.                                                |
+| Option d ✔                   | Because Lucy brought in the washing so it stayed dry.                                            |
+| Answer                       | Because Lucy brought in the washing so it stayed dry.                                            |
+| Hint                         | What did Grandmother see when she came home?                                                     |
+| Why (after answering)        | Grandmother saw the dry washing folded on the table. Lucy had helped by saving it from the rain. |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                     |
+| Mix-up if b: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                      |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                     |
 
 ## ENGFAL-G4-T4-02-02
 
@@ -3917,7 +3917,7 @@ The gap is shown as `___`.
 | Option a ✔                  | in the school hall                                                                    |
 | Option b                    | in a classroom                                                                        |
 | Option c                    | on the sports field                                                                   |
-| Option d                    | at Sizwe's house                                                                      |
+| Option d                    | at Liam's house                                                                       |
 | Answer                      | in the school hall                                                                    |
 | Hint                        | Find the word SETTING.                                                                |
 | Why (after answering)       | The setting line says: The school hall, before the talent show.                       |
@@ -3930,13 +3930,13 @@ The gap is shown as `___`.
 |                              | English                                                             |
 | ---------------------------- | ------------------------------------------------------------------- |
 | Passage                      | t4-talent                                                           |
-| Question                     | How does Sizwe feel at the start of the play?                       |
+| Question                     | How does Liam feel at the start of the play?                        |
 | Option a                     | excited                                                             |
 | Option b ✔                   | nervous                                                             |
 | Option c                     | angry                                                               |
 | Option d                     | bored                                                               |
 | Answer                       | nervous                                                             |
-| Hint                         | Read the first stage direction and Sizwe's first words.             |
+| Hint                         | Read the first stage direction and Liam's first words.              |
 | Why (after answering)        | His hands are shaking and he says, 'I can't do it.' He is nervous.  |
 | Mix-up if a: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show. |
 | Mix-up if c: FEELING_MISREAD | Names a feeling that the words and actions in the text do not show. |
@@ -3947,7 +3947,7 @@ The gap is shown as `___`.
 |                                 | English                                                                                                                    |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Passage                         | t4-talent                                                                                                                  |
-| Question                        | Why is there a colon (:) after each character's name, like 'AMAHLE:'?                                                      |
+| Question                        | Why is there a colon (:) after each character's name, like 'CHLOE:'?                                                       |
 | Option a                        | to show that the character is singing                                                                                      |
 | Option b                        | to show what the character must do on stage                                                                                |
 | Option c ✔                      | to show who is speaking the words after it                                                                                 |
@@ -3961,29 +3961,29 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T4-02-02-Q7: Match
 
-|                       | English                                                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Passage               | t4-talent                                                                                                         |
-| Question              | Match each character to what they do in the play.                                                                 |
-| Option a              | Sizwe                                                                                                             |
-| Option b              | Amahle                                                                                                            |
-| Option c              | Teacher                                                                                                           |
-| Partner 1             | is scared at first, then sings                                                                                    |
-| Partner 2             | says it is Sizwe's turn                                                                                           |
-| Partner 3             | tells her friend he can do it                                                                                     |
-| Answer                | Sizwe – is scared at first, then sings; Amahle – tells her friend he can do it; Teacher – says it is Sizwe's turn |
-| Hint                  | Read each character's lines.                                                                                      |
-| Why (after answering) | Sizwe is scared but sings, Amahle encourages him, and the Teacher says he is next.                                |
+|                       | English                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-talent                                                                                                      |
+| Question              | Match each character to what they do in the play.                                                              |
+| Option a              | Liam                                                                                                           |
+| Option b              | Chloe                                                                                                          |
+| Option c              | Teacher                                                                                                        |
+| Partner 1             | is scared at first, then sings                                                                                 |
+| Partner 2             | says it is Liam's turn                                                                                         |
+| Partner 3             | tells her friend he can do it                                                                                  |
+| Answer                | Liam – is scared at first, then sings; Chloe – tells her friend he can do it; Teacher – says it is Liam's turn |
+| Hint                  | Read each character's lines.                                                                                   |
+| Why (after answering) | Liam is scared but sings, Chloe encourages him, and the Teacher says he is next.                               |
 
 ### ENGFAL-G4-T4-02-02-Q8: True or false
 
 |                             | English                                                                      |
 | --------------------------- | ---------------------------------------------------------------------------- |
 | Passage                     | t4-talent                                                                    |
-| Question                    | True or false: Sizwe forgets the words and runs off the stage.               |
+| Question                    | True or false: Liam forgets the words and runs off the stage.                |
 | Answer                      | False                                                                        |
 | Hint                        | Read the stage direction near the end.                                       |
-| Why (after answering)       | False. Sizwe walks onto the stage and sings, and everyone claps loudly.      |
+| Why (after answering)       | False. Liam walks onto the stage and sings, and everyone claps loudly.       |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
 ## ENGFAL-G4-T4-02-03

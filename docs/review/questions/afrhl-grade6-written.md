@@ -59,7 +59,7 @@ Reading passage: t1-novelle (Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7).
 
 |                | Afrikaans                                                                          |
 | -------------- | ---------------------------------------------------------------------------------- |
-| Question       | Hoe voel Nomsa voordat sy die grot binnegaan? Haal woorde aan wat dit wys.         |
+| Question       | Hoe voel Marli voordat sy die grot binnegaan? Haal woorde aan wat dit wys.         |
 | Model answer   | Sy is senuweeagtig (bang). "Haar maag was op 'n knop."                             |
 | Marking points | 1. Senuweeagtig / bang / angstig; 2. 'n Aanhaling (bv. "haar maag was op 'n knop") |
 
@@ -71,7 +71,7 @@ Reading passage: t1-novelle (Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7).
 
 |                | Afrikaans                                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Question       | Hoekom sê Nomsa die prente is "iets baie beter" as 'n skat?                                                        |
+| Question       | Hoekom sê Marli die prente is "iets baie beter" as 'n skat?                                                        |
 | Model answer   | Die rotskuns is baie oud en deel van ons geskiedenis. Dit is meer werd as goud, want dit kan nie vervang word nie. |
 | Marking points | 1. Die prente is baie oud / deel van die geskiedenis; 2. Dit is kosbaarder as goud / kan nie vervang word nie      |
 
@@ -230,7 +230,7 @@ Reading passage: t2-storie (Tweede).
 
 |                | Afrikaans                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------- |
-| Question       | Hoekom het Amahle se oë "gebrand" toe sy die uitslag sien?                                  |
+| Question       | Hoekom het Anke se oë "gebrand" toe sy die uitslag sien?                                    |
 | Model answer   | Sy was teleurgesteld en wou huil, want sy het die hele jaar hard gewerk en wou eerste wees. |
 | Marking points | 1. Teleurgesteld / hartseer / wou huil; 2. Sy het hard gewerk en wou eerste wees            |
 
@@ -242,7 +242,7 @@ Reading passage: t2-storie (Tweede).
 
 |                | Afrikaans                                                                                                               |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Question       | Wat wou Oupa vir Amahle leer? Hoe weet ons dat sy dit verstaan het?                                                     |
+| Question       | Wat wou Oupa vir Anke leer? Hoe weet ons dat sy dit verstaan het?                                                       |
 | Model answer   | Sy moet kyk hoe ver sy al gevorder het, nie net na die uitslag nie. Die volgende aand het sy weer geoefen en geglimlag. |
 | Marking points | 1. Kyk hoe ver sy al gekom het / sy het baie verbeter; 2. Sy oefen weer en glimlag die volgende aand                    |
 
@@ -401,7 +401,7 @@ Reading passage: t3-strokie (Strokiesprent: Net nog een video).
 
 |                | Afrikaans                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------- |
-| Question       | Hoekom is Tumi se oë rooi in Prent 2? Wat leer sy teen die einde?                                       |
+| Question       | Hoekom is Aaliyah se oë rooi in Prent 2? Wat leer sy teen die einde?                                    |
 | Model answer   | Sy het tot laat (21:30) na video's gekyk en is moeg. Sy leer om eers haar werk te doen en dan te speel. |
 | Marking points | 1. Sy het tot laat video's gekyk / is moeg; 2. Eers werk, dan speel                                     |
 
