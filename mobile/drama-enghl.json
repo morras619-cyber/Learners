@@ -226,11 +226,6 @@
     "passageSha256": "7e1a3a169993f88b37b1bcc4e505d794a9a8638f3367e8724c90fb5d277e6d49",
     "questions": [
       {
-        "id": "ENGHL-G7-T3-02-01-Q1",
-        "format": "choose_one",
-        "prompt": "What are the words in brackets, like '(sighing)', called?"
-      },
-      {
         "id": "ENGHL-G7-T3-02-01-Q2",
         "format": "choose_one",
         "prompt": "What is the conflict in the drama?"
@@ -253,6 +248,12 @@
         "format": "written",
         "prompt": "How does Tshepo change from the beginning to the end of the scene?",
         "reason": "Written or unsupported response"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What are the words in brackets, like '(sighing)', called?",
+        "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
   },
