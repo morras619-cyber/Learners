@@ -24,7 +24,8 @@ test("live practice uses measured outer viewport; only inner reading content scr
   assert.ok(file("LiveLearningCentre.js").includes("viewportHeight={viewportHeight}"));
   assert.ok(file("LivePractice.js").includes("flex: 0, height: readingHeight"));
   assert.ok(file("ReadingComprehension.js").includes("story && !illustrated && s.storyCard"));
-  assert.ok(file("ReadingComprehension.js").includes("illustrated && s.illustratedCard"));
+  // Both illustrated stories and instructions reuse the same compact card spacing.
+  assert.ok(file("ReadingComprehension.js").includes("(illustrated || instructions) && s.illustratedCard"));
   assert.ok(file("StoryReading.js").includes('textAlign: "left", fontSize: 23, lineHeight: 29'));
   assert.ok(file("StoryReading.js").includes("fontSize: 16, lineHeight: 23"));
 });
