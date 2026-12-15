@@ -25,3 +25,7 @@ Founder screenshot at 23:43 confirms all six tiles visible but poor mascot groun
 ## Final small positioning pass
 
 23:52 founder screenshot: tile layout accepted directionally; remaining concerns were floating mascot feet, mission plaque near frame, and a pale line along the mission thumbnail. Lower the unchanged-size mascot by 12 logical points on non-stacked layouts, leaving the breathing animation anchored at the bottom. Increase mission top/bottom/side safe insets and tighten internal gaps to limit overall height change. Crop the thumbnail edge with a centered 70pt image inside its unchanged 64pt clipped window. All feature tile component code and tile styles are byte-identical to the previous version. No asset edits or unrelated changes. Device rendering remains to be checked.
+
+## Calendar artwork integration
+
+Replace the old Upcoming school tests board with the approved text-free calendar asset when available. The app uses a 1100 × 390 transparent WebP with ropes aligned to the two outer columns, 5pt overlap with the tile grid and dynamic bilingual text inside the blank central area. The one-pixel WebP is a bootstrap placeholder only; the previous calendar board is retained until the real graphic is uploaded. Two-column and large-text layouts keep the native board, since their outer tiles cannot support both ropes. The arrow opens the calendar placeholder page, not invented school data. No changes to the approved mascot, mission, feature tiles or other graphic assets. Device sign-off pending.

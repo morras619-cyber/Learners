@@ -333,6 +333,11 @@ function Learner() {
               </View>
               {tile(centres[5])}
             </>
+          ) : page === "calendar" ? (
+            <>
+              {card(t("My calendar", "My kalender"), t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie."))}
+              {button(t("Back home", "Terug huis toe"), () => P("home"))}
+            </>
           ) : selected ? (
             <>
               <Text style={s.h1}>{selected[lang ? 3 : 2]}</Text>

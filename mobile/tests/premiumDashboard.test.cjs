@@ -142,3 +142,30 @@ test("mission thumbnail overscans its original clipped window without affecting 
   assert.match(home, /missionArtImage: \{ width: 70, height: 70, flexShrink: 0 \}/);
   assert.match(home, /source=\{art\.practice\} style=\{s\.missionArtImage\} resizeMode="cover"/);
 });
+
+test("calendar board attaches below outer tiles and has a real calendar route", () => {
+  const home = read("AdventureHome.js");
+  const { calendarBoardMetrics } = require("../premiumGeometry.cjs");
+  const { homeLayout } = require("../responsive.cjs");
+  assert.match(home, /require\("\.\/assets\/premium\/calendar\.webp"\)/);
+  assert.match(home, /source\?\.width > 1/);
+  assert.match(home, /<CalendarBoard lang=\{lang\} open=\{open\}/);
+  assert.match(home, /onPress=\{\(\) => open\("calendar"\)\}/);
+  assert.match(read("App.js"), /page === "calendar"/);
+  assert.match(read("LiveLearner.js"), /page === "calendar"/);
+  const data = fs.readFileSync(path.join(__dirname, "../assets/premium/calendar.webp"));
+  assert.equal(data.toString("ascii", 0, 4), "RIFF");
+  assert.equal(data.toString("ascii", 8, 12), "WEBP");
+  for (const width of [350, 375, 390, 430, 768, 1100, 1440]) {
+    const m = calendarBoardMetrics(width, homeLayout(width).columns);
+    assert.ok(m);
+    assert.equal(m.frame.marginTop + 10, -5);
+    assert.ok(m.frame.width * .155 < m.frame.width / 3);
+    assert.ok(m.frame.width * .845 > m.frame.width * 2 / 3);
+    assert.equal(m.image.width, m.frame.width);
+    assert.equal(m.image.height, m.frame.height);
+    assert.ok(m.frame.paddingLeft + m.frame.paddingRight < m.frame.width);
+  }
+  assert.equal(calendarBoardMetrics(320, 2), null);
+  assert.equal(calendarBoardMetrics(390, 3, 1.5), null);
+});

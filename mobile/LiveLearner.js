@@ -96,8 +96,8 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                 />
               ) : (
                 <>
-                  <Text style={s.label}>{selected?.[lang ? 3 : 2]}</Text>
-                  <Text style={s.body}>{t("Not connected yet.", "Nog nie gekoppel nie.")}</Text>
+                  <Text style={s.label}>{page === "calendar" ? t("My calendar", "My kalender") : selected?.[lang ? 3 : 2]}</Text>
+                  <Text style={s.body}>{page === "calendar" ? t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.") : t("Not connected yet.", "Nog nie gekoppel nie.")}</Text>
                 </>
               )}
             </View>

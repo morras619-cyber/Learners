@@ -24,7 +24,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
-const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, dashboardTileMetrics } = require("./premiumGeometry.cjs");
+const calendarArtwork = require("./assets/premium/calendar.webp");
+const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, dashboardTileMetrics, calendarBoardMetrics } = require("./premiumGeometry.cjs");
 export default function AdventureHome({
   lang,
   grade,
@@ -270,18 +271,46 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} metrics={tileMetrics} />
         ))}
       </View>
-      <WoodenSign light>
-        <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
-          <Image source={art.plan} style={s.calendarArt} resizeMode="contain" accessible={false} />
-          <View style={s.calendarCopy}>
-            <Text style={[s.label, s.calendarTitle]}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
-            <Text style={[s.note, s.calendarNote]}>
-              {t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")}
-            </Text>
-          </View>
-        </View>
-      </WoodenSign>
+      <CalendarBoard lang={lang} open={open} width={width} fontScale={fontScale} responsive={responsive} />
     </View>
+  );
+}
+function CalendarBoard({ lang, open, width, fontScale, responsive }) {
+  const t = (a, b) => (lang ? b : a);
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const source = Image.resolveAssetSource(calendarArtwork);
+  const metrics = calendarBoardMetrics(width, responsive.columns, fontScale);
+  const title = t("My calendar", "My kalender");
+  const status = t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.");
+  // The one-pixel bootstrap asset is intentionally invisible until the founder
+  // uploads the approved WebP. Non-three-column / large-text layouts keep a
+  // readable native board so the decorative ropes never hang without supports.
+  if (!metrics || !(source?.width > 1) || failed) {
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => open("calendar")}>
+        <WoodenSign light>
+          <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
+            <Image source={art.plan} style={s.calendarArt} resizeMode="contain" accessible={false} />
+            <View style={s.calendarCopy}>
+              <Text style={[s.label, s.calendarTitle]}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
+              <Text style={[s.note, s.calendarNote]}>{status}</Text>
+            </View>
+          </View>
+        </WoodenSign>
+      </Pressable>
+    );
+  }
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title}
+      accessibilityHint={status} onPress={() => open("calendar")}
+      style={[s.hangingCalendar, metrics.frame, !loaded && s.hangingCalendarLoading]}>
+      <Image source={calendarArtwork} resizeMode="stretch" accessible={false}
+        onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
+        style={[s.hangingCalendarImage, metrics.image]} />
+      <Text style={s.hangingCalendarTitle}>{title}</Text>
+      <Text style={s.hangingCalendarStatus}>{status}</Text>
+    </Pressable>
   );
 }
 function DashboardTile({ c, lang, open, responsive, metrics }) {
@@ -360,6 +389,11 @@ const s = StyleSheet.create({
     color: WRAGGIES.ink,
     textAlign: "center",
   },
+  hangingCalendar: { alignSelf: "center", justifyContent: "center", position: "relative", flexShrink: 0, gap: 3 },
+  hangingCalendarLoading: { backgroundColor: "#995628", borderRadius: 18 },
+  hangingCalendarImage: { position: "absolute", top: 0, left: 0 },
+  hangingCalendarTitle: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 16, color: "#FFF7E6" },
+  hangingCalendarStatus: { fontFamily: "NunitoSans_400Regular", fontSize: 12, color: "#FFF7E6" },
   calendar: { ...premium.creamCard },
   calendarRow: { flexDirection: "row", alignItems: "center", gap: 9, width: "100%" },
   calendarArt: { width: 47, height: 47, alignSelf: "center", borderRadius: 8 },
