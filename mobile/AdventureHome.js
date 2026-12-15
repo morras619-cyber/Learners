@@ -228,7 +228,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           style={[
             s.buddy,
             responsive.stacked && { width: 120, height: 130, marginBottom: 0 },
-            responsive.wide && !responsive.stacked && { height: 190, marginBottom: -34 },
+            responsive.wide && !responsive.stacked && { height: 190, marginBottom: -46 },
           ]}
         />
         <WoodenSign hanging style={[s.sign, responsive.wide && s.wideSign, responsive.stacked && s.stackedSign]}>
@@ -311,7 +311,7 @@ function DashboardTile({ c, lang, open, responsive, metrics }) {
 const s = StyleSheet.create({
   landscape: { paddingHorizontal: 12, paddingTop: 0, paddingBottom: 12, gap: 10 },
   greeting: { height: 142, flexDirection: "row", alignItems: "flex-end", gap: 4 },
-  buddy: { width: "45%", height: 155, marginBottom: -34, zIndex: 0 },
+  buddy: { width: "45%", height: 155, marginBottom: -46, zIndex: 0 },
   sign: { flex: 1, alignSelf: "flex-start", maxWidth: 360 },
   wideSign: { minHeight: 170 },
   stackedSign: { flex: 0, width: "100%", alignSelf: "center" },
@@ -339,9 +339,10 @@ const s = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7 },
   liveMissionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   missionStack: { flexDirection: "column", alignItems: "stretch" },
-  missionArt: { width: 64, height: 64, alignSelf: "center", borderRadius: 12, overflow: "hidden", flexShrink: 0 },
-  missionArtImage: { width: 64, height: 64 },
-  missionCopy: { flex: 1, minWidth: 0, gap: 8 },
+  missionArt: { width: 64, height: 64, alignSelf: "center", alignItems: "center", justifyContent: "center", borderRadius: 12, overflow: "hidden", flexShrink: 0 },
+  // Slight overscan trims the pale outer edge; the 64pt clipped window is unchanged.
+  missionArtImage: { width: 70, height: 70, flexShrink: 0 },
+  missionCopy: { flex: 1, minWidth: 0, gap: 5 },
   missionAction: { flexDirection: "row", gap: 3, alignSelf: "center", width: "100%" },
   proportionalMissionAction: { maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO },
   actionLabel: { flexShrink: 1, textAlign: "center", fontSize: 14 },

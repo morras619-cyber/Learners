@@ -143,7 +143,7 @@ const s = StyleSheet.create({
   tealButton: { backgroundColor: WRAGGIES.teal, borderTopColor: "#438A80", borderLeftColor: "#357C72",
     borderRightColor: "#054140", borderBottomColor: "#032C2C" },
   graphicMission: { borderWidth: 0, borderBottomWidth: 0,
-    shadowOpacity: 0, elevation: 0, minHeight: 190, paddingTop: 49, paddingBottom: 29, paddingHorizontal: 29 },
+    shadowOpacity: 0, elevation: 0, minHeight: 190, paddingTop: 55, paddingBottom: 34, paddingHorizontal: 32, gap: 4 },
   graphicHanging: { backgroundColor: "#8D5029", borderRadius: 16, minHeight: 118, paddingTop: 36, paddingBottom: 10, paddingHorizontal: 15,
     gap: 4, alignItems: "center" },
   signWrap: { justifyContent: "center", minWidth: 0 },

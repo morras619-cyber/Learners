@@ -131,7 +131,14 @@ test("tile dimensions fit their grid and keep content within the source artwork"
 });
 test("mascot and mission retain head clearance and interior content padding", () => {
   const home = read("AdventureHome.js"), ui = read("PremiumUI.js");
-  assert.match(home, /buddy: \{ width: "45%", height: 155, marginBottom: -34/);
-  assert.ok(142 + 34 - 155 >= 16);
-  assert.match(ui, /graphicMission: \{[^}]*minHeight: 190, paddingTop: 49, paddingBottom: 29, paddingHorizontal: 29/);
+  assert.match(home, /buddy: \{ width: "45%", height: 155, marginBottom: -46/);
+  assert.ok(142 + 46 - 155 >= 16);
+  assert.match(ui, /graphicMission: \{[^}]*minHeight: 190, paddingTop: 55, paddingBottom: 34, paddingHorizontal: 32, gap: 4/);
+});
+
+test("mission thumbnail overscans its original clipped window without affecting feature tiles", () => {
+  const home = read("AdventureHome.js");
+  assert.match(home, /missionArt: \{ width: 64, height: 64,[^}]*alignItems: "center", justifyContent: "center",[^}]*overflow: "hidden"/);
+  assert.match(home, /missionArtImage: \{ width: 70, height: 70, flexShrink: 0 \}/);
+  assert.match(home, /source=\{art\.practice\} style=\{s\.missionArtImage\} resizeMode="cover"/);
 });
