@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 826,
-  "targetedQuestionRows": 3746,
-  "remainingSemanticPassages": 21,
-  "remainingSemanticQuestions": 121,
+  "targetedGenreReviewed": 847,
+  "targetedQuestionRows": 3867,
+  "remainingSemanticPassages": 0,
+  "remainingSemanticQuestions": 0,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -305,9 +305,9 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 139,
-      "targetedGenreReviewed": 119,
-      "semanticPending": 21,
-      "targetedQuestionRows": 609,
+      "targetedGenreReviewed": 140,
+      "semanticPending": 0,
+      "targetedQuestionRows": 730,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
@@ -344,7 +344,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL/FAL and Afrikaans HL (partial Grade 7 checkpoint)",
+    "scope": "Grades 1–7 across all four language subjects and associated written banks",
     "perGrade": {
       "1": {
         "records": 85,
@@ -375,10 +375,15 @@
         "records": 122,
         "questions": 622,
         "newlyReviewed": 120
+      },
+      "7": {
+        "records": 156,
+        "questions": 661,
+        "newlyReviewed": 149
       }
     },
-    "newlyReviewed": 807,
-    "newlyReviewedQuestions": 3662,
+    "newlyReviewed": 828,
+    "newlyReviewedQuestions": 3783,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1746,6 +1751,78 @@
         "from": null,
         "to": "form_completion_instructions",
         "reason": "Procedural guidance rather than a fillable form."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T1-ARTIKEL-AF",
+        "title": "Skermtyd: is dit regtig so sleg?",
+        "genre": "magazine",
+        "from": null,
+        "to": "opinion_article",
+        "reason": "Explicit magazine byline and reasoned personal viewpoint; retain magazine primary genre."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T2-PLAKKAAT-AF",
+        "title": "Advertensie: SUPERSAP",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Product promotion with explicit visual layout, persuasive claims and small-print disclaimer."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T2-VORM-AF",
+        "title": "Aansoekvorm: Skoolkoor",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Structured choir membership application with fields, options and parental consent; reading only."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-VOLKSVERHAAL-AF",
+        "title": "Die jakkals en die wolf se stryd oor die vis",
+        "genre": "story",
+        "from": "folktale",
+        "to": "fable",
+        "reason": "Talking animals and a concluding moral; linked revision question expressly identifies fable."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
+        "title": "Infografika: Water in Suid-Afrika",
+        "genre": "infographic",
+        "from": null,
+        "to": "infographic_with_social_post",
+        "reason": "Explicit graphic, column chart, icons and separate tweet."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die skoolkamp",
+        "genre": "map",
+        "from": null,
+        "to": "map_description_with_rules",
+        "reason": "Spatial map description combined with explicit camp rules; preserve both."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-EPOS-AF",
+        "title": "E-pos",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal request with sender, recipient, subject and attachment label."
+      },
+      {
+        "id": "AFRFAL-G7-WRITTEN-OPSOM-AANSLUITVORM-AF",
+        "title": "Hoe vul jy 'n aansluitingsvorm in?",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Instructional guidance, not an actual form."
+      },
+      {
+        "id": "AFRFAL-G7-WRITTEN-OPSOM-NOTULE-AF",
+        "title": "Hoe skryf jy 'n notule?",
+        "genre": "instructions",
+        "from": null,
+        "to": "minutes_writing_instructions",
+        "reason": "Explains how to write minutes rather than presenting minutes themselves."
       }
     ],
     "questionContentFlags": {
@@ -1768,19 +1845,13 @@
         {
           "note": "ENGHL-G7-T3-02-01-Q8: City Night has six lines with three rhyming pairs (aabbcc); keyed answer says each pair rhymes (aabb). The prose description is correct but the notation omits the final pair. Review separately; no marking change."
         }
+      ],
+      "AFRHL-G7-CORE-T1-GEDIG-AF": [
+        {
+          "note": "AFRHL-G7-T1-02-02-Q1: asks which line repeats in every stanza, but the final stanza changes 'die son is op' to 'die son kom op'. Written companion W2 correctly says '(amper) herhaal'. Review wording separately; no source or marking change."
+        }
       ]
     },
-    "remainingGrades": [
-      7
-    ],
-    "partialGrade7": {
-      "completedSubjects": [
-        "enghl",
-        "engfal",
-        "afrhl"
-      ],
-      "newlyReviewed": 128,
-      "newlyReviewedQuestions": 525
-    }
+    "remainingGrades": []
   }
 }
