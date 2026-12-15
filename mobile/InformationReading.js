@@ -72,6 +72,7 @@ export function InformationPassage({ layout, width, fontScale }) {
           ))}
         </View>
       )}
+      <View style={s.flowStart}>
       <View style={beside ? s.row : s.stacked}>
         {beside && <View style={[s.column, { width: textWidth }]}>
           {flow.lead.map((section, i) => <Section key={i} section={section} />)}
@@ -90,7 +91,9 @@ export function InformationPassage({ layout, width, fontScale }) {
           </View>
         </View>
       </View>
-      {flow.rest.map((section, i) => <Section key={i} section={section} />)}
+        {flow.rest[0]?.continuation && <Section section={flow.rest[0]} />}
+      </View>
+      {flow.rest.slice(flow.rest[0]?.continuation ? 1 : 0).map((section, i) => <Section key={i} section={section} />)}
     </View>
   );
 }
@@ -106,6 +109,8 @@ const s = StyleSheet.create({
   headingBand: { alignSelf: "flex-start", maxWidth: "100%", borderRadius: 13, backgroundColor: "#E9DFF9", paddingHorizontal: 9, paddingVertical: 5 },
   heading: { color: "#105B56", fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, lineHeight: 21 },
   body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, lineHeight: 23, color: "#193C38" },
+  // A split paragraph is one continuous block: no extra paper gap at the wrap.
+  flowStart: { gap: 0, minWidth: 0 },
   row: { flexDirection: "row", alignItems: "flex-start", gap: 12, minWidth: 0, maxWidth: "100%" },
   column: { flexShrink: 0, minWidth: 0, gap: 8 },
   stacked: { gap: 8, alignItems: "center" },
