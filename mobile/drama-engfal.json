@@ -86,17 +86,19 @@
         "prompt": "Where was the lunchbox?"
       },
       {
-        "id": "ENGFAL-G5-T2-02-03-Q2",
-        "format": "choose_one",
-        "prompt": "What does '(shaking his head)' tell the actor?"
-      },
-      {
         "id": "ENGFAL-G5-T2-02-03-Q3",
         "format": "true_false",
         "prompt": "True or false: The play happens at break time."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G5-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What does '(shaking his head)' tell the actor?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G5-CORE-T2-POWER-EN",
@@ -114,11 +116,6 @@
         "prompt": "Why can Gogo Thoko not bake the cake at first?"
       },
       {
-        "id": "ENGFAL-G5-T2-02-03-Q5",
-        "format": "choose_one",
-        "prompt": "How should the actor who plays Aaliyah say 'We can help!'?"
-      },
-      {
         "id": "ENGFAL-G5-T2-02-03-Q7",
         "format": "choose_one",
         "prompt": "Why does Gogo Thoko want to go 'before the sun sets'?"
@@ -134,6 +131,12 @@
         "id": "ENGFAL-G5-T2-02-03-Q6",
         "format": "choose_one",
         "prompt": "Which stage direction shows that Lwazi came into the kitchen quickly?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "ENGFAL-G5-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "How should the actor who plays Aaliyah say 'We can help!'?",
         "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
@@ -157,11 +160,6 @@
         "id": "ENGFAL-G6-T1-02-05-Q2",
         "format": "choose_one",
         "prompt": "Which sentence is the best summary of the play?"
-      },
-      {
-        "id": "ENGFAL-G6-T1-02-05-Q3",
-        "format": "true_false",
-        "prompt": "True or false: The words in brackets are spoken by the actors."
       }
     ],
     "held": [
@@ -170,6 +168,12 @@
         "format": "written",
         "prompt": "Write down one stage direction from the play and say why it is there.",
         "reason": "Written or unsupported response"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-05-Q3",
+        "format": "true_false",
+        "prompt": "True or false: The words in brackets are spoken by the actors.",
+        "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
   },
@@ -183,11 +187,6 @@
     "subtype": "stage",
     "passageSha256": "874597587e6d3489e0e170404060188919a3bfab5165378b27f4fa872f4a355f",
     "questions": [
-      {
-        "id": "ENGFAL-G6-T1-02-05-Q4",
-        "format": "choose_one",
-        "prompt": "What does '(embarrassed)' tell the actor who plays Oliver?"
-      },
       {
         "id": "ENGFAL-G6-T1-02-05-Q5",
         "format": "order",
@@ -209,7 +208,14 @@
         "prompt": "True or false: Somebody really took Oliver's lunchbox."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G6-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "What does '(embarrassed)' tell the actor who plays Oliver?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G7-CORE-T3-RADIO-EN",
