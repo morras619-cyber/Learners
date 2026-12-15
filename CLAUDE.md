@@ -2,6 +2,18 @@
 
 @AGENTS.md
 
+## Learners standards charter (founder-approved 15 December 2026)
+
+Before planning, implementing, reviewing or declaring a milestone complete, read the
+[approved Learners Product and Educational Standards Charter](https://github.com/morras619-cyber/Learners/blob/learners-product-standards/docs/standards/learners-product-standards.md).
+The canonical document lives on the `learners-product-standards` branch; in a Git checkout,
+fetch that branch and read `docs/standards/learners-product-standards.md` there. Use the current
+founder-approved version, not an unapproved revision. Do not rely on memory or a summary.
+The charter supplements existing educational standards, project status and founder decisions.
+Flag any conflict. Approval of the charter is not approval of individual features, content,
+expenses, experimental activation, merges or deployment. Follow the charter's evidence,
+release gates and Definition of Done, and record any outstanding limitations.
+
 CAPS-aligned learning app for South African learners, Grades 1-7. Parents pay and
 monitor; children practise. Solo founder, not a developer: explain decisions in plain
 language, keep code simple and conventional, never leave the app half-working.
