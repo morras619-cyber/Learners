@@ -15,10 +15,20 @@
 
 ## Other screens — staged rollout
 
-1. PC1 Practice Centre subject selector (first implementation in progress; pending device approval): real wooden title, subject-first carousel, preserve real unfinished sessions and draft warning.
+1. PC1 Practice Centre subject selector (first implementation in progress; pending device approval): premium wooden title, subject-first illustrated tiles, unfinished sessions below with real progress bars; see PC1 approval record. Preserve the draft warning.
 2. PC2 Subject overview and term selection, PC3 topic lists and activity selection.
 3. PC4 lesson, practice, check-up, feedback and results; preserve all approved reading genre layouts and pedagogical behaviour.
 4. Other centres: exam, homework helper, world, study plan, clubhouse and calendar. Style empty/unconnected states honestly; do not imply missing functionality is implemented.
 5. Account/access/settings and cross-screen consistency audit. Preserve secure connection and existing account flow.
 
 Approve each page before moving to the next. The approved home remains frozen as the visual reference. This record covers the mobile app; no production deployment or website redesign is implied.
+
+## PC1 visual direction approved — 16 December 2026
+
+Founder approved the illustrated Practice Centre mockup: “Choose your subject above, continue your learning below with a progress bar on each.” This supersedes the interim carousel-first implementation at 1e977d3. The mockup is a visual design target, not a source of real curriculum or learner data.
+
+- Header: selected learner companion, sculpted wooden Practice Centre board, separate grade plaque, existing brand/home/sign-out controls.
+- Subject section: cream beveled enclosure and compact illustrated subject tiles with cream captions. Use the actual grade/profile-specific subjects and exact server codes; do not infer subject grouping from the example artwork. No invented subjects or missing language options.
+- Continue your learning: real unfinished sessions, correct subject art, bilingual text, question count and progress track for each; resume the original session ID. Progress means questions completed, never mastery. Retain content review disclosure.
+- Asset-first sequence: PC1-A wooden title backdrop (blank transparent artwork); PC1-B cream panel and section plaque; PC1-C subject tile artwork using existing approved assets where suitable; PC1-D resume-card graphics and gold arrow; PC1-E integration, tests and real-device visual review. Approve each new graphic before integration. Keep dynamic text out of graphic files. Preserve existing connected learning behaviour and the approved home.
+- No implementation changes in this approval-record commit. The previously committed interim PC1 preview is not the approved mockup implementation.
