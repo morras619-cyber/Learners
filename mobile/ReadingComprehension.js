@@ -27,6 +27,7 @@ import Mascot from "./Mascot";
 import { DramaHeader, DramaPassage } from "./DramaReading";
 import { StoryHeader, StoryPassage } from "./StoryReading";
 import { DiaryHeader, DiaryPassage } from "./DiaryReading";
+import { PoetryHeader, PoetryPassage } from "./PoetryReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 const { bannerSize } = require("./illustratedReadingLayout.cjs");
@@ -164,13 +165,21 @@ export default function ReadingComprehension({
   const story = layout.story === true;
   const diary = layout.diary === "personal" || layout.diary === "observation-log";
   const illustrated = story && !!layout.illustration;
+  const poetry = !!layout.poetry;
+  const diaryChrome = illustrated || diary || poetry;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
     <View
-      style={[s.root, (illustrated || diary) && s.illustratedRoot, hidden && { display: "none" }]}
+      style={[s.root, diaryChrome && s.illustratedRoot, hidden && { display: "none" }]}
     >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {diary ? (
+        {poetry ? (
+          <PoetryHeader
+            width={Math.max(1, frameWidth - gutter * 2)}
+            compact={compact}
+            label={layout.poetry.neutralHeader ? words.board : words.poetryBoard}
+          />
+        ) : diary ? (
           <DiaryHeader
             width={Math.max(1, frameWidth - gutter * 2)}
             compact={compact}
@@ -211,7 +220,7 @@ export default function ReadingComprehension({
             </View>
           </>
         )}
-        <Text style={[s.instruction, (illustrated || diary) && s.illustratedInstruction]}>
+        <Text style={[s.instruction, diaryChrome && s.illustratedInstruction]}>
           {words.instruction}
         </Text>
         {showsDraft && (
@@ -223,20 +232,20 @@ export default function ReadingComprehension({
         )}
         <View
           accessibilityRole="tablist"
-          style={[s.tabs, (illustrated || diary) && s.illustratedTabs]}
+          style={[s.tabs, diaryChrome && s.illustratedTabs]}
         >
           <Tab
             label={words.readingTab}
             icon="book-outline"
             selected={reading}
-            illustrated={illustrated || diary}
+            illustrated={diaryChrome}
             onPress={() => setTab("reading")}
           />
           <Tab
             label={words.questionTab}
             icon="help-circle-outline"
             selected={!reading}
-            illustrated={illustrated || diary}
+            illustrated={diaryChrome}
             onPress={() => setTab("question")}
           />
         </View>
@@ -248,7 +257,7 @@ export default function ReadingComprehension({
         contentContainerStyle={[
           frame,
           s.scrollContent,
-          (illustrated || diary) && s.illustratedScrollContent,
+          diaryChrome && s.illustratedScrollContent,
         ]}
         onScroll={remember("reading")}
         scrollEventThrottle={100}
@@ -263,10 +272,12 @@ export default function ReadingComprehension({
             s.card,
             story && !illustrated && s.storyCard,
             illustrated && s.illustratedCard,
-            diary && s.diaryCard,
+            (diary || poetry) && s.diaryCard,
           ]}
         >
-          {drama ? (
+          {poetry ? (
+            <PoetryPassage layout={layout} />
+          ) : drama ? (
             <DramaPassage layout={layout} />
           ) : diary ? (
             <DiaryPassage
@@ -321,14 +332,14 @@ export default function ReadingComprehension({
         </View>
       </ScrollView>
       <View style={[frame, s.footer, { paddingBottom: footerPadding }]}>
-        {roomy && !illustrated && !diary && (
+        {roomy && !diaryChrome && (
           <View pointerEvents="none" style={s.decor}>
             <Image source={FOLIAGE_LEFT} style={s.foliageLeft} resizeMode="contain" />
             <Image source={FOLIAGE_RIGHT} style={s.foliageRight} resizeMode="contain" />
           </View>
         )}
         <View style={s.footerRow}>
-          {roomy && !illustrated && !diary && !!buddy && (
+          {roomy && !diaryChrome && !!buddy && (
             <View
               pointerEvents="none"
               style={[s.mascotSlot, { transform: [{ translateY: footerPadding - 8 }] }]}

@@ -7,6 +7,8 @@ import PreviewConnection from "./PreviewConnection";
 import { Question } from "./LivePractice";
 const entries = require("./diaryReview.json");
 const fixtures = require("./diaryPreviewFixtures.json");
+const poetryEntries = require("./poetryReview.json");
+const poetryFixtures = require("./poetryPreviewFixtures.json");
 const { readingLayout } = require("./readingPassage.cjs");
 
 function Action({ label, onPress }) {
@@ -19,12 +21,12 @@ function Action({ label, onPress }) {
 
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
-  const entry = entries.find((e) => e.source === fixture.source && e.key === fixture.key);
+  const entry = [...entries, ...poetryEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
   const question = {
     type: "tap",
     prompt: fixture.prompt,
     tap: {
-      format: "choose_one",
+      format: fixture.format || "choose_one",
       passage: { title: entry.title, text: entry.text },
       options: fixture.options,
       hint: fixture.hint,
@@ -32,6 +34,7 @@ function DiarySample({ fixture, onClose }) {
   };
   const reading = readingLayout(question, {
     allowDiary: true,
+    allowPoetry: true,
     allowStory: true,
     allowIllustration: true,
   });
@@ -76,7 +79,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
     <SafeAreaView style={s.safe}>
       <ScrollView contentContainerStyle={s.menu}>
         <Text style={s.title}>Learners development preview</Text>
-        <Text style={s.body}>Diary device check — no login required. Real curriculum samples, no account data or saved results.</Text>
+        <Text style={s.body}>Diary and poetry device check — no login required. Real curriculum samples, no account data or saved results.</Text>
         {[...fixtures].sort((a, b) => rank(a) - rank(b)).map((f) => {
           const e = entries.find((entry) => entry.source === f.source && entry.key === f.key);
           const grade = f.id.match(/-G([1-7])-/)[1];
@@ -84,6 +87,12 @@ export default function DiaryPreviewLauncher({ onClose }) {
             f.id.startsWith("ENGHL-G7") ? "Nomsa's diary entry" :
             f.id.startsWith("ENGFAL-G7") ? "Zinhle's diary entry" : e.title;
           return <Action key={f.id} label={`Grade ${grade} · ${label}`} onPress={() => setSelected(f)} />;
+        })}
+        <Text style={s.title}>Poetry</Text>
+        {poetryFixtures.map((f) => {
+          const e = poetryEntries.find((entry) => entry.source === f.source && entry.key === f.key);
+          const grade = f.id.match(/-G([1-7])-/)[1];
+          return <Action key={f.id} label={`Grade ${grade} · ${e.title}`} onPress={() => setSelected(f)} />;
         })}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />

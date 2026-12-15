@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ENGHL-G4-T3-02-04-Q1",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-poem",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with 'tall'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "wall"
+      },
+      {
+        "key": "b",
+        "text": "wide"
+      },
+      {
+        "key": "c",
+        "text": "weed"
+      },
+      {
+        "key": "d",
+        "text": "night"
+      }
+    ],
+    "hint": "Which word ends with the same sound as 'tall'?"
+  },
+  {
+    "id": "AFRHL-G4-T2-02-01-Q1",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t2-gedig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'vol'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "rol"
+      },
+      {
+        "key": "b",
+        "text": "groei"
+      },
+      {
+        "key": "c",
+        "text": "damme"
+      },
+      {
+        "key": "d",
+        "text": "drink"
+      }
+    ],
+    "hint": "Woorde wat rym, eindig met dieselfde klank."
+  },
+  {
+    "id": "ENGHL-G7-T1-02-02-Q5",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-wind",
+    "language": "en",
+    "format": "best_explanation",
+    "prompt": "Why is the word 'slowly' printed with spaces between its letters?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Because the spread-out letters make the reader slow down, as the wind does"
+      },
+      {
+        "key": "b",
+        "text": "Because the poet wanted the poem to fill more of the page"
+      },
+      {
+        "key": "c",
+        "text": "Because the word is a new stanza with its own rhyme"
+      },
+      {
+        "key": "d",
+        "text": "Because the wind is spelling its name in the sky"
+      }
+    ],
+    "hint": "Typography is how the words look on the page. What happens when you read those letters?"
+  },
+  {
+    "id": "ENGHL-G3-T3-03-06-Q5",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "riddle",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the riddle's answer?",
+    "options": [
+      {
+        "key": "a",
+        "text": "a tree"
+      },
+      {
+        "key": "b",
+        "text": "an elephant"
+      },
+      {
+        "key": "c",
+        "text": "a mouse"
+      }
+    ],
+    "hint": "What is big and grey and has a trunk?"
+  },
+  {
+    "id": "ENGFAL-G5-T2-02-01-Q4",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t2-rain",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which line would best end the poem?",
+    "options": [
+      {
+        "key": "a",
+        "text": "the children play in the warm sun."
+      },
+      {
+        "key": "b",
+        "text": "the rain begins to fall once more."
+      },
+      {
+        "key": "c",
+        "text": "the children run outside and shout!"
+      },
+      {
+        "key": "d",
+        "text": "the dog lies down beside the door."
+      }
+    ],
+    "hint": "Every pair of lines in this poem rhymes. Which word must the last line rhyme with?"
+  },
+  {
+    "id": "ENGHL-G4-T2-02-01-Q1",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t2-limerick",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Which word rhymes with 'hat' in the limerick?",
+    "options": [
+      {
+        "key": "a",
+        "text": "mat"
+      },
+      {
+        "key": "b",
+        "text": "goat"
+      },
+      {
+        "key": "c",
+        "text": "mall"
+      },
+      {
+        "key": "d",
+        "text": "big"
+      }
+    ],
+    "hint": "Say each word aloud and listen to its end sound."
+  },
+  {
+    "id": "AFRFAL-G4-T2-02-01-Q1",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t2-lied",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord rym met 'stil'?",
+    "options": [
+      {
+        "key": "a",
+        "text": "wil"
+      },
+      {
+        "key": "b",
+        "text": "dak"
+      },
+      {
+        "key": "c",
+        "text": "lag"
+      },
+      {
+        "key": "d",
+        "text": "ruit"
+      }
+    ],
+    "hint": "Lees die eerste strofe. Watter woord eindig met dieselfde klank?"
+  }
+]

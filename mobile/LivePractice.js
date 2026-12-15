@@ -443,6 +443,7 @@ export default function LivePractice({
         allowStory: view.noHints === false && !view.help,
         // Same normal-reading gate as approved illustrations, including help.
         allowDiary: view.noHints === false,
+        allowPoetry: view.noHints === false && !view.help,
         // Normal reading includes pictures; existing no-hints challenges stay unchanged.
         allowIllustration: view.noHints === false,
       })

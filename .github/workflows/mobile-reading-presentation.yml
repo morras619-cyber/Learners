@@ -5,7 +5,7 @@ on:
     branches:
       - learners-mobile-development
     paths:
-      - "mobile/DiaryReading.js"
+      - "mobile/**"
       - "mobile/diaryPresentation.cjs"
       - "mobile/tests/diaryPresentation.test.cjs"
       - "mobile/tests/diaryPreview.test.cjs"
@@ -25,5 +25,5 @@ jobs:
           node-version: "22"
       - name: Verify frozen reading registry
         run: node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
-      - name: Run diary presentation tests
-        run: node --test mobile/tests/diaryPresentation.test.cjs mobile/tests/diaryPreview.test.cjs
+      - name: Run mobile regression tests
+        run: node --test mobile/tests/*.test.cjs
