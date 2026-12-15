@@ -75,12 +75,13 @@ function diaryRuleOffsets(lines) {
   const valid = (line) =>
     line && Number.isFinite(line.y) && Number.isFinite(line.height) &&
     line.y >= 0 && line.height > 0;
-  if (!lines.every(valid)) return [];
+  if (!lines.every(valid) || lines.some((line, i) => i > 0 && line.y < lines[i - 1].y)) return [];
   const offsets = [];
   for (let i = 0; i < lines.length; i += 1) {
     const bottom = lines[i].y + lines[i].height;
     const next = lines[i + 1];
     if (!Number.isFinite(bottom) || (next && next.y < bottom)) continue;
+    if (lines.some((line) => line.y < bottom && bottom < line.y + line.height)) continue;
     if (offsets.length && bottom <= offsets[offsets.length - 1]) continue;
     // The rule ends at the next line boundary; it never enters its box.
     offsets.push(bottom);
