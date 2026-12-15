@@ -1,5 +1,15 @@
 // Exact source and question matching. Never infer informational genre from text alone.
-const entries = require("./informationReview.json");
+const entries = [
+  ...require("./informationReview.json"), // approved Baobab pilot and its explicit holds
+  ...require("./information-enghl.json"),
+  ...require("./information-engfal.json"),
+  ...require("./information-afrhl.json"),
+  ...require("./information-afrfal.json"),
+];
+
+function informationMetadata(entry) {
+  return { art: entry.art, headings: entry.headings, language: entry.language, subtype: entry.subtype || null };
+}
 
 function informationForQuestion(question, allowed, artworkReady) {
   if (allowed !== true || artworkReady !== true || question?.type !== "tap") return null;
@@ -7,7 +17,7 @@ function informationForQuestion(question, allowed, artworkReady) {
   if (!tap?.passage) return null;
   const matches = entries.filter((e) => e.title === tap.passage.title && e.text === tap.passage.text &&
     e.questions.some((q) => q.prompt === question.prompt && q.format === tap.format));
-  return matches.length === 1 ? { art: matches[0].art, headings: matches[0].headings, language: matches[0].language } : null;
+  return matches.length === 1 ? informationMetadata(matches[0]) : null;
 }
 
 function informationParts(layout) {
@@ -89,4 +99,4 @@ function informationFlow(sections, measurements, height) {
   }
   return { lead, rest };
 }
-module.exports = { informationForQuestion, informationParts, joinInformationParts, informationGeometry, informationCaption, informationFlow };
+module.exports = { informationEntries: entries, informationMetadata, informationForQuestion, informationParts, joinInformationParts, informationGeometry, informationCaption, informationFlow };
