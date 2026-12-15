@@ -39,7 +39,12 @@
       "inputFile": "g4-afrfal-die-skilpad-in-die-pad-v01.png",
       "exactContentSha256": "1402eeb18dbd9f5a479bc203829cc2fa1c59ad4d477153af1c5b80e5cce1eb57",
       "questionSetSha256": "23f094cf975041f410a69b4eee9752dcc037d2f8f25160647feb8a2e2ef5ac83",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "a83983fb1e8df22977f38bfec3174901305d2a50395f9e6b7155b4eafb4d1300",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Kagiso crouching at the edge of a quiet dirt road, looking at a tortoise with his schoolbag on. No vehicles or rescue outcome shown.",
+      "reviewNote": "Founder approved the discovery scene; shell visible as normal title context."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
