@@ -1,0 +1,1592 @@
+[
+  {
+    "passageId": "AFRHL-G1-CORE-PLAKKAAT-AF",
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "plakkaat",
+    "language": "af",
+    "title": "Wat het plante nodig?",
+    "text": "Plante het nodig:\nwater\nson\ngrond",
+    "art": "afrhl-g1-core-plakkaat-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G1-T3-04-08-Q1",
+        "format": "choose_all",
+        "prompt": "Wat het plante nodig?"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-08-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is die plakkaat se titel?"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-08-Q3",
+        "format": "true_false",
+        "prompt": "Plante het son nodig."
+      }
+    ],
+    "held": [],
+    "subtype": "factual_poster",
+    "passageSha256": "6df8502530c90218af3757546ff1cdee36b19089a6ed263122f8fc601808f560"
+  },
+  {
+    "passageId": "AFRHL-G1-CORE-PLANTE-GEE-AF",
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "plante-gee",
+    "language": "af",
+    "title": "Hoekom het ons plante nodig?",
+    "text": "Plante gee vir ons:\nvrugte\ngroente\nhout\nskaduwee",
+    "art": "afrhl-g1-core-plante-gee-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G1-T3-04-08-Q4",
+        "format": "choose_all",
+        "prompt": "Wat gee plante vir ons?"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-08-Q5",
+        "format": "choose_one",
+        "prompt": "Hoeveel dinge is op die lys?"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-08-Q6",
+        "format": "true_false",
+        "prompt": "Plante gee vir ons melk."
+      }
+    ],
+    "held": [],
+    "subtype": "factual_list",
+    "passageSha256": "d8fdc0cdc958bc350958b0f59480297dc259e3cd70c96ffe01f459c7434ad17f"
+  },
+  {
+    "passageId": "AFRHL-G1-CORE-SOORTE-HUISE-AF",
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "soorte-huise",
+    "language": "af",
+    "title": "Soorte huise",
+    "text": "Rondawel: klei en gras\nTent: lap\nBlokhuis: hout",
+    "art": "afrhl-g1-core-soorte-huise-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G1-T4-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Waarvan is die blokhuis?"
+      },
+      {
+        "id": "AFRHL-G1-T4-04-01-Q7",
+        "format": "true_false",
+        "prompt": "Die tent is van klei."
+      },
+      {
+        "id": "AFRHL-G1-T4-04-01-Q8",
+        "format": "choose_one",
+        "prompt": "Hoeveel huise is op die plakkaat?"
+      },
+      {
+        "id": "AFRHL-G1-T4-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "Waarvan is die rondawel?"
+      }
+    ],
+    "held": [],
+    "subtype": "factual_poster",
+    "passageSha256": "82a019520f4cb5d099d32d6ffb83d62fc2947a2ba7bca8ff5a5167213f68c5d0"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-DAGNAG-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "dagnag",
+    "language": "af",
+    "title": "Dag en nag",
+    "text": "In die dag skyn die son. Kinders gaan skool toe. In die nag is dit donker. Die maan en die sterre skyn. Die uil word wakker. 'n Verpleegster werk in die nag by die hospitaal.",
+    "art": "afrhl-g2-core-dagnag-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T1-04-10-Q1",
+        "format": "choose_one",
+        "prompt": "Wat skyn in die nag?"
+      },
+      {
+        "id": "AFRHL-G2-T1-04-10-Q2",
+        "format": "choose_one",
+        "prompt": "Watter voël is snags wakker?"
+      },
+      {
+        "id": "AFRHL-G2-T1-04-10-Q3",
+        "format": "choose_one",
+        "prompt": "Wie werk in die nag?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "99fd37fc501c466dd401e9fc365bf8b336283e67da3780131fee0092f267d902"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SEISOENE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "seisoene",
+    "language": "af",
+    "title": "Die vier seisoene",
+    "text": "Ons het vier seisoene. In die somer is dit warm en ons swem. In die herfs val die blare van die bome. In die winter is dit koud. In die lente blom die blomme weer.",
+    "art": "afrhl-g2-core-seisoene-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-08-Q1",
+        "format": "choose_one",
+        "prompt": "Wanneer val die blare?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-08-Q2",
+        "format": "choose_one",
+        "prompt": "Hoekom swem ons in die somer?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-08-Q3",
+        "format": "choose_one",
+        "prompt": "Hoeveel seisoene is daar?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "7832fa37ec1f3b517f9daf0cd2636ad3ecf42bd8a30da2f3bcbf355a95386943"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-WINTER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "winter",
+    "language": "af",
+    "title": "Diere in die winter",
+    "text": "In die winter is dit koud. Party voëls vlieg na warm plekke. Die skilpad slaap die hele winter. Die skaap het dik wol wat hom warm hou. In die lente kom die voëls terug.",
+    "art": "afrhl-g2-core-winter-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-10-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom vlieg party voëls weg?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q2",
+        "format": "choose_one",
+        "prompt": "Wat hou die skaap warm?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q3",
+        "format": "true_false",
+        "prompt": "Die skilpad slaap die hele winter."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "196010610dd4bbd79f1bceb129f31131de02075c4edca35464abe35f54142cd0"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SKUILING-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "skuiling",
+    "language": "af",
+    "title": "Waar woon die diere?",
+    "text": "Elke dier het 'n huis. Die voël bou 'n nes in die boom. Die by woon in 'n korf. Die konyn grawe 'n gat in die grond. Die spinnekop maak 'n web.",
+    "art": "afrhl-g2-core-skuiling-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-11-Q1",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die teks?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q2",
+        "format": "choose_one",
+        "prompt": "Wie woon in 'n korf?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q3",
+        "format": "choose_one",
+        "prompt": "Wat maak die spinnekop?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "e9f8688d49b1067a505c86a858d2f5ad1b510063a3c4287cba38a69ce4091751"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-GROOTVYF-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grootvyf",
+    "language": "af",
+    "title": "Die Groot Vyf",
+    "text": "Die Groot Vyf leef in Suid-Afrika. Hulle is die leeu, die luiperd, die renoster, die olifant en die buffel. Die olifant is die grootste. Die luiperd klim in bome. Ons moet hulle beskerm.",
+    "art": "afrhl-g2-core-grootvyf-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-01-Q1",
+        "format": "choose_one",
+        "prompt": "Watter dier is die grootste?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q2",
+        "format": "choose_one",
+        "prompt": "Watter dier klim in bome?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q3",
+        "format": "choose_all",
+        "prompt": "Wie is in die Groot Vyf?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "0418dcbf9e7ae5e7aaa091331feaa6f3a16e6142e6bc8144ba35adae41493f90"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SEE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "see",
+    "language": "af",
+    "title": "Diere in die see",
+    "text": "Die walvis is die grootste dier in die see. Die dolfyn speel in die golwe. Die seekat het agt arms. Die krap loop sywaarts. Ons moet die see skoon hou.",
+    "art": "afrhl-g2-core-see-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-02-Q1",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die teks?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-02-Q2",
+        "format": "choose_one",
+        "prompt": "Watter dier het agt arms?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-02-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe loop die krap?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-03-Q3",
+        "format": "true_false",
+        "prompt": "Ons moet die see skoon hou."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "84765f2a66875f396d797d9fdbd9c4fa290319490a85a286bf787d29115b8379"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-GROND-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grond",
+    "language": "af",
+    "title": "Grond",
+    "text": "Plante groei in grond. Die mol en die erdwurm leef onder die grond. Die erdwurm maak die grond los. Dan kry die wortels van die plante lug en water, en die plante groei beter.",
+    "art": "afrhl-g2-core-grond-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom is grond belangrik?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "Wat maak die grond los?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q3",
+        "format": "true_false",
+        "prompt": "Die mol leef onder die grond."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "87e9777cb1c29274ab939f994170a1b32e0c5e71aaff2ee48593fc4effcd0f2b"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VERVOER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vervoer",
+    "language": "af",
+    "title": "Op die pad",
+    "text": "Ons ry met die bus skool toe. Die vragmotor bring voedsel na die winkels. Die ambulans neem siek mense hospitaal toe. Die trein ry op spore.",
+    "art": "afrhl-g2-core-vervoer-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-07-Q1",
+        "format": "choose_one",
+        "prompt": "Wat ry op spore?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-07-Q2",
+        "format": "choose_one",
+        "prompt": "Wat neem siek mense hospitaal toe?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-08-Q1",
+        "format": "choose_one",
+        "prompt": "Wat bring voedsel na die winkels?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-08-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe gaan die kinders skool toe?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "a1b229f26584730111bac26c0ba9db9db664f6ecca3d2b8e628d06fd6776fefd"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VERKEER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "verkeer",
+    "language": "af",
+    "title": "Die verkeerslig",
+    "text": "Rooi: Stop!\nGeel: Pas op, die lig gaan rooi word.\nGroen: Ry.\nStap net oor die pad by die sebraoorgang.",
+    "art": "afrhl-g2-core-verkeer-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-10-Q1",
+        "format": "choose_one",
+        "prompt": "Wat beteken rooi?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q2",
+        "format": "choose_one",
+        "prompt": "Wat beteken groen?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q3",
+        "format": "choose_one",
+        "prompt": "Waar stap ons oor die pad?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "c4562f285720840d38a9960cf0eefe0504e1cd625af49e2bfe5f259c6ec3e289"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VLAG-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlag",
+    "language": "af",
+    "title": "Ons vlag",
+    "text": "Ons vlag het ses kleure: rooi, wit, groen, geel, swart en blou. Die vlag wys dat ons saam een land is. Ons sien die vlag by skole en op sportdae. Ons is trots op ons vlag.",
+    "art": "afrhl-g2-core-vlag-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-02-Q1",
+        "format": "choose_one",
+        "prompt": "Hoeveel kleure het ons vlag?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q2",
+        "format": "choose_all",
+        "prompt": "Watter kleure is in ons vlag?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat wys die vlag?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "a56a13683a51548cca18e91610972ed5630c80612f2b5ec6916f3551f0e14df4"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-PRAAT-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "praat",
+    "language": "af",
+    "title": "Ons praat met mekaar",
+    "text": "Mense praat op baie maniere met mekaar. Ons praat, skryf en stuur boodskappe op die foon. Dowe mense praat met hul hande. Dit is gebaretaal. Blinde mense lees met hul vingers. Dit is braille.",
+    "art": "afrhl-g2-core-praat-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-04-Q1",
+        "format": "choose_all",
+        "prompt": "Hoe praat mense met mekaar?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-04-Q2",
+        "format": "choose_one",
+        "prompt": "Waarmee stuur ons boodskappe?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "Waarmee praat dowe mense?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe lees blinde mense?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-05-Q3",
+        "format": "true_false",
+        "prompt": "Gebaretaal is praat met jou hande."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "ef850b6c3bde10d7a63a3827a0e60755b60b8002fdf2af28df60a2f58e87ece1"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-NAGAPIE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagapie",
+    "language": "af",
+    "title": "Die nagapie",
+    "text": "Die nagapie is 'n klein dier met groot oë. In die dag slaap hy in 'n boom. In die nag spring hy van tak tot tak. Hy eet insekte en gom van bome.",
+    "art": "afrhl-g2-core-nagapie-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-07-Q1",
+        "format": "choose_one",
+        "prompt": "Wanneer slaap die nagapie?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-07-Q2",
+        "format": "choose_one",
+        "prompt": "Wat eet die nagapie?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-07-Q3",
+        "format": "true_false",
+        "prompt": "Die nagapie het klein oë."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "177e1c57f57013f779b4f2de73ddb13b68ef9be2835b86bd3e305da42df584f6"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-NAGDIERE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagdiere",
+    "language": "af",
+    "title": "Diere van die nag",
+    "text": "Party diere slaap in die dag en word in die nag wakker. Die uil jag muise in die donker. Die vlermuis vang insekte terwyl hy vlieg. Die nagapie spring in die bome. Hulle het goeie oë en ore.",
+    "art": "afrhl-g2-core-nagdiere-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-08-Q1",
+        "format": "choose_all",
+        "prompt": "Watter diere is snags wakker?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q2",
+        "format": "choose_one",
+        "prompt": "Wat jag die uil?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q3",
+        "format": "choose_one",
+        "prompt": "Wat help hulle in die donker?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "f41ea852dd803056fdce590f9a0a4ab04455e24c0f07bc2fbfb764def90e6c8d"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SOMERWINTER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "somerwinter",
+    "language": "af",
+    "title": "Somer en winter",
+    "text": "In die somer is dit warm. Ons eet koel goed, soos waatlemoen en roomys. In die winter is dit koud. Ons eet warm goed, soos sop, pap en pastei. Ons drink warm melk voor ons slaap.",
+    "art": "afrhl-g2-core-somerwinter-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-09-Q4",
+        "format": "choose_one",
+        "prompt": "Hoe is dit in die winter?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-09-Q6",
+        "format": "choose_one",
+        "prompt": "Wanneer eet ons pap en sop?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-09-Q7",
+        "format": "choose_all",
+        "prompt": "Wat eet ons in die somer?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-09-Q8",
+        "format": "true_false",
+        "prompt": "Ons drink warm melk voor slaaptyd."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "48b0df10133bb9dc5b6a898f55880ebf9c1bf9cc515602aa3794406e1299ea4e"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SWAELTJIE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "swaeltjie",
+    "language": "af",
+    "title": "Die swaeltjies",
+    "text": "In die somer bou die swaeltjies neste onder die dak. Dan word dit herfs en koud. Daar is nie meer genoeg insekte nie, so die swaeltjies het min voedsel. Hulle vlieg ver weg na warm lande. In die lente kom hulle terug na hul neste.",
+    "art": "afrhl-g2-core-swaeltjie-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-10-Q4",
+        "format": "choose_one",
+        "prompt": "Waar bou die swaeltjies neste?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q5",
+        "format": "best_explanation",
+        "prompt": "Hoekom vlieg die swaeltjies weg?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q6",
+        "format": "choose_one",
+        "prompt": "Wanneer kom hulle terug?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q7",
+        "format": "choose_one",
+        "prompt": "Wat eet swaeltjies?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-10-Q8",
+        "format": "true_false",
+        "prompt": "Die swaeltjies vlieg na koue lande."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "825f4574a548c55908f1391b45ade3b99158e0e82818127694cb9fe3042d4c76"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-WEWER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "wewer",
+    "language": "af",
+    "title": "Die wewervoël",
+    "text": "Die wewervoël bou sy nes van groen gras. Hy weef die gras met sy snawel. Die nes hang aan 'n dun tak oor die water. Slange kan nie maklik by die nes kom nie. So is die eiers veilig.",
+    "art": "afrhl-g2-core-wewer-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T2-04-11-Q4",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die teks?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q5",
+        "format": "choose_one",
+        "prompt": "Waarvan bou hy sy nes?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q6",
+        "format": "choose_one",
+        "prompt": "Waarmee weef hy die gras?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom hang die nes oor water?"
+      },
+      {
+        "id": "AFRHL-G2-T2-04-11-Q8",
+        "format": "true_false",
+        "prompt": "Die tak is dik."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "5ad35fd59875387a6f453fbcefcdb3f57439ce1e2ca5a91e85ab5e74ac71e8ff"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-RENOSTER-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "renoster",
+    "language": "af",
+    "title": "Die renoster",
+    "text": "Die renoster is groot en swaar. Hy het twee horings op sy neus. Hy eet gras en blare. Die renoster sien nie goed nie, maar hy kan baie goed ruik en hoor. Daar is nie meer baie renosters nie, so ons moet hulle beskerm.",
+    "art": "afrhl-g2-core-renoster-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-01-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel horings het die renoster?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q5",
+        "format": "choose_one",
+        "prompt": "Wat eet die renoster?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat is vir die renoster moeilik?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q7",
+        "format": "true_false",
+        "prompt": "Die renoster kan goed hoor."
+      },
+      {
+        "id": "AFRHL-G2-T3-04-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom moet ons renosters beskerm?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "9154b0c5082aa38989c96d0c49b966c3707700fd13916c719390d91e0999f3d9"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-SEEFEITE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "seefeite",
+    "language": "af",
+    "title": "Hoe word seediere beskerm?",
+    "text": "Die krap het 'n harde dop wat hom beskerm. Die vis het skubbe. Die seekat is sag en het geen dop nie. Hy spuit ink om weg te kom. Die haai het skerp tande en kan gevaarlik wees.",
+    "art": "afrhl-g2-core-seefeite-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "Wat beskerm die krap?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "Watter seedier kan gevaarlik wees?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-03-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe kom die seekat weg?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "f6eef853f84b080b0df0396e8abbeef1d9415abbacc64ece0ef2a241826a54f3"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-GRONDSOORTE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "grondsoorte",
+    "language": "af",
+    "title": "Drie soorte grond",
+    "text": "Sand: korrelrig. Water loop vinnig deur.\nKlei: taai. Dit hou baie water.\nLeem: donker en sag. Dit is goed vir plante.",
+    "art": "afrhl-g2-core-grondsoorte-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-05-Q4",
+        "format": "choose_one",
+        "prompt": "Watter grond is goed vir plante?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q5",
+        "format": "choose_one",
+        "prompt": "Watter grond hou baie water?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q6",
+        "format": "true_false",
+        "prompt": "Water loop vinnig deur sand."
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel grondsoorte is in die tabel?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-05-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is die teenoorgestelde van sag?"
+      }
+    ],
+    "held": [],
+    "subtype": "comparison_table",
+    "passageSha256": "7f478c9280d0ebdc7c7a08202b132b6bda298f67ae75c356a9a977ebb39d082b"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-MIERE-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "miere",
+    "language": "af",
+    "title": "Die miernes",
+    "text": "Die miere woon in 'n nes onder die grond. In die nes is daar baie tonnels en kamers. Die koningin lê die eiers. Die werkers dra voedsel na die nes. As dit reën, maak hulle die gate toe.",
+    "art": "afrhl-g2-core-miere-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-06-Q4",
+        "format": "choose_one",
+        "prompt": "Waar woon die miere?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "Wie lê die eiers?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-06-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom maak hulle die gate toe?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-06-Q7",
+        "format": "choose_one",
+        "prompt": "Wat is die teenoorgestelde van onder?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-06-Q8",
+        "format": "true_false",
+        "prompt": "Die koningin dra voedsel nes toe."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "75d5b9de244f2d3cbc8330d9f265cbb5fbb90a3592f04c59791628d6ba994ddf"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-REIS-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "reis",
+    "language": "af",
+    "title": "Hoe reis ons?",
+    "text": "Ons reis op land, op water en in die lug. Op land ry motors, busse en treine. Op water vaar bote en skepe. In die lug vlieg vliegtuie en helikopters.",
+    "art": "afrhl-g2-core-reis-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-08-Q4",
+        "format": "choose_all",
+        "prompt": "Wat ry op land?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-08-Q5",
+        "format": "choose_one",
+        "prompt": "Waar vaar bote?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-08-Q6",
+        "format": "match",
+        "prompt": "Pas die vervoer by die plek."
+      },
+      {
+        "id": "AFRHL-G2-T3-04-08-Q8",
+        "format": "true_false",
+        "prompt": "Treine reis op water."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "ae73b4a980cab0b1d763d6739e917153450c6d5fc0c07fe0acc2222824be83e6"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-PADTEKENS-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "padtekens",
+    "language": "af",
+    "title": "Padtekens",
+    "text": "Padtekens help ons om veilig te wees.\nDie rooi stopteken het agt kante. Dit sê: Stop!\nDie driehoek met kinders sê: Pas op, hier stap kinders.\nDie wit strepe op die pad is die sebraoorgang.",
+    "art": "afrhl-g2-core-padtekens-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T3-04-10-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel kante het die stopteken?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q5",
+        "format": "choose_one",
+        "prompt": "Wat sê die driehoek met kinders?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q6",
+        "format": "choose_one",
+        "prompt": "Watter kleur is die stopteken?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q7",
+        "format": "best_explanation",
+        "prompt": "Motors stop nie. Wat dan?"
+      },
+      {
+        "id": "AFRHL-G2-T3-04-10-Q8",
+        "format": "choose_one",
+        "prompt": "Wat beteken veilig?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "fc1461991c3755c41b7d500fe1754bda7a9a35b41bfe501f75f942860eae39ed"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VLAG1994-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlag1994",
+    "language": "af",
+    "title": "Ons vlag se storie",
+    "text": "Ons vlag is in 1994 die eerste keer gehys. Dit was die jaar toe alle grootmense in Suid-Afrika vir die eerste keer kon stem. Op die vlag is daar 'n groot Y-vorm. Die Y wys hoe verskillende mense bymekaar kom en saam een pad vorentoe loop.",
+    "art": "afrhl-g2-core-vlag1994-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-02-Q4",
+        "format": "choose_one",
+        "prompt": "Wanneer is ons vlag eerste gehys?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q5",
+        "format": "choose_one",
+        "prompt": "Watter vorm is op die vlag?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys die Y?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q7",
+        "format": "true_false",
+        "prompt": "In 1994 kon alle grootmense stem."
+      },
+      {
+        "id": "AFRHL-G2-T4-04-02-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom is die vlag belangrik?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "c283897f8c113f1c0da8fcd74f03718f33133f32f469f51defc5c6b4afafee25"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-VLERMUIS-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "vlermuis",
+    "language": "af",
+    "title": "Vlermuis",
+    "text": "Vlermuis hang onderstebo in die grot. Wanneer die son sak, word hy wakker. Hy vlieg uit en vang muskiete in die donker. Hy roep en luister na die eggo. So weet hy waar alles is. Voor die son opkom, vlieg hy terug grot toe.",
+    "art": "afrhl-g2-core-vlermuis-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-08-Q4",
+        "format": "choose_one",
+        "prompt": "Waar slaap Vlermuis?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q5",
+        "format": "choose_one",
+        "prompt": "Wanneer word hy wakker?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q6",
+        "format": "choose_one",
+        "prompt": "Wat vang Vlermuis?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoe weet Vlermuis waar alles is?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-08-Q8",
+        "format": "true_false",
+        "prompt": "Vlermuis vlieg voor sonop terug."
+      }
+    ],
+    "held": [],
+    "subtype": "animal_behaviour",
+    "passageSha256": "a6f43c6380442fbe8b539456fa5c2ebf259d643ea3b50bb790f8557ecd908ad3"
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-NAGSKOF-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "nagskof",
+    "language": "af",
+    "title": "Hulle werk in die nag",
+    "text": "Party mense werk in die nag. Die verpleegster sorg vir siek mense in die hospitaal. Die bakker bak vroeg in die oggend vars brood. Die sekuriteitswag pas die winkels op. Hierdie mense slaap in die dag.",
+    "art": "afrhl-g2-core-nagskof-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-09-Q4",
+        "format": "choose_one",
+        "prompt": "Wie sorg vir siek mense?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q5",
+        "format": "choose_one",
+        "prompt": "Wat doen die bakker vroeg?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q6",
+        "format": "choose_one",
+        "prompt": "Wanneer slaap hierdie mense?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q7",
+        "format": "choose_all",
+        "prompt": "Wie werk in die nag?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-09-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom werk die wag snags?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "ddc4dc1cad468c225e747a711363f7b125860e877f09c7a65a59802dcf972453"
+  },
+  {
+    "passageId": "AFRHL-G3-CORE-BYE-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "bye",
+    "language": "af",
+    "title": "Bye",
+    "text": "Waar woon bye?\nBye woon saam in 'n korf. Een korf kan duisende bye hê.\n\nWat eet bye?\nBye drink nektar uit blomme. Hulle maak heuning daarvan.\n\nHoe help bye ons?\nBye dra stuifmeel van blom na blom. So kan plante vrugte maak.",
+    "art": "afrhl-g3-core-bye-af",
+    "headings": [
+      "Waar woon bye?",
+      "Wat eet bye?",
+      "Hoe help bye ons?"
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G3-T2-03-07-Q1",
+        "format": "choose_one",
+        "prompt": "Waar lees jy oor heuning?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q2",
+        "format": "choose_one",
+        "prompt": "Waar woon bye?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q3",
+        "format": "choose_one",
+        "prompt": "Wat maak bye van nektar?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q4",
+        "format": "choose_one",
+        "prompt": "Watter woord is 'n sleutelwoord?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q5",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die laaste deel?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q6",
+        "format": "true_false",
+        "prompt": "Bye drink nektar uit blomme."
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q7",
+        "format": "choose_one",
+        "prompt": "Wat dra bye rond?"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-07-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is 'n opskrif?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "8069750c4f03937358d257249bc4a4de7fb80ca085661600f7338a55ec6a798c"
+  },
+  {
+    "passageId": "AFRHL-G3-CORE-PIKKEWYN-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "pikkewyn",
+    "language": "af",
+    "title": "Die Afrika-pikkewyn",
+    "text": "Die Afrika-pikkewyn woon aan die kus van Suid-Afrika en Namibië. Hy kan nie vlieg nie, maar hy swem baie goed. Hy eet klein vissies soos sardyne. Die pikkewyn het swart en wit vere en 'n pienk kol bo sy oog. Hy lê gewoonlik twee eiers in 'n gat in die grond. Daar is nie meer baie Afrika-pikkewyne oor nie. Ons kan help as ons die see en die strand skoon hou.",
+    "art": "afrhl-g3-core-pikkewyn-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G3-T3-03-17-Q1",
+        "format": "choose_one",
+        "prompt": "Waar woon die Afrika-pikkewyn?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q2",
+        "format": "choose_one",
+        "prompt": "Wat eet die pikkewyn?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q3",
+        "format": "true_false",
+        "prompt": "Die pikkewyn kan vlieg."
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q4",
+        "format": "choose_one",
+        "prompt": "Hoeveel eiers lê die pikkewyn gewoonlik?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q5",
+        "format": "choose_one",
+        "prompt": "Waar is die pienk kol?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe kan ons die pikkewyne help?"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-17-Q8",
+        "format": "choose_one",
+        "prompt": "Watter kleur vere het hy?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G3-T3-03-17-Q7",
+        "format": "choose_one",
+        "prompt": "Watter soort teks is dit?",
+        "reason": "Genre label may disclose answer"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "6e2010a448cb0bf02a4f2ab3a13e01a9f5e7cffc6d59f98295dc47c9fc1d9de4"
+  },
+  {
+    "passageId": "AFRHL-G3-CORE-TEKS-SKOENLAPPER-AF",
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "teks-skoenlapper",
+    "language": "af",
+    "title": "Lees die teks",
+    "text": "'n Skoenlapper begin as 'n klein eier op 'n blaar. Uit die eier kom 'n ruspe. Die ruspe eet en eet. Dan maak hy 'n papie om homself. Ná 'n paar weke kom 'n skoenlapper uit die papie.",
+    "art": "afrhl-g3-core-teks-skoenlapper-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G3-T4-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "Watter opskrif pas die beste?"
+      },
+      {
+        "id": "AFRHL-G3-T4-04-06-Q6",
+        "format": "order",
+        "prompt": "Sit die stadiums in volgorde."
+      },
+      {
+        "id": "AFRHL-G3-T4-04-06-Q7",
+        "format": "choose_one",
+        "prompt": "Wat kom ná die ruspe?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "ec06b5b6128a4ba8594020b5bd353bd946104f228c4cd77b3cea5e62a105229c"
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: Volksverhale",
+    "text": "- Volksverhale is ou stories wat mense oor baie jare vir mekaar vertel het.\n- Hulle is eers mondeling oorvertel en eers later neergeskryf.\n- Daar is verskillende soorte: mites (verduidelik hoekom iets is soos dit is), legendes (oor 'n held of 'n bekende plek) en fabels (diere wat praat, met 'n les).\n- Baie volksverhale begin met \"Lank, lank gelede ...\".\n- Die karakters is dikwels diere met menslike eienskappe, soos 'n slim haas of 'n gulsige jakkals.\n- Die meeste volksverhale het 'n moraal of les aan die einde.",
+    "art": "afrhl-g4-core-t3-navorsing-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G4-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Pas elke soort volksverhaal by sy beskrywing."
+      },
+      {
+        "id": "AFRHL-G4-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe het mense volksverhale die eerste keer aan mekaar oorgedra?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "80246145796a5a9285e53e8458452ae8c2c539acf3a2db8c35ad6c69dc17b7f9"
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T3-NAVORSING2-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-navorsing2",
+    "language": "af",
+    "title": "Navorsingsnotas: Drama",
+    "text": "- 'n Drama is 'n storie wat geskryf is sodat akteurs dit op 'n verhoog kan opvoer.\n- Die karakters se name staan voor die woorde wat hulle sê. Daar is gewoonlik geen aanhalingstekens nie.\n- Toneelaanwysings staan tussen hakies. Hulle sê wat die akteurs moet doen of hoe hulle moet praat.\n- 'n Drama word in tonele verdeel. 'n Nuwe toneel begin dikwels op 'n nuwe plek of tyd.\n- Rekwisiete is die dinge wat akteurs op die verhoog gebruik, soos 'n stoel, 'n sambreel of 'n mandjie.\n- Die gehoor kyk en luister. Daarom moet die akteurs duidelik en hard genoeg praat.",
+    "art": "afrhl-g4-core-t3-navorsing2-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G4-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Waar staan toneelaanwysings in 'n drama, volgens die notas?"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-02-Q5",
+        "format": "match",
+        "prompt": "Pas elke dramawoord by sy betekenis volgens die notas."
+      },
+      {
+        "id": "AFRHL-G4-T3-02-02-Q7",
+        "format": "choose_all",
+        "prompt": "Kies AL die dinge wat volgens die notas in die teks van 'n drama staan."
+      },
+      {
+        "id": "AFRHL-G4-T3-02-02-Q8",
+        "format": "true_false",
+        "prompt": "Volgens die notas is 'n teepot wat 'n akteur op die verhoog gebruik, 'n rekwisiet."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "480d6f50affe32988b32ccbbdf346f85435a2143418c7b672f1ffca3bb6b76ed"
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: Drama",
+    "text": "- 'n Drama is 'n storie wat geskryf is om op 'n verhoog opgevoer te word.\n- 'n Drama word in tonele verdeel.\n- Die karakters se name staan voor wat hulle sê. Wat hulle vir mekaar sê, is die dialoog.\n- Toneelaanwysings tussen hakies sê vir die akteurs wat om te doen en hoe om te praat.\n- Die dekor (stel), kostuums en beligting help die gehoor om die tyd en plek te verstaan.",
+    "art": "afrhl-g5-core-t3-navorsing-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G5-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Pas elke drama-woord by sy betekenis."
+      },
+      {
+        "id": "AFRHL-G5-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "In wat word 'n drama verdeel?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Volgens die navorsingsnotas oor drama, wat help die gehoor om die tyd en plek van die drama te verstaan?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "e7f3e508fa84911516879e44f33eaf346c3d792cf87ecb98e452d4044129d91a"
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T4-SIKLUS-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t4-siklus",
+    "language": "af",
+    "title": "Die lewensiklus van 'n skoenlapper",
+    "text": "(Diagram: vier prente in 'n sirkel, met pyltjies van die een na die volgende: eier, ruspe, papie, skoenlapper, en terug na eier.)\n\n1. Eier: Die wyfie lê klein eiers onder 'n blaar.\n2. Ruspe: 'n Ruspe kruip uit die eier. Hy eet en eet en word baie vinnig groot.\n3. Papie: Die ruspe draai 'n harde dop om homself. Binne die papie verander sy hele liggaam.\n4. Skoenlapper: Ná 'n paar weke kom 'n skoenlapper uit. Sy vlerke droog in die son, en dan vlieg hy weg.\n\nDie skoenlapper lê weer eiers, en die siklus begin van voor af.",
+    "art": "afrhl-g5-core-t4-siklus-af",
+    "headings": [
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G5-T4-02-02-Q1",
+        "format": "order",
+        "prompt": "Rangskik die fases van die skoenlapper se lewensiklus."
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Hoekom is die prente in 'n sirkel geteken?"
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat gebeur binne die papie?"
+      }
+    ],
+    "held": [],
+    "subtype": "process_diagram",
+    "passageSha256": "ba95feae358a30bd7b11c898e7f91fe1ad388210fa6ebed3ec7fd7c85c6e79a8"
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T3-POESIE-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t3-poesie",
+    "language": "af",
+    "title": "Navorsingsnotas: Poësie",
+    "text": "- 'n Gedig word in reëls geskryf, nie in paragrawe nie.\n- 'n Groep reëls wat saam staan, is 'n strofe.\n- Woorde aan die einde van reëls rym dikwels.\n- Ritme is die maat wat 'n mens hoor as die gedig hardop gelees word.\n- Digters gebruik beeldspraak, soos vergelykings en metafore, om prentjies in die leser se kop te skep.\n- Die titel gee dikwels 'n leidraad oor waaroor die gedig gaan.",
+    "art": "afrhl-g5-core-t3-poesie-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G5-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Wat noem ons 'n groep reëls wat saam in 'n gedig staan?"
+      },
+      {
+        "id": "AFRHL-G5-T3-02-02-Q5",
+        "format": "true_false",
+        "prompt": "Volgens die notas word 'n gedig in paragrawe geskryf."
+      },
+      {
+        "id": "AFRHL-G5-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is ritme in 'n gedig, volgens die notas?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "6b238ac8cbea70b9d722e76c4b8458f1a46ef4c30714925759658e9acf4151dd"
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T4-TENK-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t4-tenk",
+    "language": "af",
+    "title": "Hoe 'n reënwatertenk werk",
+    "text": "(Diagram: 'n huis met 'n sinkdak. 'n Geut loop langs die rand van die dak. 'n Pyp loop van die geut af na 'n groot groen tenk. Onder aan die tenk is 'n kraan.)\n\n1. Die dak vang die reën\nReën val op die dak en loop af na die geut.\n\n2. Die geut en die pyp\nDie geut lei die water na die pyp. 'n Sif bo-in die pyp hou blare en stof uit.\n\n3. Die tenk\nDie tenk hou die water koel tot dit gebruik word. 'n Deksel hou muskiete uit.\n\n4. Die kraan\nDie gesin tap water by die kraan om die tuin nat te maak of die vloere te was.",
+    "art": "afrhl-g5-core-t4-tenk-af",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G5-T4-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die teks hoofsaaklik?"
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat hou blare en stof uit die pyp?"
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q6",
+        "format": "order",
+        "prompt": "Rangskik die dele in die volgorde waarin die reënwater daardeur beweeg."
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Watter een is 'n kritiese vraag, waarvan die antwoord nie net so in die teks staan nie?"
+      },
+      {
+        "id": "AFRHL-G5-T4-02-02-Q8",
+        "format": "best_explanation",
+        "prompt": "Thabo sê: 'Elke skool behoort 'n reënwatertenk te hê.' Watter rede uit die teks ondersteun sy mening die beste?"
+      }
+    ],
+    "held": [],
+    "subtype": "system_diagram",
+    "passageSha256": "5565f2ae1b44cdddf4cde696b54d43ec554ad2bde7ed392452ea392f522532d4"
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: volksverhale",
+    "text": "Wat is 'n volksverhaal?\n- 'n Ou verhaal wat mense oor baie jare vir mekaar vertel het. Dit is eers mondeling oorgedra (vertel), lank voordat dit neergeskryf is.\n\nSoorte volksverhale\n- Fabel: 'n kort verhaal waarin diere soos mense praat en optree. Dit eindig dikwels met 'n sedeles.\n- Mite: verduidelik hoe of hoekom iets in die natuur ontstaan het, bv. hoekom die maan van vorm verander.\n- Legende: 'n verhaal oor 'n held of 'n plek, wat dalk 'n klein bietjie waarheid bevat.\n\nKenmerke\n- Begin dikwels met \"Lank, lank gelede ...\" of \"Daar was eens ...\"\n- Die karakters is gewoonlik óf baie goed óf baie sleg.\n- Dinge gebeur dikwels in drieë: drie broers, drie toetse, drie dae.\n\nBronne: skoolbiblioteek; Ouma Lindi se vertellings",
+    "art": "afrhl-g6-core-t3-navorsing-af",
+    "headings": [
+      "Wat is 'n volksverhaal?",
+      "Soorte volksverhale",
+      "Kenmerke",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G6-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Pas elke soort volksverhaal by sy beskrywing."
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe is volksverhale eers oorgedra, volgens die notas?"
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q4",
+        "format": "true_false",
+        "prompt": "Volgens die notas gebeur dinge in volksverhale dikwels in drieë."
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Volgens die notas, met watter woorde begin 'n volksverhaal dikwels?"
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q6",
+        "format": "choose_all",
+        "prompt": "Lerato maak aantekeninge oor fabels uit die notas. Kies AL die punte wat by 'n fabel hoort."
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Waar het die skrywer van die notas die inligting gekry?"
+      },
+      {
+        "id": "AFRHL-G6-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Gebruik die notas. Watter titel pas die beste by 'n mite?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G6-T3-02-02-W1",
+        "format": "type_short",
+        "prompt": "Volgens die notas, wat verduidelik 'n mite?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "8f56d716e04b06f6b9a90c9b00aac24aaafaa52fc6ce6731546952b1b6eecdab"
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T1-PIKKEWYNE-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-pikkewyne",
+    "language": "af",
+    "title": "Die pikkewyne van Boulders",
+    "text": "Die strand by Boulders naby Simonstad is die tuiste van 'n kolonie Afrikaanse pikkewyne. In 1982 het net twee broeipare hier gebly. Vandag woon daar etlike duisende voëls.\n\nDie Afrikaanse pikkewyn is egter in gevaar. Oor die hele land het hul getalle in die afgelope honderd jaar so skerp gedaal dat minder as een uit elke tien pikkewyne oorgebly het. Die hoofrede is dat daar minder sardyne en ansjovis in die see is, want mense vang te veel vis. Olie wat in die see beland, en warmer water maak dit nog moeiliker.\n\nBy Boulders word die pikkewyne beskerm. Besoekers moet op houtloopplanke bly, sodat die neste nie vertrap word nie. Hulle betaal 'n klein bedrag om in te gaan, en die geld help om die gebied te bewaar.\n\nDie pikkewyne is ook gewild by toeriste. Hulle stap soos klein kelners in swart-en-wit pakke oor die sand, en kinders lag vir hul lawaaierige gebalk, wat soos 'n donkie klink.",
+    "art": "afrhl-g7-core-t1-pikkewyne-af",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G7-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofgedagte van die teks?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-Q2",
+        "format": "choose_all",
+        "prompt": "Jy maak 'n opsomming. Kies AL die gedagtes wat in die opsomming hoort."
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofrede hoekom die pikkewyne in gevaar is?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G7-T1-02-04-W1",
+        "format": "written",
+        "prompt": "Gee twee redes hoekom die getal Afrikaanse pikkewyne gedaal het.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-W2",
+        "format": "written",
+        "prompt": "Hoe word die pikkewyne by Boulders beskerm?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-W3",
+        "format": "type_short",
+        "prompt": "Hoeveel broeipare het in 1982 by Boulders gebly?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "f38f8f1aad4d5d9b05f14938f25a78132fd7a3c0de1edf1fe761c2c9763de552"
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T1-BYE-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-bye",
+    "language": "af",
+    "title": "Bye: klein werkers met 'n groot taak",
+    "text": "Wanneer 'n by van blom tot blom vlieg om nektar te soek, dra sy stuifmeel saam. So help bye om plante te bestuif. Sonder bestuiwing kan baie plante nie vrugte of saad maak nie. Appels, pampoene en sonneblomme is net 'n paar van die gewasse wat op bye staatmaak.\n\nBoere en wetenskaplikes is bekommerd, want daar is op baie plekke minder bye as vroeër. Een rede is gif wat op plante gespuit word om plae te beheer. Dit maak ook bye siek. 'n Ander rede is dat veld en tuine plek maak vir geboue en paaie, sodat bye minder blomme kry.\n\nGelukkig kan almal help. Mense kan inheemse blomme plant wat op verskillende tye van die jaar blom, en minder gif in hul tuine gebruik. Sommige skole hou selfs 'n byekorf in 'n veilige hoek van die skoolterrein.\n\n'n Enkele by kan op een dag honderde blomme besoek. So word ons voedsel, een blom op 'n slag, moontlik gemaak.",
+    "art": "afrhl-g7-core-t1-bye-af",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G7-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Watter titel som die hoofgedagte van die teks die beste op?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Watter sin is 'n ondersteunende besonderheid, en nie 'n hoofgedagte nie?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-04-Q7",
+        "format": "order",
+        "prompt": "Rangskik die sinne sodat hulle 'n logiese opsomming van die teks vorm."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "a174d64b8a094d269d65987958771152fb3ef21e96b843137b26379a97befe91"
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T3-VOLKSVERHALE-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t3-volksverhale",
+    "language": "af",
+    "title": "Navorsingsnotas: Volksverhale",
+    "text": "Volksverhale is ou stories wat mense eers mondeling oorvertel het, lank voordat dit neergeskryf is. Ouers en grootouers het dit saans om die vuur vertel.\n\nBaie volksverhale verduidelik iets in die natuur, soos hoekom die sebra strepe het of hoekom die skilpad 'n dop dra. Die karakters is dikwels diere wat soos mense praat en optree.\n\nIn baie volksverhale wen die slim, klein dier teen die groot, sterk dier.\n\nNa my mening is die stories oor Jakkals en Wolf die snaaksste van almal. Elke leerder behoort minstens een volksverhaal te ken.\n\n- Lwazi, Graad 7",
+    "art": "afrhl-g7-core-t3-volksverhale-af",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRHL-G7-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Watter sin uit Lwazi se notas is 'n mening?"
+      },
+      {
+        "id": "AFRHL-G7-T3-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat bedoel Lwazi met 'mondeling oorvertel'?"
+      }
+    ],
+    "held": [],
+    "subtype": "research_notes",
+    "passageSha256": "471dd3a13fd583c9f8c8a2e19900308985bed75695ea39ee092fef8a5e255996"
+  },
+  {
+    "passageId": "AFRHL-G7-WRITTEN-OPSOM-SPEKBOOM-AF",
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-spekboom",
+    "language": "af",
+    "title": "Die spekboom: klein blare, groot taak",
+    "text": "Deur Sipho Mahlangu, Natuurnuus\n\nIn die Oos-Kaap en die Karoo groei 'n taai struik met klein, ronde, vlesige blare. Dit is die spekboom, wat soms meer as twee meter hoog word. Boere ken dit al lank as goeie voer, want bokke, beeste en selfs olifante eet graag die sappige blare.\n\nDie spekboom kan baie lank sonder water oorleef. Dit stoor water in sy dik blare en stingels. In droë tye skakel die plant oor na 'n spaarsame manier van fotosintese, sodat dit min water verloor.\n\nWetenskaplikes stel veral belang in die spekboom omdat dit koolstofdioksied uit die lug opneem en in sy blare, stamme en wortels stoor. Koolstofdioksied is een van die gasse wat die aarde warmer maak. 'n Digte spekboomveld kan dus help om aardverwarming te verminder. Party mense beweer dat die spekboom wondere kan doen, maar navorsers waarsku dat een plant die probleem nie alleen kan oplos nie.\n\nDie plant is ook maklik om te kweek. Jy breek 'n tak af, laat die snypunt 'n paar dae droog word en druk dit in die grond. Binne weke groei daar nuwe wortels.\n\nOngelukkig is groot dele van die spekboomveld in die verlede vernietig omdat te veel diere daar gewei het. Die grond het kaal gelê en weggespoel. Nou werk gemeenskappe, skole en boere saam om nuwe spekbome te plant.\n\nVolgens die organiseerders van een projek is daar al meer as 'n miljoen steggies geplant. Die projek skep ook werk vir mense in die omgewing. Wie wil help, kan by 'n plaaslike plantdag aansluit.",
+    "art": "afrhl-g7-written-opsom-spekboom-af",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [],
+    "held": [
+      {
+        "id": "AFRHL-G7-T4-02-04-W9",
+        "format": "on_paper",
+        "prompt": "Skryf op papier 'n opsomming van die artikel “Die spekboom: klein blare, groot taak” in 7 genommerde punte. Gee net die hoofgedagtes, nie voorbeelde nie. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 70 tot 80 woorde in volsinne en in jou eie woorde.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "266c6f5c4599148031608261a2395b8d2decce4ee1c2d503fc032386b2e15d3c"
+  }
+]
