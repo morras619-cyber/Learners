@@ -69,7 +69,12 @@
       "inputFile": "g4-enghl-sipho-se-diary-v01.png",
       "exactContentSha256": "f84d1dd59536599be2c83ee9041e2796b0b304b7601bf966533ae2a9df3c92d3",
       "questionSetSha256": "a8501d026a0f034ef52c07dd427d74c5312dbc71a9967d6eb87a0a672e8213d8",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "8eb1de4a690b8f8b36181f132fd77eacaa160507b2cbf083d523dc84102988bb",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Sipho writing in his diary at a bedroom desk with muddy football boots and sports bag nearby in warm afternoon light.",
+      "reviewNote": "Founder approved. Diary has no readable text; bedroom, football and shelf trophy are artistic additions, trophy does not establish result of this match."
     },
     {
       "source": "data/questions/enghl/grade4.json",
