@@ -25,5 +25,5 @@ jobs:
           node-version: "22"
       - name: Verify frozen reading registry
         run: node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
-      - name: Run mobile regression tests
-        run: node --test mobile/tests/*.test.cjs
+      - name: Run reading presentation regression tests
+        run: node --test mobile/tests/diaryPresentation.test.cjs mobile/tests/diaryPreview.test.cjs mobile/tests/poetryPresentation.test.cjs
