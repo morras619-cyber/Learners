@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-03",
+  "entries": [
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t3-legende",
+      "language": "af",
+      "filename": "g4-afrhl-die-legende-van-nandi-se-fontein-v01.webp",
+      "inputFile": "g4-afrhl-die-legende-van-nandi-se-fontein-v01.png",
+      "exactContentSha256": "d2569d9f7cd88257f632282ee4d4436840606ed9df8ef9a90cff4de2d196e698",
+      "questionSetSha256": "f543a7c887619a2f7b9c5607804099ba064ae410aa87bb70bbe20732e2e51b32",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t4-verhaal2",
+      "language": "af",
+      "filename": "g4-afrhl-die-talentkompetisie-v01.webp",
+      "inputFile": "g4-afrhl-die-talentkompetisie-v01.png",
+      "exactContentSha256": "664168a752e45d76122052a34c2bcc368fb865a343f6bc5735019eea868167b8",
+      "questionSetSha256": "73ac849a0a645bd1437b670846824327e8c0afa71f51ee3947ffd79f1f60fda7",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-skilpad",
+      "language": "af",
+      "filename": "g4-afrfal-die-skilpad-in-die-pad-v01.webp",
+      "inputFile": "g4-afrfal-die-skilpad-in-die-pad-v01.png",
+      "exactContentSha256": "1402eeb18dbd9f5a479bc203829cc2fa1c59ad4d477153af1c5b80e5cce1eb57",
+      "questionSetSha256": "23f094cf975041f410a69b4eee9752dcc037d2f8f25160647feb8a2e2ef5ac83",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t3-uil",
+      "language": "af",
+      "filename": "g4-afrfal-hoekom-die-uil-snags-roep-v01.webp",
+      "inputFile": "g4-afrfal-hoekom-die-uil-snags-roep-v01.png",
+      "exactContentSha256": "eff0ee3b3d66099cf3a86f490b97f769a41d34a1e4ff1fdb31eb464dc6e4eb49",
+      "questionSetSha256": "f14637cf720aa55033fe03946ca65317689694a985ce7eb3274b9b35e826b019",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-diary",
+      "language": "en",
+      "filename": "g4-enghl-sipho-se-diary-v01.webp",
+      "inputFile": "g4-enghl-sipho-se-diary-v01.png",
+      "exactContentSha256": "f84d1dd59536599be2c83ee9041e2796b0b304b7601bf966533ae2a9df3c92d3",
+      "questionSetSha256": "a8501d026a0f034ef52c07dd427d74c5312dbc71a9967d6eb87a0a672e8213d8",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-kite",
+      "language": "en",
+      "filename": "g4-enghl-the-kite-on-the-hill-v01.webp",
+      "inputFile": "g4-enghl-the-kite-on-the-hill-v01.png",
+      "exactContentSha256": "da1fce3bf70a2c643ff49814447290fb5540b37b12382dbcfc37a75828fcf2dd",
+      "questionSetSha256": "85c2d89b27bae139e931d2630271e74ec3fdea1e30a84d383d0b42c3540ad5bf",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t3-tortoise",
+      "language": "en",
+      "filename": "g4-enghl-why-tortoise-carries-her-house-v01.webp",
+      "inputFile": "g4-enghl-why-tortoise-carries-her-house-v01.png",
+      "exactContentSha256": "a55977077ebd7fae76e12c8bee481ecf44acae28313ac981ad4c996923c95845",
+      "questionSetSha256": "5c9a3c58b5099083140c9190bf8537249bdaf83911298b4b66d2aee079833478",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-dark",
+      "language": "en",
+      "filename": "g4-enghl-the-night-the-lights-went-out-v01.webp",
+      "inputFile": "g4-enghl-the-night-the-lights-went-out-v01.png",
+      "exactContentSha256": "33e61b82205737ed9529b9e0f296d8b80fc7b9deb17b99d6aaf1511f249cbe8f",
+      "questionSetSha256": "d18790376c3e63aa5ecf5b32c4f5dff5ee32f7f3bfba06498b2c5be8b64de388",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-diary",
+      "language": "en",
+      "filename": "g4-engfal-ayandas-diary-v01.webp",
+      "inputFile": "g4-engfal-ayandas-diary-v01.png",
+      "exactContentSha256": "5f7d87d1713b0138dd6b2bbfab1793f2f44d6181366843754bbd08be28eee853",
+      "questionSetSha256": "a84f2d69b1ac1d55a95f1c054d503aeb7973f9686d542d3691db85084061e3dd",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-bus",
+      "language": "en",
+      "filename": "g4-engfal-a-seat-on-the-bus-v01.webp",
+      "inputFile": "g4-engfal-a-seat-on-the-bus-v01.png",
+      "exactContentSha256": "1876b0c0f4ec19fc99d616829868aa21c56d240972fe1b56cf7bf5831ca05166",
+      "questionSetSha256": "ee15de72efd8dd7b6338f008b07d9be657cfed4603af744c800dcd1a8c43d649",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t3-owl",
+      "language": "en",
+      "filename": "g4-engfal-why-owl-sleeps-in-the-day-v01.webp",
+      "inputFile": "g4-engfal-why-owl-sleeps-in-the-day-v01.png",
+      "exactContentSha256": "db16c48ad5a63faef15e22a172cb912dc341e9b1ddda5da66e6f99b6f29d2c95",
+      "questionSetSha256": "9aea45e1f9534e801fe4c35b59f1166d16d1994eddfca8beb48811fbcea29764",
+      "visualApproved": false
+    },
+    {
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-storm",
+      "language": "en",
+      "filename": "g4-engfal-the-big-storm-v01.webp",
+      "inputFile": "g4-engfal-the-big-storm-v01.png",
+      "exactContentSha256": "f9fc074ce4a321092902cc01a4f336ca00f9d159c4d2a67f94555b46d3572b9e",
+      "questionSetSha256": "c7a16333e84ac4c69cb25420c54e8efc9555a37560bd3186b3fe527a6f574fbe",
+      "visualApproved": false
+    }
+  ]
+}
