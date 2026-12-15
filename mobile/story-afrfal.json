@@ -1,0 +1,2116 @@
+[
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T3-IDEE-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-idee",
+    "language": "af",
+    "title": "Priya se idee",
+    "text": "Priya wil musiek maak, maar sy het nie 'n instrument nie. Sy kyk in die asblik. Daar is 'n ou houer en 'n paar bottelproppe. Priya kry 'n idee! Sy sit die proppe in die houer en maak die deksel toe. Sy skud die houer. Dit maak lekker musiek. Haar broer sê: “Wat 'n slim oplossing!”",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3ff5ddf8049499fd1c2a92abfec6c20057be92d056596ddcc66935f51881ec2e",
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Wat wil Priya maak?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "Waar kyk Priya?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Wat sit sy in die houer?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q4",
+        "format": "true_false",
+        "prompt": "Eers het Priya 'n instrument."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "Wat dink haar broer?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "Wat doen Priya met die houer?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q7",
+        "format": "true_false",
+        "prompt": "Die houer maak lekker musiek."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-06-Q8",
+        "format": "choose_one",
+        "prompt": "Wat maak Priya toe?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T3-SPINNEKOP-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-spinnekop",
+    "language": "af",
+    "title": "Liam is bang",
+    "text": "Liam sien 'n groot spinnekop in die badkamer. Hy skree en hardloop uit. Hy skud van skrik. Sy pa kom kyk. Pa sê: “Moenie bang wees nie. Hierdie spinnekop maak jou nie seer nie.” Pa sit die spinnekop buite in die tuin. Nou voel Liam weer kalm.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4920fd6e120861b22ef304c24ab837c6ce656e6e5969e20e688929648354ff0f",
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q1",
+        "format": "choose_one",
+        "prompt": "Wat sien Liam?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q2",
+        "format": "choose_one",
+        "prompt": "Waar is die spinnekop eers?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q3",
+        "format": "choose_one",
+        "prompt": "Wie kom help vir Liam?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q4",
+        "format": "true_false",
+        "prompt": "Pa sit die spinnekop buite."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe voel Liam aan die einde?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q6",
+        "format": "choose_one",
+        "prompt": "Wat doen Liam eerste?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q7",
+        "format": "true_false",
+        "prompt": "Die spinnekop is klein."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-10-Q8",
+        "format": "choose_one",
+        "prompt": "Wat sê Pa vir Liam?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T4-POTLOOD-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-potlood",
+    "language": "af",
+    "title": "Die verlore potlood",
+    "text": "Thabo kan nie sy potlood kry nie. Dit is weg! Hy word amper kwaad, maar hy dink eers. Dan vra hy mooi: “Het iemand my blou potlood gesien?” Anke kyk onder haar tafel. Daar is die potlood! Thabo sê: “Dankie, Anke.” Albei glimlag. Die probleem is opgelos.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "ab93fe41d56debced30297c986608feb5275bb0cf8499db8075025be941f2122",
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat kan Thabo nie kry nie?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q2",
+        "format": "choose_one",
+        "prompt": "Watter kleur is die potlood?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q3",
+        "format": "choose_one",
+        "prompt": "Waar is die potlood?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q4",
+        "format": "true_false",
+        "prompt": "Thabo skree vir die kinders."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe los Thabo die probleem op?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe voel Thabo eers?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q7",
+        "format": "true_false",
+        "prompt": "Anke kry die potlood."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-02-Q8",
+        "format": "choose_one",
+        "prompt": "Wat sê Thabo vir Anke?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T4-VERLEDE-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-verlede",
+    "language": "af",
+    "title": "Oupa se storie",
+    "text": "Oupa vertel vir Neo 'n storie oor die verlede. Lank gelede was daar nie winkels in hulle dorp nie. Die mense het by die mark handel gedryf. Een handelaar het mielies gehad. 'n Ander het potte gehad. Hulle het die mielies vir 'n pot geruil. Neo vra: “Was daar geld?” Oupa sê: “Nee, hulle het net geruil.”",
+    "subtype": "framed_historical_narrative",
+    "art": null,
+    "passageSha256": "8daf55919781a2b6b8fa8838d52996abfe3d40b65046c891a104da896f113e71",
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q1",
+        "format": "choose_one",
+        "prompt": "Wie vertel die storie?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q2",
+        "format": "choose_one",
+        "prompt": "Waar het die mense handel gedryf?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q3",
+        "format": "choose_one",
+        "prompt": "Wat ruil hulle vir 'n pot?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q4",
+        "format": "true_false",
+        "prompt": "Hul dorp het vroeër winkels gehad."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q5",
+        "format": "true_false",
+        "prompt": "Die storie gaan oor die verlede."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q6",
+        "format": "choose_one",
+        "prompt": "Wat het die ander handelaar gehad?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q7",
+        "format": "true_false",
+        "prompt": "Daar was geld by die mark."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-04-Q8",
+        "format": "choose_one",
+        "prompt": "Wat vra Neo vir Oupa?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T4-POUSE-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t4-pouse",
+    "language": "af",
+    "title": "Met pouse",
+    "text": "Met pouse terg Riaan vir Zanele. Hy sê haar bril is lelik. Zanele voel sleg. Haar maat Fatima sê: “Stop! Dit is onbeskof.” Hulle gaan vertel vir Juffrou. Juffrou praat met Riaan. Riaan sê vir Zanele: “Ek is jammer.” Juffrou sê: “Ons wys respek vir almal.”",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c98428a5bdf71b3a95b5117128220344d5fc84a4c32554fc8d409b529b0cdfbf",
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q1",
+        "format": "choose_one",
+        "prompt": "Wanneer terg Riaan vir Zanele?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q2",
+        "format": "choose_one",
+        "prompt": "Wie help vir Zanele eerste?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q3",
+        "format": "choose_one",
+        "prompt": "Wie praat met Riaan?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q4",
+        "format": "true_false",
+        "prompt": "Riaan sê hy is jammer."
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is die storie se les?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q6",
+        "format": "choose_one",
+        "prompt": "Wat sê Riaan oor die bril?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q7",
+        "format": "choose_one",
+        "prompt": "Hoe voel Zanele?"
+      },
+      {
+        "id": "AFRFAL-G2-T4-04-06-Q8",
+        "format": "true_false",
+        "prompt": "Riaan sê: Dit is onbeskof."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-SKOOLDAG-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-skooldag",
+    "language": "af",
+    "title": "Die eerste skooldag",
+    "text": "Dit is die eerste dag in Graad 3. James is 'n bietjie skaam. Hy ken net een seun in die klas. Sy naam is Bongani. Die juffrou gee vir elke kind 'n nuwe boek. James en Bongani het dieselfde boek, maar hulle potlode is anders. Bongani se potlood is rooi en James s'n is geel.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "b5d9b36dc28e42a859d3fac285f08af4ebbb638037cc5345099c4c422eacdf88",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q1",
+        "format": "choose_one",
+        "prompt": "In watter graad is James?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe voel James?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q3",
+        "format": "choose_one",
+        "prompt": "Watter kleur is James se potlood?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q4",
+        "format": "true_false",
+        "prompt": "Die seuns het dieselfde boek."
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q5",
+        "format": "true_false",
+        "prompt": "Hulle potlode is ook dieselfde."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-TUIN-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-tuin",
+    "language": "af",
+    "title": "Die skooltuin",
+    "text": "Graad 3 plant groente in die skooltuin. Die seuns plant vyf rye wortels. Die meisies plant drie rye spinasie. Elke oggend gee Lindiwe die plante water. Na 'n paar weke is die groente groot. Die klas maak sop vir die ouers. Almal sê die sop is heerlik.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "457d1e43da869d6a23bf062479b623acbda3c11ae1786dc56b11d48be2c0c907",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat plant die seuns?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel rye spinasie is daar?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q8",
+        "format": "true_false",
+        "prompt": "Daar is meer rye wortels."
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q9",
+        "format": "choose_one",
+        "prompt": "Wie gee die plante water?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-01-Q10",
+        "format": "choose_one",
+        "prompt": "Vir wie maak die klas sop?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-GEHEIM-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-geheim",
+    "language": "af",
+    "title": "'n Goeie vriendin",
+    "text": "Ayesha en Emma is beste vriende. Een dag fluister Emma vir Ayesha 'n geheim: “Ek is bang vir die donker.” Ayesha belowe om dit nie vir die ander kinders te vertel nie. Later terg 'n paar kinders vir Emma. Ayesha verdedig haar en sê: “Los haar uit!” Nou weet Emma haar vriendin is betroubaar.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "694a48aa1a17c0df929a643259688ca7742975f9bc6ed6084ce48a49a41e95d1",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is beste vriende?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe vertel Emma die geheim?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q3",
+        "format": "choose_one",
+        "prompt": "Waarvoor is Emma bang?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q4",
+        "format": "true_false",
+        "prompt": "Ayesha vertel die geheim vir almal."
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "Wat beteken betroubaar hier?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-NUWE-MAAT-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-nuwe-maat",
+    "language": "af",
+    "title": "Die nuwe meisie",
+    "text": "'n Nuwe meisie kom na ons klas. Haar naam is Karabo. Sy kom van Polokwane af. Sy is skaam en sit alleen. Emily is vriendelik. Sy gaan sit by Karabo en deel haar toebroodjies. Elke dag speel hulle saam. Nou is Karabo nie meer skaam nie.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5dee07befd36e96a8f6ff8cf8ff257f3ac51a0c2c224de5d603ef96c2ed29f58",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q6",
+        "format": "choose_one",
+        "prompt": "Waar kom Karabo vandaan?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q7",
+        "format": "choose_one",
+        "prompt": "Wie is vriendelik met Karabo?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q8",
+        "format": "choose_one",
+        "prompt": "Wat deel Emily?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q9",
+        "format": "true_false",
+        "prompt": "Karabo sit eers alleen."
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-03-Q10",
+        "format": "choose_one",
+        "prompt": "Hoe is Emily?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-RESIES-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-resies",
+    "language": "af",
+    "title": "Die groot resies",
+    "text": "Ravi is klein, maar hy is vasbeslote. Hy wil die resies by die skool wen. Elke middag oefen hy op die veld. Hy spring oor die versperrings. Op die dag van die resies val hy amper, maar hy hardloop verder. Ravi kom tweede. Hy kry 'n blou lint. Hy is gelukkig, want hy het sy bes gedoen.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5630dc68e5dd6012d2f20f7a3a1273e79aaac9aa11027ac02fdf5bf6aacf239f",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "Wat wil Ravi wen?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "Wanneer oefen Ravi?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q3",
+        "format": "choose_one",
+        "prompt": "In watter plek kom Ravi?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q4",
+        "format": "choose_one",
+        "prompt": "Wat kry Ravi?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q5",
+        "format": "true_false",
+        "prompt": "Ravi gee op."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T1-DOEL-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t1-doel",
+    "language": "af",
+    "title": "Zinhle se doel",
+    "text": "Zinhle se doel is om elke week 'n boek te lees. Die eerste week kla sy: “Dit is te moeilik!” Toe besluit sy om elke aand tien bladsye te lees. Haar houding verander. Na 'n maand het sy vier boeke gelees. Die biblioteek gee vir haar 'n nuwe boek as geskenk. Zinhle is baie dankbaar.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "93d74d79d964171e4e34961e7a0db1a648ea6d76764bb7622c963666d74270ae",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q6",
+        "format": "choose_one",
+        "prompt": "Wat is Zinhle se doel?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel bladsye lees sy elke aand?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q8",
+        "format": "choose_one",
+        "prompt": "Hoeveel boeke lees sy altesaam?"
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q9",
+        "format": "true_false",
+        "prompt": "Zinhle kla die eerste week."
+      },
+      {
+        "id": "AFRFAL-G3-T1-04-05-Q10",
+        "format": "choose_one",
+        "prompt": "Wat kry Zinhle van die biblioteek?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T2-BROERS-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t2-broers",
+    "language": "af",
+    "title": "Die drie broers",
+    "text": "Lwazi het twee broers. Sizwe is die oudste en Lwazi is die jongste. Andile is in die middel. Een dag wil Lwazi en Andile albei met die bal speel. Hulle stry hard. Sizwe sê: “Speel saam, dan is dit lekkerder.” Hulle probeer dit. Nou speel al drie broers saam sokker.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f650dc14308e1b47c4d210b040dd75559cb818075fc7b08b79b1ee6a09dd73cb",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is die oudste broer?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "Hoeveel broers het Lwazi?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q3",
+        "format": "choose_one",
+        "prompt": "Waaroor stry Lwazi en Andile?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q4",
+        "format": "true_false",
+        "prompt": "Die broers stry nooit nie."
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is Sizwe se plan?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T2-FIETS-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t2-fiets",
+    "language": "af",
+    "title": "Aanhouer wen",
+    "text": "Leah kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "b4693025fe0bd069cda06c42d21dc7176c1fdb918445cc18a1b9cdefbc2c732a",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat kry Leah vir haar verjaardag?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q7",
+        "format": "choose_one",
+        "prompt": "Wat gebeur eerste?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wie help vir Leah?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q9",
+        "format": "choose_one",
+        "prompt": "Hoe lank oefen sy?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q10",
+        "format": "choose_one",
+        "prompt": "Wat beteken “Aanhouer wen”?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T2-OMGEE-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t2-omgee",
+    "language": "af",
+    "title": "Ma het griep",
+    "text": "Ma het griep en lê in die bed. Die kinders wil help. Tumi maak roosterbrood en tee vir Ma. Sanele was die skottelgoed in die kombuis. Pa hang die wasgoed op. Klein Jamie maak 'n poppeskou om Ma te laat lag. Ma sê: “Julle is so nuttig. Ek voel al beter.”",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "2ce76c5ce32abc8a04a72a27bd997f76d7572df6cb47a15d913cc75d79352b77",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q11",
+        "format": "choose_one",
+        "prompt": "Wat maak Tumi vir Ma?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q12",
+        "format": "choose_one",
+        "prompt": "Wie was die skottelgoed?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q13",
+        "format": "choose_one",
+        "prompt": "Wat doen Pa?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q14",
+        "format": "true_false",
+        "prompt": "Jamie wil Ma laat lag."
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q15",
+        "format": "true_false",
+        "prompt": "Ma voel slegter."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T2-SOKKER-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t2-sokker",
+    "language": "af",
+    "title": "Die sokkerspan",
+    "text": "'n Groep seuns sê vir Lebo: “Meisies kan nie sokker speel nie.” Dit is wreed en nie waar nie. Lebo is ontsteld en sit alleen. Haar maat Kabelo sê: “Kom speel by ons span.” Lebo trek haar stewels aan. Sy is talentvol en skop twee doele. Die skare juig. Lebo is trots.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "a4ee15819c42ae8fd235dcd70b7363e4457dc5d6e666f2d64080cb0039d9e66e",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q16",
+        "format": "choose_one",
+        "prompt": "Hoe voel Lebo eers?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q17",
+        "format": "choose_one",
+        "prompt": "Wie nooi Lebo om te speel?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q18",
+        "format": "choose_one",
+        "prompt": "Hoeveel doele skop Lebo?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q19",
+        "format": "true_false",
+        "prompt": "Die groep seuns is vriendelik."
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q20",
+        "format": "choose_one",
+        "prompt": "Hoekom is Lebo trots?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T2-SPEURDER-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t2-speurder",
+    "language": "af",
+    "title": "Die speurder",
+    "text": "Diya se pen is weg. Sy speel speurder en soek 'n leidraad. Op die vloer is daar blou kryt. Die kryt lei na die kas. Agter die kas kruip haar boetie weg. Hy het die pen in sy hand! “Ek wou net teken,” sê hy. Diya lag en gee vir hom 'n ou pen.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "0cfbbacbb75d1d4bd03a76af85dab7fdace10914238ee68a44a9b716b590363a",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q26",
+        "format": "choose_one",
+        "prompt": "Wat soek Diya?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q27",
+        "format": "choose_one",
+        "prompt": "Wat is die leidraad?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q28",
+        "format": "choose_one",
+        "prompt": "Waar kruip die boetie weg?"
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q29",
+        "format": "true_false",
+        "prompt": "Die boetie wou teken."
+      },
+      {
+        "id": "AFRFAL-G3-T2-03-01-Q30",
+        "format": "choose_one",
+        "prompt": "Is Diya aan die einde kwaad?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-MUSA-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-musa",
+    "language": "af",
+    "title": "Die nuwe klasmaat",
+    "text": "Daar is 'n nuwe seun in die klas. Sy naam is Musa. Met pouse staan hy altyd alleen. Hy lyk eensaam. Tumelo dink oor hoe Musa voel. Hy nooi Musa uit om saam te speel. Musa glimlag. Nou sluit die maats hom altyd in. Musa is dankbaar.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3b9641c30c624db0baf8af04b01c64cfd7f330b92645d6546cd435f4b4f701dc",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is die nuwe seun?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wanneer staan Musa alleen?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q3",
+        "format": "choose_one",
+        "prompt": "Wat doen Tumelo?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q4",
+        "format": "true_false",
+        "prompt": "Die maats sluit Musa nou uit."
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe wys Tumelo medelye?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-ARMBAND-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-armband",
+    "language": "af",
+    "title": "Die blink armband",
+    "text": "Op pad skool toe sien Fatima iets skitter in die gras. Dit is 'n pragtige armband. Sy wil dit hou, maar sy weet dit is nie hare nie. Sy gee dit vir die hoof. Die volgende dag kom 'n tannie na die skool. Die armband is hare. Sy het dit vermis. “Dankie dat jy eerlik was,” sê sy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3c013fbd782a35ea242f2511bc9fe1e47fcbd34a7fb8b70462e89efdc1fb3b7a",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q6",
+        "format": "choose_one",
+        "prompt": "Waar kry Fatima die armband?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q7",
+        "format": "choose_one",
+        "prompt": "Vir wie gee sy die armband?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wie is die eienaar?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q9",
+        "format": "true_false",
+        "prompt": "Fatima hou die armband."
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q10",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Fatima?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-WINDPOMP-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-windpomp",
+    "language": "af",
+    "title": "Water vir die plaas",
+    "text": "Daar is 'n droogte in die Karoo. Die diere op Oom Sakkie se plaas het nie genoeg water nie. Die windpomp is stukkend. Oom Sakkie en sy seun Dawid is vasberade. Hulle sit 'n nuwe metaalpyp in. Toe die wind begin waai, pomp die windpomp weer water. Die diere drink.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "609f5d8d8afc6271b10f1b0c539260c7e8d607b7e12f81a55a56fa6a3a388190",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q11",
+        "format": "choose_one",
+        "prompt": "Waar is die droogte?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q12",
+        "format": "choose_one",
+        "prompt": "Wat is die probleem?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q13",
+        "format": "choose_one",
+        "prompt": "Wat sit hulle in?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q14",
+        "format": "choose_one",
+        "prompt": "Wat laat die windpomp werk?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q15",
+        "format": "true_false",
+        "prompt": "Die windpomp werk weer."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-LAMP-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-lamp",
+    "language": "af",
+    "title": "Sophie se uitvinding",
+    "text": "Sophie en haar pa vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Sophie beroemd in haar dorp.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "055edfbe606de965dccb6999ce4387e670311ee5dfb17ad5f1c39e85271d78cc",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q16",
+        "format": "choose_one",
+        "prompt": "Waar vind Sophie die goed?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q17",
+        "format": "choose_one",
+        "prompt": "Wat bou Sophie?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q18",
+        "format": "choose_one",
+        "prompt": "Wat doen die kinders eers?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q19",
+        "format": "choose_one",
+        "prompt": "Wie skryf 'n artikel?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q20",
+        "format": "true_false",
+        "prompt": "Die lamp werk nie."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-BIBLIOTEEK-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-biblioteek",
+    "language": "af",
+    "title": "In die biblioteek",
+    "text": "Arjun wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy hulle gratis leen.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5f7a0016ae026692cf9ce6c291916971ae606aca976559907a573d80f234656c",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q21",
+        "format": "choose_one",
+        "prompt": "Wat wil Arjun leer?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q22",
+        "format": "choose_one",
+        "prompt": "Wie help Arjun?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q23",
+        "format": "choose_one",
+        "prompt": "Wat doen hulle daarna?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q24",
+        "format": "true_false",
+        "prompt": "Boeke in die boekwinkel is goedkoop."
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q25",
+        "format": "choose_one",
+        "prompt": "Hoekom is die biblioteek goed?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T3-TABLET-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t3-tablet",
+    "language": "af",
+    "title": "Oupa leer iets nuuts",
+    "text": "Oupa Koos het 'n nuwe tablet. Hy weet nie hoe dit werk nie. Sy kleindogter Mia wys hom stap vir stap. Eers druk hy die knoppie om dit aan te skakel. Dan soek hulle 'n video oor voëls op die internet. Oupa lag: “'n Mens is nooit te oud om te leer nie!”",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5557facccd7d59d63a1ad70447c7319755af588147e03673b83b775b771a849c",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q26",
+        "format": "choose_one",
+        "prompt": "Wat het Oupa Koos?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q27",
+        "format": "choose_one",
+        "prompt": "Wie wys Oupa hoe dit werk?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q28",
+        "format": "choose_one",
+        "prompt": "Wat doen Oupa eerste?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q29",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die video?"
+      },
+      {
+        "id": "AFRFAL-G3-T3-03-01-Q30",
+        "format": "true_false",
+        "prompt": "Oupa dink hy is te oud."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T4-GRADUEER-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-gradueer",
+    "language": "af",
+    "title": "Nomsa se groot dag",
+    "text": "Thandi se suster, Nomsa, gradueer vandag by die universiteit. Sy het vier jaar lank studeer om 'n onderwyser te word. Die hele familie is daar. Ma huil van blydskap. Nomsa sê vir Thandi: “Opvoeding gee jou 'n geleentheid. Werk hard op skool.” Thandi wil ook eendag studeer.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "8f7669e1de3fbbd98e43a4519672b45864ca9344505bb40fa56b78d26de08f26",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "Waar gradueer Nomsa?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe lank het Nomsa studeer?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q3",
+        "format": "choose_one",
+        "prompt": "Wat gaan Nomsa word?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q4",
+        "format": "true_false",
+        "prompt": "Ma huil, want sy is hartseer."
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "Wat wil Thandi eendag doen?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T4-GELUID-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-geluid",
+    "language": "af",
+    "title": "Die vreemde geluid",
+    "text": "Een aand hoor Liam 'n vreemde geluid buite. Hy is bang. Hy loer deur die venster, maar sien niks. Sy ma kom sit by hom en sê: “Kom ons bly kalm. Haal stadig asem in en uit.” Hulle tel saam tot vyf. Toe kyk hulle weer. Dit is net die bure se kat op die heining!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "6599d63309018324b9b445ae908b6a32f39da7eb79c215762943ab753cda8f10",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wanneer hoor Liam die geluid?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q7",
+        "format": "choose_one",
+        "prompt": "Hoe voel Liam eers?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q8",
+        "format": "choose_one",
+        "prompt": "Tot watter getal tel hulle?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q9",
+        "format": "choose_one",
+        "prompt": "Wat maak die geluid?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q10",
+        "format": "true_false",
+        "prompt": "Ma skree vir Liam."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T4-TREK-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-trek",
+    "language": "af",
+    "title": "Lindi trek weg",
+    "text": "Kim se beste maat, Lindi, trek na Bloemfontein. Kim is baie hartseer. Haar ouma is bedagsaam. Sy luister en gee goeie raad: “Maak 'n boek met foto's van julle twee. Dan het jy mooi herinneringe.” Kim maak die boek en gee dit vir Lindi. Hulle belowe om elke week te bel. Kim voel beter.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "75e68467fac7086f65249685f396689bd7d141bbd461f3d25324bf40a339c809",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q16",
+        "format": "choose_one",
+        "prompt": "Waarheen trek Lindi?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q17",
+        "format": "choose_one",
+        "prompt": "Wie gee vir Kim raad?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q18",
+        "format": "choose_one",
+        "prompt": "Wat maak Kim?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q19",
+        "format": "choose_one",
+        "prompt": "Hoe gereeld gaan hulle bel?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q20",
+        "format": "true_false",
+        "prompt": "Kim voel aan die einde beter."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G3-CORE-G3T4-VAKANSIE-AF",
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-vakansie",
+    "language": "af",
+    "title": "Die vakansie",
+    "text": "Die skooljaar is verby. Sibusiso gaan in die vakansie na sy oom in Durban. Hulle gaan in die see swem en vis vang. Sibusiso pak sy klere, 'n hoed en 'n boek in. Hy is opgewonde, maar ook 'n bietjie hartseer. Hy gaan sy maats vir ses weke nie sien nie.",
+    "subtype": "prospective_narrative",
+    "art": null,
+    "passageSha256": "4813fa58b09d578a6e7de955d809ec15f734d1f140886348a6dc2b219cf76208",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q26",
+        "format": "choose_one",
+        "prompt": "Na wie toe gaan Sibusiso?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q27",
+        "format": "choose_one",
+        "prompt": "Waar woon sy oom?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q28",
+        "format": "choose_one",
+        "prompt": "Wat gaan hulle doen?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q29",
+        "format": "true_false",
+        "prompt": "Sibusiso pak 'n hoed in."
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q30",
+        "format": "choose_one",
+        "prompt": "Hoekom is hy 'n bietjie hartseer?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T1-NOVELLE-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle",
+    "language": "af",
+    "title": "Uit 'Mia en die Muis' - Hoofstuk 1",
+    "text": "Mia het haar skooltas oopgemaak. Daar, tussen haar boeke, sit 'n klein grys muis!\n\n\"Eek!\" skree Mia. Die hele klas kyk na haar.\n\nDie muis spring uit die tas en hardloop onder juffrou Mokoena se tafel in.\n\n\"Moenie bang wees nie,\" sê Juffrou. \"Hy is net honger.\" Sy sit 'n stukkie kaas op die vloer.\n\nDie muis kom stadig uit. Hy eet die kaas. Mia glimlag. Sy is nie meer bang nie.\n\n\"Kan ons hom hou, Juffrou?\" vra sy.",
+    "subtype": "novel_extract",
+    "art": "g4-afrfal-mia-en-die-muis-v01.webp",
+    "passageSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat kry Mia in haar skooltas?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe voel Mia aan die einde?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q3",
+        "format": "match",
+        "prompt": "Beantwoord die vrae oor die uittreksel."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T1-KORTVERHAAL-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-kortverhaal",
+    "language": "af",
+    "title": "Die rooi bal",
+    "text": "Sipho het 'n nuwe rooi bal gekry. Hy speel elke dag daarmee in die straat.\n\nEen middag skop hy die bal te hard. Dit vlieg oor die muur in ou mev. Pillay se tuin in.\n\nSipho is bang. Mev. Pillay is altyd stil, en haar hond is groot.\n\nHy klop aan die hek. Mev. Pillay maak oop. Sy hou die rooi bal in haar hand.\n\n\"Is dit joune?\" vra sy. Sy glimlag. \"Ek het ook graag sokker gespeel toe ek klein was.\"\n\nVan daardie dag af speel Sipho en mev. Pillay se hond saam in die straat.",
+    "subtype": "short_narrative",
+    "art": "g4-afrfal-die-rooi-bal-v01.webp",
+    "passageSha256": "288ad14d8d147f8a774da3ef613011c956e015182cde31e00e27a1426a273dfb",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom is Sipho bang?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf mev. Pillay aan die einde van die storie?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q3",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die storie."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-MITE-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-mite",
+    "language": "af",
+    "title": "Hoekom die haas 'n gesplete lip het",
+    "text": "Lank, lank gelede het die Maan vir Haas 'n boodskap gegee. \"Gaan sê vir die diere: net soos ek elke maand weer groot word, sal die reën ook elke jaar weer kom.\"\n\nMaar Haas was haastig. Hy het nie mooi geluister nie. Hy het vir die diere gesê: \"Die Maan sê die reën sal nie weer kom nie.\"\n\nDie diere was bekommerd, en die Maan was baie teleurgesteld. Sy het met haar silwer vinger aan Haas se lip geraak. Toe het sy lip in twee gedeel. Daarom het die haas tot vandag toe 'n gesplete lip.\n\nMoraal: Luister mooi voordat jy praat.",
+    "subtype": "myth",
+    "art": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp",
+    "passageSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Watter boodskap moes Haas vir die diere gee?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is die moraal van die verhaal?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die gebeure wat nie in die regte lewe kan gebeur nie (onrealisties)."
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q4",
+        "format": "best_explanation",
+        "prompt": "Hoekom het Haas vir die diere 'n ander boodskap gegee as wat die Maan gesê het?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-KORTVERHAAL-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-kortverhaal",
+    "language": "af",
+    "title": "Die verlore tand",
+    "text": "Diya se tand was los. Sy het dit heeldag met haar tong gedruk.\n\nBy die skool het sy 'n appel geëet. Krak! Die tand het uitgeval, reg in die appel.\n\n\"My tand!\" het Diya geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.\n\nDiya en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Diya was hartseer.\n\nToe sien Ayanda iets wit tussen die gras blink. \"Hier is dit!\" het sy geskree.\n\nDaardie aand het Diya die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.",
+    "subtype": "short_narrative",
+    "art": "g4-afrfal-die-verlore-tand-v01.webp",
+    "passageSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q1",
+        "format": "match",
+        "prompt": "Beantwoord die vrae oor die storie."
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "'Krak!' Watter soort woord is dit?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe voel Diya aan die einde van die storie?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q4",
+        "format": "best_explanation",
+        "prompt": "Hoekom het Diya die tand onder haar kussing gesit?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T1-NOVELLE2-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle2",
+    "language": "af",
+    "title": "Uit 'Ntombi se nuwe skool' - Hoofstuk 2",
+    "text": "Dit was Ntombi se eerste dag by haar nuwe skool. Pouse het sy alleen op 'n bankie gesit en haar toebroodjie geëet. Die ander kinders het op die speelgrond gespeel en gelag.\n\n'n Meisie met lang vlegsels het nader gekom. \"Hallo, ek is Annie,\" het sy gesê. \"Wil jy saam met ons touspring?\"\n\nNtombi het eers geskrik, maar toe geknik. Sy het die tou gevat en twintig keer gespring sonder om te struikel.\n\n\"Jy is goed!\" het Annie gelag. Toe die klok lui, het Ntombi en Annie hand aan hand klas toe gestap.",
+    "subtype": "novel_extract",
+    "art": "g4-afrfal-ntombi-se-nuwe-skool-v01.webp",
+    "passageSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe voel Ntombi heel aan die begin van die uittreksel?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q6",
+        "format": "match",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag by die antwoord."
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q7",
+        "format": "order",
+        "prompt": "Rangskik die hoofgebeure van die uittreksel."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T1-SKILPAD-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-skilpad",
+    "language": "af",
+    "title": "Die skilpad in die pad",
+    "text": "Op pad skool toe sien Kagiso iets op die grondpad. Dit lyk soos 'n klip, maar dit beweeg stadig.\n\n\"Dis 'n skilpad!\" roep hy. Kagiso kyk links en regs. Daar kom geen motor nie.\n\nVersigtig tel hy die skilpad op. Die dop is hard en warm van die son. Hy dra die skilpad oor die pad en sit dit in die lang gras neer. Die skilpad steek sy kop uit en kruip stadig weg.\n\nKagiso kom vyf minute laat by die skool. Hy vertel vir juffrou Naidoo wat gebeur het. Sy is nie kwaad nie. \"Jy het vandag 'n dier gehelp,\" sê sy en glimlag.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "1402eeb18dbd9f5a479bc203829cc2fa1c59ad4d477153af1c5b80e5cce1eb57",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Die storie heet 'Die skilpad in die pad'. Wat kan 'n leser uit die titel voorspel?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is die 'dop' in hierdie storie?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Kagiso die beste?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom kyk Kagiso links en regs voordat hy die skilpad optel?"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Juffrou Naidoo is kwaad omdat Kagiso laat is."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-UIL-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-uil",
+    "language": "af",
+    "title": "Hoekom die uil snags roep",
+    "text": "Lank, lank gelede was die uil die mooiste sanger in die bos. Elke oggend het hy op die hoogste tak gesit en gesing.\n\nMaar die uil het gespog. \"Niemand sing so mooi soos ek nie,\" het hy vir die ander voëls gesê. \"Julle moet stilbly as ek sing.\"\n\nDie ander voëls was moeg vir sy spoggery. Hulle het na die Son gegaan. Die Son het gesê: \"Uil, van vandag af sal jy net in die nag sing, wanneer die ander voëls slaap.\"\n\nDaarom sit die uil vandag nog bedags stil in 'n boom, en snags roep hy: \"Hoe-hoe!\"\n\nMoraal: Moenie spog nie. Daar is plek vir almal.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "eff0ee3b3d66099cf3a86f490b97f769a41d34a1e4ff1fdb31eb464dc6e4eb49",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Waar en wanneer speel die storie af?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Hoekom het die ander voëls na die Son gegaan?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q7",
+        "format": "true_false",
+        "prompt": "Dit is realisties (dit kan regtig gebeur) dat 'n uil snags 'Hoe-hoe!' roep."
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom kan ons sê die uil is 'n spoggerige karakter?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-VLIEER-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-vlieer",
+    "language": "af",
+    "title": "Oupa se vlieër",
+    "text": "Lwazi en sy oupa het 'n vlieër van papier en stokkies gemaak. Dit was rooi en geel, met 'n lang stert.\n\nOp Saterdag het die wind gewaai. Hulle het na die oop veld agter die skool gestap. \"Hou die tou styf vas,\" het Oupa gesê.\n\nDie vlieër het opgestyg, hoër en hoër, tot dit soos 'n klein voëltjie in die lug gelyk het. Lwazi het gejuig.\n\nSkielik het die tou gebreek. Die vlieër het in 'n hoë boom vasgehaak. Lwazi se lip het gebewe.\n\n\"Moenie bekommerd wees nie,\" het Oupa gesê. \"Ons maak môre 'n nuwe een, nog groter.\" Lwazi het geglimlag. Hy kon nie wag nie.",
+    "subtype": "short_narrative",
+    "art": "g4-afrfal-oupa-se-vlieer-v01.webp",
+    "passageSha256": "78e367b4d37dbb065b449722b4c1f50f639248ef95eedf3be8eb9695967dfdb4",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "'... tot dit soos 'n klein voëltjie in die lug gelyk het.' Wat wil die skrywer hiermee wys?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'Lwazi se lip het gebewe.' Hoe voel hy op hierdie oomblik?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q7",
+        "format": "order",
+        "prompt": "Vertel die storie oor: rangskik die gebeure."
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'opgestyg' in die storie?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T1-VLIEER-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-vlieer",
+    "language": "af",
+    "title": "Kagiso se vlieër",
+    "text": "Kagiso het 'n vlieër van papier en stokkies gemaak. Hy het dit geel en blou geverf.\n\nOp Saterdag het 'n sterk wind gewaai. Kagiso het na die oop veld agter sy huis gehardloop. Die vlieër het hoog in die lug gevlieg.\n\nSkielik het die wind nog harder gewaai. Die tou het gebreek, en die vlieër het in 'n hoë boom vasgehaak.\n\nKagiso was hartseer. Hy kon nie so hoog klim nie.\n\nSy buurman, oom Willem, het met 'n lang leer gekom. Hy het versigtig geklim en die vlieër afgehaal.\n\n\"Volgende keer gebruik ons 'n sterker tou,\" het oom Willem gesê. Hulle het saam nuwe tou by die winkel gaan koop.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c8f919f530f2bb968c6e5182d62c5b519829b329380521c53b9888fed7d4824a",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q1",
+        "format": "match",
+        "prompt": "Pas elke oorsaak by sy gevolg."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Waar het Kagiso sy vlieër laat vlieg?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf oom Willem die beste?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q4",
+        "format": "best_explanation",
+        "prompt": "Hoekom wil oom Willem volgende keer 'n sterker tou gebruik?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q5",
+        "format": "order",
+        "prompt": "Rangskik die gebeure in die volgorde waarin dit in die storie gebeur."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "'Die vlieër het in 'n hoë boom vasgehaak.' Wat beteken 'vasgehaak'?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Iemand lees net die titel 'Kagiso se vlieër'. Watter voorspelling pas die beste by die titel?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Kagiso was hartseer, want hy kon nie self die vlieër uit die boom haal nie."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T3-VOLKSVERHAAL-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t3-volksverhaal",
+    "language": "af",
+    "title": "Hoekom die uil snags wakker is",
+    "text": "Lank, lank gelede het al die voëls bedags gevlieg en snags geslaap. Net Uil was anders: hy het heeldag geslaap.\n\nEen jaar was daar 'n groot droogte. Die voëls het bymekaargekom. \"Ons moet water soek,\" het Arend gesê. \"Elkeen sal een dag lank soek.\"\n\nAl die voëls het gesoek, maar niemand het water gekry nie. Toe was dit Uil se beurt. Maar Uil het bedags geslaap.\n\nIn die nag het hy wakker geword. Die maan het helder geskyn. Hy het oor die veld gevlieg en in die maanlig iets sien blink: 'n klein fonteintjie tussen die klippe!\n\nDie volgende oggend het hy die voëls daarheen gelei. Almal het gedrink en gesing.\n\n\"Uil,\" het Arend gesê, \"jy sien die beste van ons almal in die donker. Van nou af sal jy die nag oppas terwyl ons slaap.\"\n\nEn daarom is die uil tot vandag toe snags wakker.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "b8502ee8572ac65abc85c2b993ef7631dd34b827f2648e05e344df24a869245f",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat was die probleem in die verhaal?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Waar het Uil die water gekry?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom het Uil die water gekry en die ander voëls nie?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q4",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die verhaal."
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Wat verduidelik hierdie volksverhaal?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'droogte' in die verhaal?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Watter les pas die beste by hierdie verhaal?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Hoe voel die voëls aan die einde van die verhaal?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T4-LEGENDE-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t4-legende",
+    "language": "af",
+    "title": "Thembi en die Reënvoël",
+    "text": "Lank gelede was daar 'n dorpie in die berge. Daar het 'n dapper meisie gewoon met die naam Thembi.\n\nEen somer het die rivier opgedroog. Die mielies het verlep en die koeie was dors. Die ou mense het gesê: \"Bo-op die berg woon die Reënvoël. Net hy kan reën bring.\"\n\nNiemand wou die steil berg uitklim nie. Maar Thembi het haar kalbas vol water gemaak en begin klim. Sy het drie dae lank in die hitte geklim.\n\nBo-op die berg het sy die Reënvoël gekry. Hy was siek en dors. Thembi het haar laaste water vir hom gegee.\n\nDie Reënvoël het sy vlerke oopgesprei en hoog in die lug gevlieg. Donker wolke het gekom, en dit het drie dae lank gereën.\n\nToe die son weer uitkom, het 'n reënboog oor die waterval by die dorpie gestaan. Die mense sê dit is Thembi se pad na die berg.\n\nTot vandag toe sê die ouers vir hul kinders: \"'n Goeie hart bring reën.\" ",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "082870d52961d417bc751c75582cdc0486b6c53865134a15f80c0b741e5416cc",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat was die dorpie se probleem?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q2",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die Reënvoël reën gebring?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Thembi die beste?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "\"'n Goeie hart bring reën.\" Wat beteken dit?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Waar speel die verhaal af?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'Die mielies het verlep.' Wat beteken 'verlep'?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q7",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die legende."
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is die reënboog oor die waterval, volgens die mense in die dorpie?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-NOVELLE-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-novelle",
+    "language": "af",
+    "title": "Uit 'Die geheim van die ou myn' - Hoofstuk 5",
+    "text": "Die klas het die ou myn as 'n museum besoek, en Neo het agter die groep geraak.\n\nDie flitslig het geflikker, en toe was dit donker. Neo het sy asem opgehou. Iewers in die tonnel het water gedrup: drup ... drup ... drup.\n\n\"Emma?\" het hy gefluister. \"Is jy daar?\"\n\nGeen antwoord nie.\n\nToe hoor hy voetstappe. Stadige, swaar voetstappe wat nader kom. Neo se hart het gebons. Hy het hom teen die koue klipmuur vasgedruk.\n\nSkielik het 'n helder lig in sy oë geskyn.\n\n\"Neo! Hier is jy!\" Dit was Emma, met 'n groot lamp in haar hand. Agter haar het oupa Daniel gestaan.\n\n\"Ek het Oupa gaan haal,\" het Emma gesê. \"Hy het vroeër in hierdie myn gewerk. Hy ken elke tonnel.\"\n\nOupa Daniel het geglimlag. \"Kom, kinders. Ek wil vir julle iets in die myn wys. Môre kan julle die hele klas daarvan vertel.\"",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "0c78771dff9f04b6add96f0806fbb2c2b51ba6644386fd4bce6a16364b191a86",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q1",
+        "format": "choose_all",
+        "prompt": "Kies AL die dinge wat die uittreksel spannend maak."
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe voel Neo voordat die lig in sy oë skyn?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat is die wending (verrassing) in die uittreksel?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q4",
+        "format": "match",
+        "prompt": "Som die uittreksel op: pas elke vraag by sy antwoord."
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Die titel is 'Die geheim van die ou myn'. Wat sal oupa Daniel waarskynlik vir die kinders wys?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T1-02-02-W1",
+        "format": "written",
+        "prompt": "Hoe voel Neo in die tonnel voordat Emma kom? Haal woorde aan wat dit wys.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-W2",
+        "format": "type_short",
+        "prompt": "Hoekom ken Oupa Daniel elke tonnel?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T2-STORIE-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-storie",
+    "language": "af",
+    "title": "Die nuwe tekkies",
+    "text": "Ayanda wou al maande lank nuwe tekkies hê: wit tekkies met 'n blou streep, net soos dié van die ander kinders in haar klas. Haar ou tekkies was geskeur, en die sool het geklap as sy loop.\n\n\"Ons het nie nou geld daarvoor nie, my kind,\" het haar ma gesê. \"Miskien in Desember.\"\n\nAyanda het besluit om self te spaar. Elke Saterdag het sy vir tannie Grace langsaan die wasgoed opgehang. Sy het R20 per keer gekry en die geld in 'n ou blikkie onder haar bed gebêre.\n\nNá drie maande het sy R240 gehad. Sy en haar ma het winkel toe gegaan. Die tekkies se prys was R220.\n\nBy die kasregister het Ayanda na haar ma gekyk. \"Ma, dit is my geld. Ek wil self betaal.\"\n\nDie kassier het geglimlag. \"Jy het hard gewerk vir hierdie tekkies, nè?\"\n\nAyanda het die nuwe tekkies dadelik aangetrek. Hulle was mooi, maar wat haar die trotsste gemaak het, was dat sy dit self verdien het.",
+    "subtype": "short_narrative",
+    "art": "die-nuwe-tekkies-v01.webp",
+    "passageSha256": "b247e53e89b175d5fa77e4f7720d04336c74ecb4d099ee800340298c89c393de",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Hoe het Ayanda die geld vir die tekkies gekry?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q2",
+        "format": "best_explanation",
+        "prompt": "Hoekom wou Ayanda die tekkies self betaal?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat is die boodskap van die storie?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q4",
+        "format": "order",
+        "prompt": "Som die storie op: rangskik die gebeure."
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'gebêre' in die sin: 'die geld in 'n ou blikkie onder haar bed gebêre'?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies betaal het?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Wat beteken die woorde 'die sool het geklap as sy loop'?"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q8",
+        "format": "true_false",
+        "prompt": "Ayanda se ma het gesê hulle sal die tekkies dadelik gaan koop."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T2-02-02-W1",
+        "format": "written",
+        "prompt": "Hoe het Ayanda geld vir die tekkies gespaar?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-W2",
+        "format": "written",
+        "prompt": "Wat het Ayanda die trotsste gemaak? Hoekom?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-W3",
+        "format": "type_short",
+        "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies gekoop het?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T3-FABEL-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t3-fabel",
+    "language": "af",
+    "title": "Die hen wat wou vlieg",
+    "text": "Op 'n plaas naby Kroonstad het 'n jong hen gewoon. Haar naam was Hennie. Elke dag het sy na die swaels in die lug gekyk.\n\n\"Eendag gaan ek ook hoog vlieg,\" het sy vir die ou haan gesê.\n\nDie haan het gelag. \"Hoenders vlieg nie, kind. Ons krap en ons lê eiers.\"\n\nMaar Hennie het elke oggend op die hekpaal geklim en haar vlerke geklap. Elke keer het sy in die stof geval. Die ander hoenders het gegiggel.\n\nEen nag het 'n jakkals by die hoenderhok ingesluip. Al die hoenders het geskree en rondgehardloop, maar die jakkals was vinnig.\n\nHennie het onthou hoe sy elke dag geoefen het. Sy het haar vlerke geklap, so hard as wat sy kon, en tot bo-op die dak van die skuur gefladder. Daar het sy so hard gekekkel dat die boer en sy hond uitgehardloop het. Die jakkals het gevlug.\n\nVan daardie dag af het niemand meer vir Hennie gelag nie.\n\nMoraal: Moenie ophou probeer nie, al lag ander vir jou.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "3c300e67a489af3fe5e4155e21c98cbab2f1e1c7ab325dfe3abde77c1afd1912",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die moraal van die fabel?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Hennie die beste?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoe het Hennie se oefening die hoenders gered?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q4",
+        "format": "true_false",
+        "prompt": "Die haan het geglo dat Hennie eendag sou vlieg."
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q5",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die fabel."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T3-02-01-W1",
+        "format": "written",
+        "prompt": "Hoe het Hennie die hoenders van die jakkals gered?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-W2",
+        "format": "written",
+        "prompt": "Wat is die moraal van die fabel? Stem jy saam? Gee 'n rede.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T4-LEGENDE-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-legende",
+    "language": "af",
+    "title": "Die Huilende Rots",
+    "text": "Hoog in die Drakensberg is daar 'n rots waaroor water altyd drup, selfs in die droogste winter. Die mense noem dit Die Huilende Rots. Hulle vertel die volgende legende.\n\nLank gelede het twee broers, Sizwe en Lunga, in 'n dorpie onder die berg gewoon. Hulle was beste maats, totdat hulle oor 'n mooi bees gestry het. Elkeen het gesê die bees is syne.\n\nHulle het so kwaad geword dat hulle nie meer met mekaar gepraat het nie. Sizwe het na die oostekant van die berg getrek, en Lunga na die westekant.\n\nJare het verbygegaan. Elke broer het die ander een gemis. Een winter het Sizwe besluit: \"Ek gaan my broer soek.\" Hy het teen die berg uitgeklim.\n\nBo-op die berg het hy Lunga gekry. Lunga het ook gekom om hom te soek! Die twee broers het mekaar omhels en van blydskap gehuil.\n\nHulle trane het in die rots ingesyfer. Tot vandag toe drup die rots, en die mense sê: \"Moenie toelaat dat 'n bees tussen broers kom nie.\"",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "14ca40efdba7bcee90212ccacc2176b9ba80ed535c57c2f19d303102cb847cfe",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat was die konflik tussen die broers?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Waar speel die legende af?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom drup die rots volgens die legende?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is die tema van die legende?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q5",
+        "format": "true_false",
+        "prompt": "Albei broers het die ander een op die berg gaan soek."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T4-02-01-W1",
+        "format": "written",
+        "prompt": "Hoekom het die broers opgehou om met mekaar te praat?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-W2",
+        "format": "written",
+        "prompt": "Wat verduidelik hierdie legende? Wat is die les?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-KASKAR-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-kaskar",
+    "language": "af",
+    "title": "Uit 'Die blou kaskar' - Hoofstuk 7",
+    "text": "Thabo het sy kaskar na die beginlyn gestoot. Die wiele was blou geverf, en op die kant het hy met groot letters BLITS geskryf. Hy en sy oupa het ses weke lank in die motorhuis daaraan gewerk.\n\nLangs hom het Annelie in haar rooi kaskar gesit. Sy het vir hom 'n duim gewys. \"Sterkte, maat!\"\n\nDie vlag het gesak. Die karre het teen die skuins straat afgerol. Thabo was voor ... toe hoor hy 'n klik-klak onder hom. Die linkervoorwiel het begin wikkel.\n\nHy het stadiger gery. Annelie het verby hom gesoef en eerste oor die eindstreep gegaan. Thabo was tweede.\n\nHy het teleurgesteld uitgeklim en sy kop laat hang. Maar toe roep die beoordelaar sy naam.\n\n\"Die prys vir die beste ontwerp gaan aan ... Thabo Mabena en sy oupa!\"\n\nOupa het van die sypaadjie af gewaai en breed geglimlag. Thabo kon nie ophou lag nie.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "d6106a2ef4f4d1aeba31fc38e36fc43172600c0b33f8304cb39468aa59357bed",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe voel Thabo net nadat hy uit die kaskar geklim het?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Wat is die wending (verrassing) aan die einde van die uittreksel?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'gesoef' in die sin: 'Annelie het verby hom gesoef'?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T3-SUIKERBEKKIE-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t3-suikerbekkie",
+    "language": "af",
+    "title": "Hoekom die suikerbekkie so mooi blink",
+    "text": "Lank gelede was die suikerbekkie 'n klein bruin voëltjie. Niemand het haar raakgesien nie.\n\nToe kom daar 'n jaar sonder reën. Die rivier het opgedroog, en die blomme in die veld het hul koppies laat hang.\n\n\"Ons is so dors,\" het die blomme gefluister.\n\nElke oggend vroeg het die suikerbekkie die doudruppels van die gras in haar lang, dun bek opgevang. Sy het van blom tot blom gevlieg en vir elkeen 'n druppel gegee. Dit was harde werk vir so 'n klein voëltjie, maar sy het nie opgehou nie.\n\nNá baie weke het die reën uiteindelik gekom. Die blomme het weer regop gestaan en geblom.\n\n\"Jy het ons gehelp om te oorleef,\" het die blomme gesê. \"Vat van ons kleure, as dankie.\"\n\nDie aalwyn het haar sy rooi gegee, die gras sy groen en die vygie sy pers.\n\nEn daarom blink die suikerbekkie se vere tot vandag toe in die son.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "963f613dfcb64cf54628d7d098c0bbd0ca37d9cf037678ee80b40547abcf0027",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat probeer hierdie mite verduidelik?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf die suikerbekkie die beste?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-01-Q8",
+        "format": "order",
+        "prompt": "Som die mite op: rangskik die gebeure in die regte volgorde."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T4-KLIPBRUG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t4-klipbrug",
+    "language": "af",
+    "title": "Die klipbrug van twee dorpe",
+    "text": "Lank gelede het 'n wye rivier twee dorpies van mekaar geskei. Die mense van Bodorp en die mense van Onderdorp kon mekaar oor die water sien, maar hulle kon nie by mekaar kom nie.\n\nIn Bodorp het 'n meisie met die naam Nandi gewoon. Elke dag het sy 'n plat klip na die rivier gedra en dit in die vlak water langs die kant neergesit.\n\n\"Wat doen jy?\" het die ander kinders gevra. \"Niemand kan alleen 'n brug bou nie.\"\n\n\"Nie alleen nie,\" het Nandi gesê. \"Maar as elkeen een klip bring ...\"\n\nDie volgende dag het twee kinders saam met haar klippe gedra. Toe tien. Later het selfs die kinders van Onderdorp van die oorkant af klippe gebring.\n\nNá baie somers het die twee kante in die middel van die rivier bymekaargekom. Die mense van albei dorpe het saam gedans en gesing.\n\nDie ou mense sê die brug staan vandag nog. En wie daaroor stap, sit 'n klippie op die kant neer, sodat die brug nooit sal breek nie.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "21c992ec09457360b8e921d9908257e4ee625094053b166eb9a64f5c1a325778",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat is die probleem (konflik) aan die begin van die legende?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Wat is die tema van die legende?"
+      },
+      {
+        "id": "AFRFAL-G6-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wie vertel die legende?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T1-VERHAAL-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-verhaal",
+    "language": "af",
+    "title": "Die fiets",
+    "text": "Ek is Themba, en ek vertel julle van die somer toe ek my fiets verloor het.\n\nEk het die fiets self gebou van ou onderdele wat oom Piet by sy werkswinkel weggegooi het. Dit was nie mooi nie, maar dit was myne.\n\nEen middag het ek die fiets voor die winkel gelos terwyl ek melk koop. Toe ek uitkom, was dit weg. Ek het oral gesoek. Niks.\n\n'n Week later sien ek dit: Arjun, die nuwe seun in ons straat, ry daarop. Ek was woedend. Ek het na hom toe gestorm. \"Dit is my fiets! Jy het dit gesteel!\"\n\nArjun het rooi geword. \"Ek het dit by die rommelhoop agter die winkel gekry,\" het hy gesê. \"Ek het gedink iemand het dit weggegooi.\"\n\nEk wou nie glo nie. Maar toe sien ek sy oë. Hy het nie gelieg nie. Hy het nie 'n fiets gehad nie, en hy het ook nie maats in die straat gehad nie.\n\n\"Jy kan dit terugkry,\" het hy sag gesê.\n\nEk het lank na die ou fiets gekyk. \"Kom ons bou vir jou ook een,\" het ek gesê. \"Oom Piet het nog baie onderdele.\"\n\nDaardie somer het ons twee fietse gebou. En ek het 'n vriend gekry.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "39b48b6a178f83a34f5fc25c008d6406a1fdd6ce38d26b1a5b8017d74bbb7000",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is die verteller van die storie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wat is die konflik in die storie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Waarom het Themba sy woede laat staan?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is die tema van die storie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-Q5",
+        "format": "order",
+        "prompt": "Rangskik die gebeure in die intrige."
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Hersiening: In 'Die fiets', watter soort karakter is Arjun aan die begin, volgens Themba?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Waarom was Themba woedend toe hy Arjun op die fiets sien?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-W2",
+        "format": "written",
+        "prompt": "Hoe het Themba geweet dat Arjun nie lieg nie?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-01-W3",
+        "format": "written",
+        "prompt": "Watter twee dinge het Themba daardie somer gekry? Verduidelik.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T1-ROMAN-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-roman",
+    "language": "af",
+    "title": "Uit die roman 'Die laaste span'",
+    "text": "Coach Mabaso het die span in 'n kring laat staan. Die son het warm op die stowwerige veld gebrand.\n\n\"Ons speel Saterdag teen Hoërskool Rivierkant,\" het hy gesê. \"Hulle het verlede jaar die beker gewen.\"\n\nLebo het sy skoene vasgemaak. Hy was die kleinste speler in die span, en almal het geweet hy is die vinnigste.\n\n\"Rivierkant is die beste span in die provinsie,\" het Jaco gemompel. \"Ons gaan pak kry.\"\n\n\"Hulle het verlede jaar twaalf wedstryde gewen,\" het Coach Mabaso gesê. \"Maar hulle het nog nooit teen hierdie span gespeel nie.\"\n\nLebo het na die gate in sy skoene gekyk. Die ander span het nuwe toerusting en 'n gras-veld. Hulle het 'n stowwerige veld en een ou bal.\n\nMaar toe Coach Mabaso sy hand in die middel van die kring druk, het elke hand bo-op syne gekom. Een vir een.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "f2a4bd9dae8f11c2c0ebd1cf1e51f2910e668f01fccdae575a437b68418d4c3f",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Watter sin is 'n feit, nie 'n mening nie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Waarin verskil Lebo se span van Rivierkant?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Wat wys die laaste paragraaf oor die span?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'pak kry' in die uittreksel?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q5",
+        "format": "true_false",
+        "prompt": "Lebo is die grootste speler in die span."
+      },
+      {
+        "id": "AFRFAL-G7-T4-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Eksamenhersiening: Wat is die tema van 'Die laaste span'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T1-02-03-W1",
+        "format": "written",
+        "prompt": "Waarom het Jaco gedink die span gaan “pak kry”?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-W2",
+        "format": "written",
+        "prompt": "Wat wys die einde van die uittreksel, waar elke hand bo-op die afrigter se hand kom?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T1-VERHAAL2-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t1-verhaal2",
+    "language": "af",
+    "title": "Ouma se resep",
+    "text": "Elke Sondag het Ouma Rosie koeksisters gemaak. Die hele straat het die reuk geken.\n\nToe Ouma siek word, het Lerato besluit om self koeksisters te maak vir die kerkbasaar. Maar Ouma het nooit die resep neergeskryf nie. \"Dit is in my hande,\" het sy altyd gesê.\n\nLerato het drie keer probeer. Die eerste keer was die deeg te hard. Die tweede keer het die stroop gebrand. Die derde keer het die koeksisters in die olie uitmekaar geval.\n\nMoedeloos het sy by Ouma se bed gaan sit. Ouma het haar hand gevat. \"Wys my jou hande,\" het sy gesê.\n\nOuma het Lerato se vingers beweeg: so vou jy, so vleg jy, so druk jy die punte vas. \"Die stroop moet yskoud wees,\" het sy gefluister, \"en die koeksisters warm.\"\n\nDie volgende dag het Lerato twintig perfekte koeksisters na die basaar geneem. Hulle was binne tien minute uitverkoop.\n\nDaardie aand het sy die resep in 'n boek neergeskryf. Bo-aan het sy geskryf: Ouma Rosie se hande.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "99df27c1faf0eb4989184136d62e78e8eb89cdbdd569112762b6ce092b4b603b",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofgedagte van die storie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q2",
+        "format": "match",
+        "prompt": "Pas elke poging by wat skeefgeloop het."
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q3",
+        "format": "best_explanation",
+        "prompt": "Waarom skryf Lerato 'Ouma Rosie se hande' bo-aan die resep?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Watter sin is 'n ondersteunende besonderheid, nie die hoofgedagte nie?"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'moedeloos' in die storie?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q4",
+        "format": "best_explanation",
+        "prompt": "Hersiening: Wat is die keerpunt in 'Ouma se resep'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T1-02-04-W1",
+        "format": "written",
+        "prompt": "Waarom kon Lerato nie Ouma se resep volg nie?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-W2",
+        "format": "type_short",
+        "prompt": "Hoe moet die stroop wees, volgens Ouma?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T2-ROMAN-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t2-roman",
+    "language": "af",
+    "title": "Uit die roman 'Seun van die see'",
+    "text": "Die dag toe Pa nie van die see af teruggekom het nie, het die hele dorpie by die hawe gewag.\n\nSipho het op die kaai gestaan, sy hande diep in sy sakke. Die wind het sy oë laat traan, het hy vir homself gesê. Dit was net die wind.\n\nMa het nie gehuil nie. Sy het teen die muur van die vishuis gestaan, so regop soos 'n mas, en na die horison gestaar.\n\n\"Hy is die beste skipper aan hierdie kus,\" het ou oom Frans gesê. \"As iemand die storm kan oorleef, is dit hy.\"\n\nTeen sonsondergang het 'n klein liggie op die water verskyn. Eers het niemand iets gesê nie. Toe het iemand begin roep, en toe almal.\n\nSipho het gehardloop. Hy het tot aan die punt van die kaai gehardloop, en hy het nie omgegee wie sy trane sien nie.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "154f880f23ecf01a1060bc1d9f773b82d3c8a022a664ca2fcc76ca9c248a12e7",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Waarom wag die dorpie by die hawe?"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-03-Q2",
+        "format": "best_explanation",
+        "prompt": "Sipho sê vir homself die wind laat sy oë traan. Wat wys dit oor hom?"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "'So regop soos 'n mas.' Wat wys hierdie vergelyking oor Ma?"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is die liggie op die water waarskynlik?"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Waar speel die uittreksel af?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Hersiening: Wie is die verteller in 'Seun van die see'?"
+      },
+      {
+        "id": "AFRFAL-G7-T4-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Eksamenhersiening: Watter sin is 'n opsomming van 'Seun van die see' in een sin?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T2-02-03-W1",
+        "format": "written",
+        "prompt": "“Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T2-02-03-W2",
+        "format": "written",
+        "prompt": "“Ma ... so regop soos 'n mas.” Benoem die beeldspraak en verduidelik wat dit oor Ma sê.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T3-VOLKSVERHAAL-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-volksverhaal",
+    "language": "af",
+    "title": "Die jakkals en die wolf se stryd oor die vis",
+    "text": "Lank gelede het Jakkals en Wolf saam langs die pad geloop. Hulle het 'n vragwa gesien vol vis.\n\n\"Ek het 'n plan,\" het Jakkals gesê. Hy het op die pad gaan lê asof hy dood is. Die boer het hom opgetel en op die wa gegooi. Op die wa het Jakkals vis vir vis afgegooi, en toe self afgespring.\n\nWolf was jaloers. \"Ek kan dit ook doen,\" het hy gesê. Hy het op die pad gaan lê. Maar die boer het hom herken. \"Daar lê die wolf wat my skape vang!\" het hy geskree, en Wolf met 'n stok weggejaag.\n\nToe Wolf by Jakkals kom, het Jakkals al die vis geëet, en net die grate vir Wolf oorgelos.\n\nSo is dit tot vandag toe: die slim een eet, en die gulsige een kry die grate.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "42186a45d7db38a29b671c733b5ee528eb42865b68a229beeb470893ba548e56",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Hoe kry Jakkals die vis?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-02-Q2",
+        "format": "best_explanation",
+        "prompt": "Waarom werk die plan nie vir Wolf nie?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-02-Q3",
+        "format": "match",
+        "prompt": "Pas elke karakter by sy eienskap."
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is die boodskap van die volksverhaal?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Hersiening: Watter soort volksverhaal is 'Die jakkals en die wolf se stryd oor die vis'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T3-02-02-W1",
+        "format": "written",
+        "prompt": "Hoe het Jakkals die vis gekry, en waarom het Wolf se plan misluk?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  }
+]
