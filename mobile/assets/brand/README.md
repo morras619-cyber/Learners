@@ -14,3 +14,7 @@ reading templates, language settings, backend, storage keys, Expo identifiers an
 are unchanged. No production deployment or separate launcher icon change is authorised.
 
 Automated checks and connected-device visual verification are required before approval.
+
+## Mobile colour and layout refinement
+
+Primary controls now use shared logo-sampled warm gold `#FDCB7E`, dark teal `#075353`, ink `#062C29` and pale gold `#FDE2B6` from `brandTheme.js`. Learning feedback and subject illustration colours are preserved. Account access uses a constrained 2:1 logo frame directly above the account card in the same responsive layout group. Original PNGs are unchanged. Device approval is pending.

@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -164,7 +165,7 @@ export default function LiveCheckup({
           onPress={onClose}
           style={s.close}
         >
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
       </View>
@@ -191,7 +192,7 @@ export default function LiveCheckup({
           />
         </View>
       ) : !view ? (
-        <ActivityIndicator color="#105B56" />
+        <ActivityIndicator color={WRAGGIES.teal} />
       ) : view.completed ? (
         <View style={s.card}>
           <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
@@ -232,13 +233,13 @@ const s = StyleSheet.create({
   heading: {
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 24,
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   label: {
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 17,
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   body: {
@@ -257,18 +258,18 @@ const s = StyleSheet.create({
     borderColor: "#CAD9D4",
     justifyContent: "center",
   },
-  primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  primary: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   white: { color: "white" },
-  selected: { backgroundColor: "#D9ECE6", borderColor: "#105B56", borderWidth: 2 },
+  selected: { backgroundColor: "#D9ECE6", borderColor: WRAGGIES.teal, borderWidth: 2 },
   disabled: { opacity: 0.45 },
   input: {
     borderWidth: 1,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     borderRadius: 14,
     backgroundColor: "white",
     padding: 14,
     fontSize: 25,
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   keys: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },

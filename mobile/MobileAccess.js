@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
 import {
   View,
@@ -202,8 +203,9 @@ export default function MobileAccess({
           <View style={s.top}>
             <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
           </View>
-          <BrandHero />
-          <View style={s.card}>
+          <View style={s.accountGroup}>
+            <BrandHero />
+            <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
             {!api ? (
               <Text style={s.body}>
@@ -310,6 +312,7 @@ export default function MobileAccess({
                 "Slegs voorskou. Die toestelkoppeling word veilig gestoor; jou PIN word nie gestoor nie.",
               )}
             </Text>
+            </View>
           </View>
         </ScrollView>
       </ImageBackground>
@@ -329,24 +332,25 @@ function ActionButton({ label, onPress, disabled }) {
   );
 }
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#105B56" },
-  content: { padding: 18, gap: 24, width: "100%", maxWidth: 680, alignSelf: "center" },
+  safe: { flex: 1, backgroundColor: WRAGGIES.teal },
+  content: { flexGrow: 1, padding: 18, width: "100%", maxWidth: 680, alignSelf: "center" },
+  accountGroup: { flexGrow: 1, justifyContent: "center", gap: 0, paddingVertical: 8 },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   logo: { width: 58, height: 64, resizeMode: "contain" },
   card: { backgroundColor: "#FFF7E6", padding: 20, borderRadius: 24, gap: 16 },
-  title: { fontSize: 25, color: "#193C38", fontFamily: "NunitoSans_800ExtraBold" },
+  title: { fontSize: 25, color: WRAGGIES.ink, fontFamily: "NunitoSans_800ExtraBold" },
   body: { fontSize: 16, color: "#526D67" },
   input: {
     backgroundColor: "white",
     borderWidth: 1,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     padding: 15,
     borderRadius: 12,
     fontSize: 20,
-    color: "#193C38",
+    color: WRAGGIES.ink,
   },
-  button: { backgroundColor: "#FFB84D", padding: 14, borderRadius: 14, alignItems: "center" },
-  label: { color: "#193C38", fontSize: 16, fontFamily: "NunitoSans_800ExtraBold" },
+  button: { backgroundColor: WRAGGIES.gold, borderColor: WRAGGIES.teal, borderWidth: 1, padding: 14, borderRadius: 14, alignItems: "center" },
+  label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: "NunitoSans_800ExtraBold" },
   child: {
     flexDirection: "row",
     alignItems: "center",

@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   View,
@@ -134,7 +135,7 @@ export default function LiveLearningCentre({
   const row = (label, fn) => (
     <Pressable accessibilityRole="button" style={s.row} onPress={fn}>
       <Text style={[s.label, { flex: 1, textAlign: "left" }]}>{label}</Text>
-      <Ionicons name="chevron-forward" size={20} color="#105B56" />
+      <Ionicons name="chevron-forward" size={20} color={WRAGGIES.teal} />
     </Pressable>
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
@@ -267,7 +268,7 @@ export default function LiveLearningCentre({
           })}
         </View>
       ) : !data ? (
-        <ActivityIndicator color="#105B56" accessibilityLabel={t("Loading", "Laai")} />
+        <ActivityIndicator color={WRAGGIES.teal} accessibilityLabel={t("Loading", "Laai")} />
       ) : (
         <>
           {data.showsDraft && (
@@ -451,13 +452,13 @@ const s = StyleSheet.create({
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   body: { fontSize: 15, lineHeight: 22, color: "#526D67" },
   notice: { padding: 10, borderRadius: 14, backgroundColor: "#FFF0CC" },
   panel: { padding: 16, borderRadius: 20, backgroundColor: "white", gap: 12 },
-  button: { padding: 14, backgroundColor: "#FFB84D", borderRadius: 14 },
+  button: { padding: 14, backgroundColor: WRAGGIES.gold, borderRadius: 14 },
   row: {
     flexDirection: "row",
     alignItems: "center",

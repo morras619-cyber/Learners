@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -22,7 +23,7 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
   if (!result?.length) return null;
   return (
     <View style={{ gap: 8 }}>
-      <Text style={{ fontFamily: "NunitoSans_800ExtraBold", color: "#105B56" }}>
+      <Text style={{ fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal }}>
         {t("Carry on", "Gaan voort")}
       </Text>
       {result.map((round) => (
@@ -30,9 +31,9 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
           key={round.sessionId}
           accessibilityRole="button"
           onPress={() => onOpen(round.sessionId)}
-          style={{ padding: 12, borderRadius: 12, backgroundColor: "#DCECE5" }}
+          style={{ padding: 12, borderRadius: 12, backgroundColor: WRAGGIES.softGold }}
         >
-          <Text style={{ fontFamily: "NunitoSans_700Bold", color: "#193C38" }}>
+          <Text style={{ fontFamily: "NunitoSans_700Bold", color: WRAGGIES.ink }}>
             {round.topic.title} · {round.index}/{round.total}
           </Text>
         </Pressable>

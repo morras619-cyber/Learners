@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
 import {
   Image,
@@ -75,7 +76,7 @@ export default function SubjectOverview({
   return (
     <View style={s.root}>
       <Pressable accessibilityRole="button" onPress={onBack} style={s.back}>
-        <Ionicons name="arrow-back" size={24} color="#105B56" />
+        <Ionicons name="arrow-back" size={24} color={WRAGGIES.teal} />
         <Text style={s.backText}>{t("Back", "Terug")}</Text>
       </Pressable>
       <View style={[s.hero, stacked && s.stacked]}>
@@ -162,7 +163,7 @@ export default function SubjectOverview({
                   {t("Term", "Kwartaal")} {term.number}
                 </Text>
                 <View style={s.chevron}>
-                  <Ionicons name="chevron-forward" size={21} color="#105B56" />
+                  <Ionicons name="chevron-forward" size={21} color={WRAGGIES.teal} />
                 </View>
               </View>
             </Pressable>
@@ -178,7 +179,7 @@ export default function SubjectOverview({
           onPress={() => onOpen(resume.sessionId)}
           style={({ pressed }) => [s.continue, pressed && s.pressed]}
         >
-          <Ionicons name="play" size={22} color="#105B56" />
+          <Ionicons name="play" size={22} color={WRAGGIES.teal} />
           <View style={s.continueCopy}>
             <Text style={s.continueText}>{t("Continue learning", "Leer verder")}</Text>
             <Text style={s.continueDetail}>{resume.topic.title}</Text>
@@ -192,7 +193,7 @@ export default function SubjectOverview({
 const s = StyleSheet.create({
   root: { gap: 12, paddingBottom: 22 },
   back: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
-  backText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: "#105B56" },
+  backText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 17, color: WRAGGIES.teal },
   hero: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 220 },
   stacked: { flexDirection: "column", alignItems: "stretch" },
   heroShape: {
@@ -236,14 +237,14 @@ const s = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 15,
     marginTop: -8,
-    color: "#105B56",
+    color: WRAGGIES.teal,
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 16,
     textAlign: "center",
   },
   intro: {
     fontFamily: "NunitoSans_400Regular",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 15,
     lineHeight: 21,
     marginTop: 8,
@@ -260,7 +261,7 @@ const s = StyleSheet.create({
   },
   noticeText: { flex: 1, color: "#526D67", fontFamily: "NunitoSans_400Regular", fontSize: 13 },
   section: {
-    color: "#105B56",
+    color: WRAGGIES.teal,
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 22,
     textAlign: "center",
@@ -303,7 +304,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     transform: [{ rotate: "-8deg" }],
-    shadowColor: "#193C38",
+    shadowColor: WRAGGIES.ink,
     shadowOffset: { width: 2, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
@@ -319,7 +320,7 @@ const s = StyleSheet.create({
     transform: [{ rotate: "-3deg" }],
   },
   cardFooter: { flexDirection: "row", alignItems: "center", gap: 5 },
-  term: { flex: 1, fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: "#105B56" },
+  term: { flex: 1, fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.teal },
   chevron: {
     width: 30,
     height: 30,
@@ -334,12 +335,12 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
     borderRadius: 18,
     padding: 12,
     marginTop: 6,
   },
   continueCopy: { flexShrink: 1 },
-  continueText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: "#105B56" },
-  continueDetail: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: "#193C38" },
+  continueText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 19, color: WRAGGIES.teal },
+  continueDetail: { fontFamily: "NunitoSans_400Regular", fontSize: 13, color: WRAGGIES.ink },
 });

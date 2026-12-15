@@ -14,11 +14,16 @@ export function BrandWordmark() {
 }
 
 export function BrandHero() {
-  return <Image source={hero} style={s.hero} accessible accessibilityLabel={label} />;
+  return (
+    <View style={s.heroFrame}>
+      <Image source={hero} style={s.hero} accessible accessibilityLabel={label} />
+    </View>
+  );
 }
 
 const s = StyleSheet.create({
   headerSlot: { flex: 1, minWidth: 0, justifyContent: "center" },
   wordmark: { width: "100%", maxWidth: 180, height: 54, resizeMode: "contain" },
-  hero: { width: "100%", maxWidth: 440, aspectRatio: 2, resizeMode: "contain", alignSelf: "center" },
+  heroFrame: { width: "100%", maxWidth: 440, aspectRatio: 2, alignSelf: "center", flexShrink: 0 },
+  hero: { width: "100%", height: "100%", resizeMode: "contain" },
 });

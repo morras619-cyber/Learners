@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -109,7 +110,7 @@ const s = StyleSheet.create({
   viewport: { flex: 1 },
   practiceContent: { flexGrow: 1 },
   practicePanel: { flex: 1, padding: 0 },
-  safe: { flex: 1, backgroundColor: "#105B56" },
+  safe: { flex: 1, backgroundColor: WRAGGIES.teal },
   header: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
   background: { flex: 1, backgroundColor: "#FFF7E6" },
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
@@ -121,8 +122,8 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 12,
     borderRadius: 14,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
   },
-  label: { fontFamily: "NunitoSans_800ExtraBold", color: "#193C38", textAlign: "center" },
-  body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 16 },
+  label: { fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink, textAlign: "center" },
+  body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 16 },
 });

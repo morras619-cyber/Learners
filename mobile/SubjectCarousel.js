@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Animated,
@@ -87,7 +88,7 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
         (dir < 0 ? index === 0 : index === subjects.length - 1) && { opacity: 0.35 },
       ]}
     >
-      <Ionicons name={dir < 0 ? "chevron-back" : "chevron-forward"} size={25} color="#105B56" />
+      <Ionicons name={dir < 0 ? "chevron-back" : "chevron-forward"} size={25} color={WRAGGIES.teal} />
     </Pressable>
   );
   return (
@@ -157,7 +158,7 @@ export default function SubjectCarousel({ subjects, art, lang, onOpen }) {
                   </Text>
                   <View style={s.cta}>
                     <Text style={s.ctaText}>{t("Explore subject", "Verken vak")}</Text>
-                    <Ionicons name="arrow-forward" size={20} color="#193C38" />
+                    <Ionicons name="arrow-forward" size={20} color={WRAGGIES.ink} />
                   </View>
                 </Pressable>
               </View>
@@ -198,7 +199,7 @@ const s = StyleSheet.create({
   artFrame: { overflow: "visible", alignItems: "center", justifyContent: "center" },
   name: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     backgroundColor: "#FFF0CC",
     borderRadius: 14,
     padding: 10,
@@ -206,7 +207,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 6,
   },
   cta: {
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
     borderRadius: 14,
     minHeight: 48,
     padding: 10,
@@ -216,7 +217,7 @@ const s = StyleSheet.create({
     gap: 8,
   },
   ctaText: {
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontFamily: "NunitoSans_800ExtraBold",
     fontSize: 16,
     flexShrink: 1,
@@ -241,10 +242,10 @@ const s = StyleSheet.create({
   dots: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center" },
   dotTouch: { width: 24, height: 32, alignItems: "center", justifyContent: "center" },
   dot: { width: 9, height: 9, borderRadius: 5, backgroundColor: "#A9B9B0" },
-  activeDot: { backgroundColor: "#105B56", width: 16 },
+  activeDot: { backgroundColor: WRAGGIES.teal, width: 16 },
   caption: {
     fontFamily: "NunitoSans_700Bold",
-    color: "#105B56",
+    color: WRAGGIES.teal,
     fontSize: 13,
     textAlign: "center",
   },

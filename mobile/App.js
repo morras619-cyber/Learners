@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 // M22_LAYOUT
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -36,10 +37,10 @@ import {
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 const { centres, questions } = require("./model.cjs");
 const C = {
-  teal: "#105B56",
+  teal: WRAGGIES.teal,
   cream: "#FFF7E6",
-  yellow: "#FFB84D",
-  ink: "#193C38",
+  yellow: WRAGGIES.gold,
+  ink: WRAGGIES.ink,
   muted: "#526D67",
 };
 export default function App() {

@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import { mascotExpression } from "./mascotAssets";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -57,8 +58,8 @@ function Choice({ label, onPress, disabled, selected, mark, position }) {
       <View
         style={[
           mark === "radio" ? s.radio : s.box,
-          selected && { borderColor: "#105B56" },
-          selected && mark !== "radio" && { backgroundColor: "#105B56" },
+          selected && { borderColor: WRAGGIES.teal },
+          selected && mark !== "radio" && { backgroundColor: WRAGGIES.teal },
         ]}
       >
         {selected && mark === "radio" && <View style={s.radioDot} />}
@@ -505,7 +506,7 @@ export default function LivePractice({
           onPress={onClose}
           style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
         >
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <View
           style={[s.track, readingShown && s.readingTrack, illustrated && s.illustratedTrack]}
@@ -565,7 +566,7 @@ export default function LivePractice({
           <Button label={t("Reload round", "Herlaai rondte")} onPress={refresh} disabled={busy} />
         </View>
       )}
-      {!ready && !error && <ActivityIndicator color="#105B56" />}
+      {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}
       {ready && view.completed && !view.help && (
         <View style={s.card}>
           <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
@@ -663,9 +664,9 @@ const s = StyleSheet.create({
   progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   track: { flex: 1, height: 10, borderRadius: 6, backgroundColor: "#DCECE5", overflow: "hidden" },
-  fill: { height: 10, backgroundColor: "#105B56", borderRadius: 6 },
+  fill: { height: 10, backgroundColor: WRAGGIES.teal, borderRadius: 6 },
   counter: {
-    color: "#105B56",
+    color: WRAGGIES.teal,
     fontFamily: "NunitoSans_800ExtraBold",
     textAlign: "center",
     fontSize: 14,
@@ -683,17 +684,17 @@ const s = StyleSheet.create({
   card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 },
   heading: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 23,
     textAlign: "center",
   },
   label: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 17,
     textAlign: "center",
   },
-  body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 17, lineHeight: 24 },
+  body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 17, lineHeight: 24 },
   button: {
     backgroundColor: "white",
     borderWidth: 1,
@@ -706,18 +707,18 @@ const s = StyleSheet.create({
     flexShrink: 0,
   },
   horizontalButton: { flex: 1 },
-  primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  primary: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   primaryLabel: { color: "white" },
   link: { backgroundColor: "transparent", borderWidth: 0 },
-  selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: "#105B56" },
+  selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: WRAGGIES.teal },
   disabled: { opacity: 0.5 },
   input: {
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     borderWidth: 1,
     borderRadius: 12,
     padding: 12,
     fontSize: 22,
-    color: "#193C38",
+    color: WRAGGIES.ink,
   },
   notice: { color: "#526D67", fontSize: 11, textAlign: "center" },
   picture: { fontSize: 48, textAlign: "center" },
@@ -727,12 +728,12 @@ const s = StyleSheet.create({
   illustratedHeader: { backgroundColor: "#FFF7E6", paddingVertical: 0 },
   illustratedClose: { backgroundColor: "transparent" },
   illustratedTrack: { backgroundColor: "#D0E7E1" },
-  illustratedFill: { backgroundColor: "#105B56" },
-  illustratedCounter: { color: "#105B56" },
-  readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" },
+  illustratedFill: { backgroundColor: WRAGGIES.teal },
+  illustratedCounter: { color: WRAGGIES.teal },
+  readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: WRAGGIES.teal },
   readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
   readingTrack: { backgroundColor: "#A9D0C9" },
-  readingFill: { backgroundColor: "#FFB84D" },
+  readingFill: { backgroundColor: WRAGGIES.gold },
   readingCounter: { color: "#FFF7E6" },
   readingQuestion: { gap: 12 },
   hintPanel: {
@@ -744,7 +745,7 @@ const s = StyleSheet.create({
   },
   readingPrompt: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 22,
     lineHeight: 29,
   },
@@ -760,11 +761,11 @@ const s = StyleSheet.create({
     borderColor: "#D9DED8",
     backgroundColor: "white",
   },
-  choiceSelected: { borderColor: "#105B56", borderWidth: 2, backgroundColor: "#E5F4EE" },
+  choiceSelected: { borderColor: WRAGGIES.teal, borderWidth: 2, backgroundColor: "#E5F4EE" },
   choiceText: {
     flex: 1,
     fontFamily: "NunitoSans_400Regular",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 17,
     lineHeight: 23,
   },
@@ -777,7 +778,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  radioDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: "#105B56" },
+  radioDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: WRAGGIES.teal },
   box: {
     width: 26,
     height: 26,

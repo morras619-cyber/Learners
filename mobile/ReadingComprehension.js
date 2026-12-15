@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 // Reading and comprehension screen (docs/mobile/integration/17-reading-comprehension-redesign.md).
 //
 // A reusable frame for one reading question: a wooden title board, the prototype notice, two
@@ -42,11 +43,11 @@ const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
 const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
 
 const C = {
-  teal: "#105B56",
+  teal: WRAGGIES.teal,
   cream: "#FFF7E6",
-  gold: "#FFB84D",
+  gold: WRAGGIES.gold,
   lavender: "#8B80E8",
-  ink: "#193C38",
+  ink: WRAGGIES.ink,
   muted: "#526D67",
 };
 
@@ -336,7 +337,7 @@ export default function ReadingComprehension({
       >
         <View style={s.card}>
           <View style={s.badge}>
-            <Ionicons name="help-circle-outline" size={18} color="#4B3FB0" />
+            <Ionicons name="help-circle-outline" size={18} color={WRAGGIES.teal} />
             <Text style={s.badgeText}>{words.questionBadge}</Text>
           </View>
           {question}
@@ -464,8 +465,8 @@ const s = StyleSheet.create({
   notice: {
     marginTop: 6,
     alignSelf: "center",
-    color: "#4B3FB0",
-    backgroundColor: "#EEEBFC",
+    color: WRAGGIES.ink,
+    backgroundColor: WRAGGIES.softGold,
     fontFamily: "NunitoSans_400Regular",
     fontSize: 13,
     textAlign: "center",
@@ -506,7 +507,7 @@ const s = StyleSheet.create({
     gap: 14,
     borderWidth: 1,
     borderColor: "#EFE6D2",
-    shadowColor: "#193C38",
+    shadowColor: WRAGGIES.ink,
     shadowOpacity: 0.08,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 3 },

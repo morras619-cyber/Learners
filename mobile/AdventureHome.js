@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import { mascotExpression } from "./mascotAssets";
 import Mascot from "./Mascot";
 import React, { useState, useEffect, useRef } from "react";
@@ -306,7 +307,7 @@ const s = StyleSheet.create({
   },
   grade: {
     backgroundColor: "#FFDC9C",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontFamily: "NunitoSans_700Bold",
     paddingHorizontal: 12,
     paddingVertical: 5,
@@ -315,7 +316,7 @@ const s = StyleSheet.create({
   },
   mission: {
     zIndex: 1,
-    backgroundColor: "#105B56",
+    backgroundColor: WRAGGIES.teal,
     borderRadius: 22,
     borderWidth: 2,
     borderColor: "#58B6A5",
@@ -329,12 +330,12 @@ const s = StyleSheet.create({
   },
   ribbon: {
     alignSelf: "flex-start",
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 12,
   },
-  ribbonText: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
+  ribbonText: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
   missionRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   missionTitle: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
   missionBody: {
@@ -345,13 +346,13 @@ const s = StyleSheet.create({
   },
   pizza: { width: 84, height: 78, borderRadius: 12 },
   start: {
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
     borderRadius: 18,
     minHeight: 48,
     justifyContent: "center",
     alignItems: "center",
   },
-  startText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
+  startText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7 },
   tile: {
     borderRadius: 17,
@@ -371,7 +372,7 @@ const s = StyleSheet.create({
   label: {
     fontSize: 14,
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   calendar: { backgroundColor: "#FFF7E6", borderRadius: 16, padding: 12, gap: 5 },

@@ -38,3 +38,27 @@ test("both connected and local app paths render the approved brand without remov
   assert.ok(read("LiveLearner.js").includes("onPress={onLogout}"));
   assert.ok(read("MobileAccess.js").includes("onPress={login}"));
 });
+
+
+test("account card and logo share a compact responsive group", () => {
+  const access = read("MobileAccess.js");
+  const logo = read("BrandLogo.js");
+  assert.match(access, /<View style=\{s\.accountGroup\}>\s*<BrandHero \/>\s*<View style=\{s\.card\}>/);
+  assert.match(access, /accountGroup: \{[^}]*gap: 0/);
+  assert.match(logo, /heroFrame: \{[^}]*aspectRatio: 2/);
+  assert.match(logo, /hero: \{[^}]*height: "100%"/);
+});
+
+test("mobile action screens share the Wraggies gold and teal identity", () => {
+  for (const name of ["MobileAccess.js", "App.js", "LiveLearner.js", "AdventureHome.js", "LiveLearningCentre.js", "LearningCentre.js", "QuestionScreen.js", "LivePractice.js", "SubjectOverview.js", "DiaryPreviewLauncher.js", "PreviewConnection.js", "LiveCheckup.js", "LessonScreen.js", "SubjectCarousel.js", "ReadingComprehension.js", "OpenPractice.js", "FractionExplorer.js"]) {
+    const source = read(name);
+    assert.ok(source.includes('import { WRAGGIES } from "./brandTheme";'), name);
+    assert.ok(/WRAGGIES\.(gold|teal|softGold)/.test(source), name);
+  }
+  const theme = read("brandTheme.js");
+  assert.match(theme, /gold: "#FDCB7E"/);
+  assert.match(theme, /teal: "#075353"/);
+  const questions = read("QuestionScreen.js");
+  assert.ok(questions.includes("#D5EDDA"));
+  assert.ok(questions.includes("#FBE0D9"));
+});

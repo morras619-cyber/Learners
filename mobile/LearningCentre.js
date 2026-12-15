@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
 import SubjectCarousel from "./SubjectCarousel";
 import { ImageBackground } from "react-native";
@@ -47,7 +48,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
     <View style={s.root}>
       {active && (
         <Pressable accessibilityRole="button" onPress={back} style={s.back}>
-          <Ionicons name="chevron-back" size={22} color="#105B56" />
+          <Ionicons name="chevron-back" size={22} color={WRAGGIES.teal} />
           <Text style={s.label}>{t("Back", "Terug")}</Text>
         </Pressable>
       )}
@@ -146,7 +147,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                   onPress={() => setTopic(item)}
                 >
                   <Text style={[s.label, { flex: 1, textAlign: "left" }]}>{item.names[lang]}</Text>
-                  <Ionicons name="chevron-forward" size={20} color="#105B56" />
+                  <Ionicons name="chevron-forward" size={20} color={WRAGGIES.teal} />
                 </Pressable>
               ))}
               {!topics.length && (
@@ -184,7 +185,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                     ]}
                     onPress={() => setTerm(n)}
                   >
-                    <Ionicons name="book-outline" size={30} color="#105B56" />
+                    <Ionicons name="book-outline" size={30} color={WRAGGIES.teal} />
                     <Text style={s.label}>
                       {t("Term", "Kwartaal")} {n}
                     </Text>
@@ -217,7 +218,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
 }
 const s = StyleSheet.create({
   root: { gap: 8 },
-  title: { fontSize: 28, fontFamily: "NunitoSans_800ExtraBold", color: "#105B56" },
+  title: { fontSize: 28, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal },
   body: { fontSize: 14, lineHeight: 21, color: "#526D67", fontFamily: "NunitoSans_400Regular" },
   notice: { padding: 7, borderRadius: 14, backgroundColor: "#FFF0CC" },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 12 },
@@ -246,12 +247,12 @@ const s = StyleSheet.create({
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
     paddingHorizontal: 6,
   },
   panel: { padding: 16, borderRadius: 20, backgroundColor: "white", gap: 12 },
-  action: { padding: 14, minHeight: 48, borderRadius: 14, backgroundColor: "#FFB84D" },
+  action: { padding: 14, minHeight: 48, borderRadius: 14, backgroundColor: WRAGGIES.gold },
   back: {
     backgroundColor: "#FFF7E6",
     borderRadius: 12,

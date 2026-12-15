@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 // Development-only visual QA. No account, network, persistence or grading.
 import React, { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -42,7 +43,7 @@ function WrittenNewspaperSample({ fixture, onClose }) {
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
@@ -70,7 +71,7 @@ function InformationSample({ entry, onClose }) {
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
@@ -98,10 +99,10 @@ function StorySample({ entry, onClose }) {
     <SafeAreaView style={s.safe}>
       <View style={[s.header, { backgroundColor: "#FFF7E6" }]}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={[s.close, { backgroundColor: "transparent" }]}>
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
-        <View style={[s.track, { backgroundColor: "#D0E7E1" }]}><View style={[s.fill, { backgroundColor: "#105B56" }]} /></View>
-        <Text style={[s.counter, { color: "#105B56" }]}>4/10</Text>
+        <View style={[s.track, { backgroundColor: "#D0E7E1" }]}><View style={[s.fill, { backgroundColor: WRAGGIES.teal }]} /></View>
+        <Text style={[s.counter, { color: WRAGGIES.teal }]}>4/10</Text>
       </View>
       <ReadingComprehension lang={af ? 1 : 0} layout={layout} showsDraft={true} memory={memory}
         question={<View style={{ gap: 12 }}><Text style={s.body}>{entry.questions[0]?.prompt}</Text>
@@ -119,7 +120,7 @@ function DramaSample({ entry, onClose }) {
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
@@ -164,7 +165,7 @@ function DiarySample({ fixture, onClose }) {
           onPress={onClose}
           style={s.close}
         >
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
         </Pressable>
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
@@ -322,17 +323,17 @@ export default function DiaryPreviewLauncher({ onClose }) {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#FFF7E6" },
   menu: { padding: 20, gap: 12, width: "100%", maxWidth: 680, alignSelf: "center" },
-  title: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 25, color: "#105B56" },
-  body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, color: "#193C38" },
-  action: { borderRadius: 14, backgroundColor: "#FFB84D", padding: 14 },
-  actionText: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: "#193C38" },
+  title: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 25, color: WRAGGIES.teal },
+  body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, color: WRAGGIES.ink },
+  action: { borderRadius: 14, backgroundColor: WRAGGIES.gold, padding: 14 },
+  actionText: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: WRAGGIES.ink },
   filter: { borderRadius: 14, borderWidth: 1, borderColor: "#C7DAD3", backgroundColor: "#FFF7E6", padding: 12 },
-  filterSelected: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  filterSelected: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   filterTextSelected: { color: "#FFF7E6" },
-  header: { backgroundColor: "#105B56", flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
+  header: { backgroundColor: WRAGGIES.teal, flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
   close: { backgroundColor: "#FFF7E6", borderRadius: 14, padding: 8 },
   track: { flex: 1, height: 12, backgroundColor: "#A9D0C9", borderRadius: 9, overflow: "hidden" },
-  fill: { width: "40%", height: "100%", backgroundColor: "#FFB84D" },
+  fill: { width: "40%", height: "100%", backgroundColor: WRAGGIES.gold },
   counter: { color: "#FFF7E6", fontFamily: "NunitoSans_800ExtraBold", fontSize: 16 },
   notice: { color: "#526D67", textAlign: "center", fontSize: 11, padding: 4 },
 });
