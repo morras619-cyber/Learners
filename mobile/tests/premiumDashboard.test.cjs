@@ -66,3 +66,17 @@ test("graphic bundle is either not uploaded yet or contains five intact transpar
     assert.equal(data[25], 6, key);
   }
 });
+
+test("graphic backdrops cannot impose intrinsic PNG dimensions on native controls", () => {
+  const ui = read("PremiumUI.js");
+  assert.match(ui, /backdropHost: \{ \.\.\.StyleSheet\.absoluteFillObject, overflow: "hidden" \}/);
+  assert.match(ui, /backdropImage: \{ position: "absolute", top: 0, left: 0 \}/);
+  assert.match(ui, /onLayout=\{measure\} style=\{s\.backdropHost\}/);
+  assert.match(ui, /event\.nativeEvent\.layout/);
+  assert.match(ui, /width <= 0 \|\| height <= 0/);
+  assert.match(ui, /source=\{\{ uri: source\.uri \}\}/);
+  assert.match(ui, /style=\{\[s\.backdropImage, frame\]\}/);
+  assert.doesNotMatch(ui, /backdropHost:[^\n]*width:|backdropImage:[^\n]*height:/);
+  assert.match(ui, /const showGraphic = graphicsReady && useGraphic/);
+  assert.match(read("MobileAccess.js"), /<GoldButton onPress=\{onPress\} disabled=\{disabled\} variant=\{variant\} useGraphic=\{false\}>/);
+});

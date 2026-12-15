@@ -7,8 +7,27 @@ export const graphicsReady = ["gold", "teal", "hanging", "mission", "tile"].ever
 
 // Artwork is decorative only: the native container retains text, actions and accessibility.
 export function GraphicBackdrop({ source }) {
-  return <Image pointerEvents="none" accessible={false} importantForAccessibility="no"
-    source={source} resizeMode="stretch" style={s.backdrop} />;
+  // The absolute host is sized by the native control, not by the PNG. Never
+  // let the source's intrinsic pixel dimensions participate in Yoga layout.
+  const [frame, setFrame] = React.useState(null);
+  const measure = (event) => {
+    const { width, height } = event.nativeEvent.layout;
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+      setFrame(null);
+      return;
+    }
+    setFrame((previous) => previous?.width === width && previous?.height === height
+      ? previous : { width, height });
+  };
+  return (
+    <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants" onLayout={measure} style={s.backdropHost}>
+      {frame && source?.uri && (
+        <Image accessible={false} source={{ uri: source.uri }} resizeMode="stretch"
+          style={[s.backdropImage, frame]} />
+      )}
+    </View>
+  );
 }
 
 export function MissionPanel({ children, style }) {
@@ -67,13 +86,14 @@ export const premium = StyleSheet.create({
     padding: 12, gap: 5, ...shadow(0.22, 4, 3),
   },
 });
-export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold" }) {
+export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold", useGraphic = true }) {
+  const showGraphic = graphicsReady && useGraphic;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
       style={({ pressed }) => [premium.goldButton, variant === "teal" && s.tealButton, style,
-        graphicsReady && s.graphicButton, pressed && premium.pressed, disabled && premium.disabled]}>
-      {graphicsReady && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} />}
+        showGraphic && s.graphicButton, pressed && premium.pressed, disabled && premium.disabled]}>
+      {showGraphic && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} />}
       {children}
     </Pressable>
   );
@@ -104,9 +124,10 @@ export function GradePlaque({ children }) {
   return <View style={[premium.plaque, s.grade]}><Text style={s.gradeText}>{children}</Text></View>;
 }
 const s = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject, width: "100%", height: "100%" },
+  backdropHost: { ...StyleSheet.absoluteFillObject, overflow: "hidden" },
+  backdropImage: { position: "absolute", top: 0, left: 0 },
   graphicButton: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
-    shadowOpacity: 0, elevation: 0, minHeight: 49, paddingHorizontal: 14, paddingTop: 7, paddingBottom: 11 },
+    shadowOpacity: 0, elevation: 0, flexGrow: 0, flexShrink: 0, minHeight: 49, paddingHorizontal: 14, paddingTop: 7, paddingBottom: 11 },
   tealButton: { backgroundColor: WRAGGIES.teal, borderTopColor: "#438A80", borderLeftColor: "#357C72",
     borderRightColor: "#054140", borderBottomColor: "#032C2C" },
   graphicMission: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,

@@ -324,7 +324,7 @@ export default function MobileAccess({
 }
 function ActionButton({ label, onPress, disabled, variant = "gold" }) {
   return (
-    <GoldButton onPress={onPress} disabled={disabled} variant={variant}>
+    <GoldButton onPress={onPress} disabled={disabled} variant={variant} useGraphic={false}>
       <Text style={[s.label, variant === "teal" && { color: "#FFF7E6" }]}>{label}</Text>
     </GoldButton>
   );
