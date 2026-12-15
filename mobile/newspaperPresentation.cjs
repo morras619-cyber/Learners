@@ -1,4 +1,4 @@
-// Exact, frozen source match; reviewed bottle-garden pilot only.
+// Exact, frozen source match; reviewed newspaper collection.
 const entries = require("./newspaperReview.json");
 
 function newspaperForQuestion(question, allowed, artworkReady) {
@@ -11,22 +11,50 @@ function newspaperForQuestion(question, allowed, artworkReady) {
       e.text === tap.passage.text &&
       e.questions.some((q) => q.prompt === question.prompt && q.format === tap.format),
   );
-  return matches.length === 1 ? { art: matches[0].art } : null;
+  return matches.length === 1 ? { art: matches[0].art, language: matches[0].language } : null;
 }
 
-// Source text, not an image of text. Keep the literal byline and picture caption.
+// Source-backed metadata. The frozen passage remains intact; display fields only
+// reorganize existing headline, byline and caption blocks.
 function newspaperParts(layout) {
   const raw = layout.paragraphs.map((p) => p.raw);
-  if (layout.paragraphs[0]?.kind !== "byline" || layout.paragraphs.at(-1)?.kind !== "picture") {
-    return null;
+  const body = [...raw];
+  const front = [];
+  let heading = "";
+  let byline = "";
+  const firstLines = (body[0] || "").split("\n");
+  const headlineLine = firstLines[0];
+  if (headlineLine && /\p{Lu}/u.test(headlineLine) && !/\p{Ll}/u.test(headlineLine) &&
+      !/^(?:PHOTO|PICTURE|FOTO|PRENT)\s*:/i.test(headlineLine) &&
+      !/\s[-–—]\s/.test(headlineLine) &&
+      (firstLines.length === 1 || (firstLines.length === 2 && /^(By|Deur) /i.test(firstLines[1])))) {
+    heading = headlineLine;
+    if (firstLines.length === 2) byline = firstLines[1];
+    front.push(body.shift());
   }
-  const body = raw.slice(1, -1);
-  // Only expose a dateline that actually occurs at the start of the source.
+  if (!byline && /^(By|Deur) [^\n]{1,100}$/u.test(body[0] || "")) {
+    byline = body[0];
+    front.push(body.shift());
+  }
+  const captionPattern = /^(?:\[(?:Picture|Photo|Foto|Prent|Foto-onderskrif): ([^\n]+)\]|(?:Picture|Photo|Foto|Prent|Foto-onderskrif): ([^\n]+))$/iu;
+  let caption = "";
+  let captionText = "";
+  let captionIndex = -1;
+  // All nine reviewed photo descriptions are standalone first/last body blocks.
+  const index = body.findIndex((p) => captionPattern.test(p));
+  if (index !== -1) {
+    captionIndex = index;
+    caption = body.splice(index, 1)[0];
+    const m = captionPattern.exec(caption);
+    captionText = m[1] || m[2];
+  }
   const location = /^([\p{Lu}][\p{Lu} .'-]{1,48})\s+[-–—]\s+/u.exec(body[0] || "")?.[1].trim() || "";
-  return { byline: raw[0], body, location, caption: raw.at(-1), captionText: layout.paragraphs.at(-1).text };
+  return { front, heading, byline, body, location, caption, captionText, captionIndex };
 }
 function joinNewspaperParts(parts) {
-  return [parts.byline, ...parts.body, parts.caption].join("\n\n");
+  const body = [...parts.body];
+  if (parts.captionIndex >= 0) body.splice(parts.captionIndex, 0, parts.caption);
+  return [...parts.front, ...body].join("\n\n");
 }
 function newspaperGeometry(width, fontScale) {
   // All dimensions are native layout points. Account for both the paper and

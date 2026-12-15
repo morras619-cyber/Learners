@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import PreviewConnection from "./PreviewConnection";
 import { Question } from "./LivePractice";
+import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
 import { newspaperReady } from "./assets/reading/newspaper";
 const entries = require("./diaryReview.json");
 const fixtures = require("./diaryPreviewFixtures.json");
@@ -12,7 +13,7 @@ const poetryEntries = require("./poetryReview.json");
 const poetryFixtures = require("./poetryPreviewFixtures.json");
 const newspaperEntries = require("./newspaperReview.json");
 const newspaperFixtures = require("./newspaperPreviewFixtures.json");
-const { readingLayout } = require("./readingPassage.cjs");
+const { readingLayout, parsePassage } = require("./readingPassage.cjs");
 
 function Action({ label, onPress }) {
   return (
@@ -22,6 +23,35 @@ function Action({ label, onPress }) {
   );
 }
 
+// Written-only articles have a real reading preview; no fabricated tap question or marking.
+function WrittenNewspaperSample({ fixture, onClose }) {
+  const [width, setWidth] = useState(0);
+  const e = newspaperEntries.find((entry) => entry.source === fixture.source && entry.key === fixture.key);
+  const layout = { ...parsePassage({ title: e.title, text: e.text }), newspaper: { art: e.art, language: e.language } };
+  const af = e.language === "af";
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={s.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={s.track}><View style={s.fill} /></View>
+        <Text style={s.counter}>4/10</Text>
+      </View>
+      <ScrollView contentContainerStyle={s.menu} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+        {width > 40 && (
+          <>
+            <NewspaperHeader width={Math.min(width, 680) - 40} compact={false} label={af ? "Koerant" : "Newspaper"} />
+            <NewspaperPassage layout={layout} width={Math.min(width, 680) - 40} fontScale={1} />
+          </>
+        )}
+        <Text style={s.title}>{af ? "Geskrewe vraag" : "Written question"}</Text>
+        <Text style={s.body}>{fixture.prompt}</Text>
+        <Text style={s.body}>{af ? "Slegs visuele voorskou." : "Visual preview only. Written answers are not saved."}</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
   const entry = [...entries, ...poetryEntries, ...newspaperEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
@@ -79,7 +109,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [selected, setSelected] = useState(null);
   const [poetrySubject, setPoetrySubject] = useState("featured");
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
-  if (selected) return <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
+  if (selected) return selected.readingOnly ? <WrittenNewspaperSample key={selected.id} fixture={selected} onClose={() => setSelected(null)} /> : <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
   const rank = (f) => f.id === "ENGFAL-G4-T1-02-02-Q7" ? 0 : f.id === "ENGHL-G4-T1-02-02-Q7" ? 1 : 2;
   return (
     <SafeAreaView style={s.safe}>
@@ -122,10 +152,13 @@ export default function DiaryPreviewLauncher({ onClose }) {
           const grade = f.id.match(/-G([1-7])-/)[1];
           return <Action key={f.id} label={`Grade ${grade} · ${e.title}`} onPress={() => setSelected(f)} />;
         })}
-        <Text style={s.title}>Newspapers</Text>
-        {newspaperReady ? newspaperFixtures.map((f) => (
-          <Action key={f.id} label="Grade 4 · Learners turn old bottles into a garden" onPress={() => setSelected(f)} />
-        )) : <Text style={s.body}>Approved illustration pending upload. The sample will appear when the asset is present.</Text>}
+        <Text style={s.title}>Newspapers · 35 passages</Text>
+        <Text style={s.body}>Approved template. Missing artwork has a fixed-size placeholder; written-only passages are visual previews.</Text>
+        {newspaperReady && newspaperFixtures.map((f) => {
+          const e = newspaperEntries.find((entry) => entry.source === f.source && entry.key === f.key);
+          const grade = f.id.match(/-G([1-7])-/)[1];
+          return <Action key={f.id} label={`Grade ${grade} · ${e.title}${f.readingOnly ? " · Written" : ""}`} onPress={() => setSelected(f)} />;
+        })}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>

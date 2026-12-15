@@ -46,7 +46,7 @@ test("every runtime file matches the approved manifest (bytes and size)", () => 
 
 test("approved newspaper artwork is pinned to the founder-uploaded file", () => {
   const newspaper = path.join(folder, "newspaper");
-  assert.deepEqual(fs.readdirSync(newspaper).sort(), ["README.md", "index.js", "newspaper-bottle-garden.webp"]);
+  assert.deepEqual(fs.readdirSync(newspaper).sort(), ["README.md", "illustration-manifest.json", "index.js", "newspaper-bottle-garden.webp"]);
   const data = fs.readFileSync(path.join(newspaper, "newspaper-bottle-garden.webp"));
   assert.equal(data.length, 116164);
   assert.deepEqual(webpSize(data), [546, 656]);

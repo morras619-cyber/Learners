@@ -13,7 +13,7 @@ const flags = { allowNewspaper: true, newspaperAssetsReady: true };
 const input = (q) => ({ type: "tap", prompt: q.prompt, tap: { format: q.format, passage: { title: e.title, text: e.text } } });
 
 test("pilot source and all four question identities match frozen registry", () => {
-  assert.equal(entries.length, 1);
+  assert.equal(entries.length, 35);
   const registry = JSON.parse(read("docs/mobile/reading-genre-audit/rg2/enghl.json"));
   const r = registry.records.find((r) => r.passageId === e.passageId);
   assert.equal(r.genre, "newspaper");
@@ -65,7 +65,7 @@ test("image/text layout remains readable and reflows at narrow widths or large t
   assert.ok(renderer.includes("width: textWidth"));
 });
 test("preview uses the exact photo-purpose question with no marking key", () => {
-  assert.equal(fixtures.length, 1);
+  assert.equal(fixtures.length, 35);
   const f = fixtures[0];
   const q = JSON.parse(read(e.source)).questions.find((q) => q.id === f.id);
   assert.equal(f.prompt, q.en.prompt);
@@ -119,4 +119,61 @@ test("measured newspaper lines flow beside the picture, then continue at full wi
   assert.equal(bad.lead + bad.rest, source);
   assert.equal(bad.measured, false);
   assert.ok(read("mobile/NewspaperReading.js").includes("onTextLayout"));
+});
+
+test("all 35 newspaper records, 140 question decisions and fixed-size artwork slots match the frozen registry", () => {
+  const audit = JSON.parse(read("docs/mobile/reading-genre-audit/rg3/newspaper-question-visual-audit.json"));
+  const manifest = JSON.parse(read("mobile/assets/reading/newspaper/illustration-manifest.json"));
+  const registries = ["enghl", "engfal", "afrhl", "afrfal"].flatMap((sub) =>
+    JSON.parse(read("docs/mobile/reading-genre-audit/rg2/" + sub + ".json")).records.filter((r) => r.genre === "newspaper"));
+  assert.equal(registries.length, 35);
+  assert.equal(audit.decisions.length, 140);
+  assert.equal(new Set(audit.decisions.map((d) => d.questionId)).size, 140);
+  assert.equal(audit.decisions.filter((d) => d.status === "eligible").length, 110);
+  assert.equal(audit.decisions.filter((d) => d.status === "held-existing").length, 10);
+  assert.equal(audit.decisions.filter((d) => d.status === "written-path-unchanged").length, 20);
+  assert.equal(manifest.dimensions.width, 546);
+  assert.equal(manifest.dimensions.height, 656);
+  assert.equal(manifest.passages.length, 35);
+  assert.equal(new Set(manifest.passages.map((p) => p.filename)).size, 35);
+  assert.equal(manifest.passages.filter((p) => p.status === "coming-soon").length, 34);
+  assert.equal(fixtures.filter((f) => f.readingOnly).length, 6);
+  let captionCount = 0;
+  const { parsePassage } = require("../readingPassage.cjs");
+  for (const entry of entries) {
+    const r = registries.find((r) => r.passageId === entry.passageId);
+    const bank = JSON.parse(read(entry.source));
+    assert.deepEqual({title: entry.title, text: entry.text}, bank.passages[entry.key][entry.language]);
+    assert.equal(r.runtimeEligible, false);
+    const parsed = parsePassage({title: entry.title, text: entry.text});
+    const parts = newspaperParts(parsed);
+    assert.equal(joinNewspaperParts(parts), entry.text, entry.passageId);
+    if (parts.captionText) captionCount++;
+    assert.ok(parts.body.length);
+    const decisions = audit.decisions.filter((d) => d.passageId === entry.passageId);
+    assert.deepEqual(decisions.map((d) => d.questionId).sort(), r.questionSources.map((q) => q.id).sort());
+    for (const d of decisions) {
+      const q = JSON.parse(read(d.source)).questions.find((q) => q.id === d.questionId);
+      const input = {type: "tap", prompt: q[entry.language].prompt, tap: {format: q.format, passage: {title:entry.title,text:entry.text}}};
+      const l = readingLayout(input, flags);
+      if (d.status === "eligible") {
+        assert.equal(l.newspaper.art, entry.art);
+        assert.equal(l.newspaper.language, entry.language);
+        assert.equal(joinPassage(l), entry.text);
+      } else {
+        assert.equal(l?.newspaper, undefined);
+      }
+    }
+    const f = fixtures.find((f) => f.source === entry.source && f.key === entry.key);
+    assert.ok(f);
+    const q = bank.questions.find((q) => q.id === f.id);
+    assert.equal(f.prompt, q[entry.language].prompt);
+    assert.ok(!("answer" in f));
+    if (!f.readingOnly) assert.deepEqual(f.options, Object.entries(q[entry.language].options).map(([key,text])=>({key,text})));
+  }
+  assert.equal(captionCount, 9);
+  const reader = read("mobile/NewspaperReading.js");
+  assert.ok(reader.includes("Coming soon"));
+  assert.ok(reader.includes("Binnekort"));
+  assert.ok(reader.includes("width: bitmapWidth, height: bitmapHeight"));
 });

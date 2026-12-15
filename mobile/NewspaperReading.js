@@ -37,27 +37,34 @@ export function NewspaperPassage({ layout, width, fontScale }) {
   const { beside, frameWidth, bitmapWidth, bitmapHeight, textWidth } = newspaperGeometry(paperWidth, fontScale);
   const image = newspaperArtwork[layout.newspaper.art];
   const bodyText = parts.body.join("\n\n");
-  const measurementKey = JSON.stringify([layout.title, bodyText, textWidth, frameWidth, fontScale]);
+  const measurementKey = JSON.stringify([layout.title, bodyText, parts.captionText, textWidth, frameWidth, fontScale]);
   const pictureHeight = photo?.key === measurementKey ? photo.height : bitmapHeight + 64;
   const flow = beside ? newspaperFlow(parts.body, measure?.key === measurementKey ? measure.lines : [], pictureHeight) : { lead: "", rest: bodyText };
   return (
     <View style={s.paper} onLayout={(e) => { const next = Math.floor(e.nativeEvent.layout.width); if (next > 0) setMeasuredWidth(next); }}>
-      <Text accessibilityRole="header" style={s.title}>{layout.title}</Text>
-      <View style={s.meta}>
-        <View style={s.metaItem}>
-          <Ionicons name="person-outline" size={16} color="#105B56" />
-          <Text style={s.byline}>{parts.byline}</Text>
-        </View>
-        {!!parts.location && (
-          <>
-            <View style={s.metaDivider} />
+      <Text accessibilityRole="header" style={s.title}>{parts.heading || layout.title}</Text>
+      {!!parts.heading && parts.heading.toLowerCase() !== layout.title.toLowerCase() && (
+        <Text style={s.sourceTitle}>{layout.title}</Text>
+      )}
+      {!!(parts.byline || parts.location) && (
+        <View style={s.meta}>
+          {!!parts.byline && (
             <View style={s.metaItem}>
-              <Ionicons name="location-outline" size={16} color="#105B56" />
-              <Text style={s.byline}>{parts.location}</Text>
+              <Ionicons name="person-outline" size={16} color="#105B56" />
+              <Text style={s.byline}>{parts.byline}</Text>
             </View>
-          </>
-        )}
-      </View>
+          )}
+          {!!parts.location && (
+            <>
+              {!!parts.byline && <View style={s.metaDivider} />}
+              <View style={s.metaItem}>
+                <Ionicons name="location-outline" size={16} color="#105B56" />
+                <Text style={s.byline}>{parts.location}</Text>
+              </View>
+            </>
+          )}
+        </View>
+      )}
       <View style={s.rule} />
       {beside && (
         <View
@@ -97,15 +104,22 @@ export function NewspaperPassage({ layout, width, fontScale }) {
             );
           }}
         >
-          <Image
-            source={image}
-            style={[s.image, { width: bitmapWidth, height: bitmapHeight }]}
-            resizeMode="contain"
-            accessible={false}
-            accessibilityElementsHidden
-            importantForAccessibility="no"
-          />
-          <Text style={s.caption}>{parts.captionText}</Text>
+          {image ? (
+            <Image
+              source={image}
+              style={[s.image, { width: bitmapWidth, height: bitmapHeight }]}
+              resizeMode="contain"
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+            />
+          ) : (
+            <View style={[s.image, s.placeholder, { width: bitmapWidth, height: bitmapHeight }]}>
+              <Ionicons name="image-outline" size={24} color="#80958C" />
+              <Text style={s.placeholderText}>{layout.newspaper.language === "af" ? "Binnekort" : "Coming soon"}</Text>
+            </View>
+          )}
+          {!!parts.captionText && <Text style={s.caption}>{parts.captionText}</Text>}
         </View>
       </View>
       <Body text={flow.rest} />
@@ -136,6 +150,9 @@ const s = StyleSheet.create({
     textAlign: "center",
     color: "#105B56",
   },
+  sourceTitle: { fontFamily: "NunitoSans_700Bold", color: "#526D67", textAlign: "center", fontSize: 14 },
+  placeholder: { alignItems: "center", justifyContent: "center", backgroundColor: "#F0E9DA", borderWidth: 1, borderColor: "#E0D4BE", gap: 5 },
+  placeholderText: { fontFamily: "NunitoSans_700Bold", color: "#526D67", fontSize: 12, textAlign: "center" },
   meta: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 9, rowGap: 5 },
   metaItem: { flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%", flexShrink: 1 },
   metaDivider: { width: 1, height: 17, backgroundColor: "#A79B83" },

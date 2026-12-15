@@ -25,5 +25,803 @@
       }
     ],
     "hint": "Read the words in square brackets at the end."
+  },
+  {
+    "id": "ENGHL-G3-T4-04-03-Q1",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "When did the school win?",
+    "options": [
+      {
+        "key": "a",
+        "text": "on Friday"
+      },
+      {
+        "key": "b",
+        "text": "on Monday"
+      },
+      {
+        "key": "c",
+        "text": "last year"
+      }
+    ],
+    "hint": "Read the first line."
+  },
+  {
+    "id": "ENGHL-G3-T4-04-03-Q4",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "river",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What did the children pick up?",
+    "options": [
+      {
+        "key": "a",
+        "text": "stones"
+      },
+      {
+        "key": "b",
+        "text": "fish"
+      },
+      {
+        "key": "c",
+        "text": "rubbish"
+      }
+    ],
+    "hint": "Read the first part."
+  },
+  {
+    "id": "ENGHL-G4-T4-02-03-Q1",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the headline of this article?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Young swimmer wins gold"
+      },
+      {
+        "key": "b",
+        "text": "By Thabo Molefe"
+      },
+      {
+        "key": "c",
+        "text": "Gqeberha"
+      },
+      {
+        "key": "d",
+        "text": "My coach says I must never give up"
+      }
+    ],
+    "hint": "The headline is the title at the top."
+  },
+  {
+    "id": "ENGHL-G5-T1-02-04-Q1",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "How are the two schools the same?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Both are saving water during the drought"
+      },
+      {
+        "key": "b",
+        "text": "Both collect rainwater in tanks"
+      },
+      {
+        "key": "c",
+        "text": "Both put up posters"
+      },
+      {
+        "key": "d",
+        "text": "Both are in Gauteng"
+      }
+    ],
+    "hint": "What do both schools want?"
+  },
+  {
+    "id": "ENGHL-G5-T1-02-04-Q5",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-bench",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "How many bottles did the learners collect?",
+    "options": [
+      {
+        "key": "a",
+        "text": "2"
+      },
+      {
+        "key": "b",
+        "text": "3"
+      },
+      {
+        "key": "c",
+        "text": "400"
+      },
+      {
+        "key": "d",
+        "text": "5"
+      }
+    ],
+    "hint": "Scan the article for the number that goes with 'bottles'."
+  },
+  {
+    "id": "ENGHL-G6-T1-02-01-Q1",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is this article mostly about?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Learners used plastic bottles to make a vegetable garden"
+      },
+      {
+        "key": "b",
+        "text": "Spinach grows well in Durban"
+      },
+      {
+        "key": "c",
+        "text": "Mrs Naidoo is the school principal"
+      },
+      {
+        "key": "d",
+        "text": "The school will buy a rainwater tank"
+      }
+    ],
+    "hint": "The headline gives the main idea."
+  },
+  {
+    "id": "ENGHL-G6-T1-02-01-Q5",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-news2",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Scan the article. How many bags did the volunteers fill with rubbish?",
+    "options": [
+      {
+        "key": "a",
+        "text": "60"
+      },
+      {
+        "key": "b",
+        "text": "140"
+      },
+      {
+        "key": "c",
+        "text": "30"
+      },
+      {
+        "key": "d",
+        "text": "six"
+      }
+    ],
+    "hint": "Look for the sentence about bags. Several numbers appear in the article; each one counts something else."
+  },
+  {
+    "id": "ENGHL-G7-T1-02-05-Q1",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-article",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the main idea of the article?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Learners reused plastic to build a bench and clean their area"
+      },
+      {
+        "key": "b",
+        "text": "Zinhle Dube is thirteen years old"
+      },
+      {
+        "key": "c",
+        "text": "Plastic takes hundreds of years to break down"
+      },
+      {
+        "key": "d",
+        "text": "Mrs Naidoo is the principal"
+      }
+    ],
+    "hint": "What is the whole article about?"
+  },
+  {
+    "id": "ENGHL-G6-T1-03-01-W1",
+    "source": "data/questions/enghl/grade6-written.json",
+    "key": "summary-t1",
+    "language": "en",
+    "format": "on_paper",
+    "prompt": "On paper, summarise the newspaper article “Learners turn plastic into a garden”. Write 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.",
+    "readingOnly": true
+  },
+  {
+    "id": "ENGHL-G7-T1-02-04-W9",
+    "source": "data/questions/enghl/grade7-written.json",
+    "key": "summary-t1",
+    "language": "en",
+    "format": "on_paper",
+    "prompt": "On paper, summarise the article “Learners turn plastic into bricks” in 7 points. Give only the main ideas; leave out examples and what people said. Use full sentences and your own words, 70 to 80 words. Number your points 1 to 7; the numbers do not count as words.",
+    "readingOnly": true
+  },
+  {
+    "id": "ENGFAL-G4-T4-02-03-Q1",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Who wrote the article?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Thandi Mokoena"
+      },
+      {
+        "key": "b",
+        "text": "Kagiso"
+      },
+      {
+        "key": "c",
+        "text": "the primary school"
+      },
+      {
+        "key": "d",
+        "text": "a nursery"
+      }
+    ],
+    "hint": "Look for 'By'."
+  },
+  {
+    "id": "ENGFAL-G4-T4-02-03-Q4",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-blankets",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What does the first paragraph (the lead paragraph) do?",
+    "options": [
+      {
+        "key": "a",
+        "text": "It tells you the name of the writer."
+      },
+      {
+        "key": "b",
+        "text": "It describes the picture in the article."
+      },
+      {
+        "key": "c",
+        "text": "It gives a learner's own words."
+      },
+      {
+        "key": "d",
+        "text": "It answers who, what, where and when."
+      }
+    ],
+    "hint": "Read the paragraph that starts 'EAST LONDON'. What does it tell you?"
+  },
+  {
+    "id": "ENGFAL-G5-T1-02-04-Q1",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "When did the library open?",
+    "options": [
+      {
+        "key": "a",
+        "text": "on Monday"
+      },
+      {
+        "key": "b",
+        "text": "on Saturday"
+      },
+      {
+        "key": "c",
+        "text": "at 17:00"
+      },
+      {
+        "key": "d",
+        "text": "last year"
+      }
+    ],
+    "hint": "Scan the first paragraph."
+  },
+  {
+    "id": "ENGFAL-G5-T1-02-04-Q5",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-river",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "How was this year's clean-up different from last year's?",
+    "options": [
+      {
+        "key": "a",
+        "text": "There was less rubbish."
+      },
+      {
+        "key": "b",
+        "text": "There was more rubbish than last year."
+      },
+      {
+        "key": "c",
+        "text": "The learners worked for a longer time."
+      },
+      {
+        "key": "d",
+        "text": "Fewer learners came to help this year."
+      }
+    ],
+    "hint": "Compare the number of bags this year and last year."
+  },
+  {
+    "id": "ENGFAL-G6-T1-02-01-Q1",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-news",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "What is the article mainly about?",
+    "options": [
+      {
+        "key": "a",
+        "text": "a school netball team that reached the national finals"
+      },
+      {
+        "key": "b",
+        "text": "selling cakes on Fridays"
+      },
+      {
+        "key": "c",
+        "text": "a hotel in Johannesburg"
+      },
+      {
+        "key": "d",
+        "text": "playing sport in the rain"
+      }
+    ],
+    "hint": "Read the headline."
+  },
+  {
+    "id": "ENGFAL-G6-T1-02-01-Q6",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-news-river",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "How many bags of rubbish did the learners fill?",
+    "options": [
+      {
+        "key": "a",
+        "text": "40"
+      },
+      {
+        "key": "b",
+        "text": "65"
+      },
+      {
+        "key": "c",
+        "text": "4"
+      },
+      {
+        "key": "d",
+        "text": "11"
+      }
+    ],
+    "hint": "Scan the first paragraph for the number that goes with 'bags'."
+  },
+  {
+    "id": "ENGFAL-G7-T1-02-05-Q4",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-news-garden",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Skim the article. Which other headline would also fit it well?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Worms found in school soil"
+      },
+      {
+        "key": "b",
+        "text": "Local farmer buys a new tractor"
+      },
+      {
+        "key": "c",
+        "text": "School garden feeds learners"
+      },
+      {
+        "key": "d",
+        "text": "New principal starts at school"
+      }
+    ],
+    "hint": "A headline sums up what the whole article is about."
+  },
+  {
+    "id": "ENGFAL-G6-T1-03-01-W1",
+    "source": "data/questions/engfal/grade6-written.json",
+    "key": "t1-summary",
+    "language": "en",
+    "format": "on_paper",
+    "prompt": "On paper, summarise the newspaper article about the school garden in 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words.",
+    "readingOnly": true
+  },
+  {
+    "id": "AFRHL-G2-T4-04-03-Q6",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bome",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoeveel bome het die skool geplant?",
+    "options": [
+      {
+        "key": "a",
+        "text": "10"
+      },
+      {
+        "key": "b",
+        "text": "1"
+      },
+      {
+        "key": "c",
+        "text": "100"
+      }
+    ],
+    "hint": "Lees die eerste sin."
+  },
+  {
+    "id": "AFRHL-G4-T4-02-03-Q2",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wanneer het die leerders die bome geplant?",
+    "options": [
+      {
+        "key": "a",
+        "text": "verlede Vrydag"
+      },
+      {
+        "key": "b",
+        "text": "volgende week"
+      },
+      {
+        "key": "c",
+        "text": "elke week"
+      },
+      {
+        "key": "d",
+        "text": "gister"
+      }
+    ],
+    "hint": "Lees die eerste paragraaf."
+  },
+  {
+    "id": "AFRHL-G4-T4-02-03-Q4",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-koerant2",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wie het hierdie berig geskryf?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Pieter van Wyk"
+      },
+      {
+        "key": "b",
+        "text": "Zinhle Mokoena"
+      },
+      {
+        "key": "c",
+        "text": "mnr. Ismail Khan"
+      },
+      {
+        "key": "d",
+        "text": "Laerskool Soetwater"
+      }
+    ],
+    "hint": "Soek die by-reël: die reël wat met 'Deur' begin."
+  },
+  {
+    "id": "AFRHL-G5-T1-02-04-Q1",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter woord in die opskrif sê vir jou die berig gaan oor iemand wat iets nuuts gemaak het?",
+    "options": [
+      {
+        "key": "a",
+        "text": "uitvinder"
+      },
+      {
+        "key": "b",
+        "text": "jong"
+      },
+      {
+        "key": "c",
+        "text": "wen"
+      },
+      {
+        "key": "d",
+        "text": "toekenning"
+      }
+    ],
+    "hint": "Wat doen 'n uitvinder?"
+  },
+  {
+    "id": "AFRHL-G5-T1-02-04-Q5",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-bome",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wie het die boompies vir die skool gegee?",
+    "options": [
+      {
+        "key": "a",
+        "text": "die munisipaliteit"
+      },
+      {
+        "key": "b",
+        "text": "die ouers"
+      },
+      {
+        "key": "c",
+        "text": "mnr. Jacobs"
+      },
+      {
+        "key": "d",
+        "text": "die Graad 5-leerders"
+      }
+    ],
+    "hint": "Soek die woord 'geskenk' in die berig."
+  },
+  {
+    "id": "AFRHL-G6-T1-02-01-Q1",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat is die hoofgedagte van die koerantberig?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Graad 6-leerders het 'n byehotel gebou om bye na die skooltuin terug te bring"
+      },
+      {
+        "key": "b",
+        "text": "Die leerders het R350 ingesamel"
+      },
+      {
+        "key": "c",
+        "text": "Bamboesstokkies is hol"
+      },
+      {
+        "key": "d",
+        "text": "Mnr. Fourie is bang vir bye"
+      }
+    ],
+    "hint": "Waaroor gaan die hele berig, nie net een sin nie?"
+  },
+  {
+    "id": "AFRHL-G6-T1-02-01-Q6",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-boekbus",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoe gereeld sal elke skool die Boekbus kry?",
+    "options": [
+      {
+        "key": "a",
+        "text": "een keer elke twee weke"
+      },
+      {
+        "key": "b",
+        "text": "elke Dinsdag"
+      },
+      {
+        "key": "c",
+        "text": "twee keer elke week"
+      },
+      {
+        "key": "d",
+        "text": "een keer elke maand"
+      }
+    ],
+    "hint": "Soeklees: soek die paragraaf wat oor die skole se beurte gaan."
+  },
+  {
+    "id": "AFRHL-G7-T1-02-05-Q5",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-berig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Watter sin uit die berig gee die joernalis se eie mening?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Verlede Vrydag het hulle drie bankies in die park gebou."
+      },
+      {
+        "key": "b",
+        "text": "Die bankies is werklik 'n wonderlike prestasie."
+      },
+      {
+        "key": "c",
+        "text": "Die klub beplan om volgende jaar 'n tuinmuur te bou."
+      },
+      {
+        "key": "d",
+        "text": "'n Plaaslike bouer het die leerders gewys hoe om te bou."
+      }
+    ],
+    "hint": "Watter sin kan 'n mens nie nagaan nie, omdat dit sê wat iemand daarvan dink?"
+  },
+  {
+    "id": "AFRHL-G7-T1-02-04-W9",
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-mis",
+    "language": "af",
+    "format": "on_paper",
+    "prompt": "Skryf op papier 'n opsomming van die artikel “Water uit die mis” in 7 genommerde punte. Gee net die hoofgedagtes, nie voorbeelde of aanhalings nie. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 70 tot 80 woorde in volsinne en in jou eie woorde.",
+    "readingOnly": true
+  },
+  {
+    "id": "AFRFAL-G4-T4-02-03-Q1",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat is die opskrif van die koerantberig?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Skool plant 50 bome"
+      },
+      {
+        "key": "b",
+        "text": "Deur Pieter Botha"
+      },
+      {
+        "key": "c",
+        "text": "KIMBERLEY"
+      },
+      {
+        "key": "d",
+        "text": "Groen Gertjie"
+      }
+    ],
+    "hint": "Die opskrif is die titel bo-aan."
+  },
+  {
+    "id": "AFRFAL-G4-T4-02-03-Q5",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-daktuin",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat sê die eerste paragraaf (die hoofparagraaf) vir die leser?",
+    "options": [
+      {
+        "key": "a",
+        "text": "wie Zanele is en wat sy doen"
+      },
+      {
+        "key": "b",
+        "text": "hoe me. Fourie oor Zanele voel"
+      },
+      {
+        "key": "c",
+        "text": "waarheen die groente gaan"
+      },
+      {
+        "key": "d",
+        "text": "hoeveel emmers Zanele nou op die dak het"
+      }
+    ],
+    "hint": "Lees net die paragraaf direk ná die by-reël."
+  },
+  {
+    "id": "AFRFAL-G5-T1-02-04-Q1",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Hoeveel sakke vullis het die leerders altesaam opgetel?",
+    "options": [
+      {
+        "key": "a",
+        "text": "85"
+      },
+      {
+        "key": "b",
+        "text": "200"
+      },
+      {
+        "key": "c",
+        "text": "40"
+      },
+      {
+        "key": "d",
+        "text": "25"
+      }
+    ],
+    "hint": "Lees die tweede paragraaf."
+  },
+  {
+    "id": "AFRFAL-G6-T1-02-01-Q1",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Op watter datum is Erfenisdag?",
+    "options": [
+      {
+        "key": "a",
+        "text": "24 September"
+      },
+      {
+        "key": "b",
+        "text": "16 Junie"
+      },
+      {
+        "key": "c",
+        "text": "27 April"
+      },
+      {
+        "key": "d",
+        "text": "16 Desember"
+      }
+    ],
+    "hint": "Lees die eerste paragraaf."
+  },
+  {
+    "id": "AFRFAL-G6-T1-02-01-Q7",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-tuinberig",
+    "language": "af",
+    "format": "choose_one",
+    "prompt": "Wat het die skool met die eerste oes gedoen?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Die leerders het die groente by die mark verkoop."
+      },
+      {
+        "key": "b",
+        "text": "Die skool het die groente aan die ouetehuis geskenk."
+      },
+      {
+        "key": "c",
+        "text": "Elke leerder het 'n bietjie groente huis toe geneem."
+      },
+      {
+        "key": "d",
+        "text": "Die skool het die groente in Oktober in die tuin geplant."
+      }
+    ],
+    "hint": "Soek die paragraaf waarin die woord 'oes' staan."
+  },
+  {
+    "id": "AFRFAL-G4-T4-03-03-W1",
+    "source": "data/questions/afrfal/grade4-written.json",
+    "key": "opsom-bome",
+    "language": "af",
+    "format": "on_paper",
+    "prompt": "Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, hoekom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde.",
+    "readingOnly": true
+  },
+  {
+    "id": "AFRFAL-G7-T1-02-04-W9",
+    "source": "data/questions/afrfal/grade7-written.json",
+    "key": "opsom-houer",
+    "language": "af",
+    "format": "on_paper",
+    "prompt": "Skryf op papier 'n opsomming van die artikel “'n Biblioteek in 'n houer” in 7 genommerde punte. Gee net die hoofgedagtes. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.",
+    "readingOnly": true
   }
 ]
