@@ -1,16 +1,22 @@
-// R4.1: exact reviewed passage and question match, never a guess from the title.
-const reviewed = require("./storyReview.json");
+// SS1/SS2: exact frozen registry passage AND question matching; no inferred genres.
+const storyEntries = [
+  ...require("./story-enghl.json"),
+  ...require("./story-engfal.json"),
+  ...require("./story-afrhl.json"),
+  ...require("./story-afrfal.json"),
+];
 
-function storyForQuestion(question, allowStory) {
-  if (allowStory !== true || question?.type !== "tap") return false;
+function storyEntryForQuestion(question, allowStory) {
+  if (allowStory !== true || question?.type !== "tap") return null;
   const tap = question.tap;
-  if (!tap?.passage || typeof question.prompt !== "string") return false;
-  return reviewed.some(
-    (entry) =>
-      entry.title === tap.passage.title &&
-      entry.text === tap.passage.text &&
-      entry.questions.some((q) => q.prompt === question.prompt && q.format === tap.format),
-  );
+  if (!tap?.passage || typeof question.prompt !== "string") return null;
+  const matches = storyEntries.filter((entry) =>
+    entry.title === tap.passage.title && entry.text === tap.passage.text &&
+    entry.questions.some((q) => q.prompt === question.prompt && q.format === tap.format));
+  return matches.length === 1 ? matches[0] : null;
+}
+function storyForQuestion(question, allowStory) {
+  return !!storyEntryForQuestion(question, allowStory);
 }
 
-module.exports = { storyForQuestion };
+module.exports = { storyEntries, storyEntryForQuestion, storyForQuestion };
