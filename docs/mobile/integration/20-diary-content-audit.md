@@ -33,14 +33,14 @@ The data-only registry [mobile/diaryReview.json](../../../mobile/diaryReview.jso
 
 ## Required layout variants
 
-- **Uit Hannah se dagboek** (AFRFAL ): Two weekday-headed entries without a greeting.
-- **My weather diary** (ENGHL ): Five weekday observations, one per line; not a conventional personal diary.
-- **From 'Sipho and the Big Match': Sipho's diary** (ENGHL ): One date, separate greeting and three body paragraphs.
-- **From the novelette 'Ayanda's New School': Ayanda's diary** (ENGFAL ): One date, separate greeting and three body paragraphs.
-- **Mia se dagboek** (AFRHL ): One date, separate greeting, body and final signature.
-- **Uit 'Jabu se dagboek' - Hoofstuk 2** (AFRFAL ): Two dated entries, each with greeting and body in the same paragraph block; preserve single line breaks.
-- **Diary entry** (ENGHL ): One date, greeting and body share a block; signature shares last block. Also linked to one separate written question.
-- **Diary entry** (ENGFAL ): One date, separate greeting, body and final signature.
+- **Uit Hannah se dagboek** (AFRFAL 3): Two weekday-headed entries without a greeting.
+- **My weather diary** (ENGHL 3): Five weekday observations, one per line; not a conventional personal diary.
+- **From 'Sipho and the Big Match': Sipho's diary** (ENGHL 4): One date, separate greeting and three body paragraphs.
+- **From the novelette 'Ayanda's New School': Ayanda's diary** (ENGFAL 4): One date, separate greeting and three body paragraphs.
+- **Mia se dagboek** (AFRHL 5): One date, separate greeting, body and final signature.
+- **Uit 'Jabu se dagboek' - Hoofstuk 2** (AFRFAL 5): Two dated entries, each with greeting and body in the same paragraph block; preserve single line breaks.
+- **Diary entry** (ENGHL 7): One date, greeting and body share a block; signature shares last block. Also linked to one separate written question.
+- **Diary entry** (ENGFAL 7): One date, separate greeting, body and final signature.
 
 Preserve raw punctuation, whitespace, dates, repeated greetings and signatures. Do not synthesize a greeting for Hannah, insert dates, or split/merge source paragraphs destructively. The weather diary is explicitly categorized as observation-log; its simpler notebook treatment is a proposed design decision and must not be silently routed to the personal diary design. No new illustration is required for the observation log unless separately approved.
 
