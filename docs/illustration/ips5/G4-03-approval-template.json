@@ -99,7 +99,12 @@
       "inputFile": "g4-enghl-why-tortoise-carries-her-house-v01.png",
       "exactContentSha256": "a55977077ebd7fae76e12c8bee481ecf44acae28313ac981ad4c996923c95845",
       "questionSetSha256": "5c9a3c58b5099083140c9190bf8537249bdaf83911298b4b66d2aee079833478",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "3fbfa7c81bcd3228bc3bf6a9705fbc31c017f7bcdd991c141be5a31043dca551",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Fictional shell-less Tortoise beside her grass hut in the dry Karoo hills, Eagle in the distant sky; no feast or transformation. Founder approved; original PNG bytes and dimensions verified.",
+      "reviewNote": "Shell-less anatomy is a fictional depiction for the myth, not a representation of real tortoise anatomy."
     },
     {
       "source": "data/questions/enghl/grade4.json",
