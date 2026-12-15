@@ -1,0 +1,29 @@
+name: Mobile reading presentation verification
+
+on:
+  push:
+    branches:
+      - learners-mobile-development
+    paths:
+      - "mobile/DiaryReading.js"
+      - "mobile/diaryPresentation.cjs"
+      - "mobile/tests/diaryPresentation.test.cjs"
+      - "mobile/tests/diaryPreview.test.cjs"
+      - ".github/workflows/mobile-reading-presentation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reading-presentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen reading registry
+        run: node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
+      - name: Run diary presentation tests
+        run: node --test mobile/tests/diaryPresentation.test.cjs mobile/tests/diaryPreview.test.cjs
