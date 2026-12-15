@@ -92,4 +92,8 @@ test("PC1-A approved heading preserves dynamic title and grade, with safe image 
   const bytes = fs.readFileSync(path.join(__dirname, "../assets/practice-centre/practice-heading.webp"));
   assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
   assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  assert.equal(bytes.toString("ascii", 12, 16), "VP8X");
+  assert.ok(bytes[20] & 0x10, "Heading must retain transparency");
+  assert.equal(bytes.readUIntLE(24, 3) + 1, 1100);
+  assert.equal(bytes.readUIntLE(27, 3) + 1, 608);
 });
