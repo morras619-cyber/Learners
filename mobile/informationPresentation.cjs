@@ -63,7 +63,9 @@ function informationFlow(sections, measurements, height) {
     let valid = true;
     for (const line of m.lines) {
       if (typeof line.text !== "string" || !Number.isFinite(line.y) || !Number.isFinite(line.height)) { valid = false; break; }
-      if (m.top + m.bodyY + line.y + line.height > height + 1) break;
+      // A line that starts beside the picture may finish below its bottom.
+      // This avoids leaving an empty line beside the caption before full-width text.
+      if (m.top + m.bodyY + line.y >= height + 1) break;
       for (const ch of line.text) {
         if (/\s/u.test(ch)) continue;
         while (offset < section.body.length && /\s/u.test(section.body[offset])) offset++;
