@@ -140,7 +140,11 @@
       "inputFile": "g4-engfal-the-lost-shoe-v01.png",
       "exactContentSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
       "questionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "a4e5e411f8dcd7a34ed07d776836ba69488f24d1a36ea4f12fff044b0877262e",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Emma in school uniform in her home hallway holding one black school shoe, looking worried. No puppy, missing shoe or solution depicted. Founder approved standalone image."
     }
   ]
 }
