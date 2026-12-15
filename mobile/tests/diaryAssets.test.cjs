@@ -62,3 +62,10 @@ test("diary uses approved signs, rings and clip, not fixed page or placeholder a
   assert.ok(source.includes("renderFrame="));
   assert.ok(source.includes("line.raw"));
 });
+
+test("diary retains the approved teal reading progress header", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "LivePractice.js"), "utf8");
+  assert.ok(source.includes("readingShown && !!reading.illustration && !reading.diary"));
+  assert.ok(source.includes('readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" }'));
+  assert.ok(source.includes('readingFill: { backgroundColor: "#FFB84D" }'));
+});

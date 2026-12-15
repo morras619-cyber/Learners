@@ -55,7 +55,7 @@ function Notebook({ layout, fontScale }) {
   const blocks = diaryBlocks(layout.paragraphs, layout.diary);
   const spacing = LINE_HEIGHT * Math.max(1, fontScale || 1);
   const observation = layout.diary === "observation-log";
-  const ringCount = Math.max(0, Math.min(80, Math.floor((paperHeight - 16) / 40)));
+  const ringCount = Math.max(0, Math.min(80, Math.floor((paperHeight - 38) / 40) + 1));
   return (
     <View style={[s.cover, observation && s.logCover]}>
       <View
@@ -72,11 +72,11 @@ function Notebook({ layout, fontScale }) {
             <View key={i} style={[s.rule, { top: (i + 1) * spacing }]} />
           ))}
         </View>
-         <View style={s.blocks}>
+        <View style={s.blocks}>
           {blocks.map((lines, i) => (
             <Text key={i} style={s.body}>
               {lines.map((line, j) => (
-                <Text key={j} style={s[line.role]}>
+                <Text key={j} style={line.role === "body" ? undefined : s[line.role]}>
                   {j ? "\n" : ""}
                   {line.raw}
                 </Text>
