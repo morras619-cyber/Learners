@@ -111,7 +111,11 @@
       "inputFile": "g4-enghl-the-new-girl-v01.png",
       "exactContentSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
       "questionSetSha256": "1c595226af313e78adaa3683d68b3ca9416a9cc6e8dcefc93b1ebaf4fb9fde9a",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "804636c6e76460ee5f4e867b5bb20cf114e4537c7806d23d5954e82b2cda0a98",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Amahle sitting alone on low schoolyard wall looking down at her shoes, Naledi noticing her compassionately, three other girls skipping rope in the background. Founder approved standalone image; original PNG checksum measured locally."
     },
     {
       "source": "data/questions/engfal/grade4.json",
