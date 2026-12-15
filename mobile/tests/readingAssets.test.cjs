@@ -33,7 +33,7 @@ test("every runtime file matches the approved manifest (bytes and size)", () => 
   assert.deepEqual(
     fs
       .readdirSync(folder)
-      .filter((name) => name !== "diary" && name !== "newspaper")
+      .filter((name) => name !== "diary" && name !== "newspaper" && name !== "information")
       .sort(),
     manifest.map((item) => item.file).sort(),
   );
@@ -80,4 +80,9 @@ test("restricted graphics stay unused except the reviewed newspaper header icon"
     "category-story",
   ])
     assert.ok(!code.includes(name), name + " must stay unused until approved for a context");
+});
+
+test("information pilot reserves only the reviewed artwork folder before upload", () => {
+  assert.deepEqual(fs.readdirSync(path.join(folder, "information")).sort(), ["README.md", "index.js"]);
+  assert.ok(fs.readFileSync(path.join(folder, "information", "index.js"), "utf8").includes("baobab: null"));
 });

@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import PreviewConnection from "./PreviewConnection";
 import { Question } from "./LivePractice";
 import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
+import { InformationHeader, InformationPassage } from "./InformationReading";
 import { newspaperReady } from "./assets/reading/newspaper";
 const entries = require("./diaryReview.json");
 const fixtures = require("./diaryPreviewFixtures.json");
@@ -13,6 +14,8 @@ const poetryEntries = require("./poetryReview.json");
 const poetryFixtures = require("./poetryPreviewFixtures.json");
 const newspaperEntries = require("./newspaperReview.json");
 const newspaperFixtures = require("./newspaperPreviewFixtures.json");
+const informationEntries = require("./informationReview.json");
+const informationFixtures = require("./informationPreviewFixtures.json");
 const { readingLayout, parsePassage } = require("./readingPassage.cjs");
 
 function Action({ label, onPress }) {
@@ -52,9 +55,33 @@ function WrittenNewspaperSample({ fixture, onClose }) {
     </SafeAreaView>
   );
 }
+// Non-assessed visual review: shows the golden facts panel using only source sentences.
+function InformationDesignSample({ onClose }) {
+  const [width, setWidth] = useState(0);
+  const e = informationEntries[0];
+  const layout = { ...parsePassage({ title: e.title, text: e.text }), information: { art: e.art, headings: e.headings, language: e.language } };
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={s.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={s.track}><View style={s.fill} /></View>
+        <Text style={s.counter}>4/10</Text>
+      </View>
+      <ScrollView contentContainerStyle={s.menu} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+        {width > 40 && <>
+          <InformationHeader width={Math.min(width, 680) - 40} compact={false} label="Information" />
+          <Text style={s.body}>Design review only — not an assessed reading question.</Text>
+          <InformationPassage layout={layout} width={Math.min(width, 680) - 40} fontScale={1} designReview />
+        </>}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
-  const entry = [...entries, ...poetryEntries, ...newspaperEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
+  const entry = [...entries, ...poetryEntries, ...newspaperEntries, ...informationEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
   const question = {
     type: "tap",
     prompt: fixture.prompt,
@@ -70,6 +97,8 @@ function DiarySample({ fixture, onClose }) {
     allowPoetry: true,
     allowNewspaper: true,
     newspaperAssetsReady: newspaperReady,
+    allowInformation: true,
+    informationAssetsReady: true,
     allowStory: true,
     allowIllustration: true,
   });
@@ -87,7 +116,7 @@ function DiarySample({ fixture, onClose }) {
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
       </View>
-      {!reading?.newspaper && <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>}
+      {!reading?.newspaper && !reading?.information && <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>}
       <Question
         question={question}
         lang={fixture.language === "af" ? 1 : 0}
@@ -109,6 +138,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [selected, setSelected] = useState(null);
   const [poetrySubject, setPoetrySubject] = useState("featured");
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
+  if (selected?.informationDesign) return <InformationDesignSample onClose={() => setSelected(null)} />;
   if (selected) return selected.readingOnly ? <WrittenNewspaperSample key={selected.id} fixture={selected} onClose={() => setSelected(null)} /> : <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
   const rank = (f) => f.id === "ENGFAL-G4-T1-02-02-Q7" ? 0 : f.id === "ENGHL-G4-T1-02-02-Q7" ? 1 : 2;
   return (
@@ -159,6 +189,9 @@ export default function DiaryPreviewLauncher({ onClose }) {
           const grade = f.id.match(/-G([1-7])-/)[1];
           return <Action key={f.id} label={`Grade ${grade} · ${e.title}${f.readingOnly ? " · Written" : ""}`} onPress={() => setSelected(f)} />;
         })}
+        <Text style={s.title}>Information · pilot</Text>
+        {informationFixtures.map((f) => <Action key={f.id} label="Grade 5 · The Baobab Tree" onPress={() => setSelected(f)} />)}
+        <Action label="The Baobab Tree · Key facts design review" onPress={() => setSelected({ informationDesign: true })} />
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>

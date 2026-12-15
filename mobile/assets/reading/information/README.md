@@ -1,0 +1,3 @@
+# RG3B.4 information illustration pilot
+
+Upload information-baobab.webp here. Required dimensions: 600 × 480 px (5:4 landscape), WebP. The approved illustration crop is 99464 bytes, Git blob e52e90d01795f647273eb8ef6fdfbcd906d01251. It contains no labels, captions or frame; the app supplies the caption and cream frame. Once verified, register the static require in index.js, update asset tests and activate the live pilot. Until then the no-login preview displays a proportional placeholder and original description. Q4 and Q7 retain the old delivery. This is the proposed pilot image contract, pending native founder acceptance; diagrams may require a different aspect ratio.

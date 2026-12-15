@@ -26,4 +26,4 @@ jobs:
       - name: Verify frozen reading registry
         run: node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
       - name: Run reading presentation regression tests
-        run: node --test mobile/tests/diaryPresentation.test.cjs mobile/tests/diaryPreview.test.cjs mobile/tests/poetryPresentation.test.cjs mobile/tests/newspaperPresentation.test.cjs
+        run: node --test mobile/tests/diaryPresentation.test.cjs mobile/tests/diaryPreview.test.cjs mobile/tests/poetryPresentation.test.cjs mobile/tests/newspaperPresentation.test.cjs mobile/tests/informationPresentation.test.cjs

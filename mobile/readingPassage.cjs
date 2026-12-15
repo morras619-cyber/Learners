@@ -17,6 +17,7 @@ const { illustrationForQuestion } = require("./storyIllustrations.cjs");
 const { diaryForQuestion } = require("./diaryPresentation.cjs");
 const { poetryForQuestion } = require("./poetryPresentation.cjs");
 const { newspaperForQuestion } = require("./newspaperPresentation.cjs");
+const { informationForQuestion } = require("./informationPresentation.cjs");
 
 const SEPARATOR = "\n\n";
 const BYLINE = /^(Deur|By) [^\n]{1,60}(?<![.!?])$/;
@@ -81,7 +82,7 @@ function joinPassage(layout) {
 // The two-view layout for this question, or null for the unchanged screen.
 function readingLayout(
   question,
-  { allowDrama = false, allowStory = false, allowIllustration = false, allowDiary = false, allowPoetry = false, allowNewspaper = false, newspaperAssetsReady = false } = {},
+  { allowDrama = false, allowStory = false, allowIllustration = false, allowDiary = false, allowPoetry = false, allowNewspaper = false, newspaperAssetsReady = false, allowInformation = false, informationAssetsReady = false } = {},
 ) {
   const tap = question?.type === "tap" ? question.tap : null;
   if (!tap?.passage || !READING_FORMATS.has(tap.format)) return null;
@@ -98,6 +99,11 @@ function readingLayout(
     const newspaper = !diary && newspaperForQuestion(question, allowNewspaper, newspaperAssetsReady);
     if (newspaper) {
       layout.newspaper = newspaper;
+      return layout;
+    }
+    const information = !diary && informationForQuestion(question, allowInformation, informationAssetsReady);
+    if (information) {
+      layout.information = information;
       return layout;
     }
     if (!diary && storyForQuestion(question, allowStory)) layout.story = true;
@@ -117,6 +123,7 @@ const CHROME = {
   diaryBoard: ["Diary", "Dagboek"],
   poetryBoard: ["Poetry", "Poësie"],
   newspaperBoard: ["Newspaper", "Koerant"],
+  informationBoard: ["Information", "Inligting"],
   instruction: [
     "Read the passage and answer the question.",
     "Lees die leesstuk en beantwoord die vraag.",

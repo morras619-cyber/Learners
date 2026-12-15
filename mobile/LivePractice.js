@@ -7,6 +7,7 @@ import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
+import { informationReady } from "./assets/reading/information";
 const { answerFor, supported } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
@@ -447,6 +448,8 @@ export default function LivePractice({
         allowPoetry: view.noHints === false && !view.help,
         allowNewspaper: view.noHints === false && !view.help,
         newspaperAssetsReady: newspaperReady,
+        allowInformation: view.noHints === false && !view.help,
+        informationAssetsReady: informationReady,
         // Normal reading includes pictures; existing no-hints challenges stay unchanged.
         allowIllustration: view.noHints === false,
       })

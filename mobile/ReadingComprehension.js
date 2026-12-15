@@ -29,6 +29,7 @@ import { StoryHeader, StoryPassage } from "./StoryReading";
 import { DiaryHeader, DiaryPassage } from "./DiaryReading";
 import { PoetryHeader, PoetryPassage } from "./PoetryReading";
 import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
+import { InformationHeader, InformationPassage } from "./InformationReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 const { bannerSize } = require("./illustratedReadingLayout.cjs");
@@ -168,14 +169,17 @@ export default function ReadingComprehension({
   const illustrated = story && !!layout.illustration;
   const poetry = !!layout.poetry;
   const newspaper = !!layout.newspaper;
-  const diaryChrome = illustrated || diary || poetry || newspaper;
+  const information = !!layout.information;
+  const diaryChrome = illustrated || diary || poetry || newspaper || information;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
     <View
       style={[s.root, diaryChrome && s.illustratedRoot, hidden && { display: "none" }]}
     >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {newspaper ? (
+        {information ? (
+          <InformationHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.informationBoard} />
+        ) : newspaper ? (
           <NewspaperHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.newspaperBoard} />
         ) : poetry ? (
           <PoetryHeader
@@ -276,11 +280,13 @@ export default function ReadingComprehension({
             s.card,
             story && !illustrated && s.storyCard,
             illustrated && s.illustratedCard,
-            (diary || poetry || newspaper) && s.diaryCard,
-            newspaper && { padding: 0, borderWidth: 0 },
+            (diary || poetry || newspaper || information) && s.diaryCard,
+            (newspaper || information) && { padding: 0, borderWidth: 0 },
           ]}
         >
-          {newspaper ? (
+          {information ? (
+            <InformationPassage layout={layout} width={frameWidth - gutter * 2} fontScale={fontScale} />
+          ) : newspaper ? (
             <NewspaperPassage layout={layout} width={frameWidth - gutter * 2} fontScale={fontScale} />
           ) : poetry ? (
             <PoetryPassage layout={layout} />
