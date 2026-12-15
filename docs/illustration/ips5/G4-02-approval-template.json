@@ -96,7 +96,12 @@
       "inputFile": "g4-enghl-how-the-zebra-got-its-stripes-v01.png",
       "exactContentSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
       "questionSetSha256": "26597cf9396b66fbcb7e58872df77a61f31f23e91f541644bd7e68920d932803",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "fb19a48c200cf7ddd50aa7dbd2bbd0dd808a8bc147d74c9053a984e550e1a575",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Proud unstriped white Zebra in sunny savanna, with Baboon seated on a distant rock. No fire, waterhole, confrontation or transformation; founder approved.",
+      "reviewNote": "Stylized white zebra has horse-like features and the distant primate has a colorful muzzle; visual approval retained."
     },
     {
       "source": "data/questions/enghl/grade4.json",
