@@ -115,43 +115,43 @@
     }
   ],
   "genreCounts": {
-    "story": 290,
-    "description": 7,
-    "notice": 24,
-    "schedule": 7,
-    "weather": 24,
-    "data": 35,
-    "instructions": 40,
-    "poetry": 82,
     "advertisement": 37,
-    "recount": 6,
-    "recipe": 20,
-    "letter": 6,
-    "information": 80,
-    "reference": 9,
-    "directions": 9,
-    "diary": 8,
-    "dialogue": 11,
-    "newspaper": 35,
-    "mixed": 8,
-    "drama": 31,
-    "mindmap": 2,
-    "email": 9,
-    "report": 8,
-    "message": 4,
-    "map": 8,
-    "review": 7,
-    "comic": 13,
-    "form": 5,
-    "social_media": 4,
-    "minutes": 5,
-    "speech": 2,
     "broadcast": 1,
-    "magazine": 1,
-    "infographic": 3,
+    "comic": 13,
+    "data": 35,
+    "description": 7,
+    "dialogue": 11,
+    "diary": 8,
+    "directions": 9,
+    "drama": 31,
+    "email": 9,
+    "form": 5,
+    "information": 79,
+    "instructions": 40,
+    "letter": 6,
+    "map": 7,
+    "message": 4,
+    "mindmap": 3,
+    "minutes": 5,
+    "mixed": 10,
+    "newspaper": 35,
+    "notice": 24,
+    "poetry": 82,
+    "recipe": 20,
+    "recount": 6,
+    "reference": 9,
+    "report": 8,
+    "review": 7,
+    "schedule": 7,
+    "social_media": 4,
+    "speech": 2,
+    "story": 290,
+    "weather": 24,
     "cartoon": 3,
+    "infographic": 2,
+    "rubric": 1,
     "rules": 2,
-    "rubric": 1
+    "magazine": 1
   },
   "subjects": [
     {
@@ -274,10 +274,11 @@
         "drama": 8,
         "email": 2,
         "infographic": 1,
-        "information": 43,
+        "information": 42,
         "instructions": 14,
         "map": 2,
         "message": 1,
+        "mindmap": 1,
         "minutes": 1,
         "newspaper": 9,
         "notice": 7,
@@ -321,15 +322,13 @@
         "drama": 7,
         "email": 2,
         "form": 1,
-        "infographic": 1,
         "information": 10,
         "instructions": 6,
         "letter": 1,
         "magazine": 1,
-        "map": 1,
         "message": 2,
         "minutes": 1,
-        "mixed": 2,
+        "mixed": 4,
         "newspaper": 7,
         "notice": 3,
         "poetry": 15,
@@ -461,6 +460,27 @@
         "from": "magazine",
         "to": "information",
         "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
+        "title": "Infografika: Water in Suid-Afrika",
+        "from": "infographic",
+        "to": "mixed",
+        "reason": "Questions assess both the infographic and the distinct attributed tweet. Use the established mixed-text primary genre, preserving the two source components."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die skoolkamp",
+        "from": "map",
+        "to": "mixed",
+        "reason": "Questions separately assess map orientation and the explicitly headed KAMPREËLS block. Use mixed primary genre; preserve both."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+        "from": "information",
+        "to": "mindmap",
+        "reason": "Source explicitly has a central topic and four labelled branches; linked questions directly assess the mindmap structure and branch placement. Use mindmap primary genre, not generic information."
       }
     ],
     "subtypeChanges": [
@@ -1675,10 +1695,10 @@
       {
         "id": "AFRHL-G7-CORE-T3-NAVORSING-AF",
         "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
-        "genre": "information",
+        "genre": "mindmap",
         "from": null,
         "to": "mind_map_notes",
-        "reason": "Explicit central topic and four branches; questions assess branch placement and mind-map structure."
+        "reason": "Source explicitly has a central topic and four labelled branches; linked questions directly assess the mindmap structure and branch placement. Use mindmap primary genre, not generic information."
       },
       {
         "id": "AFRHL-G7-CORE-T3-TWIETS-AF",
@@ -1787,18 +1807,18 @@
       {
         "id": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
         "title": "Infografika: Water in Suid-Afrika",
-        "genre": "infographic",
+        "genre": "mixed",
         "from": null,
         "to": "infographic_with_social_post",
-        "reason": "Explicit graphic, column chart, icons and separate tweet."
+        "reason": "Questions assess both the infographic and the distinct attributed tweet. Use the established mixed-text primary genre, preserving the two source components."
       },
       {
         "id": "AFRFAL-G7-CORE-T4-KAART-AF",
         "title": "Kaart van die skoolkamp",
-        "genre": "map",
+        "genre": "mixed",
         "from": null,
         "to": "map_description_with_rules",
-        "reason": "Spatial map description combined with explicit camp rules; preserve both."
+        "reason": "Questions separately assess map orientation and the explicitly headed KAMPREËLS block. Use mixed primary genre; preserve both."
       },
       {
         "id": "AFRFAL-G7-CORE-T4-EPOS-AF",
@@ -1849,6 +1869,16 @@
       "AFRHL-G7-CORE-T1-GEDIG-AF": [
         {
           "note": "AFRHL-G7-T1-02-02-Q1: asks which line repeats in every stanza, but the final stanza changes 'die son is op' to 'die son kom op'. Written companion W2 correctly says '(amper) herhaal'. Review wording separately; no source or marking change."
+        }
+      ],
+      "AFRHL-G7-CORE-T4-GRAFIEK-AF": [
+        {
+          "note": "AFRHL-G7-T4-02-04-W1 calls 14/32 the majority (largest category, not a majority); Q3 and W1 imply daily reading frequency, but the survey asks what learners read most at home. Review separately."
+        }
+      ],
+      "AFRHL-G7-CORE-T4-KENNISGEWING-AF": [
+        {
+          "note": "AFRHL-G7-T4-02-02-Q8 compares this notice with the separate Ekoklub minutes. Verify both passages are available at question time; no source or marking change."
         }
       ]
     },

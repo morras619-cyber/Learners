@@ -25,15 +25,13 @@
       "drama": 7,
       "email": 2,
       "form": 1,
-      "infographic": 1,
       "information": 10,
       "instructions": 6,
       "letter": 1,
       "magazine": 1,
-      "map": 1,
       "message": 2,
       "minutes": 1,
-      "mixed": 2,
+      "mixed": 4,
       "newspaper": 7,
       "notice": 3,
       "poetry": 15,
@@ -7407,7 +7405,7 @@
       "key": "t3-infografika",
       "language": "af",
       "title": "Infografika: Water in Suid-Afrika",
-      "genre": "infographic",
+      "genre": "mixed",
       "subtype": "infographic_with_social_post",
       "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
@@ -7456,9 +7454,21 @@
       "verificationNotes": [],
       "originalGenre": "infographic",
       "runtimeEligible": false,
-      "semanticDecision": "Explicit graphic, column chart, icons and separate tweet.",
+      "semanticDecision": "Questions assess both the infographic and the distinct attributed tweet. Use the established mixed-text primary genre, preserving the two source components.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "components": [
+        {
+          "genre": "infographic",
+          "startParagraph": 0,
+          "endParagraph": 6
+        },
+        {
+          "genre": "social_media",
+          "startParagraph": 7,
+          "endParagraph": 7
+        }
+      ]
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-KAART-AF",
@@ -7467,7 +7477,7 @@
       "key": "t4-kaart",
       "language": "af",
       "title": "Kaart van die skoolkamp",
-      "genre": "map",
+      "genre": "mixed",
       "subtype": "map_description_with_rules",
       "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
@@ -7516,9 +7526,21 @@
       "verificationNotes": [],
       "originalGenre": "map",
       "runtimeEligible": false,
-      "semanticDecision": "Spatial map description combined with explicit camp rules; preserve both.",
+      "semanticDecision": "Questions separately assess map orientation and the explicitly headed KAMPREËLS block. Use mixed primary genre; preserve both.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "components": [
+        {
+          "genre": "map",
+          "startParagraph": 0,
+          "endParagraph": 1
+        },
+        {
+          "genre": "rules",
+          "startParagraph": 2,
+          "endParagraph": 2
+        }
+      ]
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-NOTULE-AF",
