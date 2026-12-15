@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 668,
-  "targetedQuestionRows": 3073,
-  "remainingSemanticPassages": 179,
-  "remainingSemanticQuestions": 794,
+  "targetedGenreReviewed": 698,
+  "targetedQuestionRows": 3221,
+  "remainingSemanticPassages": 149,
+  "remainingSemanticQuestions": 646,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -299,9 +299,9 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 139,
-      "targetedGenreReviewed": 89,
-      "semanticPending": 51,
-      "targetedQuestionRows": 461,
+      "targetedGenreReviewed": 119,
+      "semanticPending": 21,
+      "targetedQuestionRows": 609,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
@@ -338,7 +338,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–5, all four language subjects and associated written banks; Grade 6 English HL/FAL and Afrikaans HL (partial Grade 6 checkpoint)",
+    "scope": "Grades 1–6, all four language subjects and associated written banks",
     "perGrade": {
       "1": {
         "records": 85,
@@ -364,10 +364,15 @@
         "records": 118,
         "questions": 502,
         "newlyReviewed": 116
+      },
+      "6": {
+        "records": 122,
+        "questions": 622,
+        "newlyReviewed": 120
       }
     },
-    "newlyReviewed": 649,
-    "newlyReviewedQuestions": 2989,
+    "newlyReviewed": 679,
+    "newlyReviewedQuestions": 3137,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1264,6 +1269,102 @@
         "from": null,
         "to": "event_poster",
         "reason": "Community clean-up notice with date, meeting place, supplies and persuasive design; not a sales advert. Linked questions compare it to the commercial advertisement."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+        "title": "Erfenisdag: leerders deel hul voedsel en kultuur",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Photo description is part of the original article and linked prompts explicitly assess the photographer's choice."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T2-WEER-AF",
+        "title": "Die weer: Saterdag 15 Junie",
+        "genre": "weather",
+        "from": null,
+        "to": "weather_map_description",
+        "reason": "Source explicitly describes a South African map with weather symbols and adds temperature ranges, warning and sunrise/sunset times."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die drama",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository definitions of drama and staging techniques; not a drama script."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-RESENSIE-AF",
+        "title": "Resensie: 'Koning Kobus van die Klein-Karoo'",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Named reviewer assesses acting, costumes, music and pacing, with star rating."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T4-AANWYSINGS-AF",
+        "title": "Hoe kom ek by die biblioteek?",
+        "genre": "directions",
+        "from": null,
+        "to": "paired_directions",
+        "reason": "Two versions of directions, precise numbered steps versus deliberately vague prose; comparison is directly assessed."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+        "title": "Tuin vol groente, hande vol werk",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Bracketed photograph description directly assessed by prediction and photo-choice questions."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-BOEKRUIL-AF",
+        "title": "Plakkaat: Boekruildag",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "Book exchange announcement, conditions, date and persuasive visual features; no commercial sale."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T2-TWEERESEPTE-AF",
+        "title": "Twee resepte",
+        "genre": "recipe",
+        "from": null,
+        "to": "paired_recipes",
+        "reason": "Two recipes with separate ingredients and methods; linked questions compare shared features."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-SUIKERBEKKIE-AF",
+        "title": "Hoekom die suikerbekkie so mooi blink",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin story explicitly explains the sugarbird's plumage; two linked prompts call it a myth."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-GEDIGNOTAS-AF",
+        "title": "Navorsingsnotas: Die gedig",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Definitions of poetry features and visual techniques with a mind-map tip; not a poem or completed mind map."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-TWEERESENSIES-AF",
+        "title": "Twee resensies: 'Die wolkie wat nie wou reën nie'",
+        "genre": "review",
+        "from": null,
+        "to": "paired_theatre_reviews",
+        "reason": "Two attributed reviews with distinct ratings and contrasting opinions of stage decor."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T4-KLIPBRUG-AF",
+        "title": "Die klipbrug van twee dorpe",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "legend",
+        "reason": "Traditional account of the origin of a bridge and continuing custom; all three linked prompts call it a legend."
       }
     ],
     "questionContentFlags": {
@@ -1284,17 +1385,7 @@
       ]
     },
     "remainingGrades": [
-      6,
       7
-    ],
-    "partialGrade6": {
-      "completedSubjects": [
-        "enghl",
-        "engfal",
-        "afrhl"
-      ],
-      "newlyReviewed": 90,
-      "newlyReviewedQuestions": 462
-    }
+    ]
   }
 }
