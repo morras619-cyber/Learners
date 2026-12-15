@@ -1,5 +1,5 @@
 import { WRAGGIES } from "./brandTheme";
-import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel } from "./PremiumUI";
+import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel, useGraphicSurface } from "./PremiumUI";
 import { Ionicons } from "@expo/vector-icons";
 import { mascotExpression } from "./mascotAssets";
 import Mascot from "./Mascot";
@@ -260,24 +260,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
       )}
       <View style={s.grid}>
         {centres.map((c) => (
-          <Pressable
-            key={c[0]}
-            accessibilityRole="button"
-            accessibilityLabel={c[lang ? 3 : 2]}
-            onPress={() => open(c[0])}
-            style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" }, graphicsReady && s.graphicTile, pressed && premium.pressed]}
-          >
-            {graphicsReady && <GraphicBackdrop source={graphics.tile} />}
-            <View style={[premium.tileWell, { backgroundColor: c[6] }, graphicsReady && s.graphicTileWell]}>
-              <Image
-                source={art[c[0]]}
-                style={[s.art, responsive.wide && { height: 120 }]}
-                resizeMode="contain"
-                accessible={false}
-              />
-            </View>
-            <View style={[premium.tileCaption, graphicsReady && s.graphicTileCaption]}><Text style={[s.label, graphicsReady && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text></View>
-          </Pressable>
+          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} />
         ))}
       </View>
       <WoodenSign light>
@@ -292,6 +275,24 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
         </View>
       </WoodenSign>
     </View>
+  );
+}
+function DashboardTile({ c, lang, open, responsive }) {
+  const surface = useGraphicSurface();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={c[lang ? 3 : 2]}
+      onPress={() => open(c[0])} onLayout={surface.onLayout}
+      style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" },
+        graphicsReady && s.graphicTile, graphicsReady && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
+      {graphicsReady && <GraphicBackdrop source={graphics.tile} surface={surface} />}
+      <View style={[premium.tileWell, { backgroundColor: c[6] }, graphicsReady && s.graphicTileWell]}>
+        <Image source={art[c[0]]} style={[s.art, responsive.wide && { height: 120 }]}
+          resizeMode="contain" accessible={false} />
+      </View>
+      <View style={[premium.tileCaption, graphicsReady && surface.loaded && s.graphicTileCaption]}>
+        <Text style={[s.label, graphicsReady && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
+      </View>
+    </Pressable>
   );
 }
 const s = StyleSheet.create({
@@ -327,10 +328,11 @@ const s = StyleSheet.create({
   missionCopy: { flex: 1, minWidth: 0, gap: 8 },
   missionAction: { flexDirection: "row", gap: 3 },
   actionLabel: { flex: 1, textAlign: "center", fontSize: 14 },
-  graphicTile: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+  loadedTile: { backgroundColor: "transparent" },
+  graphicTile: { borderWidth: 0, borderBottomWidth: 0,
     shadowOpacity: 0, elevation: 0, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 12, minHeight: 130 },
   graphicTileWell: { borderRadius: 9, marginBottom: 2 },
-  graphicTileCaption: { backgroundColor: "transparent", borderWidth: 0, minHeight: 31, paddingVertical: 1 },
+  graphicTileCaption: { backgroundColor: "transparent", borderColor: "transparent", borderTopColor: "transparent", borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: "transparent" },
   graphicTileText: { fontSize: 13 },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {

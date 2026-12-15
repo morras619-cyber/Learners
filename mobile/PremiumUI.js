@@ -2,38 +2,47 @@ import React from "react";
 import { Image, ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
 import { WRAGGIES } from "./brandTheme";
 const wood = require("./assets/adventure/wood.webp");
-export const graphics = require("./premiumGraphics.cjs");
-export const graphicsReady = ["gold", "teal", "hanging", "mission", "tile"].every((key) => !!graphics[key]);
+export const graphics = Object.freeze({
+  gold: require("./assets/premium/gold.png"),
+  teal: require("./assets/premium/teal.png"),
+  hanging: require("./assets/premium/hanging.png"),
+  mission: require("./assets/premium/mission.png"),
+  tile: require("./assets/premium/tile.png"),
+});
+export const graphicsReady = [ "gold", "teal", "hanging", "mission", "tile" ].every((key) => graphics[key] != null);
 
-// Artwork is decorative only: the native container retains text, actions and accessibility.
-export function GraphicBackdrop({ source }) {
-  // The absolute host is sized by the native control, not by the PNG. Never
-  // let the source's intrinsic pixel dimensions participate in Yoga layout.
+// Measure the real content-bearing parent; never measure the decorative image itself.
+// Native fallback surfaces remain visible until the bundled PNG reports a successful load.
+export function useGraphicSurface() {
   const [frame, setFrame] = React.useState(null);
-  const measure = (event) => {
+  const [loaded, setLoaded] = React.useState(false);
+  const onLayout = React.useCallback((event) => {
     const { width, height } = event.nativeEvent.layout;
-    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
-      setFrame(null);
-      return;
-    }
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return;
     setFrame((previous) => previous?.width === width && previous?.height === height
       ? previous : { width, height });
-  };
+  }, []);
+  const onLoad = React.useCallback(() => setLoaded(true), []);
+  const onError = React.useCallback(() => setLoaded(false), []);
+  return { frame, loaded, onLayout, onLoad, onError };
+}
+export function GraphicBackdrop({ source, surface }) {
+  if (!surface.frame || source == null) return null;
   return (
     <View pointerEvents="none" accessible={false} accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants" onLayout={measure} style={s.backdropHost}>
-      {frame && source?.uri && (
-        <Image accessible={false} source={{ uri: source.uri }} resizeMode="stretch"
-          style={[s.backdropImage, frame]} />
-      )}
+      importantForAccessibility="no-hide-descendants" style={[s.backdropHost, surface.frame]}>
+      <Image accessible={false} source={source} resizeMode="stretch"
+        onLoad={surface.onLoad} onError={surface.onError}
+        style={[s.backdropImage, surface.frame]} />
     </View>
   );
 }
-
 export function MissionPanel({ children, style }) {
+  const surface = useGraphicSurface();
   return (
-    <View style={[style, graphicsReady && s.graphicMission]}>
-      {graphicsReady && <GraphicBackdrop source={graphics.mission} />}
+    <View onLayout={surface.onLayout} style={[style, graphicsReady && s.graphicMission,
+      graphicsReady && surface.loaded && s.loadedSurface]}>
+      {graphicsReady && <GraphicBackdrop source={graphics.mission} surface={surface} />}
       {children}
     </View>
   );
@@ -87,21 +96,23 @@ export const premium = StyleSheet.create({
   },
 });
 export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold", useGraphic = true }) {
+  const surface = useGraphicSurface();
   const showGraphic = graphicsReady && useGraphic;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
+      accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} onLayout={surface.onLayout}
       style={({ pressed }) => [premium.goldButton, variant === "teal" && s.tealButton, style,
-        showGraphic && s.graphicButton, pressed && premium.pressed, disabled && premium.disabled]}>
-      {showGraphic && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} />}
+        showGraphic && s.graphicButton, showGraphic && surface.loaded && s.loadedSurface, pressed && premium.pressed, disabled && premium.disabled]}>
+      {showGraphic && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} surface={surface} />}
       {children}
     </Pressable>
   );
 }
 export function WoodenSign({ children, style, light = false, hanging = false }) {
+  const surface = useGraphicSurface();
   if (graphicsReady && hanging && !light) {
-    return <View style={[s.signWrap, style, s.graphicHanging]}>
-      <GraphicBackdrop source={graphics.hanging} />
+    return <View onLayout={surface.onLayout} style={[s.signWrap, style, s.graphicHanging, surface.loaded && s.loadedSurface]}>
+      <GraphicBackdrop source={graphics.hanging} surface={surface} />
       {children}
     </View>;
   }
@@ -124,15 +135,16 @@ export function GradePlaque({ children }) {
   return <View style={[premium.plaque, s.grade]}><Text style={s.gradeText}>{children}</Text></View>;
 }
 const s = StyleSheet.create({
-  backdropHost: { ...StyleSheet.absoluteFillObject, overflow: "hidden" },
+  backdropHost: { position: "absolute", top: 0, left: 0, overflow: "hidden" },
   backdropImage: { position: "absolute", top: 0, left: 0 },
-  graphicButton: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+  loadedSurface: { backgroundColor: "transparent", borderColor: "transparent", borderTopColor: "transparent", borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: "transparent" },
+  graphicButton: { borderWidth: 0, borderBottomWidth: 0,
     shadowOpacity: 0, elevation: 0, flexGrow: 0, flexShrink: 0, minHeight: 49, paddingHorizontal: 14, paddingTop: 7, paddingBottom: 11 },
   tealButton: { backgroundColor: WRAGGIES.teal, borderTopColor: "#438A80", borderLeftColor: "#357C72",
     borderRightColor: "#054140", borderBottomColor: "#032C2C" },
-  graphicMission: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+  graphicMission: { borderWidth: 0, borderBottomWidth: 0,
     shadowOpacity: 0, elevation: 0, minHeight: 142, paddingTop: 25, paddingBottom: 17, paddingHorizontal: 18 },
-  graphicHanging: { minHeight: 118, paddingTop: 36, paddingBottom: 10, paddingHorizontal: 15,
+  graphicHanging: { backgroundColor: "#8D5029", borderRadius: 16, minHeight: 118, paddingTop: 36, paddingBottom: 10, paddingHorizontal: 15,
     gap: 4, alignItems: "center" },
   signWrap: { justifyContent: "center", minWidth: 0 },
   wood: {
@@ -143,8 +155,8 @@ const s = StyleSheet.create({
     ...shadow(0.3, 5, 4),
   },
   woodImage: { borderRadius: 14 },
-  light: { backgroundColor: "#DCA35F", borderBottomColor: "#98602C" },
-  warmOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(255, 207, 125, 0.76)", borderRadius: 13 },
+  light: { backgroundColor: "#FDE2B6", borderBottomColor: "#98602C" },
+  warmOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(255, 218, 155, 0.88)", borderRadius: 13 },
   ropeRow: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 25, marginBottom: -4, zIndex: 1 },
   rope: { width: 8, height: 17, borderRadius: 4, backgroundColor: "#BD8240", borderColor: "#EAC188", borderWidth: 1, overflow: "hidden" },
   ropeHighlight: { width: 3, flex: 1, backgroundColor: "#F3D7A5", transform: [{ rotate: "15deg" }] },
