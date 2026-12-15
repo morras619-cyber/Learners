@@ -1,6 +1,7 @@
 // R3: presentation only. No answer data, interaction, or new instructional text.
 import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 const { dramaRows, dramaSegments } = require("./dramaPresentation.cjs");
 
 const TOP = require("./assets/reading-drama/curtain-top.webp");
@@ -96,11 +97,11 @@ export function DramaPassage({ layout }) {
       {layout.paragraphs.map((paragraph, i) => (
         <View key={i} style={s.group}>
           {dramaRows(paragraph.raw).map((row, j) => {
-            if (row.kind === "cast" || row.kind === "stage") {
+            if (row.kind === "cast" || row.kind === "stage" || row.kind === "sound") {
               const cast = row.kind === "cast";
               return (
                 <View key={j} style={[s.info, cast ? s.cast : s.stage]}>
-                  <Art source={cast ? CAST : STAGE} style={s.icon} />
+                  {row.kind === "sound" ? <Ionicons name="volume-high-outline" size={27} color={C.muted} style={s.icon} accessible={false} /> : <Art source={cast ? CAST : STAGE} style={s.icon} />}
                   <Text style={[s.body, s.infoText, !cast && s.direction]}>
                     {row.speaker ? <Text style={s.bold}>{row.speaker}</Text> : null}
                     {row.rest}
