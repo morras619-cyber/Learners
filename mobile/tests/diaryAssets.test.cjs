@@ -65,8 +65,15 @@ test("diary retains the approved teal reading progress header", () => {
   assert.ok(source.includes("readingShown && (!!reading.illustration || reading.storyPlaceholder === true) && !reading.diary"));
   assert.ok(
     source.includes(
-      'readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: "#105B56" }',
+      'readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: WRAGGIES.teal }',
     ),
   );
-  assert.ok(source.includes('readingFill: { backgroundColor: "#FFB84D" }'));
+  assert.ok(source.includes('readingFill: { backgroundColor: WRAGGIES.gold }'));
+  assert.ok(source.includes('import { WRAGGIES } from "./brandTheme";'));
+  const theme = fs.readFileSync(path.join(__dirname, "..", "brandTheme.js"), "utf8");
+  assert.match(theme, /teal: "#075353"/);
+  assert.match(theme, /gold: "#FDCB7E"/);
+  const preview = fs.readFileSync(path.join(__dirname, "..", "DiaryPreviewLauncher.js"), "utf8");
+  assert.match(preview, /header: \{ backgroundColor: WRAGGIES\.teal,/);
+  assert.match(preview, /fill: \{[^}]*backgroundColor: WRAGGIES\.gold/);
 });
