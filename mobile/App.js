@@ -1,4 +1,5 @@
 import { WRAGGIES } from "./brandTheme";
+import { premium } from "./PremiumUI";
 // M22_LAYOUT
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -418,6 +419,7 @@ function Learner() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.teal },
   header: {
+    ...premium.header,
     backgroundColor: C.teal,
     flexDirection: "row",
     alignItems: "center",
@@ -425,8 +427,8 @@ const s = StyleSheet.create({
     paddingVertical: 8,
     gap: 10,
   },
-  language: { padding: 12, borderRadius: 14, backgroundColor: "#28736D" },
-  white: { color: "white", fontFamily: "NunitoSans_700Bold" },
+  language: { ...premium.goldButton },
+  white: { color: WRAGGIES.ink, fontFamily: "NunitoSans_700Bold" },
   content: { padding: 18, gap: 16, backgroundColor: C.cream, flexGrow: 1 },
   preview: { fontSize: 10, color: C.muted, fontFamily: "NunitoSans_700Bold", letterSpacing: 0.6 },
   welcome: { flexDirection: "row", alignItems: "center" },

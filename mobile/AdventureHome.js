@@ -1,10 +1,11 @@
 import { WRAGGIES } from "./brandTheme";
+import { GoldButton, WoodenSign, GradePlaque, premium } from "./PremiumUI";
+import { Ionicons } from "@expo/vector-icons";
 import { mascotExpression } from "./mascotAssets";
 import Mascot from "./Mascot";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Image,
-  ImageBackground,
   Pressable,
   StyleSheet,
   Text,
@@ -228,34 +229,34 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             responsive.wide && !responsive.stacked && { height: 210 },
           ]}
         />
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          imageStyle={{ borderRadius: 12 }}
-          style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}
-        >
+        <WoodenSign hanging style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}>
           <Text style={s.greetingText}>
             {t("Hi, ", "Hallo, ")}
             {name}!
           </Text>
-          <Text style={s.grade}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-        </ImageBackground>
+          <GradePlaque>{t("Grade", "Graad")} {grade}</GradePlaque>
+        </WoodenSign>
       </View>
       {children || (
         <View style={s.mission}>
           <View style={s.ribbon}>
             <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
           </View>
-          <Text style={s.missionBody}>
-            {t(
-              "Daily missions are not connected yet.",
-              "Daaglikse missies is nog nie gekoppel nie.",
-            )}
-          </Text>
-          <Pressable accessibilityRole="button" onPress={() => open("practice")} style={s.start}>
-            <Text style={s.startText}>{t("Explore your subjects", "Verken jou vakke")}</Text>
-          </Pressable>
+          <View style={[s.liveMissionRow, responsive.stacked && s.missionStack]}>
+            <Image source={art.practice} style={s.missionArt} resizeMode="contain" accessible={false} />
+            <View style={s.missionCopy}>
+              <Text style={s.missionBody}>
+                {t(
+                  "Daily missions are not connected yet.",
+                  "Daaglikse missies is nog nie gekoppel nie.",
+                )}
+              </Text>
+              <GoldButton onPress={() => open("practice")} style={s.missionAction}>
+                <Text style={[s.startText, s.actionLabel]}>{t("Explore your subjects", "Verken jou vakke")}</Text>
+                <Ionicons name="chevron-forward" size={18} color={WRAGGIES.ink} />
+              </GoldButton>
+            </View>
+          </View>
         </View>
       )}
       <View style={s.grid}>
@@ -265,23 +266,31 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             accessibilityRole="button"
             accessibilityLabel={c[lang ? 3 : 2]}
             onPress={() => open(c[0])}
-            style={[s.tile, { width: responsive.tileWidth + "%", backgroundColor: c[6] }]}
+            style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" }, pressed && premium.pressed]}
           >
-            <Image
-              source={art[c[0]]}
-              style={[s.art, responsive.wide && { height: 120 }]}
-              resizeMode="contain"
-            />
-            <Text style={s.label}>{c[lang ? 3 : 2]}</Text>
+            <View style={[premium.tileWell, { backgroundColor: c[6] }]}>
+              <Image
+                source={art[c[0]]}
+                style={[s.art, responsive.wide && { height: 120 }]}
+                resizeMode="contain"
+                accessible={false}
+              />
+            </View>
+            <View style={premium.tileCaption}><Text style={s.label}>{c[lang ? 3 : 2]}</Text></View>
           </Pressable>
         ))}
       </View>
-      <View style={s.calendar}>
-        <Text style={s.label}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
-        <Text style={s.note}>
-          {t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")}
-        </Text>
-      </View>
+      <WoodenSign light>
+        <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
+          <Image source={art.plan} style={s.calendarArt} resizeMode="contain" accessible={false} />
+          <View style={s.calendarCopy}>
+            <Text style={[s.label, s.calendarTitle]}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
+            <Text style={[s.note, s.calendarNote]}>
+              {t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")}
+            </Text>
+          </View>
+        </View>
+      </WoodenSign>
     </View>
   );
 }
@@ -289,52 +298,16 @@ const s = StyleSheet.create({
   landscape: { padding: 12, gap: 10 },
   greeting: { height: 142, flexDirection: "row", alignItems: "flex-end", gap: 4 },
   buddy: { width: "45%", height: 190, marginBottom: -38, zIndex: 0 },
-  sign: {
-    flex: 1,
-    backgroundColor: "#8D5029",
-    borderWidth: 2,
-    borderColor: "#D9A364",
-    borderRadius: 12,
-    padding: 12,
-    alignItems: "center",
-    alignSelf: "center",
-  },
+  sign: { flex: 1, alignSelf: "center" },
   greetingText: {
     fontSize: 23,
     fontFamily: "NunitoSans_800ExtraBold",
     color: "#FFF7E6",
     textAlign: "center",
+    textShadowColor: "#583319", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2,
   },
-  grade: {
-    backgroundColor: "#FFDC9C",
-    color: WRAGGIES.ink,
-    fontFamily: "NunitoSans_700Bold",
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 9,
-    marginTop: 8,
-  },
-  mission: {
-    zIndex: 1,
-    backgroundColor: WRAGGIES.teal,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: "#58B6A5",
-    padding: 12,
-    gap: 9,
-    elevation: 4,
-    shadowColor: "#123D32",
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 3 },
-  },
-  ribbon: {
-    alignSelf: "flex-start",
-    backgroundColor: WRAGGIES.gold,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
+  mission: { ...premium.tealPanel, zIndex: 1 },
+  ribbon: { ...premium.plaque },
   ribbonText: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
   missionRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   missionTitle: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
@@ -345,29 +318,15 @@ const s = StyleSheet.create({
     marginTop: 4,
   },
   pizza: { width: 84, height: 78, borderRadius: 12 },
-  start: {
-    backgroundColor: WRAGGIES.gold,
-    borderRadius: 18,
-    minHeight: 48,
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  start: { ...premium.goldButton },
   startText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7 },
-  tile: {
-    borderRadius: 17,
-    borderWidth: 2,
-    borderColor: "#FFFFFF",
-    padding: 6,
-    minHeight: 124,
-    alignItems: "center",
-    justifyContent: "center",
-    elevation: 3,
-    shadowColor: "#183D30",
-    shadowOpacity: 0.15,
-    shadowRadius: 3,
-    shadowOffset: { width: 0, height: 2 },
-  },
+  liveMissionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  missionStack: { flexDirection: "column", alignItems: "stretch" },
+  missionArt: { width: 68, height: 76, alignSelf: "center", borderRadius: 12 },
+  missionCopy: { flex: 1, minWidth: 0, gap: 8 },
+  missionAction: { flexDirection: "row", gap: 3 },
+  actionLabel: { flex: 1, textAlign: "center", fontSize: 14 },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,
@@ -375,7 +334,12 @@ const s = StyleSheet.create({
     color: WRAGGIES.ink,
     textAlign: "center",
   },
-  calendar: { backgroundColor: "#FFF7E6", borderRadius: 16, padding: 12, gap: 5 },
+  calendar: { ...premium.creamCard },
+  calendarRow: { flexDirection: "row", alignItems: "center", gap: 9, width: "100%" },
+  calendarArt: { width: 47, height: 47, alignSelf: "center", borderRadius: 8 },
+  calendarCopy: { flex: 1, minWidth: 0, gap: 2 },
+  calendarTitle: { textAlign: "left", fontSize: 15 },
+  calendarNote: { textAlign: "left", color: WRAGGIES.ink },
   note: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 13,

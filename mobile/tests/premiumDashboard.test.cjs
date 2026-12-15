@@ -1,0 +1,32 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+test("premium dashboard keeps selected mascot, shared responsive grid and navigation", () => {
+  const home = read("AdventureHome.js");
+  assert.match(home, /<Mascot\s+source=\{buddy\}/);
+  assert.match(home, /<WoodenSign hanging/);
+  assert.match(home, /<GradePlaque>/);
+  assert.match(home, /<GoldButton onPress=\{\(\) => open\("practice"\)\}/);
+  assert.match(home, /centres\.map/);
+  assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\}/);
+  assert.match(home, /responsive\.tileWidth/);
+  assert.match(home, /premium\.tileCaption/);
+  assert.match(home, /<WoodenSign light>/);
+  assert.match(home, /Daily missions are not connected yet/);
+  assert.match(home, /School calendar not connected yet/);
+  assert.match(home, /AsyncStorage\.setItem\(key, "done"\)/);
+});
+test("premium surfaces preserve brand palette and press accessibility", () => {
+  const ui = read("PremiumUI.js");
+  assert.match(ui, /backgroundColor: WRAGGIES\.gold/);
+  assert.match(ui, /backgroundColor: WRAGGIES\.teal/);
+  assert.match(ui, /accessibilityRole="button"/);
+  assert.match(ui, /accessibilityState=\{\{ disabled \}\}/);
+  assert.match(ui, /pressed && premium\.pressed/);
+  assert.match(ui, /require\("\.\/assets\/adventure\/wood\.webp"\)/);
+  const live = read("LiveLearner.js");
+  assert.match(live, /onPress=\{onLogout\}/);
+  assert.match(live, /<BrandWordmark \/>/);
+});

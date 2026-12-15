@@ -1,4 +1,5 @@
 import { WRAGGIES } from "./brandTheme";
+import { GoldButton, premium } from "./PremiumUI";
 import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -43,9 +44,10 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
               <Ionicons name="home-outline" size={23} color="#FFF7E6" />
             </Pressable>
           )}
-          <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout} style={s.button}>
+          <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
+            <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
             <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
-          </Pressable>
+          </GoldButton>
         </View>
       )}
       <ImageBackground
@@ -111,19 +113,13 @@ const s = StyleSheet.create({
   practiceContent: { flexGrow: 1 },
   practicePanel: { flex: 1, padding: 0 },
   safe: { flex: 1, backgroundColor: WRAGGIES.teal },
-  header: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
+  header: { ...premium.header, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 6 },
   background: { flex: 1, backgroundColor: "#FFF7E6" },
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
   learningPanel: { paddingTop: 0 },
   homeButton: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
-  button: {
-    minHeight: 48,
-    justifyContent: "center",
-    padding: 12,
-    borderRadius: 14,
-    backgroundColor: WRAGGIES.gold,
-  },
+  button: { flexDirection: "row", gap: 4, paddingHorizontal: 9 },
   label: { fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 16 },
 });
