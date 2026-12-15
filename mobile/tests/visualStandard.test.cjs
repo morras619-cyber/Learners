@@ -11,7 +11,7 @@ test("approved dashboard source, core geometry and rendered art stay unchanged d
     if (!/^mobile\/(AdventureHome\.js|premiumGeometry\.cjs|brandTheme\.js|assets\/premium\/)/.test(file)) continue;
     let bytes = fs.readFileSync(path.join(__dirname, "..", file.slice(7)));
     if (file === "mobile/AdventureHome.js") {
-      // The only allowed deviation from the approved home is this explicit font trial.
+      // The only allowed deviation from the approved home is the founder-approved display typography.
       // Reverse just the font tokens and import; every other byte must still match.
       bytes = Buffer.from(bytes.toString("utf8")
         .replace('import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";\n', "")
@@ -44,12 +44,12 @@ test("subject art and gold action face preserve single press target and swipe na
   assert.match(read("PracticeCentreHeading.js"), /source=\{graphics.hanging\}/);
 });
 
-test("Fredoka trial is restricted to preview UI, with original educational typography intact", () => {
+test("approved Fredoka display typography is enabled in all builds, with original educational typography intact", () => {
   const typography = read("displayTypography.js");
-  assert.match(typography, /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"/);
-  assert.match(typography, /"Fredoka_700Bold" : "NunitoSans_800ExtraBold"/);
-  assert.match(typography, /"Fredoka_600SemiBold" : "NunitoSans_800ExtraBold"/);
-  assert.match(read("App.js"), /DISPLAY_TRIAL \? \{ Fredoka_600SemiBold, Fredoka_700Bold \}/);
+  assert.match(typography, /export const DISPLAY_BOLD = "Fredoka_700Bold";/);
+  assert.match(typography, /export const DISPLAY_SEMIBOLD = "Fredoka_600SemiBold";/);
+  assert.doesNotMatch(typography, /DISPLAY_TRIAL|EXPO_PUBLIC_PREVIEW_TOOLS/);
+  assert.match(read("App.js"), /useFonts\(\{[\s\S]*?NunitoSans_800ExtraBold,\s*Fredoka_600SemiBold,\s*Fredoka_700Bold,/);
   assert.match(read("AdventureHome.js"), /greetingText: \{[\s\S]*?fontFamily: DISPLAY_BOLD/);
   assert.match(read("AdventureHome.js"), /startText: \{[^}]*fontFamily: DISPLAY_SEMIBOLD/);
   for (const file of ["LivePractice.js", "LiveCheckup.js", "ReadingComprehension.js", "QuestionScreen.js", "LessonScreen.js"]) {

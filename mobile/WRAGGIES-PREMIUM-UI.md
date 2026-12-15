@@ -41,3 +41,7 @@ Following the founder's 00:23 screenshot, reduce the calendar graphic to 90% of 
 ## Founder approval — 16 December 2026
 
 The main menu was explicitly visually approved at commit 88780abfdef436ee37fd4efea69885a5b761e30b. See WRAGGIES-VISUAL-STANDARD.md and wraggies-dashboard-baseline.json for the authoritative approved version and rollout checklist. Prior pending visual sign-off notes are historical. PC1 is the first non-home redesign; all other pages remain pending approval.
+
+## Approved typography — 16 December 2026
+
+Founder approved Fredoka Bold 700 for display headings and Fredoka SemiBold 600 for buttons, navigation and plaques. This supersedes the historical Nunito Sans-only UI rule; Nunito Sans remains the educational text font. See WRAGGIES-VISUAL-STANDARD.md and displayTypography.js. No other dashboard changes.

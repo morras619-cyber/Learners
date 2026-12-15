@@ -10,7 +10,6 @@ import {
   NunitoSans_800ExtraBold,
 } from "@expo-google-fonts/nunito-sans";
 import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
-import { DISPLAY_TRIAL } from "./displayTypography";
 // M21_LAYOUT
 import AdventureHome from "./AdventureHome";
 import LearningCentre from "./LearningCentre";
@@ -52,7 +51,8 @@ export default function App() {
     NunitoSans_400Regular,
     NunitoSans_700Bold,
     NunitoSans_800ExtraBold,
-    ...(DISPLAY_TRIAL ? { Fredoka_600SemiBold, Fredoka_700Bold } : {}),
+    Fredoka_600SemiBold,
+    Fredoka_700Bold,
   });
   if (!loaded && !error) return null;
   return (
