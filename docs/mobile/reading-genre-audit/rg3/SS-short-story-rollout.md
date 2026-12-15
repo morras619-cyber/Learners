@@ -17,3 +17,7 @@ Founder approved the rollout on 2026-12-15. The frozen RG2 registry remains auth
 
 ## Validation and preview
 The no-login development catalogue includes all 290 stories, filterable by subject and grade. It renders the same ReadingComprehension and StoryPassage components as live reading. Questions in this catalogue are source prompts for visual inspection, with confirmation disabled and no saved results. Existing connected learner practice uses its unchanged answer input and marking route. Full automated validation and founder device approval remain required.
+
+## Final device acceptance — 2026-12-15
+
+The initial preview passed 174/175 tests; its sole failure was an outdated diary progress-header string assertion. Updated it without altering the diary or short-story visual design, and the corrected preview completed npm test and both export checks (run 49577860646). Founder explicitly approved the resulting short-story template on device. SS1–SS6 close for collection presentation; outstanding 260 artwork assets and 80 assessment exceptions are unchanged.
