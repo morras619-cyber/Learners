@@ -75,7 +75,7 @@ test("decorative artwork uses measured parent dimensions and safe load fallbacks
   assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\} onLayout=\{surface\.onLayout\}/);
   assert.match(ui, /showGraphic && surface\.loaded && s\.loadedSurface/);
   assert.match(ui, /graphicsReady && surface\.loaded && s\.loadedSurface/);
-  assert.match(home, /graphicsReady && surface\.loaded && s\.loadedTile/);
+  assert.match(home, /useArtwork && surface\.loaded && s\.loadedTile/);
   assert.match(ui, /graphicHanging: \{ backgroundColor: "#8D5029"/);
   assert.doesNotMatch(ui, /graphicButton: \{ backgroundColor: "transparent"|graphicMission: \{ backgroundColor: "transparent"/);
   assert.match(read("MobileAccess.js"), /<GoldButton onPress=\{onPress\} disabled=\{disabled\} variant=\{variant\} useGraphic=\{false\}>/);
@@ -92,16 +92,46 @@ test("dashboard keeps corrected rope anchoring and CTA proportions", () => {
   assert.match(home, /maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO/);
   assert.match(ui, /resizeMode=\{artResizeMode\}/);
 });
-test("feature tiles retain visible in-flow illustrations and labels without a measurement-dependent layout", () => {
+test("feature tiles keep explicit dimensions and visible in-flow children", () => {
   const home = read("AdventureHome.js");
   const tile = home.slice(home.indexOf("function DashboardTile("), home.indexOf("const s = StyleSheet.create({"));
   assert.match(tile, /<GraphicBackdrop source=\{graphics\.tile\} surface=\{surface\}/);
   assert.match(tile, /<View style=\{\[premium\.tileWell/);
   assert.match(tile, /<Image source=\{art\[c\[0\]\]\}/);
-  assert.match(tile, /resizeMode="contain"/);
+  assert.match(tile, /resizeMode=\{useArtwork \? "cover" : "contain"\}/);
   assert.match(tile, /<View style=\{\[premium\.tileCaption/);
   assert.match(tile, /<Text style=\{\[s\.label/);
-  assert.match(home, /graphicTile: \{[\s\S]*?minHeight: 130/);
+  assert.match(tile, /useArtwork && metrics\.frame/);
+  assert.match(tile, /useArtwork && metrics\.well/);
+  assert.match(tile, /useArtwork && metrics\.caption/);
+  assert.doesNotMatch(tile, /positionedWell|positionedCaption|surface\.frame/);
+  assert.match(home, /graphicTileWell: \{ flex: 0, flexShrink: 0/);
   assert.match(home, /art: \{ width: "100%", height: 82/);
-  assert.doesNotMatch(tile, /tileSlots|positionedWell|positionedCaption|surface\.frame/);
+});
+test("tile dimensions fit their grid and keep content within the source artwork", () => {
+  const { dashboardTileMetrics } = require("../premiumGeometry.cjs");
+  const { homeLayout } = require("../responsive.cjs");
+  for (const width of [320, 340, 350, 375, 390, 430, 768, 1100, 1440]) {
+    for (const scale of [1, 1.2, 1.4, 2]) {
+      const columns = homeLayout(width, scale).columns;
+      const m = dashboardTileMetrics(width, columns, scale);
+      if (scale > 1.25) { assert.equal(m, null); continue; }
+      assert.ok(m, String(width));
+      const { frame, well, image, caption } = m;
+      assert.ok(frame.width * columns + 7 * (columns - 1) <= Math.min(1100, width) - 24);
+      assert.ok(frame.height >= 116 && frame.minHeight === frame.height);
+      assert.ok(frame.paddingTop >= 0.075 * frame.height);
+      assert.ok((frame.paddingTop + well.height + caption.height) <= .90 * frame.height + 2);
+      assert.ok(well.width < frame.width && caption.width < frame.width);
+      assert.ok(caption.height >= 26);
+      assert.equal(image.width, well.width);
+      assert.equal(image.height, well.height);
+    }
+  }
+});
+test("mascot and mission retain head clearance and interior content padding", () => {
+  const home = read("AdventureHome.js"), ui = read("PremiumUI.js");
+  assert.match(home, /buddy: \{ width: "45%", height: 155, marginBottom: -34/);
+  assert.ok(142 + 34 - 155 >= 16);
+  assert.match(ui, /graphicMission: \{[^}]*minHeight: 190, paddingTop: 49, paddingBottom: 29, paddingHorizontal: 29/);
 });

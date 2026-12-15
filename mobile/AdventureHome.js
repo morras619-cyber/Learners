@@ -24,7 +24,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
-const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH } = require("./premiumGeometry.cjs");
+const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, dashboardTileMetrics } = require("./premiumGeometry.cjs");
 export default function AdventureHome({
   lang,
   grade,
@@ -209,6 +209,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
   const proportionalMission = width >= 350 && fontScale <= 1.25;
+  const tileMetrics = dashboardTileMetrics(width, responsive.columns, fontScale);
   return (
     <View style={[s.landscape, { width: "100%", maxWidth: 1100, alignSelf: "center" }]}>
       <View
@@ -227,7 +228,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           style={[
             s.buddy,
             responsive.stacked && { width: 120, height: 130, marginBottom: 0 },
-            responsive.wide && !responsive.stacked && { height: 210 },
+            responsive.wide && !responsive.stacked && { height: 190, marginBottom: -34 },
           ]}
         />
         <WoodenSign hanging style={[s.sign, responsive.wide && s.wideSign, responsive.stacked && s.stackedSign]}>
@@ -266,7 +267,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
       )}
       <View style={s.grid}>
         {centres.map((c) => (
-          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} />
+          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} metrics={tileMetrics} />
         ))}
       </View>
       <WoodenSign light>
@@ -283,20 +284,26 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
     </View>
   );
 }
-function DashboardTile({ c, lang, open, responsive }) {
+function DashboardTile({ c, lang, open, responsive, metrics }) {
   const surface = useGraphicSurface();
+  const useArtwork = graphicsReady && metrics != null;
+  // Real numeric dimensions are present at first render. The two children stay in
+  // normal layout flow, independent of the asynchronous backdrop measurement.
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={c[lang ? 3 : 2]}
       onPress={() => open(c[0])} onLayout={surface.onLayout}
       style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" },
-        graphicsReady && s.graphicTile, graphicsReady && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
-      {graphicsReady && <GraphicBackdrop source={graphics.tile} surface={surface} />}
-      <View style={[premium.tileWell, { backgroundColor: c[6] }, graphicsReady && s.graphicTileWell]}>
-        <Image source={art[c[0]]} style={[s.art, responsive.wide && { height: 120 }]}
-          resizeMode="contain" accessible={false} />
+        useArtwork && s.graphicTile, useArtwork && metrics.frame,
+        useArtwork && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
+      {useArtwork && <GraphicBackdrop source={graphics.tile} surface={surface} />}
+      <View style={[premium.tileWell, { backgroundColor: c[6] },
+        useArtwork && s.graphicTileWell, useArtwork && metrics.well]}>
+        <Image source={art[c[0]]} style={useArtwork ? metrics.image : [s.art, responsive.wide && { height: 120 }]}
+          resizeMode={useArtwork ? "cover" : "contain"} accessible={false} />
       </View>
-      <View style={[premium.tileCaption, graphicsReady && surface.loaded && s.graphicTileCaption]}>
-        <Text style={[s.label, graphicsReady && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
+      <View style={[premium.tileCaption, useArtwork && s.graphicTileLabel, useArtwork && metrics.caption,
+        useArtwork && surface.loaded && s.graphicTileCaption]}>
+        <Text style={[s.label, useArtwork && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
       </View>
     </Pressable>
   );
@@ -304,7 +311,7 @@ function DashboardTile({ c, lang, open, responsive }) {
 const s = StyleSheet.create({
   landscape: { paddingHorizontal: 12, paddingTop: 0, paddingBottom: 12, gap: 10 },
   greeting: { height: 142, flexDirection: "row", alignItems: "flex-end", gap: 4 },
-  buddy: { width: "45%", height: 190, marginBottom: -38, zIndex: 0 },
+  buddy: { width: "45%", height: 155, marginBottom: -34, zIndex: 0 },
   sign: { flex: 1, alignSelf: "flex-start", maxWidth: 360 },
   wideSign: { minHeight: 170 },
   stackedSign: { flex: 0, width: "100%", alignSelf: "center" },
@@ -339,11 +346,12 @@ const s = StyleSheet.create({
   proportionalMissionAction: { maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO },
   actionLabel: { flexShrink: 1, textAlign: "center", fontSize: 14 },
   loadedTile: { backgroundColor: "transparent" },
-  graphicTile: { borderWidth: 0, borderBottomWidth: 0,
-    shadowOpacity: 0, elevation: 0, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 12, minHeight: 130 },
-  graphicTileWell: { borderRadius: 9, marginBottom: 2 },
+  graphicTile: { borderWidth: 0, borderBottomWidth: 0, flexShrink: 0,
+    shadowOpacity: 0, elevation: 0, justifyContent: "flex-start", alignItems: "center", gap: 0 },
+  graphicTileWell: { flex: 0, flexShrink: 0, marginBottom: 0, overflow: "hidden" },
+  graphicTileLabel: { flexShrink: 0, minHeight: 0, paddingVertical: 0, paddingHorizontal: 2 },
   graphicTileCaption: { backgroundColor: "transparent", borderColor: "transparent", borderTopColor: "transparent", borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: "transparent" },
-  graphicTileText: { fontSize: 13 },
+  graphicTileText: { fontSize: 12, lineHeight: 13, textAlign: "center" },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,

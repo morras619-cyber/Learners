@@ -9,3 +9,25 @@ function tileSlots(width, height) {
   return { art, caption, image: { width: art.width, height: art.height } };
 }
 module.exports = { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, TILE_RATIO, tileSlots };
+
+// Explicit sizes for the actual artwork: recessed well spans y=8–66%;
+// the raised plaque spans y=65–88%. All layout children remain in flow.
+// Screen content is capped at 1100, padded 12 on each side, with 7pt grid gaps.
+function dashboardTileMetrics(windowWidth, columns, fontScale = 1) {
+  if (!Number.isFinite(windowWidth) || ![1, 2, 3].includes(columns) || fontScale > 1.25) return null;
+  const inner = Math.min(1100, windowWidth) - 24;
+  const width = Math.floor((inner - 7 * (columns - 1)) / columns);
+  if (width < 96) return null;
+  const height = Math.max(116, Math.round(width * .94));
+  const wellWidth = Math.round(width * .82);
+  const top = Math.round(height * .085);
+  const wellHeight = Math.round(height * .575);
+  const captionHeight = Math.round(height * .225);
+  return {
+    frame: { width, height, minHeight: height, padding: 0, paddingTop: top },
+    well: { width: wellWidth, height: wellHeight, borderRadius: Math.round(width * .12) },
+    image: { width: wellWidth, height: wellHeight },
+    caption: { width: Math.round(width * .87), height: captionHeight },
+  };
+}
+module.exports.dashboardTileMetrics = dashboardTileMetrics;

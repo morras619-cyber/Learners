@@ -17,3 +17,7 @@ The hanging board is top-aligned with the teal header; dashboard top padding is 
 ## Tile rendering regression recovery
 
 The slot-positioning experiment caused all six tiles to disappear on the connected iPhone preview. Restore the exact DashboardTile implementation and tile-specific styles from a92d662 (confirmed visible in the founder's 23:33 screenshot). Keep the corrected top-anchored sign and proportional mission CTA from 2c6e878. Do not reactivate measurement-dependent tile child positioning before a separate device-rendered validation. The original illustration alignment issue is intentionally still open. No asset, navigation, curriculum or account changes.
+
+## Focused dashboard composition correction
+
+Founder screenshot at 23:43 confirms all six tiles visible but poor mascot grounding, mission plaque encroaching on the wooden rim, and letterboxed illustrations. Reduce mascot height and anchor the bottom to overlap the mission frame slightly while keeping head clearance. Increase mission interior padding. Use numeric tile dimensions calculated before first render; preserve in-flow well and caption, fill the clipped illustration well with cover, and retain flexible native tiles for large text. Do not introduce absolute-positioned tile children or measure children to determine parent size. Preserve all original PNG files, image-loader implementation, account screens, header, board ropes, CTA ratio, calendar, and navigation. Geometry tests are not iPhone visual verification.
