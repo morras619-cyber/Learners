@@ -9,9 +9,9 @@
     "errors": [],
     "flagged": 0,
     "structuralPass": 252,
-    "targetedGenreReviewed": 205,
-    "semanticPending": 47,
-    "targetedQuestionRows": 874,
+    "targetedGenreReviewed": 252,
+    "semanticPending": 0,
+    "targetedQuestionRows": 1051,
     "originalFlagged": 0,
     "currentFlagged": 0,
     "genreCounts": {
@@ -10323,7 +10323,7 @@
       "title": "The Last Bus",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-01-Q1",
         "ENGHL-G7-T1-02-01-Q2",
@@ -10371,10 +10371,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
@@ -10385,7 +10388,7 @@
       "title": "Highveld Storm",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-02-Q1",
         "ENGHL-G7-T1-02-02-Q2",
@@ -10433,10 +10436,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-NOVEL-EN",
@@ -10447,7 +10453,7 @@
       "title": "From 'River of Stones' - Chapter 1",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-03-Q1",
         "ENGHL-G7-T1-02-03-Q2",
@@ -10485,10 +10491,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-MARKET-EN",
@@ -10499,7 +10508,7 @@
       "title": "Market Day",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-04-Q1",
         "ENGHL-G7-T1-02-04-Q2",
@@ -10538,10 +10547,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
@@ -10552,7 +10564,7 @@
       "title": "Learners turn plastic into bricks",
       "genre": "newspaper",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-05-Q1",
         "ENGHL-G7-T1-02-05-Q2",
@@ -10595,10 +10607,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "newspaper",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-ADVERT-EN",
@@ -10609,7 +10624,7 @@
       "title": "Advertisement: SPARKLE toothpaste",
       "genre": "advertisement",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-01-Q1",
         "ENGHL-G7-T2-02-01-Q2",
@@ -10652,10 +10667,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-RECIPE-EN",
@@ -10666,7 +10684,7 @@
       "title": "Recipe: Mealie bread",
       "genre": "recipe",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-02-Q1",
         "ENGHL-G7-T2-02-02-Q2",
@@ -10701,10 +10719,13 @@
         "materials"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "recipe",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
@@ -10715,7 +10736,7 @@
       "title": "Grandmother's Hands",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-02-Q4",
         "ENGHL-G7-T2-02-02-Q5",
@@ -10748,10 +10769,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-NOVEL-EN",
@@ -10762,7 +10786,7 @@
       "title": "From 'The Drummer of Kuruman' - Chapter 5",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-03-Q1",
         "ENGHL-G7-T2-02-03-Q2",
@@ -10800,10 +10824,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-FORM-EN",
@@ -10813,8 +10840,8 @@
       "language": "en",
       "title": "Library membership form",
       "genre": "form",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "membership_application",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-04-Q1",
         "ENGHL-G7-T2-02-04-Q2",
@@ -10857,10 +10884,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "form",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit membership application with required and optional fields and parent signature. Render only as static reading material; never collect real personal data.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-DRAMA-EN",
@@ -10871,7 +10901,7 @@
       "title": "The Phone (a short youth drama)",
       "genre": "drama",
       "subtype": "stage",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-01-Q1",
         "ENGHL-G7-T3-02-01-Q2",
@@ -10911,10 +10941,13 @@
         "script"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "drama",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-POEM-EN",
@@ -10925,7 +10958,7 @@
       "title": "City Night",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-01-Q4",
         "ENGHL-G7-T3-02-01-Q8"
@@ -10953,10 +10986,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-RESEARCH-EN",
@@ -10966,8 +11002,8 @@
       "language": "en",
       "title": "Research notes: The Big Five",
       "genre": "information",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "research_notes",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-02-Q1",
         "ENGHL-G7-T3-02-02-Q2",
@@ -11010,10 +11046,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Source-labelled notes separate facts from a stated opinion.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-FOLK-EN",
@@ -11024,7 +11063,7 @@
       "title": "Why the Tortoise Has a Cracked Shell (a folktale)",
       "genre": "story",
       "subtype": "folktale",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-03-Q1",
         "ENGHL-G7-T3-02-03-Q2",
@@ -11062,10 +11101,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-STORY-EN",
@@ -11076,7 +11118,7 @@
       "title": "The Gift",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-04-Q1",
         "ENGHL-G7-T3-02-04-Q2",
@@ -11109,10 +11151,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-TWEETS-EN",
@@ -11122,8 +11167,8 @@
       "language": "en",
       "title": "Posts about Water Week",
       "genre": "social_media",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "posts_with_infographic",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-05-Q1",
         "ENGHL-G7-T3-02-05-Q2",
@@ -11161,10 +11206,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "social_media",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Thread of posts with handles, replies and an embedded infographic description; questions assess both registers and infographic values.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-MAP-EN",
@@ -11174,8 +11222,8 @@
       "language": "en",
       "title": "Directions to the sports day",
       "genre": "map",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "map_with_directions",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-01-Q1",
         "ENGHL-G7-T4-02-01-Q2",
@@ -11208,10 +11256,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "map",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Original map description plus numbered route directions; linked questions assess spatial relationships and sequence.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-MINUTES-EN",
@@ -11222,7 +11273,7 @@
       "title": "Minutes of the Eco Club meeting",
       "genre": "minutes",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-02-Q1",
         "ENGHL-G7-T4-02-02-Q2",
@@ -11265,10 +11316,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "minutes",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-FLYER-EN",
@@ -11278,8 +11332,8 @@
       "language": "en",
       "title": "Flyer: Spring Fun Run",
       "genre": "notice",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "event_flyer",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-03-Q1",
         "ENGHL-G7-T4-02-03-Q2",
@@ -11312,10 +11366,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "notice",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Fundraising event invitation with date, location, entry conditions and registration.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-DIARY-EN",
@@ -11366,7 +11423,7 @@
       "title": "A comic strip (described in words)",
       "genre": "comic",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-04-Q1",
         "ENGHL-G7-T4-02-04-Q2"
@@ -11396,10 +11453,13 @@
         "comic"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "comic",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-GRAPH-EN",
@@ -11409,8 +11469,8 @@
       "language": "en",
       "title": "Bar graph (described in words): Learners' favourite sports",
       "genre": "data",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "bar_graph",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-04-Q3",
         "ENGHL-G7-T4-02-04-Q4"
@@ -11438,10 +11498,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "data",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit bar graph description with four categories and exact counts.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-BICYCLE-EN",
@@ -11452,7 +11515,7 @@
       "title": "Short story: The Borrowed Bicycle",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-01-Q5",
         "ENGHL-G7-T1-02-01-Q6",
@@ -11484,10 +11547,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-WIND-EN",
@@ -11497,8 +11563,8 @@
       "language": "en",
       "title": "Poem: Wind in the Karoo",
       "genre": "poetry",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "typographic_poem",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-02-Q5",
         "ENGHL-G7-T1-02-02-Q6"
@@ -11520,10 +11586,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Intentional spacing in s l o w l y is explicitly assessed; preserve whitespace and line breaks.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-COMIC-EN",
@@ -11534,7 +11603,7 @@
       "title": "Comic strip (described in words): The Speech",
       "genre": "comic",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-02-Q7",
         "ENGHL-G7-T1-02-02-Q8",
@@ -11563,10 +11632,13 @@
         "comic"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "comic",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-LIGHTHOUSE-EN",
@@ -11577,7 +11649,7 @@
       "title": "From the novel 'The Keeper's Bottle' - Chapter 3",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-03-Q4",
         "ENGHL-G7-T1-02-03-Q5",
@@ -11604,10 +11676,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-RESEARCH-STEPS-EN",
@@ -11617,8 +11692,8 @@
       "language": "en",
       "title": "Information text: Steps in a research project",
       "genre": "instructions",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "research_procedure",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-03-Q7",
         "ENGHL-G7-T1-02-03-Q8"
@@ -11640,10 +11715,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "instructions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Seven imperative research steps and a plagiarism warning; linked prompts assess the procedure, despite the information-text title.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-SCONES-EN",
@@ -11654,7 +11732,7 @@
       "title": "Short story: The Scone Girl",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-04-Q4",
         "ENGHL-G7-T1-02-04-Q5",
@@ -11691,10 +11769,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T1-SPEECH-EN",
@@ -11704,8 +11785,8 @@
       "language": "en",
       "title": "A speech at the school assembly",
       "genre": "speech",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "persuasive_speech",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T1-02-05-Q5",
         "ENGHL-G7-T1-02-05-Q6",
@@ -11737,10 +11818,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "speech",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Formal assembly greeting, evidence, argument and call to action.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-TVNEWS-EN",
@@ -11750,8 +11834,8 @@
       "language": "en",
       "title": "Television news report (the script)",
       "genre": "broadcast",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "television_news_script",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-01-Q5",
         "ENGHL-G7-T2-02-01-Q6"
@@ -11773,10 +11857,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "broadcast",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Presenter and reporter dialogue, on-screen descriptions and news ticker distinguish TV news from radio or stage drama.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-STUDYKWELA-EN",
@@ -11787,7 +11874,7 @@
       "title": "Advertisement: StudyKwela study app",
       "genre": "advertisement",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-01-Q7",
         "ENGHL-G7-T2-02-01-Q8"
@@ -11809,10 +11896,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-SPEKBOOM-EN",
@@ -11823,7 +11913,7 @@
       "title": "Instructions: How to grow spekboom from a cutting",
       "genre": "instructions",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-02-Q6",
         "ENGHL-G7-T2-02-02-Q7"
@@ -11847,10 +11937,13 @@
         "materials"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "instructions",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-CHESS-EN",
@@ -11861,7 +11954,7 @@
       "title": "From the novel 'The Last Move' - Chapter 9",
       "genre": "story",
       "subtype": "novel_extract",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-03-Q4",
         "ENGHL-G7-T2-02-03-Q5",
@@ -11888,10 +11981,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-BUSSTOP-EN",
@@ -11902,7 +11998,7 @@
       "title": "Comic strip (described in words): The Last Seat",
       "genre": "comic",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-03-Q7",
         "ENGHL-G7-T2-02-03-Q8"
@@ -11926,10 +12022,13 @@
         "comic"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "comic",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T2-SURVEY-EN",
@@ -11939,8 +12038,8 @@
       "language": "en",
       "title": "School library survey",
       "genre": "form",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "survey_questionnaire",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T2-02-04-Q5",
         "ENGHL-G7-T2-02-04-Q6",
@@ -11972,10 +12071,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "form",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Anonymous survey with tick boxes and open response; questions contrast it with membership application.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-RADIO-EN",
@@ -11986,7 +12088,7 @@
       "title": "Radio drama: The Lost Tickets (an extract)",
       "genre": "drama",
       "subtype": "radio",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-01-Q5",
         "ENGHL-G7-T3-02-01-Q6",
@@ -12021,10 +12123,13 @@
           "answer": "Because listeners cannot see, so sounds show where and what is happening"
         }
       ],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "drama",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-BAOBAB-EN",
@@ -12034,8 +12139,8 @@
       "language": "en",
       "title": "Research notes: The baobab tree",
       "genre": "information",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "research_notes",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-02-Q5",
         "ENGHL-G7-T3-02-02-Q6",
@@ -12067,10 +12172,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "information",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Source-labelled notes with facts, opinions and a reliability check.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-MINDMAP-EN",
@@ -12133,7 +12241,7 @@
       "title": "Folktale: Why Hare Has Long Ears",
       "genre": "story",
       "subtype": "folktale",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-03-Q7",
         "ENGHL-G7-T3-02-03-Q8"
@@ -12155,10 +12263,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-SOLO-EN",
@@ -12169,7 +12280,7 @@
       "title": "Short story: The Solo",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-04-Q4",
         "ENGHL-G7-T3-02-04-Q5",
@@ -12206,10 +12317,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "story",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T3-BOOKDRIVE-EN",
@@ -12219,8 +12333,8 @@
       "language": "en",
       "title": "Posts about the Big Book Drive",
       "genre": "social_media",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "posts_with_infographic",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T3-02-05-Q4",
         "ENGHL-G7-T3-02-05-Q5",
@@ -12257,10 +12371,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "social_media",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Social-media posts include an embedded progress infographic; preserve cumulative counts and goal.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-SEAVIEW-EN",
@@ -12270,8 +12387,8 @@
       "language": "en",
       "title": "Map of Gullrock village (described in words)",
       "genre": "map",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "map_description",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-01-Q4",
         "ENGHL-G7-T4-02-01-Q5",
@@ -12303,10 +12420,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "map",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Original compass, street relationships and symbol key directly assessed.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-MARKET-EN",
@@ -12317,7 +12437,7 @@
       "title": "Poem: Morning Market",
       "genre": "poetry",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-01-Q8",
         "ENGHL-G7-T4-02-04-Q7"
@@ -12339,10 +12459,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "poetry",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-NOTICE-EN",
@@ -12399,8 +12522,8 @@
       "language": "en",
       "title": "Pie chart (described in words): How learners get to school",
       "genre": "data",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "pie_chart",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-02-Q7",
         "ENGHL-G7-T4-02-02-Q8"
@@ -12422,10 +12545,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "data",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Explicit pie-chart description with exact totals and proportions.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-EMAIL-EN",
@@ -12435,8 +12561,8 @@
       "language": "en",
       "title": "Email: A request to the principal",
       "genre": "email",
-      "subtype": null,
-      "review": "provisional",
+      "subtype": "formal_request_email",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-03-Q5",
         "ENGHL-G7-T4-02-03-Q6",
@@ -12470,10 +12596,13 @@
         "email"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "email",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Formal email headers, request, reasons and deadline; linked questions assess register and subject line.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-CORE-T4-CHARCOAL-EN",
@@ -12484,7 +12613,7 @@
       "title": "Advertisement: Ember-Lite charcoal",
       "genre": "advertisement",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [
         "ENGHL-G7-T4-02-04-Q5",
         "ENGHL-G7-T4-02-04-Q6"
@@ -12506,10 +12635,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "advertisement",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G6-WRITTEN-SUMMARY-T1-EN",
@@ -12590,7 +12722,7 @@
       "title": "Learners turn plastic into bricks",
       "genre": "newspaper",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "ENGHL-G7-T1-02-04-W9"
@@ -12607,10 +12739,13 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "newspaper",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-WRITTEN-SUMMARY-T2-EN",
@@ -12621,7 +12756,7 @@
       "title": "Making mealie bread",
       "genre": "recipe",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "ENGHL-G7-T2-02-04-W9"
@@ -12641,10 +12776,13 @@
         "materials"
       ],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "recipe",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     },
     {
       "passageId": "ENGHL-G7-WRITTEN-SUMMARY-T4-EN",
@@ -12655,7 +12793,7 @@
       "title": "Minutes of the Eco Club meeting",
       "genre": "minutes",
       "subtype": null,
-      "review": "provisional",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": [],
       "writtenQuestionIds": [
         "ENGHL-G7-T4-02-04-W9"
@@ -12672,11 +12810,14 @@
       ],
       "structuralSignals": [],
       "genreQuestionCues": [],
-      "verification": "structural_pass_semantic_pending",
+      "verification": "targeted_genre_reviewed",
       "verificationNotes": [],
       "originalGenre": "minutes",
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
+      "semanticReviewBatch": "RG2B-grade7-enghl",
+      "visualReview": "pending_per_question"
     }
   ],
-  "auditStatus": "RG2B checkpoint: Grades 1–5 and Grade 6 English HL reviewed; other Grade 6 and Grade 7 pending except RG2A targeted records. No runtime eligibility."
+  "auditStatus": "RG2B: Grades 1–7 English HL genre reviewed. No runtime eligibility."
 }

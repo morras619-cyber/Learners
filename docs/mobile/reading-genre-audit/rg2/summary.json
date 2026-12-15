@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 698,
-  "targetedQuestionRows": 3221,
-  "remainingSemanticPassages": 149,
-  "remainingSemanticQuestions": 646,
+  "targetedGenreReviewed": 745,
+  "targetedQuestionRows": 3398,
+  "remainingSemanticPassages": 102,
+  "remainingSemanticQuestions": 469,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -156,9 +156,9 @@
       "errors": [],
       "flagged": 0,
       "structuralPass": 252,
-      "targetedGenreReviewed": 205,
-      "semanticPending": 47,
-      "targetedQuestionRows": 874,
+      "targetedGenreReviewed": 252,
+      "semanticPending": 0,
+      "targetedQuestionRows": 1051,
       "originalFlagged": 0,
       "currentFlagged": 0,
       "genreCounts": {
@@ -338,7 +338,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–6, all four language subjects and associated written banks",
+    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL (partial Grade 7 checkpoint)",
     "perGrade": {
       "1": {
         "records": 85,
@@ -371,8 +371,8 @@
         "newlyReviewed": 120
       }
     },
-    "newlyReviewed": 679,
-    "newlyReviewedQuestions": 3137,
+    "newlyReviewed": 726,
+    "newlyReviewedQuestions": 3314,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1365,6 +1365,134 @@
         "from": "short_narrative",
         "to": "legend",
         "reason": "Traditional account of the origin of a bridge and continuing custom; all three linked prompts call it a legend."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-FORM-EN",
+        "title": "Library membership form",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Explicit membership application with required and optional fields and parent signature. Render only as static reading material; never collect real personal data."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-RESEARCH-EN",
+        "title": "Research notes: The Big Five",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes separate facts from a stated opinion."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-TWEETS-EN",
+        "title": "Posts about Water Week",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_infographic",
+        "reason": "Thread of posts with handles, replies and an embedded infographic description; questions assess both registers and infographic values."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-MAP-EN",
+        "title": "Directions to the sports day",
+        "genre": "map",
+        "from": null,
+        "to": "map_with_directions",
+        "reason": "Original map description plus numbered route directions; linked questions assess spatial relationships and sequence."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-FLYER-EN",
+        "title": "Flyer: Spring Fun Run",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Fundraising event invitation with date, location, entry conditions and registration."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-GRAPH-EN",
+        "title": "Bar graph (described in words): Learners' favourite sports",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph description with four categories and exact counts."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-WIND-EN",
+        "title": "Poem: Wind in the Karoo",
+        "genre": "poetry",
+        "from": null,
+        "to": "typographic_poem",
+        "reason": "Intentional spacing in s l o w l y is explicitly assessed; preserve whitespace and line breaks."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-RESEARCH-STEPS-EN",
+        "title": "Information text: Steps in a research project",
+        "genre": "instructions",
+        "from": null,
+        "to": "research_procedure",
+        "reason": "Seven imperative research steps and a plagiarism warning; linked prompts assess the procedure, despite the information-text title."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-SPEECH-EN",
+        "title": "A speech at the school assembly",
+        "genre": "speech",
+        "from": null,
+        "to": "persuasive_speech",
+        "reason": "Formal assembly greeting, evidence, argument and call to action."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-TVNEWS-EN",
+        "title": "Television news report (the script)",
+        "genre": "broadcast",
+        "from": null,
+        "to": "television_news_script",
+        "reason": "Presenter and reporter dialogue, on-screen descriptions and news ticker distinguish TV news from radio or stage drama."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-SURVEY-EN",
+        "title": "School library survey",
+        "genre": "form",
+        "from": null,
+        "to": "survey_questionnaire",
+        "reason": "Anonymous survey with tick boxes and open response; questions contrast it with membership application."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-BAOBAB-EN",
+        "title": "Research notes: The baobab tree",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes with facts, opinions and a reliability check."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-BOOKDRIVE-EN",
+        "title": "Posts about the Big Book Drive",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_infographic",
+        "reason": "Social-media posts include an embedded progress infographic; preserve cumulative counts and goal."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-SEAVIEW-EN",
+        "title": "Map of Gullrock village (described in words)",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Original compass, street relationships and symbol key directly assessed."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-PIE-EN",
+        "title": "Pie chart (described in words): How learners get to school",
+        "genre": "data",
+        "from": null,
+        "to": "pie_chart",
+        "reason": "Explicit pie-chart description with exact totals and proportions."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-EMAIL-EN",
+        "title": "Email: A request to the principal",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal email headers, request, reasons and deadline; linked questions assess register and subject line."
       }
     ],
     "questionContentFlags": {
@@ -1382,10 +1510,22 @@
         {
           "note": "ENGFAL-G6-T4-02-02-Q7: prompt compares the spekboom instructions to Lerato's party directions, but the actual Grade 6 ENGFAL party directions are titled Directions to Sophie's party. Review name consistency separately; no source or marking change."
         }
+      ],
+      "ENGHL-G7-CORE-T3-POEM-EN": [
+        {
+          "note": "ENGHL-G7-T3-02-01-Q8: City Night has six lines with three rhyming pairs (aabbcc); keyed answer says each pair rhymes (aabb). The prose description is correct but the notation omits the final pair. Review separately; no marking change."
+        }
       ]
     },
     "remainingGrades": [
       7
-    ]
+    ],
+    "partialGrade7": {
+      "completedSubjects": [
+        "enghl"
+      ],
+      "newlyReviewed": 47,
+      "newlyReviewedQuestions": 177
+    }
   }
 }
