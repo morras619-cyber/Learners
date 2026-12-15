@@ -1,0 +1,456 @@
+[
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T3-KLEIPOT-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-kleipot",
+    "language": "af",
+    "title": "Ouma se kleipot",
+    "text": "Lerato se ouma maak potte van klei. Sy leer vir Lerato hoe. Hulle maak die klei nat. Dan maak hulle 'n ronde pot. Die pot staan in die son om droog te word.\n\nBy die viering in Desember dra almal mooi klere. Hulle sing 'n lied en dans. Ouma sê: “Dit is ons tradisie.”",
+    "art": "afrfal-g2-core-g2t3-kleipot-af",
+    "headings": [
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat maak Ouma van klei?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q2",
+        "format": "choose_one",
+        "prompt": "Waar word die pot droog?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q3",
+        "format": "true_false",
+        "prompt": "Ouma leer vir Lerato."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q4",
+        "format": "true_false",
+        "prompt": "Die viering is in Maart."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat doen hulle by die viering?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat doen hulle eerste met klei?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q7",
+        "format": "choose_one",
+        "prompt": "Watter vorm het die pot?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-02-Q8",
+        "format": "true_false",
+        "prompt": "Almal dra mooi klere."
+      }
+    ],
+    "held": [],
+    "subtype": "contextual_cultural_exposition",
+    "passageSha256": "9416ed81a47279c4ba6f422603b1aef3e3455673ad77dfdea2863b5714ea361e"
+  },
+  {
+    "passageId": "AFRFAL-G2-CORE-G2T3-KOS-AF",
+    "source": "data/questions/afrfal/grade2.json",
+    "key": "g2t3-kos",
+    "language": "af",
+    "title": "Tannie Rina se kombuis",
+    "text": "Tannie Rina kook in die kombuis van die skool. Vandag is daar pap, eiers en groente. Eiers het proteïen. Dit maak die liggaam sterk. Vir 'n happie eet die kinders 'n appel. Tannie Rina sê: “Lekkers is ongesond. Eet dit net soms.” Na ete is die kinders nie meer honger nie.",
+    "art": "afrfal-g2-core-g2t3-kos-af",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q1",
+        "format": "choose_one",
+        "prompt": "Waar kook Tannie Rina?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q2",
+        "format": "choose_one",
+        "prompt": "Wat het proteïen?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q3",
+        "format": "choose_one",
+        "prompt": "Wat is die kinders se happie?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q4",
+        "format": "true_false",
+        "prompt": "Lekkers is gesond."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q5",
+        "format": "true_false",
+        "prompt": "Die kinders is nog honger."
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q6",
+        "format": "choose_all",
+        "prompt": "Wat is daar vandag?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q7",
+        "format": "choose_one",
+        "prompt": "Wat sê Tannie Rina oor lekkers?"
+      },
+      {
+        "id": "AFRFAL-G2-T3-03-08-Q8",
+        "format": "true_false",
+        "prompt": "Eiers maak die liggaam sterk."
+      }
+    ],
+    "held": [],
+    "subtype": "contextual_exposition",
+    "passageSha256": "d7685a9b9000101c43319ac7a85bd89414e0243927b264ab6f28c44118496895"
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: die gedig",
+    "text": "Wat is 'n gedig?\n- 'n Gedig is kort. Dit word in reëls geskryf.\n- 'n Groep reëls is 'n strofe (soos 'n paragraaf).\n\nRym\n- Woorde wat aan die einde dieselfde klink, rym: kat - mat, boom - droom.\n\nRitme\n- Ritme is die maat van die gedig, soos die slae van 'n trom.\n\nHerhaling\n- Party woorde of reëls word herhaal. Dit maak die gedig maklik om te onthou.",
+    "art": "afrfal-g4-core-t3-navorsing-af",
+    "headings": [
+      "Wat is 'n gedig?",
+      "Rym",
+      "Ritme",
+      "Herhaling"
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is 'n strofe, volgens die notas?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Watter woord rym met 'kat'?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q3",
+        "format": "true_false",
+        "prompt": "Volgens die notas maak herhaling 'n gedig maklik om te onthou."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "a5bed5d68b4d370459955717f6fa26eb76a8a412532cff88108e2adb1bff70ae"
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T3-VOLKSVERHAAL-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-volksverhaal",
+    "language": "af",
+    "title": "Navorsingsnotas: Volksverhale",
+    "text": "Wat is 'n volksverhaal?\n- 'n Volksverhaal is 'n ou storie wat mense lank gelede vir mekaar vertel het.\n\nKarakters\n- Die karakters is dikwels diere wat soos mense praat en dink.\n\nMites\n- Party volksverhale verduidelik hoekom iets in die natuur so is, bv. hoekom die uil snags roep. So 'n storie is 'n mite.\n\nMoraal\n- 'n Volksverhaal het dikwels 'n moraal: 'n les vir die leser.\n\nBegin\n- Baie volksverhale begin met: 'Lank, lank gelede ...'",
+    "art": "afrfal-g4-core-t3-volksverhaal-af",
+    "headings": [
+      "Wat is 'n volksverhaal?",
+      "Karakters",
+      "Mites",
+      "Moraal",
+      "Begin"
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Volgens die notas, wat is 'n moraal?"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q7",
+        "format": "true_false",
+        "prompt": "Volgens die notas is die karakters in volksverhale dikwels diere wat soos mense praat."
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Sipho wil vinnig uitvind waaroor die notas gaan. Watter leesstrategie gebruik hy?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "6b1438dfd17974f2004fed04a35f8f9e0683f1d3db28f5e79aff3de0301a40a3"
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T1-PIKKEWYN-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-pikkewyn",
+    "language": "af",
+    "title": "Die brilpikkewyn",
+    "text": "Die brilpikkewyn is die enigste pikkewyn wat in Afrika broei. Hy woon langs die kus van Suid-Afrika en Namibië.\n\nBrilpikkewyne is swart en wit. Bo elke oog het hulle 'n pienk kol. Hulle is omtrent 60 cm lank.\n\n'n Pikkewyn kan nie vlieg nie, maar hy kan baie goed swem. Hy gebruik sy vlerke soos vinne. Hy vang klein vissies, soos sardyne, in die see.\n\nDaar is vandag baie minder brilpikkewyne as vroeër. Mense moet die see skoon hou en die voëls beskerm.\n\n[Prent: 'n Groep brilpikkewyne staan op 'n rots langs die see.]",
+    "art": "afrfal-g5-core-t1-pikkewyn-af",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Waaroor gaan die teks?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-01-Q2",
+        "format": "true_false",
+        "prompt": "Brilpikkewyne kan vlieg."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Wat wys die prent by die teks?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "fec6879a32eee0072c1d370d9257607c1bffc663468de74f99d3cfed649eb7a9"
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: Volksverhale",
+    "text": "Wat is 'n volksverhaal?\n- 'n Ou storie wat mense lank gelede vir mekaar vertel het, voordat dit neergeskryf is.\n- Niemand weet wie dit eerste vertel het nie.\n\nKenmerke\n- Begin dikwels met: 'Lank, lank gelede ...'\n- Diere kan praat en dink soos mense.\n- Daar is dikwels 'n les (moraal) aan die einde.\n\nSoorte\n- Mite: verduidelik hoe of hoekom iets in die natuur ontstaan het.\n- Legende: 'n storie oor 'n held of 'n plek; party dele is dalk waar.\n- Fabel: 'n kort dierestorie met 'n moraal.",
+    "art": "afrfal-g5-core-t3-navorsing-af",
+    "headings": [
+      "Wat is 'n volksverhaal?",
+      "Kenmerke",
+      "Soorte"
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q1",
+        "format": "true_false",
+        "prompt": "Volgens die notas weet niemand wie 'n volksverhaal eerste vertel het nie."
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q2",
+        "format": "match",
+        "prompt": "Pas elke soort volksverhaal by sy beskrywing."
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Met watter woorde begin 'n volksverhaal dikwels?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Volgens die notas, watter soort volksverhaal is 'Hoekom die uil snags wakker is'?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'moraal' in die notas?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Lebo wil net vinnig die drie soorte volksverhale in die notas kry. Wat moet sy doen?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Lebo wil die drie soorte volksverhale en hul kenmerke op een bladsy opsom. Watter grafiese organiseerder pas die beste?"
+      },
+      {
+        "id": "AFRFAL-G5-T3-02-02-Q8",
+        "format": "true_false",
+        "prompt": "Volgens die notas kan diere in 'n volksverhaal praat en dink soos mense."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "928afad2cc21f6609d8f3b61d1b6eccf49d8b848c8f3007ad678880fb00ab405"
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T4-PADDA-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t4-padda",
+    "language": "af",
+    "title": "Die lewensiklus van 'n padda",
+    "text": "'n Padda verander baie in sy lewe. Kyk na die diagram:\n\neiers → paddavissie → paddavissie met pote → klein paddatjie → padda\n(Die pyltjies wys die volgorde. Van die padda gaan 'n pyltjie terug na die eiers.)\n\n1. Eiers: Die wyfie lê honderde eiers in die water. Die eiers lyk soos klein swart kolletjies in jellie.\n2. Paddavissie: Ná 'n week of twee kom daar paddavissies uit. Hulle het 'n stert en haal asem deur kiewe, soos 'n vis.\n3. Pote: Die paddavissie kry eers agterpote, en dan voorpote.\n4. Klein paddatjie: Die stert word korter. Die paddatjie kan nou uit die water klim.\n5. Padda: Die volwasse padda lê weer eiers, en die siklus begin oor.",
+    "art": "afrfal-g5-core-t4-padda-af",
+    "headings": [
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q1",
+        "format": "order",
+        "prompt": "Rangskik die lewensiklus van die padda."
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Wat gebeur met die paddavissie se stert?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'siklus' in die teks?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q4",
+        "format": "true_false",
+        "prompt": "'n Paddavissie kry eers voorpote en dan agterpote."
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat wys die pyltjies in die diagram?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe haal 'n paddavissie asem?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Hoekom kan die klein paddatjie uit die water klim, maar 'n jong paddavissie nie?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-02-Q8",
+        "format": "match",
+        "prompt": "Pas elke stadium by sy beskrywing in die teks."
+      }
+    ],
+    "held": [],
+    "subtype": "process_diagram",
+    "passageSha256": "003925947fc42a94411f41549a35499aa168c219ae2e437c4f94d3a98d7a4b0a"
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T3-NAVORSING-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t3-navorsing",
+    "language": "af",
+    "title": "Navorsingsnotas: Die drama",
+    "text": "Wat is 'n drama?\n- 'n Storie wat geskryf is om op 'n verhoog opgevoer te word.\n\nElemente\n- Karakterlys: die name van die karakters staan bo-aan.\n- Dialoog: die woorde wat die karakters vir mekaar sê.\n- Verhoogaanwysings: woorde tussen hakies wat sê wat die akteurs doen, hoe hulle praat of hoe die verhoog lyk. Die akteurs sê dit nie hardop nie.\n- Toneel: 'n deel van die drama wat op een plek en tyd afspeel.\n- Konflik: die probleem of stryd wat die storie aan die gang hou.\n\nVisuele tegnieke\n- Kostuums, beligting en dekor help die gehoor om die tyd en plek te verstaan.",
+    "art": "afrfal-g6-core-t3-navorsing-af",
+    "headings": [
+      "Wat is 'n drama?",
+      "Elemente",
+      "Visuele tegnieke"
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Pas elke element van 'n drama by sy beskrywing."
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q2",
+        "format": "true_false",
+        "prompt": "Volgens die notas sê die akteurs die verhoogaanwysings hardop."
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die visuele tegnieke wat die notas noem."
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Wat is 'n toneel volgens die notas?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T3-02-02-W1",
+        "format": "type_short",
+        "prompt": "Volgens die notas, wat is verhoogaanwysings?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "c193b3028dd23f0948177e1d2d4e2a04153dd5920918b7f1c2c4429c39d0892d"
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T3-GEDIGNOTAS-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t3-gedignotas",
+    "language": "af",
+    "title": "Navorsingsnotas: Die gedig",
+    "text": "Wat is 'n gedig?\n- 'n Kort teks in reëls en strofes, waarin die digter met min woorde baie sê.\n\nElemente\n- Strofe: 'n groep reëls wat bymekaar staan, soos 'n paragraaf in 'n storie.\n- Rym: woorde wat aan die einde dieselfde klink, bv. maan en staan.\n- Ritme: die maat of slag van die reëls as 'n mens die gedig hardop lees.\n- Beeldspraak: woorde wat 'n prentjie in die leser se kop skep, bv. 'n vergelyking of 'n metafoor.\n- Herhaling: 'n woord of reël wat weer kom om iets sterker te maak.\n\nVisuele tegnieke\n- Sommige digters rangskik die woorde op die bladsy in die vorm van die ding waaroor die gedig gaan, bv. 'n gedig oor 'n boom wat soos 'n boom lyk.\n\nWenk vir Fase 2\n- Maak 'n breinkaart: skryf die onderwerp in die middel en die idees in takke rondom dit.",
+    "art": "afrfal-g6-core-t3-gedignotas-af",
+    "headings": [
+      "Wat is 'n gedig?",
+      "Elemente",
+      "Visuele tegnieke",
+      "Wenk vir Fase 2"
+    ],
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Wat is 'n strofe volgens die notas?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q6",
+        "format": "true_false",
+        "prompt": "Volgens die wenk skryf 'n mens die onderwerp van 'n breinkaart in die middel."
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "'n Digter skryf 'n gedig oor 'n slang en rangskik die woorde in 'n lang, kronkelende lyn. Watter tegniek uit die notas gebruik die digter?"
+      },
+      {
+        "id": "AFRFAL-G6-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofgedagte van hierdie notas?"
+      }
+    ],
+    "held": [],
+    "subtype": "research_notes",
+    "passageSha256": "ff25914280420f23dc0b138402890b138f75e7d945b4fc9b9ae9b1d0130fc57a"
+  },
+  {
+    "passageId": "AFRFAL-G5-WRITTEN-OPSOM-BYE-AF",
+    "source": "data/questions/afrfal/grade5-written.json",
+    "key": "opsom-bye",
+    "language": "af",
+    "title": "Bye: klein insekte met 'n groot taak",
+    "text": "Bye is klein, maar baie belangrik vir mense.\n\nBye woon saam in 'n nes of 'n korf. In elke korf is daar een koningin. Sy lê al die eiers. Die werkersbye doen al die ander werk. Hulle maak die korf skoon, sorg vir die jong bytjies en soek voedsel.\n\nBye vlieg van blom tot blom om nektar te soek. Van die nektar maak hulle heuning. Die heuning is hul voedsel vir die winter.\n\nTerwyl die bye voedsel soek, dra hulle stuifmeel van een blom na 'n ander. Dit help plante om vrugte te maak. Sonder bye sal ons baie minder appels, pampoene en ander vrugte en groente hê.\n\nOngelukkig is daar vandag minder bye as vroeër. Gif wat op plante gespuit word, is baie gevaarlik vir bye. Bye kry ook minder blomme, want mense bou huise op plekke waar veldblomme gegroei het.\n\nJy kan die bye help. Plant blomme en moenie gif spuit nie. Moenie 'n by seermaak nie. 'n By steek net as hy bang is.",
+    "art": "afrfal-g5-written-opsom-bye-af",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [],
+    "held": [
+      {
+        "id": "AFRFAL-G5-T4-02-03-W1",
+        "format": "on_paper",
+        "prompt": "Skryf op papier 'n opsomming van die teks “Bye: klein insekte met 'n groot taak” in 5 genommerde sinne. Gee net die hoofgedagtes. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "20f99a0d2d59105fa4d6a0bbd72a8c1d948deeda58074d207a8c0ee82718ba05"
+  }
+]
