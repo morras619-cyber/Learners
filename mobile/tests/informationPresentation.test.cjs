@@ -5,7 +5,7 @@ const path = require("node:path");
 const e = require("../informationReview.json")[0];
 const fixture = require("../informationPreviewFixtures.json")[0];
 const { readingLayout, joinPassage, chrome } = require("../readingPassage.cjs");
-const { informationParts, joinInformationParts, informationGeometry, informationLeadCount, informationReviewFacts } = require("../informationPresentation.cjs");
+const { informationParts, joinInformationParts, informationGeometry, informationCaption, informationFlow } = require("../informationPresentation.cjs");
 const root = path.join(__dirname, "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const input = (q) => ({type:"tap", prompt:q.prompt, tap:{format:q.format, passage:{title:e.title,text:e.text}}});
@@ -29,7 +29,7 @@ test("Baobab source, headings, description and all four question decisions recon
     assert.equal(joinPassage(layout),e.text);
     assert.equal(readingLayout(input(q),{allowInformation:true}).information,undefined);
     assert.equal(readingLayout({...input(q),prompt:q.prompt+"!"},flags).information,undefined);
-    for (const fact of informationReviewFacts(parts)) assert.ok(e.text.includes(fact));
+    assert.equal(informationCaption(parts.picture.text), "A huge tree with a thick grey trunk. Its short, bare branches look like roots.");
   }
   for (const q of e.held) {
     const source=bank.questions.find((s)=>s.id===q.id);
@@ -38,7 +38,7 @@ test("Baobab source, headings, description and all four question decisions recon
   assert.equal(fixture.prompt,bank.questions.find((q)=>q.id===fixture.id).en.prompt);
   assert.ok(!("answer" in fixture));
 });
-test("responsive 5:4 illustration frame and whole-section flow", () => {
+test("responsive 5:4 illustration frame", () => {
   for(const w of [288,320,328,358,361,393,430,600,688]) for(const scale of [1,1.1,1.5]) {
     const g=informationGeometry(w,scale);
     assert.ok(g.frameWidth<=w-28);
@@ -51,21 +51,46 @@ test("responsive 5:4 illustration frame and whole-section flow", () => {
   }
   assert.equal(informationGeometry(358,1).beside,true);
   assert.equal(informationGeometry(358,1.5).beside,false);
-  assert.equal(informationLeadCount([90,210,340,480],180,4),2);
-  assert.equal(informationLeadCount([90,210,340,480],100,4),1);
-  assert.equal(informationLeadCount([90,210,340,480],470,4),4);
-  assert.equal(informationLeadCount([],180,4),1);
 });
-test("native information reuses shared header and keeps key facts confined to explicit design review", () => {
+test("native information reuses shared header and omits facts panel and purple badge", () => {
   const renderer=read("mobile/InformationReading.js");
   const reader=read("mobile/ReadingComprehension.js");
   assert.ok(renderer.includes("<PoetryHeader"));
   assert.ok(renderer.includes('resizeMode="contain"'));
-  assert.ok(renderer.includes("designReview && <KeyFacts"));
+  assert.ok(!renderer.includes("KeyFacts"));
+  assert.ok(!renderer.includes("infoBadge"));
+  assert.ok(renderer.includes("informationCaption(parts.picture.text)"));
+  assert.ok(renderer.includes("onTextLayout={onLines}"));
   assert.ok(reader.includes("<InformationPassage"));
   assert.ok(!reader.includes("designReview"));
-  assert.ok(read("mobile/DiaryPreviewLauncher.js").includes("designReview"));
+  assert.ok(!read("mobile/DiaryPreviewLauncher.js").includes("Key facts design review"));
   assert.ok(read("mobile/LivePractice.js").includes("informationAssetsReady: informationReady"));
   assert.equal(chrome(0).informationBoard,"Information");
   assert.equal(chrome(1).informationBoard,"Inligting");
+});
+
+test("measured line flow fills the gap without orphaning a heading or losing source words", () => {
+  const sections = [{ heading: "First", body: "First paragraph." }, { heading: "Second", body: "More text fits beside the picture." }];
+  const measurements = [
+    { top: 0, bottom: 65, bodyY: 30, lines: [{ text: "First paragraph.", y: 0, height: 23 }] },
+    { top: 73, bottom: 180, bodyY: 30, lines: [
+      { text: "More text fits", y: 0, height: 23 },
+      { text: "beside the", y: 23, height: 23 },
+      { text: "picture.", y: 46, height: 23 },
+    ] },
+  ];
+  const f = informationFlow(sections, measurements, 130);
+  assert.equal(f.lead.length, 2);
+  assert.equal(f.lead[1].heading, "Second");
+  assert.equal(f.lead[1].body, "More text fits");
+  assert.equal(f.rest[0].heading, "");
+  assert.equal(f.lead[1].body + f.rest[0].body, sections[1].body);
+  const noRoom = informationFlow(sections, measurements, 100);
+  assert.equal(noRoom.lead.length, 1);
+  assert.deepEqual(noRoom.rest, sections.slice(1));
+  assert.deepEqual(informationFlow(sections, [], 130).rest, sections.slice(1));
+  const invalid = informationFlow(sections, [measurements[0], {...measurements[1], lines: [{ text: "wrong", y: 0, height: 23 }]}], 130);
+  assert.deepEqual(invalid.rest, sections.slice(1));
+  assert.equal(informationCaption("Één boom."), "Één boom.");
+  assert.equal(informationCaption(""), "");
 });

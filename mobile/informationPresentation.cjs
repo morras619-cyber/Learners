@@ -37,22 +37,54 @@ function informationGeometry(width, fontScale) {
   return { beside, innerWidth, gap, frameWidth, bitmapWidth, bitmapHeight, textWidth: beside ? innerWidth - gap - frameWidth : innerWidth };
 }
 
-// Prefer the closest whole-section boundary. No heading/body split.
-function informationLeadCount(sectionBottoms, pictureHeight, count) {
-  if (!count) return 0;
-  if (sectionBottoms.length !== count || !sectionBottoms.every(Number.isFinite) || !Number.isFinite(pictureHeight)) return 1;
-  let best = 0;
-  for (let i = 1; i < count; i++) {
-    if (Math.abs(sectionBottoms[i] - pictureHeight) < Math.abs(sectionBottoms[best] - pictureHeight)) best = i;
-  }
-  return best + 1;
+// Display-only capitalisation; original raw description is preserved.
+function informationCaption(text) {
+  return text ? text.replace(/^\p{Ll}/u, (ch) => ch.toUpperCase()) : "";
 }
 
-// Visual review only. These are complete sentences already in the source, not new facts.
-function informationReviewFacts(parts) {
-  return parts.sections.map((section) => {
-    const end = section.body.indexOf(". ");
-    return end >= 0 ? section.body.slice(0, end + 1) : section.body;
-  });
+// Fill the side column using measured native lines, then continue underneath.
+// A heading is never separated from its first body line. Split at word boundaries only.
+function informationFlow(sections, measurements, height) {
+  const lead = [];
+  const rest = [];
+  for (let i = 0; i < sections.length; i++) {
+    const section = sections[i];
+    const m = measurements[i];
+    if (!m || !Number.isFinite(m.top) || !Number.isFinite(m.bottom) || !Number.isFinite(m.bodyY) || !Array.isArray(m.lines)) {
+      // On first layout use a complete first section, then refine once measured.
+      return { lead: sections.slice(0, 1), rest: sections.slice(1) };
+    }
+    if (m.bottom <= height + 1) {
+      lead.push(section);
+      continue;
+    }
+    let offset = 0;
+    let split = 0;
+    let valid = true;
+    for (const line of m.lines) {
+      if (typeof line.text !== "string" || !Number.isFinite(line.y) || !Number.isFinite(line.height)) { valid = false; break; }
+      if (m.top + m.bodyY + line.y + line.height > height + 1) break;
+      for (const ch of line.text) {
+        if (/\s/u.test(ch)) continue;
+        while (offset < section.body.length && /\s/u.test(section.body[offset])) offset++;
+        if (section.body.slice(offset, offset + ch.length) !== ch) { valid = false; break; }
+        offset += ch.length;
+      }
+      if (!valid) break;
+      if (offset === section.body.length || /\s/u.test(section.body[offset])) split = offset;
+    }
+    if (valid && split > 0) {
+      lead.push({ ...section, body: section.body.slice(0, split) });
+      if (split < section.body.length) rest.push({ ...section, heading: "", body: section.body.slice(split), continuation: true });
+    } else if (lead.length === 0) {
+      // No room for a heading plus a line: keep the first section readable.
+      lead.push(section);
+    } else {
+      rest.push(section);
+    }
+    rest.push(...sections.slice(i + 1));
+    return { lead, rest };
+  }
+  return { lead, rest };
 }
-module.exports = { informationForQuestion, informationParts, joinInformationParts, informationGeometry, informationLeadCount, informationReviewFacts };
+module.exports = { informationForQuestion, informationParts, joinInformationParts, informationGeometry, informationCaption, informationFlow };
