@@ -43,7 +43,7 @@ test("subject art and gold action face preserve single press target and swipe na
   assert.match(carousel, /subjectArtKey\(item.code\)/);
   const face = carousel.slice(carousel.indexOf("function SubjectActionFace"), carousel.indexOf("const s = StyleSheet.create"));
   assert.doesNotMatch(face, /<Pressable|<GoldButton/);
-  assert.match(read("PracticeCentreHeading.js"), /source=\{graphics.hanging\}/);
+  assert.match(read("PracticeCentreHeading.js"), /source=\{artwork\}/);
 });
 
 test("approved Fredoka display typography is enabled in all builds, with original educational typography intact", () => {
@@ -77,4 +77,19 @@ test("pop feedback is preview-only, respects reduced motion and keeps native pre
   for (const file of ["AdventureHome.js", "PremiumUI.js", "LiveLearner.js", "SubjectCarousel.js", "OpenPractice.js"]) {
     assert.match(read(file), /import \{ PopPressable as Pressable \} from "\.\/PopPressable"/);
   }
+});
+
+test("PC1-A approved heading preserves dynamic title and grade, with safe image fallback", () => {
+  const heading = read("PracticeCentreHeading.js");
+  assert.match(heading, /require\("\.\/assets\/practice-centre\/practice-heading\.webp"\)/);
+  assert.match(heading, /1100 \/ 608/);
+  assert.match(heading, /source\?\.width > 1/);
+  assert.match(heading, /fontScale <= 1\.25/);
+  assert.match(heading, /t\("Practice Centre", "Oefensentrum"\)/);
+  assert.match(heading, /t\("Grade", "Graad"\) \+ " " \+ grade/);
+  assert.match(heading, /fontFamily: DISPLAY_BOLD/);
+  assert.match(heading, /fontFamily: DISPLAY_SEMIBOLD/);
+  const bytes = fs.readFileSync(path.join(__dirname, "../assets/practice-centre/practice-heading.webp"));
+  assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
 });
