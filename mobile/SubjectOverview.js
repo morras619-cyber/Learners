@@ -1,10 +1,10 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
 import {
   Image,
   ImageBackground,
-  Pressable,
   StyleSheet,
   Text,
   View,

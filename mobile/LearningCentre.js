@@ -1,3 +1,4 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
@@ -5,7 +6,7 @@ import SubjectCarousel from "./SubjectCarousel";
 import PracticeCentreHeading from "./PracticeCentreHeading";
 import LessonScreen from "./LessonScreen";
 import AdventureHeader from "./AdventureHeader";
-import { View, Text, Pressable, StyleSheet, useWindowDimensions, Image } from "react-native";
+import { View, Text, StyleSheet, useWindowDimensions, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 const { previewSubjects, previewTopics } = require("./learningPreview.cjs");
 const art = {

@@ -1,6 +1,7 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
-import { Image, ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, ImageBackground, StyleSheet, Text, View } from "react-native";
 import { WRAGGIES } from "./brandTheme";
 const wood = require("./assets/adventure/wood.webp");
 export const graphics = Object.freeze({

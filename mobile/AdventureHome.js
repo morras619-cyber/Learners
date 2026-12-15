@@ -1,3 +1,4 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel, useGraphicSurface } from "./PremiumUI";
@@ -7,7 +8,6 @@ import Mascot from "./Mascot";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Image,
-  Pressable,
   StyleSheet,
   Text,
   View,

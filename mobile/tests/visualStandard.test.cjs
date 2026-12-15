@@ -11,9 +11,11 @@ test("approved dashboard source, core geometry and rendered art stay unchanged d
     if (!/^mobile\/(AdventureHome\.js|premiumGeometry\.cjs|brandTheme\.js|assets\/premium\/)/.test(file)) continue;
     let bytes = fs.readFileSync(path.join(__dirname, "..", file.slice(7)));
     if (file === "mobile/AdventureHome.js") {
-      // The only allowed deviation from the approved home is the founder-approved display typography.
+      // Only the approved display typography and preview press feedback import may differ.
       // Reverse just the font tokens and import; every other byte must still match.
       bytes = Buffer.from(bytes.toString("utf8")
+        .replace('import { PopPressable as Pressable } from "./PopPressable";\n', "")
+        .replace("  Image,\n  StyleSheet,", "  Image,\n  Pressable,\n  StyleSheet,")
         .replace('import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";\n', "")
         .replace(/fontFamily: DISPLAY_(?:BOLD|SEMIBOLD)/g, 'fontFamily: "NunitoSans_800ExtraBold"'));
     }
@@ -59,4 +61,20 @@ test("approved Fredoka display typography is enabled in all builds, with origina
   const lock = JSON.parse(read("package-lock.json"));
   assert.equal(pkg.dependencies["@expo-google-fonts/fredoka"], lock.packages[""].dependencies["@expo-google-fonts/fredoka"]);
   assert.equal(lock.packages["node_modules/@expo-google-fonts/fredoka"].version, "0.4.1");
+});
+
+test("pop feedback is preview-only, respects reduced motion and keeps native press targets", () => {
+  const pop = read("PopPressable.js");
+  assert.match(pop, /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"/);
+  assert.match(pop, /const enabled = POP_PREVIEW && motion && !disabled/);
+  assert.match(pop, /useLearningMotion\(\)/);
+  assert.match(pop, /Animated\.createAnimatedComponent\(Pressable\)/);
+  assert.match(pop, /toValue: 0\.96, duration: 65, useNativeDriver: true/);
+  assert.match(pop, /Animated\.spring\(scale, \{ toValue: 1/);
+  assert.match(pop, /onPressIn\?\.\(event\)/);
+  assert.match(pop, /onPressOut\?\.\(event\)/);
+  assert.doesNotMatch(pop, /setTimeout|onPress=\{/);
+  for (const file of ["AdventureHome.js", "PremiumUI.js", "LiveLearner.js", "SubjectCarousel.js", "OpenPractice.js"]) {
+    assert.match(read(file), /import \{ PopPressable as Pressable \} from "\.\/PopPressable"/);
+  }
 });

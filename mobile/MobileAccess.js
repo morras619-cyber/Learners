@@ -1,3 +1,4 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton } from "./PremiumUI";
@@ -6,7 +7,6 @@ import {
   View,
   Text,
   TextInput,
-  Pressable,
   ScrollView,
   Image,
   ImageBackground,

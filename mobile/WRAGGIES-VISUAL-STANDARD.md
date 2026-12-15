@@ -36,3 +36,7 @@ Founder approved the illustrated Practice Centre mockup: “Choose your subject 
 ## Typeface approval — 16 December 2026
 
 The founder approved the Fredoka trial: “Save this font. I like it.” Fredoka Bold (700) and SemiBold (600) are now the official display typography for all mobile build configurations. Nunito Sans remains the educational content font. The shared displayTypography.js tokens are the canonical source for future UI work. Preserve the exact approved preview appearance; no new artwork, layout, content, data or navigation changes. The historical dashboard fingerprint remains enforced after reversing the approved typography-only substitutions. The approved trial commit is 77b922f084222b9bc781d69281910fe1d12c2705. PC1 artwork may resume using this typography standard. No production deployment is implied.
+
+## Tap feedback trial — pending founder review
+
+Try a subtle, responsive visual pop in the mobile preview: shrink to 96% on touch-down in 65ms, then spring back on release. Preserve the same hit targets, existing pressed styles, accessibility, navigation and layout. Use the existing reduced-motion and app-state policy. No artificial navigation delay, audio, vibration, extra packages or educational feedback changes. Initial coverage: home tiles and calendar, shared gold/teal buttons, account and app navigation, subject carousel, subject/term/topic controls and resume cards. Existing learning answer animations remain unchanged. Review on-device before enabling the new effect in production or extending it across remaining controls.

@@ -1,3 +1,4 @@
+import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton, premium } from "./PremiumUI";
@@ -5,7 +6,6 @@ import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
   ImageBackground,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
