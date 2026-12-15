@@ -18,6 +18,7 @@ const { diaryForQuestion } = require("./diaryPresentation.cjs");
 const { poetryForQuestion } = require("./poetryPresentation.cjs");
 const { newspaperForQuestion } = require("./newspaperPresentation.cjs");
 const { informationForQuestion } = require("./informationPresentation.cjs");
+const { instructionsForQuestion } = require("./instructionsPresentation.cjs");
 
 const SEPARATOR = "\n\n";
 const BYLINE = /^(Deur|By) [^\n]{1,60}(?<![.!?])$/;
@@ -82,7 +83,7 @@ function joinPassage(layout) {
 // The two-view layout for this question, or null for the unchanged screen.
 function readingLayout(
   question,
-  { allowDrama = false, allowStory = false, allowIllustration = false, allowDiary = false, allowPoetry = false, allowNewspaper = false, newspaperAssetsReady = false, allowInformation = false, informationAssetsReady = false } = {},
+  { allowDrama = false, allowStory = false, allowIllustration = false, allowDiary = false, allowPoetry = false, allowNewspaper = false, newspaperAssetsReady = false, allowInformation = false, informationAssetsReady = false, allowInstructions = false } = {},
 ) {
   const tap = question?.type === "tap" ? question.tap : null;
   if (!tap?.passage || !READING_FORMATS.has(tap.format)) return null;
@@ -104,6 +105,11 @@ function readingLayout(
     const information = !diary && informationForQuestion(question, allowInformation, informationAssetsReady);
     if (information) {
       layout.information = information;
+      return layout;
+    }
+    const instructions = !diary && instructionsForQuestion(question, allowInstructions);
+    if (instructions) {
+      layout.instructions = instructions;
       return layout;
     }
     const story = !diary && storyEntryForQuestion(question, allowStory);
@@ -129,6 +135,7 @@ const CHROME = {
   poetryBoard: ["Poetry", "Poësie"],
   newspaperBoard: ["Newspaper", "Koerant"],
   informationBoard: ["Information", "Inligting"],
+  instructionsBoard: ["Instructions", "Instruksies"],
   instruction: [
     "Read the passage and answer the question.",
     "Lees die leesstuk en beantwoord die vraag.",
