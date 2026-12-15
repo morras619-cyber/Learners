@@ -86,7 +86,7 @@ function Explanation({ value }) {
     </View>
   ) : null;
 }
-function Question({
+export function Question({
   question,
   help,
   noHints,

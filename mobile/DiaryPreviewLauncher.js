@@ -1,0 +1,108 @@
+// Development-only visual QA. No account, network, persistence or grading.
+import React, { useState } from "react";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import PreviewConnection from "./PreviewConnection";
+import { Question } from "./LivePractice";
+const entries = require("./diaryReview.json");
+const fixtures = require("./diaryPreviewFixtures.json");
+const { readingLayout } = require("./readingPassage.cjs");
+
+function Action({ label, onPress }) {
+  return (
+    <Pressable accessibilityRole="button" style={s.action} onPress={onPress}>
+      <Text style={s.actionText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function DiarySample({ fixture, onClose }) {
+  const [memory] = useState(() => new Map());
+  const entry = entries.find((e) => e.source === fixture.source && e.key === fixture.key);
+  const question = {
+    type: "tap",
+    prompt: fixture.prompt,
+    tap: {
+      format: "choose_one",
+      passage: { title: entry.title, text: entry.text },
+      options: fixture.options,
+      hint: fixture.hint,
+    },
+  };
+  const reading = readingLayout(question, {
+    allowDiary: true,
+    allowStory: true,
+    allowIllustration: true,
+  });
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={s.header}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Back to preview"
+          onPress={onClose}
+          style={s.close}
+        >
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={s.track}><View style={s.fill} /></View>
+        <Text style={s.counter}>4/10</Text>
+      </View>
+      <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>
+      <Question
+        question={question}
+        lang={fixture.language === "af" ? 1 : 0}
+        reading={reading}
+        readingMemory={memory}
+        noHints={false}
+        busy={false}
+        hidden={false}
+        showsDraft={true}
+        onHint={async () => true}
+        onAnswer={() => Alert.alert("Preview only", "Answer confirmed locally. Nothing was saved.")}
+      />
+    </SafeAreaView>
+  );
+}
+
+export default function DiaryPreviewLauncher({ onClose }) {
+  const [connected, setConnected] = useState(false);
+  const [selected, setSelected] = useState(null);
+  if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
+  if (selected) return <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
+  const rank = (f) => f.id === "ENGFAL-G4-T1-02-02-Q7" ? 0 : f.id === "ENGHL-G4-T1-02-02-Q7" ? 1 : 2;
+  return (
+    <SafeAreaView style={s.safe}>
+      <ScrollView contentContainerStyle={s.menu}>
+        <Text style={s.title}>Learners development preview</Text>
+        <Text style={s.body}>Diary device check — no login required. Real curriculum samples, no account data or saved results.</Text>
+        {[...fixtures].sort((a, b) => rank(a) - rank(b)).map((f) => {
+          const e = entries.find((entry) => entry.source === f.source && entry.key === f.key);
+          const grade = f.id.match(/-G([1-7])-/)[1];
+          const label = rank(f) === 0 ? "Ayanda's Diary" : rank(f) === 1 ? "Sipho's Diary" :
+            f.id.startsWith("ENGHL-G7") ? "Nomsa's diary entry" :
+            f.id.startsWith("ENGFAL-G7") ? "Zinhle's diary entry" : e.title;
+          return <Action key={f.id} label={`Grade ${grade} · ${label}`} onPress={() => setSelected(f)} />;
+        })}
+        <Action label="Open connected learner" onPress={() => setConnected(true)} />
+        <Action label="Open sample home" onPress={onClose} />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: "#FFF7E6" },
+  menu: { padding: 20, gap: 12, width: "100%", maxWidth: 680, alignSelf: "center" },
+  title: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 25, color: "#105B56" },
+  body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, color: "#193C38" },
+  action: { borderRadius: 14, backgroundColor: "#FFB84D", padding: 14 },
+  actionText: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: "#193C38" },
+  header: { backgroundColor: "#105B56", flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
+  close: { backgroundColor: "#FFF7E6", borderRadius: 14, padding: 8 },
+  track: { flex: 1, height: 12, backgroundColor: "#A9D0C9", borderRadius: 9, overflow: "hidden" },
+  fill: { width: "40%", height: "100%", backgroundColor: "#FFB84D" },
+  counter: { color: "#FFF7E6", fontFamily: "NunitoSans_800ExtraBold", fontSize: 16 },
+  notice: { color: "#526D67", textAlign: "center", fontSize: 11, padding: 4 },
+});

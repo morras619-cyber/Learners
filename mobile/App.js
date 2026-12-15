@@ -13,7 +13,7 @@ import QuestionScreen from "./QuestionScreen";
 import MobileAccess from "./MobileAccess";
 const AccountAccess =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
-    ? require("./PreviewConnection").default
+    ? require("./DiaryPreviewLauncher").default
     : MobileAccess;
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { buddies } from "./mascotAssets";
