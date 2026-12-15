@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 335,
-  "targetedQuestionRows": 1623,
-  "remainingSemanticPassages": 512,
-  "remainingSemanticQuestions": 2244,
+  "targetedGenreReviewed": 462,
+  "targetedQuestionRows": 2120,
+  "remainingSemanticPassages": 385,
+  "remainingSemanticQuestions": 1747,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -91,10 +91,24 @@
       "from": "story",
       "to": "information",
       "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
+    },
+    {
+      "id": "ENGHL-G4-CORE-T3-ADVERT-EN",
+      "title": "SUPER-SPLASH WATER PARK",
+      "from": "story",
+      "to": "advertisement",
+      "reason": "Promotional claims, opening hours and target audience; linked questions explicitly identify an advertisement."
+    },
+    {
+      "id": "ENGHL-G4-CORE-T3-BIKES-EN",
+      "title": "ZOOM BIKES",
+      "from": "story",
+      "to": "advertisement",
+      "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
     }
   ],
   "genreCounts": {
-    "story": 292,
+    "story": 290,
     "description": 7,
     "notice": 24,
     "schedule": 7,
@@ -102,7 +116,7 @@
     "data": 35,
     "instructions": 40,
     "poetry": 82,
-    "advertisement": 35,
+    "advertisement": 37,
     "recount": 6,
     "recipe": 20,
     "letter": 6,
@@ -142,13 +156,13 @@
       "errors": [],
       "flagged": 0,
       "structuralPass": 252,
-      "targetedGenreReviewed": 109,
-      "semanticPending": 143,
-      "targetedQuestionRows": 475,
+      "targetedGenreReviewed": 140,
+      "semanticPending": 112,
+      "targetedQuestionRows": 598,
       "originalFlagged": 0,
       "currentFlagged": 0,
       "genreCounts": {
-        "advertisement": 12,
+        "advertisement": 14,
         "broadcast": 1,
         "comic": 5,
         "data": 14,
@@ -178,7 +192,7 @@
         "schedule": 5,
         "social_media": 2,
         "speech": 1,
-        "story": 76,
+        "story": 74,
         "weather": 7
       }
     },
@@ -191,9 +205,9 @@
       "errors": [],
       "flagged": 3,
       "structuralPass": 191,
-      "targetedGenreReviewed": 51,
-      "semanticPending": 143,
-      "targetedQuestionRows": 283,
+      "targetedGenreReviewed": 82,
+      "semanticPending": 112,
+      "targetedQuestionRows": 407,
       "originalFlagged": 3,
       "currentFlagged": 0,
       "genreCounts": {
@@ -237,9 +251,9 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 260,
-      "targetedGenreReviewed": 139,
-      "semanticPending": 122,
-      "targetedQuestionRows": 651,
+      "targetedGenreReviewed": 171,
+      "semanticPending": 90,
+      "targetedQuestionRows": 776,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
@@ -285,9 +299,9 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 139,
-      "targetedGenreReviewed": 36,
-      "semanticPending": 104,
-      "targetedQuestionRows": 214,
+      "targetedGenreReviewed": 69,
+      "semanticPending": 71,
+      "targetedQuestionRows": 339,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
@@ -324,7 +338,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–3, all four language subjects",
+    "scope": "Grades 1–4, all four language subjects and Grade 4 written bank",
     "perGrade": {
       "1": {
         "records": 85,
@@ -340,10 +354,15 @@
         "records": 109,
         "questions": 582,
         "newlyReviewed": 107
+      },
+      "4": {
+        "records": 129,
+        "questions": 503,
+        "newlyReviewed": 127
       }
     },
-    "newlyReviewed": 316,
-    "newlyReviewedQuestions": 1539,
+    "newlyReviewed": 443,
+    "newlyReviewedQuestions": 2036,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -400,6 +419,20 @@
         "from": "story",
         "to": "information",
         "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-ADVERT-EN",
+        "title": "SUPER-SPLASH WATER PARK",
+        "from": "story",
+        "to": "advertisement",
+        "reason": "Promotional claims, opening hours and target audience; linked questions explicitly identify an advertisement."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-BIKES-EN",
+        "title": "ZOOM BIKES",
+        "from": "story",
+        "to": "advertisement",
+        "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
       }
     ],
     "subtypeChanges": [
@@ -602,6 +635,222 @@
         "from": "short_narrative",
         "to": "prospective_narrative",
         "reason": "Third-person preparation and anticipation of a trip; not a completed recount."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-TABLE-EN",
+        "title": "Our class pets",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Survey data plus introductory and concluding prose."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-STORY-EN",
+        "title": "The Clever Hen",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking animals and trickster resolution; not a realistic short narrative."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+        "title": "A Limerick",
+        "genre": "poetry",
+        "from": null,
+        "to": "limerick",
+        "reason": "Five-line limerick; questions assess rhyme and short lines."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-FUNRUN-EN",
+        "title": "Poster",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "Source title and linked questions identify poster; event invitation rather than product sales."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+        "title": "Rain on the Roof (a song)",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Title and questions explicitly identify song."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-TORTOISE-EN",
+        "title": "Why Tortoise Carries Her House",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin narrative explains why tortoises carry shells, with supernatural events."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+        "title": "Learners turn old bottles into a garden",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original byline and bracketed picture description; questions assess photo purpose."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-TABLE-EN",
+        "title": "Our class pets",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Survey table of class pet votes."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-POSTER-EN",
+        "title": "Poster: School Fun Day",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "School event information and invitation."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-TRANSPORT-EN",
+        "title": "How Grade 4 learners get to school",
+        "genre": "data",
+        "from": null,
+        "to": "illustrated_survey_table",
+        "reason": "Original picture description identifies row icons; questions assess their purpose."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+        "title": "The Monkey (a limerick)",
+        "genre": "poetry",
+        "from": null,
+        "to": "limerick",
+        "reason": "Five-line humorous limerick; questions assess lines 1, 2 and 5."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T2-JERSEY-EN",
+        "title": "The Lost Jersey (a dialogue)",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Explicit dialogue with a parenthetical transition."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+        "title": "Learners collect 500 blankets for winter",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original headline, byline, lead and picture description; no invented publication information."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-TABEL-AF",
+        "title": "Ons klas se gunstelingvrugte",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Fruit preference survey."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-VERVOER-AF",
+        "title": "Hoe kom Graad 4B skool toe?",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Transport survey with conclusion about pedestrian crossing."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "notice",
+        "from": null,
+        "to": "community_poster",
+        "reason": "Community action invitation; questions identify a poster."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T2-DIALOOG2-AF",
+        "title": "By die markstalletjie",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Questions refer to dialogue and parenthetical actions."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T4-TONEEL2-AF",
+        "title": "Waar is Gemmer?",
+        "genre": "drama",
+        "from": "stage",
+        "to": "multi_scene_stage",
+        "reason": "Two labelled scenes; keep cast and scenes in source order."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+        "title": "Skoolspan wen skaaktrofee",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original byline and Foto line, even without brackets; preserve wording."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-TABEL-AF",
+        "title": "Ons klas se troeteldiere",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Pet ownership survey."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-LIED-AF",
+        "title": "Die reën kom",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Linked question explicitly calls it a lied; preserve stanzas."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-DIALOOG-AF",
+        "title": "By die snoepie",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Dialogue with speaker labels and brief directions; retain dialogue classification."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-GROENTE-AF",
+        "title": "Ons groentetuin",
+        "genre": "data",
+        "from": null,
+        "to": "inventory_table",
+        "reason": "Table counts plants, embedded in a garden report."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "notice",
+        "from": null,
+        "to": "fundraising_poster",
+        "reason": "Fundraising event notice with price and call to action."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-BEURSIE-AF",
+        "title": "Die beursie onder die rak",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Questions explicitly call it a dialogue; parenthetical directions are part of source, not a reason to recategorise as stage drama."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T3-UIL-AF",
+        "title": "Hoekom die uil snags roep",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin narrative explains owl's nocturnal call; linked research notes explicitly identify this example as a myth."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+        "title": "Jong boer kweek groente op die dak",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original headline, byline and photo description."
       }
     ],
     "questionContentFlags": {
@@ -617,7 +866,6 @@
       ]
     },
     "remainingGrades": [
-      4,
       5,
       6,
       7
