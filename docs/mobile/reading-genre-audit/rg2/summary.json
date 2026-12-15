@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 578,
-  "targetedQuestionRows": 2611,
-  "remainingSemanticPassages": 269,
-  "remainingSemanticQuestions": 1256,
+  "targetedGenreReviewed": 611,
+  "targetedQuestionRows": 2764,
+  "remainingSemanticPassages": 236,
+  "remainingSemanticQuestions": 1103,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -156,9 +156,9 @@
       "errors": [],
       "flagged": 0,
       "structuralPass": 252,
-      "targetedGenreReviewed": 172,
-      "semanticPending": 80,
-      "targetedQuestionRows": 721,
+      "targetedGenreReviewed": 205,
+      "semanticPending": 47,
+      "targetedQuestionRows": 874,
       "originalFlagged": 0,
       "currentFlagged": 0,
       "genreCounts": {
@@ -338,7 +338,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–5, all four language subjects and associated written banks",
+    "scope": "Grades 1–5, all four language subjects and associated written banks; Grade 6 English HL (partial Grade 6 checkpoint)",
     "perGrade": {
       "1": {
         "records": 85,
@@ -366,8 +366,8 @@
         "newlyReviewed": 116
       }
     },
-    "newlyReviewed": 559,
-    "newlyReviewedQuestions": 2527,
+    "newlyReviewed": 592,
+    "newlyReviewedQuestions": 2680,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1088,6 +1088,70 @@
         "from": null,
         "to": "visit_recount_report",
         "reason": "Explicit report title, byline and written summary prompt; includes chronological visit account."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-GENRE-EN",
+        "title": "Research notes: What is a poem made of?",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository research notes explaining poetry devices, rather than an example poem."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-REVIEW-EN",
+        "title": "Review: 'The Lion Who Lost His Roar' at the Market Theatre",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Rating, evaluation of performance and recommendation identify a theatre review."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T1-NEWS2-EN",
+        "title": "Volunteers clear the river, and the birds come back",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Source contains a PHOTO description and linked prompt explicitly assesses the photograph's viewpoint; preserve exact caption and article."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T1-PLAY2-EN",
+        "title": "The Radio Competition (a short play)",
+        "genre": "drama",
+        "from": "radio",
+        "to": "stage",
+        "reason": "Despite radio in the title, the script uses physical stage directions, actors, and fading lights; a linked question explicitly assesses stage direction."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T2-SALADS-EN",
+        "title": "Two recipes for fruit salad",
+        "genre": "recipe",
+        "from": null,
+        "to": "paired_recipes",
+        "reason": "Two recipes with distinct ingredient/method structures and registers; linked questions compare both. Preserve the informal second recipe without adding quantities or steps."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-NOTES2-EN",
+        "title": "Research notes: Comparing a fable and a legend",
+        "genre": "information",
+        "from": null,
+        "to": "comparative_research_notes",
+        "reason": "Headings FABLE, LEGEND and BOTH explicitly compare features; questions require the comparison. Do not pre-complete the requested Venn diagram or mind map."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-REVIEW2-EN",
+        "title": "Two reviews of the school play 'Gogo's Kitchen'",
+        "genre": "review",
+        "from": null,
+        "to": "paired_theatre_reviews",
+        "reason": "Two attributed theatre reviews give different ratings; preserve both voices and their separate evaluations."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T4-FEEDERS-EN",
+        "title": "Two sets of instructions: bird feeders",
+        "genre": "instructions",
+        "from": null,
+        "to": "paired_instructions",
+        "reason": "Two alternative procedures, one structured and one informal; questions compare features, warning and order. Preserve both sets."
       }
     ],
     "questionContentFlags": {
@@ -1105,6 +1169,13 @@
     "remainingGrades": [
       6,
       7
-    ]
+    ],
+    "partialGrade6": {
+      "completedSubjects": [
+        "enghl"
+      ],
+      "newlyReviewed": 33,
+      "newlyReviewedQuestions": 153
+    }
   }
 }
