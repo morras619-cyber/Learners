@@ -75,15 +75,15 @@ test("decorative artwork uses measured parent dimensions and safe load fallbacks
   assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\} onLayout=\{surface\.onLayout\}/);
   assert.match(ui, /showGraphic && surface\.loaded && s\.loadedSurface/);
   assert.match(ui, /graphicsReady && surface\.loaded && s\.loadedSurface/);
-  assert.match(home, /useArtwork && surface\.loaded && s\.loadedTile/);
+  assert.match(home, /graphicsReady && surface\.loaded && s\.loadedTile/);
   assert.match(ui, /graphicHanging: \{ backgroundColor: "#8D5029"/);
   assert.doesNotMatch(ui, /graphicButton: \{ backgroundColor: "transparent"|graphicMission: \{ backgroundColor: "transparent"/);
   assert.match(read("MobileAccess.js"), /<GoldButton onPress=\{onPress\} disabled=\{disabled\} variant=\{variant\} useGraphic=\{false\}>/);
 });
 
-test("dashboard artwork geometry keeps ropes at the header, CTA proportions and tile slots aligned", () => {
+test("dashboard keeps corrected rope anchoring and CTA proportions", () => {
   const home = read("AdventureHome.js"), ui = read("PremiumUI.js");
-  const { tileSlots, GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, TILE_RATIO } = require("../premiumGeometry.cjs");
+  const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH } = require("../premiumGeometry.cjs");
   assert.equal(GOLD_BUTTON_RATIO, 760 / 205);
   assert.equal(MISSION_BUTTON_MAX_WIDTH, 220);
   assert.match(home, /landscape: \{ paddingHorizontal: 12, paddingTop: 0/);
@@ -91,15 +91,17 @@ test("dashboard artwork geometry keeps ropes at the header, CTA proportions and 
   assert.match(home, /artResizeMode="contain"/);
   assert.match(home, /maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO/);
   assert.match(ui, /resizeMode=\{artResizeMode\}/);
-  assert.match(home, /resizeMode=\{slots \? "cover" : "contain"\}/);
-  assert.match(home, /const useArtwork = graphicsReady && fontScale <= 1.25/);
-  for (const width of [100, 110, 120, 170, 250]) {
-    const height = width / TILE_RATIO;
-    const { art, caption, image } = tileSlots(width, height);
-    assert.ok(art.left > 0 && art.left + art.width < width);
-    assert.ok(art.top + art.height < caption.top);
-    assert.ok(caption.top + caption.height < height);
-    assert.equal(image.width, art.width);
-    assert.equal(image.height, art.height);
-  }
+});
+test("feature tiles retain visible in-flow illustrations and labels without a measurement-dependent layout", () => {
+  const home = read("AdventureHome.js");
+  const tile = home.slice(home.indexOf("function DashboardTile("), home.indexOf("const s = StyleSheet.create({"));
+  assert.match(tile, /<GraphicBackdrop source=\{graphics\.tile\} surface=\{surface\}/);
+  assert.match(tile, /<View style=\{\[premium\.tileWell/);
+  assert.match(tile, /<Image source=\{art\[c\[0\]\]\}/);
+  assert.match(tile, /resizeMode="contain"/);
+  assert.match(tile, /<View style=\{\[premium\.tileCaption/);
+  assert.match(tile, /<Text style=\{\[s\.label/);
+  assert.match(home, /graphicTile: \{[\s\S]*?minHeight: 130/);
+  assert.match(home, /art: \{ width: "100%", height: 82/);
+  assert.doesNotMatch(tile, /tileSlots|positionedWell|positionedCaption|surface\.frame/);
 });

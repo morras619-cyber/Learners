@@ -13,3 +13,7 @@ The five source PNGs have been recovered byte-for-byte from the uploaded artwork
 ## Dashboard alignment pass
 
 The hanging board is top-aligned with the teal header; dashboard top padding is removed. Compact/large-text layouts place the board first. The connected dashboard CTA uses the source artwork ratio (760:205), max width 220, and contain mode; large text and narrow widths keep a native control. The six tile illustrations and captions use normalized slots measured from the existing frame, with cover cropping inside the recess and a flexible native card fallback for enlarged fonts. The mission thumbnail is clipped and remains inside the frame. Existing asset bytes and navigation are unchanged. The separate calendar and plaque artwork is still pending; device visual approval is required.
+
+## Tile rendering regression recovery
+
+The slot-positioning experiment caused all six tiles to disappear on the connected iPhone preview. Restore the exact DashboardTile implementation and tile-specific styles from a92d662 (confirmed visible in the founder's 23:33 screenshot). Keep the corrected top-anchored sign and proportional mission CTA from 2c6e878. Do not reactivate measurement-dependent tile child positioning before a separate device-rendered validation. The original illustration alignment issue is intentionally still open. No asset, navigation, curriculum or account changes.
