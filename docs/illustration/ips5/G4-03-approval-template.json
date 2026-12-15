@@ -24,7 +24,12 @@
       "inputFile": "g4-afrhl-die-talentkompetisie-v01.png",
       "exactContentSha256": "664168a752e45d76122052a34c2bcc368fb865a343f6bc5735019eea868167b8",
       "questionSetSha256": "73ac849a0a645bd1437b670846824327e8c0afa71f51ee3947ffd79f1f60fda7",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "9d1de0d923b6dcac743f4f21ce28e0673dd6be5162e85331e97c0621cebe38f9",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Amira nervously peeking from behind the red stage curtain in a gold performance dress; microphone turned to face the performer. Full hall in background; no competition result shown.",
+      "reviewNote": "Founder approved corrected microphone orientation. Stage banner text and visible audience are artistic choices; nervous expression may hint at opening emotion."
     },
     {
       "source": "data/questions/afrfal/grade4.json",
