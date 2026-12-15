@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 19,
-  "targetedQuestionRows": 84,
-  "remainingSemanticPassages": 828,
-  "remainingSemanticQuestions": 3783,
+  "targetedGenreReviewed": 335,
+  "targetedQuestionRows": 1623,
+  "remainingSemanticPassages": 512,
+  "remainingSemanticQuestions": 2244,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -35,91 +35,151 @@
       "from": "story",
       "to": "description",
       "reason": "Description of conditions and consequences following rain; the questions test causes and effects, not a developed plot. A descriptive layout is preferable."
+    },
+    {
+      "id": "ENGHL-G3-CORE-FLOAT-EN",
+      "title": "Will it float?",
+      "from": "instructions",
+      "to": "mixed",
+      "reason": "Experiment includes materials, action and observed results; questions ask about results and the result heading."
+    },
+    {
+      "id": "AFRHL-G1-CORE-MAX-AF",
+      "title": "Max",
+      "from": "story",
+      "to": "description",
+      "reason": "Describes Lisa's cat, without a developed sequence of events; align with English Max."
+    },
+    {
+      "id": "AFRHL-G1-CORE-VIS-AF",
+      "title": "Ben se vis",
+      "from": "story",
+      "to": "description",
+      "reason": "Describes Ben's fish and habitual feeding; questions ask about routine and characteristics."
+    },
+    {
+      "id": "AFRHL-G2-CORE-MAATS-AF",
+      "title": "Goeie maats",
+      "from": "story",
+      "to": "description",
+      "reason": "Habitual behaviours and conditional examples describe good friendship, not a single event sequence."
+    },
+    {
+      "id": "AFRHL-G2-CORE-SEETOE-AF",
+      "title": "Ons gaan see toe",
+      "from": "story",
+      "to": "recount",
+      "reason": "First-person sequence of a beach outing with closing reaction."
+    },
+    {
+      "id": "AFRHL-G3-CORE-KRAP-AF",
+      "title": "By die see",
+      "from": "story",
+      "to": "dialogue",
+      "reason": "Entire piece is spoken dialogue with prose attributions, not a staged script. Preserve quotation punctuation."
+    },
+    {
+      "id": "AFRHL-G3-CORE-BIBLIOTEEK-AF",
+      "title": "Kom lees by die biblioteek!",
+      "from": "notice",
+      "to": "advertisement",
+      "reason": "Questions explicitly call it an advertisement and ask what it wants children to do."
+    },
+    {
+      "id": "AFRFAL-G2-CORE-G2T3-KLEIPOT-AF",
+      "title": "Ouma se kleipot",
+      "from": "story",
+      "to": "information",
+      "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
     }
   ],
   "genreCounts": {
-    "story": 298,
-    "description": 4,
-    "information": 78,
-    "mixed": 7,
-    "letter": 6,
-    "message": 4,
-    "diary": 8,
-    "recount": 5,
-    "data": 35,
-    "recipe": 20,
-    "notice": 25,
-    "poetry": 82,
+    "story": 292,
+    "description": 7,
+    "notice": 24,
+    "schedule": 7,
     "weather": 24,
-    "dialogue": 10,
-    "instructions": 41,
-    "advertisement": 34,
-    "drama": 31,
+    "data": 35,
+    "instructions": 40,
+    "poetry": 82,
+    "advertisement": 35,
+    "recount": 6,
+    "recipe": 20,
+    "letter": 6,
+    "information": 79,
+    "reference": 9,
+    "directions": 9,
+    "diary": 8,
+    "dialogue": 11,
     "newspaper": 35,
-    "report": 8,
+    "mixed": 8,
+    "drama": 31,
+    "mindmap": 2,
     "email": 9,
+    "report": 8,
+    "message": 4,
+    "map": 8,
     "review": 7,
     "comic": 13,
-    "directions": 9,
-    "magazine": 2,
     "form": 5,
-    "infographic": 3,
-    "map": 8,
-    "minutes": 5,
-    "cartoon": 3,
-    "mindmap": 2,
     "social_media": 4,
-    "schedule": 7,
-    "reference": 9,
+    "minutes": 5,
     "speech": 2,
     "broadcast": 1,
+    "magazine": 2,
+    "infographic": 3,
+    "cartoon": 3,
     "rules": 2,
     "rubric": 1
   },
   "subjects": [
     {
-      "subject": "afrfal",
-      "files": 11,
-      "inventory": 140,
-      "records": 140,
-      "questionRows": 730,
+      "subject": "enghl",
+      "files": 9,
+      "inventory": 252,
+      "records": 252,
+      "questionRows": 1051,
       "errors": [],
-      "flagged": 1,
-      "structuralPass": 139,
-      "targetedGenreReviewed": 5,
-      "semanticPending": 135,
-      "targetedQuestionRows": 35,
-      "originalFlagged": 1,
+      "flagged": 0,
+      "structuralPass": 252,
+      "targetedGenreReviewed": 109,
+      "semanticPending": 143,
+      "targetedQuestionRows": 475,
+      "originalFlagged": 0,
       "currentFlagged": 0,
       "genreCounts": {
-        "advertisement": 4,
-        "comic": 3,
-        "data": 4,
+        "advertisement": 12,
+        "broadcast": 1,
+        "comic": 5,
+        "data": 14,
         "description": 1,
-        "dialogue": 2,
-        "diary": 2,
-        "directions": 2,
-        "drama": 7,
+        "dialogue": 4,
+        "diary": 3,
+        "directions": 4,
+        "drama": 8,
         "email": 2,
-        "form": 1,
-        "infographic": 1,
-        "information": 9,
-        "instructions": 6,
-        "letter": 1,
-        "magazine": 1,
-        "map": 1,
-        "message": 2,
-        "minutes": 1,
-        "mixed": 2,
-        "newspaper": 7,
-        "notice": 3,
-        "poetry": 15,
-        "recipe": 4,
+        "form": 2,
+        "information": 13,
+        "instructions": 11,
+        "letter": 4,
+        "map": 3,
+        "message": 1,
+        "mindmap": 1,
+        "minutes": 2,
+        "mixed": 4,
+        "newspaper": 11,
+        "notice": 10,
+        "poetry": 26,
+        "recipe": 9,
         "recount": 1,
+        "reference": 5,
         "report": 2,
         "review": 2,
-        "story": 50,
-        "weather": 4
+        "schedule": 5,
+        "social_media": 2,
+        "speech": 1,
+        "story": 76,
+        "weather": 7
       }
     },
     {
@@ -131,9 +191,9 @@
       "errors": [],
       "flagged": 3,
       "structuralPass": 191,
-      "targetedGenreReviewed": 6,
-      "semanticPending": 188,
-      "targetedQuestionRows": 19,
+      "targetedGenreReviewed": 51,
+      "semanticPending": 143,
+      "targetedQuestionRows": 283,
       "originalFlagged": 3,
       "currentFlagged": 0,
       "genreCounts": {
@@ -169,55 +229,6 @@
       }
     },
     {
-      "subject": "enghl",
-      "files": 9,
-      "inventory": 252,
-      "records": 252,
-      "questionRows": 1051,
-      "errors": [],
-      "flagged": 0,
-      "structuralPass": 252,
-      "targetedGenreReviewed": 6,
-      "semanticPending": 246,
-      "targetedQuestionRows": 21,
-      "originalFlagged": 0,
-      "currentFlagged": 0,
-      "genreCounts": {
-        "advertisement": 12,
-        "broadcast": 1,
-        "comic": 5,
-        "data": 14,
-        "description": 1,
-        "dialogue": 4,
-        "diary": 3,
-        "directions": 4,
-        "drama": 8,
-        "email": 2,
-        "form": 2,
-        "information": 13,
-        "instructions": 12,
-        "letter": 4,
-        "map": 3,
-        "message": 1,
-        "mindmap": 1,
-        "minutes": 2,
-        "mixed": 3,
-        "newspaper": 11,
-        "notice": 10,
-        "poetry": 26,
-        "recipe": 9,
-        "recount": 1,
-        "reference": 5,
-        "report": 2,
-        "review": 2,
-        "schedule": 5,
-        "social_media": 2,
-        "speech": 1,
-        "story": 76,
-        "weather": 7
-      }
-    },
-    {
       "subject": "afrhl",
       "files": 9,
       "inventory": 261,
@@ -226,18 +237,18 @@
       "errors": [],
       "flagged": 1,
       "structuralPass": 260,
-      "targetedGenreReviewed": 2,
-      "semanticPending": 259,
-      "targetedQuestionRows": 9,
+      "targetedGenreReviewed": 139,
+      "semanticPending": 122,
+      "targetedQuestionRows": 651,
       "originalFlagged": 1,
       "currentFlagged": 0,
       "genreCounts": {
-        "advertisement": 12,
+        "advertisement": 13,
         "cartoon": 1,
         "comic": 2,
         "data": 6,
-        "description": 2,
-        "dialogue": 2,
+        "description": 5,
+        "dialogue": 3,
         "diary": 1,
         "directions": 2,
         "drama": 8,
@@ -249,10 +260,10 @@
         "message": 1,
         "minutes": 1,
         "newspaper": 9,
-        "notice": 8,
+        "notice": 7,
         "poetry": 24,
         "recipe": 3,
-        "recount": 1,
+        "recount": 2,
         "reference": 4,
         "report": 2,
         "review": 1,
@@ -261,9 +272,355 @@
         "schedule": 2,
         "social_media": 1,
         "speech": 1,
-        "story": 95,
+        "story": 90,
         "weather": 7
       }
+    },
+    {
+      "subject": "afrfal",
+      "files": 11,
+      "inventory": 140,
+      "records": 140,
+      "questionRows": 730,
+      "errors": [],
+      "flagged": 1,
+      "structuralPass": 139,
+      "targetedGenreReviewed": 36,
+      "semanticPending": 104,
+      "targetedQuestionRows": 214,
+      "originalFlagged": 1,
+      "currentFlagged": 0,
+      "genreCounts": {
+        "advertisement": 4,
+        "comic": 3,
+        "data": 4,
+        "description": 1,
+        "dialogue": 2,
+        "diary": 2,
+        "directions": 2,
+        "drama": 7,
+        "email": 2,
+        "form": 1,
+        "infographic": 1,
+        "information": 10,
+        "instructions": 6,
+        "letter": 1,
+        "magazine": 1,
+        "map": 1,
+        "message": 2,
+        "minutes": 1,
+        "mixed": 2,
+        "newspaper": 7,
+        "notice": 3,
+        "poetry": 15,
+        "recipe": 4,
+        "recount": 1,
+        "report": 2,
+        "review": 2,
+        "story": 49,
+        "weather": 4
+      }
     }
-  ]
+  ],
+  "rg2b": {
+    "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
+    "scope": "Grades 1–3, all four language subjects",
+    "perGrade": {
+      "1": {
+        "records": 85,
+        "questions": 363,
+        "newlyReviewed": 85
+      },
+      "2": {
+        "records": 128,
+        "questions": 634,
+        "newlyReviewed": 124
+      },
+      "3": {
+        "records": 109,
+        "questions": 582,
+        "newlyReviewed": 107
+      }
+    },
+    "newlyReviewed": 316,
+    "newlyReviewedQuestions": 1539,
+    "primaryGenreChanges": [
+      {
+        "id": "ENGHL-G3-CORE-FLOAT-EN",
+        "title": "Will it float?",
+        "from": "instructions",
+        "to": "mixed",
+        "reason": "Experiment includes materials, action and observed results; questions ask about results and the result heading."
+      },
+      {
+        "id": "AFRHL-G1-CORE-MAX-AF",
+        "title": "Max",
+        "from": "story",
+        "to": "description",
+        "reason": "Describes Lisa's cat, without a developed sequence of events; align with English Max."
+      },
+      {
+        "id": "AFRHL-G1-CORE-VIS-AF",
+        "title": "Ben se vis",
+        "from": "story",
+        "to": "description",
+        "reason": "Describes Ben's fish and habitual feeding; questions ask about routine and characteristics."
+      },
+      {
+        "id": "AFRHL-G2-CORE-MAATS-AF",
+        "title": "Goeie maats",
+        "from": "story",
+        "to": "description",
+        "reason": "Habitual behaviours and conditional examples describe good friendship, not a single event sequence."
+      },
+      {
+        "id": "AFRHL-G2-CORE-SEETOE-AF",
+        "title": "Ons gaan see toe",
+        "from": "story",
+        "to": "recount",
+        "reason": "First-person sequence of a beach outing with closing reaction."
+      },
+      {
+        "id": "AFRHL-G3-CORE-KRAP-AF",
+        "title": "By die see",
+        "from": "story",
+        "to": "dialogue",
+        "reason": "Entire piece is spoken dialogue with prose attributions, not a staged script. Preserve quotation punctuation."
+      },
+      {
+        "id": "AFRHL-G3-CORE-BIBLIOTEEK-AF",
+        "title": "Kom lees by die biblioteek!",
+        "from": "notice",
+        "to": "advertisement",
+        "reason": "Questions explicitly call it an advertisement and ask what it wants children to do."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T3-KLEIPOT-AF",
+        "title": "Ouma se kleipot",
+        "from": "story",
+        "to": "information",
+        "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
+      }
+    ],
+    "subtypeChanges": [
+      {
+        "id": "ENGHL-G1-CORE-MAX-EN",
+        "title": "Max",
+        "genre": "description",
+        "from": null,
+        "to": "character_profile",
+        "reason": "Static character description; parallel Afrikaans text uses same structure."
+      },
+      {
+        "id": "ENGHL-G2-CORE-LION-MOUSE-EN",
+        "title": "The lion and the mouse",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking animals and explicit moral; questions assess the lesson and sequence."
+      },
+      {
+        "id": "ENGHL-G2-CORE-GET-WELL-EN",
+        "title": "A card for Kabelo",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Get-well card with salutation and sender."
+      },
+      {
+        "id": "ENGHL-G2-CORE-POSTCARD-EN",
+        "title": "A postcard",
+        "genre": "letter",
+        "from": null,
+        "to": "postcard",
+        "reason": "Explicit postcard; preserve sender/recipient and original message."
+      },
+      {
+        "id": "ENGHL-G2-CORE-DISH-SONG-EN",
+        "title": "The dish song",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Rhyming song with a question about ordering song lines."
+      },
+      {
+        "id": "ENGHL-G2-CORE-THANK-CARD-EN",
+        "title": "A card for Uncle Sam",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Thank-you card, not a formal letter."
+      },
+      {
+        "id": "ENGHL-G3-CORE-HELP-EN",
+        "title": "Who will help?",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "moral_tale",
+        "reason": "Narrative with repeated refusals and an explicit moral; preserve original dialogue."
+      },
+      {
+        "id": "ENGHL-G3-CORE-BRIDGE-EN",
+        "title": "The grumpy goat",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking goat and moral transformation after kindness."
+      },
+      {
+        "id": "ENGHL-G3-CORE-MAP-EN",
+        "title": "Our school map",
+        "genre": "directions",
+        "from": null,
+        "to": "spatial_description",
+        "reason": "Map described through route and relative positions; questions assess spatial relationships."
+      },
+      {
+        "id": "ENGHL-G3-CORE-TUCK-EN",
+        "title": "Tuck shop prices",
+        "genre": "data",
+        "from": null,
+        "to": "price_list",
+        "reason": "Price list rather than quantitative survey; preserve currency and comparison."
+      },
+      {
+        "id": "ENGHL-G3-CORE-RIDDLE-EN",
+        "title": "What am I?",
+        "genre": "poetry",
+        "from": null,
+        "to": "verse_riddle",
+        "reason": "Rhyming riddle; never illustrate the solution before answer."
+      },
+      {
+        "id": "ENGFAL-G1-CORE-BEACH-EN",
+        "title": "At the beach",
+        "genre": "recount",
+        "from": null,
+        "to": "present_tense_experience",
+        "reason": "First-person beach visit with sensory description and finding a shell."
+      },
+      {
+        "id": "AFRHL-G1-CORE-PLAKKAAT-AF",
+        "title": "Wat het plante nodig?",
+        "genre": "information",
+        "from": null,
+        "to": "factual_poster",
+        "reason": "Questions explicitly identify a poster; the purpose is to convey facts, not advertise."
+      },
+      {
+        "id": "AFRHL-G1-CORE-GOUELOKKIES-AF",
+        "title": "Gouelokkies",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fairy_tale",
+        "reason": "Retelling of Goldilocks, not a generic original short story."
+      },
+      {
+        "id": "AFRHL-G1-CORE-PLANTE-GEE-AF",
+        "title": "Hoekom het ons plante nodig?",
+        "genre": "information",
+        "from": null,
+        "to": "factual_list",
+        "reason": "Four items in an informative list; question asks number of items."
+      },
+      {
+        "id": "AFRHL-G1-CORE-SOORTE-HUISE-AF",
+        "title": "Soorte huise",
+        "genre": "information",
+        "from": null,
+        "to": "factual_poster",
+        "reason": "Question explicitly refers to a poster; preserve three house/material pairs."
+      },
+      {
+        "id": "AFRHL-G2-CORE-WATER-AF",
+        "title": "Spaar water!",
+        "genre": "instructions",
+        "from": null,
+        "to": "advice_list",
+        "reason": "Water-saving tips are independent imperatives rather than ordered steps."
+      },
+      {
+        "id": "AFRHL-G2-CORE-HENNETJIE-AF",
+        "title": "Die klein rooi hennetjie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "folktale",
+        "reason": "Traditional Little Red Hen retelling."
+      },
+      {
+        "id": "AFRHL-G2-CORE-WENKE-AF",
+        "title": "Wenke om water te spaar",
+        "genre": "instructions",
+        "from": null,
+        "to": "advice_list",
+        "reason": "Numbered independent water-saving tips; not a sequence to execute."
+      },
+      {
+        "id": "AFRHL-G2-CORE-GRONDSOORTE-AF",
+        "title": "Drie soorte grond",
+        "genre": "information",
+        "from": null,
+        "to": "comparison_table",
+        "reason": "Question refers to a table; three soil types and properties must remain distinct."
+      },
+      {
+        "id": "AFRHL-G3-CORE-KAMEELPERD-AF",
+        "title": "Die trotse kameelperd",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Personified animals and an explicit moral about cooperation."
+      },
+      {
+        "id": "AFRHL-G3-CORE-TUMI-AF",
+        "title": "Tumi se nuus",
+        "genre": "recount",
+        "from": null,
+        "to": "editing_sample",
+        "reason": "Past first-person account used to assess deliberate spelling, capitals and punctuation errors. Never auto-correct."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T4-VERLEDE-AF",
+        "title": "Oupa se storie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "framed_historical_narrative",
+        "reason": "Oupa's story about barter is framed by conversation; questions identify the story and its historical setting, without independent factual verification."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T4-KAARTJIE-AF",
+        "title": "'n Kaartjie vir Ouma",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Get-well card with salutation, message and sign-off."
+      },
+      {
+        "id": "AFRFAL-G3-CORE-G3T4-VAKANSIE-AF",
+        "title": "Die vakansie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "prospective_narrative",
+        "reason": "Third-person preparation and anticipation of a trip; not a completed recount."
+      }
+    ],
+    "questionContentFlags": {
+      "AFRHL-G2-CORE-WATER-AF": [
+        {
+          "note": "The source says reënwater is collected in an emmer, but one linked question resolves to blikkie. Verify actual question ID and marking separately."
+        }
+      ],
+      "ENGHL-G3-CORE-HELP-EN": [
+        {
+          "note": "The question 'Which question does Aaliyah ask twice?' resolves to 'Who will...?', but the source questions are 'Who will help me?' and 'Who wants tea?'. Review separately; no marking change."
+        }
+      ]
+    },
+    "remainingGrades": [
+      4,
+      5,
+      6,
+      7
+    ]
+  }
 }
