@@ -24,6 +24,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
+const { tileSlots, GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, TILE_RATIO } = require("./premiumGeometry.cjs");
 export default function AdventureHome({
   lang,
   grade,
@@ -207,6 +208,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
   const { width, fontScale } = useWindowDimensions();
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
+  const proportionalMission = width >= 350 && fontScale <= 1.25;
   return (
     <View style={[s.landscape, { width: "100%", maxWidth: 1100, alignSelf: "center" }]}>
       <View
@@ -214,7 +216,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           s.greeting,
           responsive.stacked && {
             height: undefined,
-            flexDirection: "column",
+            flexDirection: "column-reverse",
             alignItems: "center",
           },
           responsive.wide && !responsive.stacked && { height: 180 },
@@ -228,7 +230,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             responsive.wide && !responsive.stacked && { height: 210 },
           ]}
         />
-        <WoodenSign hanging style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}>
+        <WoodenSign hanging style={[s.sign, responsive.wide && s.wideSign, responsive.stacked && s.stackedSign]}>
           <Text style={s.greetingText}>
             {t("Hi, ", "Hallo, ")}
             {name}!
@@ -242,7 +244,9 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
           </View>
           <View style={[s.liveMissionRow, responsive.stacked && s.missionStack]}>
-            <Image source={art.practice} style={s.missionArt} resizeMode="contain" accessible={false} />
+            <View style={s.missionArt}>
+              <Image source={art.practice} style={s.missionArtImage} resizeMode="cover" accessible={false} />
+            </View>
             <View style={s.missionCopy}>
               <Text style={s.missionBody}>
                 {t(
@@ -250,7 +254,9 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
                   "Daaglikse missies is nog nie gekoppel nie.",
                 )}
               </Text>
-              <GoldButton onPress={() => open("practice")} style={s.missionAction}>
+              <GoldButton onPress={() => open("practice")}
+                style={[s.missionAction, proportionalMission && s.proportionalMissionAction]}
+                useGraphic={proportionalMission} artResizeMode="contain">
                 <Text style={[s.startText, s.actionLabel]}>{t("Explore your subjects", "Verken jou vakke")}</Text>
                 <Ionicons name="chevron-forward" size={18} color={WRAGGIES.ink} />
               </GoldButton>
@@ -260,7 +266,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
       )}
       <View style={s.grid}>
         {centres.map((c) => (
-          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} />
+          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} fontScale={fontScale} />
         ))}
       </View>
       <WoodenSign light>
@@ -277,29 +283,35 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
     </View>
   );
 }
-function DashboardTile({ c, lang, open, responsive }) {
+function DashboardTile({ c, lang, open, responsive, fontScale }) {
   const surface = useGraphicSurface();
+  // Large text uses the original flexible card instead of a fixed caption recess.
+  const useArtwork = graphicsReady && fontScale <= 1.25;
+  const slots = useArtwork && surface.frame ? tileSlots(surface.frame.width, surface.frame.height) : null;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={c[lang ? 3 : 2]}
       onPress={() => open(c[0])} onLayout={surface.onLayout}
       style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" },
-        graphicsReady && s.graphicTile, graphicsReady && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
-      {graphicsReady && <GraphicBackdrop source={graphics.tile} surface={surface} />}
-      <View style={[premium.tileWell, { backgroundColor: c[6] }, graphicsReady && s.graphicTileWell]}>
-        <Image source={art[c[0]]} style={[s.art, responsive.wide && { height: 120 }]}
-          resizeMode="contain" accessible={false} />
+        useArtwork && s.graphicTile, useArtwork && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
+      {useArtwork && <GraphicBackdrop source={graphics.tile} surface={surface} />}
+      <View style={[premium.tileWell, { backgroundColor: c[6] }, slots && s.positionedWell, slots && slots.art]}>
+        <Image source={art[c[0]]} style={slots ? slots.image : [s.art, responsive.wide && { height: 120 }]}
+          resizeMode={slots ? "cover" : "contain"} accessible={false} />
       </View>
-      <View style={[premium.tileCaption, graphicsReady && surface.loaded && s.graphicTileCaption]}>
-        <Text style={[s.label, graphicsReady && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
+      <View style={[premium.tileCaption, slots && s.positionedCaption, slots && slots.caption,
+        useArtwork && surface.loaded && s.graphicTileCaption]}>
+        <Text style={[s.label, slots && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
       </View>
     </Pressable>
   );
 }
 const s = StyleSheet.create({
-  landscape: { padding: 12, gap: 10 },
+  landscape: { paddingHorizontal: 12, paddingTop: 0, paddingBottom: 12, gap: 10 },
   greeting: { height: 142, flexDirection: "row", alignItems: "flex-end", gap: 4 },
   buddy: { width: "45%", height: 190, marginBottom: -38, zIndex: 0 },
-  sign: { flex: 1, alignSelf: "center" },
+  sign: { flex: 1, alignSelf: "flex-start", maxWidth: 360 },
+  wideSign: { minHeight: 170 },
+  stackedSign: { flex: 0, width: "100%", alignSelf: "center" },
   greetingText: {
     fontSize: 23,
     fontFamily: "NunitoSans_800ExtraBold",
@@ -324,16 +336,19 @@ const s = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7 },
   liveMissionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   missionStack: { flexDirection: "column", alignItems: "stretch" },
-  missionArt: { width: 68, height: 76, alignSelf: "center", borderRadius: 12 },
+  missionArt: { width: 64, height: 64, alignSelf: "center", borderRadius: 12, overflow: "hidden", flexShrink: 0 },
+  missionArtImage: { width: 64, height: 64 },
   missionCopy: { flex: 1, minWidth: 0, gap: 8 },
-  missionAction: { flexDirection: "row", gap: 3 },
-  actionLabel: { flex: 1, textAlign: "center", fontSize: 14 },
+  missionAction: { flexDirection: "row", gap: 3, alignSelf: "center", width: "100%" },
+  proportionalMissionAction: { maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO },
+  actionLabel: { flexShrink: 1, textAlign: "center", fontSize: 14 },
   loadedTile: { backgroundColor: "transparent" },
-  graphicTile: { borderWidth: 0, borderBottomWidth: 0,
-    shadowOpacity: 0, elevation: 0, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 12, minHeight: 130 },
-  graphicTileWell: { borderRadius: 9, marginBottom: 2 },
+  graphicTile: { borderWidth: 0, borderBottomWidth: 0, position: "relative", aspectRatio: TILE_RATIO,
+    shadowOpacity: 0, elevation: 0, padding: 0, minHeight: 0, overflow: "hidden" },
+  positionedWell: { position: "absolute", flex: 0, overflow: "hidden", marginBottom: 0 },
+  positionedCaption: { position: "absolute", minHeight: 0, paddingHorizontal: 2, paddingVertical: 0 },
   graphicTileCaption: { backgroundColor: "transparent", borderColor: "transparent", borderTopColor: "transparent", borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: "transparent" },
-  graphicTileText: { fontSize: 13 },
+  graphicTileText: { fontSize: 12, lineHeight: 13, textAlign: "center" },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,

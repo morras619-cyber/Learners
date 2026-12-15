@@ -68,15 +68,38 @@ test("decorative artwork uses measured parent dimensions and safe load fallbacks
   assert.match(ui, /backdropImage: \{ position: "absolute", top: 0, left: 0 \}/);
   assert.match(ui, /event\.nativeEvent\.layout/);
   assert.match(ui, /width <= 0 \|\| height <= 0/);
-  assert.match(ui, /source=\{source\} resizeMode="stretch"/);
+  assert.match(ui, /source=\{source\} resizeMode=\{resizeMode\}/);
   assert.match(ui, /style=\{\[s\.backdropImage, surface\.frame\]\}/);
   assert.match(ui, /onLoad=\{surface\.onLoad\} onError=\{surface\.onError\}/);
   assert.equal((ui.match(/onLayout=\{surface\.onLayout\}/g) || []).length, 3);
   assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\} onLayout=\{surface\.onLayout\}/);
   assert.match(ui, /showGraphic && surface\.loaded && s\.loadedSurface/);
   assert.match(ui, /graphicsReady && surface\.loaded && s\.loadedSurface/);
-  assert.match(home, /graphicsReady && surface\.loaded && s\.loadedTile/);
+  assert.match(home, /useArtwork && surface\.loaded && s\.loadedTile/);
   assert.match(ui, /graphicHanging: \{ backgroundColor: "#8D5029"/);
   assert.doesNotMatch(ui, /graphicButton: \{ backgroundColor: "transparent"|graphicMission: \{ backgroundColor: "transparent"/);
   assert.match(read("MobileAccess.js"), /<GoldButton onPress=\{onPress\} disabled=\{disabled\} variant=\{variant\} useGraphic=\{false\}>/);
+});
+
+test("dashboard artwork geometry keeps ropes at the header, CTA proportions and tile slots aligned", () => {
+  const home = read("AdventureHome.js"), ui = read("PremiumUI.js");
+  const { tileSlots, GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, TILE_RATIO } = require("../premiumGeometry.cjs");
+  assert.equal(GOLD_BUTTON_RATIO, 760 / 205);
+  assert.equal(MISSION_BUTTON_MAX_WIDTH, 220);
+  assert.match(home, /landscape: \{ paddingHorizontal: 12, paddingTop: 0/);
+  assert.match(home, /sign: \{ flex: 1, alignSelf: "flex-start"/);
+  assert.match(home, /artResizeMode="contain"/);
+  assert.match(home, /maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO/);
+  assert.match(ui, /resizeMode=\{artResizeMode\}/);
+  assert.match(home, /resizeMode=\{slots \? "cover" : "contain"\}/);
+  assert.match(home, /const useArtwork = graphicsReady && fontScale <= 1.25/);
+  for (const width of [100, 110, 120, 170, 250]) {
+    const height = width / TILE_RATIO;
+    const { art, caption, image } = tileSlots(width, height);
+    assert.ok(art.left > 0 && art.left + art.width < width);
+    assert.ok(art.top + art.height < caption.top);
+    assert.ok(caption.top + caption.height < height);
+    assert.equal(image.width, art.width);
+    assert.equal(image.height, art.height);
+  }
 });

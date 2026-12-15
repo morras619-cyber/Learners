@@ -26,12 +26,12 @@ export function useGraphicSurface() {
   const onError = React.useCallback(() => setLoaded(false), []);
   return { frame, loaded, onLayout, onLoad, onError };
 }
-export function GraphicBackdrop({ source, surface }) {
+export function GraphicBackdrop({ source, surface, resizeMode = "stretch" }) {
   if (!surface.frame || source == null) return null;
   return (
     <View pointerEvents="none" accessible={false} accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants" style={[s.backdropHost, surface.frame]}>
-      <Image accessible={false} source={source} resizeMode="stretch"
+      <Image accessible={false} source={source} resizeMode={resizeMode}
         onLoad={surface.onLoad} onError={surface.onError}
         style={[s.backdropImage, surface.frame]} />
     </View>
@@ -95,7 +95,7 @@ export const premium = StyleSheet.create({
     padding: 12, gap: 5, ...shadow(0.22, 4, 3),
   },
 });
-export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold", useGraphic = true }) {
+export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold", useGraphic = true, artResizeMode = "stretch" }) {
   const surface = useGraphicSurface();
   const showGraphic = graphicsReady && useGraphic;
   return (
@@ -103,7 +103,7 @@ export function GoldButton({ children, onPress, disabled = false, style, accessi
       accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} onLayout={surface.onLayout}
       style={({ pressed }) => [premium.goldButton, variant === "teal" && s.tealButton, style,
         showGraphic && s.graphicButton, showGraphic && surface.loaded && s.loadedSurface, pressed && premium.pressed, disabled && premium.disabled]}>
-      {showGraphic && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} surface={surface} />}
+      {showGraphic && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} surface={surface} resizeMode={artResizeMode} />}
       {children}
     </Pressable>
   );
@@ -111,7 +111,7 @@ export function GoldButton({ children, onPress, disabled = false, style, accessi
 export function WoodenSign({ children, style, light = false, hanging = false }) {
   const surface = useGraphicSurface();
   if (graphicsReady && hanging && !light) {
-    return <View onLayout={surface.onLayout} style={[s.signWrap, style, s.graphicHanging, surface.loaded && s.loadedSurface]}>
+    return <View onLayout={surface.onLayout} style={[s.signWrap, s.graphicHanging, style, surface.loaded && s.loadedSurface]}>
       <GraphicBackdrop source={graphics.hanging} surface={surface} />
       {children}
     </View>;
@@ -143,7 +143,7 @@ const s = StyleSheet.create({
   tealButton: { backgroundColor: WRAGGIES.teal, borderTopColor: "#438A80", borderLeftColor: "#357C72",
     borderRightColor: "#054140", borderBottomColor: "#032C2C" },
   graphicMission: { borderWidth: 0, borderBottomWidth: 0,
-    shadowOpacity: 0, elevation: 0, minHeight: 142, paddingTop: 25, paddingBottom: 17, paddingHorizontal: 18 },
+    shadowOpacity: 0, elevation: 0, minHeight: 166, paddingTop: 32, paddingBottom: 25, paddingHorizontal: 25 },
   graphicHanging: { backgroundColor: "#8D5029", borderRadius: 16, minHeight: 118, paddingTop: 36, paddingBottom: 10, paddingHorizontal: 15,
     gap: 4, alignItems: "center" },
   signWrap: { justifyContent: "center", minWidth: 0 },
