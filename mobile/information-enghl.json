@@ -1,0 +1,457 @@
+[
+  {
+    "passageId": "ENGHL-G2-CORE-PENGUINS-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "penguins",
+    "language": "en",
+    "title": "Penguins",
+    "text": "Penguins are birds, but they cannot fly. They swim very well. Some penguins live on a beach near Cape Town. They eat small fish.",
+    "art": "enghl-g2-core-penguins-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G2-T4-03-05-Q8",
+        "format": "choose_one",
+        "prompt": "What do penguins eat?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G2-T4-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "What kind of text is this?",
+        "reason": "Genre label may disclose answer"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "a64288b980aec92d34b56528d4a1a815964c021dc8cecd195b8f0b1b40bc6fcd"
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-FROGS-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "frogs",
+    "language": "en",
+    "title": "Frogs",
+    "text": "What they look like\nFrogs have smooth, wet skin and long back legs.\n\nWhat they eat\nFrogs eat flies and other insects. They catch them with their long, sticky tongues.\n\nWhere they live\nFrogs live near ponds, rivers and other wet places.",
+    "art": "enghl-g3-core-frogs-en",
+    "headings": [
+      "What they look like",
+      "What they eat",
+      "Where they live"
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G3-T2-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Which heading tells about food?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "How does a frog catch flies?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Where do frogs live?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-06-Q8",
+        "format": "true_false",
+        "prompt": "Frogs live in dry places."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "d1311717bca9353b42cbc8cf6d46d84a205fa8dcd04de77709b4716915dba771"
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-BEES-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "bees",
+    "language": "en",
+    "title": "Bees",
+    "text": "What bees look like\nBees are small insects with wings. Many have yellow and black stripes.\n\nWhat bees make\nBees make honey and wax.\n\nHow bees help\nBees carry pollen from flower to flower. This helps plants make seeds and fruit.",
+    "art": "enghl-g3-core-bees-en",
+    "headings": [
+      "What bees look like",
+      "What bees make",
+      "How bees help"
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G3-T2-03-05-Q6",
+        "format": "choose_one",
+        "prompt": "Which heading tells about honey?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-05-Q7",
+        "format": "true_false",
+        "prompt": "Bees help plants make fruit."
+      },
+      {
+        "id": "ENGHL-G3-T2-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "What do bees carry?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-06-Q7",
+        "format": "choose_one",
+        "prompt": "Which heading tells about stripes?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "6e6721ca2ab5305d9bea8a3c5f43041665907beead27a4501ea05a0fbd07a394"
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T3-NOTES-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-notes",
+    "language": "en",
+    "title": "Research notes: Folktales",
+    "text": "Folktales are old stories that people told one another long before there were books.\n\nMany folktales have animal characters that talk and act like people.\n\nFolktales often teach a lesson, called the moral of the story.\n\nSome folktales are myths, which explain how something in nature came to be. Others are fables, which are short and end with a lesson.",
+    "art": "enghl-g4-core-t3-notes-en",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-02-Q1",
+        "format": "choose_all",
+        "prompt": "Use the notes. Choose ALL the things that are true about folktales."
+      },
+      {
+        "id": "ENGHL-G4-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "What is the lesson in a folktale called?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-02-Q3",
+        "format": "match",
+        "prompt": "Match each word to its meaning, using the notes."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "ec3150f60256046961ce73bd41a70eda9ea47f10be44d38414257eebf9b41637"
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T3-RESEARCH-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: Poems and short stories",
+    "text": "- A poem is often written in short lines, in groups called stanzas.\n- Many poems use rhyme and rhythm.\n- A short story is written in sentences and paragraphs.\n- A short story has characters, a setting and a plot.\n- Both poems and short stories can describe feelings.\n- Both can use similes and metaphors.\n- Both can be read aloud.",
+    "art": "enghl-g4-core-t3-research-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "You put these notes in a Venn diagram: one circle for poems, one for short stories. What goes in the middle, where the circles overlap?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-02-Q5",
+        "format": "match",
+        "prompt": "Use the notes. Where does each fact go in a Venn diagram about poems and short stories?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Skim the notes. What are they mostly about?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-02-Q8",
+        "format": "true_false",
+        "prompt": "True or false: The notes say a short story is written in stanzas."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "15b0d2a1a4504d18c1c83fc634a6f3e4798b129415956b6fd0fa50ebff379542"
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-NOTES-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-notes",
+    "language": "en",
+    "title": "Research notes: What makes a play?",
+    "text": "A play is a story written to be acted on a stage.\n\nThe characters are listed at the beginning. Each speaker's name is written before their words, and there are no quotation marks.\n\nStage directions are written in brackets and often in italics. They tell the actors where to move and how to speak. They are not said aloud.\n\nA play is divided into acts and scenes, the way a book is divided into chapters.",
+    "art": "enghl-g5-core-t3-notes-en",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "According to the notes, how is a play different from a story?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-02-Q2",
+        "format": "match",
+        "prompt": "Match each part of a play to what it does."
+      },
+      {
+        "id": "ENGHL-G5-T3-02-02-Q3",
+        "format": "true_false",
+        "prompt": "True or false: Actors read the stage directions aloud to the audience."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "89b3bf11e1ccb5fdb25d34f4a2506c6dabbfce2aff0bf29d4ec25bcf8d5ed429"
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T4-DIAGRAM-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t4-diagram",
+    "language": "en",
+    "title": "The life cycle of a frog",
+    "text": "[Diagram: four pictures in a circle, joined by arrows.]\n\n1. Eggs: A frog lays hundreds of eggs in water. They are covered in jelly.\n2. Tadpole: A tadpole hatches. It has a tail and breathes with gills.\n3. Froglet: The tadpole grows legs, and its tail gets shorter.\n4. Adult frog: The frog has no tail. It breathes with lungs and can live on land.\n\nThe arrow from the adult frog points back to the eggs, because the cycle starts again.",
+    "art": "enghl-g5-core-t4-diagram-en",
+    "headings": [
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G5-T4-02-02-Q1",
+        "format": "order",
+        "prompt": "Put the stages of the frog's life cycle in order."
+      },
+      {
+        "id": "ENGHL-G5-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Why does the last arrow point back to the eggs?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Which stage breathes with gills?"
+      }
+    ],
+    "held": [],
+    "subtype": "process_diagram",
+    "passageSha256": "0b2c9a06f07d8f6ad9b104bd7ea1b5beb78b940cbadbb03d8f39ca4dcb845366"
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-FOLK-NOTES-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-folk-notes",
+    "language": "en",
+    "title": "Research notes: What makes a folktale?",
+    "text": "- Folktales were told aloud for a long time before anyone wrote them down.\n- They often begin with words like \"Long ago\" or \"Once upon a time\".\n- Animals often talk and act like people. A small, clever animal often tricks a bigger one.\n- Many folktales explain why something in nature is the way it is.\n- They usually end with a lesson for the listener.\n- The same folktale can change a little each time it is told.",
+    "art": "enghl-g5-core-t3-folk-notes-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "According to the notes, how were folktales first shared?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-02-Q5",
+        "format": "choose_all",
+        "prompt": "Choose ALL the features of a folktale that the notes mention."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "265434feac2a5e5bed418d234fcaead44a4be32f1a787a70e09ec53760253174"
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T3-GENRE-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t3-genre",
+    "language": "en",
+    "title": "Research notes: What is a poem made of?",
+    "text": "Poems are written in lines, and the lines are grouped into stanzas (like paragraphs in a story).\n\nMany poems have rhythm, a beat you can clap, and some have rhyme, when words at the ends of lines sound the same.\n\nPoets use figures of speech to create pictures in the reader's mind. A simile compares two things using 'like' or 'as'. A metaphor says one thing is another. Personification gives human actions to things that are not human.\n\nPoets also play with sound. Alliteration repeats the first sound of words close together. Onomatopoeia uses words that sound like what they mean, such as 'splash' or 'hiss'.",
+    "art": "enghl-g6-core-t3-genre-en",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G6-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Use the notes. Match each word to its meaning."
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "According to the notes, a stanza in a poem is like what in a story?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Which graphic organiser would best show how a simile and a metaphor are alike and different?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T3-02-02-W1",
+        "format": "type_short",
+        "prompt": "According to the notes, what is a simile?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "82d6570c93eb5baa0e6ac054142db39e1784c4e784b60738b0f7ee6c4a32a1ec"
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T3-NOTES2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t3-notes2",
+    "language": "en",
+    "title": "Research notes: Comparing a fable and a legend",
+    "text": "FABLE\n- a short, made-up story\n- the characters are usually animals that talk and act like people\n- ends with a lesson (a moral)\n- can happen anywhere, at any time\n\nLEGEND\n- a story passed down over many years\n- often about a brave or special person, who may once have been real\n- set in a real place, such as a mountain or a river\n- the events are usually exaggerated (made bigger than they really were)\n\nBOTH\n- are very old and were first told aloud, long before they were written down\n- often explain something about the world or teach people how to live",
+    "art": "enghl-g6-core-t3-notes2-en",
+    "headings": [
+      "FABLE",
+      "LEGEND",
+      "BOTH"
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G6-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "You put these notes into a Venn diagram with one circle for 'Fable' and one for 'Legend'. Where does 'first told aloud' go?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Which graphic organiser would best show the events of one legend in the order they happen?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q6",
+        "format": "choose_all",
+        "prompt": "Use the notes. Choose ALL the features of a legend."
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q7",
+        "format": "true_false",
+        "prompt": "True or false: According to the notes, the events in a legend are usually made bigger than they really were."
+      },
+      {
+        "id": "ENGHL-G6-T3-02-02-Q8",
+        "format": "match",
+        "prompt": "You are making a mind map called 'Legend'. Match each branch to the note that belongs on it."
+      }
+    ],
+    "held": [],
+    "subtype": "comparative_research_notes",
+    "passageSha256": "c2252b5667511b6e093d94ca01c48f1d476ffbebbc3287ba94c0ea70e22afe39"
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-RESEARCH-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: The Big Five",
+    "text": "Topic: South Africa's \"Big Five\" animals\n\nSource 1: a national parks website, 2025\n- The Big Five are the lion, leopard, elephant, buffalo and rhino.\n- The name comes from hunters long ago: these were the hardest animals to hunt on foot.\n- Today, people \"shoot\" them only with cameras.\n\nSource 2: a wildlife magazine, March 2024\n- Rhino numbers have fallen because of poaching (illegal hunting) for their horns.\n- Many parks now use dogs and drones to protect rhinos.\n\nMy opinion: The Big Five should be on every learner's bucket list!",
+    "art": "enghl-g7-core-t3-research-en",
+    "headings": [
+      "",
+      "Source 1: a national parks website, 2025",
+      "Source 2: a wildlife magazine, March 2024",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Why were these animals first called the 'Big Five'?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "What does 'poaching' mean in these notes?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Why do the notes list where each fact came from?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q4",
+        "format": "true_false",
+        "prompt": "True or false: 'The Big Five should be on every learner's bucket list' is a fact."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T3-02-02-W1",
+        "format": "written",
+        "prompt": "Why did hunters call these animals the “Big Five”?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-W2",
+        "format": "written",
+        "prompt": "Which sentence in the notes is an opinion, and why should it not be used as a fact in a research project?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "03c61aeaeaeed6bedff510eff7df195eca6a431b6182d4a99fe6e5bb00174ab4"
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-BAOBAB-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-baobab",
+    "language": "en",
+    "title": "Research notes: The baobab tree",
+    "text": "Topic: The baobab tree\n\nSource 1: an encyclopaedia, 2023\n- Baobabs grow in hot, dry parts of Africa. In South Africa, most of them grow in Limpopo.\n- The thick trunk can store a great deal of water, which helps the tree survive long dry seasons.\n- Some baobabs are more than 1 000 years old.\n\nSource 2: a school magazine article by a Grade 7 learner, 2024\n- The fruit has a hard shell. Inside is a dry, powdery pulp that people mix into drinks.\n- \"Baobabs are the strangest and most wonderful trees on Earth.\"\n\nSource 3: a website with no date and no writer's name\n- \"Baobabs grow upside down because a giant pulled them out and pushed them back in roots first.\"\n\nMy plan: Use Sources 1 and 2. Check Source 3 against another source before using it.",
+    "art": "enghl-g7-core-t3-baobab-en",
+    "headings": [
+      "",
+      "Source 1: an encyclopaedia, 2023",
+      "Source 2: a school magazine article by a Grade 7 learner, 2024",
+      "Source 3: a website with no date and no writer's name",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-02-Q5",
+        "format": "best_explanation",
+        "prompt": "Why does the writer want to check Source 3 before using it?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Which note is an OPINION?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "'The thick trunk can store a great deal of water.' What does this imply about baobabs?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What does 'pulp' mean in Source 2?"
+      }
+    ],
+    "held": [],
+    "subtype": "research_notes",
+    "passageSha256": "8e474ab5587b6f018f51bea0c807b5a1989b07d71b91c801a58344e15c135ea0"
+  }
+]
