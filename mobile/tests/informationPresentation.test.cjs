@@ -61,6 +61,8 @@ test("native information reuses shared header and omits facts panel and purple b
   assert.ok(!renderer.includes("infoBadge"));
   assert.ok(renderer.includes("informationCaption(parts.picture.text)"));
   assert.ok(renderer.includes("onTextLayout={onLines}"));
+  assert.ok(renderer.includes("flowStart: { gap: 0"));
+  assert.ok(renderer.includes("flow.rest[0]?.continuation && <Section section={flow.rest[0]} />"));
   assert.ok(reader.includes("<InformationPassage"));
   assert.ok(!reader.includes("designReview"));
   assert.ok(!read("mobile/DiaryPreviewLauncher.js").includes("Key facts design review"));
@@ -82,8 +84,14 @@ test("measured line flow fills the gap without orphaning a heading or losing sou
   const f = informationFlow(sections, measurements, 130);
   assert.equal(f.lead.length, 2);
   assert.equal(f.lead[1].heading, "Second");
-  assert.equal(f.lead[1].body, "More text fits");
+  assert.equal(f.lead[1].body, "More text fits beside the");
   assert.equal(f.rest[0].heading, "");
+  assert.equal(f.rest[0].continuation, true);
+  assert.equal(f.rest[0].body, " picture.");
+  // If the next line starts below the picture, it belongs in full-width text.
+  const beforeNextLine = informationFlow(sections, measurements, 124);
+  assert.equal(beforeNextLine.lead[1].body, "More text fits");
+  assert.equal(beforeNextLine.rest[0].body, " beside the picture.");
   assert.equal(f.lead[1].body + f.rest[0].body, sections[1].body);
   const noRoom = informationFlow(sections, measurements, 100);
   assert.equal(noRoom.lead.length, 1);
