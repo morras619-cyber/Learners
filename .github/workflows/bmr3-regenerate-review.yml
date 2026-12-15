@@ -1,0 +1,57 @@
+name: BMR3 regenerate review documents
+on:
+  push:
+    branches: [learners-reading-reconciliation]
+    paths: [".github/workflows/bmr3-regenerate-review.yml"]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/learners-reading-reconciliation'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Regenerate from existing question banks
+        run: npm run review:questions
+      - name: Format only known affected files
+        run: |
+          npx prettier --write data/questions/afrfal/grade7-written.json data/questions/afrfal/grade7.json data/questions/afrhl/grade6-written.json docs/mobile/integration/15-technical-ownership-handover.md docs/mobile/integration/16-creative-direction-charter.md docs/mobile/integration/17-reading-comprehension-redesign.md docs/mobile/integration/18-reading-graphics-production-handoff.md docs/mobile/integration/19-reading-content-reconciliation.md scripts/review/bmr3-reading.cjs .github/workflows/bmr3-reading-reconciliation.yml .github/workflows/bmr3-regenerate-review.yml vercel.json
+      - name: Verify no semantic changes and exact presentation compatibility
+        run: node scripts/review/bmr3-reading.cjs
+      - name: Commit only generated sheets and format-only fixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/learners-reading-reconciliation
+          test -z "$(git ls-files --others --exclude-standard | grep -v '^bmr3-reading-report.json$' || true)"
+          while IFS= read -r f; do
+            case "$f" in
+              docs/review/questions/*.md|data/questions/afrfal/grade7-written.json|data/questions/afrfal/grade7.json|data/questions/afrhl/grade6-written.json|docs/mobile/integration/15-technical-ownership-handover.md|docs/mobile/integration/16-creative-direction-charter.md|docs/mobile/integration/17-reading-comprehension-redesign.md|docs/mobile/integration/18-reading-graphics-production-handoff.md|docs/mobile/integration/19-reading-content-reconciliation.md|scripts/review/bmr3-reading.cjs|.github/workflows/bmr3-reading-reconciliation.yml|.github/workflows/bmr3-regenerate-review.yml|vercel.json) git add -- "$f" ;;
+              *) echo "Unexpected changed path: $f"; exit 1 ;;
+            esac
+          done < <(git diff --name-only)
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "BMR3: regenerate review sheets and apply format-only fixes"
+            git push origin HEAD:refs/heads/learners-reading-reconciliation
+          fi
+          rm -f bmr3-reading-report.json
+      - name: Verify formatting
+        run: npm run format:check
+      - name: Verify unit tests
+        env:
+          APP_ENV: test
+          DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+          TEST_DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+          AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+        run: npm run test:unit

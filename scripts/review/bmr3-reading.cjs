@@ -7,6 +7,7 @@ const { readFileSync, writeFileSync } = require("node:fs");
 
 const base = "628d0e5303c0ac99350f11caba66222c05f1c0c0";
 const mobile = "5d975439fb430b56259ad658837d60cd752ae466";
+const mobileFixed = "bec3061b3f9930262257eb3db850fbde11a42a80";
 const candidate = "6f866c5516ab7e6dde7d762ff79224acebcd419f";
 const subjects = ["afrfal", "afrhl", "engfal", "enghl"];
 const bankPattern = /^data\/questions\/(afrfal|afrhl|engfal|enghl)\/grade[1-7](-written)?\.json$/;
@@ -109,6 +110,9 @@ for (const [source, b] of current)
     byId.set(q.id, { source, q });
   }
 const runtimeMismatches = [];
+const resolvedMismatches = [];
+const variants = read(mobileFixed, "mobile/bmr3ReadingVariants.json");
+const usedVariants = new Set();
 let runtimeEntries = 0;
 let runtimeQuestions = 0;
 for (const path of registryPaths) {
@@ -124,6 +128,13 @@ for (const path of registryPaths) {
       const q = match.q;
       const prompt = q[entry.language]?.prompt;
       if (changed || prompt !== snap.prompt || q.format !== snap.format) {
+        const genre = path === "mobile/story-afrfal.json" ? "story" : path === "mobile/drama-afrfal.json" ? "drama" : null;
+        const compatible = genre && variants[genre].filter((v) => v.passageId === entry.passageId && v.source === entry.source && v.key === entry.key && v.language === entry.language && v.subtype === entry.subtype && (v.art ?? null) === (entry.art ?? null) && v.title === next.title && v.text === next.text && v.questions.some((x) => x.id === snap.id && x.prompt === prompt && x.format === q.format && x.format === snap.format));
+        if (compatible && compatible.length === 1 && !(entry.held || []).some((h) => h.id === snap.id)) {
+          usedVariants.add(genre + ":" + entry.passageId + ":" + snap.id);
+          resolvedMismatches.push({ registry: path, id: snap.id });
+          continue;
+        }
         runtimeMismatches.push({
           registry: path,
           source: entry.source,
@@ -137,9 +148,13 @@ for (const path of registryPaths) {
     }
   }
 }
+const variantCount = Object.entries(variants).reduce((n, [genre, entries]) => n + entries.reduce((m, entry) => m + entry.questions.reduce((k, q) => { assert.ok(usedVariants.has(genre + ":" + entry.passageId + ":" + q.id), "Unrecognised variant: " + q.id); return k + 1; }, 0), 0), 0);
+assert.equal(variantCount, 32);
+assert.equal(usedVariants.size, variantCount);
 const report = {
   base,
   mobile,
+  mobileFixed,
   candidate,
   banks: banks.length,
   otherQuestionFilesUnchanged: otherBanks.length,
@@ -153,6 +168,7 @@ const report = {
   runtimeEntries,
   runtimeQuestions,
   runtimeMismatches,
+  resolvedMismatches,
   status: runtimeMismatches.length ? "BLOCKED: exact-match snapshots require reviewed reconciliation" : "Exact-match checks passed; marking and hosted checks still required",
 };
 writeFileSync("bmr3-reading-report.json", JSON.stringify(report, null, 2) + "\n");
