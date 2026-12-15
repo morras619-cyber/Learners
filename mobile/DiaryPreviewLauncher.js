@@ -19,6 +19,7 @@ const { informationEntries, informationMetadata } = require("./informationPresen
 const informationFixtures = require("./informationPreviewFixtures.json");
 const { readingLayout, parsePassage } = require("./readingPassage.cjs");
 const { storyEntries } = require("./storyPresentation.cjs");
+const { dramaEntries } = require("./dramaPresentation.cjs");
 
 function Action({ label, onPress }) {
   return (
@@ -106,6 +107,27 @@ function StorySample({ entry, onClose }) {
     </SafeAreaView>
   );
 }
+// Same live reader and theatre assets; preview does not fabricate or save answers.
+function DramaSample({ entry, onClose }) {
+  const [memory] = useState(() => new Map());
+  const af = entry.language === "af";
+  const layout = { ...parsePassage({ title: entry.title, text: entry.text }), drama: true };
+  return (
+    <SafeAreaView style={s.safe}>
+      <View style={s.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to preview" onPress={onClose} style={s.close}>
+          <Ionicons name="close" size={27} color="#105B56" />
+        </Pressable>
+        <View style={s.track}><View style={s.fill} /></View>
+        <Text style={s.counter}>4/10</Text>
+      </View>
+      <ReadingComprehension lang={af ? 1 : 0} layout={layout} showsDraft={true} memory={memory}
+        question={<View style={{ gap: 12 }}><Text style={s.body}>{entry.questions[0]?.prompt}</Text>
+          <Text style={s.body}>{af ? "Slegs visuele voorskou." : "Visual preview only — answer controls are disabled."}</Text></View>}
+        confirmDisabled={true} />
+    </SafeAreaView>
+  );
+}
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
   const entry = [...entries, ...poetryEntries, ...newspaperEntries, ...informationEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
@@ -167,7 +189,9 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [informationSubject, setInformationSubject] = useState("enghl");
   const [storySubject, setStorySubject] = useState("enghl");
   const [storyGrade, setStoryGrade] = useState("1");
+  const [dramaSubject, setDramaSubject] = useState("enghl");
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
+  if (selected?.dramaEntry) return <DramaSample key={selected.dramaEntry.passageId} entry={selected.dramaEntry} onClose={() => setSelected(null)} />;
   if (selected?.storyEntry) return <StorySample key={selected.storyEntry.passageId} entry={selected.storyEntry} onClose={() => setSelected(null)} />;
   if (selected?.informationEntry) return <InformationSample key={selected.informationEntry.passageId} entry={selected.informationEntry} onClose={() => setSelected(null)} />;
   if (selected) return selected.readingOnly ? <WrittenNewspaperSample key={selected.id} fixture={selected} onClose={() => setSelected(null)} /> : <DiarySample key={selected.id} fixture={selected} onClose={() => setSelected(null)} />;
@@ -263,6 +287,22 @@ export default function DiaryPreviewLauncher({ onClose }) {
         </View>
         {storyEntries.filter((e) => e.source.split("/")[2] === storySubject && e.passageId.includes("-G" + storyGrade + "-")).map((e) =>
           <Action key={e.passageId} label={e.title + (e.art ? " · Illustrated" : "")} onPress={() => setSelected({ storyEntry: e })} />
+        )}
+        <Text style={s.title}>Drama · {dramaEntries.length} passages</Text>
+        <Text style={s.body}>Theatre-style stage and radio drama previews. Choose a language subject.</Text>
+        {[
+          ["enghl", "English Home Language"], ["engfal", "English First Additional Language"],
+          ["afrhl", "Afrikaans Home Language"], ["afrfal", "Afrikaans First Additional Language"],
+        ].map(([subject, label]) => (
+          <Pressable key={subject} accessibilityRole="button" accessibilityState={{ selected: dramaSubject === subject }}
+            style={[s.filter, dramaSubject === subject && s.filterSelected]} onPress={() => setDramaSubject(subject)}>
+            <Text style={[s.actionText, dramaSubject === subject && s.filterTextSelected]}>
+              {label} ({dramaEntries.filter((e) => e.source.split("/")[2] === subject).length})
+            </Text>
+          </Pressable>
+        ))}
+        {dramaEntries.filter((e) => e.source.split("/")[2] === dramaSubject).map((e) =>
+          <Action key={e.passageId} label={`Grade ${e.passageId.match(/-G([1-7])-/)[1]} · ${e.title}`} onPress={() => setSelected({ dramaEntry: e })} />
         )}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
