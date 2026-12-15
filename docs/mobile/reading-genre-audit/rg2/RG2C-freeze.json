@@ -1,0 +1,49 @@
+{
+  "version": "RG2C-v1",
+  "baselineCommit": "760ea02e0a0f8234330002ce747dcea09f4acff1",
+  "scope": "Reading passage identity, primary genre, subtype and mixed components only; no runtime or artwork approval.",
+  "independentVerification": "passed",
+  "repositoryNodeVerification": "required; see branch workflow run",
+  "digestContract": "SHA-256 of UTF-8 compact JSON array of [passageId,genre,subtype,components??null] in registry order",
+  "totals": {
+    "sourceBanks": 38,
+    "passages": 847,
+    "questions": 3867,
+    "primaryGenres": 37,
+    "mixedRecords": 10,
+    "artworkAssociations": 31,
+    "primaryCorrections": 14,
+    "subtypeRefinements": 170,
+    "contentFlags": 7
+  },
+  "subjects": {
+    "enghl": {
+      "passages": 252,
+      "questions": 1051,
+      "sourceBanks": 9,
+      "registryBlob": "d0f7a50cf92b650fcaa318fb74bd7586320da2e9",
+      "classificationSha256": "2fc8d3adfa78cbb2add94d73de00cb3910a3733f0c30760994f5e4686248e312"
+    },
+    "engfal": {
+      "passages": 194,
+      "questions": 860,
+      "sourceBanks": 9,
+      "registryBlob": "d54490342503f9f307abfb9279b3f4b376a035e7",
+      "classificationSha256": "603855d363db9faf459e0596c709ed6ac6ca555573a7867650283f2b45b037c7"
+    },
+    "afrhl": {
+      "passages": 261,
+      "questions": 1226,
+      "sourceBanks": 9,
+      "registryBlob": "f5be253aa7219bf63de5e8b8910655c85e50cd81",
+      "classificationSha256": "636d1443da42a229f2314a335ce89bda40011661a32e84c58e030f6717b2c081"
+    },
+    "afrfal": {
+      "passages": 140,
+      "questions": 730,
+      "sourceBanks": 11,
+      "registryBlob": "6a64d19be9e1322d9bf00e3b1133eb7768002cb4",
+      "classificationSha256": "173bc9cc880d242d995915adfb758487a2c5e80d8f678a5cbebdec1f0f0c2a9a"
+    }
+  }
+}
