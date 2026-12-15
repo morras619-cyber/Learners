@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 745,
-  "targetedQuestionRows": 3398,
-  "remainingSemanticPassages": 102,
-  "remainingSemanticQuestions": 469,
+  "targetedGenreReviewed": 790,
+  "targetedQuestionRows": 3568,
+  "remainingSemanticPassages": 57,
+  "remainingSemanticQuestions": 299,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -105,6 +105,13 @@
       "from": "story",
       "to": "advertisement",
       "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
+    },
+    {
+      "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+      "title": "Too much screen time?",
+      "from": "magazine",
+      "to": "information",
+      "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
     }
   ],
   "genreCounts": {
@@ -120,7 +127,7 @@
     "recount": 6,
     "recipe": 20,
     "letter": 6,
-    "information": 79,
+    "information": 80,
     "reference": 9,
     "directions": 9,
     "diary": 8,
@@ -140,7 +147,7 @@
     "minutes": 5,
     "speech": 2,
     "broadcast": 1,
-    "magazine": 2,
+    "magazine": 1,
     "infographic": 3,
     "cartoon": 3,
     "rules": 2,
@@ -205,9 +212,9 @@
       "errors": [],
       "flagged": 3,
       "structuralPass": 191,
-      "targetedGenreReviewed": 149,
-      "semanticPending": 45,
-      "targetedQuestionRows": 690,
+      "targetedGenreReviewed": 194,
+      "semanticPending": 0,
+      "targetedQuestionRows": 860,
       "originalFlagged": 3,
       "currentFlagged": 0,
       "genreCounts": {
@@ -222,10 +229,9 @@
         "email": 3,
         "form": 2,
         "infographic": 1,
-        "information": 13,
+        "information": 14,
         "instructions": 9,
         "letter": 1,
-        "magazine": 1,
         "map": 2,
         "mindmap": 1,
         "minutes": 1,
@@ -338,7 +344,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL (partial Grade 7 checkpoint)",
+    "scope": "Grades 1–6 across all four language subjects and associated written banks; Grade 7 English HL and FAL (partial Grade 7 checkpoint)",
     "perGrade": {
       "1": {
         "records": 85,
@@ -371,8 +377,8 @@
         "newlyReviewed": 120
       }
     },
-    "newlyReviewed": 726,
-    "newlyReviewedQuestions": 3314,
+    "newlyReviewed": 771,
+    "newlyReviewedQuestions": 3484,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -443,6 +449,13 @@
         "from": "story",
         "to": "advertisement",
         "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+        "title": "Too much screen time?",
+        "from": "magazine",
+        "to": "information",
+        "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
       }
     ],
     "subtypeChanges": [
@@ -1493,6 +1506,142 @@
         "from": null,
         "to": "formal_request_email",
         "reason": "Formal email headers, request, reasons and deadline; linked questions assess register and subject line."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+        "title": "Too much screen time?",
+        "genre": "information",
+        "from": null,
+        "to": "opinion_article",
+        "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-POSTER-EN",
+        "title": "Poster: Stop bullying!",
+        "genre": "notice",
+        "from": null,
+        "to": "advocacy_poster",
+        "reason": "Anti-bullying awareness poster gives action advice, slogan and support number; not commercial or an event announcement."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-FORM-EN",
+        "title": "School sports registration form",
+        "genre": "form",
+        "from": null,
+        "to": "sports_registration_form",
+        "reason": "Registration fields, sport selection and parental permission; render static fictional content only."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-RESEARCH-EN",
+        "title": "Research notes: Penguins of Boulders Beach",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes and research question about African penguins."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-INFOGRAPHIC-EN",
+        "title": "Infographic: Save electricity at home",
+        "genre": "infographic",
+        "from": null,
+        "to": "infographic_with_social_post",
+        "reason": "Instructional infographic tips followed by a distinct attributed social-media engagement post; both are assessed."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-MAP-EN",
+        "title": "Map of the town centre (described in words)",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Spatial map description with compass orientation and named roads; linked prompts assess relationships."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-EMAIL-EN",
+        "title": "Email to a pen pal",
+        "genre": "email",
+        "from": null,
+        "to": "informal_email",
+        "reason": "Friendly pen-pal email with informal greeting and sign-off; linked prompts assess register."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-GRAPH-EN",
+        "title": "Graph (described in words): Rainfall in Durban",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph with four rainfall values."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-RESEARCH-STEPS-EN",
+        "title": "How to do a research project",
+        "genre": "instructions",
+        "from": null,
+        "to": "research_procedure",
+        "reason": "Numbered research steps and an explicitly labelled opinion tip; linked questions distinguish order and opinion."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-LIBRARY-FORM-EN",
+        "title": "Library membership application form",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Explicit application sections, required fields and parent consent; static fictional reading only."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-RESEARCH-BAOBAB-EN",
+        "title": "Research notes: The baobab tree",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes and research question; fact and opinion distinguished."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-POSTS-WATER-EN",
+        "title": "Posts on a town's social media page",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_notice_and_advert",
+        "reason": "Three posts use different registers and functions: official notice, complaint and promotional response. Preserve all three in original order."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-MAP-VILLAGE-EN",
+        "title": "Map of a village and directions to the clinic",
+        "genre": "map",
+        "from": null,
+        "to": "map_with_directions",
+        "reason": "Explicit map description and separately headed directions; both assessed, including the speaker's opinion."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-PIE-TRAVEL-EN",
+        "title": "Pie chart (described in words): How learners travel to school",
+        "genre": "data",
+        "from": null,
+        "to": "pie_chart",
+        "reason": "Explicit pie chart with fractions and total of 200; do not add computed quantities absent from the passage."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-FLYER-CLEANUP-EN",
+        "title": "Flyer: Community clean-up day",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Event invitation with time, place, supplies and conditions."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-LINE-TEMP-EN",
+        "title": "Line graph (described in words): Temperature on one day",
+        "genre": "data",
+        "from": null,
+        "to": "line_graph",
+        "reason": "Explicit time-series line graph; retain exact temperatures and times."
+      },
+      {
+        "id": "ENGFAL-G7-WRITTEN-T4-SUMMARY-EN",
+        "title": "Email: Beach clean-up",
+        "genre": "email",
+        "from": null,
+        "to": "event_invitation_email",
+        "reason": "Email requesting participation in supervised beach clean-up, with safety rules and consent deadline."
       }
     ],
     "questionContentFlags": {
@@ -1522,10 +1671,11 @@
     ],
     "partialGrade7": {
       "completedSubjects": [
-        "enghl"
+        "enghl",
+        "engfal"
       ],
-      "newlyReviewed": 47,
-      "newlyReviewedQuestions": 177
+      "newlyReviewed": 92,
+      "newlyReviewedQuestions": 347
     }
   }
 }
