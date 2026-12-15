@@ -125,7 +125,12 @@
       "inputFile": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.png",
       "exactContentSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
       "questionSetSha256": "780dd65d643fe08d2aff59caba3bba6c63d2059b821deaa38dfd13db896ccf37",
-      "visualApproved": false
+      "visualApproved": true,
+      "approvedInputSha256": "183381cc24d49826a9c62bb2468bfd8d304d50cfe3499d985f2d589c1198d3a3",
+      "approvedInputDimensions": [1774, 887],
+      "approvedOn": "2026-12-15",
+      "approvedScene": "Personified Sun and crescent Moon outside their coastal cottage before Sea's arrival, no flooding or escape. Founder approved standalone image.",
+      "reviewNote": "Opening scene intentionally depicts their original home on earth, which is a clue to the first comprehension question. Founder approved after this trade-off was disclosed."
     },
     {
       "source": "data/questions/engfal/grade4.json",
