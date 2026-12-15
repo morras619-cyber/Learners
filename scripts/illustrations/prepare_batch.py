@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 from import_batch import (DIGEST, INPUT, MAX_BATCH, MAX_FILE, MAX_TOTAL, OUTPUT, SOURCE,
-                          compact, image_delivery, pretty, read_json, require, sha)
+                          compact, image_delivery, portrait_allowed, pretty, read_json, require, sha)
 
 
 def pack(root, approved, image_dir, output):
@@ -52,7 +52,7 @@ def pack(root, approved, image_dir, output):
         require(digest not in hashes, "Duplicate image")
         # If the approval already records exact image bytes, preserve that constraint.
         require(entry.get("approvedInputSha256", digest) == digest, "Approved bytes changed")
-        image_delivery(raw)  # Ensure the approved input can meet delivery constraints.
+        image_delivery(raw, portrait=portrait_allowed(root, entry))
         staged[entry["inputFile"]] = raw
         manifest.append({**entry, "approvedInputSha256": digest})
         identities.add(identity)

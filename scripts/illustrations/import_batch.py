@@ -54,23 +54,41 @@ def read_json(value):
     return json.loads(value, object_pairs_hook=unique)
 
 
-def image_delivery(raw):
+def portrait_allowed(root, request):
+    layout = request.get("layout", "story-banner")
+    require(layout in {"story-banner", "diary-portrait"}, "Unknown illustration layout")
+    if layout == "story-banner":
+        return False
+    reviewed = read_json((root / "mobile/diaryReview.json").read_bytes())
+    require(any(e["kind"] == "personal" and all(e[k] == request[k] for k in
+                ("source", "key", "language")) for e in reviewed),
+            "Portrait requires a reviewed personal diary")
+    return True
+
+
+def image_delivery(raw, portrait=False):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(io.BytesIO(raw)) as im:
             require(im.format in {"WEBP", "PNG", "JPEG"}, "Unsupported image format")
             require(getattr(im, "n_frames", 1) == 1, "Animated image")
-            require(im.width >= 1440 and im.height >= 720 and im.width == 2 * im.height,
-                    "Approved artwork must be at least 1440 x 720 and exactly 2:1; no crop or upscale")
+            if portrait:
+                require(im.width >= 480 and im.height >= 600 and im.width * 5 == im.height * 4,
+                        "Approved diary portrait must be at least 480 x 600 and exactly 4:5; no crop or upscale")
+                target = (min(im.width, 960), min(im.height, 1200))
+            else:
+                require(im.width >= 1440 and im.height >= 720 and im.width == 2 * im.height,
+                        "Approved artwork must be at least 1440 x 720 and exactly 2:1; no crop or upscale")
+                target = (1440, 720)
             require(im.getexif().get(274, 1) == 1, "Rotate and reapprove image before uploading")
             im.load()
             alpha = im.convert("RGBA").getchannel("A")
             require(alpha.getextrema() == (255, 255), "Transparent image")
-            if (im.format == "WEBP" and im.size == (1440, 720)
+            if (im.format == "WEBP" and im.size == target
                     and im.mode == "RGB" and len(raw) <= MAX_DELIVERY
                     and not any(k in im.info for k in ("exif", "xmp", "icc_profile"))):
                 return raw
-            resized = im.convert("RGB").resize((1440, 720), Image.Resampling.LANCZOS)
+            resized = im.convert("RGB").resize(target, Image.Resampling.LANCZOS)
             for quality in (90, 85, 80, 75, 70, 65, 60, 55, 50):
                 out = io.BytesIO()
                 resized.save(out, format="WEBP", quality=quality, method=6)
@@ -172,12 +190,15 @@ def plan(root, archive):
         require(questions and len({q["id"] for q in questions}) == len(questions), "Invalid supported questions")
         raw = images[request["inputFile"]]
         require(sha(raw) == request["approvedInputSha256"], "Approved image checksum mismatch: " + title)
-        delivery = image_delivery(raw)
+        portrait = portrait_allowed(root, request)
+        delivery = image_delivery(raw, portrait=portrait)
         entry = {k: request[k] for k in ("source", "key", "language")}
         entry.update(title=title, text=text, filename=request["filename"], sha256=sha(delivery),
                      bytes=len(delivery), exactContentSha256=request["exactContentSha256"],
                      questions=questions, approvedInputSha256=sha(raw),
                      approvedQuestionSetSha256=request["questionSetSha256"], batchId=batch["batchId"])
+        if portrait:
+            entry["layout"] = "diary-portrait"
         reserve(entry)
         registry.append(entry)
         changes[folder / entry["filename"]] = delivery

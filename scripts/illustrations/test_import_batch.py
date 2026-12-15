@@ -155,6 +155,26 @@ class BatchTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(self.root, self.zip)
 
+    def test_diary_portrait_requires_review_and_preserves_ratio(self):
+        out = io.BytesIO()
+        Image.new("RGB", (480, 600), "#105b56").save(out, "PNG")
+        raw = out.getvalue()
+        entry = {**self.entry, "layout": "diary-portrait", "approvedInputSha256": sha(raw)}
+        review = self.mobile / "diaryReview.json"
+        review.write_bytes(pretty([]))
+        self.archive(entry, raw=raw)
+        with self.assertRaisesRegex(ValueError, "reviewed personal diary"):
+            plan(self.root, self.zip)
+        review.write_bytes(pretty([{**entry, "kind": "personal"}]))
+        changes, report = plan(self.root, self.zip)
+        self.assertEqual(report["newStories"], 1)
+        self.assertEqual(json.loads(changes[self.registry])[0]["layout"], "diary-portrait")
+        with Image.open(io.BytesIO(changes[self.mobile / "assets/story-illustrations/die-toets-v01.webp"])) as im:
+            self.assertEqual(im.size, (480, 600))
+        self.archive({**entry, "layout": "story-banner"}, raw=raw)
+        with self.assertRaisesRegex(ValueError, "exactly 2:1"):
+            plan(self.root, self.zip)
+
     def test_reject_wrong_aspect_or_alpha(self):
         for mode, size in (("RGB", (1440, 900)), ("RGBA", (1440, 720))):
             out = io.BytesIO()

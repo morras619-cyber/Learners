@@ -13,3 +13,7 @@ Initial IPS5.1 scope: no new actual story approvals, no new artwork, and no chan
 ## Packaging helper
 
 Once all images are visually approved, `python scripts/illustrations/prepare_batch.py approved-brief.json path/to/approved-images P2-01.zip` creates the flat ZIP and adds each approved image's SHA-256. The approved brief includes batch ID, exact passage and question-set fingerprints, input and output filenames and explicit visual approval for each image. The helper checks source drift and delivery feasibility before packaging; it never approves art by itself. The user does not need to run this command on their iPhone; the ZIP can be prepared by the project operator before upload. The original approved input bytes are retained in the archive.
+
+## D4 diary portrait imports
+
+An explicitly approved `layout: "diary-portrait"` entry is accepted only for a personal diary listed in the reviewed mobile diary inventory, using the same source identity and question fingerprints. Inputs must be opaque, exactly 4:5 and at least 480 × 600; delivery preserves aspect ratio and native size up to 960 × 1200 with no cropping or upscaling, within the existing 150 KiB ceiling. The shared registry and static Metro mapping remain unchanged in structure apart from the portrait layout marker. All ordinary story banners retain the existing 2:1 rules. Ayanda's approved input is 480 × 600.
