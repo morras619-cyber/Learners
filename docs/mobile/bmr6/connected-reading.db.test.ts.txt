@@ -44,6 +44,7 @@ const { storyEntries } = requireMobile("./storyPresentation.cjs");
 const { dramaEntries } = requireMobile("./dramaPresentation.cjs");
 const { informationEntries } = requireMobile("./informationPresentation.cjs");
 const variants = json("bmr3ReadingVariants.json");
+variants.story = [...variants.story, ...json("bmr6StoredStoryVariants.json")];
 const registries: [string, Entry[]][] = [
   ["story", storyEntries], ["drama", dramaEntries], ["diary", json("diaryReview.json")],
   ["poetry", json("poetryReview.json")], ["newspaper", json("newspaperReview.json")],
@@ -87,7 +88,7 @@ async function phoneChild(grade: number, lang: Lang, home: Lang) {
   const parent = await db.user.create({ data: { email: "bmr6-" + (++made) + "@example.com", emailVerified: true } });
   await giveAccountConsent(db, parent.id);
   const child = await createChild(db, parent.id, {
-    nickname: "Synthetic BMR6", gradeNumber: grade, avatarKey: "lion", language: lang,
+    nickname: "Lindi", gradeNumber: grade, avatarKey: "lion", language: lang,
     homeLanguage: home, pin: "1234", consent: true,
   });
   const { token: device } = await createFamilyDevice(db, parent.id);
