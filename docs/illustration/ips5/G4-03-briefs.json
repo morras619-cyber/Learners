@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-03",
+  "stage": "Grades 4–7 banner program",
+  "sourceSnapshot": "5f557f15bd8e702439549021cd47090c13e6064b",
+  "sourceBankGitBlobShas": {
+    "data/questions/afrhl/grade4.json": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+    "data/questions/afrfal/grade4.json": "6e7bd491c40e0ddc445e60b100f134b7a52e39e8",
+    "data/questions/enghl/grade4.json": "74201465d377ea8169cf784307e493da7ec6aaa2",
+    "data/questions/engfal/grade4.json": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad"
+  },
+  "approvalStatus": "pending-art-review",
+  "artDirection": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.",
+  "delivery": {
+    "width": 1440,
+    "height": 720,
+    "codec": "WEBP",
+    "maxBytes": 153600,
+    "ratio": "2:1",
+    "opaque": true
+  },
+  "entries": [
+    {
+      "priority": 1,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t3-legende",
+      "language": "af",
+      "title": "Die legende van Nandi se fontein",
+      "text": "Lank, lank gelede was daar 'n groot droogte in die vallei. Die rivier het opgedroog, en die mense en diere was dors.\n\nNandi was die jongste dogter van die hoofman. Een oggend het 'n klein, blou voëltjie op haar skouer kom sit. \"Volg my,\" het die voëltjie gesê, \"dan wys ek jou waar die water wegkruip.\"\n\nDie ander mense het gelag. \"Voëls praat nie,\" het hulle gesê. Maar Nandi het die voëltjie gevolg, oor drie heuwels en deur 'n digte bos. Daar, onder 'n groot rots, het sy koel water hoor borrel.\n\nNandi het die hele dorp na die rots gelei. Almal het gedrink, en die diere ook. Van daardie dag af noem die mense die bron Nandi se fontein. En as jy mooi luister, sê hulle, hoor jy nog steeds 'n blou voëltjie daar sing.",
+      "filename": "g4-afrhl-die-legende-van-nandi-se-fontein-v01.webp",
+      "inputFile": "g4-afrhl-die-legende-van-nandi-se-fontein-v01.png",
+      "exactContentSha256": "d2569d9f7cd88257f632282ee4d4436840606ed9df8ef9a90cff4de2d196e698",
+      "questionSetSha256": "f543a7c887619a2f7b9c5607804099ba064ae410aa87bb70bbe20732e2e51b32",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T3-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "Waar en wanneer speel die storie af?"
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q5",
+          "format": "choose_all",
+          "prompt": "Kies AL die gebeure wat in die regte lewe kan gebeur."
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q6",
+          "format": "choose_one",
+          "prompt": "Wat is die boodskap (moraal) van hierdie legende?"
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q7",
+          "format": "best_explanation",
+          "prompt": "Hoekom noem ons hierdie storie 'n legende?"
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q8",
+          "format": "true_false",
+          "prompt": "Die ander mense in die dorp het die voëltjie dadelik geglo."
+        }
+      ],
+      "scene": "Nandi in a dry valley at sunrise, with a small blue bird perched on her shoulder; she looks toward the distant hills.",
+      "sourceFacts": [
+        "Nandi",
+        "small blue bird",
+        "drought-stricken valley"
+      ],
+      "artisticChoices": [
+        "historical clothing and scenery unspecified; respectful fictional design"
+      ],
+      "exclude": [
+        "spring",
+        "water under rock",
+        "bird speaking",
+        "villagers laughing",
+        "resolution"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Nandi in a dry valley at sunrise, with a small blue bird perched on her shoulder; she looks toward the distant hills.\nRequired context: Nandi; small blue bird; drought-stricken valley.\nDesign choices: historical clothing and scenery unspecified; respectful fictional design.\nExclude: spring; water under rock; bird speaking; villagers laughing; resolution.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 2,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t4-verhaal2",
+      "language": "af",
+      "title": "Die talentkompetisie",
+      "text": "Die saal was stampvol. Amira het agter die gordyn gestaan en na die verhoog geloer. Haar knieë was jellie, en haar hart het soos 'n trommel geklop.\n\n\"Volgende is Amira Adams van Graad 4,\" het meneer Fourie deur die mikrofoon gesê.\n\nAmira het stadig na die middel van die verhoog geloop. Die kollig was so helder soos die middagson. Vir 'n oomblik was haar kop heeltemal leeg. Toe sien sy haar ouma op die voorste ry sit. Ouma het geknik en geglimlag.\n\nAmira het haar oë toegemaak en begin sing. Haar stem het eers gebewe, maar toe al hoe sterker geword. Toe die laaste noot klaar was, het die saal gedreun van die applous.\n\nAmira het nie gewen nie. Sy het derde gekom. Maar toe sy van die verhoog af stap, het sy gevoel sy kan vlieg.",
+      "filename": "g4-afrhl-die-talentkompetisie-v01.webp",
+      "inputFile": "g4-afrhl-die-talentkompetisie-v01.png",
+      "exactContentSha256": "664168a752e45d76122052a34c2bcc368fb865a343f6bc5735019eea868167b8",
+      "questionSetSha256": "73ac849a0a645bd1437b670846824327e8c0afa71f51ee3947ffd79f1f60fda7",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T4-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "'Haar knieë was jellie.' Wat beteken dit?"
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "'Haar hart het soos 'n trommel geklop.' Watter soort beeldspraak is dit?"
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q6",
+          "format": "order",
+          "prompt": "Vertel die storie oor. Rangskik die gebeure in die regte volgorde."
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q7",
+          "format": "best_explanation",
+          "prompt": "Hoekom het Amira gevoel sy kan vlieg, al het sy nie gewen nie?"
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q8",
+          "format": "true_false",
+          "prompt": "Amira se stem was van die begin tot die einde van die liedjie sterk en vas."
+        }
+      ],
+      "scene": "Amira Adams waiting behind the stage curtain, peeking toward the brightly lit stage and crowded school hall, hands clasped in anticipation.",
+      "sourceFacts": [
+        "Amira",
+        "stage curtain",
+        "full hall"
+      ],
+      "artisticChoices": [
+        "stage decor and clothing unspecified"
+      ],
+      "exclude": [
+        "trophy",
+        "third-place result",
+        "singing",
+        "grandmother's encouragement",
+        "literal jelly or drum"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Amira Adams waiting behind the stage curtain, peeking toward the brightly lit stage and crowded school hall, hands clasped in anticipation.\nRequired context: Amira; stage curtain; full hall.\nDesign choices: stage decor and clothing unspecified.\nExclude: trophy; third-place result; singing; grandmother's encouragement; literal jelly or drum.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 3,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-skilpad",
+      "language": "af",
+      "title": "Die skilpad in die pad",
+      "text": "Op pad skool toe sien Kagiso iets op die grondpad. Dit lyk soos 'n klip, maar dit beweeg stadig.\n\n\"Dis 'n skilpad!\" roep hy. Kagiso kyk links en regs. Daar kom geen motor nie.\n\nVersigtig tel hy die skilpad op. Die dop is hard en warm van die son. Hy dra die skilpad oor die pad en sit dit in die lang gras neer. Die skilpad steek sy kop uit en kruip stadig weg.\n\nKagiso kom vyf minute laat by die skool. Hy vertel vir juffrou Naidoo wat gebeur het. Sy is nie kwaad nie. \"Jy het vandag 'n dier gehelp,\" sê sy en glimlag.",
+      "filename": "g4-afrfal-die-skilpad-in-die-pad-v01.webp",
+      "inputFile": "g4-afrfal-die-skilpad-in-die-pad-v01.png",
+      "exactContentSha256": "1402eeb18dbd9f5a479bc203829cc2fa1c59ad4d477153af1c5b80e5cce1eb57",
+      "questionSetSha256": "23f094cf975041f410a69b4eee9752dcc037d2f8f25160647feb8a2e2ef5ac83",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q4",
+          "format": "choose_one",
+          "prompt": "Die storie heet 'Die skilpad in die pad'. Wat kan 'n leser uit die titel voorspel?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q5",
+          "format": "choose_one",
+          "prompt": "Wat is die 'dop' in hierdie storie?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q6",
+          "format": "choose_one",
+          "prompt": "Watter woord beskryf Kagiso die beste?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q7",
+          "format": "best_explanation",
+          "prompt": "Hoekom kyk Kagiso links en regs voordat hy die skilpad optel?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q8",
+          "format": "true_false",
+          "prompt": "Juffrou Naidoo is kwaad omdat Kagiso laat is."
+        }
+      ],
+      "scene": "Kagiso notices a tortoise on a quiet dirt road on his way to school, standing safely at the roadside with a schoolbag.",
+      "sourceFacts": [
+        "Kagiso",
+        "tortoise",
+        "dirt road"
+      ],
+      "artisticChoices": [
+        "school clothes, time of morning, roadside vegetation"
+      ],
+      "exclude": [
+        "moving traffic near child",
+        "carrying tortoise across road",
+        "teacher",
+        "late arrival"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Kagiso notices a tortoise on a quiet dirt road on his way to school, standing safely at the roadside with a schoolbag.\nRequired context: Kagiso; tortoise; dirt road.\nDesign choices: school clothes, time of morning, roadside vegetation.\nExclude: moving traffic near child; carrying tortoise across road; teacher; late arrival.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 4,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t3-uil",
+      "language": "af",
+      "title": "Hoekom die uil snags roep",
+      "text": "Lank, lank gelede was die uil die mooiste sanger in die bos. Elke oggend het hy op die hoogste tak gesit en gesing.\n\nMaar die uil het gespog. \"Niemand sing so mooi soos ek nie,\" het hy vir die ander voëls gesê. \"Julle moet stilbly as ek sing.\"\n\nDie ander voëls was moeg vir sy spoggery. Hulle het na die Son gegaan. Die Son het gesê: \"Uil, van vandag af sal jy net in die nag sing, wanneer die ander voëls slaap.\"\n\nDaarom sit die uil vandag nog bedags stil in 'n boom, en snags roep hy: \"Hoe-hoe!\"\n\nMoraal: Moenie spog nie. Daar is plek vir almal.",
+      "filename": "g4-afrfal-hoekom-die-uil-snags-roep-v01.webp",
+      "inputFile": "g4-afrfal-hoekom-die-uil-snags-roep-v01.png",
+      "exactContentSha256": "eff0ee3b3d66099cf3a86f490b97f769a41d34a1e4ff1fdb31eb464dc6e4eb49",
+      "questionSetSha256": "f14637cf720aa55033fe03946ca65317689694a985ce7eb3274b9b35e826b019",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "Waar en wanneer speel die storie af?"
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q6",
+          "format": "choose_one",
+          "prompt": "Hoekom het die ander voëls na die Son gegaan?"
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q7",
+          "format": "true_false",
+          "prompt": "Dit is realisties (dit kan regtig gebeur) dat 'n uil snags 'Hoe-hoe!' roep."
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q8",
+          "format": "best_explanation",
+          "prompt": "Hoekom kan ons sê die uil is 'n spoggerige karakter?"
+        }
+      ],
+      "scene": "Proud owl perched on a high woodland branch in golden morning light, with smaller birds nearby, before they complain.",
+      "sourceFacts": [
+        "owl",
+        "forest",
+        "morning",
+        "other birds"
+      ],
+      "artisticChoices": [
+        "species and woodland vegetation unspecified; distinct design from prior owl myth"
+      ],
+      "exclude": [
+        "personified Sun",
+        "nighttime punishment",
+        "speech bubbles"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Proud owl perched on a high woodland branch in golden morning light, with smaller birds nearby, before they complain.\nRequired context: owl; forest; morning; other birds.\nDesign choices: species and woodland vegetation unspecified; distinct design from prior owl myth.\nExclude: personified Sun; nighttime punishment; speech bubbles.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 5,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-diary",
+      "language": "en",
+      "title": "From 'Sipho and the Big Match': Sipho's diary",
+      "text": "Saturday, 8 February\n\nDear Diary\n\nToday was the big final. In the first minute I slipped in the mud and fell. My face went hot when the other children laughed.\n\nThen I remembered what Kagiso told me. I just played like I do at break. In the last five minutes I passed the ball to Kagiso, and he scored! We won 2-1.\n\nMy legs were exhausted, but I could not stop smiling all the way home. Tomorrow I will wash my muddy boots.",
+      "filename": "g4-enghl-sipho-se-diary-v01.webp",
+      "inputFile": "g4-enghl-sipho-se-diary-v01.png",
+      "exactContentSha256": "f84d1dd59536599be2c83ee9041e2796b0b304b7601bf966533ae2a9df3c92d3",
+      "questionSetSha256": "a8501d026a0f034ef52c07dd427d74c5312dbc71a9967d6eb87a0a672e8213d8",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T1-02-02-Q5",
+          "format": "choose_all",
+          "prompt": "Choose ALL the clues that show this text is a diary."
+        },
+        {
+          "id": "ENGHL-G4-T1-02-02-Q7",
+          "format": "choose_one",
+          "prompt": "How did Sipho feel at the end of the day?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-02-Q8",
+          "format": "choose_one",
+          "prompt": "Sipho writes, 'My legs were exhausted.' Which dictionary meaning fits 'exhausted'?"
+        }
+      ],
+      "scene": "Sipho sitting at a desk with an open diary after the match, pencil in hand, muddy football boots nearby; thoughtful expression, no readable writing.",
+      "sourceFacts": [
+        "Sipho",
+        "diary",
+        "muddy boots"
+      ],
+      "artisticChoices": [
+        "home desk and writing pose inferred; preserve approved G4-01 Sipho character design"
+      ],
+      "exclude": [
+        "score",
+        "celebration",
+        "readable date or Dear Diary",
+        "exaggerated happiness or fatigue"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Sipho sitting at a desk with an open diary after the match, pencil in hand, muddy football boots nearby; thoughtful expression, no readable writing.\nRequired context: Sipho; diary; muddy boots.\nDesign choices: home desk and writing pose inferred; preserve approved G4-01 Sipho character design.\nExclude: score; celebration; readable date or Dear Diary; exaggerated happiness or fatigue.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 6,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-kite",
+      "language": "en",
+      "title": "The Kite on the Hill",
+      "text": "Zanele made a kite from newspaper, two thin sticks and a long piece of string. Her little brother Ayanda watched her glue on the tail.\n\nOn Saturday the wind was strong. They climbed the hill behind their houses. Zanele held the string tightly, and Ayanda ran with the kite. Up, up it soared, high above the roofs.\n\nSuddenly the wind dropped. The kite dived down towards a tall blue gum tree and got stuck in its branches.\n\nAyanda's lip started to wobble. Zanele looked at the tree, then at her brother. \"Never mind,\" she said. \"We still have newspaper at home. Tomorrow you can make the next kite, and I will show you how.\"\n\nAyanda wiped his eyes and grinned.",
+      "filename": "g4-enghl-the-kite-on-the-hill-v01.webp",
+      "inputFile": "g4-enghl-the-kite-on-the-hill-v01.png",
+      "exactContentSha256": "da1fce3bf70a2c643ff49814447290fb5540b37b12382dbcfc37a75828fcf2dd",
+      "questionSetSha256": "85c2d89b27bae139e931d2630271e74ec3fdea1e30a84d383d0b42c3540ad5bf",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T1-02-03-Q4",
+          "format": "choose_one",
+          "prompt": "You see only the title, 'The Kite on the Hill'. Which prediction makes the most sense?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q5",
+          "format": "choose_one",
+          "prompt": "'Up, up it soared, high above the roofs.' What does 'soared' mean?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q6",
+          "format": "best_explanation",
+          "prompt": "Why did Zanele say Ayanda could make the next kite?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q7",
+          "format": "choose_one",
+          "prompt": "'Ayanda's lip started to wobble.' This shows that Ayanda was ..."
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q8",
+          "format": "order",
+          "prompt": "Put the events of the story in order."
+        }
+      ],
+      "scene": "Zanele and her younger brother Ayanda climbing a grassy hill behind their houses carrying a newspaper kite, before launching.",
+      "sourceFacts": [
+        "Zanele",
+        "younger brother Ayanda",
+        "newspaper kite",
+        "hill"
+      ],
+      "artisticChoices": [
+        "clothing and neighborhood unspecified"
+      ],
+      "exclude": [
+        "kite stuck in tree",
+        "kite soaring above roofs",
+        "crying",
+        "replacement kite"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Zanele and her younger brother Ayanda climbing a grassy hill behind their houses carrying a newspaper kite, before launching.\nRequired context: Zanele; younger brother Ayanda; newspaper kite; hill.\nDesign choices: clothing and neighborhood unspecified.\nExclude: kite stuck in tree; kite soaring above roofs; crying; replacement kite.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 7,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t3-tortoise",
+      "language": "en",
+      "title": "Why Tortoise Carries Her House",
+      "text": "Long ago, in the dry hills of the Karoo, Tortoise had no shell. She lived in a little hut made of grass, and she loved it very much.\n\nOne day Eagle invited all the animals to a feast on top of the mountain. \"Come early!\" he called. \"The best food goes first.\"\n\nThe other animals ran up the mountain at once. But Tortoise did not want to leave her home behind. \"What if the wind blows my hut away?\" she worried.\n\nSo she lifted the little hut onto her back and began to climb. It was heavy, and she was very slow. By the time she reached the top, the feast was over.\n\nEagle laughed, but the old Mountain rumbled kindly. \"You love your home so much,\" it said, \"that you may keep it with you forever.\"\n\nAnd from that day, Tortoise has carried her house on her back.",
+      "filename": "g4-enghl-why-tortoise-carries-her-house-v01.webp",
+      "inputFile": "g4-enghl-why-tortoise-carries-her-house-v01.png",
+      "exactContentSha256": "a55977077ebd7fae76e12c8bee481ecf44acae28313ac981ad4c996923c95845",
+      "questionSetSha256": "5c9a3c58b5099083140c9190bf8537249bdaf83911298b4b66d2aee079833478",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T3-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "Why was Tortoise late for the feast?"
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q5",
+          "format": "choose_all",
+          "prompt": "Choose ALL the events that could NOT happen in real life."
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q6",
+          "format": "choose_one",
+          "prompt": "Where does Eagle hold the feast?"
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q7",
+          "format": "best_explanation",
+          "prompt": "Why did the Mountain let Tortoise keep her house forever?"
+        }
+      ],
+      "scene": "An expressive fictional shell-less tortoise beside a small grass hut in the dry hills of the Karoo, before Eagle announces the feast.",
+      "sourceFacts": [
+        "shell-less Tortoise",
+        "grass hut",
+        "Karoo hills"
+      ],
+      "artisticChoices": [
+        "gentle rounded fictional anatomy without injury"
+      ],
+      "exclude": [
+        "hut on back",
+        "mountaintop feast",
+        "talking mountain",
+        "shell transformation"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: An expressive fictional shell-less tortoise beside a small grass hut in the dry hills of the Karoo, before Eagle announces the feast.\nRequired context: shell-less Tortoise; grass hut; Karoo hills.\nDesign choices: gentle rounded fictional anatomy without injury.\nExclude: hut on back; mountaintop feast; talking mountain; shell transformation.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 8,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-dark",
+      "language": "en",
+      "title": "The Night the Lights Went Out",
+      "text": "At seven o'clock the lights went off. The whole street was dark. Priya's little cousin, Ravi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nPriya found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nRavi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Ravi groaned. \"Can we switch them off again?\" he asked.",
+      "filename": "g4-enghl-the-night-the-lights-went-out-v01.webp",
+      "inputFile": "g4-enghl-the-night-the-lights-went-out-v01.png",
+      "exactContentSha256": "33e61b82205737ed9529b9e0f296d8b80fc7b9deb17b99d6aaf1511f249cbe8f",
+      "questionSetSha256": "d18790376c3e63aa5ecf5b32c4f5dff5ee32f7f3bfba06498b2c5be8b64de388",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T4-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "Why did Priya make a shadow dog on the wall?"
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "How did Ravi feel at the end of the story?"
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q6",
+          "format": "order",
+          "prompt": "Retell the story. Put the events in order."
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q7",
+          "format": "choose_one",
+          "prompt": "'Ravi groaned.' What does 'groaned' show here?"
+        }
+      ],
+      "scene": "Priya and younger cousin Ravi holding hands inside a dim home during a power outage, faint evening light through a window; no torch yet.",
+      "sourceFacts": [
+        "Priya",
+        "Ravi",
+        "dark house",
+        "holding hands"
+      ],
+      "artisticChoices": [
+        "room furnishings unspecified"
+      ],
+      "exclude": [
+        "shadow dog or bird",
+        "candle",
+        "torch",
+        "ending",
+        "clocks showing times"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Priya and younger cousin Ravi holding hands inside a dim home during a power outage, faint evening light through a window; no torch yet.\nRequired context: Priya; Ravi; dark house; holding hands.\nDesign choices: room furnishings unspecified.\nExclude: shadow dog or bird; candle; torch; ending; clocks showing times.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 9,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-diary",
+      "language": "en",
+      "title": "From the novelette 'Ayanda's New School': Ayanda's diary",
+      "text": "Monday, 3 February\n\nDear Diary\n\nToday was my first day at my new school in Mthatha. I did not know anybody. At break I sat alone under a tree. I felt shy and lonely.\n\nThen a girl called Sophie sat next to me. She shared her orange with me and showed me the library. Now I have a friend!\n\nTomorrow I will take two apples to school, one for me and one for Sophie.",
+      "filename": "g4-engfal-ayandas-diary-v01.webp",
+      "inputFile": "g4-engfal-ayandas-diary-v01.png",
+      "exactContentSha256": "5f7d87d1713b0138dd6b2bbfab1793f2f44d6181366843754bbd08be28eee853",
+      "questionSetSha256": "a84f2d69b1ac1d55a95f1c054d503aeb7973f9686d542d3691db85084061e3dd",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q6",
+          "format": "choose_all",
+          "prompt": "This text is a diary, not an ordinary story. Choose ALL the clues that show it is a diary."
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q7",
+          "format": "choose_one",
+          "prompt": "How did Ayanda feel at break, before Sophie came?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q8",
+          "format": "match",
+          "prompt": "Use the summary frame. Match each question to its answer from the diary."
+        }
+      ],
+      "scene": "Ayanda at home writing in an open diary, with a thoughtful expression and schoolbag nearby; no readable writing.",
+      "sourceFacts": [
+        "Ayanda",
+        "diary",
+        "new school context"
+      ],
+      "artisticChoices": [
+        "home writing scene inferred"
+      ],
+      "exclude": [
+        "readable date or Dear Diary",
+        "Sophie",
+        "orange",
+        "apples",
+        "loneliness at school",
+        "celebration"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Ayanda at home writing in an open diary, with a thoughtful expression and schoolbag nearby; no readable writing.\nRequired context: Ayanda; diary; new school context.\nDesign choices: home writing scene inferred.\nExclude: readable date or Dear Diary; Sophie; orange; apples; loneliness at school; celebration.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 10,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-bus",
+      "language": "en",
+      "title": "A Seat on the Bus",
+      "text": "Every morning, Jack took the bus to school. He always sat in the front seat, next to the window. It was his favourite seat.\n\nOne cold morning, an old man climbed onto the bus. He held a walking stick, and his hands were shaking. All the seats were full.\n\nJack looked at his favourite seat. Then he stood up. \"Please sit here, Grandpa,\" he said.\n\nThe old man smiled. \"Thank you, my boy. You are very kind.\"\n\nJack stood for the whole trip. His legs were tired, but he felt warm inside.",
+      "filename": "g4-engfal-a-seat-on-the-bus-v01.webp",
+      "inputFile": "g4-engfal-a-seat-on-the-bus-v01.png",
+      "exactContentSha256": "1876b0c0f4ec19fc99d616829868aa21c56d240972fe1b56cf7bf5831ca05166",
+      "questionSetSha256": "ee15de72efd8dd7b6338f008b07d9be657cfed4603af744c800dcd1a8c43d649",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q4",
+          "format": "choose_one",
+          "prompt": "'He felt warm inside.' What does this mean?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q5",
+          "format": "choose_one",
+          "prompt": "Which word best describes Jack?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q6",
+          "format": "choose_one",
+          "prompt": "What is the story mostly about?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q7",
+          "format": "choose_one",
+          "prompt": "Picture the end of the story in your mind. Which picture fits best?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q8",
+          "format": "choose_one",
+          "prompt": "Look only at the title, 'A Seat on the Bus'. What will the story most likely be about?"
+        }
+      ],
+      "scene": "Jack sitting in the front window seat of a full school bus on a cold morning, noticing an elderly man with a walking stick entering.",
+      "sourceFacts": [
+        "Jack",
+        "front window seat",
+        "elderly man",
+        "walking stick",
+        "full bus"
+      ],
+      "artisticChoices": [
+        "bus interior and clothing unspecified"
+      ],
+      "exclude": [
+        "Jack standing",
+        "elderly man sitting in Jack's seat",
+        "final exchange"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Jack sitting in the front window seat of a full school bus on a cold morning, noticing an elderly man with a walking stick entering.\nRequired context: Jack; front window seat; elderly man; walking stick; full bus.\nDesign choices: bus interior and clothing unspecified.\nExclude: Jack standing; elderly man sitting in Jack's seat; final exchange.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 11,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t3-owl",
+      "language": "en",
+      "title": "Why Owl Sleeps in the Day (a myth)",
+      "text": "Long ago, all the birds woke up with the sun. Owl was the best singer, but she was also very proud.\n\nOne morning she said, \"My song is the best. All the other birds must be quiet when I sing!\"\n\nThe other birds were angry. They went to the Great Baobab Tree, the oldest and wisest tree in the land.\n\nThe Baobab Tree said, \"Owl, if you will not share the day, you must take the night.\"\n\nSo Owl flew into the dark. Her loud song became a soft \"hoo-hoo\".\n\nAnd that is why owls sleep in the day and hunt at night.",
+      "filename": "g4-engfal-why-owl-sleeps-in-the-day-v01.webp",
+      "inputFile": "g4-engfal-why-owl-sleeps-in-the-day-v01.png",
+      "exactContentSha256": "db16c48ad5a63faef15e22a172cb912dc341e9b1ddda5da66e6f99b6f29d2c95",
+      "questionSetSha256": "9aea45e1f9534e801fe4c35b59f1166d16d1994eddfca8beb48811fbcea29764",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "When does this myth take place?"
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "What is the moral (lesson) of this myth?"
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q6",
+          "format": "choose_all",
+          "prompt": "Choose ALL the events in the myth that could NOT happen in real life."
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q7",
+          "format": "choose_one",
+          "prompt": "Why were the other birds angry?"
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q8",
+          "format": "choose_one",
+          "prompt": "The myth says Owl was proud. Which sentence shows this?"
+        }
+      ],
+      "scene": "A distinct female owl perched on a branch in warm morning light; other birds are scattered through a leafy savanna setting with a distant ordinary baobab.",
+      "sourceFacts": [
+        "Owl",
+        "other birds",
+        "morning"
+      ],
+      "artisticChoices": [
+        "owl species and scenery unspecified; different character design from other owl myths"
+      ],
+      "exclude": [
+        "talking tree",
+        "birds complaining to tree",
+        "night",
+        "punishment"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: A distinct female owl perched on a branch in warm morning light; other birds are scattered through a leafy savanna setting with a distant ordinary baobab.\nRequired context: Owl; other birds; morning.\nDesign choices: owl species and scenery unspecified; different character design from other owl myths.\nExclude: talking tree; birds complaining to tree; night; punishment.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 12,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-storm",
+      "language": "en",
+      "title": "The Big Storm",
+      "text": "It was a hot afternoon in Mahikeng. Dark clouds rolled across the sky like angry grey elephants.\n\n\"A storm is coming!\" shouted Lucy. Her grandmother's washing was still on the line.\n\nLucy ran outside. The wind pulled at the sheets, and the first fat raindrops hit the ground. She grabbed the clothes one by one and pushed them into the basket.\n\nJust as she closed the door, the rain came down like a waterfall.\n\nLater her grandmother came home. She saw the dry washing folded on the table and smiled. \"You are my little helper,\" she said, and gave Lucy a big hug.",
+      "filename": "g4-engfal-the-big-storm-v01.webp",
+      "inputFile": "g4-engfal-the-big-storm-v01.png",
+      "exactContentSha256": "f9fc074ce4a321092902cc01a4f336ca00f9d159c4d2a67f94555b46d3572b9e",
+      "questionSetSha256": "c7a16333e84ac4c69cb25420c54e8efc9555a37560bd3186b3fe527a6f574fbe",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q4",
+          "format": "choose_one",
+          "prompt": "'Dark clouds rolled across the sky like angry grey elephants.' What does this help you see?"
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "Why did Lucy run outside?"
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q6",
+          "format": "choose_one",
+          "prompt": "What is the setting of the story?"
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q7",
+          "format": "order",
+          "prompt": "Retell the story. Put the events in order."
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q8",
+          "format": "best_explanation",
+          "prompt": "Why did Grandmother call Lucy her 'little helper'?"
+        }
+      ],
+      "scene": "Lucy looking toward a garden washing line beneath gathering dark grey storm clouds on a hot afternoon, with a basket nearby before collecting the clothes.",
+      "sourceFacts": [
+        "Lucy",
+        "washing line",
+        "storm clouds",
+        "Mahikeng"
+      ],
+      "artisticChoices": [
+        "house and yard design unspecified"
+      ],
+      "exclude": [
+        "literal cloud elephants",
+        "folded dry washing",
+        "grandmother's hug",
+        "ending"
+      ],
+      "reviewNote": "Check scene against linked questions; opening context may provide clues. No ending or literal answer cues beyond approved context. Review final artwork before approving.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Lucy looking toward a garden washing line beneath gathering dark grey storm clouds on a hot afternoon, with a basket nearby before collecting the clothes.\nRequired context: Lucy; washing line; storm clouds; Mahikeng.\nDesign choices: house and yard design unspecified.\nExclude: literal cloud elephants; folded dry washing; grandmother's hug; ending.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    }
+  ]
+}
