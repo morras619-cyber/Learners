@@ -3,14 +3,24 @@ import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { newspaperArtwork } from "./assets/reading/newspaper";
+import { PoetryHeader } from "./PoetryReading";
+
+const NEWS_ICON = require("./assets/reading/category-news.webp");
+const FOLIAGE_LEFT = require("./assets/reading/foliage-left.webp");
+const FOLIAGE_RIGHT = require("./assets/reading/foliage-right.webp");
 const { newspaperParts, newspaperGeometry } = require("./newspaperPresentation.cjs");
 
-export function NewspaperHeader({ width, label }) {
-  // The crop includes the approved dimensional foliage and baked lettering.
-  const height = (width * 242) / 1106;
+export function NewspaperHeader({ width, compact, label }) {
+  // Reuse the already approved shared sign and muted raised text, not a second board.
   return (
-    <View style={[s.header, { width, height }]} accessible accessibilityRole="header" accessibilityLabel={label}>
-      <Image source={newspaperArtwork.boardEn} style={s.board} resizeMode="contain" accessible={false} />
+    <View style={s.header}>
+      {!compact && (
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.foliage}>
+          <Image source={FOLIAGE_LEFT} style={s.leafLeft} resizeMode="contain" accessible={false} />
+          <Image source={FOLIAGE_RIGHT} style={s.leafRight} resizeMode="contain" accessible={false} />
+        </View>
+      )}
+      <PoetryHeader width={width} compact={compact} label={label} newspaperIcon={NEWS_ICON} />
     </View>
   );
 }
@@ -52,8 +62,10 @@ export function NewspaperPassage({ layout, width, fontScale }) {
 }
 
 const s = StyleSheet.create({
-  header: { alignSelf: "center" },
-  board: { width: "100%", height: "100%" },
+  header: { width: "100%", overflow: "visible" },
+  foliage: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
+  leafLeft: { position: "absolute", top: 0, left: 0, width: 58, height: 58 },
+  leafRight: { position: "absolute", top: 0, right: 0, width: 58, height: 58 },
   paper: {
     borderRadius: 20,
     backgroundColor: "#FFF9ED",

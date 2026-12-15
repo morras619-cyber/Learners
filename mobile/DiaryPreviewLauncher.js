@@ -125,7 +125,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
         <Text style={s.title}>Newspapers</Text>
         {newspaperReady ? newspaperFixtures.map((f) => (
           <Action key={f.id} label="Grade 4 · Learners turn old bottles into a garden" onPress={() => setSelected(f)} />
-        )) : <Text style={s.body}>Approved artwork pending upload. The illustrated sample will appear here when both assets are present.</Text>}
+        )) : <Text style={s.body}>Approved illustration pending upload. The sample will appear when the asset is present.</Text>}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>

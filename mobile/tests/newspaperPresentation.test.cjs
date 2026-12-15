@@ -60,3 +60,13 @@ test("preview uses the exact photo-purpose question with no marking key", () => 
   assert.ok(read("mobile/LivePractice.js").includes("newspaperAssetsReady: newspaperReady"));
   assert.ok(read("mobile/ReadingComprehension.js").includes("<NewspaperPassage"));
 });
+test("newspaper reuses approved shared board, diary foliage and one verified illustration", () => {
+  const reader = read("mobile/NewspaperReading.js");
+  const assets = read("mobile/assets/reading/newspaper/index.js");
+  assert.ok(reader.includes("<PoetryHeader"));
+  assert.ok(reader.includes("foliage-left.webp"));
+  assert.ok(reader.includes("category-news.webp"));
+  assert.ok(assets.includes('require("./newspaper-bottle-garden.webp")'));
+  assert.ok(!assets.includes("newspaper-board-en"));
+  assert.ok(!reader.includes("boardEn"));
+});

@@ -5,7 +5,7 @@ const { poetryStanzas } = require("./poetryPresentation.cjs");
 
 const SIGN = require("./assets/reading/reading-sign.webp");
 
-export function PoetryHeader({ width, compact, label }) {
+export function PoetryHeader({ width, compact, label, newspaperIcon }) {
   const signWidth = Math.min(width * 0.88, compact ? 228 : 310);
   const signHeight = (signWidth * 427) / 1280;
   const lift = Math.ceil(signHeight * 0.06);
@@ -20,6 +20,16 @@ export function PoetryHeader({ width, compact, label }) {
           accessibilityElementsHidden
           importantForAccessibility="no"
         />
+        {!!newspaperIcon && (
+          <Image
+            source={newspaperIcon}
+            style={s.genreIcon}
+            resizeMode="contain"
+            accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
+        )}
         <View style={s.labelSlot}>
           <Text
             accessibilityRole="header"
@@ -69,6 +79,7 @@ const s = StyleSheet.create({
   header: { alignItems: "center", overflow: "visible" },
   sign: { position: "absolute" },
   signArt: { width: "100%", height: "100%" },
+  genreIcon: { position: "absolute", left: "3%", top: "17%", width: "32%", height: "74%" },
   labelSlot: {
     position: "absolute",
     left: "32%",

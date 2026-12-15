@@ -176,7 +176,7 @@ export default function ReadingComprehension({
     >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
         {newspaper ? (
-          <NewspaperHeader width={frameWidth} label={words.newspaperBoard} />
+          <NewspaperHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.newspaperBoard} />
         ) : poetry ? (
           <PoetryHeader
             width={Math.max(1, frameWidth - gutter * 2)}
