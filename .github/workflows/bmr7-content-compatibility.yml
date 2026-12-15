@@ -1,0 +1,85 @@
+# Read-only git checkout and disposable local DB only. No hosted credentials or deployment.
+name: BMR7 content compatibility
+on:
+  push:
+    branches: [integration, learners-mobile-development]
+    paths:
+      - "data/**"
+      - "src/**"
+      - "prisma/**"
+      - "scripts/**"
+      - "mobile/**"
+      - "docs/mobile/bmr6/**"
+      - "docs/mobile/bmr7/**"
+      - "docs/mobile/reading-genre-audit/**"
+      - ".github/workflows/bmr7-content-compatibility.yml"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    branches: [integration, learners-mobile-development]
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: learners
+          POSTGRES_PASSWORD: learners_dev_password
+          POSTGRES_DB: learners_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U learners -d learners_test" --health-interval 2s --health-retries 30
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      TEST_DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      APP_URL: http://localhost:3100
+      AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      ALLOW_DRAFT_CONTENT: "true"
+      BMR6_MOBILE_ROOT: ${{ github.workspace }}/mobile-source/mobile
+    steps:
+      # The triggering branch uses its exact event SHA (PR merge candidate for PRs).
+      # The counterpart uses the current branch head once at checkout. Record both.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.base_ref || github.ref_name) == 'integration' && github.sha || 'integration' }}
+          path: backend
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.base_ref || github.ref_name) == 'learners-mobile-development' && github.sha || 'learners-mobile-development' }}
+          path: mobile-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Record tested commit pair
+        run: |
+          printf "Backend: %s\nMobile: %s\n" "$(git -C backend rev-parse HEAD)" "$(git -C mobile-source rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check drift guard regressions
+        run: node --test mobile-source/docs/mobile/bmr7/check-content.test.cjs
+      - name: Check exact question-bank divergence ledger
+        run: node mobile-source/docs/mobile/bmr7/check-content.cjs backend mobile-source
+      - name: Verify frozen reading classification and native presentation
+        working-directory: mobile-source
+        run: |
+          node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
+          cd mobile
+          npm test
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Verify authoritative marking lock
+        working-directory: backend
+        run: npx vitest run --project unit src/questions/marking-lock.test.ts
+      - name: Re-run connected reading tests on the current backend
+        working-directory: backend
+        run: |
+          cp ../mobile-source/docs/mobile/bmr6/connected-reading.db.test.ts.txt src/lib/bmr6-connected-reading.db.test.ts
+          npx vitest run --project db src/lib/bmr6-connected-reading.db.test.ts
