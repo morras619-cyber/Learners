@@ -10,10 +10,10 @@
   "illustrationPassageHashMismatches": 0,
   "structuralSignalCoverage": 111,
   "questionCueCoverage": 18,
-  "targetedGenreReviewed": 611,
-  "targetedQuestionRows": 2764,
-  "remainingSemanticPassages": 236,
-  "remainingSemanticQuestions": 1103,
+  "targetedGenreReviewed": 645,
+  "targetedQuestionRows": 2920,
+  "remainingSemanticPassages": 202,
+  "remainingSemanticQuestions": 947,
   "genreChanges": [
     {
       "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
@@ -205,9 +205,9 @@
       "errors": [],
       "flagged": 3,
       "structuralPass": 191,
-      "targetedGenreReviewed": 115,
-      "semanticPending": 79,
-      "targetedQuestionRows": 534,
+      "targetedGenreReviewed": 149,
+      "semanticPending": 45,
+      "targetedQuestionRows": 690,
       "originalFlagged": 3,
       "currentFlagged": 0,
       "genreCounts": {
@@ -338,7 +338,7 @@
   ],
   "rg2b": {
     "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
-    "scope": "Grades 1–5, all four language subjects and associated written banks; Grade 6 English HL (partial Grade 6 checkpoint)",
+    "scope": "Grades 1–5, all four language subjects and associated written banks; Grade 6 English HL and FAL (partial Grade 6 checkpoint)",
     "perGrade": {
       "1": {
         "records": 85,
@@ -366,8 +366,8 @@
         "newlyReviewed": 116
       }
     },
-    "newlyReviewed": 592,
-    "newlyReviewedQuestions": 2680,
+    "newlyReviewed": 626,
+    "newlyReviewedQuestions": 2836,
     "primaryGenreChanges": [
       {
         "id": "ENGHL-G3-CORE-FLOAT-EN",
@@ -1152,6 +1152,78 @@
         "from": null,
         "to": "paired_instructions",
         "reason": "Two alternative procedures, one structured and one informal; questions compare features, warning and order. Preserve both sets."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-PERSUADE-EN",
+        "title": "Letter: Let us have a longer break!",
+        "genre": "letter",
+        "from": null,
+        "to": "persuasive_letter",
+        "reason": "Formal salutation, sign-off and ordered argument request a longer school break."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T2-MAP-EN",
+        "title": "Weather map (described in words)",
+        "genre": "weather",
+        "from": null,
+        "to": "weather_map_description",
+        "reason": "Explicit map description and symbol key; questions assess map symbols and locations."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-NOTES-EN",
+        "title": "Research notes: Parts of a play",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository definitions of play features rather than a dramatic script."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-REVIEW-EN",
+        "title": "Review: 'Mama's Kitchen' at the Civic Theatre",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Performance review with evaluation and rating."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+        "title": "Learners clean up the river",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original bracketed photo description and linked questions assess the photo's framing."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-POSTER-SPLASH-EN",
+        "title": "Poster: Dassie Dash Splash Park (described in words)",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Describes the poster's exact lettering, placement, colour, picture, claims, prices and rules; linked questions assess design."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T2-WEATHER-WEEKEND-EN",
+        "title": "Weekend weather",
+        "genre": "weather",
+        "from": null,
+        "to": "forecast_with_table",
+        "reason": "Forecast includes an explicitly described town-by-day table; preserve all values and row/column relationships."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-NOTES-FOLKLORE-EN",
+        "title": "Research notes: Kinds of folklore",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Defines four types of folklore; questions ask about the definitions and choice of graphic organiser."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-REVIEW-LION-EN",
+        "title": "Review: 'The Lion Who Lost His Roar'",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Review of a stage performance with duration, rating, critique and recommendation."
       }
     ],
     "questionContentFlags": {
@@ -1164,6 +1236,11 @@
         {
           "note": "The question 'Which question does Aaliyah ask twice?' resolves to 'Who will...?', but the source questions are 'Who will help me?' and 'Who wants tea?'. Review separately; no marking change."
         }
+      ],
+      "ENGFAL-G6-CORE-T4-INSTR-SPEKBOOM-EN": [
+        {
+          "note": "ENGFAL-G6-T4-02-02-Q7: prompt compares the spekboom instructions to Lerato's party directions, but the actual Grade 6 ENGFAL party directions are titled Directions to Sophie's party. Review name consistency separately; no source or marking change."
+        }
       ]
     },
     "remainingGrades": [
@@ -1172,10 +1249,11 @@
     ],
     "partialGrade6": {
       "completedSubjects": [
-        "enghl"
+        "enghl",
+        "engfal"
       ],
-      "newlyReviewed": 33,
-      "newlyReviewedQuestions": 153
+      "newlyReviewed": 67,
+      "newlyReviewedQuestions": 309
     }
   }
 }
