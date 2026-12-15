@@ -198,15 +198,15 @@ Written for this app, not copied from a book.
 
 **The Lost Shoe (a short play)**
 
-> CHARACTERS: Lwazi, his mother
+> CHARACTERS: Arjun, his mother
 >
-> (It is morning. LWAZI hops around the kitchen with only one shoe on.)
+> (It is morning. ARJUN hops around the kitchen with only one shoe on.)
 >
-> LWAZI: (shouting) Ma! I can't find my other shoe!
+> ARJUN: (shouting) Ma! I can't find my other shoe!
 >
 > MOTHER: (calmly) Where did you take it off?
 >
-> LWAZI: (thinking) I was playing with the dog...
+> ARJUN: (thinking) I was playing with the dog...
 >
 > (They both look at the dog's bed. The DOG is chewing a black shoe.)
 >
@@ -423,29 +423,29 @@ Written for this app, not copied from a book.
 
 **The Night the Lights Went Out**
 
-> At seven o'clock the lights went off. The whole street was dark. Lindiwe's little cousin, Bongi, grabbed her hand. "I can't see anything!" he whispered.
+> At seven o'clock the lights went off. The whole street was dark. Priya's little cousin, Ravi, grabbed her hand. "I can't see anything!" he whispered.
 >
-> Lindiwe found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and "barked".
+> Priya found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and "barked".
 >
-> Bongi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.
+> Ravi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.
 >
-> When the lights came back on at nine o'clock, Bongi groaned. "Can we switch them off again?" he asked.
+> When the lights came back on at nine o'clock, Ravi groaned. "Can we switch them off again?" he asked.
 
 ### Passage t4-shop
 
 **Lunch for Two (a short play)**
 
-> CHARACTERS: Thabo, Palesa, Mr Nkosi (the shopkeeper)
+> CHARACTERS: Thabo, Aaliyah, Mr Nkosi (the shopkeeper)
 >
-> (A small shop. THABO and PALESA count coins on the counter.)
+> (A small shop. THABO and AALIYAH count coins on the counter.)
 >
 > THABO: (worried) We only have R15. The pies cost R10 each.
 >
-> PALESA: Then we can buy one pie and share it.
+> AALIYAH: Then we can buy one pie and share it.
 >
 > MR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.
 >
-> PALESA: (clapping) Yes! Half a pie and half a vetkoek each!
+> AALIYAH: (clapping) Yes! Half a pie and half a vetkoek each!
 >
 > THABO: (counting on his fingers) R10 and R5... that is exactly R15!
 >
@@ -3779,66 +3779,66 @@ The gap is shown as `___`.
 
 ### ENGHL-G4-T4-02-01-Q4: Choose one
 
-|                          | English                                                                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Passage                  | t4-dark                                                                                                                        |
-| Question                 | Why did Lindiwe make a shadow dog on the wall?                                                                                 |
-| Option a ✔               | to make Bongi less scared of the dark                                                                                          |
-| Option b                 | to scare Bongi as a joke                                                                                                       |
-| Option c                 | because the torch was broken                                                                                                   |
-| Option d                 | to show Gogo a new trick                                                                                                       |
-| Answer                   | to make Bongi less scared of the dark                                                                                          |
-| Hint                     | How did Bongi feel when the lights went off?                                                                                   |
-| Why (after answering)    | Bongi grabbed Lindiwe's hand and whispered that he could not see. Lindiwe made the shadow dog to cheer him up, and he giggled. |
-| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                   |
-| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                   |
-| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                                   |
+|                          | English                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t4-dark                                                                                                                   |
+| Question                 | Why did Priya make a shadow dog on the wall?                                                                              |
+| Option a ✔               | to make Ravi less scared of the dark                                                                                      |
+| Option b                 | to scare Ravi as a joke                                                                                                   |
+| Option c                 | because the torch was broken                                                                                              |
+| Option d                 | to show Gogo a new trick                                                                                                  |
+| Answer                   | to make Ravi less scared of the dark                                                                                      |
+| Hint                     | How did Ravi feel when the lights went off?                                                                               |
+| Why (after answering)    | Ravi grabbed Priya's hand and whispered that he could not see. Priya made the shadow dog to cheer him up, and he giggled. |
+| Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                              |
+| Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                              |
+| Mix-up if d: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.                                              |
 
 ### ENGHL-G4-T4-02-01-Q5: Choose one
 
-|                              | English                                                                                                                                             |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t4-dark                                                                                                                                             |
-| Question                     | How did Bongi feel at the end of the story?                                                                                                         |
-| Option a                     | He was still scared of the dark.                                                                                                                    |
-| Option b ✔                   | He enjoyed the dark evening and wanted more.                                                                                                        |
-| Option c                     | He was glad that the lights were back on at last.                                                                                                   |
-| Option d                     | He was cross with Lindiwe.                                                                                                                          |
-| Answer                       | He enjoyed the dark evening and wanted more.                                                                                                        |
-| Hint                         | Read what Bongi asks in the last line.                                                                                                              |
-| Why (after answering)        | Bongi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start. |
-| Mix-up if a: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                                                            |
-| Mix-up if c: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                                                            |
-| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                                        |
+|                              | English                                                                                                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t4-dark                                                                                                                                            |
+| Question                     | How did Ravi feel at the end of the story?                                                                                                         |
+| Option a                     | He was still scared of the dark.                                                                                                                   |
+| Option b ✔                   | He enjoyed the dark evening and wanted more.                                                                                                       |
+| Option c                     | He was glad that the lights were back on at last.                                                                                                  |
+| Option d                     | He was cross with Priya.                                                                                                                           |
+| Answer                       | He enjoyed the dark evening and wanted more.                                                                                                       |
+| Hint                         | Read what Ravi asks in the last line.                                                                                                              |
+| Why (after answering)        | Ravi groaned when the lights came back and asked if they could switch them off again. He had enjoyed the evening. He was scared only at the start. |
+| Mix-up if a: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                                                           |
+| Mix-up if c: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                                                           |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                                                       |
 
 ### ENGHL-G4-T4-02-01-Q6: Put in order
 
-|                       | English                                                                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t4-dark                                                                                                                                                             |
-| Question              | Retell the story. Put the events in order.                                                                                                                          |
-| Option a (place 1)    | The lights went off.                                                                                                                                                |
-| Option b (place 4)    | Their grandmother told a story about the stars.                                                                                                                     |
-| Option c (place 3)    | Lindiwe and Bongi made shadow animals.                                                                                                                              |
-| Option d (place 5)    | The lights came back on.                                                                                                                                            |
-| Option e (place 2)    | Lindiwe found a torch.                                                                                                                                              |
-| Answer                | The lights went off. → Lindiwe found a torch. → Lindiwe and Bongi made shadow animals. → Their grandmother told a story about the stars. → The lights came back on. |
-| Hint                  | Skim the story from the first paragraph to the last.                                                                                                                |
-| Why (after answering) | The lights went off, Lindiwe found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on.                                 |
+|                       | English                                                                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-dark                                                                                                                                                        |
+| Question              | Retell the story. Put the events in order.                                                                                                                     |
+| Option a (place 1)    | The lights went off.                                                                                                                                           |
+| Option b (place 4)    | Their grandmother told a story about the stars.                                                                                                                |
+| Option c (place 3)    | Priya and Ravi made shadow animals.                                                                                                                            |
+| Option d (place 5)    | The lights came back on.                                                                                                                                       |
+| Option e (place 2)    | Priya found a torch.                                                                                                                                           |
+| Answer                | The lights went off. → Priya found a torch. → Priya and Ravi made shadow animals. → Their grandmother told a story about the stars. → The lights came back on. |
+| Hint                  | Skim the story from the first paragraph to the last.                                                                                                           |
+| Why (after answering) | The lights went off, Priya found the torch, they made shadow animals, Grandmother told a story, and then the lights came back on.                              |
 
 ### ENGHL-G4-T4-02-01-Q7: Choose one
 
 |                                 | English                                                                                                                         |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                         | t4-dark                                                                                                                         |
-| Question                        | 'Bongi groaned.' What does 'groaned' show here?                                                                                 |
+| Question                        | 'Ravi groaned.' What does 'groaned' show here?                                                                                  |
 | Option a                        | He laughed loudly.                                                                                                              |
 | Option b                        | He fell fast asleep.                                                                                                            |
 | Option c ✔                      | He made an unhappy sound.                                                                                                       |
 | Option d                        | He sang a song.                                                                                                                 |
 | Answer                          | He made an unhappy sound.                                                                                                       |
-| Hint                            | Read what Bongi says straight after. Is he pleased the lights are back?                                                         |
-| Why (after answering)           | To groan is to make a low, unhappy sound. Bongi groaned because the fun in the dark had ended.                                  |
+| Hint                            | Read what Ravi says straight after. Is he pleased the lights are back?                                                          |
+| Why (after answering)           | To groan is to make a low, unhappy sound. Ravi groaned because the fun in the dark had ended.                                   |
 | Mix-up if a: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example an opposite or a word that only looks or sounds alike. |
 | Mix-up if b: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example an opposite or a word that only looks or sounds alike. |
 | Mix-up if d: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example an opposite or a word that only looks or sounds alike. |
@@ -3862,13 +3862,13 @@ The gap is shown as `___`.
 | --------------------- | ---------------------------------------------------------------------------------------- |
 | Passage               | t4-play                                                                                  |
 | Question              | Who are the characters in this play?                                                     |
-| Option a ✔            | Lwazi and his mother                                                                     |
+| Option a ✔            | Arjun and his mother                                                                     |
 | Option b              | a teacher and a learner                                                                  |
 | Option c              | two dogs                                                                                 |
 | Option d              | a doctor and a nurse                                                                     |
-| Answer                | Lwazi and his mother                                                                     |
+| Answer                | Arjun and his mother                                                                     |
 | Hint                  | Look at the list at the top.                                                             |
-| Why (after answering) | The play lists the characters at the top: Lwazi and his mother. Rex the dog appears too. |
+| Why (after answering) | The play lists the characters at the top: Arjun and his mother. Rex the dog appears too. |
 
 ### ENGHL-G4-T4-02-02-Q2: Choose one
 
@@ -3935,20 +3935,20 @@ The gap is shown as `___`.
 
 ### ENGHL-G4-T4-02-02-Q6: Choose one
 
-|                              | English                                                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t4-shop                                                                                                               |
-| Question                     | How does Palesa feel when Mr Nkosi talks about the vetkoek?                                                           |
-| Option a                     | worried                                                                                                               |
-| Option b ✔                   | pleased and excited                                                                                                   |
-| Option c                     | angry                                                                                                                 |
-| Option d                     | sleepy                                                                                                                |
-| Answer                       | pleased and excited                                                                                                   |
-| Hint                         | Look at the stage direction next to Palesa's name.                                                                    |
-| Why (after answering)        | Palesa claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start. |
-| Mix-up if a: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                              |
-| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                          |
-| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                          |
+|                              | English                                                                                                                |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Passage                      | t4-shop                                                                                                                |
+| Question                     | How does Aaliyah feel when Mr Nkosi talks about the vetkoek?                                                           |
+| Option a                     | worried                                                                                                                |
+| Option b ✔                   | pleased and excited                                                                                                    |
+| Option c                     | angry                                                                                                                  |
+| Option d                     | sleepy                                                                                                                 |
+| Answer                       | pleased and excited                                                                                                    |
+| Hint                         | Look at the stage direction next to Aaliyah's name.                                                                    |
+| Why (after answering)        | Aaliyah claps and says 'Yes!', which shows she is pleased and excited. Thabo was the one who was worried at the start. |
+| Mix-up if a: FEELING_MISREAD | Names a feeling from another part of the text, or one that the text's clues do not show.                               |
+| Mix-up if c: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                           |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                           |
 
 ### ENGHL-G4-T4-02-02-Q7: Best explanation
 
@@ -3972,14 +3972,14 @@ The gap is shown as `___`.
 |                             | English                                                                                                              |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Passage                     | t4-play                                                                                                              |
-| Question                    | In 'The Lost Shoe', how should the actor playing Lwazi say his first line?                                           |
+| Question                    | In 'The Lost Shoe', how should the actor playing Arjun say his first line?                                           |
 | Option a                    | calmly                                                                                                               |
 | Option b                    | laughing                                                                                                             |
 | Option c                    | whispering                                                                                                           |
 | Option d ✔                  | shouting                                                                                                             |
 | Answer                      | shouting                                                                                                             |
-| Hint                        | Find Lwazi's first line and read the stage direction just before his words.                                          |
-| Why (after answering)       | The stage direction before Lwazi's first line says (shouting). Mother speaks calmly, and she laughs only at the end. |
+| Hint                        | Find Arjun's first line and read the stage direction just before his words.                                          |
+| Why (after answering)       | The stage direction before Arjun's first line says (shouting). Mother speaks calmly, and she laughs only at the end. |
 | Mix-up if a: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about.                    |
 | Mix-up if b: DETAIL_MISREAD | Picks a nearby detail from the text, table or picture instead of the one the question asks about.                    |
 | Mix-up if c: NOT_IN_TEXT    | Chooses an answer that sounds likely but that the text does not say or show.                                         |

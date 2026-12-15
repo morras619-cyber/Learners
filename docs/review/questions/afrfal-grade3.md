@@ -16,7 +16,7 @@ Written for this app, not copied from a book.
 
 **Die eerste skooldag**
 
-> Dit is die eerste dag in Graad 3. Pieter is 'n bietjie skaam. Hy ken net een seun in die klas. Sy naam is Bongani. Die juffrou gee vir elke kind 'n nuwe boek. Pieter en Bongani het dieselfde boek, maar hulle potlode is anders. Bongani se potlood is rooi en Pieter s'n is geel.
+> Dit is die eerste dag in Graad 3. James is 'n bietjie skaam. Hy ken net een seun in die klas. Sy naam is Bongani. Die juffrou gee vir elke kind 'n nuwe boek. James en Bongani het dieselfde boek, maar hulle potlode is anders. Bongani se potlood is rooi en James s'n is geel.
 
 ### Passage g3t1-tuin
 
@@ -28,19 +28,19 @@ Written for this app, not copied from a book.
 
 **'n Goeie vriendin**
 
-> Ayesha en Mieke is beste vriende. Een dag fluister Mieke vir Ayesha 'n geheim: “Ek is bang vir die donker.” Ayesha belowe om dit nie vir die ander kinders te vertel nie. Later terg 'n paar kinders vir Mieke. Ayesha verdedig haar en sê: “Los haar uit!” Nou weet Mieke haar vriendin is betroubaar.
+> Ayesha en Emma is beste vriende. Een dag fluister Emma vir Ayesha 'n geheim: “Ek is bang vir die donker.” Ayesha belowe om dit nie vir die ander kinders te vertel nie. Later terg 'n paar kinders vir Emma. Ayesha verdedig haar en sê: “Los haar uit!” Nou weet Emma haar vriendin is betroubaar.
 
 ### Passage g3t1-nuwe-maat
 
 **Die nuwe meisie**
 
-> 'n Nuwe meisie kom na ons klas. Haar naam is Karabo. Sy kom van Polokwane af. Sy is skaam en sit alleen. Ilse is vriendelik. Sy gaan sit by Karabo en deel haar toebroodjies. Elke dag speel hulle saam. Nou is Karabo nie meer skaam nie.
+> 'n Nuwe meisie kom na ons klas. Haar naam is Karabo. Sy kom van Polokwane af. Sy is skaam en sit alleen. Emily is vriendelik. Sy gaan sit by Karabo en deel haar toebroodjies. Elke dag speel hulle saam. Nou is Karabo nie meer skaam nie.
 
 ### Passage g3t1-resies
 
 **Die groot resies**
 
-> Jaco is klein, maar hy is vasbeslote. Hy wil die resies by die skool wen. Elke middag oefen hy op die veld. Hy spring oor die versperrings. Op die dag van die resies val hy amper, maar hy hardloop verder. Jaco kom tweede. Hy kry 'n blou lint. Hy is gelukkig, want hy het sy bes gedoen.
+> Ravi is klein, maar hy is vasbeslote. Hy wil die resies by die skool wen. Elke middag oefen hy op die veld. Hy spring oor die versperrings. Op die dag van die resies val hy amper, maar hy hardloop verder. Ravi kom tweede. Hy kry 'n blou lint. Hy is gelukkig, want hy het sy bes gedoen.
 
 ### Passage g3t1-doel
 
@@ -58,13 +58,13 @@ Written for this app, not copied from a book.
 
 **Aanhouer wen**
 
-> Retha kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen.
+> Leah kry 'n fiets vir haar verjaardag. Sy trap die pedaal, maar die fiets kantel en sy val om. Sy wil opgee. Haar oupa sê: “Probeer weer. Aanhouer wen!” Elke middag oefen sy en Oupa hou die fiets vas. Na twee weke het sy goeie balans. Nou ry sy alleen.
 
 ### Passage g3t2-omgee
 
 **Ma het griep**
 
-> Ma het griep en lê in die bed. Die kinders wil help. Tumi maak roosterbrood en tee vir Ma. Sanele was die skottelgoed in die kombuis. Pa hang die wasgoed op. Klein Neo maak 'n poppeskou om Ma te laat lag. Ma sê: “Julle is so nuttig. Ek voel al beter.”
+> Ma het griep en lê in die bed. Die kinders wil help. Tumi maak roosterbrood en tee vir Ma. Sanele was die skottelgoed in die kombuis. Pa hang die wasgoed op. Klein Jamie maak 'n poppeskou om Ma te laat lag. Ma sê: “Julle is so nuttig. Ek voel al beter.”
 
 ### Passage g3t2-sokker
 
@@ -87,7 +87,7 @@ Written for this app, not copied from a book.
 
 **Die speurder**
 
-> Mpho se pen is weg. Sy speel speurder en soek 'n leidraad. Op die vloer is daar blou kryt. Die kryt lei na die kas. Agter die kas kruip haar boetie weg. Hy het die pen in sy hand! “Ek wou net teken,” sê hy. Mpho lag en gee vir hom 'n ou pen.
+> Diya se pen is weg. Sy speel speurder en soek 'n leidraad. Op die vloer is daar blou kryt. Die kryt lei na die kas. Agter die kas kruip haar boetie weg. Hy het die pen in sy hand! “Ek wou net teken,” sê hy. Diya lag en gee vir hom 'n ou pen.
 
 ### Passage g3t3-musa
 
@@ -109,15 +109,15 @@ Written for this app, not copied from a book.
 
 ### Passage g3t3-lamp
 
-**Ilse se uitvinding**
+**Sophie se uitvinding**
 
-> Ilse en haar pa vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Ilse beroemd in haar dorp.
+> Sophie en haar pa vind ou goed by die skrootwerf: 'n battery, draad en 'n klein gloeilamp. Sy bou 'n lamp vir haar ouma. Die ander kinders spot eers met haar. Maar die lamp werk! 'n Joernalis skryf 'n artikel oor haar uitvinding. Nou is Sophie beroemd in haar dorp.
 
 ### Passage g3t3-biblioteek
 
 **In die biblioteek**
 
-> Sanele wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy hulle gratis leen.
+> Arjun wil leer hoe bye heuning maak. Hy gaan na die biblioteek. Die bibliotekaresse help hom. Sy wys vir hom 'n boek oor bye. Dan soek hulle saam inligting op die rekenaar. In die boekwinkel is boeke duur, maar in die biblioteek kan jy hulle gratis leen.
 
 ### Passage g3t3-tablet
 
@@ -135,11 +135,11 @@ Written for this app, not copied from a book.
 
 **Die vreemde geluid**
 
-> Een aand hoor Lukas 'n vreemde geluid buite. Hy is bang. Hy loer deur die venster, maar sien niks. Sy ma kom sit by hom en sê: “Kom ons bly kalm. Haal stadig asem in en uit.” Hulle tel saam tot vyf. Toe kyk hulle weer. Dit is net die bure se kat op die heining!
+> Een aand hoor Liam 'n vreemde geluid buite. Hy is bang. Hy loer deur die venster, maar sien niks. Sy ma kom sit by hom en sê: “Kom ons bly kalm. Haal stadig asem in en uit.” Hulle tel saam tot vyf. Toe kyk hulle weer. Dit is net die bure se kat op die heining!
 
 ### Passage g3t4-dagboek
 
-**Uit Jana se dagboek**
+**Uit Hannah se dagboek**
 
 > Maandag\
 > Môre skryf ons 'n wiskundetoets. Ek is baie gespanne. Ek kan nie slaap nie.
@@ -14320,7 +14320,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-skooldag                                                      |
-| Question                 | In watter graad is Pieter?                                         |
+| Question                 | In watter graad is James?                                          |
 | Option a ✔               | Graad 3                                                            |
 | Option b                 | Graad 2                                                            |
 | Option c                 | Graad 4                                                            |
@@ -14335,13 +14335,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-skooldag                                                      |
-| Question                 | Hoe voel Pieter?                                                   |
+| Question                 | Hoe voel James?                                                    |
 | Option a                 | baie kwaad                                                         |
 | Option b ✔               | 'n bietjie skaam                                                   |
 | Option c                 | siek                                                               |
 | Answer                   | 'n bietjie skaam                                                   |
 | Hint                     | Lees die tweede sin.                                               |
-| Why (after answering)    | Die teks sê: “Pieter is 'n bietjie skaam.”                         |
+| Why (after answering)    | Die teks sê: “James is 'n bietjie skaam.”                          |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14350,13 +14350,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-skooldag                                                      |
-| Question                 | Watter kleur is Pieter se potlood?                                 |
+| Question                 | Watter kleur is James se potlood?                                  |
 | Option a                 | rooi                                                               |
 | Option b                 | blou                                                               |
 | Option c ✔               | geel                                                               |
 | Answer                   | geel                                                               |
 | Hint                     | Lees die laaste sin baie mooi.                                     |
-| Why (after answering)    | Die teks sê: “Bongani se potlood is rooi en Pieter s'n is geel.”   |
+| Why (after answering)    | Die teks sê: “Bongani se potlood is rooi en James s'n is geel.”    |
 | Mix-up if a: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14368,7 +14368,7 @@ The gap is shown as `___`.
 | Question                        | Die seuns het dieselfde boek.                                                  |
 | Answer                          | Waar                                                                           |
 | Hint                            | Soek die woord 'dieselfde'.                                                    |
-| Why (after answering)           | Die teks sê: “Pieter en Bongani het dieselfde boek.” Dit is waar.              |
+| Why (after answering)           | Die teks sê: “James en Bongani het dieselfde boek.” Dit is waar.               |
 | Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
 
 ### AFRFAL-G3-T1-04-01-Q5: True or false
@@ -14461,12 +14461,12 @@ The gap is shown as `___`.
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-geheim                                                        |
 | Question                 | Wie is beste vriende?                                              |
-| Option a                 | Mieke en die juffrou                                               |
-| Option b ✔               | Ayesha en Mieke                                                    |
+| Option a                 | Emma en die juffrou                                                |
+| Option b ✔               | Ayesha en Emma                                                     |
 | Option c                 | Ayesha en die kinders                                              |
-| Answer                   | Ayesha en Mieke                                                    |
+| Answer                   | Ayesha en Emma                                                     |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Ayesha en Mieke is beste vriende.”                   |
+| Why (after answering)    | Die teks sê: “Ayesha en Emma is beste vriende.”                    |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
 
@@ -14475,13 +14475,13 @@ The gap is shown as `___`.
 |                               | Afrikaans                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                       | g3t1-geheim                                                                                 |
-| Question                      | Hoe vertel Mieke die geheim?                                                                |
+| Question                      | Hoe vertel Emma die geheim?                                                                 |
 | Option a                      | sy skree dit                                                                                |
 | Option b                      | sy skryf dit                                                                                |
 | Option c ✔                    | sy fluister dit                                                                             |
 | Answer                        | sy fluister dit                                                                             |
 | Hint                          | Soek die woord 'geheim'.                                                                    |
-| Why (after answering)         | Die teks sê: “Een dag fluister Mieke vir Ayesha 'n geheim: ‘Ek is bang vir die donker.’”    |
+| Why (after answering)         | Die teks sê: “Een dag fluister Emma vir Ayesha 'n geheim: ‘Ek is bang vir die donker.’”     |
 | Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 | Mix-up if b: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                          |
 
@@ -14490,13 +14490,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-geheim                                                        |
-| Question                 | Waarvoor is Mieke bang?                                            |
+| Question                 | Waarvoor is Emma bang?                                             |
 | Option a ✔               | vir die donker                                                     |
 | Option b                 | vir honde                                                          |
 | Option c                 | vir die skool                                                      |
 | Answer                   | vir die donker                                                     |
 | Hint                     | Lees die geheim.                                                   |
-| Why (after answering)    | Mieke sê: “Ek is bang vir die donker.”                             |
+| Why (after answering)    | Emma sê: “Ek is bang vir die donker.”                              |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14522,7 +14522,7 @@ The gap is shown as `___`.
 | Option c                  | Sy praat baie hard.                                                                                                                                                 |
 | Answer                    | Jy kan op haar staatmaak.                                                                                                                                           |
 | Hint                      | Wat het Ayesha gedoen?                                                                                                                                              |
-| Why (after answering)     | Ayesha hou die geheim en sy verdedig Mieke. Mieke kan op haar staatmaak: sy is betroubaar.                                                                          |
+| Why (after answering)     | Ayesha hou die geheim en sy verdedig Emma. Emma kan op haar staatmaak: sy is betroubaar.                                                                            |
 | Mix-up if a: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
 | Mix-up if c: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
 
@@ -14547,12 +14547,12 @@ The gap is shown as `___`.
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-nuwe-maat                                                     |
 | Question                 | Wie is vriendelik met Karabo?                                      |
-| Option a ✔               | Ilse                                                               |
+| Option a ✔               | Emily                                                              |
 | Option b                 | Karabo                                                             |
 | Option c                 | die juffrou                                                        |
-| Answer                   | Ilse                                                               |
+| Answer                   | Emily                                                              |
 | Hint                     | Soek die woord 'vriendelik'.                                       |
-| Why (after answering)    | Die teks sê: “Ilse is vriendelik.”                                 |
+| Why (after answering)    | Die teks sê: “Emily is vriendelik.”                                |
 | Mix-up if b: WHO_MIXED   | Verwar wie in die teks wat doen, sê of het.                        |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14561,7 +14561,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-nuwe-maat                                                     |
-| Question                 | Wat deel Ilse?                                                     |
+| Question                 | Wat deel Emily?                                                    |
 | Option a                 | haar boeke                                                         |
 | Option b ✔               | haar toebroodjies                                                  |
 | Option c                 | haar potlode                                                       |
@@ -14587,13 +14587,13 @@ The gap is shown as `___`.
 |                               | Afrikaans                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                       | g3t1-nuwe-maat                                                                              |
-| Question                      | Hoe is Ilse?                                                                                |
+| Question                      | Hoe is Emily?                                                                               |
 | Option a                      | skaam en stil                                                                               |
 | Option b                      | kwaad en onbeskof                                                                           |
 | Option c ✔                    | vrygewig en vriendelik                                                                      |
 | Answer                        | vrygewig en vriendelik                                                                      |
-| Hint                          | Wat doen Ilse vir Karabo?                                                                   |
-| Why (after answering)         | Ilse is vriendelik en sy deel haar toebroodjies. Iemand wat deel, is vrygewig.              |
+| Hint                          | Wat doen Emily vir Karabo?                                                                  |
+| Why (after answering)         | Emily is vriendelik en sy deel haar toebroodjies. Iemand wat deel, is vrygewig.             |
 | Mix-up if a: WHO_MIXED        | Verwar wie in die teks wat doen, sê of het.                                                 |
 | Mix-up if b: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 
@@ -14604,7 +14604,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-resies                                                        |
-| Question                 | Wat wil Jaco wen?                                                  |
+| Question                 | Wat wil Ravi wen?                                                  |
 | Option a ✔               | die resies                                                         |
 | Option b                 | 'n sokkerwedstryd                                                  |
 | Option c                 | 'n tekenkompetisie                                                 |
@@ -14619,7 +14619,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-resies                                                        |
-| Question                 | Wanneer oefen Jaco?                                                |
+| Question                 | Wanneer oefen Ravi?                                                |
 | Option a                 | elke oggend                                                        |
 | Option b ✔               | elke middag                                                        |
 | Option c                 | net Saterdae                                                       |
@@ -14634,13 +14634,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-resies                                                        |
-| Question                 | In watter plek kom Jaco?                                           |
+| Question                 | In watter plek kom Ravi?                                           |
 | Option a                 | eerste                                                             |
 | Option b                 | laaste                                                             |
 | Option c ✔               | tweede                                                             |
 | Answer                   | tweede                                                             |
 | Hint                     | Lees die sesde sin.                                                |
-| Why (after answering)    | Die teks sê: “Jaco kom tweede.”                                    |
+| Why (after answering)    | Die teks sê: “Ravi kom tweede.”                                    |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14649,7 +14649,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t1-resies                                                        |
-| Question                 | Wat kry Jaco?                                                      |
+| Question                 | Wat kry Ravi?                                                      |
 | Option a ✔               | 'n blou lint                                                       |
 | Option b                 | 'n trofee                                                          |
 | Option c                 | geld                                                               |
@@ -14664,9 +14664,9 @@ The gap is shown as `___`.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g3t1-resies                                                                                 |
-| Question                         | Jaco gee op.                                                                                |
+| Question                         | Ravi gee op.                                                                                |
 | Answer                           | Onwaar                                                                                      |
-| Hint                             | Wat doen Jaco toe hy amper val?                                                             |
+| Hint                             | Wat doen Ravi toe hy amper val?                                                             |
 | Why (after answering)            | Die teks sê: “hy val amper, maar hy hardloop verder.” Hy gee nie op nie.                    |
 | Mix-up if true: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is. |
 
@@ -14819,13 +14819,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t2-fiets                                                         |
-| Question                 | Wat kry Retha vir haar verjaardag?                                 |
+| Question                 | Wat kry Leah vir haar verjaardag?                                  |
 | Option a ✔               | 'n fiets                                                           |
 | Option b                 | 'n bal                                                             |
 | Option c                 | 'n pop                                                             |
 | Answer                   | 'n fiets                                                           |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Retha kry 'n fiets vir haar verjaardag.”             |
+| Why (after answering)    | Die teks sê: “Leah kry 'n fiets vir haar verjaardag.”              |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -14849,7 +14849,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t2-fiets                                                         |
-| Question                 | Wie help vir Retha?                                                |
+| Question                 | Wie help vir Leah?                                                 |
 | Option a                 | haar ma                                                            |
 | Option b                 | haar maat                                                          |
 | Option c ✔               | haar oupa                                                          |
@@ -14884,8 +14884,8 @@ The gap is shown as `___`.
 | Option b ✔                    | As jy aanhou probeer, sal jy slaag.                                                                                                                                 |
 | Option c                      | Net die vinnigste kind wen.                                                                                                                                         |
 | Answer                        | As jy aanhou probeer, sal jy slaag.                                                                                                                                 |
-| Hint                          | Wat het Retha gedoen?                                                                                                                                               |
-| Why (after answering)         | Retha het aangehou oefen en nou kan sy ry. Wie aanhou probeer, slaag.                                                                                               |
+| Hint                          | Wat het Leah gedoen?                                                                                                                                                |
+| Why (after answering)         | Leah het aangehou oefen en nou kan sy ry. Wie aanhou probeer, slaag.                                                                                                |
 | Mix-up if a: OPPOSITE_MEANING | Kies die teenoorgestelde van wat die teks sê, dalk omdat 'nie', 'nooit' of 'maar' gemis is.                                                                         |
 | Mix-up if c: WORD_MEANING     | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
 
@@ -14939,10 +14939,10 @@ The gap is shown as `___`.
 |                                 | Afrikaans                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------------ |
 | Passage                         | g3t2-omgee                                                                     |
-| Question                        | Neo wil Ma laat lag.                                                           |
+| Question                        | Jamie wil Ma laat lag.                                                         |
 | Answer                          | Waar                                                                           |
-| Hint                            | Soek die naam Neo.                                                             |
-| Why (after answering)           | Die teks sê: “Klein Neo maak 'n poppeskou om Ma te laat lag.” Dit is waar.     |
+| Hint                            | Soek die naam Jamie.                                                           |
+| Why (after answering)           | Die teks sê: “Klein Jamie maak 'n poppeskou om Ma te laat lag.” Dit is waar.   |
 | Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
 
 ### AFRFAL-G3-T2-03-01-Q15: True or false
@@ -15103,13 +15103,13 @@ The gap is shown as `___`.
 |                           | Afrikaans                                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Passage                   | g3t2-speurder                                                                                                     |
-| Question                  | Wat soek Mpho?                                                                                                    |
+| Question                  | Wat soek Diya?                                                                                                    |
 | Option a                  | haar dagboek                                                                                                      |
 | Option b ✔                | haar pen                                                                                                          |
 | Option c                  | blou kryt                                                                                                         |
 | Answer                    | haar pen                                                                                                          |
 | Hint                      | Lees die eerste sin.                                                                                              |
-| Why (after answering)     | Die teks sê: “Mpho se pen is weg.” Sy soek haar pen.                                                              |
+| Why (after answering)     | Die teks sê: “Diya se pen is weg.” Sy soek haar pen.                                                              |
 | Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 | Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 
@@ -15159,13 +15159,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                              |
 | ------------------------ | ---------------------------------------------------------------------- |
 | Passage                  | g3t2-speurder                                                          |
-| Question                 | Is Mpho aan die einde kwaad?                                           |
+| Question                 | Is Diya aan die einde kwaad?                                           |
 | Option a                 | Ja, sy skree.                                                          |
 | Option b ✔               | Nee, sy lag.                                                           |
 | Option c                 | Ja, sy huil.                                                           |
 | Answer                   | Nee, sy lag.                                                           |
 | Hint                     | Lees die laaste sin.                                                   |
-| Why (after answering)    | Die teks sê: “Mpho lag en gee vir hom 'n ou pen.” Sy is nie kwaad nie. |
+| Why (after answering)    | Die teks sê: “Diya lag en gee vir hom 'n ou pen.” Sy is nie kwaad nie. |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.     |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.     |
 
@@ -15389,13 +15389,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-lamp                                                          |
-| Question                 | Waar vind Ilse die goed?                                           |
+| Question                 | Waar vind Sophie die goed?                                         |
 | Option a                 | by die skool                                                       |
 | Option b                 | in 'n winkel                                                       |
 | Option c ✔               | by die skrootwerf                                                  |
 | Answer                   | by die skrootwerf                                                  |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Ilse en haar pa vind ou goed by die skrootwerf.”     |
+| Why (after answering)    | Die teks sê: “Sophie en haar pa vind ou goed by die skrootwerf.”   |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15404,7 +15404,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-lamp                                                          |
-| Question                 | Wat bou Ilse?                                                      |
+| Question                 | Wat bou Sophie?                                                    |
 | Option a ✔               | 'n lamp                                                            |
 | Option b                 | 'n radio                                                           |
 | Option c                 | 'n windpomp                                                        |
@@ -15435,7 +15435,7 @@ The gap is shown as `___`.
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-lamp                                                          |
 | Question                 | Wie skryf 'n artikel?                                              |
-| Option a                 | Ilse                                                               |
+| Option a                 | Sophie                                                             |
 | Option b                 | haar ouma                                                          |
 | Option c ✔               | 'n joernalis                                                       |
 | Answer                   | 'n joernalis                                                       |
@@ -15460,13 +15460,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-biblioteek                                                    |
-| Question                 | Wat wil Sanele leer?                                               |
+| Question                 | Wat wil Arjun leer?                                                |
 | Option a ✔               | hoe bye heuning maak                                               |
 | Option b                 | hoe om te swem                                                     |
 | Option c                 | hoe 'n rekenaar werk                                               |
 | Answer                   | hoe bye heuning maak                                               |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Sanele wil leer hoe bye heuning maak.”               |
+| Why (after answering)    | Die teks sê: “Arjun wil leer hoe bye heuning maak.”                |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15475,7 +15475,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t3-biblioteek                                                    |
-| Question                 | Wie help Sanele?                                                   |
+| Question                 | Wie help Arjun?                                                    |
 | Option a                 | sy juffrou                                                         |
 | Option b ✔               | die bibliotekaresse                                                |
 | Option c                 | sy ma                                                              |
@@ -15675,13 +15675,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t4-geluid                                                        |
-| Question                 | Wanneer hoor Lukas die geluid?                                     |
+| Question                 | Wanneer hoor Liam die geluid?                                      |
 | Option a ✔               | een aand                                                           |
 | Option b                 | een oggend                                                         |
 | Option c                 | met pouse                                                          |
 | Answer                   | een aand                                                           |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Een aand hoor Lukas 'n vreemde geluid buite.”        |
+| Why (after answering)    | Die teks sê: “Een aand hoor Liam 'n vreemde geluid buite.”         |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15690,7 +15690,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Passage                  | g3t4-geluid                                                                                                     |
-| Question                 | Hoe voel Lukas eers?                                                                                            |
+| Question                 | Hoe voel Liam eers?                                                                                             |
 | Option a                 | kalm                                                                                                            |
 | Option b ✔               | bang                                                                                                            |
 | Option c                 | gelukkig                                                                                                        |
@@ -15735,7 +15735,7 @@ The gap is shown as `___`.
 |                             | Afrikaans                                                          |
 | --------------------------- | ------------------------------------------------------------------ |
 | Passage                     | g3t4-geluid                                                        |
-| Question                    | Ma skree vir Lukas.                                                |
+| Question                    | Ma skree vir Liam.                                                 |
 | Answer                      | Onwaar                                                             |
 | Hint                        | Lees wat Ma sê.                                                    |
 | Why (after answering)       | Ma skree nie. Sy sê: “Kom ons bly kalm.”                           |
@@ -15746,13 +15746,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t4-dagboek                                                       |
-| Question                 | Watter toets skryf Jana?                                           |
+| Question                 | Watter toets skryf Hannah?                                         |
 | Option a                 | 'n spellingtoets                                                   |
 | Option b ✔               | 'n wiskundetoets                                                   |
 | Option c                 | 'n leestoets                                                       |
 | Answer                   | 'n wiskundetoets                                                   |
 | Hint                     | Lees Maandag se eerste sin.                                        |
-| Why (after answering)    | Jana skryf: “Môre skryf ons 'n wiskundetoets.”                     |
+| Why (after answering)    | Hannah skryf: “Môre skryf ons 'n wiskundetoets.”                   |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15761,13 +15761,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Passage                  | g3t4-dagboek                                                                                                    |
-| Question                 | Hoe voel Jana op Maandag?                                                                                       |
+| Question                 | Hoe voel Hannah op Maandag?                                                                                     |
 | Option a                 | baie kalm                                                                                                       |
 | Option b                 | baie lui                                                                                                        |
 | Option c ✔               | baie gespanne                                                                                                   |
 | Answer                   | baie gespanne                                                                                                   |
-| Hint                     | Lees wat Jana op Maandag skryf.                                                                                 |
-| Why (after answering)    | Jana skryf op Maandag: “Ek is baie gespanne.”                                                                   |
+| Hint                     | Lees wat Hannah op Maandag skryf.                                                                               |
+| Why (after answering)    | Hannah skryf op Maandag: “Ek is baie gespanne.”                                                                 |
 | Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
 
@@ -15776,13 +15776,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g3t4-dagboek                                                       |
-| Question                 | Met wie gaan stap Jana?                                            |
+| Question                 | Met wie gaan stap Hannah?                                          |
 | Option a ✔               | met haar hond                                                      |
 | Option b                 | met haar ma                                                        |
 | Option c                 | met haar maat                                                      |
 | Answer                   | met haar hond                                                      |
-| Hint                     | Lees wat Jana op Dinsdag skryf.                                    |
-| Why (after answering)    | Jana skryf: “Voor skool het ek met my hond gaan stap.”             |
+| Hint                     | Lees wat Hannah op Dinsdag skryf.                                  |
+| Why (after answering)    | Hannah skryf: “Voor skool het ek met my hond gaan stap.”           |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -15791,26 +15791,26 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                                                                                                           |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Passage                      | g3t4-dagboek                                                                                                                                                        |
-| Question                     | Jana gaan stap ná skool.                                                                                                                                            |
+| Question                     | Hannah gaan stap ná skool.                                                                                                                                          |
 | Answer                       | Onwaar                                                                                                                                                              |
 | Hint                         | Soek die woord 'skool' by Dinsdag.                                                                                                                                  |
-| Why (after answering)        | Jana skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van ná.                                                                                  |
+| Why (after answering)        | Hannah skryf: “Voor skool het ek ... gaan stap.” Voor is die teenoorgestelde van ná.                                                                                |
 | Mix-up if true: WORD_MEANING | Ken dalk nog nie die betekenis van 'n temawoord uit die teks nie (bv. dieselfde en anders, duur en goedkoop). Dit kan 'n taalgaping wees eerder as 'n leesprobleem. |
 
 ### AFRFAL-G3-T4-03-01-Q15: Choose one
 
-|                          | Afrikaans                                                                             |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| Passage                  | g3t4-dagboek                                                                          |
-| Question                 | Wat maak Jana kalmer?                                                                 |
-| Option a                 | laat slaap                                                                            |
-| Option b ✔               | stap in die natuur                                                                    |
-| Option c                 | televisie kyk                                                                         |
-| Answer                   | stap in die natuur                                                                    |
-| Hint                     | Lees wat Jana op Dinsdag doen.                                                        |
-| Why (after answering)    | Jana het gaan stap en na die voëls in die natuur geluister. “Toe was ek baie kalmer.” |
-| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                    |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                    |
+|                          | Afrikaans                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| Passage                  | g3t4-dagboek                                                                            |
+| Question                 | Wat maak Hannah kalmer?                                                                 |
+| Option a                 | laat slaap                                                                              |
+| Option b ✔               | stap in die natuur                                                                      |
+| Option c                 | televisie kyk                                                                           |
+| Answer                   | stap in die natuur                                                                      |
+| Hint                     | Lees wat Hannah op Dinsdag doen.                                                        |
+| Why (after answering)    | Hannah het gaan stap en na die voëls in die natuur geluister. “Toe was ek baie kalmer.” |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                      |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                      |
 
 ### AFRFAL-G3-T4-03-01-Q16: Choose one
 

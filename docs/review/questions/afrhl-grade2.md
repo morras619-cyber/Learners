@@ -140,15 +140,15 @@ Written for this app, not copied from a book.
 
 ### Passage pad
 
-**Lebo stap skool toe**
+**Anke stap skool toe**
 
-> Lebo stap skool toe. By die pad stop sy. Sy kyk regs, links en weer regs. Daar kom 'n motor! Sy wag. Toe die pad skoon is, stap sy vinnig oor.
+> Anke stap skool toe. By die pad stop sy. Sy kyk regs, links en weer regs. Daar kom 'n motor! Sy wag. Toe die pad skoon is, stap sy vinnig oor.
 
 ### Passage kiki
 
 **Kiki in die boom**
 
-> Kiki die kat klim hoog in die boom. Nou is sy bang om af te klim. Sipho roep sy pa. Pa haal die leer. Hy dra Kiki versigtig af. Sipho gee vir Kiki melk.
+> Kiki die kat klim hoog in die boom. Nou is sy bang om af te klim. Dylan roep sy pa. Pa haal die leer. Hy dra Kiki versigtig af. Dylan gee vir Kiki melk.
 
 ### Passage vlag
 
@@ -214,7 +214,7 @@ Written for this app, not copied from a book.
 
 **Die nuwe meisie**
 
-> Nomsa is nuut in die klas. Sy ken niemand nie. Kim sê: "Kom sit by my." Kim wys vir Nomsa waar die toilette is. Met pouse speel hulle saam. Na skool waai Nomsa vir Kim. Nou het sy 'n maat.
+> Kayla is nuut in die klas. Sy ken niemand nie. Kim sê: "Kom sit by my." Kim wys vir Kayla waar die toilette is. Met pouse speel hulle saam. Na skool waai Kayla vir Kim. Nou het sy 'n maat.
 
 ### Passage biblioteek
 
@@ -257,9 +257,9 @@ Written for this app, not copied from a book.
 
 ### Passage verjaar
 
-**Lerato word sewe**
+**Mieke word sewe**
 
-> Vandag word Lerato sewe. Haar maats kom kuier. Ma bak 'n groot sjokoladekoek. Eers speel hulle buite met 'n bal. Toe sing almal vir Lerato. Sy blaas die sewe kersies uit. Dit is 'n heerlike dag.
+> Vandag word Mieke sewe. Haar maats kom kuier. Ma bak 'n groot sjokoladekoek. Eers speel hulle buite met 'n bal. Toe sing almal vir Mieke. Sy blaas die sewe kersies uit. Dit is 'n heerlike dag.
 
 ### Passage tuin
 
@@ -293,9 +293,9 @@ Written for this app, not copied from a book.
 
 ### Passage ontbyt
 
-**Kabelo eet ontbyt**
+**Joshua eet ontbyt**
 
-> Kabelo eet nooit ontbyt nie. Elke oggend is hy moeg en honger in die klas. Hy kan nie goed luister nie. Een dag eet hy pap en 'n piesang voor skool. Nou kan hy beter luister en speel. Van toe af eet Kabelo elke oggend ontbyt.
+> Joshua eet nooit ontbyt nie. Elke oggend is hy moeg en honger in die klas. Hy kan nie goed luister nie. Een dag eet hy pap en 'n piesang voor skool. Nou kan hy beter luister en speel. Van toe af eet Joshua elke oggend ontbyt.
 
 ### Passage roomys
 
@@ -395,9 +395,9 @@ Written for this app, not copied from a book.
 
 ### Passage fiets
 
-**Zola se nuwe fiets**
+**Leah se nuwe fiets**
 
-> Zola kry 'n nuwe fiets. Eers sit sy haar helm op. Toe ry sy stadig in die straat. By die hoek val sy amper om. Pa hou die fiets vas. Die volgende dag ry sy weer, versigtig en baie trots.
+> Leah kry 'n nuwe fiets. Eers sit sy haar helm op. Toe ry sy stadig in die straat. By die hoek val sy amper om. Pa hou die fiets vas. Die volgende dag ry sy weer, versigtig en baie trots.
 
 ### Passage padtekens
 
@@ -410,15 +410,15 @@ Written for this app, not copied from a book.
 
 ### Passage gordel
 
-**Sizwe se gordel**
+**Stefan se gordel**
 
-> Ouma ry met Sizwe dorp toe. Sizwe klim agter in die motor en maak sy veiligheidsgordel vas. Skielik trap Ouma rem, want 'n hond hardloop oor die pad. Sizwe se gordel hou hom veilig in sy sitplek. "Goed so!" sê Ouma.
+> Ouma ry met Stefan dorp toe. Stefan klim agter in die motor en maak sy veiligheidsgordel vas. Skielik trap Ouma rem, want 'n hond hardloop oor die pad. Stefan se gordel hou hom veilig in sy sitplek. "Goed so!" sê Ouma.
 
 ### Passage tekkie
 
-**Waar is Bongi se tekkie?**
+**Waar is Anika se tekkie?**
 
-> Bongi kan haar een tekkie nie kry nie. Sy soek onder die bed en in die kas. Haar boetie Lungi lag. "Kyk in die tuin," sê hy. Daar lê die tekkie by die hond se mandjie! Die hond het daarmee gespeel.
+> Anika kan haar een tekkie nie kry nie. Sy soek onder die bed en in die kas. Haar boetie Luca lag. "Kyk in die tuin," sê hy. Daar lê die tekkie by die hond se mandjie! Die hond het daarmee gespeel.
 
 ### Passage vlag1994
 
@@ -445,7 +445,7 @@ Written for this app, not copied from a book.
 
 **'n Brief vir Oupa**
 
-> Oupa woon ver op 'n plaas. Daar is nie selfoonsein nie. Thabiso skryf vir hom 'n brief en teken 'n prent van sy hond. Ma pos die brief. Twee weke later kry Thabiso 'n brief terug. Oupa skryf: "Dankie vir die mooi prent!"
+> Oupa woon ver op 'n plaas. Daar is nie selfoonsein nie. Pieter skryf vir hom 'n brief en teken 'n prent van sy hond. Ma pos die brief. Twee weke later kry Pieter 'n brief terug. Oupa skryf: "Dankie vir die mooi prent!"
 
 ### Passage sam
 
@@ -455,9 +455,9 @@ Written for this app, not copied from a book.
 
 ### Passage strand
 
-**Nomvula by die see**
+**Chloe by die see**
 
-> Ná ontbyt stap Nomvula en Oupa strand toe. Hulle smeer sonroom aan. Nomvula soek skulpe in die nat sand. Oupa sit onder 'n groot sambreel. 'n Golf spoel oor haar voete. "Dis koud!" lag sy. Teen twaalfuur stap hulle huis toe.
+> Ná ontbyt stap Chloe en Oupa strand toe. Hulle smeer sonroom aan. Chloe soek skulpe in die nat sand. Oupa sit onder 'n groot sambreel. 'n Golf spoel oor haar voete. "Dis koud!" lag sy. Teen twaalfuur stap hulle huis toe.
 
 ### Passage kleinnagapie
 
@@ -2345,8 +2345,8 @@ The child sees the pictures without their words.
 | Option b ✔                        | 'n Nuwe meisie kry 'n maat                                           |
 | Option c                          | Die toilette                                                         |
 | Answer                            | 'n Nuwe meisie kry 'n maat                                           |
-| Hint                              | Wat gebeur met Nomsa aan die einde?                                  |
-| Why (after answering)             | Nomsa is nuut en Kim word haar maat.                                 |
+| Hint                              | Wat gebeur met Kayla aan die einde?                                  |
+| Why (after answering)             | Kayla is nuut en Kim word haar maat.                                 |
 | Mix-up if a: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.   |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies een klein besonderheid in plaas van waaroor die hele teks gaan. |
 
@@ -2355,13 +2355,13 @@ The child sees the pictures without their words.
 |                          | Afrikaans                                                   |
 | ------------------------ | ----------------------------------------------------------- |
 | Passage                  | nuwemaat                                                    |
-| Question                 | Hoe voel Nomsa seker eers?                                  |
+| Question                 | Hoe voel Kayla seker eers?                                  |
 | Option a                 | Kwaad                                                       |
 | Option b                 | Moeg                                                        |
 | Option c ✔               | Alleen                                                      |
 | Answer                   | Alleen                                                      |
 | Hint                     | Sy ken niemand nie.                                         |
-| Why (after answering)    | Nomsa ken niemand nie, so sy voel seker alleen.             |
+| Why (after answering)    | Kayla ken niemand nie, so sy voel seker alleen.             |
 | Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die storie gebeur nie. |
 | Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die storie gebeur nie. |
 
@@ -2370,7 +2370,7 @@ The child sees the pictures without their words.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | nuwemaat                                                           |
-| Question                 | Wat sê Kim vir Nomsa?                                              |
+| Question                 | Wat sê Kim vir Kayla?                                              |
 | Option a ✔               | Kom sit by my                                                      |
 | Option b                 | Kom ons speel                                                      |
 | Option c                 | Totsiens                                                           |
@@ -2389,10 +2389,10 @@ The child sees the pictures without their words.
 | Option a (place 1)    | Kim sê: Kom sit by my.                                                                                     |
 | Option b (place 2)    | Kim wys waar die toilette is.                                                                              |
 | Option c (place 3)    | Hulle speel saam met pouse.                                                                                |
-| Option d (place 4)    | Nomsa waai vir Kim.                                                                                        |
-| Answer                | Kim sê: Kom sit by my. → Kim wys waar die toilette is. → Hulle speel saam met pouse. → Nomsa waai vir Kim. |
+| Option d (place 4)    | Kayla waai vir Kim.                                                                                        |
+| Answer                | Kim sê: Kom sit by my. → Kim wys waar die toilette is. → Hulle speel saam met pouse. → Kayla waai vir Kim. |
 | Hint                  | Wat gebeur eerste in die dag?                                                                              |
-| Why (after answering) | Eers sit hulle saam, toe wys Kim die toilette, toe speel hulle met pouse, en na skool waai Nomsa.          |
+| Why (after answering) | Eers sit hulle saam, toe wys Kim die toilette, toe speel hulle met pouse, en na skool waai Kayla.          |
 
 ### AFRHL-G2-T1-04-07-Q8: Best explanation
 
@@ -2401,12 +2401,12 @@ The child sees the pictures without their words.
 | Passage                           | nuwemaat                                                                    |
 | Question                          | Is Kim 'n goeie maat?                                                       |
 | Option a                          | Ja, want sy sit in die klas.                                                |
-| Option b ✔                        | Ja, want sy help Nomsa en speel met haar.                                   |
-| Option c                          | Nee, want sy ken Nomsa nie.                                                 |
-| Option d                          | Nee, want Nomsa is nuut.                                                    |
-| Answer                            | Ja, want sy help Nomsa en speel met haar.                                   |
-| Hint                              | Wat doen Kim vir Nomsa?                                                     |
-| Why (after answering)             | Kim help Nomsa en speel saam met haar. Dit doen 'n goeie maat.              |
+| Option b ✔                        | Ja, want sy help Kayla en speel met haar.                                   |
+| Option c                          | Nee, want sy ken Kayla nie.                                                 |
+| Option d                          | Nee, want Kayla is nuut.                                                    |
+| Answer                            | Ja, want sy help Kayla en speel met haar.                                   |
+| Hint                              | Wat doen Kim vir Kayla?                                                     |
+| Why (after answering)             | Kim help Kayla en speel saam met haar. Dit doen 'n goeie maat.              |
 | Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies een klein besonderheid in plaas van waaroor die hele teks gaan.        |
 | Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.          |
 | Mix-up if d: CAUSE_EFFECT_MIX     | Verwar die oorsaak (hoekom iets gebeur) met die gevolg (wat daarna gebeur). |
@@ -5173,12 +5173,12 @@ The gap is shown as `___`.
 | --------------------------------- | -------------------------------------------------------------------- |
 | Passage                           | verjaar                                                              |
 | Question                          | Waaroor gaan die storie?                                             |
-| Option a ✔                        | Lerato se verjaardag                                                 |
+| Option a ✔                        | Mieke se verjaardag                                                  |
 | Option b                          | 'n Sokkerwedstryd                                                    |
 | Option c                          | Ma se koekresep                                                      |
-| Answer                            | Lerato se verjaardag                                                 |
-| Hint                              | Wat gebeur vandag met Lerato?                                        |
-| Why (after answering)             | Die storie gaan oor Lerato se verjaardag: sy word sewe.              |
+| Answer                            | Mieke se verjaardag                                                  |
+| Hint                              | Wat gebeur vandag met Mieke?                                         |
+| Why (after answering)             | Die storie gaan oor Mieke se verjaardag: sy word sewe.               |
 | Mix-up if b: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.   |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies een klein besonderheid in plaas van waaroor die hele teks gaan. |
 
@@ -5187,13 +5187,13 @@ The gap is shown as `___`.
 |                            | Afrikaans                                                       |
 | -------------------------- | --------------------------------------------------------------- |
 | Passage                    | verjaar                                                         |
-| Question                   | Hoe oud word Lerato?                                            |
+| Question                   | Hoe oud word Mieke?                                             |
 | Option a                   | Ses                                                             |
 | Option b ✔                 | Sewe                                                            |
 | Option c                   | Agt                                                             |
 | Answer                     | Sewe                                                            |
 | Hint                       | Lees die eerste sin.                                            |
-| Why (after answering)      | Vandag word Lerato sewe.                                        |
+| Why (after answering)      | Vandag word Mieke sewe.                                         |
 | Mix-up if a: DETAIL_MISSED | Het die besonderheid in die teks gemis. Lees die sin weer saam. |
 | Mix-up if c: DETAIL_MISSED | Het die besonderheid in die teks gemis. Lees die sin weer saam. |
 
@@ -5214,27 +5214,27 @@ The gap is shown as `___`.
 
 ### AFRHL-G2-T2-04-01-Q7: Put in order
 
-|                       | Afrikaans                                                                                          |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| Passage               | verjaar                                                                                            |
-| Question              | Sit die storie in volgorde.                                                                        |
-| Option a (place 1)    | Die maats kom kuier.                                                                               |
-| Option b (place 2)    | Hulle speel buite.                                                                                 |
-| Option c (place 3)    | Almal sing vir Lerato.                                                                             |
-| Option d (place 4)    | Lerato blaas die kersies uit.                                                                      |
-| Answer                | Die maats kom kuier. → Hulle speel buite. → Almal sing vir Lerato. → Lerato blaas die kersies uit. |
-| Hint                  | Wat gebeur eerste?                                                                                 |
-| Why (after answering) | Die maats kom, hulle speel, almal sing en toe blaas sy die kersies uit.                            |
+|                       | Afrikaans                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Passage               | verjaar                                                                                          |
+| Question              | Sit die storie in volgorde.                                                                      |
+| Option a (place 1)    | Die maats kom kuier.                                                                             |
+| Option b (place 2)    | Hulle speel buite.                                                                               |
+| Option c (place 3)    | Almal sing vir Mieke.                                                                            |
+| Option d (place 4)    | Mieke blaas die kersies uit.                                                                     |
+| Answer                | Die maats kom kuier. → Hulle speel buite. → Almal sing vir Mieke. → Mieke blaas die kersies uit. |
+| Hint                  | Wat gebeur eerste?                                                                               |
+| Why (after answering) | Die maats kom, hulle speel, almal sing en toe blaas sy die kersies uit.                          |
 
 ### AFRHL-G2-T2-04-01-Q8: True or false
 
 |                             | Afrikaans                                                   |
 | --------------------------- | ----------------------------------------------------------- |
 | Passage                     | verjaar                                                     |
-| Question                    | Lerato is hartseer op haar verjaardag.                      |
+| Question                    | Mieke is hartseer op haar verjaardag.                       |
 | Answer                      | Onwaar                                                      |
 | Hint                        | Lees die laaste sin.                                        |
-| Why (after answering)       | Dit is 'n heerlike dag. Lerato is nie hartseer nie.         |
+| Why (after answering)       | Dit is 'n heerlike dag. Mieke is nie hartseer nie.          |
 | Mix-up if true: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die storie gebeur nie. |
 
 ## AFRHL-G2-T2-04-02
@@ -5728,11 +5728,11 @@ The gap is shown as `___`.
 | Passage                           | ontbyt                                                                                    |
 | Question                          | Waaroor gaan die storie?                                                                  |
 | Option a                          | Hoe pap gekook word                                                                       |
-| Option b                          | Kabelo se klasmaats en sy juffrou                                                         |
+| Option b                          | Joshua se klasmaats en sy juffrou                                                         |
 | Option c ✔                        | Hoekom ontbyt belangrik is                                                                |
 | Answer                            | Hoekom ontbyt belangrik is                                                                |
-| Hint                              | Wat verander vir Kabelo?                                                                  |
-| Why (after answering)             | Toe Kabelo ontbyt eet, kon hy beter luister en speel. Die storie wys ontbyt is belangrik. |
+| Hint                              | Wat verander vir Joshua?                                                                  |
+| Why (after answering)             | Toe Joshua ontbyt eet, kon hy beter luister en speel. Die storie wys ontbyt is belangrik. |
 | Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies een klein besonderheid in plaas van waaroor die hele teks gaan.                      |
 | Mix-up if b: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                        |
 
@@ -5741,13 +5741,13 @@ The gap is shown as `___`.
 |                           | Afrikaans                                                                                    |
 | ------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                   | ontbyt                                                                                       |
-| Question                  | Hoe voel Kabelo eers?                                                                        |
+| Question                  | Hoe voel Joshua eers?                                                                        |
 | Option a ✔                | Moeg en honger                                                                               |
 | Option b                  | Bly en sterk                                                                                 |
 | Option c                  | Kwaad                                                                                        |
 | Answer                    | Moeg en honger                                                                               |
 | Hint                      | Lees die tweede sin.                                                                         |
-| Why (after answering)     | Kabelo is moeg en honger in die klas.                                                        |
+| Why (after answering)     | Joshua is moeg en honger in die klas.                                                        |
 | Mix-up if b: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die storie gebeur, vroeër of later as waarna die vraag vra. |
 | Mix-up if c: FEELING_MIX  | Kies 'n gevoel wat nie pas by wat in die storie gebeur nie.                                  |
 
@@ -5756,7 +5756,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | ontbyt                                                             |
-| Question                 | Wat eet Kabelo een dag?                                            |
+| Question                 | Wat eet Joshua een dag?                                            |
 | Option a                 | Brood en kaas                                                      |
 | Option b ✔               | Pap en 'n piesang                                                  |
 | Option c                 | Lekkers                                                            |
@@ -5771,14 +5771,14 @@ The gap is shown as `___`.
 |                               | Afrikaans                                                                                    |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                       | ontbyt                                                                                       |
-| Question                      | Hoekom luister Kabelo nou beter?                                                             |
+| Question                      | Hoekom luister Joshua nou beter?                                                             |
 | Option a                      | Want hy slaap in die klas.                                                                   |
 | Option b                      | Want hy is honger.                                                                           |
 | Option c ✔                    | Want hy eet elke oggend ontbyt.                                                              |
 | Option d                      | Want hy speel buite.                                                                         |
 | Answer                        | Want hy eet elke oggend ontbyt.                                                              |
 | Hint                          | Wat het verander?                                                                            |
-| Why (after answering)         | Kabelo eet nou ontbyt. Daarom is hy nie meer moeg en honger nie, en luister hy beter.        |
+| Why (after answering)         | Joshua eet nou ontbyt. Daarom is hy nie meer moeg en honger nie, en luister hy beter.        |
 | Mix-up if a: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                           |
 | Mix-up if b: SEQUENCE_MIX     | Kies iets wat op 'n ander tyd in die storie gebeur, vroeër of later as waarna die vraag vra. |
 | Mix-up if d: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met die gevolg (wat daarna gebeur).                  |
@@ -5788,10 +5788,10 @@ The gap is shown as `___`.
 |                                | Afrikaans                                                       |
 | ------------------------------ | --------------------------------------------------------------- |
 | Passage                        | ontbyt                                                          |
-| Question                       | Kabelo eet nou elke oggend ontbyt.                              |
+| Question                       | Joshua eet nou elke oggend ontbyt.                              |
 | Answer                         | Waar                                                            |
 | Hint                           | Lees die laaste sin.                                            |
-| Why (after answering)          | Van toe af eet Kabelo elke oggend ontbyt.                       |
+| Why (after answering)          | Van toe af eet Joshua elke oggend ontbyt.                       |
 | Mix-up if false: DETAIL_MISSED | Het die besonderheid in die teks gemis. Lees die sin weer saam. |
 
 ## AFRHL-G2-T2-04-07
@@ -9473,12 +9473,12 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Passage               | pad                                                                                  |
 | Question              | Sit die storie in volgorde.                                                          |
-| Option a (place 1)    | Lebo stop by die pad.                                                                |
+| Option a (place 1)    | Anke stop by die pad.                                                                |
 | Option b (place 2)    | Sy kyk regs en links.                                                                |
 | Option c (place 3)    | Sy wag vir die motor.                                                                |
 | Option d (place 4)    | Sy stap oor.                                                                         |
-| Answer                | Lebo stop by die pad. → Sy kyk regs en links. → Sy wag vir die motor. → Sy stap oor. |
-| Hint                  | Wat doen Lebo eerste?                                                                |
+| Answer                | Anke stop by die pad. → Sy kyk regs en links. → Sy wag vir die motor. → Sy stap oor. |
+| Hint                  | Wat doen Anke eerste?                                                                |
 | Why (after answering) | Stop, kyk, wag, en dan stap oor.                                                     |
 
 ### AFRHL-G2-T3-04-09-Q2: Choose one
@@ -9512,11 +9512,11 @@ The gap is shown as `___`.
 | --------------------- | ------------------------------------------------------------------------------------------ |
 | Passage               | fiets                                                                                      |
 | Question              | Sit die storie in volgorde.                                                                |
-| Option a (place 1)    | Zola kry 'n nuwe fiets.                                                                    |
+| Option a (place 1)    | Leah kry 'n nuwe fiets.                                                                    |
 | Option b (place 2)    | Sy sit haar helm op.                                                                       |
 | Option c (place 3)    | Sy val amper om.                                                                           |
 | Option d (place 4)    | Sy ry weer, versigtig.                                                                     |
-| Answer                | Zola kry 'n nuwe fiets. → Sy sit haar helm op. → Sy val amper om. → Sy ry weer, versigtig. |
+| Answer                | Leah kry 'n nuwe fiets. → Sy sit haar helm op. → Sy val amper om. → Sy ry weer, versigtig. |
 | Hint                  | Wat gebeur eerste?                                                                         |
 | Why (after answering) | Sy kry die fiets, sit die helm op, val amper om en ry die volgende dag weer.               |
 
@@ -9525,7 +9525,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | fiets                                                              |
-| Question                 | Wat sit Zola eers op?                                              |
+| Question                 | Wat sit Leah eers op?                                              |
 | Option a ✔               | Haar helm                                                          |
 | Option b                 | Haar pet                                                           |
 | Option c                 | Haar skoene                                                        |
@@ -9555,7 +9555,7 @@ The gap is shown as `___`.
 |                           | Afrikaans                                                                                    |
 | ------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                   | fiets                                                                                        |
-| Question                  | Hoe voel Zola aan die einde?                                                                 |
+| Question                  | Hoe voel Leah aan die einde?                                                                 |
 | Option a                  | Bang                                                                                         |
 | Option b                  | Kwaad                                                                                        |
 | Option c ✔                | Trots                                                                                        |
@@ -9701,7 +9701,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                        |
 | --------------------- | -------------------------------- |
 | Passage               | pad                              |
-| Question              | Hoe kyk Lebo?                    |
+| Question              | Hoe kyk Anke?                    |
 | Option a ✔            | Regs, links, weer regs           |
 | Option b              | Net links                        |
 | Option c              | Sy kyk nie                       |
@@ -9714,7 +9714,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                                          |
 | --------------------- | ------------------------------------------------------------------ |
 | Passage               | pad                                                                |
-| Question              | Lebo kyk nie. Wat kan gebeur?                                      |
+| Question              | Anke kyk nie. Wat kan gebeur?                                      |
 | Option a ✔            | 'n Motor kan haar raakry                                           |
 | Option b              | Sy sal laat wees                                                   |
 | Option c              | Niks                                                               |
@@ -9727,7 +9727,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                     |
 | --------------------- | ----------------------------- |
 | Passage               | pad                           |
-| Question              | Lebo stap voor die motor oor. |
+| Question              | Anke stap voor die motor oor. |
 | Answer                | Onwaar                        |
 | Hint                  | Wat doen sy as die motor kom? |
 | Why (after answering) | Sy wag tot die pad skoon is.  |
@@ -9737,13 +9737,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | gordel                                                             |
-| Question                 | Waarheen ry Ouma en Sizwe?                                         |
+| Question                 | Waarheen ry Ouma en Stefan?                                        |
 | Option a                 | Skool toe                                                          |
 | Option b ✔               | Dorp toe                                                           |
 | Option c                 | See toe                                                            |
 | Answer                   | Dorp toe                                                           |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Ouma ry met Sizwe dorp toe.                                        |
+| Why (after answering)    | Ouma ry met Stefan dorp toe.                                       |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -9754,7 +9754,7 @@ The gap is shown as `___`.
 | Passage                  | gordel                                                             |
 | Question                 | Hoekom trap Ouma rem?                                              |
 | Option a                 | Die motor is stukkend                                              |
-| Option b                 | Sizwe roep haar                                                    |
+| Option b                 | Stefan roep haar                                                   |
 | Option c ✔               | 'n Hond hardloop oor die pad                                       |
 | Answer                   | 'n Hond hardloop oor die pad                                       |
 | Hint                     | Lees die derde sin.                                                |
@@ -9767,14 +9767,14 @@ The gap is shown as `___`.
 |                               | Afrikaans                                                                   |
 | ----------------------------- | --------------------------------------------------------------------------- |
 | Passage                       | gordel                                                                      |
-| Question                      | Hoekom is Sizwe veilig?                                                     |
+| Question                      | Hoekom is Stefan veilig?                                                    |
 | Option a                      | Want hy sit voor.                                                           |
 | Option b ✔                    | Want sy gordel is vas.                                                      |
 | Option c                      | Want die hond is weg.                                                       |
 | Option d                      | Want Ouma ry stadig.                                                        |
 | Answer                        | Want sy gordel is vas.                                                      |
-| Hint                          | Wat het Sizwe gedoen toe hy inklim?                                         |
-| Why (after answering)         | Sizwe het sy veiligheidsgordel vasgemaak. Die gordel hou hom veilig.        |
+| Hint                          | Wat het Stefan gedoen toe hy inklim?                                        |
+| Why (after answering)         | Stefan het sy veiligheidsgordel vasgemaak. Die gordel hou hom veilig.       |
 | Mix-up if a: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.          |
 | Mix-up if c: CAUSE_EFFECT_MIX | Verwar die oorsaak (hoekom iets gebeur) met die gevolg (wat daarna gebeur). |
 | Mix-up if d: NOT_IN_TEXT      | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.          |
@@ -9799,10 +9799,10 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                                                         |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Passage                      | gordel                                                                                                            |
-| Question                     | Sizwe sit voor in die motor.                                                                                      |
+| Question                     | Stefan sit voor in die motor.                                                                                     |
 | Answer                       | Onwaar                                                                                                            |
 | Hint                         | Lees die tweede sin.                                                                                              |
-| Why (after answering)        | Sizwe klim agter in die motor.                                                                                    |
+| Why (after answering)        | Stefan klim agter in die motor.                                                                                   |
 | Mix-up if true: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 
 ## AFRHL-G2-T3-05-01
@@ -12059,13 +12059,13 @@ The gap is shown as `___`.
 |                           | Afrikaans                                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Passage                   | tekkie                                                                                                            |
-| Question                  | Wat kan Bongi nie kry nie?                                                                                        |
+| Question                  | Wat kan Anika nie kry nie?                                                                                        |
 | Option a ✔                | Haar tekkie                                                                                                       |
 | Option b                  | Haar hond                                                                                                         |
 | Option c                  | Haar boetie                                                                                                       |
 | Answer                    | Haar tekkie                                                                                                       |
 | Hint                      | Lees die eerste sin.                                                                                              |
-| Why (after answering)     | Bongi kan haar tekkie nie kry nie.                                                                                |
+| Why (after answering)     | Anika kan haar tekkie nie kry nie.                                                                                |
 | Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 | Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
 
@@ -12089,14 +12089,14 @@ The gap is shown as `___`.
 |                           | Afrikaans                                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Passage                   | tekkie                                                                                                            |
-| Question                  | Hoekom lag Lungi?                                                                                                 |
-| Option a                  | Want Bongi het hom gekielie.                                                                                      |
+| Question                  | Hoekom lag Luca?                                                                                                  |
+| Option a                  | Want Anika het hom gekielie.                                                                                      |
 | Option b                  | Want die hond is siek.                                                                                            |
 | Option c ✔                | Want hy weet waar die tekkie is.                                                                                  |
 | Option d                  | Want die tekkie is onder die bed.                                                                                 |
 | Answer                    | Want hy weet waar die tekkie is.                                                                                  |
-| Hint                      | Wat sê Lungi net daarna?                                                                                          |
-| Why (after answering)     | Lungi sê: Kyk in die tuin. Hy weet al waar die tekkie is.                                                         |
+| Hint                      | Wat sê Luca net daarna?                                                                                           |
+| Why (after answering)     | Luca sê: Kyk in die tuin. Hy weet al waar die tekkie is.                                                          |
 | Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 | Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                                |
 | Mix-up if d: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks (nog 'n naam, plek, getal of ding), nie die een waarna die vraag vra nie. |
@@ -12107,8 +12107,8 @@ The gap is shown as `___`.
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Passage                   | tekkie                                                                                                            |
 | Question                  | Wie het met die tekkie gespeel?                                                                                   |
-| Option a                  | Lungi                                                                                                             |
-| Option b                  | Bongi                                                                                                             |
+| Option a                  | Luca                                                                                                              |
+| Option b                  | Anika                                                                                                             |
 | Option c ✔                | Die hond                                                                                                          |
 | Answer                    | Die hond                                                                                                          |
 | Hint                      | Lees die laaste sin.                                                                                              |
@@ -12121,7 +12121,7 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                                    |
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                      | tekkie                                                                                       |
-| Question                     | Bongi soek eers in die tuin.                                                                 |
+| Question                     | Anika soek eers in die tuin.                                                                 |
 | Answer                       | Onwaar                                                                                       |
 | Hint                         | Waar soek sy eerste?                                                                         |
 | Why (after answering)        | Sy soek eers onder die bed en in die kas.                                                    |
@@ -12398,7 +12398,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | oupabrief                                                          |
-| Question                 | Hoekom skryf Thabiso 'n brief?                                     |
+| Question                 | Hoekom skryf Pieter 'n brief?                                      |
 | Option a                 | Oupa hou nie van foon nie                                          |
 | Option b ✔               | Daar is nie selfoonsein nie                                        |
 | Option c                 | Ma sê hy moet                                                      |
@@ -12413,7 +12413,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | oupabrief                                                          |
-| Question                 | Wat teken Thabiso?                                                 |
+| Question                 | Wat teken Pieter?                                                  |
 | Option a                 | Die plaas                                                          |
 | Option b                 | Oupa                                                               |
 | Option c ✔               | Sy hond                                                            |
@@ -12434,7 +12434,7 @@ The gap is shown as `___`.
 | Option c                 | Twee jaar later                                                    |
 | Answer                   | Twee weke later                                                    |
 | Hint                     | Lees die vyfde sin.                                                |
-| Why (after answering)    | Twee weke later kry Thabiso 'n brief terug.                        |
+| Why (after answering)    | Twee weke later kry Pieter 'n brief terug.                         |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -12446,7 +12446,7 @@ The gap is shown as `___`.
 | Question                  | Wie pos die brief?                                                                                                |
 | Option a                  | Oupa                                                                                                              |
 | Option b ✔                | Ma                                                                                                                |
-| Option c                  | Thabiso                                                                                                           |
+| Option c                  | Pieter                                                                                                            |
 | Answer                    | Ma                                                                                                                |
 | Hint                      | Lees die vierde sin.                                                                                              |
 | Why (after answering)     | Ma pos die brief vir Oupa.                                                                                        |
@@ -12627,7 +12627,7 @@ The gap is shown as `___`.
 | Option c ✔                | Ná ontbyt                                                                                    |
 | Answer                    | Ná ontbyt                                                                                    |
 | Hint                      | Lees die eerste sin.                                                                         |
-| Why (after answering)     | Ná ontbyt stap Nomvula en Oupa strand toe.                                                   |
+| Why (after answering)     | Ná ontbyt stap Chloe en Oupa strand toe.                                                     |
 | Mix-up if a: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die storie gebeur, vroeër of later as waarna die vraag vra. |
 | Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                           |
 
@@ -12636,13 +12636,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | strand                                                             |
-| Question                 | Wat soek Nomvula in die sand?                                      |
+| Question                 | Wat soek Chloe in die sand?                                        |
 | Option a ✔               | Skulpe                                                             |
 | Option b                 | Krappe                                                             |
 | Option c                 | Haar skoene                                                        |
 | Answer                   | Skulpe                                                             |
 | Hint                     | Lees die derde sin.                                                |
-| Why (after answering)    | Nomvula soek skulpe in die nat sand.                               |
+| Why (after answering)    | Chloe soek skulpe in die nat sand.                                 |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -12663,24 +12663,24 @@ The gap is shown as `___`.
 
 ### AFRHL-G2-T4-04-06-Q7: Put in order
 
-|                       | Afrikaans                                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------------------------ |
-| Passage               | strand                                                                                                 |
-| Question              | Sit die storie in volgorde.                                                                            |
-| Option a (place 1)    | Hulle smeer sonroom aan.                                                                               |
-| Option b (place 2)    | Nomvula soek skulpe.                                                                                   |
-| Option c (place 3)    | 'n Golf spoel oor haar voete.                                                                          |
-| Option d (place 4)    | Hulle stap huis toe.                                                                                   |
-| Answer                | Hulle smeer sonroom aan. → Nomvula soek skulpe. → 'n Golf spoel oor haar voete. → Hulle stap huis toe. |
-| Hint                  | Wat doen hulle eerste by die strand?                                                                   |
-| Why (after answering) | Sonroom, skulpe soek, die golf, en teen twaalfuur huis toe.                                            |
+|                       | Afrikaans                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage               | strand                                                                                               |
+| Question              | Sit die storie in volgorde.                                                                          |
+| Option a (place 1)    | Hulle smeer sonroom aan.                                                                             |
+| Option b (place 2)    | Chloe soek skulpe.                                                                                   |
+| Option c (place 3)    | 'n Golf spoel oor haar voete.                                                                        |
+| Option d (place 4)    | Hulle stap huis toe.                                                                                 |
+| Answer                | Hulle smeer sonroom aan. → Chloe soek skulpe. → 'n Golf spoel oor haar voete. → Hulle stap huis toe. |
+| Hint                  | Wat doen hulle eerste by die strand?                                                                 |
+| Why (after answering) | Sonroom, skulpe soek, die golf, en teen twaalfuur huis toe.                                          |
 
 ### AFRHL-G2-T4-04-06-Q8: Best explanation
 
 |                           | Afrikaans                                                                                    |
 | ------------------------- | -------------------------------------------------------------------------------------------- |
 | Passage                   | strand                                                                                       |
-| Question                  | Hoekom lag Nomvula?                                                                          |
+| Question                  | Hoekom lag Chloe?                                                                            |
 | Option a                  | Want Oupa val.                                                                               |
 | Option b ✔                | Want die koue water kielie haar voete.                                                       |
 | Option c                  | Want sy is moeg.                                                                             |

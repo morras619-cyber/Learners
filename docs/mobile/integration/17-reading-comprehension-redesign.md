@@ -35,6 +35,7 @@ Keep passage scroll offset, current input and selected answer per current sessio
 Reuse existing original mascot assets and wood/brand assets where suitable; no mascot redesign. Exact approved artwork must be supplied as independent image files before runtime inclusion. Proposed new runtime path, only after image handoff and review: mobile/assets/reading/heritage-day.webp. Explicit mapping to actual stable passage identity (not broad keyword guessing); do not assign to different passages. No remote image fetching or new paid API. Store reference mockups separately from runtime bundle. If asset transfer is outstanding, proceed with UI scaffolding and faithful description fallback; do not claim visual implementation complete.
 
 Acceptance:
+
 - Exact original content round-trip including all paragraphs, punctuation, captions and answer choices; fixtures compare server-derived input/output. No source question/content/marking changes.
 - Reusable two-view renderer for verified eligible items, unaffected other question types and assessment modes.
 - Same question/choice keys and existing submit callback, no duplicate requests/XP, unchanged marking/help/replay.

@@ -128,9 +128,9 @@ Written for this app, not copied from a book.
 > THANDI: Goeiemôre, Oom. Mag ek asseblief 'n appel koop?\
 > OOM JAN: Goeiemôre, Thandi. 'n Appel is R4.\
 > THANDI: (kyk in haar beursie) O nee, ek het net R3.\
-> LUKAS: (kom nader) Hier, Thandi. Ek het R1 vir jou.\
-> THANDI: Dankie, Lukas! Jy is 'n goeie maat.\
-> LUKAS: Plesier. Môre koop jy vir my 'n appel, reg?\
+> JAMES: (kom nader) Hier, Thandi. Ek het R1 vir jou.\
+> THANDI: Dankie, James! Jy is 'n goeie maat.\
+> JAMES: Plesier. Môre koop jy vir my 'n appel, reg?\
 > THANDI: (lag) Reg so!
 
 ### Passage t2-handewas
@@ -212,17 +212,17 @@ Written for this app, not copied from a book.
 
 **Die verlore tand**
 
-> Lindi se tand was los. Sy het dit heeldag met haar tong gedruk.
+> Diya se tand was los. Sy het dit heeldag met haar tong gedruk.
 >
 > By die skool het sy 'n appel geëet. Krak! Die tand het uitgeval, reg in die appel.
 >
-> "My tand!" het Lindi geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.
+> "My tand!" het Diya geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.
 >
-> Lindi en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Lindi was hartseer.
+> Diya en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Diya was hartseer.
 >
 > Toe sien Ayanda iets wit tussen die gras blink. "Hier is dit!" het sy geskree.
 >
-> Daardie aand het Lindi die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.
+> Daardie aand het Diya die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.
 
 ### Passage t4-toneel
 
@@ -367,15 +367,15 @@ Written for this app, not copied from a book.
 
 **Die beursie onder die rak**
 
-> (In 'n winkel. Neo en Lindiwe wag in die ry by die kassier.)
+> (In 'n winkel. Jamie en Lindiwe wag in die ry by die kassier.)
 >
-> NEO: Kyk, Lindiwe! Daar lê 'n beursie onder die rak.\
+> JAMIE: Kyk, Lindiwe! Daar lê 'n beursie onder die rak.\
 > LINDIWE: (tel dit op) Daar is R50 in, en 'n kaartjie met 'n naam: mev. Ruth Adams.\
-> NEO: Ons kan vir ons roomys koop!\
-> LINDIWE: (skud haar kop) Nee, Neo. Dit is nie ons geld nie. Kom ons gee dit vir die kassier.\
+> JAMIE: Ons kan vir ons roomys koop!\
+> LINDIWE: (skud haar kop) Nee, Jamie. Dit is nie ons geld nie. Kom ons gee dit vir die kassier.\
 > (Hulle gee die beursie vir die kassier. 'n Ou dame kom haastig nader.)\
 > MEV. ADAMS: O, my beursie! Ek het oral gesoek. Baie dankie, kinders!\
-> NEO: (bloos) Plesier, Mevrou. Lindiwe het die regte ding gedoen.
+> JAMIE: (bloos) Plesier, Mevrou. Lindiwe het die regte ding gedoen.
 
 ### Passage t2-pad
 
@@ -476,15 +476,15 @@ Written for this app, not copied from a book.
 
 **Wie het die koekies geëet? (toneel)**
 
-> KARAKTERS: Sizwe, Anke, Oupa
+> KARAKTERS: Sizwe, Ella, Oupa
 >
 > (Die kombuis. Op die tafel staan 'n leë koekieblik.)
 >
 > SIZWE: (kyk in die blik) Wie het al die koekies opgeëet?\
-> ANKE: (skud haar kop) Nie ek nie! Ek was heeldag by die swembad.\
+> ELLA: (skud haar kop) Nie ek nie! Ek was heeldag by die swembad.\
 > SIZWE: Daar is krummels op die vloer ... en hulle loop na die agterdeur.\
 > (Hulle volg die krummels. Buite lê die hond, Rakker, met 'n koekie in sy bek.)\
-> ANKE: (lag) Daar is ons dief!\
+> ELLA: (lag) Daar is ons dief!\
 > OUPA: (kom in en glimlag) Gelukkig het ek nog 'n blik in die kas weggesit.
 
 ### Passage t4-daktuin
@@ -2046,14 +2046,14 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t2-dialoog                                                                |
-| Question                 | Watter waarde wys Lukas?                                                  |
+| Question                 | Watter waarde wys James?                                                  |
 | Option a ✔               | Hy help ander en deel                                                     |
 | Option b                 | Hy is gierig en hou sy geld vir homself                                   |
 | Option c                 | Hy is lui                                                                 |
 | Option d                 | Hy is onbeskof                                                            |
 | Answer                   | Hy help ander en deel                                                     |
-| Hint                     | Wat doen Lukas vir Thandi?                                                |
-| Why (after answering)    | Lukas gee sy geld om Thandi te help. Hy is gulhartig en help ander.       |
+| Hint                     | Wat doen James vir Thandi?                                                |
+| Why (after answering)    | James gee sy geld om Thandi te help. Hy is gulhartig en help ander.       |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -2070,20 +2070,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G4-T2-02-03-Q5: Choose one
 
-|                              | Afrikaans                                                                                       |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| Passage                      | t2-beursie                                                                                      |
-| Question                     | Wat wou Neo eers met die geld doen?                                                             |
-| Option a ✔                   | roomys koop                                                                                     |
-| Option b                     | dit vir die kassier gee                                                                         |
-| Option c                     | dit vir mev. Adams gee                                                                          |
-| Option d                     | dit in die bank sit                                                                             |
-| Answer                       | roomys koop                                                                                     |
-| Hint                         | Lees wat Neo sê net nadat Lindiwe die beursie optel.                                            |
-| Why (after answering)        | Neo sê: 'Ons kan vir ons roomys koop!' Dit was Lindiwe wat die beursie vir die kassier wou gee. |
-| Mix-up if b: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.                        |
-| Mix-up if c: SEQUENCE_MIX    | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra.      |
-| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+|                              | Afrikaans                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Passage                      | t2-beursie                                                                                        |
+| Question                     | Wat wou Jamie eers met die geld doen?                                                             |
+| Option a ✔                   | roomys koop                                                                                       |
+| Option b                     | dit vir die kassier gee                                                                           |
+| Option c                     | dit vir mev. Adams gee                                                                            |
+| Option d                     | dit in die bank sit                                                                               |
+| Answer                       | roomys koop                                                                                       |
+| Hint                         | Lees wat Jamie sê net nadat Lindiwe die beursie optel.                                            |
+| Why (after answering)        | Jamie sê: 'Ons kan vir ons roomys koop!' Dit was Lindiwe wat die beursie vir die kassier wou gee. |
+| Mix-up if b: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.                          |
+| Mix-up if c: SEQUENCE_MIX    | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra.        |
+| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                         |
 
 ### AFRFAL-G4-T2-02-03-Q6: Best explanation
 
@@ -2094,9 +2094,9 @@ The gap is shown as `___`.
 | Option a                     | Omdat R50 te min is vir twee roomyse                                                       |
 | Option b ✔                   | Omdat die geld aan iemand anders behoort                                                   |
 | Option c                     | Omdat die kassier vir haar kwaad sal word                                                  |
-| Option d                     | Omdat Neo nie van roomys hou nie                                                           |
+| Option d                     | Omdat Jamie nie van roomys hou nie                                                         |
 | Answer                       | Omdat die geld aan iemand anders behoort                                                   |
-| Hint                         | Lees wat Lindiwe vir Neo sê toe sy haar kop skud.                                          |
+| Hint                         | Lees wat Lindiwe vir Jamie sê toe sy haar kop skud.                                        |
 | Why (after answering)        | Lindiwe sê: 'Dit is nie ons geld nie.' Die geld behoort aan mev. Adams. Lindiwe is eerlik. |
 | Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
 | Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
@@ -2104,34 +2104,34 @@ The gap is shown as `___`.
 
 ### AFRFAL-G4-T2-02-03-Q7: Choose one
 
-|                                  | Afrikaans                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Passage                          | t2-beursie                                                                                              |
-| Question                         | 'NEO: (bloos)' Wat beteken 'bloos'?                                                                     |
-| Option a                         | hy blaas sy neus                                                                                        |
-| Option b                         | hy lag baie hardop                                                                                      |
-| Option c ✔                       | sy gesig word rooi                                                                                      |
-| Option d                         | hy raak baie kwaad                                                                                      |
-| Answer                           | sy gesig word rooi                                                                                      |
-| Hint                             | Neo wou eers die geld gebruik. Hoe voel hy nou dat mev. Adams so bly is?                                |
-| Why (after answering)            | As iemand bloos, word sy gesig rooi omdat hy skaam is. Neo is skaam, want hy wou eers die geld gebruik. |
-| Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.          |
-| Mix-up if b: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.          |
-| Mix-up if d: FEELING_MIX         | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                                  |
+|                                  | Afrikaans                                                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage                          | t2-beursie                                                                                                |
+| Question                         | 'JAMIE: (bloos)' Wat beteken 'bloos'?                                                                     |
+| Option a                         | hy blaas sy neus                                                                                          |
+| Option b                         | hy lag baie hardop                                                                                        |
+| Option c ✔                       | sy gesig word rooi                                                                                        |
+| Option d                         | hy raak baie kwaad                                                                                        |
+| Answer                           | sy gesig word rooi                                                                                        |
+| Hint                             | Jamie wou eers die geld gebruik. Hoe voel hy nou dat mev. Adams so bly is?                                |
+| Why (after answering)            | As iemand bloos, word sy gesig rooi omdat hy skaam is. Jamie is skaam, want hy wou eers die geld gebruik. |
+| Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.            |
+| Mix-up if b: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.            |
+| Mix-up if d: FEELING_MIX         | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                                    |
 
 ### AFRFAL-G4-T2-02-03-Q8: Put in order
 
-|                       | Afrikaans                                                                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t2-beursie                                                                                                                                               |
-| Question              | Rangskik die gebeure in die dialoog.                                                                                                                     |
-| Option a (place 2)    | Lindiwe kyk wat in die beursie is.                                                                                                                       |
-| Option b (place 4)    | Mev. Adams bedank die kinders.                                                                                                                           |
-| Option c (place 1)    | Neo sien die beursie onder die rak.                                                                                                                      |
-| Option d (place 3)    | Die kinders gee die beursie vir die kassier.                                                                                                             |
-| Answer                | Neo sien die beursie onder die rak. → Lindiwe kyk wat in die beursie is. → Die kinders gee die beursie vir die kassier. → Mev. Adams bedank die kinders. |
-| Hint                  | Lees die dialoog van bo na onder.                                                                                                                        |
-| Why (after answering) | Neo sien die beursie, Lindiwe kyk daarin, hulle gee dit vir die kassier, en dan bedank mev. Adams hulle.                                                 |
+|                       | Afrikaans                                                                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-beursie                                                                                                                                                 |
+| Question              | Rangskik die gebeure in die dialoog.                                                                                                                       |
+| Option a (place 2)    | Lindiwe kyk wat in die beursie is.                                                                                                                         |
+| Option b (place 4)    | Mev. Adams bedank die kinders.                                                                                                                             |
+| Option c (place 1)    | Jamie sien die beursie onder die rak.                                                                                                                      |
+| Option d (place 3)    | Die kinders gee die beursie vir die kassier.                                                                                                               |
+| Answer                | Jamie sien die beursie onder die rak. → Lindiwe kyk wat in die beursie is. → Die kinders gee die beursie vir die kassier. → Mev. Adams bedank die kinders. |
+| Hint                  | Lees die dialoog van bo na onder.                                                                                                                          |
+| Why (after answering) | Jamie sien die beursie, Lindiwe kyk daarin, hulle gee dit vir die kassier, en dan bedank mev. Adams hulle.                                                 |
 
 ## AFRFAL-G4-T2-02-04
 
@@ -3855,19 +3855,19 @@ The gap is shown as `___`.
 
 ### AFRFAL-G4-T4-02-01-Q1: Match
 
-|                       | Afrikaans                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Passage               | t4-kortverhaal                                                                                               |
-| Question              | Beantwoord die vrae oor die storie.                                                                          |
-| Option a              | Wie se tand het uitgeval?                                                                                    |
-| Option b              | Waar het dit gebeur?                                                                                         |
-| Option c              | Wie het die tand gekry?                                                                                      |
-| Partner 1             | Ayanda                                                                                                       |
-| Partner 2             | Lindi s'n                                                                                                    |
-| Partner 3             | by die skool                                                                                                 |
-| Answer                | Wie se tand het uitgeval? – Lindi s'n; Waar het dit gebeur? – by die skool; Wie het die tand gekry? – Ayanda |
-| Hint                  | Wie? Waar? Wat?                                                                                              |
-| Why (after answering) | Lindi se tand val uit; dit gebeur by die skool; Ayanda kry die tand.                                         |
+|                       | Afrikaans                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage               | t4-kortverhaal                                                                                              |
+| Question              | Beantwoord die vrae oor die storie.                                                                         |
+| Option a              | Wie se tand het uitgeval?                                                                                   |
+| Option b              | Waar het dit gebeur?                                                                                        |
+| Option c              | Wie het die tand gekry?                                                                                     |
+| Partner 1             | Ayanda                                                                                                      |
+| Partner 2             | Diya s'n                                                                                                    |
+| Partner 3             | by die skool                                                                                                |
+| Answer                | Wie se tand het uitgeval? – Diya s'n; Waar het dit gebeur? – by die skool; Wie het die tand gekry? – Ayanda |
+| Hint                  | Wie? Waar? Wat?                                                                                             |
+| Why (after answering) | Diya se tand val uit; dit gebeur by die skool; Ayanda kry die tand.                                         |
 
 ### AFRFAL-G4-T4-02-01-Q2: Choose one
 
@@ -3889,14 +3889,14 @@ The gap is shown as `___`.
 |                                   | Afrikaans                                                                 |
 | --------------------------------- | ------------------------------------------------------------------------- |
 | Passage                           | t4-kortverhaal                                                            |
-| Question                          | Hoe voel Lindi aan die einde van die storie?                              |
+| Question                          | Hoe voel Diya aan die einde van die storie?                               |
 | Option a ✔                        | bly                                                                       |
 | Option b                          | hartseer                                                                  |
 | Option c                          | kwaad                                                                     |
 | Option d                          | bang                                                                      |
 | Answer                            | bly                                                                       |
 | Hint                              | Lees die laaste sin.                                                      |
-| Why (after answering)             | Lindi gaan slaap met 'n groot glimlag: sy is bly.                         |
+| Why (after answering)             | Diya gaan slaap met 'n groot glimlag: sy is bly.                          |
 | Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.       |
 | Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -3906,7 +3906,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                       |
 | ------------------------ | ------------------------------------------------------------------------------- |
 | Passage                  | t4-kortverhaal                                                                  |
-| Question                 | Hoekom het Lindi die tand onder haar kussing gesit?                             |
+| Question                 | Hoekom het Diya die tand onder haar kussing gesit?                              |
 | Option a ✔               | Sy hoop op 'n verrassing, soos baie kinders                                     |
 | Option b                 | Sy wou die tand vir Ayanda wegsteek sodat sy dit nie kry nie                    |
 | Option c                 | Sy het gedink die tand sal so ophou seer wees                                   |
@@ -4054,7 +4054,7 @@ The gap is shown as `___`.
 | Question                  | Watter leidraad help die kinders om die 'dief' te vind?                                                       |
 | Option a                  | die leë koekieblik                                                                                            |
 | Option b ✔                | die krummels op die vloer                                                                                     |
-| Option c                  | wat Anke oor die swembad sê                                                                                   |
+| Option c                  | wat Ella oor die swembad sê                                                                                   |
 | Option d                  | die nuwe blik in die kas                                                                                      |
 | Answer                    | die krummels op die vloer                                                                                     |
 | Hint                      | Lees wat Sizwe sien en waarheen die kinders dan stap.                                                         |
@@ -4069,7 +4069,7 @@ The gap is shown as `___`.
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Passage                         | t4-koekies                                                                                                      |
 | Question                        | Hoekom staan '(Die kombuis. Op die tafel staan 'n leë koekieblik.)' heel bo-aan?                                |
-| Option a                        | Omdat Sizwe hierdie woorde hardop vir Anke sê                                                                   |
+| Option a                        | Omdat Sizwe hierdie woorde hardop vir Ella sê                                                                   |
 | Option b                        | Omdat dit die titel van die hele toneelstuk is                                                                  |
 | Option c ✔                      | Omdat dit sê waar die toneel afspeel en wat op die verhoog is                                                   |
 | Option d                        | Omdat dit die einde van die storie vir die gehoor verklap                                                       |
@@ -4085,10 +4085,10 @@ The gap is shown as `___`.
 |                               | Afrikaans                                                                  |
 | ----------------------------- | -------------------------------------------------------------------------- |
 | Passage                       | t4-koekies                                                                 |
-| Question                      | Anke het die koekies geëet.                                                |
+| Question                      | Ella het die koekies geëet.                                                |
 | Answer                        | Onwaar                                                                     |
-| Hint                          | Lees wat Anke sê en wat die kinders buite kry.                             |
-| Why (after answering)         | Onwaar: Anke was by die swembad, en die hond Rakker het die koekies gevat. |
+| Hint                          | Lees wat Ella sê en wat die kinders buite kry.                             |
+| Why (after answering)         | Onwaar: Ella was by die swembad, en die hond Rakker het die koekies gevat. |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.  |
 
 ### AFRFAL-G4-T4-02-02-Q8: Choose one
@@ -4096,14 +4096,14 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                      |
 | ------------------------ | ------------------------------------------------------------------------------ |
 | Passage                  | t4-koekies                                                                     |
-| Question                 | Hoe voel Anke toe sy die hond met die koekie sien?                             |
+| Question                 | Hoe voel Ella toe sy die hond met die koekie sien?                             |
 | Option a                 | sy is bang                                                                     |
 | Option b                 | sy is hartseer                                                                 |
 | Option c                 | sy is kwaad vir Oupa                                                           |
 | Option d ✔               | sy vind dit snaaks                                                             |
 | Answer                   | sy vind dit snaaks                                                             |
-| Hint                     | Kyk na die woord tussen hakies voor Anke se woorde.                            |
-| Why (after answering)    | Die toneelaanwysing sê (lag). Anke vind dit snaaks dat die hond die 'dief' is. |
+| Hint                     | Kyk na die woord tussen hakies voor Ella se woorde.                            |
+| Why (after answering)    | Die toneelaanwysing sê (lag). Ella vind dit snaaks dat die hond die 'dief' is. |
 | Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.         |
 | Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.         |
 | Mix-up if c: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.         |

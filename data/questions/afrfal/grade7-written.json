@@ -34,15 +34,9 @@
       "af": {
         "prompt": "Hoekom was Themba woedend toe hy Arjun op die fiets sien?",
         "model": "Dit was sy fiets wat hy self gebou het, en hy het gedink Arjun het dit gesteel.",
-        "points": [
-          "Dit was sy (selfgeboude) fiets",
-          "Hy het gedink Arjun het dit gesteel"
-        ]
+        "points": ["Dit was sy (selfgeboude) fiets", "Hy het gedink Arjun het dit gesteel"]
       },
-      "pointsEn": [
-        "It was his (self-built) bicycle",
-        "He thought Arjun had stolen it"
-      ]
+      "pointsEn": ["It was his (self-built) bicycle", "He thought Arjun had stolen it"]
     },
     {
       "id": "AFRFAL-G7-T1-02-01-W2",
@@ -58,10 +52,7 @@
           "Arjun het aangebied om die fiets terug te gee / het rooi geword"
         ]
       },
-      "pointsEn": [
-        "He saw Arjun's eyes",
-        "Arjun offered to give the bicycle back / blushed"
-      ]
+      "pointsEn": ["He saw Arjun's eyes", "Arjun offered to give the bicycle back / blushed"]
     },
     {
       "id": "AFRFAL-G7-T1-02-01-W3",
@@ -72,15 +63,9 @@
       "af": {
         "prompt": "Watter twee dinge het Themba daardie somer gekry? Verduidelik.",
         "model": "Hy het sy fiets teruggekry (en saam met Arjun 'n tweede een gebou), en hy het 'n vriend gekry.",
-        "points": [
-          "Twee fietse / sy fiets terug",
-          "'n Vriend (Arjun)"
-        ]
+        "points": ["Twee fietse / sy fiets terug", "'n Vriend (Arjun)"]
       },
-      "pointsEn": [
-        "Two bicycles / his bicycle back",
-        "A friend (Arjun)"
-      ]
+      "pointsEn": ["Two bicycles / his bicycle back", "A friend (Arjun)"]
     },
     {
       "id": "AFRFAL-G7-T1-02-02-W1",
@@ -91,15 +76,9 @@
       "af": {
         "prompt": "“Haar hande is twee besige voëls.” Benoem die beeldspraak en verduidelik dit.",
         "model": "Dit is 'n metafoor. Ma se hande beweeg vinnig en heen en weer, soos voëls wat vlieg.",
-        "points": [
-          "Metafoor",
-          "Haar hande beweeg vinnig / is altyd besig, soos voëls"
-        ]
+        "points": ["Metafoor", "Haar hande beweeg vinnig / is altyd besig, soos voëls"]
       },
-      "pointsEn": [
-        "Metaphor",
-        "Her hands move quickly / are always busy, like birds"
-      ]
+      "pointsEn": ["Metaphor", "Her hands move quickly / are always busy, like birds"]
     },
     {
       "id": "AFRFAL-G7-T1-02-02-W2",
@@ -148,15 +127,9 @@
       "af": {
         "prompt": "Wat wys die einde van die uittreksel, waar elke hand bo-op die afrigter se hand kom?",
         "model": "Die span staan saam en glo in mekaar. Hulle is gereed om te veg, al is die ander span sterker.",
-        "points": [
-          "Spangees / hulle staan saam",
-          "Hulle het moed / glo hulle kan wen"
-        ]
+        "points": ["Spangees / hulle staan saam", "Hulle het moed / glo hulle kan wen"]
       },
-      "pointsEn": [
-        "Team spirit / they stand together",
-        "They have courage / believe they can win"
-      ]
+      "pointsEn": ["Team spirit / they stand together", "They have courage / believe they can win"]
     },
     {
       "id": "AFRFAL-G7-T1-02-04-W1",
@@ -187,18 +160,10 @@
       "af": {
         "prompt": "Hoe moet die stroop wees, volgens Ouma?",
         "model": "yskoud",
-        "points": [
-          "yskoud"
-        ],
-        "accept": [
-          "yskoud",
-          "baie koud",
-          "koud"
-        ]
+        "points": ["yskoud"],
+        "accept": ["yskoud", "baie koud", "koud"]
       },
-      "pointsEn": [
-        "ice-cold"
-      ]
+      "pointsEn": ["ice-cold"]
     },
     {
       "id": "AFRFAL-G7-T1-02-05-W1",
@@ -229,15 +194,9 @@
       "af": {
         "prompt": "“Ek glo die probleem is nie die skerm nie, maar hoe ons dit gebruik.” Is dit 'n feit of 'n mening? Gee 'n rede.",
         "model": "Dit is 'n mening, want dit is wat die skrywer glo (“Ek glo”) en dit kan nie bewys word nie.",
-        "points": [
-          "Mening",
-          "Dit is die skrywer se siening (“Ek glo”) / kan nie bewys word nie"
-        ]
+        "points": ["Mening", "Dit is die skrywer se siening (“Ek glo”) / kan nie bewys word nie"]
       },
-      "pointsEn": [
-        "Opinion",
-        "It is the writer's view (“I believe”) / cannot be proved"
-      ]
+      "pointsEn": ["Opinion", "It is the writer's view (“I believe”) / cannot be proved"]
     },
     {
       "id": "AFRFAL-G7-T1-02-04-W9",
@@ -285,16 +244,10 @@
       "af": {
         "prompt": "Gee die meervoud van “kind”.",
         "model": "kinders",
-        "points": [
-          "kinders"
-        ],
-        "accept": [
-          "kinders"
-        ]
+        "points": ["kinders"],
+        "accept": ["kinders"]
       },
-      "pointsEn": [
-        "kinders (children)"
-      ]
+      "pointsEn": ["kinders (children)"]
     },
     {
       "id": "AFRFAL-G7-T1-04-01-W2",
@@ -305,16 +258,10 @@
       "af": {
         "prompt": "Skryf in die verlede tyd: “Lerato maak koeksisters.”",
         "model": "Lerato het koeksisters gemaak.",
-        "points": [
-          "Lerato het koeksisters gemaak."
-        ],
-        "accept": [
-          "Lerato het koeksisters gemaak."
-        ]
+        "points": ["Lerato het koeksisters gemaak."],
+        "accept": ["Lerato het koeksisters gemaak."]
       },
-      "pointsEn": [
-        "Lerato het koeksisters gemaak. (Lerato made koeksisters.)"
-      ]
+      "pointsEn": ["Lerato het koeksisters gemaak. (Lerato made koeksisters.)"]
     },
     {
       "id": "AFRFAL-G7-T1-04-04-W1",
@@ -326,16 +273,10 @@
       "af": {
         "prompt": "Gee die vergrotende trap van “klein”.",
         "model": "kleiner",
-        "points": [
-          "kleiner"
-        ],
-        "accept": [
-          "kleiner"
-        ]
+        "points": ["kleiner"],
+        "accept": ["kleiner"]
       },
-      "pointsEn": [
-        "kleiner (smaller)"
-      ]
+      "pointsEn": ["kleiner (smaller)"]
     },
     {
       "id": "AFRFAL-G7-T1-04-03-W1",
@@ -346,18 +287,10 @@
       "af": {
         "prompt": "Gee die teenoorgestelde (antoniem) van “warm”.",
         "model": "koud",
-        "points": [
-          "koud"
-        ],
-        "accept": [
-          "koud",
-          "yskoud",
-          "koel"
-        ]
+        "points": ["koud"],
+        "accept": ["koud", "yskoud", "koel"]
       },
-      "pointsEn": [
-        "koud (cold)"
-      ]
+      "pointsEn": ["koud (cold)"]
     },
     {
       "id": "AFRFAL-G7-T2-02-01-W1",
@@ -411,10 +344,7 @@
           "Die klippies help met dreinering (die wortels vrot nie)"
         ]
       },
-      "pointsEn": [
-        "Extra water can drain out",
-        "The stones help drainage (roots do not rot)"
-      ]
+      "pointsEn": ["Extra water can drain out", "The stones help drainage (roots do not rot)"]
     },
     {
       "id": "AFRFAL-G7-T2-02-02-W2",
@@ -426,19 +356,10 @@
       "af": {
         "prompt": "Hoeveel uur son per dag het die plante ten minste nodig?",
         "model": "ses",
-        "points": [
-          "ses (uur)"
-        ],
-        "accept": [
-          "ses",
-          "6",
-          "ses uur",
-          "6 uur"
-        ]
+        "points": ["ses (uur)"],
+        "accept": ["ses", "6", "ses uur", "6 uur"]
       },
-      "pointsEn": [
-        "six (hours)"
-      ]
+      "pointsEn": ["six (hours)"]
     },
     {
       "id": "AFRFAL-G7-T2-02-02-W3",
@@ -454,10 +375,7 @@
           "Ons hoor die toeter / dit nooi mense om in te klim"
         ]
       },
-      "pointsEn": [
-        "Onomatopoeia",
-        "We hear the hooter / it invites people to get in"
-      ]
+      "pointsEn": ["Onomatopoeia", "We hear the hooter / it invites people to get in"]
     },
     {
       "id": "AFRFAL-G7-T2-02-03-W1",
@@ -468,10 +386,7 @@
       "af": {
         "prompt": "“Die wind het sy oë laat traan, het hy vir homself gesê.” Wat was die eintlike rede vir Sipho se trane?",
         "model": "Hy het gehuil omdat hy bang en bekommerd was oor sy pa wie se boot laat was, maar hy wou dit nie erken nie.",
-        "points": [
-          "Hy was bang / bekommerd oor sy pa",
-          "Hy wou nie erken dat hy huil nie"
-        ]
+        "points": ["Hy was bang / bekommerd oor sy pa", "Hy wou nie erken dat hy huil nie"]
       },
       "pointsEn": [
         "He was scared / worried about his father",
@@ -487,15 +402,9 @@
       "af": {
         "prompt": "“Ma ... so regop soos 'n mas.” Benoem die beeldspraak en verduidelik wat dit oor Ma sê.",
         "model": "Dit is 'n vergelyking. Ma het sterk en kalm gebly, al was sy bekommerd.",
-        "points": [
-          "Vergelyking",
-          "Sy was sterk / dapper / het haar emosies beheer"
-        ]
+        "points": ["Vergelyking", "Sy was sterk / dapper / het haar emosies beheer"]
       },
-      "pointsEn": [
-        "Simile",
-        "She was strong / brave / controlled her feelings"
-      ]
+      "pointsEn": ["Simile", "She was strong / brave / controlled her feelings"]
     },
     {
       "id": "AFRFAL-G7-T2-02-04-W1",
@@ -506,15 +415,9 @@
       "af": {
         "prompt": "Wanneer is koor-oefeninge, en wat gebeur met vorms wat laat ingehandig word?",
         "model": "Elke Dinsdag en Donderdag van 14:00 tot 15:00. Laat vorms word nie oorweeg nie.",
-        "points": [
-          "Dinsdae en Donderdae, 14:00 tot 15:00",
-          "Laat vorms word nie oorweeg nie"
-        ]
+        "points": ["Dinsdae en Donderdae, 14:00 tot 15:00", "Laat vorms word nie oorweeg nie"]
       },
-      "pointsEn": [
-        "Tuesdays and Thursdays, 14:00 to 15:00",
-        "Late forms are not considered"
-      ]
+      "pointsEn": ["Tuesdays and Thursdays, 14:00 to 15:00", "Late forms are not considered"]
     },
     {
       "id": "AFRFAL-G7-T2-02-04-W2",
@@ -526,9 +429,7 @@
       "af": {
         "prompt": "By wie moet die vorm ingehandig word?",
         "model": "mev. Snyman",
-        "points": [
-          "mev. Snyman (in 7B)"
-        ],
+        "points": ["mev. Snyman (in 7B)"],
         "accept": [
           "mev. Snyman",
           "mev Snyman",
@@ -538,9 +439,7 @@
           "by mev. Snyman"
         ]
       },
-      "pointsEn": [
-        "Mrs Snyman (in 7B)"
-      ]
+      "pointsEn": ["Mrs Snyman (in 7B)"]
     },
     {
       "id": "AFRFAL-G7-T2-02-04-W9",
@@ -587,17 +486,10 @@
       "af": {
         "prompt": "Skryf in die indirekte rede: Ma sê: “Ek is moeg.”",
         "model": "Ma sê dat sy moeg is.",
-        "points": [
-          "Ma sê dat sy moeg is."
-        ],
-        "accept": [
-          "Ma sê dat sy moeg is.",
-          "Ma sê sy is moeg."
-        ]
+        "points": ["Ma sê dat sy moeg is."],
+        "accept": ["Ma sê dat sy moeg is.", "Ma sê sy is moeg."]
       },
-      "pointsEn": [
-        "Ma sê dat sy moeg is. (Mother says that she is tired.)"
-      ]
+      "pointsEn": ["Ma sê dat sy moeg is. (Mother says that she is tired.)"]
     },
     {
       "id": "AFRFAL-G7-T2-04-02-W1",
@@ -608,17 +500,10 @@
       "af": {
         "prompt": "Skryf in die lydende vorm: “Sipho sien die lig.”",
         "model": "Die lig word deur Sipho gesien.",
-        "points": [
-          "Die lig word deur Sipho gesien."
-        ],
-        "accept": [
-          "Die lig word deur Sipho gesien.",
-          "Die lig word gesien deur Sipho."
-        ]
+        "points": ["Die lig word deur Sipho gesien."],
+        "accept": ["Die lig word deur Sipho gesien.", "Die lig word gesien deur Sipho."]
       },
-      "pointsEn": [
-        "The light is seen by Sipho."
-      ]
+      "pointsEn": ["The light is seen by Sipho."]
     },
     {
       "id": "AFRFAL-G7-T3-02-01-W1",
@@ -629,15 +514,9 @@
       "af": {
         "prompt": "Watter klankeffek wys dat dit net die kat was, en hoe het Jamie gevoel?",
         "model": "'n Kat wat miaau. Jamie was verlig en het gelag.",
-        "points": [
-          "'n Kat wat miaau",
-          "Verlig (hy het gelag)"
-        ]
+        "points": ["'n Kat wat miaau", "Verlig (hy het gelag)"]
       },
-      "pointsEn": [
-        "A cat meowing",
-        "Relieved (he laughed)"
-      ]
+      "pointsEn": ["A cat meowing", "Relieved (he laughed)"]
     },
     {
       "id": "AFRFAL-G7-T3-02-01-W2",
@@ -648,15 +527,9 @@
       "af": {
         "prompt": "Vergelyk Anele en Jamie se karakters in die radiodrama.",
         "model": "Anele is dapper en nuuskierig: sy wil gaan kyk. Jamie is bang en wil in sy bed bly.",
-        "points": [
-          "Anele: dapper / nuuskierig",
-          "Jamie: bang / versigtig"
-        ]
+        "points": ["Anele: dapper / nuuskierig", "Jamie: bang / versigtig"]
       },
-      "pointsEn": [
-        "Anele: brave / curious",
-        "Jamie: scared / careful"
-      ]
+      "pointsEn": ["Anele: brave / curious", "Jamie: scared / careful"]
     },
     {
       "id": "AFRFAL-G7-T3-02-02-W1",
@@ -710,10 +583,7 @@
           "Hulle sê vir akteurs hoe om op te tree of te praat"
         ]
       },
-      "pointsEn": [
-        "Stage directions",
-        "They tell actors how to act or speak"
-      ]
+      "pointsEn": ["Stage directions", "They tell actors how to act or speak"]
     },
     {
       "id": "AFRFAL-G7-T3-02-05-W1",
@@ -744,16 +614,10 @@
       "af": {
         "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van “gelukkig” te vorm.",
         "model": "ongelukkig",
-        "points": [
-          "ongelukkig"
-        ],
-        "accept": [
-          "ongelukkig"
-        ]
+        "points": ["ongelukkig"],
+        "accept": ["ongelukkig"]
       },
-      "pointsEn": [
-        "ongelukkig (unhappy)"
-      ]
+      "pointsEn": ["ongelukkig (unhappy)"]
     },
     {
       "id": "AFRFAL-G7-T4-02-01-W1",
@@ -783,15 +647,9 @@
       "af": {
         "prompt": "Watter twee sake is by die vergadering bespreek, en wie sal die saal versier?",
         "model": "Gesonder voedsel by die snoepiewinkel en die afskeid vir die Graad 7's. Pieter en Sizwe sal die saal versier.",
-        "points": [
-          "Snoepiewinkel / gesonder voedsel en die Graad 7-afskeid",
-          "Pieter en Sizwe"
-        ]
+        "points": ["Snoepiewinkel / gesonder voedsel en die Graad 7-afskeid", "Pieter en Sizwe"]
       },
-      "pointsEn": [
-        "Tuck shop / healthier food and the Grade 7 farewell",
-        "Pieter and Sizwe"
-      ]
+      "pointsEn": ["Tuck shop / healthier food and the Grade 7 farewell", "Pieter and Sizwe"]
     },
     {
       "id": "AFRFAL-G7-T4-02-03-W1",
@@ -802,15 +660,9 @@
       "af": {
         "prompt": "Hoekom vra Lerato ekstra tyd, en watter bewys stuur sy saam?",
         "model": "Sy was drie dae siek met griep. Sy het 'n doktersbrief aangeheg.",
-        "points": [
-          "Sy was siek (griep, drie dae)",
-          "'n Doktersbrief (aanhegsel)"
-        ]
+        "points": ["Sy was siek (griep, drie dae)", "'n Doktersbrief (aanhegsel)"]
       },
-      "pointsEn": [
-        "She was ill (flu, three days)",
-        "A doctor's note (attachment)"
-      ]
+      "pointsEn": ["She was ill (flu, three days)", "A doctor's note (attachment)"]
     },
     {
       "id": "AFRFAL-G7-T4-02-03-W2",
@@ -877,16 +729,10 @@
       "af": {
         "prompt": "Skryf in die bedrywende vorm: “Die vorm word deur Lerato ingevul.”",
         "model": "Lerato vul die vorm in.",
-        "points": [
-          "Lerato vul die vorm in."
-        ],
-        "accept": [
-          "Lerato vul die vorm in."
-        ]
+        "points": ["Lerato vul die vorm in."],
+        "accept": ["Lerato vul die vorm in."]
       },
-      "pointsEn": [
-        "Lerato fills in the form."
-      ]
+      "pointsEn": ["Lerato fills in the form."]
     },
     {
       "id": "AFRFAL-G7-T4-04-04-W1",
@@ -897,16 +743,10 @@
       "af": {
         "prompt": "Skryf in die ontkennende vorm: “Ruan is bang.”",
         "model": "Ruan is nie bang nie.",
-        "points": [
-          "Ruan is nie bang nie."
-        ],
-        "accept": [
-          "Ruan is nie bang nie."
-        ]
+        "points": ["Ruan is nie bang nie."],
+        "accept": ["Ruan is nie bang nie."]
       },
-      "pointsEn": [
-        "Ruan is not scared."
-      ]
+      "pointsEn": ["Ruan is not scared."]
     },
     {
       "id": "AFRFAL-G7-T4-04-04-W2",
@@ -917,18 +757,10 @@
       "af": {
         "prompt": "Maak 'n vraag van die sin: “Anele neem die flitslig.”",
         "model": "Neem Anele die flitslig?",
-        "points": [
-          "Neem Anele die flitslig?"
-        ],
-        "accept": [
-          "Neem Anele die flitslig?",
-          "Wat neem Anele?",
-          "Wie neem die flitslig?"
-        ]
+        "points": ["Neem Anele die flitslig?"],
+        "accept": ["Neem Anele die flitslig?", "Wat neem Anele?", "Wie neem die flitslig?"]
       },
-      "pointsEn": [
-        "Does Anele take the torch?"
-      ]
+      "pointsEn": ["Does Anele take the torch?"]
     }
   ]
 }

@@ -53,7 +53,7 @@ Reading passage: t1-novel (From 'The Secret Path' - Chapter 3).
 
 |                | English                                                           |
 | -------------- | ----------------------------------------------------------------- |
-| Question       | Why did Tumi take the path through the bush? Give two reasons.    |
+| Question       | Why did Emily take the path through the bush? Give two reasons.   |
 | Model answer   | It was very hot and she was tired, and the path was much shorter. |
 | Marking points | 1. It was hot / she was tired; 2. The path was shorter            |
 
@@ -63,7 +63,7 @@ Reading passage: t1-novel (From 'The Secret Path' - Chapter 3).
 
 |                | English                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------- |
-| Question       | How does Tumi feel at the end of the extract? Which words show this?                     |
+| Question       | How does Emily feel at the end of the extract? Which words show this?                    |
 | Model answer   | She is scared. "Her heart was beating fast" and she turned around "slowly, very slowly". |
 | Marking points | 1. Scared / afraid / nervous; 2. Words from the text (e.g. "her heart was beating fast") |
 
@@ -198,7 +198,7 @@ Reading passage: t2-story (Granny's Radio).
 
 |                | English                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
-| Question       | How did Sello fix the radio? How did he know what to do?                                                 |
+| Question       | How did Ethan fix the radio? How did he know what to do?                                                 |
 | Model answer   | He twisted a loose wire back into place. He remembered what his science teacher had said about circuits. |
 | Marking points | 1. He twisted the loose wire back into place; 2. He remembered his science lesson about circuits         |
 
@@ -208,7 +208,7 @@ Reading passage: t2-story (Granny's Radio).
 
 |                        | English                                                                                                                                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question               | Why did Granny call Sello "the engineer"?                                                                                                                                                                          |
+| Question               | Why did Granny call Ethan "the engineer"?                                                                                                                                                                          |
 | Model answer           | because he fixed the radio                                                                                                                                                                                         |
 | Marking points         | 1. Because he fixed the radio                                                                                                                                                                                      |
 | Accepted typed answers | because he fixed the radio; he fixed the radio; he fixed her radio; because he fixed her radio; because he repaired the radio; he repaired the radio; he made the radio work again; because he made the radio work |
@@ -362,11 +362,11 @@ Reading passage: t3-review (Review: 'Mama's Kitchen' at the Civic Theatre).
 
 Reading passage: t3-comic (Comic strip (described in words)).
 
-|                | English                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------- |
-| Question       | Why is the class laughing in Frame 3? How does Neo feel?                                                |
-| Model answer   | Neo brought one school shoe and one fluffy pink slipper. He feels embarrassed (his face is bright red). |
-| Marking points | 1. He brought a slipper instead of a shoe; 2. Embarrassed / ashamed                                     |
+|                | English                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------------------- |
+| Question       | Why is the class laughing in Frame 3? How does Jack feel?                                                |
+| Model answer   | Jack brought one school shoe and one fluffy pink slipper. He feels embarrassed (his face is bright red). |
+| Marking points | 1. He brought a slipper instead of a shoe; 2. Embarrassed / ashamed                                      |
 
 ### ENGFAL-G6-T3-02-05-W2: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
@@ -374,7 +374,7 @@ Reading passage: t3-comic (Comic strip (described in words)).
 
 |                        | English                                                                                                                                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Question               | What lesson does Neo learn?                                                                                                                                                                      |
+| Question               | What lesson does Jack learn?                                                                                                                                                                     |
 | Model answer           | to pack the night before                                                                                                                                                                         |
 | Marking points         | 1. To pack the night before (not to rush)                                                                                                                                                        |
 | Accepted typed answers | to pack the night before; pack the night before; he must pack the night before; to pack his bag the night before; pack your bag the night before; do not rush; not to rush; to look when packing |
@@ -444,11 +444,11 @@ Reading passage: t4-myth (How the Tortoise Got Its Shell (a myth)).
 
 ### ENGFAL-G6-T4-02-02-W1: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-Reading passage: t4-directions (Directions to Lerato's party).
+Reading passage: t4-directions (Directions to Sophie's party).
 
 |                        | English                                    |
 | ---------------------- | ------------------------------------------ |
-| Question               | What colour is the door of Lerato's house? |
+| Question               | What colour is the door of Sophie's house? |
 | Model answer           | blue                                       |
 | Marking points         | 1. Blue                                    |
 | Accepted typed answers | blue; it is blue; a blue door              |
@@ -457,7 +457,7 @@ Rules: spelling slips go to the parent.
 
 ### ENGFAL-G6-T4-02-02-W2: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
-Reading passage: t4-directions (Directions to Lerato's party).
+Reading passage: t4-directions (Directions to Sophie's party).
 
 |                        | English                                              |
 | ---------------------- | ---------------------------------------------------- |

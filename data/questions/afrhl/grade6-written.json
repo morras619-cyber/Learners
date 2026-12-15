@@ -42,9 +42,7 @@
       "af": {
         "prompt": "Hoe weet die leerders dat 'n by eiers in 'n gaatjie gelê het?",
         "model": "die gaatjie is toegemaak",
-        "points": [
-          "Die gaatjie is toegemaak"
-        ],
+        "points": ["Die gaatjie is toegemaak"],
         "accept": [
           "die gaatjie is toegemaak",
           "die gaatjie is toe",
@@ -56,9 +54,7 @@
           "wanneer die gaatjie toe is"
         ]
       },
-      "pointsEn": [
-        "The hole has been closed up"
-      ]
+      "pointsEn": ["The hole has been closed up"]
     },
     {
       "id": "AFRHL-G6-T1-02-01-W3",
@@ -93,10 +89,7 @@
           "'n Aanhaling (bv. \"haar maag was op 'n knop\")"
         ]
       },
-      "pointsEn": [
-        "Nervous / scared / anxious",
-        "A quotation (e.g. \"her stomach was in a knot\")"
-      ]
+      "pointsEn": ["Nervous / scared / anxious", "A quotation (e.g. \"her stomach was in a knot\")"]
     },
     {
       "id": "AFRHL-G6-T1-02-02-W2",
@@ -126,15 +119,9 @@
       "af": {
         "prompt": "Noem twee maniere waarop die advertensie mense oorreed om die skoolsak te koop.",
         "model": "Dit gebruik 'n aanhaling van 'n leerder (Thandi), en dit sê die prys is net R299 in plaas van R399, maar net tot 31 Januarie. (Ook reg: 'n vraag aan die leser, \"die beste in die land\", uitroepe, \"Moenie uitmis nie!\")",
-        "points": [
-          "Een oorredingstegniek uit die teks",
-          "'n Tweede, ander tegniek"
-        ]
+        "points": ["Een oorredingstegniek uit die teks", "'n Tweede, ander tegniek"]
       },
-      "pointsEn": [
-        "One persuasive technique from the text",
-        "A second, different technique"
-      ]
+      "pointsEn": ["One persuasive technique from the text", "A second, different technique"]
     },
     {
       "id": "AFRHL-G6-T1-02-03-W2",
@@ -146,15 +133,9 @@
       "af": {
         "prompt": "\"Die beste skoolsak in die land!\" Is dit 'n feit of 'n mening? Gee 'n rede.",
         "model": "Dit is 'n mening, want dit kan nie bewys word nie; dit is wat die maatskappy wil hê ons moet glo.",
-        "points": [
-          "Mening",
-          "Rede: dit kan nie bewys word nie"
-        ]
+        "points": ["Mening", "Rede: dit kan nie bewys word nie"]
       },
-      "pointsEn": [
-        "Opinion",
-        "Reason: it cannot be proved"
-      ]
+      "pointsEn": ["Opinion", "Reason: it cannot be proved"]
     },
     {
       "id": "AFRHL-G6-T1-02-04-W1",
@@ -165,15 +146,9 @@
       "af": {
         "prompt": "Hoekom bly Lerato skielik stil? Wat wys haar laaste woorde oor haar karakter?",
         "model": "Sy besef dat sy die hek oopgelos het. Sy is eerlik, want sy erken die fout vir Ma.",
-        "points": [
-          "Sy besef sy het die hek oopgelos",
-          "Sy is eerlik (sy erken haar fout)"
-        ]
+        "points": ["Sy besef sy het die hek oopgelos", "Sy is eerlik (sy erken haar fout)"]
       },
-      "pointsEn": [
-        "She realises she left the gate open",
-        "She is honest (she admits her mistake)"
-      ]
+      "pointsEn": ["She realises she left the gate open", "She is honest (she admits her mistake)"]
     },
     {
       "id": "AFRHL-G6-T1-02-05-W1",
@@ -185,15 +160,9 @@
       "af": {
         "prompt": "\"Die wind is 'n dief in die nag.\" Benoem die beeldspraak en verduidelik dit.",
         "model": "Dit is 'n metafoor: die wind \"steel\" die blare van die boom, soos 'n dief wat snags dinge vat.",
-        "points": [
-          "Metafoor",
-          "Die wind vat die blare stilletjies weg, soos 'n dief"
-        ]
+        "points": ["Metafoor", "Die wind vat die blare stilletjies weg, soos 'n dief"]
       },
-      "pointsEn": [
-        "Metaphor",
-        "The wind takes the leaves away quietly, like a thief"
-      ]
+      "pointsEn": ["Metaphor", "The wind takes the leaves away quietly, like a thief"]
     },
     {
       "id": "AFRHL-G6-T1-04-01-W1",
@@ -205,16 +174,10 @@
       "af": {
         "prompt": "Skryf die meervoud van \"skip\".",
         "model": "skepe",
-        "points": [
-          "Writes “skepe”"
-        ],
-        "accept": [
-          "skepe"
-        ]
+        "points": ["Writes “skepe”"],
+        "accept": ["skepe"]
       },
-      "pointsEn": [
-        "Writes “skepe”"
-      ]
+      "pointsEn": ["Writes “skepe”"]
     },
     {
       "id": "AFRHL-G6-T1-04-01-W2",
@@ -226,16 +189,10 @@
       "af": {
         "prompt": "Skryf die verkleinwoord van \"boom\".",
         "model": "boompie",
-        "points": [
-          "Writes “boompie”"
-        ],
-        "accept": [
-          "boompie"
-        ]
+        "points": ["Writes “boompie”"],
+        "accept": ["boompie"]
       },
-      "pointsEn": [
-        "Writes “boompie”"
-      ]
+      "pointsEn": ["Writes “boompie”"]
     },
     {
       "id": "AFRHL-G6-T1-04-03-W1",
@@ -246,13 +203,8 @@
       "af": {
         "prompt": "Skryf in die indirekte rede: \"Ek is moeg,\" sê Amahle.",
         "model": "Amahle sê dat sy moeg is.",
-        "points": [
-          "Amahle sê (dat) sy moeg is."
-        ],
-        "accept": [
-          "Amahle sê dat sy moeg is.",
-          "Amahle sê sy is moeg."
-        ]
+        "points": ["Amahle sê (dat) sy moeg is."],
+        "accept": ["Amahle sê dat sy moeg is.", "Amahle sê sy is moeg."]
       },
       "pointsEn": [
         "Amahle sê (dat) sy moeg is. (reported speech: \"sy\", verb at the end after \"dat\")"
@@ -268,17 +220,10 @@
       "af": {
         "prompt": "Skryf die antoniem (teenoorgestelde) van \"oud\".",
         "model": "jonk",
-        "points": [
-          "Writes “jonk”"
-        ],
-        "accept": [
-          "jonk",
-          "nuut"
-        ]
+        "points": ["Writes “jonk”"],
+        "accept": ["jonk", "nuut"]
       },
-      "pointsEn": [
-        "Writes “jonk”"
-      ]
+      "pointsEn": ["Writes “jonk”"]
     },
     {
       "id": "AFRHL-G6-T2-02-01-W1",
@@ -290,20 +235,10 @@
       "af": {
         "prompt": "Hoe lank moet die piesangbrood in die oond bak?",
         "model": "50 minute",
-        "points": [
-          "50 minute"
-        ],
-        "accept": [
-          "50 minute",
-          "vyftig minute",
-          "50 min",
-          "50 minute lank",
-          "vir 50 minute"
-        ]
+        "points": ["50 minute"],
+        "accept": ["50 minute", "vyftig minute", "50 min", "50 minute lank", "vir 50 minute"]
       },
-      "pointsEn": [
-        "50 minutes"
-      ]
+      "pointsEn": ["50 minutes"]
     },
     {
       "id": "AFRHL-G6-T2-02-01-W2",
@@ -333,15 +268,9 @@
       "af": {
         "prompt": "Hoekom het Anke se oë \"gebrand\" toe sy die uitslag sien?",
         "model": "Sy was teleurgesteld en wou huil, want sy het die hele jaar hard gewerk en wou eerste wees.",
-        "points": [
-          "Teleurgesteld / hartseer / wou huil",
-          "Sy het hard gewerk en wou eerste wees"
-        ]
+        "points": ["Teleurgesteld / hartseer / wou huil", "Sy het hard gewerk en wou eerste wees"]
       },
-      "pointsEn": [
-        "Disappointed / sad / about to cry",
-        "She worked hard and wanted to come first"
-      ]
+      "pointsEn": ["Disappointed / sad / about to cry", "She worked hard and wanted to come first"]
     },
     {
       "id": "AFRHL-G6-T2-02-02-W2",
@@ -392,18 +321,10 @@
       "af": {
         "prompt": "Watter stad sal môreoggend die koudste wees?",
         "model": "Bloemfontein",
-        "points": [
-          "Bloemfontein (1 °C)"
-        ],
-        "accept": [
-          "Bloemfontein",
-          "Bloem",
-          "bloemfontein 1 grade"
-        ]
+        "points": ["Bloemfontein (1 °C)"],
+        "accept": ["Bloemfontein", "Bloem", "bloemfontein 1 grade"]
       },
-      "pointsEn": [
-        "Bloemfontein (1 °C)"
-      ]
+      "pointsEn": ["Bloemfontein (1 °C)"]
     },
     {
       "id": "AFRHL-G6-T2-02-04-W2",
@@ -434,16 +355,10 @@
       "af": {
         "prompt": "Voeg 'n voorvoegsel by om die teenoorgestelde van \"gelukkig\" te maak.",
         "model": "ongelukkig",
-        "points": [
-          "Writes “ongelukkig”"
-        ],
-        "accept": [
-          "ongelukkig"
-        ]
+        "points": ["Writes “ongelukkig”"],
+        "accept": ["ongelukkig"]
       },
-      "pointsEn": [
-        "Writes “ongelukkig”"
-      ]
+      "pointsEn": ["Writes “ongelukkig”"]
     },
     {
       "id": "AFRHL-G6-T2-04-02-W1",
@@ -454,16 +369,10 @@
       "af": {
         "prompt": "Skryf in die verlede tyd: \"Oupa sit op sy bankie.\"",
         "model": "Oupa het op sy bankie gesit.",
-        "points": [
-          "Oupa het op sy bankie gesit."
-        ],
-        "accept": [
-          "Oupa het op sy bankie gesit."
-        ]
+        "points": ["Oupa het op sy bankie gesit."],
+        "accept": ["Oupa het op sy bankie gesit."]
       },
-      "pointsEn": [
-        "Oupa het op sy bankie gesit. (past tense: \"het\" + \"ge-\")"
-      ]
+      "pointsEn": ["Oupa het op sy bankie gesit. (past tense: \"het\" + \"ge-\")"]
     },
     {
       "id": "AFRHL-G6-T2-04-02-W2",
@@ -474,16 +383,10 @@
       "af": {
         "prompt": "Skryf in die toekomende tyd: \"Ek bak piesangbrood.\"",
         "model": "Ek sal piesangbrood bak.",
-        "points": [
-          "Ek sal piesangbrood bak."
-        ],
-        "accept": [
-          "Ek sal piesangbrood bak."
-        ]
+        "points": ["Ek sal piesangbrood bak."],
+        "accept": ["Ek sal piesangbrood bak."]
       },
-      "pointsEn": [
-        "Ek sal piesangbrood bak. (future tense: \"sal\", verb at the end)"
-      ]
+      "pointsEn": ["Ek sal piesangbrood bak. (future tense: \"sal\", verb at the end)"]
     },
     {
       "id": "AFRHL-G6-T3-02-01-W1",
@@ -499,10 +402,7 @@
           "Niemand kon die ander waarsku toe die arend kom nie"
         ]
       },
-      "pointsEn": [
-        "Nobody was on guard",
-        "Nobody could warn the others when the eagle came"
-      ]
+      "pointsEn": ["Nobody was on guard", "Nobody could warn the others when the eagle came"]
     },
     {
       "id": "AFRHL-G6-T3-02-01-W2",
@@ -533,9 +433,7 @@
       "af": {
         "prompt": "Volgens die notas, wat verduidelik 'n mite?",
         "model": "hoe of waarom iets in die natuur ontstaan het",
-        "points": [
-          "Hoe of waarom iets in die natuur ontstaan het"
-        ],
+        "points": ["Hoe of waarom iets in die natuur ontstaan het"],
         "accept": [
           "hoe of waarom iets in die natuur ontstaan het",
           "hoe iets in die natuur ontstaan het",
@@ -545,9 +443,7 @@
           "hoe of hoekom iets in die natuur ontstaan het"
         ]
       },
-      "pointsEn": [
-        "How or why something in nature came to be"
-      ]
+      "pointsEn": ["How or why something in nature came to be"]
     },
     {
       "id": "AFRHL-G6-T3-02-04-W1",
@@ -579,15 +475,9 @@
       "af": {
         "prompt": "Hoekom is Aaliyah se oë rooi in Prent 2? Wat leer sy teen die einde?",
         "model": "Sy het tot laat (21:30) na video's gekyk en is moeg. Sy leer om eers haar werk te doen en dan te speel.",
-        "points": [
-          "Sy het tot laat video's gekyk / is moeg",
-          "Eers werk, dan speel"
-        ]
+        "points": ["Sy het tot laat video's gekyk / is moeg", "Eers werk, dan speel"]
       },
-      "pointsEn": [
-        "She watched videos until late / is tired",
-        "Work first, then play"
-      ]
+      "pointsEn": ["She watched videos until late / is tired", "Work first, then play"]
     },
     {
       "id": "AFRHL-G6-T3-04-01-W1",
@@ -598,12 +488,8 @@
       "af": {
         "prompt": "Skryf in die lydende vorm: \"Die arend vang die meerkat.\"",
         "model": "Die meerkat word deur die arend gevang.",
-        "points": [
-          "Die meerkat word deur die arend gevang."
-        ],
-        "accept": [
-          "Die meerkat word deur die arend gevang."
-        ]
+        "points": ["Die meerkat word deur die arend gevang."],
+        "accept": ["Die meerkat word deur die arend gevang."]
       },
       "pointsEn": [
         "Die meerkat word deur die arend gevang. (passive voice: \"word ... deur ... gevang\")"
@@ -618,16 +504,10 @@
       "af": {
         "prompt": "Skryf in die ontkennende vorm: \"Mosa staan wag.\"",
         "model": "Mosa staan nie wag nie.",
-        "points": [
-          "Mosa staan nie wag nie."
-        ],
-        "accept": [
-          "Mosa staan nie wag nie."
-        ]
+        "points": ["Mosa staan nie wag nie."],
+        "accept": ["Mosa staan nie wag nie."]
       },
-      "pointsEn": [
-        "Mosa staan nie wag nie. (negative: double \"nie\")"
-      ]
+      "pointsEn": ["Mosa staan nie wag nie. (negative: double \"nie\")"]
     },
     {
       "id": "AFRHL-G6-T3-04-02-W1",
@@ -639,18 +519,10 @@
       "af": {
         "prompt": "Skryf een woord vir: iemand wat boeke skryf.",
         "model": "skrywer",
-        "points": [
-          "Writes “skrywer”"
-        ],
-        "accept": [
-          "skrywer",
-          "outeur",
-          "skryfster"
-        ]
+        "points": ["Writes “skrywer”"],
+        "accept": ["skrywer", "outeur", "skryfster"]
       },
-      "pointsEn": [
-        "Writes “skrywer”"
-      ]
+      "pointsEn": ["Writes “skrywer”"]
     },
     {
       "id": "AFRHL-G6-T4-02-01-W1",
@@ -700,18 +572,10 @@
       "af": {
         "prompt": "Langs watter gebou is die biblioteek?",
         "model": "die bakkery",
-        "points": [
-          "Die bakkery"
-        ],
-        "accept": [
-          "die bakkery",
-          "bakkery",
-          "langs die bakkery"
-        ]
+        "points": ["Die bakkery"],
+        "accept": ["die bakkery", "bakkery", "langs die bakkery"]
       },
-      "pointsEn": [
-        "The bakery"
-      ]
+      "pointsEn": ["The bakery"]
     },
     {
       "id": "AFRHL-G6-T4-02-02-W2",
@@ -723,9 +587,7 @@
       "af": {
         "prompt": "Waar moet jy die straat oorsteek?",
         "model": "by die voetoorgang",
-        "points": [
-          "By die voetoorgang"
-        ],
+        "points": ["By die voetoorgang"],
         "accept": [
           "by die voetoorgang",
           "voetoorgang",
@@ -735,9 +597,7 @@
           "by die polisiekantoor"
         ]
       },
-      "pointsEn": [
-        "At the pedestrian crossing"
-      ]
+      "pointsEn": ["At the pedestrian crossing"]
     },
     {
       "id": "AFRHL-G6-T4-02-03-W1",
@@ -749,15 +609,9 @@
       "af": {
         "prompt": "\"Die bome buig soos ou mense.\" Benoem die beeldspraak en verduidelik dit.",
         "model": "Dit is 'n vergelyking (met \"soos\"): die bome buig in die wind soos ou, moeë mense wat krom loop.",
-        "points": [
-          "Vergelyking",
-          "Die bome buig in die wind soos ou, moeë mense"
-        ]
+        "points": ["Vergelyking", "Die bome buig in die wind soos ou, moeë mense"]
       },
-      "pointsEn": [
-        "Simile",
-        "The trees bend in the wind like old, tired people"
-      ]
+      "pointsEn": ["Simile", "The trees bend in the wind like old, tired people"]
     },
     {
       "id": "AFRHL-G6-T4-02-03-W2",
@@ -769,18 +623,10 @@
       "af": {
         "prompt": "Skryf een voorbeeld van onomatopee (klanknabootsing) uit die gedig.",
         "model": "drup",
-        "points": [
-          "Writes “drup”"
-        ],
-        "accept": [
-          "drup",
-          "klap",
-          "woe-oe"
-        ]
+        "points": ["Writes “drup”"],
+        "accept": ["drup", "klap", "woe-oe"]
       },
-      "pointsEn": [
-        "Writes “drup”"
-      ]
+      "pointsEn": ["Writes “drup”"]
     },
     {
       "id": "AFRHL-G6-T4-04-01-W1",
@@ -792,16 +638,10 @@
       "af": {
         "prompt": "Skryf die oortreffende trap van \"goed\".",
         "model": "beste",
-        "points": [
-          "Writes “beste”"
-        ],
-        "accept": [
-          "beste"
-        ]
+        "points": ["Writes “beste”"],
+        "accept": ["beste"]
       },
-      "pointsEn": [
-        "Writes “beste”"
-      ]
+      "pointsEn": ["Writes “beste”"]
     },
     {
       "id": "AFRHL-G6-T4-04-02-W1",
@@ -813,16 +653,10 @@
       "af": {
         "prompt": "Watter woord is die voorsetsel? \"Die kat slaap onder die bed.\"",
         "model": "onder",
-        "points": [
-          "Writes “onder”"
-        ],
-        "accept": [
-          "onder"
-        ]
+        "points": ["Writes “onder”"],
+        "accept": ["onder"]
       },
-      "pointsEn": [
-        "Writes “onder”"
-      ]
+      "pointsEn": ["Writes “onder”"]
     },
     {
       "id": "AFRHL-G6-T4-03-02-W1",

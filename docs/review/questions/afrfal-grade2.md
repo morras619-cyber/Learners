@@ -28,9 +28,9 @@ Written for this app, not copied from a book.
 
 ### Passage g2t3-idee
 
-**Naledi se idee**
+**Priya se idee**
 
-> Naledi wil musiek maak, maar sy het nie 'n instrument nie. Sy kyk in die asblik. Daar is 'n ou houer en 'n paar bottelproppe. Naledi kry 'n idee! Sy sit die proppe in die houer en maak die deksel toe. Sy skud die houer. Dit maak lekker musiek. Haar broer sê: “Wat 'n slim oplossing!”
+> Priya wil musiek maak, maar sy het nie 'n instrument nie. Sy kyk in die asblik. Daar is 'n ou houer en 'n paar bottelproppe. Priya kry 'n idee! Sy sit die proppe in die houer en maak die deksel toe. Sy skud die houer. Dit maak lekker musiek. Haar broer sê: “Wat 'n slim oplossing!”
 
 ### Passage g2t3-kos
 
@@ -40,9 +40,9 @@ Written for this app, not copied from a book.
 
 ### Passage g2t3-spinnekop
 
-**Kagiso is bang**
+**Liam is bang**
 
-> Kagiso sien 'n groot spinnekop in die badkamer. Hy skree en hardloop uit. Hy skud van skrik. Sy pa kom kyk. Pa sê: “Moenie bang wees nie. Hierdie spinnekop maak jou nie seer nie.” Pa sit die spinnekop buite in die tuin. Nou voel Kagiso weer kalm.
+> Liam sien 'n groot spinnekop in die badkamer. Hy skree en hardloop uit. Hy skud van skrik. Sy pa kom kyk. Pa sê: “Moenie bang wees nie. Hierdie spinnekop maak jou nie seer nie.” Pa sit die spinnekop buite in die tuin. Nou voel Liam weer kalm.
 
 ### Passage g2t4-potlood
 
@@ -9971,13 +9971,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-idee                                                          |
-| Question                 | Wat wil Naledi maak?                                               |
+| Question                 | Wat wil Priya maak?                                                |
 | Option a                 | 'n koek                                                            |
 | Option b ✔               | musiek                                                             |
 | Option c                 | 'n halssnoer                                                       |
 | Answer                   | musiek                                                             |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Naledi wil musiek maak.”                             |
+| Why (after answering)    | Die teks sê: “Priya wil musiek maak.”                              |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -9986,7 +9986,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-idee                                                          |
-| Question                 | Waar kyk Naledi?                                                   |
+| Question                 | Waar kyk Priya?                                                    |
 | Option a                 | in die kas                                                         |
 | Option b                 | onder die bed                                                      |
 | Option c ✔               | in die asblik                                                      |
@@ -10016,7 +10016,7 @@ The gap is shown as `___`.
 |                                  | Afrikaans                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | Passage                          | g2t3-idee                                                                                   |
-| Question                         | Eers het Naledi 'n instrument.                                                              |
+| Question                         | Eers het Priya 'n instrument.                                                               |
 | Answer                           | Onwaar                                                                                      |
 | Hint                             | Lees die eerste sin baie mooi.                                                              |
 | Why (after answering)            | Die teks sê: “Sy het nie 'n instrument nie.” Sy maak self een.                              |
@@ -10024,30 +10024,30 @@ The gap is shown as `___`.
 
 ### AFRFAL-G2-T3-03-06-Q5: Choose one
 
-|                          | Afrikaans                                                           |
-| ------------------------ | ------------------------------------------------------------------- |
-| Passage                  | g2t3-idee                                                           |
-| Question                 | Wat dink haar broer?                                                |
-| Option a                 | Die houer is vuil                                                   |
-| Option b ✔               | Naledi is slim                                                      |
-| Option c                 | Die musiek is te hard                                               |
-| Answer                   | Naledi is slim                                                      |
-| Hint                     | Lees wat haar broer sê.                                             |
-| Why (after answering)    | Haar broer sê: “Wat 'n slim oplossing!” Hy dink dus Naledi is slim. |
-| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.  |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.  |
+|                          | Afrikaans                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Passage                  | g2t3-idee                                                          |
+| Question                 | Wat dink haar broer?                                               |
+| Option a                 | Die houer is vuil                                                  |
+| Option b ✔               | Priya is slim                                                      |
+| Option c                 | Die musiek is te hard                                              |
+| Answer                   | Priya is slim                                                      |
+| Hint                     | Lees wat haar broer sê.                                            |
+| Why (after answering)    | Haar broer sê: “Wat 'n slim oplossing!” Hy dink dus Priya is slim. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
 ### AFRFAL-G2-T3-03-06-Q6: Choose one
 
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-idee                                                          |
-| Question                 | Wat doen Naledi met die houer?                                     |
+| Question                 | Wat doen Priya met die houer?                                      |
 | Option a ✔               | sy skud dit                                                        |
 | Option b                 | sy gooi dit weg                                                    |
 | Option c                 | sy verf dit                                                        |
 | Answer                   | sy skud dit                                                        |
-| Hint                     | Lees wat Naledi doen nadat sy die deksel toemaak.                  |
+| Hint                     | Lees wat Priya doen nadat sy die deksel toemaak.                   |
 | Why (after answering)    | Die teks sê: “Sy skud die houer.”                                  |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
@@ -10059,7 +10059,7 @@ The gap is shown as `___`.
 | Passage                         | g2t3-idee                                                                      |
 | Question                        | Die houer maak lekker musiek.                                                  |
 | Answer                          | Waar                                                                           |
-| Hint                            | Lees wat gebeur as Naledi die houer skud.                                      |
+| Hint                            | Lees wat gebeur as Priya die houer skud.                                       |
 | Why (after answering)           | Die teks sê: “Dit maak lekker musiek.”                                         |
 | Mix-up if false: MISSED_IN_TEXT | Sê 'n ware sin is vals: het dalk die sin in die teks gemis of verkeerd gelees. |
 
@@ -10068,12 +10068,12 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                             |
 | ------------------------ | --------------------------------------------------------------------- |
 | Passage                  | g2t3-idee                                                             |
-| Question                 | Wat maak Naledi toe?                                                  |
+| Question                 | Wat maak Priya toe?                                                   |
 | Option a                 | die deur                                                              |
 | Option b ✔               | die deksel                                                            |
 | Option c                 | die boek                                                              |
 | Answer                   | die deksel                                                            |
-| Hint                     | Lees wat Naledi met die proppe doen.                                  |
+| Hint                     | Lees wat Priya met die proppe doen.                                   |
 | Why (after answering)    | Die teks sê: “Sy sit die proppe in die houer en maak die deksel toe.” |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.    |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.    |
@@ -10194,13 +10194,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-spinnekop                                                     |
-| Question                 | Wat sien Kagiso?                                                   |
+| Question                 | Wat sien Liam?                                                     |
 | Option a                 | 'n slang                                                           |
 | Option b                 | 'n hond                                                            |
 | Option c ✔               | 'n spinnekop                                                       |
 | Answer                   | 'n spinnekop                                                       |
 | Hint                     | Lees die eerste sin.                                               |
-| Why (after answering)    | Die teks sê: “Kagiso sien 'n groot spinnekop in die badkamer.”     |
+| Why (after answering)    | Die teks sê: “Liam sien 'n groot spinnekop in die badkamer.”       |
 | Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie. |
 
@@ -10224,7 +10224,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-spinnekop                                                     |
-| Question                 | Wie kom help vir Kagiso?                                           |
+| Question                 | Wie kom help vir Liam?                                             |
 | Option a                 | sy ma                                                              |
 | Option b ✔               | sy pa                                                              |
 | Option c                 | sy juffrou                                                         |
@@ -10250,13 +10250,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Passage                  | g2t3-spinnekop                                                                                                  |
-| Question                 | Hoe voel Kagiso aan die einde?                                                                                  |
+| Question                 | Hoe voel Liam aan die einde?                                                                                    |
 | Option a                 | bang                                                                                                            |
 | Option b                 | kwaad                                                                                                           |
 | Option c ✔               | kalm                                                                                                            |
 | Answer                   | kalm                                                                                                            |
 | Hint                     | Lees die laaste sin.                                                                                            |
-| Why (after answering)    | Die teks sê: “Nou voel Kagiso weer kalm.” Eers was hy bang.                                                     |
+| Why (after answering)    | Die teks sê: “Nou voel Liam weer kalm.” Eers was hy bang.                                                       |
 | Mix-up if a: ORDER_MIXED | Verwar wat eerste en wat later in die teks gebeur, bv. hoe iemand eers voel en hoe hy of sy aan die einde voel. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê nie.                                              |
 
@@ -10265,7 +10265,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                  |
 | ------------------------ | -------------------------------------------------------------------------- |
 | Passage                  | g2t3-spinnekop                                                             |
-| Question                 | Wat doen Kagiso eerste?                                                    |
+| Question                 | Wat doen Liam eerste?                                                      |
 | Option a ✔               | hy skree en hardloop uit                                                   |
 | Option b                 | hy sit die spinnekop buite                                                 |
 | Option c                 | hy gaan slaap                                                              |
@@ -10291,7 +10291,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                          |
 | ------------------------ | ------------------------------------------------------------------ |
 | Passage                  | g2t3-spinnekop                                                     |
-| Question                 | Wat sê Pa vir Kagiso?                                              |
+| Question                 | Wat sê Pa vir Liam?                                                |
 | Option a                 | Ons moet die deur toemaak.                                         |
 | Option b ✔               | Moenie bang wees nie.                                              |
 | Option c                 | Hardloop gou weg!                                                  |

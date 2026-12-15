@@ -60,17 +60,17 @@ Written for this app, not copied from a book.
 
 **Who will help?**
 
-> Zola had a big bucket of water to carry home. "Who will help me?" she asked.
+> Aaliyah had a big bucket of water to carry home. "Who will help me?" she asked.
 >
 > "Not me," said Brother. "I am busy."
 >
 > "Not me," said Sister. "I am tired."
 >
-> So Zola carried it alone, step by step. That night, she made sweet tea with the water. "Who wants tea?" she asked.
+> So Aaliyah carried it alone, step by step. That night, she made sweet tea with the water. "Who wants tea?" she asked.
 >
 > "Me!" said everyone.
 >
-> Zola laughed. "Next time, help me carry the water!"
+> Aaliyah laughed. "Next time, help me carry the water!"
 
 ### Passage bridge
 
@@ -262,7 +262,7 @@ Written for this app, not copied from a book.
 
 **Where is the shoe?**
 
-> Ama couldn't find her shoe. "Where is it?" she asked.
+> Priya couldn't find her shoe. "Where is it?" she asked.
 >
 > She looked under Dad's bed. It wasn't there. She looked in the bath. It wasn't there.
 >
@@ -279,15 +279,15 @@ Written for this app, not copied from a book.
 
 ### Passage kite
 
-**Musa's kite**
+**Liam's kite**
 
-> Musa made a kite from paper and two sticks. He ran with it, but it fell down.
+> Liam made a kite from paper and two sticks. He ran with it, but it fell down.
 >
-> "Add a long tail," said his sister Lindi.
+> "Add a long tail," said his sister Sophie.
 >
-> Musa tied old ribbons to the kite. He ran again. This time the wind lifted the kite high into the sky.
+> Liam tied old ribbons to the kite. He ran again. This time the wind lifted the kite high into the sky.
 >
-> "It flies!" Musa shouted. Lindi clapped her hands.
+> "It flies!" Liam shouted. Sophie clapped her hands.
 
 ### Passage birds
 
@@ -360,9 +360,9 @@ Written for this app, not copied from a book.
 
 **The blue cup**
 
-> Tumi knocked Gran's blue cup off the table. It broke into three pieces.
+> Maya knocked Gran's blue cup off the table. It broke into three pieces.
 >
-> Tumi hid the pieces in the bin. Later, Gran looked everywhere for her cup. Tumi felt bad.
+> Maya hid the pieces in the bin. Later, Gran looked everywhere for her cup. Maya felt bad.
 >
 > "Gran, I broke your cup," she said quietly.
 >
@@ -418,7 +418,7 @@ Written for this app, not copied from a book.
 
 **Whose ball?**
 
-> Neo and Pule found a ball in the park. "It's mine!" said Neo. "No, I saw it first!" said Pule. They pulled and pulled.
+> Arjun and Pule found a ball in the park. "It's mine!" said Arjun. "No, I saw it first!" said Pule. They pulled and pulled.
 >
 > A girl came past. "That's my ball," she said. "But you can both play with me."
 >
@@ -1612,24 +1612,24 @@ The gap is shown as `___`.
 | Option b                        | Dad is lying in the bed                                                  |
 | Option c                        | many beds for many dads                                                  |
 | Answer                          | the bed that belongs to Dad                                              |
-| Hint                            | Read the sentence. Whose bed did Ama look under?                         |
+| Hint                            | Read the sentence. Whose bed did Priya look under?                       |
 | Why (after answering)           | Dad's bed: the 's shows that the bed belongs to Dad.                     |
 | Mix-up if b: SHORT_FORM_MEANING | Mixed up which two words the short form (with an apostrophe) stands for. |
 | Mix-up if c: APOSTROPHE         | Left out the apostrophe or put it in another place.                      |
 
 ### ENGHL-G3-T1-03-04-Q6: Choose all that apply
 
-|                       | English                                                                          |
-| --------------------- | -------------------------------------------------------------------------------- |
-| Passage               | shoe                                                                             |
-| Question              | Tap the words Ama says.                                                          |
-| Option a ✔            | Where is it?                                                                     |
-| Option b              | It wasn't there.                                                                 |
-| Option c ✔            | There it is!                                                                     |
-| Option d              | Rex was fast asleep                                                              |
-| Answer                | Where is it?, There it is!                                                       |
-| Hint                  | Look for the inverted commas.                                                    |
-| Why (after answering) | Ama says the words inside the inverted commas: "Where is it?" and "There it is!" |
+|                       | English                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Passage               | shoe                                                                               |
+| Question              | Tap the words Priya says.                                                          |
+| Option a ✔            | Where is it?                                                                       |
+| Option b              | It wasn't there.                                                                   |
+| Option c ✔            | There it is!                                                                       |
+| Option d              | Rex was fast asleep                                                                |
+| Answer                | Where is it?, There it is!                                                         |
+| Hint                  | Look for the inverted commas.                                                      |
+| Why (after answering) | Priya says the words inside the inverted commas: "Where is it?" and "There it is!" |
 
 ### ENGHL-G3-T1-03-04-Q7: Word bank
 
@@ -1828,12 +1828,12 @@ The gap is shown as `___`.
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | kite                                                                                                   |
 | Question                        | Why did the kite fall down?                                                                            |
-| Option a                        | Musa ran too slowly.                                                                                   |
+| Option a                        | Liam ran too slowly.                                                                                   |
 | Option b                        | The sticks were broken.                                                                                |
 | Option c ✔                      | It had no tail.                                                                                        |
 | Answer                          | It had no tail.                                                                                        |
-| Hint                            | What did Lindi tell Musa to add?                                                                       |
-| Why (after answering)           | Lindi said to add a tail. With a tail, the kite flew.                                                  |
+| Hint                            | What did Sophie tell Liam to add?                                                                      |
+| Why (after answering)           | Sophie said to add a tail. With a tail, the kite flew.                                                 |
 | Mix-up if a: NO_STORY_CLUE      | Chose an idea that has no clue in the story to back it up.                                             |
 | Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
@@ -1842,13 +1842,13 @@ The gap is shown as `___`.
 |                            | English                                                             |
 | -------------------------- | ------------------------------------------------------------------- |
 | Passage                    | kite                                                                |
-| Question                   | What might Musa do tomorrow?                                        |
+| Question                   | What might Liam do tomorrow?                                        |
 | Option a ✔                 | Fly his kite again.                                                 |
 | Option b                   | Throw his kite away.                                                |
 | Option c                   | Cut the tail off.                                                   |
 | Answer                     | Fly his kite again.                                                 |
-| Hint                       | How does Musa feel at the end?                                      |
-| Why (after answering)      | Musa was happy that his kite flew, so he will want to fly it again. |
+| Hint                       | How does Liam feel at the end?                                      |
+| Why (after answering)      | Liam was happy that his kite flew, so he will want to fly it again. |
 | Mix-up if b: NO_STORY_CLUE | Chose an idea that has no clue in the story to back it up.          |
 | Mix-up if c: NO_STORY_CLUE | Chose an idea that has no clue in the story to back it up.          |
 
@@ -1857,14 +1857,14 @@ The gap is shown as `___`.
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | kite                                                                                                   |
-| Question                        | Why did Lindi clap her hands?                                                                          |
+| Question                        | Why did Sophie clap her hands?                                                                         |
 | Option a ✔                      | Because she was glad the kite flew.                                                                    |
 | Option b                        | Because her hands were cold.                                                                           |
-| Option c                        | Because Musa fell down.                                                                                |
+| Option c                        | Because Liam fell down.                                                                                |
 | Option d                        | Because she wanted the kite.                                                                           |
 | Answer                          | Because she was glad the kite flew.                                                                    |
 | Hint                            | What had just happened when she clapped?                                                               |
-| Why (after answering)           | The kite flew high, and Lindi clapped because she was glad.                                            |
+| Why (after answering)           | The kite flew high, and Sophie clapped because she was glad.                                           |
 | Mix-up if b: NO_STORY_CLUE      | Chose an idea that has no clue in the story to back it up.                                             |
 | Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if d: NO_STORY_CLUE      | Chose an idea that has no clue in the story to back it up.                                             |
@@ -1874,10 +1874,10 @@ The gap is shown as `___`.
 |                                     | English                                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                             | kite                                                                                                   |
-| Question                            | Lindi gave Musa a good idea.                                                                           |
+| Question                            | Sophie gave Liam a good idea.                                                                          |
 | Answer                              | True                                                                                                   |
-| Hint                                | What did Lindi say? What happened after that?                                                          |
-| Why (after answering)               | True. Lindi said to add a tail, and then the kite flew.                                                |
+| Hint                                | What did Sophie say? What happened after that?                                                         |
+| Why (after answering)               | True. Sophie said to add a tail, and then the kite flew.                                               |
 | Mix-up if false: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 ## ENGHL-G3-T1-03-08
@@ -1914,12 +1914,12 @@ The gap is shown as `___`.
 | --------------------------- | ----------------------------------------------------------------------------------------- |
 | Passage                     | help                                                                                      |
 | Question                    | The main character in this story is ___.                                                  |
-| Option a ✔                  | Zola                                                                                      |
+| Option a ✔                  | Aaliyah                                                                                   |
 | Option b                    | Brother                                                                                   |
 | Option c                    | Sister                                                                                    |
-| Answer                      | Zola                                                                                      |
+| Answer                      | Aaliyah                                                                                   |
 | Hint                        | Who is in the story from start to end?                                                    |
-| Why (after answering)       | Zola is in the whole story. Brother and Sister are only in part of it.                    |
+| Why (after answering)       | Aaliyah is in the whole story. Brother and Sister are only in part of it.                 |
 | Mix-up if b: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 | Mix-up if c: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 
@@ -1946,12 +1946,12 @@ The gap is shown as `___`.
 | --------------------------- | ----------------------------------------------------------------------------------------- |
 | Passage                     | kite                                                                                      |
 | Question                    | Who is the main character?                                                                |
-| Option a                    | Lindi                                                                                     |
+| Option a                    | Sophie                                                                                    |
 | Option b                    | the wind                                                                                  |
-| Option c ✔                  | Musa                                                                                      |
-| Answer                      | Musa                                                                                      |
+| Option c ✔                  | Liam                                                                                      |
+| Answer                      | Liam                                                                                      |
 | Hint                        | Who is in the story from start to end?                                                    |
-| Why (after answering)       | The story is about Musa and his kite.                                                     |
+| Why (after answering)       | The story is about Liam and his kite.                                                     |
 | Mix-up if a: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 | Mix-up if b: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 
@@ -1961,10 +1961,10 @@ The gap is shown as `___`.
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | Passage                              | kite                                                                                                   |
 | Question                             | What is the story mostly about?                                                                        |
-| Option a ✔                           | Musa gets his kite to fly.                                                                             |
-| Option b                             | Lindi claps her hands.                                                                                 |
-| Option c                             | Musa buys a new kite.                                                                                  |
-| Answer                               | Musa gets his kite to fly.                                                                             |
+| Option a ✔                           | Liam gets his kite to fly.                                                                             |
+| Option b                             | Sophie claps her hands.                                                                                |
+| Option c                             | Liam buys a new kite.                                                                                  |
+| Answer                               | Liam gets his kite to fly.                                                                             |
 | Hint                                 | Think about the start and the end.                                                                     |
 | Why (after answering)                | At the start the kite falls. At the end it flies.                                                      |
 | Mix-up if b: SMALL_PART_AS_MAIN_IDEA | Chose one small part of the story instead of what the whole story is about.                            |
@@ -1978,7 +1978,7 @@ The gap is shown as `___`.
 | Question                    | What is this story's title?                                                               |
 | Option a                    | There it is!                                                                              |
 | Option b ✔                  | Where is the shoe?                                                                        |
-| Option c                    | Ama                                                                                       |
+| Option c                    | Priya                                                                                     |
 | Answer                      | Where is the shoe?                                                                        |
 | Hint                        | A title names the whole story.                                                            |
 | Why (after answering)       | The title is at the top: Where is the shoe?                                               |
@@ -1993,7 +1993,7 @@ The gap is shown as `___`.
 | Question                       | Rex is the main character.                                                                |
 | Answer                         | False                                                                                     |
 | Hint                           | Who is looking for something from start to end?                                           |
-| Why (after answering)          | False. Ama is the main character. Rex is only at the end.                                 |
+| Why (after answering)          | False. Priya is the main character. Rex is only at the end.                               |
 | Mix-up if true: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 
 ## ENGHL-G3-T1-03-09
@@ -2006,7 +2006,7 @@ The gap is shown as `___`.
 | Question              | Who said, "I am tired"?                |
 | Option a ✔            | Sister                                 |
 | Option b              | Brother                                |
-| Option c              | Zola                                   |
+| Option c              | Aaliyah                                |
 | Answer                | Sister                                 |
 | Hint                  | Look for the words in inverted commas. |
 | Why (after answering) | "Not me," said Sister. "I am tired."   |
@@ -2017,10 +2017,10 @@ The gap is shown as `___`.
 | --------------------- | -------------------------------------------------------- |
 | Passage               | help                                                     |
 | Question              | What is the story mostly about?                          |
-| Option a ✔            | Nobody helps Zola, but all want tea.                     |
-| Option b              | Zola drinks all the tea.                                 |
+| Option a ✔            | Nobody helps Aaliyah, but all want tea.                  |
+| Option b              | Aaliyah drinks all the tea.                              |
 | Option c              | Brother carries the water.                               |
-| Answer                | Nobody helps Zola, but all want tea.                     |
+| Answer                | Nobody helps Aaliyah, but all want tea.                  |
 | Hint                  | What happens at the start and the end?                   |
 | Why (after answering) | Nobody helps with the water, but everyone wants the tea. |
 
@@ -2029,7 +2029,7 @@ The gap is shown as `___`.
 |                       | English                            |
 | --------------------- | ---------------------------------- |
 | Passage               | help                               |
-| Question              | What does Zola make?               |
+| Question              | What does Aaliyah make?            |
 | Option a ✔            | sweet tea                          |
 | Option b              | soup                               |
 | Option c              | bread                              |
@@ -2045,26 +2045,26 @@ The gap is shown as `___`.
 | Question                             | What is the story mostly about?                                                                        |
 | Option a                             | Rex sleeps in his basket.                                                                              |
 | Option b                             | Dad buys new shoes.                                                                                    |
-| Option c ✔                           | Ama looks for her shoe.                                                                                |
-| Answer                               | Ama looks for her shoe.                                                                                |
-| Hint                                 | What does Ama do in the whole story?                                                                   |
-| Why (after answering)                | Ama looks everywhere for her shoe and finds it at the end.                                             |
+| Option c ✔                           | Priya looks for her shoe.                                                                              |
+| Answer                               | Priya looks for her shoe.                                                                              |
+| Hint                                 | What does Priya do in the whole story?                                                                 |
+| Why (after answering)                | Priya looks everywhere for her shoe and finds it at the end.                                           |
 | Mix-up if a: SMALL_PART_AS_MAIN_IDEA | Chose one small part of the story instead of what the whole story is about.                            |
 | Mix-up if b: DETAIL_NOT_IN_TEXT      | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
 ### ENGHL-G3-T1-03-09-Q5: Choose all that apply
 
-|                       | English                                                |
-| --------------------- | ------------------------------------------------------ |
-| Passage               | kite                                                   |
-| Question              | Tap the words someone says.                            |
-| Option a ✔            | Add a long tail                                        |
-| Option b ✔            | It flies!                                              |
-| Option c              | Lindi clapped her hands.                               |
-| Option d              | Musa made a kite                                       |
-| Answer                | Add a long tail, It flies!                             |
-| Hint                  | Look for the inverted commas.                          |
-| Why (after answering) | Lindi says "Add a long tail" and Musa says "It flies!" |
+|                       | English                                                 |
+| --------------------- | ------------------------------------------------------- |
+| Passage               | kite                                                    |
+| Question              | Tap the words someone says.                             |
+| Option a ✔            | Add a long tail                                         |
+| Option b ✔            | It flies!                                               |
+| Option c              | Sophie clapped her hands.                               |
+| Option d              | Liam made a kite                                        |
+| Answer                | Add a long tail, It flies!                              |
+| Hint                  | Look for the inverted commas.                           |
+| Why (after answering) | Sophie says "Add a long tail" and Liam says "It flies!" |
 
 ### ENGHL-G3-T1-03-09-Q6: Choose one
 
@@ -2086,13 +2086,13 @@ The gap is shown as `___`.
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | kite                                                                                                   |
-| Question                        | Lindi is Musa's ___.                                                                                   |
+| Question                        | Sophie is Liam's ___.                                                                                  |
 | Option a                        | friend                                                                                                 |
 | Option b ✔                      | sister                                                                                                 |
 | Option c                        | mother                                                                                                 |
 | Answer                          | sister                                                                                                 |
-| Hint                            | Read the line where Lindi first speaks.                                                                |
-| Why (after answering)           | The story says: said his sister Lindi.                                                                 |
+| Hint                            | Read the line where Sophie first speaks.                                                               |
+| Why (after answering)           | The story says: said his sister Sophie.                                                                |
 | Mix-up if a: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if c: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
@@ -2126,23 +2126,23 @@ The gap is shown as `___`.
 
 ### ENGHL-G3-T1-03-10-Q2: Choose one
 
-|                       | English                                                    |
-| --------------------- | ---------------------------------------------------------- |
-| Passage               | help                                                       |
-| Question              | What does carried mean here?                               |
-| Option a ✔            | took it along with her                                     |
-| Option b              | threw it away                                              |
-| Option c              | drank it                                                   |
-| Answer                | took it along with her                                     |
-| Hint                  | Read the sentence again. What did Zola do with the bucket? |
-| Why (after answering) | She carried the bucket: she took it home with her.         |
+|                       | English                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| Passage               | help                                                          |
+| Question              | What does carried mean here?                                  |
+| Option a ✔            | took it along with her                                        |
+| Option b              | threw it away                                                 |
+| Option c              | drank it                                                      |
+| Answer                | took it along with her                                        |
+| Hint                  | Read the sentence again. What did Aaliyah do with the bucket? |
+| Why (after answering) | She carried the bucket: she took it home with her.            |
 
 ### ENGHL-G3-T1-03-10-Q3: Choose one
 
 |                                 | English                                                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                         | help                                                                                                   |
-| Question                        | Why did Zola carry it alone?                                                                           |
+| Question                        | Why did Aaliyah carry it alone?                                                                        |
 | Option a ✔                      | Nobody would help her.                                                                                 |
 | Option b                        | The bucket was very small.                                                                             |
 | Option c                        | She wanted to be alone.                                                                                |
@@ -2157,7 +2157,7 @@ The gap is shown as `___`.
 |                       | English                                     |
 | --------------------- | ------------------------------------------- |
 | Passage               | help                                        |
-| Question              | Zola carried the water step by ___.         |
+| Question              | Aaliyah carried the water step by ___.      |
 | Option a ✔            | step                                        |
 | Option b              | stop                                        |
 | Option c              | stem                                        |
@@ -2245,7 +2245,7 @@ The gap is shown as `___`.
 |                       | English                                                       |
 | --------------------- | ------------------------------------------------------------- |
 | Passage               | help                                                          |
-| Question              | Which question does Zola ask twice?                           |
+| Question              | Which question does Aaliyah ask twice?                        |
 | Option a ✔            | Who will...?                                                  |
 | Option b              | Where is...?                                                  |
 | Option c              | Can I...?                                                     |
@@ -2344,26 +2344,26 @@ The gap is shown as `___`.
 |                       | English                             |
 | --------------------- | ----------------------------------- |
 | Passage               | help                                |
-| Question              | What lesson does Zola teach?        |
+| Question              | What lesson does Aaliyah teach?     |
 | Option a ✔            | Help others, then share.            |
 | Option b              | Drink lots of tea.                  |
 | Option c              | Never carry water.                  |
 | Answer                | Help others, then share.            |
-| Hint                  | Read what Zola says at the end.     |
+| Hint                  | Read what Aaliyah says at the end.  |
 | Why (after answering) | Next time, help me carry the water! |
 
 ### ENGHL-G3-T1-03-12-Q2: Choose one
 
-|                       | English                  |
-| --------------------- | ------------------------ |
-| Passage               | help                     |
-| Question              | At the end, how is Zola? |
-| Option a ✔            | She finds it funny.      |
-| Option b              | She is very angry.       |
-| Option c              | She is scared.           |
-| Answer                | She finds it funny.      |
-| Hint                  | Read the last line.      |
-| Why (after answering) | Zola laughed.            |
+|                       | English                     |
+| --------------------- | --------------------------- |
+| Passage               | help                        |
+| Question              | At the end, how is Aaliyah? |
+| Option a ✔            | She finds it funny.         |
+| Option b              | She is very angry.          |
+| Option c              | She is scared.              |
+| Answer                | She finds it funny.         |
+| Hint                  | Read the last line.         |
+| Why (after answering) | Aaliyah laughed.            |
 
 ### ENGHL-G3-T1-03-12-Q3: Choose one
 
@@ -2431,7 +2431,7 @@ The gap is shown as `___`.
 | Question                       | The story is mostly about Gran.                                                           |
 | Answer                         | False                                                                                     |
 | Hint                           | Who breaks the cup and decides what to do?                                                |
-| Why (after answering)          | False. The story is mostly about Tumi.                                                    |
+| Why (after answering)          | False. The story is mostly about Maya.                                                    |
 | Mix-up if true: MAIN_CHARACTER | Chose a character who is only in part of the story, not the one the whole story is about. |
 
 ### ENGHL-G3-T1-03-12-Q8: Best explanation
@@ -5800,11 +5800,11 @@ The gap is shown as `___`.
 | Passage                              | cup                                                                                                    |
 | Question                             | What is the main idea?                                                                                 |
 | Option a                             | Gran buys a new cup.                                                                                   |
-| Option b ✔                           | Tumi tells the truth.                                                                                  |
-| Option c                             | Tumi puts pieces in a bin.                                                                             |
-| Answer                               | Tumi tells the truth.                                                                                  |
-| Hint                                 | What does Tumi decide to do in the end?                                                                |
-| Why (after answering)                | Tumi broke the cup, then told Gran the truth.                                                          |
+| Option b ✔                           | Maya tells the truth.                                                                                  |
+| Option c                             | Maya puts pieces in a bin.                                                                             |
+| Answer                               | Maya tells the truth.                                                                                  |
+| Hint                                 | What does Maya decide to do in the end?                                                                |
+| Why (after answering)                | Maya broke the cup, then told Gran the truth.                                                          |
 | Mix-up if a: DETAIL_NOT_IN_TEXT      | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if c: SMALL_PART_AS_MAIN_IDEA | Chose one small part of the story instead of what the whole story is about.                            |
 
@@ -5815,9 +5815,9 @@ The gap is shown as `___`.
 | Passage                         | cup                                                                                                    |
 | Question                        | Why was telling Gran good?                                                                             |
 | Option a                        | Because Gran wanted a new cup.                                                                         |
-| Option b                        | Because Tumi wanted to play.                                                                           |
+| Option b                        | Because Maya wanted to play.                                                                           |
 | Option c ✔                      | Because Gran could help fix the cup.                                                                   |
-| Option d                        | Because the cup was Tumi's.                                                                            |
+| Option d                        | Because the cup was Maya's.                                                                            |
 | Answer                          | Because Gran could help fix the cup.                                                                   |
 | Hint                            | Read what Gran says at the end.                                                                        |
 | Why (after answering)           | Gran said, "We can glue it together."                                                                  |
@@ -5831,13 +5831,13 @@ The gap is shown as `___`.
 | --------------------- | ---------------------------------------------------------------------------------- |
 | Passage               | cup                                                                                |
 | Question              | Put what happened in order.                                                        |
-| Option a (place 2)    | Tumi hid the pieces.                                                               |
-| Option b (place 4)    | Tumi told Gran.                                                                    |
+| Option a (place 2)    | Maya hid the pieces.                                                               |
+| Option b (place 4)    | Maya told Gran.                                                                    |
 | Option c (place 1)    | The cup broke.                                                                     |
 | Option d (place 3)    | Gran looked for her cup.                                                           |
-| Answer                | The cup broke. → Tumi hid the pieces. → Gran looked for her cup. → Tumi told Gran. |
+| Answer                | The cup broke. → Maya hid the pieces. → Gran looked for her cup. → Maya told Gran. |
 | Hint                  | What happened first? What happened last?                                           |
-| Why (after answering) | Broke, hid, Gran looked, Tumi told.                                                |
+| Why (after answering) | Broke, hid, Gran looked, Maya told.                                                |
 
 ### ENGHL-G3-T3-03-03-Q8: Choose one
 
@@ -6050,13 +6050,13 @@ The gap is shown as `___`.
 |                              | English                                                              |
 | ---------------------------- | -------------------------------------------------------------------- |
 | Passage                      | cup                                                                  |
-| Question                     | How did Tumi feel after hiding?                                      |
+| Question                     | How did Maya feel after hiding?                                      |
 | Option a ✔                   | bad                                                                  |
 | Option b                     | happy                                                                |
 | Option c                     | proud                                                                |
 | Answer                       | bad                                                                  |
 | Hint                         | Read the end of the second part.                                     |
-| Why (after answering)        | The story says: Tumi felt bad.                                       |
+| Why (after answering)        | The story says: Maya felt bad.                                       |
 | Mix-up if b: FEELING_MISREAD | Chose a feeling that does not match what the character says or does. |
 | Mix-up if c: FEELING_MISREAD | Chose a feeling that does not match what the character says or does. |
 
@@ -7691,8 +7691,8 @@ The gap is shown as `___`.
 | Option b                        | The girl is lost.                                                                                      |
 | Option c ✔                      | Both boys want the ball.                                                                               |
 | Answer                          | Both boys want the ball.                                                                               |
-| Hint                            | What were Neo and Pule doing?                                                                          |
-| Why (after answering)           | Neo and Pule both said the ball was theirs.                                                            |
+| Hint                            | What were Arjun and Pule doing?                                                                        |
+| Why (after answering)           | Arjun and Pule both said the ball was theirs.                                                          |
 | Mix-up if a: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 | Mix-up if b: DETAIL_NOT_IN_TEXT | Chose something the text does not say. The child may have guessed instead of looking back at the text. |
 
@@ -7731,7 +7731,7 @@ The gap is shown as `___`.
 |                                    | English                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Passage                            | ball                                                                                                   |
-| Question                           | The ball belonged to Neo.                                                                              |
+| Question                           | The ball belonged to Arjun.                                                                            |
 | Answer                             | False                                                                                                  |
 | Hint                               | Read what the girl says.                                                                               |
 | Why (after answering)              | False. The girl said, "That's my ball."                                                                |
@@ -7936,7 +7936,7 @@ The gap is shown as `___`.
 | Passage                          | ball                                                                                                   |
 | Question                         | How does the story end?                                                                                |
 | Option a                         | The boys pull and pull the ball.                                                                       |
-| Option b                         | Neo takes the ball home.                                                                               |
+| Option b                         | Arjun takes the ball home.                                                                             |
 | Option c ✔                       | The three children play together.                                                                      |
 | Answer                           | The three children play together.                                                                      |
 | Hint                             | Read the last sentence.                                                                                |

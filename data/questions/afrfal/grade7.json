@@ -521,12 +521,7 @@
         "hint": "Wat gebeur eerste?",
         "why": "Themba bou die fiets, dit verdwyn, hy sien Arjun daarop, en hulle bou saam nog een."
       },
-      "answer": [
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
+      "answer": ["b", "d", "a", "c"]
     },
     {
       "id": "AFRFAL-G7-T1-02-01-Q6",
@@ -1059,12 +1054,7 @@
         "hint": "Volg die storie van die begin tot die einde. Woorde soos 'daarna' en 'uiteindelik' help ook.",
         "why": "Eers wil Lerato koeksisters maak, dan misluk dit drie keer, daarna help Ouma, en uiteindelik slaag sy en skryf sy die resep neer."
       },
-      "answer": [
-        "c",
-        "a",
-        "d",
-        "b"
-      ],
+      "answer": ["c", "a", "d", "b"],
       "passage": "t1-verhaal2"
     },
     {
@@ -1305,12 +1295,7 @@
         "hint": "Al die woorde begin met kr. Kyk na die derde letter.",
         "why": "kraai (kra), kreef (kre), krokodil (kro), kruis (kru)."
       },
-      "answer": [
-        "c",
-        "d",
-        "a",
-        "b"
-      ]
+      "answer": ["c", "d", "a", "b"]
     },
     {
       "id": "AFRFAL-G7-T1-04-01-Q3",
@@ -1940,12 +1925,7 @@
         "hint": "Kronologies: in die volgorde waarin dit gebeur het.",
         "why": "Eers word hy wakker, dan eet hy, dan loop hy skool toe, en laastens begin die klas."
       },
-      "answer": [
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
+      "answer": ["b", "d", "a", "c"]
     },
     {
       "id": "AFRFAL-G7-T1-04-05-Q2",
@@ -2161,11 +2141,7 @@
         "hint": "Kyk na die kleure, die foto, die prys en die woorde.",
         "why": "Die advertensie gebruik helder kleure, 'n bekende persoon, 'n spesiale aanbod en oordrewe woorde (100 persent lekker)."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "AFRFAL-G7-T2-02-01-Q5",
@@ -2265,13 +2241,7 @@
         "hint": "Lees die genommerde stappe.",
         "why": "Gaatjies, klippies, potgrond, saad, water en dan son."
       },
-      "answer": [
-        "d",
-        "b",
-        "a",
-        "e",
-        "c"
-      ]
+      "answer": ["d", "b", "a", "e", "c"]
     },
     {
       "id": "AFRFAL-G7-T2-02-02-Q2",
@@ -2763,12 +2733,7 @@
         "hint": "Lees die eerste reël van die vorm. Watter velde het 'n sterretjie?",
         "why": "Die velde met 'n sterretjie moet ingevul word: naam, van, geboortedatum, die selfoonnommer en die blokkie by die reëls. Die e-posadres is opsioneel, en die soort boeke mag hy kies, maar dit is nie verpligtend nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
+      "answer": ["a", "b", "c", "d"],
       "passage": "t2-aanlyn"
     },
     {
@@ -3780,11 +3745,7 @@
         "hint": "Soek die sin wat sê wat die rooijakkals eet (soeklees). Gebruik net hierdie teks, nie die volksverhaal nie.",
         "why": "Die teks sê hy eet muise, insekte, voëls en vrugte, en soms 'n lam. Vis kom net in die volksverhaal voor, en gras word nie genoem nie."
       },
-      "answer": [
-        "a",
-        "b",
-        "e"
-      ],
+      "answer": ["a", "b", "e"],
       "passage": "t3-jakkals"
     },
     {
@@ -4664,12 +4625,7 @@
         "hint": "Wat is die gevaarlikste?",
         "why": "Lewensgevaar is die belangrikste rede, dan seerkry, dan skade, en laastens net 'n slegte indruk."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "AFRFAL-G7-T3-04-04-Q4",
@@ -5050,12 +5006,7 @@
         "hint": "Begin by die plek wat heel noord is. Watter plek is 'heel suid op die kaart'?",
         "why": "Die meisies se slaapsale is noord van die eetsaal, die seuns s'n suid daarvan, en die kampleier se kantoor is heel suid."
       },
-      "answer": [
-        "b",
-        "d",
-        "a",
-        "c"
-      ],
+      "answer": ["b", "d", "a", "c"],
       "passage": "t4-kaart"
     },
     {
@@ -5162,11 +5113,7 @@
         "hint": "Kyk hoe die notule georganiseer is.",
         "why": "'n Notule het die datum, tyd en plek, wie teenwoordig was, en die besluite wat geneem is."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "AFRFAL-G7-T4-02-02-Q5",
@@ -5296,11 +5243,7 @@
         "hint": "Hoe groet en sluit sy af?",
         "why": "Sy groet formeel, gebruik 'u', en sluit af met 'Vriendelike groete' en haar volle naam."
       },
-      "answer": [
-        "a",
-        "b",
-        "c"
-      ]
+      "answer": ["a", "b", "c"]
     },
     {
       "id": "AFRFAL-G7-T4-02-03-Q3",
@@ -5867,12 +5810,7 @@
         "hint": "Die eerste woord van 'n sin, name, plekke en dae kry 'n hoofletter.",
         "why": "Op begin die sin; Vrydag is 'n dag; Sipho en Durban is name."
       },
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ]
+      "answer": ["a", "b", "c", "d"]
     },
     {
       "id": "AFRFAL-G7-T4-04-02-Q6",

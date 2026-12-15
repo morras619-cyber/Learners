@@ -11,26 +11,39 @@ const mobileFixed = "bec3061b3f9930262257eb3db850fbde11a42a80";
 const candidate = "6f866c5516ab7e6dde7d762ff79224acebcd419f";
 const subjects = ["afrfal", "afrhl", "engfal", "enghl"];
 const bankPattern = /^data\/questions\/(afrfal|afrhl|engfal|enghl)\/grade[1-7](-written)?\.json$/;
-const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const git = (...args) =>
+  execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
 const paths = (ref) => git("ls-tree", "-r", "--name-only", ref).trim().split("\n");
 const read = (ref, path) => JSON.parse(git("show", ref + ":" + path));
 const canonical = (v) =>
   Array.isArray(v)
     ? v.map(canonical)
     : v && typeof v === "object"
-      ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]))
+      ? Object.fromEntries(
+          Object.keys(v)
+            .sort()
+            .map((k) => [k, canonical(v[k])]),
+        )
       : v;
 const equal = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
 const hash = (v) => createHash("sha256").update(JSON.stringify(v), "utf8").digest("hex");
 const banks = paths(mobile).filter((p) => bankPattern.test(p));
 assert.equal(banks.length, 38);
-assert.deepEqual(paths("HEAD").filter((p) => bankPattern.test(p)).sort(), banks.slice().sort());
-const otherBanks = paths(base).filter((p) => p.startsWith("data/questions/") && !bankPattern.test(p));
+assert.deepEqual(
+  paths("HEAD")
+    .filter((p) => bankPattern.test(p))
+    .sort(),
+  banks.slice().sort(),
+);
+const otherBanks = paths(base).filter(
+  (p) => p.startsWith("data/questions/") && !bankPattern.test(p),
+);
 assert.deepEqual(
   paths("HEAD").filter((p) => p.startsWith("data/questions/") && !bankPattern.test(p)),
   otherBanks,
 );
-for (const p of otherBanks) assert.equal(git("rev-parse", "HEAD:" + p), git("rev-parse", base + ":" + p), p);
+for (const p of otherBanks)
+  assert.equal(git("rev-parse", "HEAD:" + p), git("rev-parse", base + ":" + p), p);
 
 const old = new Map(banks.map((p) => [p, read(mobile, p)]));
 const current = new Map();
@@ -101,7 +114,9 @@ assert.equal(registeredQuestions.size, 3867);
 assert.equal(changedPassages.length, 10);
 
 const registryPaths = paths(mobile).filter((p) =>
-  /^mobile\/(storyIllustrationRegistry|diaryReview|poetryReview|newspaperReview|informationReview|instructionsReview|(?:story|drama|information)-(?:afrfal|afrhl|engfal|enghl))\.json$/.test(p),
+  /^mobile\/(storyIllustrationRegistry|diaryReview|poetryReview|newspaperReview|informationReview|instructionsReview|(?:story|drama|information)-(?:afrfal|afrhl|engfal|enghl))\.json$/.test(
+    p,
+  ),
 );
 const byId = new Map();
 for (const [source, b] of current)
@@ -128,9 +143,37 @@ for (const path of registryPaths) {
       const q = match.q;
       const prompt = q[entry.language]?.prompt;
       if (changed || prompt !== snap.prompt || q.format !== snap.format) {
-        const genre = path === "mobile/story-afrfal.json" ? "story" : path === "mobile/drama-afrfal.json" ? "drama" : null;
-        const compatible = genre && variants[genre].filter((v) => v.passageId === entry.passageId && v.source === entry.source && v.key === entry.key && v.language === entry.language && v.subtype === entry.subtype && (v.art ?? null) === (entry.art ?? null) && v.title === next.title && v.text === next.text && v.questions.some((x) => x.id === snap.id && x.prompt === prompt && x.format === q.format && x.format === snap.format));
-        if (compatible && compatible.length === 1 && !(entry.held || []).some((h) => h.id === snap.id)) {
+        const genre =
+          path === "mobile/story-afrfal.json"
+            ? "story"
+            : path === "mobile/drama-afrfal.json"
+              ? "drama"
+              : null;
+        const compatible =
+          genre &&
+          variants[genre].filter(
+            (v) =>
+              v.passageId === entry.passageId &&
+              v.source === entry.source &&
+              v.key === entry.key &&
+              v.language === entry.language &&
+              v.subtype === entry.subtype &&
+              (v.art ?? null) === (entry.art ?? null) &&
+              v.title === next.title &&
+              v.text === next.text &&
+              v.questions.some(
+                (x) =>
+                  x.id === snap.id &&
+                  x.prompt === prompt &&
+                  x.format === q.format &&
+                  x.format === snap.format,
+              ),
+          );
+        if (
+          compatible &&
+          compatible.length === 1 &&
+          !(entry.held || []).some((h) => h.id === snap.id)
+        ) {
           usedVariants.add(genre + ":" + entry.passageId + ":" + snap.id);
           resolvedMismatches.push({ registry: path, id: snap.id });
           continue;
@@ -148,7 +191,23 @@ for (const path of registryPaths) {
     }
   }
 }
-const variantCount = Object.entries(variants).reduce((n, [genre, entries]) => n + entries.reduce((m, entry) => m + entry.questions.reduce((k, q) => { assert.ok(usedVariants.has(genre + ":" + entry.passageId + ":" + q.id), "Unrecognised variant: " + q.id); return k + 1; }, 0), 0), 0);
+const variantCount = Object.entries(variants).reduce(
+  (n, [genre, entries]) =>
+    n +
+    entries.reduce(
+      (m, entry) =>
+        m +
+        entry.questions.reduce((k, q) => {
+          assert.ok(
+            usedVariants.has(genre + ":" + entry.passageId + ":" + q.id),
+            "Unrecognised variant: " + q.id,
+          );
+          return k + 1;
+        }, 0),
+      0,
+    ),
+  0,
+);
 assert.equal(variantCount, 32);
 assert.equal(usedVariants.size, variantCount);
 const report = {
@@ -169,7 +228,9 @@ const report = {
   runtimeQuestions,
   runtimeMismatches,
   resolvedMismatches,
-  status: runtimeMismatches.length ? "BLOCKED: exact-match snapshots require reviewed reconciliation" : "Exact-match checks passed; marking and hosted checks still required",
+  status: runtimeMismatches.length
+    ? "BLOCKED: exact-match snapshots require reviewed reconciliation"
+    : "Exact-match checks passed; marking and hosted checks still required",
 };
 writeFileSync("bmr3-reading-report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));

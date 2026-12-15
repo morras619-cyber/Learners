@@ -16,19 +16,19 @@ Written for this app, not copied from a book.
 
 **The red kite**
 
-> Ayanda and her brother Lwazi made a kite. They used paper, sticks and string. On Saturday the wind was strong. They ran to the hill near their house. Lwazi held the string and Ayanda let go of the kite. Up, up it went! Then the string slipped out of Lwazi's hand. The kite flew over the trees. Ayanda and Lwazi ran after it. They found it in Mr Dube's garden. Mr Dube smiled and gave it back.
+> Emily and her brother Oliver made a kite. They used paper, sticks and string. On Saturday the wind was strong. They ran to the hill near their house. Oliver held the string and Emily let go of the kite. Up, up it went! Then the string slipped out of Oliver's hand. The kite flew over the trees. Emily and Oliver ran after it. They found it in Mr Dube's garden. Mr Dube smiled and gave it back.
 
 ### Passage storm
 
 **Dark clouds**
 
-> Grandpa Jacob looked at the sky. Big, dark clouds were coming over the mountain. The wind began to blow hard. "Naledi, please help me," he said. "Bring the washing inside, and I will close the windows." Naledi ran to the washing line. She took down the shirts and the sheets. Grandpa Jacob shut the windows and the door. Then they heard a loud bang of thunder.
+> Grandpa Jacob looked at the sky. Big, dark clouds were coming over the mountain. The wind began to blow hard. "Sophie, please help me," he said. "Bring the washing inside, and I will close the windows." Sophie ran to the washing line. She took down the shirts and the sheets. Grandpa Jacob shut the windows and the door. Then they heard a loud bang of thunder.
 
 ### Passage garden
 
 **Our school garden**
 
-> Mpho and Kagiso wanted to grow food at school. First, they dug the soil with a spade. Next, they planted carrot and tomato seeds in rows. Every morning they watered the seeds. After two weeks, small green leaves came up. After a few months, they picked big orange carrots and red tomatoes. They shared the food with their class. Everyone said it was the best soup ever!
+> Alex and Jamie wanted to grow food at school. First, they dug the soil with a spade. Next, they planted carrot and tomato seeds in rows. Every morning they watered the seeds. After two weeks, small green leaves came up. After a few months, they picked big orange carrots and red tomatoes. They shared the food with their class. Everyone said it was the best soup ever!
 
 ### Passage puppy
 
@@ -40,7 +40,7 @@ Written for this app, not copied from a book.
 
 **The spelling test**
 
-> Karabo had a spelling test on Friday. On Monday she wrote the words on little cards. Every night she read the cards to her sister Dineo. Dineo covered each word, and Karabo spelt it. On Wednesday, Karabo still could not spell "beautiful". She wrote it five more times. On Friday, Karabo sat down and took a deep breath. When the teacher gave back the tests, Karabo smiled from ear to ear.
+> Ella had a spelling test on Friday. On Monday she wrote the words on little cards. Every night she read the cards to her sister Lucy. Lucy covered each word, and Ella spelt it. On Wednesday, Ella still could not spell "beautiful". She wrote it five more times. On Friday, Ella sat down and took a deep breath. When the teacher gave back the tests, Ella smiled from ear to ear.
 
 ### Passage newgirl
 
@@ -52,13 +52,13 @@ Written for this app, not copied from a book.
 
 **The purple bag**
 
-> On the bus home, Themba saw a purple bag under a seat. Inside were a library book, a lunch box and a pencil case. On the book was a name: Lerato Mokoena, Grade 3B. "That's the girl in the class next to mine!" Themba said. The next morning, he went to Grade 3B. Lerato's eyes went wide. "My bag! I looked everywhere for it!" she cried. She said thank you again and again.
+> On the bus home, Jack saw a purple bag under a seat. Inside were a library book, a lunch box and a pencil case. On the book was a name: Lerato Mokoena, Grade 3B. "That's the girl in the class next to mine!" Jack said. The next morning, he went to Grade 3B. Lerato's eyes went wide. "My bag! I looked everywhere for it!" she cried. She said thank you again and again.
 
 ### Passage stars
 
 **A night on the farm**
 
-> It was a warm night on the farm. Johan and his sister Elna lay on a blanket on the grass. Above them, the moon was big and round. Hundreds of stars twinkled. An owl hooted in the tall tree. Far away, a cow mooed. "Look!" said Elna. "A shooting star!" Johan closed his eyes and made a wish.
+> It was a warm night on the farm. Ethan and his sister Chloe lay on a blanket on the grass. Above them, the moon was big and round. Hundreds of stars twinkled. An owl hooted in the tall tree. Far away, a cow mooed. "Look!" said Chloe. "A shooting star!" Ethan closed his eyes and made a wish.
 
 ### Passage museum
 
@@ -1008,13 +1008,13 @@ The gap is shown as `___`.
 | --------------------- | ----------------------------------------- |
 | Passage               | kite                                      |
 | Question              | Who made the kite?                        |
-| Option a ✔            | Ayanda and Lwazi                          |
+| Option a ✔            | Emily and Oliver                          |
 | Option b              | Mr Dube                                   |
-| Option c              | Ayanda and Mama                           |
-| Option d              | Lwazi and Mr Dube                         |
-| Answer                | Ayanda and Lwazi                          |
+| Option c              | Emily and Mama                            |
+| Option d              | Oliver and Mr Dube                        |
+| Answer                | Emily and Oliver                          |
 | Hint                  | Look for the answer in the story.         |
-| Why (after answering) | Ayanda and her brother Lwazi made a kite. |
+| Why (after answering) | Emily and her brother Oliver made a kite. |
 
 ### ENGFAL-G3-T1-04-01-Q2: Choose one
 
@@ -1060,17 +1060,17 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T1-04-01-Q5: Choose one
 
-|                       | English                                 |
-| --------------------- | --------------------------------------- |
-| Passage               | kite                                    |
-| Question              | Why did the kite fly away?              |
-| Option a ✔            | The string slipped out.                 |
-| Option b              | It started to rain.                     |
-| Option c              | Ayanda cut the string.                  |
-| Option d              | A dog took it.                          |
-| Answer                | The string slipped out.                 |
-| Hint                  | Look for the answer in the story.       |
-| Why (after answering) | The string slipped out of Lwazi's hand. |
+|                       | English                                  |
+| --------------------- | ---------------------------------------- |
+| Passage               | kite                                     |
+| Question              | Why did the kite fly away?               |
+| Option a ✔            | The string slipped out.                  |
+| Option b              | It started to rain.                      |
+| Option c              | Emily cut the string.                    |
+| Option d              | A dog took it.                           |
+| Answer                | The string slipped out.                  |
+| Hint                  | Look for the answer in the story.        |
+| Why (after answering) | The string slipped out of Oliver's hand. |
 
 ### ENGFAL-G3-T1-04-01-Q6: Choose one
 
@@ -13788,7 +13788,7 @@ The gap is shown as `___`.
 | Option a ✔            | It will rain.                                                |
 | Option b              | They will go swimming.                                       |
 | Option c              | The clouds will turn pink.                                   |
-| Option d              | Naledi will hang more washing.                               |
+| Option d              | Sophie will hang more washing.                               |
 | Answer                | It will rain.                                                |
 | Hint                  | Use the clues in the story to guess what happens next.       |
 | Why (after answering) | Dark clouds, strong wind and thunder tell us rain is coming. |
@@ -13813,13 +13813,13 @@ The gap is shown as `___`.
 | --------------------- | --------------------------------- |
 | Passage               | storm                             |
 | Question              | Who helped Grandpa Jacob?         |
-| Option a ✔            | Naledi                            |
+| Option a ✔            | Sophie                            |
 | Option b              | Mama                              |
 | Option c              | a neighbour                       |
 | Option d              | nobody                            |
-| Answer                | Naledi                            |
+| Answer                | Sophie                            |
 | Hint                  | Look for the answer in the story. |
-| Why (after answering) | Grandpa asked Naledi to help him. |
+| Why (after answering) | Grandpa asked Sophie to help him. |
 
 ### ENGFAL-G3-T4-04-01-Q4: Choose one
 
@@ -13870,11 +13870,11 @@ The gap is shown as `___`.
 | Passage               | storm                                                                 |
 | Question              | Put the story in order.                                               |
 | Option a (place 1)    | Dark clouds came.                                                     |
-| Option b (place 2)    | Naledi took in the washing.                                           |
+| Option b (place 2)    | Sophie took in the washing.                                           |
 | Option c (place 3)    | They heard thunder.                                                   |
-| Answer                | Dark clouds came. → Naledi took in the washing. → They heard thunder. |
+| Answer                | Dark clouds came. → Sophie took in the washing. → They heard thunder. |
 | Hint                  | What happened first? What happened last?                              |
-| Why (after answering) | Dark clouds came. Naledi took in the washing. They heard thunder.     |
+| Why (after answering) | Dark clouds came. Sophie took in the washing. They heard thunder.     |
 
 ### ENGFAL-G3-T4-04-01-Q8: Choose one
 
@@ -13884,7 +13884,7 @@ The gap is shown as `___`.
 | Question              | Which title fits best?                           |
 | Option a ✔            | The Storm Is Coming                              |
 | Option b              | A Day at the Beach                               |
-| Option c              | Naledi's New Shirt                               |
+| Option c              | Sophie's New Shirt                               |
 | Option d              | The Lost Sheep                                   |
 | Answer                | The Storm Is Coming                              |
 | Hint                  | Think about the whole story, not one part.       |
@@ -13964,7 +13964,7 @@ The child sees the pictures without their words.
 | Option d              | buying food at a shop                      |
 | Answer                | growing food at school                     |
 | Hint                  | Think about the whole story, not one part. |
-| Why (after answering) | Mpho and Kagiso grow food at school.       |
+| Why (after answering) | Alex and Jamie grow food at school.        |
 
 ### ENGFAL-G3-T4-04-02-Q6: Put in order
 
@@ -14129,49 +14129,49 @@ The child sees the pictures without their words.
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | spelling                                               |
-| Question              | How did Karabo's test go?                              |
+| Question              | How did Ella's test go?                                |
 | Option a ✔            | very well                                              |
 | Option b              | very badly                                             |
 | Option c              | she missed it                                          |
 | Option d              | she lost it                                            |
 | Answer                | very well                                              |
 | Hint                  | The story does not say it. Use the clues in the story. |
-| Why (after answering) | Karabo smiled from ear to ear. She did well.           |
+| Why (after answering) | Ella smiled from ear to ear. She did well.             |
 
 ### ENGFAL-G3-T4-04-04-Q2: Choose one
 
-|                       | English                                                 |
-| --------------------- | ------------------------------------------------------- |
-| Passage               | spelling                                                |
-| Question              | Which word was hard for Karabo?                         |
-| Option a ✔            | beautiful                                               |
-| Option b              | Friday                                                  |
-| Option c              | cards                                                   |
-| Option d              | test                                                    |
-| Answer                | beautiful                                               |
-| Hint                  | Look for the answer in the story.                       |
-| Why (after answering) | On Wednesday, Karabo still could not spell "beautiful". |
+|                       | English                                               |
+| --------------------- | ----------------------------------------------------- |
+| Passage               | spelling                                              |
+| Question              | Which word was hard for Ella?                         |
+| Option a ✔            | beautiful                                             |
+| Option b              | Friday                                                |
+| Option c              | cards                                                 |
+| Option d              | test                                                  |
+| Answer                | beautiful                                             |
+| Hint                  | Look for the answer in the story.                     |
+| Why (after answering) | On Wednesday, Ella still could not spell "beautiful". |
 
 ### ENGFAL-G3-T4-04-04-Q3: Choose one
 
-|                       | English                             |
-| --------------------- | ----------------------------------- |
-| Passage               | spelling                            |
-| Question              | Who helped Karabo?                  |
-| Option a ✔            | Dineo                               |
-| Option b              | the teacher                         |
-| Option c              | Mama                                |
-| Option d              | nobody                              |
-| Answer                | Dineo                               |
-| Hint                  | Look for the answer in the story.   |
-| Why (after answering) | Her sister Dineo covered each word. |
+|                       | English                            |
+| --------------------- | ---------------------------------- |
+| Passage               | spelling                           |
+| Question              | Who helped Ella?                   |
+| Option a ✔            | Lucy                               |
+| Option b              | the teacher                        |
+| Option c              | Mama                               |
+| Option d              | nobody                             |
+| Answer                | Lucy                               |
+| Hint                  | Look for the answer in the story.  |
+| Why (after answering) | Her sister Lucy covered each word. |
 
 ### ENGFAL-G3-T4-04-04-Q4: Choose one
 
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | spelling                                               |
-| Question              | Why did Karabo breathe deeply?                         |
+| Question              | Why did Ella breathe deeply?                           |
 | Option a ✔            | to feel calm                                           |
 | Option b              | she was tired                                          |
 | Option c              | she was cold                                           |
@@ -14192,20 +14192,20 @@ The child sees the pictures without their words.
 | Option d              | a birthday                                 |
 | Answer                | practising for a test                      |
 | Hint                  | Think about the whole story, not one part. |
-| Why (after answering) | Karabo practises all week for her test.    |
+| Why (after answering) | Ella practises all week for her test.      |
 
 ### ENGFAL-G3-T4-04-04-Q6: Put in order
 
-|                       | English                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| Passage               | spelling                                                                           |
-| Question              | Put the story in order.                                                            |
-| Option a (place 1)    | Karabo wrote words on cards.                                                       |
-| Option b (place 2)    | Dineo helped her practise.                                                         |
-| Option c (place 3)    | Karabo wrote the test.                                                             |
-| Answer                | Karabo wrote words on cards. → Dineo helped her practise. → Karabo wrote the test. |
-| Hint                  | What happened first? What happened last?                                           |
-| Why (after answering) | Cards on Monday, practice every night, the test on Friday.                         |
+|                       | English                                                                       |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Passage               | spelling                                                                      |
+| Question              | Put the story in order.                                                       |
+| Option a (place 1)    | Ella wrote words on cards.                                                    |
+| Option b (place 2)    | Lucy helped her practise.                                                     |
+| Option c (place 3)    | Ella wrote the test.                                                          |
+| Answer                | Ella wrote words on cards. → Lucy helped her practise. → Ella wrote the test. |
+| Hint                  | What happened first? What happened last?                                      |
+| Why (after answering) | Cards on Monday, practice every night, the test on Friday.                    |
 
 ### ENGFAL-G3-T4-04-04-Q7: Choose one
 
@@ -14219,21 +14219,21 @@ The child sees the pictures without their words.
 | Option d              | Sisters are always noisy.                  |
 | Answer                | Practice helps us learn.                   |
 | Hint                  | Think about the whole story, not one part. |
-| Why (after answering) | Karabo practised and did well.             |
+| Why (after answering) | Ella practised and did well.               |
 
 ### ENGFAL-G3-T4-04-04-Q8: Choose one
 
-|                       | English                               |
-| --------------------- | ------------------------------------- |
-| Passage               | spelling                              |
-| Question              | When was the test?                    |
-| Option a ✔            | on Friday                             |
-| Option b              | on Monday                             |
-| Option c              | on Wednesday                          |
-| Option d              | on Sunday                             |
-| Answer                | on Friday                             |
-| Hint                  | Look for the answer in the story.     |
-| Why (after answering) | Karabo had a spelling test on Friday. |
+|                       | English                             |
+| --------------------- | ----------------------------------- |
+| Passage               | spelling                            |
+| Question              | When was the test?                  |
+| Option a ✔            | on Friday                           |
+| Option b              | on Monday                           |
+| Option c              | on Wednesday                        |
+| Option d              | on Sunday                           |
+| Answer                | on Friday                           |
+| Hint                  | Look for the answer in the story.   |
+| Why (after answering) | Ella had a spelling test on Friday. |
 
 ## ENGFAL-G3-T4-04-05
 
@@ -14353,24 +14353,24 @@ The child sees the pictures without their words.
 
 ### ENGFAL-G3-T4-04-06-Q1: Choose one
 
-|                       | English                                          |
-| --------------------- | ------------------------------------------------ |
-| Passage               | bag                                              |
-| Question              | Where did Themba find the bag?                   |
-| Option a ✔            | under a seat on the bus                          |
-| Option b              | in the library                                   |
-| Option c              | at home                                          |
-| Option d              | in Grade 3B                                      |
-| Answer                | under a seat on the bus                          |
-| Hint                  | Look for the answer in the story.                |
-| Why (after answering) | Themba saw a purple bag under a seat on the bus. |
+|                       | English                                        |
+| --------------------- | ---------------------------------------------- |
+| Passage               | bag                                            |
+| Question              | Where did Jack find the bag?                   |
+| Option a ✔            | under a seat on the bus                        |
+| Option b              | in the library                                 |
+| Option c              | at home                                        |
+| Option d              | in Grade 3B                                    |
+| Answer                | under a seat on the bus                        |
+| Hint                  | Look for the answer in the story.              |
+| Why (after answering) | Jack saw a purple bag under a seat on the bus. |
 
 ### ENGFAL-G3-T4-04-06-Q2: Choose one
 
 |                       | English                                           |
 | --------------------- | ------------------------------------------------- |
 | Passage               | bag                                               |
-| Question              | How did Themba know the owner?                    |
+| Question              | How did Jack know the owner?                      |
 | Option a ✔            | A name was on the book.                           |
 | Option b              | Lerato called him.                                |
 | Option c              | The bus driver told him.                          |
@@ -14412,14 +14412,14 @@ The child sees the pictures without their words.
 |                       | English                                                |
 | --------------------- | ------------------------------------------------------ |
 | Passage               | bag                                                    |
-| Question              | What kind of boy is Themba?                            |
+| Question              | What kind of boy is Jack?                              |
 | Option a ✔            | honest                                                 |
 | Option b              | greedy                                                 |
 | Option c              | lazy                                                   |
 | Option d              | rude                                                   |
 | Answer                | honest                                                 |
 | Hint                  | The story does not say it. Use the clues in the story. |
-| Why (after answering) | Themba gave the bag back. He is honest.                |
+| Why (after answering) | Jack gave the bag back. He is honest.                  |
 
 ### ENGFAL-G3-T4-04-06-Q6: Choose one
 
@@ -14454,7 +14454,7 @@ The child sees the pictures without their words.
 |                       | English                                |
 | --------------------- | -------------------------------------- |
 | Passage               | bag                                    |
-| Question              | When did Themba visit Grade 3B?        |
+| Question              | When did Jack visit Grade 3B?          |
 | Option a ✔            | the next morning                       |
 | Option b              | that night                             |
 | Option c              | a week later                           |
@@ -14518,7 +14518,7 @@ The child sees the pictures without their words.
 |                       | English                             |
 | --------------------- | ----------------------------------- |
 | Passage               | stars                               |
-| Question              | Where were Johan and Elna?          |
+| Question              | Where were Ethan and Chloe?         |
 | Option a ✔            | on a blanket on the grass           |
 | Option b              | in bed                              |
 | Option c              | in a car                            |
@@ -14546,14 +14546,14 @@ The child sees the pictures without their words.
 |                       | English                                |
 | --------------------- | -------------------------------------- |
 | Passage               | stars                                  |
-| Question              | What did Johan do last?                |
+| Question              | What did Ethan do last?                |
 | Option a ✔            | made a wish                            |
 | Option b              | went to sleep                          |
 | Option c              | climbed the tree                       |
 | Option d              | milked the cow                         |
 | Answer                | made a wish                            |
 | Hint                  | Look for the answer in the story.      |
-| Why (after answering) | Johan closed his eyes and made a wish. |
+| Why (after answering) | Ethan closed his eyes and made a wish. |
 
 ### ENGFAL-G3-T4-04-07-Q7: Choose one
 

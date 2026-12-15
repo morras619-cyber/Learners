@@ -31,15 +31,15 @@ Written for this app, not copied from a book.
 
 **From 'The Secret Path' - Chapter 3**
 
-> Every day after school, Tumi walked home the long way, around the hill. Her mother had told her to stay on the road, because the bush path was full of thorns and easy to get lost on.
+> Every day after school, Emily walked home the long way, around the hill. Her mother had told her to stay on the road, because the bush path was full of thorns and easy to get lost on.
 >
-> But today it was very hot, and Tumi was tired. The path was so much shorter.
+> But today it was very hot, and Emily was tired. The path was so much shorter.
 >
 > She stood at the start of the path for a long time. Birds sang in the trees. Everything looked peaceful.
 >
 > "Just this once," she said to herself, and she stepped onto the path.
 >
-> After a few minutes, she heard a loud rustle in the long grass next to the path. Tumi stopped. Her heart was beating fast. Slowly, very slowly, she turned around...
+> After a few minutes, she heard a loud rustle in the long grass next to the path. Emily stopped. Her heart was beating fast. Slowly, very slowly, she turned around...
 
 ### Passage t1-persuade
 
@@ -112,9 +112,9 @@ Written for this app, not copied from a book.
 
 > Granny's old radio stopped working on the day of the big soccer match. Granny loved soccer more than anything.
 >
-> "Don't worry, Granny," said Sello. He took the radio to his room. He opened the back and looked inside. A wire had come loose.
+> "Don't worry, Granny," said Ethan. He took the radio to his room. He opened the back and looked inside. A wire had come loose.
 >
-> Sello remembered what his science teacher had said about circuits. Carefully, he twisted the wire back into place and closed the radio.
+> Ethan remembered what his science teacher had said about circuits. Carefully, he twisted the wire back into place and closed the radio.
 >
 > He switched it on. Crackle... crackle... and then: "GOAL!"
 >
@@ -190,11 +190,11 @@ Written for this app, not copied from a book.
 
 **Comic strip (described in words)**
 
-> Frame 1: A boy, Neo, is in a hurry. He throws his school shoes into his bag without looking. A speech bubble says: "I'm late!"
+> Frame 1: A boy, Jack, is in a hurry. He throws his school shoes into his bag without looking. A speech bubble says: "I'm late!"
 >
-> Frame 2: At school, Neo opens his bag. He pulls out one black school shoe and one big, fluffy pink slipper.
+> Frame 2: At school, Jack opens his bag. He pulls out one black school shoe and one big, fluffy pink slipper.
 >
-> Frame 3: The whole class is laughing. Neo's face is bright red. A thought bubble says: "Next time I'll pack the night before."
+> Frame 3: The whole class is laughing. Jack's face is bright red. A thought bubble says: "Next time I'll pack the night before."
 
 ### Passage t4-myth
 
@@ -210,7 +210,7 @@ Written for this app, not copied from a book.
 
 ### Passage t4-directions
 
-**Directions to Lerato's party**
+**Directions to Sophie's party**
 
 > Hi everyone! Here is how to get to my party from the school gate:
 >
@@ -220,7 +220,7 @@ Written for this app, not copied from a book.
 > 4. My house is the third house on the right. It has a blue door.
 >
 > Look out for the balloons on the gate! See you on Saturday at 14:00.\
-> Lerato
+> Sophie
 
 ### Passage t4-poem
 
@@ -291,29 +291,29 @@ Written for this app, not copied from a book.
 >
 > When Kagiso read aloud in class, some children laughed. "He sounds funny," whispered Tebogo.
 >
-> But Amahle noticed that Kagiso drew beautiful pictures in the back of his exercise book. One day she sat down next to him. "Can you teach me to draw a horse?" she asked.
+> But Chloe noticed that Kagiso drew beautiful pictures in the back of his exercise book. One day she sat down next to him. "Can you teach me to draw a horse?" she asked.
 >
-> Kagiso smiled for the first time. He drew a horse with a long, flying mane, then a lion, and then Amahle's own face.
+> Kagiso smiled for the first time. He drew a horse with a long, flying mane, then a lion, and then Chloe's own face.
 >
 > By the end of the term, half the class wanted drawing lessons. Even Tebogo asked for a picture of a soccer player.
 >
-> "Everybody is good at something," said Amahle.
+> "Everybody is good at something," said Chloe.
 
 ### Passage t1-play-lunchbox
 
 **The Missing Lunchbox (a play)**
 
-> CHARACTERS: Sipho, Zanele, Mrs Naidoo (the class teacher)
+> CHARACTERS: Oliver, Priya, Mrs Naidoo (the class teacher)
 >
-> (A classroom at first break. SIPHO looks under every desk.)\
-> SIPHO: (upset) My lunchbox is gone! Somebody took it!\
-> ZANELE: Wait. Where was it this morning?\
-> SIPHO: (thinking) In my bag... no, I put it on the shelf by the window.\
-> (ZANELE walks to the window and looks behind the curtain.)\
-> ZANELE: (holding up a green lunchbox) Is this it?\
-> SIPHO: (embarrassed) Oh. The curtain was covering it.\
-> MRS NAIDOO: (smiling) Next time, think before you blame someone, Sipho.\
-> SIPHO: (nodding) Sorry, everyone. Zanele, would you like half of my sandwich?
+> (A classroom at first break. OLIVER looks under every desk.)\
+> OLIVER: (upset) My lunchbox is gone! Somebody took it!\
+> PRIYA: Wait. Where was it this morning?\
+> OLIVER: (thinking) In my bag... no, I put it on the shelf by the window.\
+> (PRIYA walks to the window and looks behind the curtain.)\
+> PRIYA: (holding up a green lunchbox) Is this it?\
+> OLIVER: (embarrassed) Oh. The curtain was covering it.\
+> MRS NAIDOO: (smiling) Next time, think before you blame someone, Oliver.\
+> OLIVER: (nodding) Sorry, everyone. Priya, would you like half of my sandwich?
 
 ### Passage t2-recipe-fruit
 
@@ -427,13 +427,13 @@ Written for this app, not copied from a book.
 
 **Comic strip: The beach bus (described in words)**
 
-> Frame 1: Thandi and her little brother Bheki stand at a bus stop. A sign says: "Bus to the beach: 09:00". Thandi's watch shows 08:55. Bheki says: "I'm hungry. Let's buy vetkoek first!"
+> Frame 1: Aaliyah and her little brother Liam stand at a bus stop. A sign says: "Bus to the beach: 09:00". Aaliyah's watch shows 08:55. Liam says: "I'm hungry. Let's buy vetkoek first!"
 >
-> Frame 2: The two children are at a food stall across the road, eating vetkoek. Behind them, a bus is driving away. Above Thandi's head is a thought bubble with a question mark.
+> Frame 2: The two children are at a food stall across the road, eating vetkoek. Behind them, a bus is driving away. Above Aaliyah's head is a thought bubble with a question mark.
 >
-> Frame 3: Thandi and Bheki stand at the empty bus stop. Thandi's watch shows 09:05. A big word in jagged letters floats above them: "NOOO!"
+> Frame 3: Aaliyah and Liam stand at the empty bus stop. Aaliyah's watch shows 09:05. A big word in jagged letters floats above them: "NOOO!"
 >
-> Frame 4: Bheki, with jam on his face, says: "Well... the next bus is at 10:00. More vetkoek?"
+> Frame 4: Liam, with jam on his face, says: "Well... the next bus is at 10:00. More vetkoek?"
 
 ### Passage t4-myth-firefly
 
@@ -608,7 +608,7 @@ Written for this app, not copied from a book.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t1-novel                                                                     |
-| Question                 | Why did Tumi take the path through the bush?                                 |
+| Question                 | Why did Emily take the path through the bush?                                |
 | Option a ✔               | She was hot and tired, and it was shorter                                    |
 | Option b                 | Her mother told her to                                                       |
 | Option c                 | She was lost                                                                 |
@@ -626,11 +626,11 @@ Written for this app, not copied from a book.
 | --------------------- | ------------------------------------------------------------------------------ |
 | Passage               | t1-novel                                                                       |
 | Question              | How does the writer make the end of the extract exciting?                      |
-| Option a ✔            | It stops just as Tumi turns around, so we want to know what is there           |
+| Option a ✔            | It stops just as Emily turns around, so we want to know what is there          |
 | Option b              | It explains everything clearly                                                 |
 | Option c              | It ends with a happy song                                                      |
 | Option d              | It gives a recipe                                                              |
-| Answer                | It stops just as Tumi turns around, so we want to know what is there           |
+| Answer                | It stops just as Emily turns around, so we want to know what is there          |
 | Hint                  | What do we not know at the end?                                                |
 | Why (after answering) | The extract ends before we find out what made the noise. This builds suspense. |
 
@@ -639,7 +639,7 @@ Written for this app, not copied from a book.
 |                       | English                                                   |
 | --------------------- | --------------------------------------------------------- |
 | Passage               | t1-novel                                                  |
-| Question              | What does 'Just this once' tell us about Tumi?            |
+| Question              | What does 'Just this once' tell us about Emily?           |
 | Option a ✔            | She knows she is breaking a rule                          |
 | Option b              | She walks this way every day                              |
 | Option c              | She is happy to obey her mother                           |
@@ -896,37 +896,37 @@ Written for this app, not copied from a book.
 
 ### ENGFAL-G6-T1-02-04-Q4: Choose one
 
-|                              | English                                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t1-story-drawing                                                                                                    |
-| Question                     | How does the writer show us that Amahle is kind?                                                                    |
-| Option a                     | by telling us that she is the best at drawing in the class                                                          |
-| Option b                     | by showing her laughing when Kagiso reads aloud                                                                     |
-| Option c ✔                   | by what she does: she sits with Kagiso and asks him to teach her                                                    |
-| Option d                     | by telling us that she is Kagiso's sister                                                                           |
-| Answer                       | by what she does: she sits with Kagiso and asks him to teach her                                                    |
-| Hint                         | Look at Amahle's actions in the third paragraph.                                                                    |
-| Why (after answering)        | The writer shows Amahle's kindness through her actions: she sits next to Kagiso and shows interest in his drawings. |
-| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                        |
-| Mix-up if b: CHARACTER_MIXED | Gives one character the actions or qualities of another character.                                                  |
-| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                        |
+|                              | English                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t1-story-drawing                                                                                                   |
+| Question                     | How does the writer show us that Chloe is kind?                                                                    |
+| Option a                     | by telling us that she is the best at drawing in the class                                                         |
+| Option b                     | by showing her laughing when Kagiso reads aloud                                                                    |
+| Option c ✔                   | by what she does: she sits with Kagiso and asks him to teach her                                                   |
+| Option d                     | by telling us that she is Kagiso's sister                                                                          |
+| Answer                       | by what she does: she sits with Kagiso and asks him to teach her                                                   |
+| Hint                         | Look at Chloe's actions in the third paragraph.                                                                    |
+| Why (after answering)        | The writer shows Chloe's kindness through her actions: she sits next to Kagiso and shows interest in his drawings. |
+| Mix-up if a: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                       |
+| Mix-up if b: CHARACTER_MIXED | Gives one character the actions or qualities of another character.                                                 |
+| Mix-up if d: NOT_IN_TEXT     | Chooses an answer that sounds likely but that the text does not say or show.                                       |
 
 ### ENGFAL-G6-T1-02-04-Q5: Choose one
 
-|                           | English                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Passage                   | t1-story-drawing                                                                                         |
-| Question                  | What is the main message of the story?                                                                   |
-| Option a                  | Drawing lessons are more important than reading lessons at school                                        |
-| Option b                  | New learners should sit alone at break                                                                   |
-| Option c                  | It is better to speak only English at school                                                             |
-| Option d ✔                | Every person has a gift, so we should give newcomers a chance                                            |
-| Answer                    | Every person has a gift, so we should give newcomers a chance                                            |
-| Hint                      | What did the class learn about Kagiso by the end?                                                        |
-| Why (after answering)     | Amahle says, "Everybody is good at something." When the class got to know Kagiso, they found his talent. |
-| Mix-up if a: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                              |
-| Mix-up if b: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                              |
-| Mix-up if c: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                              |
+|                           | English                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-story-drawing                                                                                        |
+| Question                  | What is the main message of the story?                                                                  |
+| Option a                  | Drawing lessons are more important than reading lessons at school                                       |
+| Option b                  | New learners should sit alone at break                                                                  |
+| Option c                  | It is better to speak only English at school                                                            |
+| Option d ✔                | Every person has a gift, so we should give newcomers a chance                                           |
+| Answer                    | Every person has a gift, so we should give newcomers a chance                                           |
+| Hint                      | What did the class learn about Kagiso by the end?                                                       |
+| Why (after answering)     | Chloe says, "Everybody is good at something." When the class got to know Kagiso, they found his talent. |
+| Mix-up if a: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                             |
+| Mix-up if b: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                             |
+| Mix-up if c: MORAL_MISSED | Chooses a lesson or an ending that does not match the message of the story.                             |
 
 ### ENGFAL-G6-T1-02-04-Q6: Choose one
 
@@ -961,7 +961,7 @@ Written for this app, not copied from a book.
 |                                   | English                                                                                                                    |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Passage                           | t1-story-drawing                                                                                                           |
-| Question                          | Amahle looks up 'mane' in a dictionary. Which meaning fits the story?                                                      |
+| Question                          | Chloe looks up 'mane' in a dictionary. Which meaning fits the story?                                                       |
 | Option a                          | the most important one                                                                                                     |
 | Option b ✔                        | the long hair on the neck of a horse or lion                                                                               |
 | Option c                          | a small cupboard for paint                                                                                                 |
@@ -1021,14 +1021,14 @@ Written for this app, not copied from a book.
 |                                 | English                                                                                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Passage                         | t1-play-lunchbox                                                                                                               |
-| Question                        | What does '(embarrassed)' tell the actor who plays Sipho?                                                                      |
+| Question                        | What does '(embarrassed)' tell the actor who plays Oliver?                                                                     |
 | Option a                        | to say the word 'embarrassed' out loud                                                                                         |
 | Option b                        | to walk to the window                                                                                                          |
-| Option c ✔                      | to show that Sipho feels awkward about his mistake                                                                             |
+| Option c ✔                      | to show that Oliver feels awkward about his mistake                                                                            |
 | Option d                        | to look happy and proud                                                                                                        |
-| Answer                          | to show that Sipho feels awkward about his mistake                                                                             |
+| Answer                          | to show that Oliver feels awkward about his mistake                                                                            |
 | Hint                            | Words in brackets are stage directions. What kind of direction is this one?                                                    |
-| Why (after answering)           | The stage direction tells the actor how Sipho feels, so the actor can show it on his face and in his voice.                    |
+| Why (after answering)           | The stage direction tells the actor how Oliver feels, so the actor can show it on his face and in his voice.                   |
 | Mix-up if a: TEXT_FEATURE_MIXED | Mixes up what a feature of a text is for (for example a stage direction, a picture, big letters or a list of things you need). |
 | Mix-up if b: DETAIL_MISREAD     | Picks a different detail from the text than the one the question asks about.                                                   |
 | Mix-up if d: FEELING_MISREAD    | Misreads how a character feels from the clues in the text.                                                                     |
@@ -1039,55 +1039,55 @@ Written for this app, not copied from a book.
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Passage               | t1-play-lunchbox                                                                                                                                                                       |
 | Question              | Put the events of the play in order.                                                                                                                                                   |
-| Option a (place 3)    | Zanele finds it behind the curtain                                                                                                                                                     |
-| Option b (place 5)    | Sipho offers Zanele half of his sandwich                                                                                                                                               |
-| Option c (place 1)    | Sipho cannot find his lunchbox                                                                                                                                                         |
-| Option d (place 4)    | Mrs Naidoo gives Sipho advice                                                                                                                                                          |
-| Option e (place 2)    | Zanele asks where it was this morning                                                                                                                                                  |
-| Answer                | Sipho cannot find his lunchbox → Zanele asks where it was this morning → Zanele finds it behind the curtain → Mrs Naidoo gives Sipho advice → Sipho offers Zanele half of his sandwich |
+| Option a (place 3)    | Priya finds it behind the curtain                                                                                                                                                      |
+| Option b (place 5)    | Oliver offers Priya half of his sandwich                                                                                                                                               |
+| Option c (place 1)    | Oliver cannot find his lunchbox                                                                                                                                                        |
+| Option d (place 4)    | Mrs Naidoo gives Oliver advice                                                                                                                                                         |
+| Option e (place 2)    | Priya asks where it was this morning                                                                                                                                                   |
+| Answer                | Oliver cannot find his lunchbox → Priya asks where it was this morning → Priya finds it behind the curtain → Mrs Naidoo gives Oliver advice → Oliver offers Priya half of his sandwich |
 | Hint                  | Follow the play from the first line to the last.                                                                                                                                       |
-| Why (after answering) | Sipho looks for the lunchbox, Zanele asks where he put it, she finds it, the teacher gives advice, and Sipho shares his sandwich.                                                      |
+| Why (after answering) | Oliver looks for the lunchbox, Priya asks where he put it, she finds it, the teacher gives advice, and Oliver shares his sandwich.                                                     |
 
 ### ENGFAL-G6-T1-02-05-Q6: Choose one
 
-|                                   | English                                                                                             |
-| --------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Passage                           | t1-play-lunchbox                                                                                    |
-| Question                          | Which sentence best sums up this play?                                                              |
-| Option a                          | Mrs Naidoo smiles and tells Sipho that next time he must think before he blames someone             |
-| Option b                          | Zanele looks behind a curtain                                                                       |
-| Option c                          | Sipho eats a sandwich at break                                                                      |
-| Option d ✔                        | Sipho thinks someone took his lunchbox, but Zanele finds it and he says sorry                       |
-| Answer                            | Sipho thinks someone took his lunchbox, but Zanele finds it and he says sorry                       |
-| Hint                              | A summary covers the problem and how it ends.                                                       |
-| Why (after answering)             | The play is about a lunchbox Sipho thinks was taken, how Zanele finds it, and how Sipho says sorry. |
-| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                              |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                              |
-| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                              |
+|                                   | English                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-play-lunchbox                                                                                     |
+| Question                          | Which sentence best sums up this play?                                                               |
+| Option a                          | Mrs Naidoo smiles and tells Oliver that next time he must think before he blames someone             |
+| Option b                          | Priya looks behind a curtain                                                                         |
+| Option c                          | Oliver eats a sandwich at break                                                                      |
+| Option d ✔                        | Oliver thinks someone took his lunchbox, but Priya finds it and he says sorry                        |
+| Answer                            | Oliver thinks someone took his lunchbox, but Priya finds it and he says sorry                        |
+| Hint                              | A summary covers the problem and how it ends.                                                        |
+| Why (after answering)             | The play is about a lunchbox Oliver thinks was taken, how Priya finds it, and how Oliver says sorry. |
+| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                               |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                               |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                               |
 
 ### ENGFAL-G6-T1-02-05-Q7: Choose one
 
-|                                   | English                                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Passage                           | t1-play-lunchbox                                                                                                     |
-| Question                          | 'Think before you blame someone.' What does 'blame' mean?                                                            |
-| Option a ✔                        | say that someone did something bad                                                                                   |
-| Option b                          | say thank you to someone                                                                                             |
-| Option c                          | help someone look for something                                                                                      |
-| Option d                          | share food with someone                                                                                              |
-| Answer                            | say that someone did something bad                                                                                   |
-| Hint                              | What did Sipho say at the start, before he knew where the lunchbox was?                                              |
-| Why (after answering)             | To blame means to say that someone did something bad. Sipho blamed 'somebody' before he knew where his lunchbox was. |
-| Mix-up if b: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                    |
-| Mix-up if c: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                    |
-| Mix-up if d: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                    |
+|                                   | English                                                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-play-lunchbox                                                                                                      |
+| Question                          | 'Think before you blame someone.' What does 'blame' mean?                                                             |
+| Option a ✔                        | say that someone did something bad                                                                                    |
+| Option b                          | say thank you to someone                                                                                              |
+| Option c                          | help someone look for something                                                                                       |
+| Option d                          | share food with someone                                                                                               |
+| Answer                            | say that someone did something bad                                                                                    |
+| Hint                              | What did Oliver say at the start, before he knew where the lunchbox was?                                              |
+| Why (after answering)             | To blame means to say that someone did something bad. Oliver blamed 'somebody' before he knew where his lunchbox was. |
+| Mix-up if b: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                     |
+| Mix-up if c: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                     |
+| Mix-up if d: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                     |
 
 ### ENGFAL-G6-T1-02-05-Q8: True or false
 
 |                             | English                                                                                 |
 | --------------------------- | --------------------------------------------------------------------------------------- |
 | Passage                     | t1-play-lunchbox                                                                        |
-| Question                    | True or false: Somebody really took Sipho's lunchbox.                                   |
+| Question                    | True or false: Somebody really took Oliver's lunchbox.                                  |
 | Answer                      | False                                                                                   |
 | Hint                        | Where was the lunchbox?                                                                 |
 | Why (after answering)       | False. The lunchbox was on the shelf by the window, behind the curtain. Nobody took it. |
@@ -1829,8 +1829,8 @@ The gap is shown as `___`.
 | Option c                 | It fell on the floor                                                         |
 | Option d                 | The match was cancelled                                                      |
 | Answer                   | A wire had come loose                                                        |
-| Hint                     | What did Sello see inside?                                                   |
-| Why (after answering)    | Sello found a loose wire inside the radio.                                   |
+| Hint                     | What did Ethan see inside?                                                   |
+| Why (after answering)    | Ethan found a loose wire inside the radio.                                   |
 | Mix-up if b: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 | Mix-up if c: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show. |
 
@@ -1839,7 +1839,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t2-story                                                                     |
-| Question                 | How did Sello know how to fix it?                                            |
+| Question                 | How did Ethan know how to fix it?                                            |
 | Option a ✔               | He remembered his science lesson about circuits                              |
 | Option b                 | Granny told him                                                              |
 | Option c                 | He read the radio's book                                                     |
@@ -1858,7 +1858,7 @@ The gap is shown as `___`.
 | Passage                      | t2-story                                                                    |
 | Question                     | What does Granny mean by 'My grandson, the engineer!'?                      |
 | Option a ✔                   | She is proud that he fixed it                                               |
-| Option b                     | Sello has a job as an engineer                                              |
+| Option b                     | Ethan has a job as an engineer                                              |
 | Option c                     | She is angry                                                                |
 | Option d                     | She wants a new radio                                                       |
 | Answer                       | She is proud that he fixed it                                               |
@@ -3054,7 +3054,7 @@ The gap is shown as `___`.
 |                              | English                                                                     |
 | ---------------------------- | --------------------------------------------------------------------------- |
 | Passage                      | t3-comic                                                                    |
-| Question                     | What does Neo's bright red face in Frame 3 show?                            |
+| Question                     | What does Jack's bright red face in Frame 3 show?                           |
 | Option a ✔                   | He is embarrassed                                                           |
 | Option b                     | He is sick                                                                  |
 | Option c                     | He is very hot                                                              |
@@ -3069,7 +3069,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t3-comic                                                                     |
-| Question                 | What lesson does Neo learn?                                                  |
+| Question                 | What lesson does Jack learn?                                                 |
 | Option a ✔               | to get ready the night before                                                |
 | Option b                 | to buy new shoes                                                             |
 | Option c                 | to wear slippers to school                                                   |
@@ -3084,10 +3084,10 @@ The gap is shown as `___`.
 |                             | English                                                                                    |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
 | Passage                     | t3-comic-bus                                                                               |
-| Question                    | Why did Thandi and Bheki miss the bus?                                                     |
+| Question                    | Why did Aaliyah and Liam miss the bus?                                                     |
 | Option a                    | The bus came very early, at 08:00                                                          |
 | Option b ✔                  | They went to buy vetkoek just before the bus came                                          |
-| Option c                    | Thandi's watch was broken                                                                  |
+| Option c                    | Aaliyah's watch was broken                                                                 |
 | Option d                    | They waited at a different bus stop                                                        |
 | Answer                      | They went to buy vetkoek just before the bus came                                          |
 | Hint                        | Look at the times in Frame 1 and at what happens in Frame 2.                               |
@@ -3149,14 +3149,14 @@ The gap is shown as `___`.
 
 ### ENGFAL-G6-T3-02-05-Q8: True or false
 
-|                                 | English                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------ |
-| Passage                         | t3-comic-bus                                                             |
-| Question                        | True or false: In Frame 4, Bheki is very upset about missing the bus.    |
-| Answer                          | False                                                                    |
-| Hint                            | Read what Bheki says in Frame 4.                                         |
-| Why (after answering)           | False. Bheki makes a joke and asks for more vetkoek, so he is not upset. |
-| Mix-up if true: FEELING_MISREAD | Misreads how a character feels from the clues in the text.               |
+|                                 | English                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| Passage                         | t3-comic-bus                                                            |
+| Question                        | True or false: In Frame 4, Liam is very upset about missing the bus.    |
+| Answer                          | False                                                                   |
+| Hint                            | Read what Liam says in Frame 4.                                         |
+| Why (after answering)           | False. Liam makes a joke and asks for more vetkoek, so he is not upset. |
+| Mix-up if true: FEELING_MISREAD | Misreads how a character feels from the clues in the text.              |
 
 ## ENGFAL-G6-T3-04-01
 
@@ -3883,7 +3883,7 @@ The gap is shown as `___`.
 |                          | English                                                                      |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | Passage                  | t4-directions                                                                |
-| Question                 | How will you know which house is Lerato's?                                   |
+| Question                 | How will you know which house is Sophie's?                                   |
 | Option a ✔               | It has a blue door and balloons on the gate                                  |
 | Option b                 | It is next to the school                                                     |
 | Option c                 | It has a red roof                                                            |

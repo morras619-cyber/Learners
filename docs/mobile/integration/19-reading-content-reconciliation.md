@@ -7,6 +7,7 @@ Common ancestor: db4eaf0826c46f8bd493c1a30fd636a8ae90ca93
 Audit: 847 frozen passages across all four language subjects; 129 differing passage texts/titles, 508 differing linked question records, no missing registered passage or question IDs. 33 language question-bank files changed on mobile. 30 have no backend-side edits since the common ancestor. Three overlap; preserve all integration-only changes, including 107 added AFRFAL Grade 7 questions. Apply approved name replacements to eight overlapping text fields without discarding independent backend wording. Ten passages retain independent backend wording, including the radio passage's alternative sentence and approved name Jamie. Their mobile snapshots must be reconciled explicitly before exact matching can pass. No marking-lock edits, unrelated backend code changes, migrations or database writes. No production changes.
 
 Overlapping fields:
+
 - data/questions/afrfal/grade7.json .passages.t3-radio.af.text
 - data/questions/afrfal/grade7.json .questions.AFRFAL-G7-T1-02-01-Q2.af.options.d
 - data/questions/afrfal/grade7.json .questions.AFRFAL-G7-T1-02-01-Q3.af.options.a

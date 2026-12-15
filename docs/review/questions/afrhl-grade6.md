@@ -32,17 +32,17 @@ Written for this app, not copied from a book.
 
 **Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7**
 
-> Die wind het om die klipkoppie gehuil toe Nomsa en haar broer Lwazi by die grot aankom.
+> Die wind het om die klipkoppie gehuil toe Marli en haar broer Ruan by die grot aankom.
 >
-> "Ek sê vir jou, die kaart wys hierheen," het Lwazi gesê en die verfrommelde papier oopgevou.
+> "Ek sê vir jou, die kaart wys hierheen," het Ruan gesê en die verfrommelde papier oopgevou.
 >
-> Nomsa het nie geantwoord nie. Sy het na die donker opening gestaar. Haar maag was op 'n knop.
+> Marli het nie geantwoord nie. Sy het na die donker opening gestaar. Haar maag was op 'n knop.
 >
-> Binne was dit koel en stil. Hulle flitse het oor die mure gegly, en toe het Nomsa dit gesien: honderde rooi en geel prente van elande en jagters, so oud soos die berge self.
+> Binne was dit koel en stil. Hulle flitse het oor die mure gegly, en toe het Marli dit gesien: honderde rooi en geel prente van elande en jagters, so oud soos die berge self.
 >
-> "Lwazi," het sy gefluister, "dis nie 'n skat nie. Dis iets baie beter."
+> "Ruan," het sy gefluister, "dis nie 'n skat nie. Dis iets baie beter."
 >
-> Lwazi se gesig het betrek. Hy het goud verwag. Maar toe hy nader stap en die fyn lyne van 'n eland sien, het hy stadig begin glimlag.
+> Ruan se gesig het betrek. Hy het goud verwag. Maar toe hy nader stap en die fyn lyne van 'n eland sien, het hy stadig begin glimlag.
 >
 > "Ons vertel vir niemand nie," het hy gesê, "behalwe vir die museum. Hierdie prente moet beskerm word."
 
@@ -70,19 +70,19 @@ Written for this app, not copied from a book.
 
 **Waar is Bolla? (Toneel 1)**
 
-> KARAKTERS: Sipho (11), Lerato (12, sy suster), Ma
+> KARAKTERS: Pieter (11), Lerato (12, sy suster), Ma
 >
-> (Die kombuis. Dit is Saterdagoggend. Lerato sit by die tafel en eet pap. Sipho storm by die deur in.)
+> (Die kombuis. Dit is Saterdagoggend. Lerato sit by die tafel en eet pap. Pieter storm by die deur in.)
 >
-> SIPHO: (uitasem) Lerato! Het jy vir Bolla gesien?\
+> PIETER: (uitasem) Lerato! Het jy vir Bolla gesien?\
 > LERATO: (sonder om op te kyk) Nee. Hy slaap seker weer onder jou bed.\
-> SIPHO: Ek het oral gesoek! Die hek staan oop!\
+> PIETER: Ek het oral gesoek! Die hek staan oop!\
 > LERATO: (staan vinnig op) Die hek? Maar ek het dit gisteraand ... (Sy bly skielik stil.)\
 > MA: (kom in met 'n wasgoedmandjie) Wat is al die lawaai?\
-> SIPHO: Bolla is weg, Ma!\
+> PIETER: Bolla is weg, Ma!\
 > LERATO: (sag) Ma, ek dink ... ek het vergeet om die hek toe te maak.\
 > (Stilte. Dan hoor hulle 'n blaf buite die venster.)\
-> SIPHO: (hardloop na die venster) Hy is by mev. Daniels se hek! Hy speel met haar kat!\
+> PIETER: (hardloop na die venster) Hy is by mev. Daniels se hek! Hy speel met haar kat!\
 > MA: (glimlag) Gaan haal hom, julle twee. En Lerato, dankie dat jy die waarheid gepraat het.
 
 ### Passage t1-gedig
@@ -127,7 +127,7 @@ Written for this app, not copied from a book.
 
 **Tweede**
 
-> Amahle het die hele jaar vir die wiskunde-olimpiade geoefen. Elke aand, ná haar huiswerk, het sy nog tien somme by die kombuistafel gedoen.
+> Anke het die hele jaar vir die wiskunde-olimpiade geoefen. Elke aand, ná haar huiswerk, het sy nog tien somme by die kombuistafel gedoen.
 >
 > Op die dag van die uitslae het sy haar naam op die kennisgewingbord gesoek. Dit was nie heel bo nie. Dit was tweede.
 >
@@ -141,7 +141,7 @@ Written for this app, not copied from a book.
 >
 > "Toe jy in Graad 4 was," het hy uiteindelik gesê, "kon jy nie eers jou tafels opsê nie. Kyk waar is jy nou."
 >
-> Die volgende aand het Amahle weer by die kombuistafel gesit. Hierdie keer het sy geglimlag.
+> Die volgende aand het Anke weer by die kombuistafel gesit. Hierdie keer het sy geglimlag.
 
 ### Passage t2-gedig
 
@@ -235,13 +235,13 @@ Written for this app, not copied from a book.
 
 **Strokiesprent: Net nog een video**
 
-> Prent 1: Tumi sit op die bank met haar selfoon. Spraakborrel: "Net nog een video ..." Die horlosie teen die muur wys 19:00.
+> Prent 1: Aaliyah sit op die bank met haar selfoon. Spraakborrel: "Net nog een video ..." Die horlosie teen die muur wys 19:00.
 >
-> Prent 2: Dieselfde bank. Die horlosie wys 21:30. Tumi se oë is rooi. Haar huiswerkboek lê toe op die vloer.
+> Prent 2: Dieselfde bank. Die horlosie wys 21:30. Aaliyah se oë is rooi. Haar huiswerkboek lê toe op die vloer.
 >
-> Prent 3: Die volgende oggend in die klas. Die onderwyser vra: "Waar is jou huiswerk, Tumi?" 'n Denkborrel bo Tumi se kop: "Net nog een video ..."
+> Prent 3: Die volgende oggend in die klas. Die onderwyser vra: "Waar is jou huiswerk, Aaliyah?" 'n Denkborrel bo Aaliyah se kop: "Net nog een video ..."
 >
-> Prent 4: Daardie aand. Tumi sit die selfoon in 'n laai. Spraakborrel: "Eers werk, dan speel!" Die horlosie wys 19:00.
+> Prent 4: Daardie aand. Aaliyah sit die selfoon in 'n laai. Spraakborrel: "Eers werk, dan speel!" Die horlosie wys 19:00.
 
 ### Passage t4-legende
 
@@ -525,13 +525,13 @@ Written for this app, not copied from a book.
 |                              | Afrikaans                                                                                                             |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Passage                      | t1-novelle                                                                                                            |
-| Question                     | 'Haar maag was op 'n knop.' Hoe het Nomsa gevoel?                                                                     |
+| Question                     | 'Haar maag was op 'n knop.' Hoe het Marli gevoel?                                                                     |
 | Option a ✔                   | senuweeagtig en bang                                                                                                  |
 | Option b                     | baie honger                                                                                                           |
 | Option c                     | siek van iets wat sy geëet het                                                                                        |
 | Option d                     | vrolik en opgewonde                                                                                                   |
 | Answer                       | senuweeagtig en bang                                                                                                  |
-| Hint                         | Dit is 'n idioom. Wat staan Nomsa op hierdie oomblik te doen?                                                         |
+| Hint                         | Dit is 'n idioom. Wat staan Marli op hierdie oomblik te doen?                                                         |
 | Why (after answering)        | As iemand se maag op 'n knop is, is die persoon senuweeagtig of bang. Dit het niks met honger of voedsel te doen nie. |
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                          |
 | Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                          |
@@ -539,115 +539,115 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G6-T1-02-02-Q2: Best explanation
 
-|                                   | Afrikaans                                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------- |
-| Passage                           | t1-novelle                                                                            |
-| Question                          | Wat is die wending (die onverwagte verandering) in hierdie hoofstuk?                  |
-| Option a ✔                        | Die skat is nie goud nie, maar baie ou rotstekeninge                                  |
-| Option b                          | Die wind waai om die klipkoppie                                                       |
-| Option c                          | Lwazi het 'n kaart                                                                    |
-| Answer                            | Die skat is nie goud nie, maar baie ou rotstekeninge                                  |
-| Hint                              | Wat het Lwazi verwag, en wat het hulle gekry?                                         |
-| Why (after answering)             | Lwazi het goud verwag, maar die 'skat' was baie ou rotstekeninge. Dit is die wending. |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                   |
-| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                   |
+|                                   | Afrikaans                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| Passage                           | t1-novelle                                                                           |
+| Question                          | Wat is die wending (die onverwagte verandering) in hierdie hoofstuk?                 |
+| Option a ✔                        | Die skat is nie goud nie, maar baie ou rotstekeninge                                 |
+| Option b                          | Die wind waai om die klipkoppie                                                      |
+| Option c                          | Ruan het 'n kaart                                                                    |
+| Answer                            | Die skat is nie goud nie, maar baie ou rotstekeninge                                 |
+| Hint                              | Wat het Ruan verwag, en wat het hulle gekry?                                         |
+| Why (after answering)             | Ruan het goud verwag, maar die 'skat' was baie ou rotstekeninge. Dit is die wending. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                  |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                  |
 
 ### AFRHL-G6-T1-02-02-Q3: Choose one
 
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-novelle                                                                |
-| Question                 | Hoekom wil Lwazi net die museum van die prente vertel?                    |
+| Question                 | Hoekom wil Ruan net die museum van die prente vertel?                     |
 | Option a ✔               | Die prente moet beskerm word                                              |
 | Option b                 | Hy wil die goud vir homself hou                                           |
-| Option c                 | Hy is kwaad vir Nomsa                                                     |
+| Option c                 | Hy is kwaad vir Marli                                                     |
 | Option d                 | Die museum sal hulle betaal                                               |
 | Answer                   | Die prente moet beskerm word                                              |
 | Hint                     | Lees die laaste sin.                                                      |
-| Why (after answering)    | Lwazi sê die prente moet beskerm word. Die museum kan hulle beskerm.      |
+| Why (after answering)    | Ruan sê die prente moet beskerm word. Die museum kan hulle beskerm.       |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
 ### AFRHL-G6-T1-02-02-Q4: Put in order
 
-|                       | Afrikaans                                                                                                              |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-novelle                                                                                                             |
-| Question              | Rangskik die gebeure in die volgorde waarin dit gebeur.                                                                |
-| Option a (place 1)    | Nomsa en Lwazi kom by die grot aan                                                                                     |
-| Option b (place 2)    | Nomsa sien die prente teen die mure                                                                                    |
-| Option c (place 3)    | Lwazi se gesig betrek                                                                                                  |
-| Option d (place 4)    | Lwazi begin glimlag                                                                                                    |
-| Answer                | Nomsa en Lwazi kom by die grot aan → Nomsa sien die prente teen die mure → Lwazi se gesig betrek → Lwazi begin glimlag |
-| Hint                  | Wat gebeur buite, en wat gebeur binne die grot?                                                                        |
-| Why (after answering) | Hulle kom by die grot aan, Nomsa sien die prente, Lwazi is eers teleurgesteld en glimlag dan.                          |
+|                       | Afrikaans                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novelle                                                                                                          |
+| Question              | Rangskik die gebeure in die volgorde waarin dit gebeur.                                                             |
+| Option a (place 1)    | Marli en Ruan kom by die grot aan                                                                                   |
+| Option b (place 2)    | Marli sien die prente teen die mure                                                                                 |
+| Option c (place 3)    | Ruan se gesig betrek                                                                                                |
+| Option d (place 4)    | Ruan begin glimlag                                                                                                  |
+| Answer                | Marli en Ruan kom by die grot aan → Marli sien die prente teen die mure → Ruan se gesig betrek → Ruan begin glimlag |
+| Hint                  | Wat gebeur buite, en wat gebeur binne die grot?                                                                     |
+| Why (after answering) | Hulle kom by die grot aan, Marli sien die prente, Ruan is eers teleurgesteld en glimlag dan.                        |
 
 ### AFRHL-G6-T1-02-02-Q5: Choose one
 
-|                               | Afrikaans                                                                                                                   |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Passage                       | t1-novelle                                                                                                                  |
-| Question                      | Watter voorspelling pas die beste by die titel 'Die Klipkoppie se Geheim'?                                                  |
-| Option a                      | Die boek verduidelik hoe klippe oor miljoene jare vorm                                                                      |
-| Option b ✔                    | Iemand gaan iets ontdek wat by 'n klipkoppie verborge is                                                                    |
-| Option c                      | Die karakters gaan 'n wedloop teen die klipkoppie op hardloop                                                               |
-| Option d                      | 'n Klipkoppie gaan 'n lied sing en saam met kinders dans                                                                    |
-| Answer                        | Iemand gaan iets ontdek wat by 'n klipkoppie verborge is                                                                    |
-| Hint                          | Watter woord in die titel laat jou dink dat iets nog nie bekend is nie?                                                     |
-| Why (after answering)         | Die woord 'geheim' wys dat iets verborge is wat iemand gaan ontdek. In die hoofstuk ontdek Nomsa en Lwazi ou rotstekeninge. |
-| Mix-up if a: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                     |
-| Mix-up if c: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                     |
-| Mix-up if d: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                     |
+|                               | Afrikaans                                                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Passage                       | t1-novelle                                                                                                                 |
+| Question                      | Watter voorspelling pas die beste by die titel 'Die Klipkoppie se Geheim'?                                                 |
+| Option a                      | Die boek verduidelik hoe klippe oor miljoene jare vorm                                                                     |
+| Option b ✔                    | Iemand gaan iets ontdek wat by 'n klipkoppie verborge is                                                                   |
+| Option c                      | Die karakters gaan 'n wedloop teen die klipkoppie op hardloop                                                              |
+| Option d                      | 'n Klipkoppie gaan 'n lied sing en saam met kinders dans                                                                   |
+| Answer                        | Iemand gaan iets ontdek wat by 'n klipkoppie verborge is                                                                   |
+| Hint                          | Watter woord in die titel laat jou dink dat iets nog nie bekend is nie?                                                    |
+| Why (after answering)         | Die woord 'geheim' wys dat iets verborge is wat iemand gaan ontdek. In die hoofstuk ontdek Marli en Ruan ou rotstekeninge. |
+| Mix-up if a: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                    |
+| Mix-up if c: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                    |
+| Mix-up if d: PREDICTION_CLUES | Maak 'n voorspelling wat nie op die leidrade (titel, opskrif of prent) gebaseer is nie.                                    |
 
 ### AFRHL-G6-T1-02-02-Q6: Choose one
 
-|                                    | Afrikaans                                                                                                                       |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Passage                            | t1-novelle                                                                                                                      |
-| Question                           | 'Lwazi se gesig het betrek.' Wat beteken 'betrek' hier?                                                                         |
-| Option a                           | Hy het sy gesig met sy hande toegemaak                                                                                          |
-| Option b                           | Hy het breed en vrolik geglimlag                                                                                                |
-| Option c ✔                         | Hy het teleurgesteld begin lyk                                                                                                  |
-| Option d                           | Hy het weer na die kaart gekyk                                                                                                  |
-| Answer                             | Hy het teleurgesteld begin lyk                                                                                                  |
-| Hint                               | Lees die volgende sin. Wat het Lwazi verwag, en wat het hy gekry?                                                               |
-| Why (after answering)              | Lwazi het goud verwag en net prente gekry, so sy gesig het betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag. |
-| Mix-up if a: LITERAL_READING       | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                    |
-| Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                        |
-| Mix-up if d: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                                            |
+|                                    | Afrikaans                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Passage                            | t1-novelle                                                                                                                     |
+| Question                           | 'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?                                                                         |
+| Option a                           | Hy het sy gesig met sy hande toegemaak                                                                                         |
+| Option b                           | Hy het breed en vrolik geglimlag                                                                                               |
+| Option c ✔                         | Hy het teleurgesteld begin lyk                                                                                                 |
+| Option d                           | Hy het weer na die kaart gekyk                                                                                                 |
+| Answer                             | Hy het teleurgesteld begin lyk                                                                                                 |
+| Hint                               | Lees die volgende sin. Wat het Ruan verwag, en wat het hy gekry?                                                               |
+| Why (after answering)              | Ruan het goud verwag en net prente gekry, so sy gesig het betrek: hy het teleurgesteld gelyk. Eers later het hy begin glimlag. |
+| Mix-up if a: LITERAL_READING       | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                   |
+| Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                       |
+| Mix-up if d: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                                           |
 
 ### AFRHL-G6-T1-02-02-Q7: Match
 
-|                       | Afrikaans                                                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage               | t1-novelle                                                                                                                                                                                       |
-| Question              | Nomsa skryf 'n puntsgewyse opsomming met 'n skryfraam. Pas elke vraag by die antwoord uit die hoofstuk.                                                                                          |
-| Option a              | Wie?                                                                                                                                                                                             |
-| Option b              | Waar?                                                                                                                                                                                            |
-| Option c              | Wat het hulle gevind?                                                                                                                                                                            |
-| Option d              | Hoe het hulle die prente gesien?                                                                                                                                                                 |
-| Partner 1             | honderde baie ou prente van elande en jagters                                                                                                                                                    |
-| Partner 2             | met hul flitse                                                                                                                                                                                   |
-| Partner 3             | Nomsa en haar broer Lwazi                                                                                                                                                                        |
-| Partner 4             | in 'n grot by die klipkoppie                                                                                                                                                                     |
-| Answer                | Wie? – Nomsa en haar broer Lwazi; Waar? – in 'n grot by die klipkoppie; Wat het hulle gevind? – honderde baie ou prente van elande en jagters; Hoe het hulle die prente gesien? – met hul flitse |
-| Hint                  | Soeklees vir elke vraag: soek die name, die plek, die ontdekking en wat hulle in die donker gebruik het.                                                                                         |
-| Why (after answering) | Wie: Nomsa en Lwazi. Waar: in 'n grot by die klipkoppie. Wat: ou prente van elande en jagters. Hoe: hul flitse het oor die mure gegly.                                                           |
+|                       | Afrikaans                                                                                                                                                                                       |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novelle                                                                                                                                                                                      |
+| Question              | Marli skryf 'n puntsgewyse opsomming met 'n skryfraam. Pas elke vraag by die antwoord uit die hoofstuk.                                                                                         |
+| Option a              | Wie?                                                                                                                                                                                            |
+| Option b              | Waar?                                                                                                                                                                                           |
+| Option c              | Wat het hulle gevind?                                                                                                                                                                           |
+| Option d              | Hoe het hulle die prente gesien?                                                                                                                                                                |
+| Partner 1             | honderde baie ou prente van elande en jagters                                                                                                                                                   |
+| Partner 2             | met hul flitse                                                                                                                                                                                  |
+| Partner 3             | Marli en haar broer Ruan                                                                                                                                                                        |
+| Partner 4             | in 'n grot by die klipkoppie                                                                                                                                                                    |
+| Answer                | Wie? – Marli en haar broer Ruan; Waar? – in 'n grot by die klipkoppie; Wat het hulle gevind? – honderde baie ou prente van elande en jagters; Hoe het hulle die prente gesien? – met hul flitse |
+| Hint                  | Soeklees vir elke vraag: soek die name, die plek, die ontdekking en wat hulle in die donker gebruik het.                                                                                        |
+| Why (after answering) | Wie: Marli en Ruan. Waar: in 'n grot by die klipkoppie. Wat: ou prente van elande en jagters. Hoe: hul flitse het oor die mure gegly.                                                           |
 
 ### AFRHL-G6-T1-02-02-Q8: Best explanation
 
 |                              | Afrikaans                                                                                                                 |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Passage                      | t1-novelle                                                                                                                |
-| Question                     | Hoe bou die skrywer spanning op voordat Nomsa die prente sien?                                                            |
+| Question                     | Hoe bou die skrywer spanning op voordat Marli die prente sien?                                                            |
 | Option a                     | Deur te vertel hoeveel geld die goud in die grot werd is                                                                  |
 | Option b                     | Deur die museum se adres en openingstye aan die begin te gee                                                              |
 | Option c                     | Deur eers te vertel hoe die hoofstuk eindig                                                                               |
-| Option d ✔                   | Deur die donker opening en Nomsa se senuwees te beskryf                                                                   |
-| Answer                       | Deur die donker opening en Nomsa se senuwees te beskryf                                                                   |
+| Option d ✔                   | Deur die donker opening en Marli se senuwees te beskryf                                                                   |
+| Answer                       | Deur die donker opening en Marli se senuwees te beskryf                                                                   |
 | Hint                         | Lees die eerste helfte van die hoofstuk weer. Watter woorde laat die leser wonder wat gaan gebeur?                        |
-| Why (after answering)        | Die huilende wind, die donker opening en Nomsa se maag op 'n knop laat die leser gespanne wag. Daarna kom die verrassing. |
+| Why (after answering)        | Die huilende wind, die donker opening en Marli se maag op 'n knop laat die leser gespanne wag. Daarna kom die verrassing. |
 | Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                 |
 | Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                 |
 | Mix-up if c: TEXT_PART_MIXED | Gebruik 'n deel van die teks wat nie by die vraag pas nie (bv. die begin van die verhaal in plaas van die einde).         |
@@ -843,51 +843,51 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G6-T1-02-04-Q5: Choose one
 
-|                                | Afrikaans                                                                                                 |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Passage                        | t1-drama                                                                                                  |
-| Question                       | Wat wys die toneelaanwysings (uitasem) en (hardloop na die venster) oor Sipho?                            |
-| Option a                       | Hy is lui en wil nie help soek nie                                                                        |
-| Option b ✔                     | Hy is bekommerd oor Bolla en tree vinnig op                                                               |
-| Option c                       | Hy is kwaad vir Ma oor die wasgoed                                                                        |
-| Option d                       | Hy is bang vir mev. Daniels se kat                                                                        |
-| Answer                         | Hy is bekommerd oor Bolla en tree vinnig op                                                               |
-| Hint                           | Hoe beweeg en praat Sipho deur die hele toneel? Wat sê dit oor hoe hy voel?                               |
-| Why (after answering)          | Sipho storm in, is uitasem en hardloop na die venster: hy is bekommerd oor sy hond en wil hom vinnig kry. |
-| Mix-up if a: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                 |
-| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                 |
-| Mix-up if d: INFERENCE_TOO_FAR | Lees meer in die teks in as wat die woorde en leidrade toelaat.                                           |
+|                                | Afrikaans                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Passage                        | t1-drama                                                                                                   |
+| Question                       | Wat wys die toneelaanwysings (uitasem) en (hardloop na die venster) oor Pieter?                            |
+| Option a                       | Hy is lui en wil nie help soek nie                                                                         |
+| Option b ✔                     | Hy is bekommerd oor Bolla en tree vinnig op                                                                |
+| Option c                       | Hy is kwaad vir Ma oor die wasgoed                                                                         |
+| Option d                       | Hy is bang vir mev. Daniels se kat                                                                         |
+| Answer                         | Hy is bekommerd oor Bolla en tree vinnig op                                                                |
+| Hint                           | Hoe beweeg en praat Pieter deur die hele toneel? Wat sê dit oor hoe hy voel?                               |
+| Why (after answering)          | Pieter storm in, is uitasem en hardloop na die venster: hy is bekommerd oor sy hond en wil hom vinnig kry. |
+| Mix-up if a: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                  |
+| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                  |
+| Mix-up if d: INFERENCE_TOO_FAR | Lees meer in die teks in as wat die woorde en leidrade toelaat.                                            |
 
 ### AFRHL-G6-T1-02-04-Q6: Put in order
 
-|                       | Afrikaans                                                                                                                                                                                                            |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-drama                                                                                                                                                                                                             |
-| Question              | Rangskik die gebeure van die toneel (die intrige) in volgorde.                                                                                                                                                       |
-| Option a (place 3)    | Lerato erken dat sy vergeet het om die hek toe te maak                                                                                                                                                               |
-| Option b (place 5)    | Ma stuur die kinders om Bolla te gaan haal                                                                                                                                                                           |
-| Option c (place 1)    | Sipho sê dat Bolla weg is en die hek oopstaan                                                                                                                                                                        |
-| Option d (place 4)    | Hulle hoor 'n blaf buite die venster                                                                                                                                                                                 |
-| Option e (place 2)    | Lerato bly skielik stil                                                                                                                                                                                              |
-| Answer                | Sipho sê dat Bolla weg is en die hek oopstaan → Lerato bly skielik stil → Lerato erken dat sy vergeet het om die hek toe te maak → Hulle hoor 'n blaf buite die venster → Ma stuur die kinders om Bolla te gaan haal |
-| Hint                  | Volg die dialoog van bo na onder. Wat is die probleem, en hoe word dit opgelos?                                                                                                                                      |
-| Why (after answering) | Sipho bring die probleem, Lerato besef iets en erken dit, die blaf wys waar Bolla is, en Ma stuur hulle om hom te haal.                                                                                              |
+|                       | Afrikaans                                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-drama                                                                                                                                                                                                              |
+| Question              | Rangskik die gebeure van die toneel (die intrige) in volgorde.                                                                                                                                                        |
+| Option a (place 3)    | Lerato erken dat sy vergeet het om die hek toe te maak                                                                                                                                                                |
+| Option b (place 5)    | Ma stuur die kinders om Bolla te gaan haal                                                                                                                                                                            |
+| Option c (place 1)    | Pieter sê dat Bolla weg is en die hek oopstaan                                                                                                                                                                        |
+| Option d (place 4)    | Hulle hoor 'n blaf buite die venster                                                                                                                                                                                  |
+| Option e (place 2)    | Lerato bly skielik stil                                                                                                                                                                                               |
+| Answer                | Pieter sê dat Bolla weg is en die hek oopstaan → Lerato bly skielik stil → Lerato erken dat sy vergeet het om die hek toe te maak → Hulle hoor 'n blaf buite die venster → Ma stuur die kinders om Bolla te gaan haal |
+| Hint                  | Volg die dialoog van bo na onder. Wat is die probleem, en hoe word dit opgelos?                                                                                                                                       |
+| Why (after answering) | Pieter bring die probleem, Lerato besef iets en erken dit, die blaf wys waar Bolla is, en Ma stuur hulle om hom te haal.                                                                                              |
 
 ### AFRHL-G6-T1-02-04-Q7: Match
 
-|                       | Afrikaans                                                                                                                                                                                                      |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-drama                                                                                                                                                                                                       |
-| Question              | Pas elke deel van die toneelteks by wat dit vir die leser sê.                                                                                                                                                  |
-| Option a              | KARAKTERS: Sipho (11), Lerato (12, sy suster), Ma                                                                                                                                                              |
-| Option b              | (Die kombuis. Dit is Saterdagoggend.)                                                                                                                                                                          |
-| Option c              | LERATO: aan die begin van 'n reël                                                                                                                                                                              |
-| Partner 1             | wie die woorde sê                                                                                                                                                                                              |
-| Partner 2             | wie in die toneel speel                                                                                                                                                                                        |
-| Partner 3             | waar en wanneer die toneel afspeel                                                                                                                                                                             |
-| Answer                | KARAKTERS: Sipho (11), Lerato (12, sy suster), Ma – wie in die toneel speel; (Die kombuis. Dit is Saterdagoggend.) – waar en wanneer die toneel afspeel; LERATO: aan die begin van 'n reël – wie die woorde sê |
-| Hint                  | Kyk waar elke deel in die teks staan: heel bo, voor die eerste woorde wat gesê word, of aan die begin van 'n reël.                                                                                             |
-| Why (after answering) | Die karakterlys sê wie speel, die eerste toneelaanwysing gee die plek en tyd, en die naam in hoofletters wys wie praat.                                                                                        |
+|                       | Afrikaans                                                                                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-drama                                                                                                                                                                                                        |
+| Question              | Pas elke deel van die toneelteks by wat dit vir die leser sê.                                                                                                                                                   |
+| Option a              | KARAKTERS: Pieter (11), Lerato (12, sy suster), Ma                                                                                                                                                              |
+| Option b              | (Die kombuis. Dit is Saterdagoggend.)                                                                                                                                                                           |
+| Option c              | LERATO: aan die begin van 'n reël                                                                                                                                                                               |
+| Partner 1             | wie die woorde sê                                                                                                                                                                                               |
+| Partner 2             | wie in die toneel speel                                                                                                                                                                                         |
+| Partner 3             | waar en wanneer die toneel afspeel                                                                                                                                                                              |
+| Answer                | KARAKTERS: Pieter (11), Lerato (12, sy suster), Ma – wie in die toneel speel; (Die kombuis. Dit is Saterdagoggend.) – waar en wanneer die toneel afspeel; LERATO: aan die begin van 'n reël – wie die woorde sê |
+| Hint                  | Kyk waar elke deel in die teks staan: heel bo, voor die eerste woorde wat gesê word, of aan die begin van 'n reël.                                                                                              |
+| Why (after answering) | Die karakterlys sê wie speel, die eerste toneelaanwysing gee die plek en tyd, en die naam in hoofletters wys wie praat.                                                                                         |
 
 ### AFRHL-G6-T1-02-04-Q8: Choose one
 
@@ -1753,12 +1753,12 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------- |
 | Passage                      | t2-storie                                                                             |
-| Question                     | 'Haar oë het gebrand.' Wat wys dit oor Amahle?                                        |
+| Question                     | 'Haar oë het gebrand.' Wat wys dit oor Anke?                                          |
 | Option a ✔                   | Sy was so teleurgesteld dat sy amper gehuil het                                       |
 | Option b                     | Daar was rook in die skool                                                            |
 | Option c                     | Haar oë was siek                                                                      |
 | Answer                       | Sy was so teleurgesteld dat sy amper gehuil het                                       |
-| Hint                         | Hoe voel Amahle toe sy sien sy is tweede? Wat gebeur met iemand se oë wat amper huil? |
+| Hint                         | Hoe voel Anke toe sy sien sy is tweede? Wat gebeur met iemand se oë wat amper huil?   |
 | Why (after answering)        | Sy was so teleurgesteld dat sy amper gehuil het. Daar was nie regte vuur of rook nie. |
 | Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.          |
 | Mix-up if c: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.          |
@@ -1774,7 +1774,7 @@ The gap is shown as `___`.
 | Option c                     | Wiskunde is maklik                                                                                 |
 | Option d                     | Oupas weet van berge                                                                               |
 | Answer                       | Kyk hoe ver jy self gekom het, en hou aan probeer                                                  |
-| Hint                         | Wat leer Oupa vir Amahle?                                                                          |
+| Hint                         | Wat leer Oupa vir Anke?                                                                            |
 | Why (after answering)        | Oupa wys haar hoe ver sy self gekom het. Die boodskap is: kyk na jou eie groei en hou aan probeer. |
 | Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
 | Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
@@ -1785,7 +1785,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                               |
 | ------------------------ | --------------------------------------------------------------------------------------- |
 | Passage                  | t2-storie                                                                               |
-| Question                 | Hoekom glimlag Amahle aan die einde?                                                    |
+| Question                 | Hoekom glimlag Anke aan die einde?                                                      |
 | Option a ✔               | Oupa het haar laat sien hoeveel sy gegroei het                                          |
 | Option b                 | Sy het uitgevind sy was eintlik eerste                                                  |
 | Option c                 | Die olimpiade is gekanselleer                                                           |
@@ -1797,20 +1797,20 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T2-02-02-Q4: Choose one
 
-|                                   | Afrikaans                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------- |
-| Passage                           | t2-storie                                                                              |
-| Question                          | Watter sin som die verhaal die beste op?                                               |
-| Option a ✔                        | Amahle is teleurgesteld oor tweede plek, maar Oupa help haar sien hoe ver sy gekom het |
-| Option b                          | Amahle doen elke aand tien somme                                                       |
-| Option c                          | Oupa sit op 'n bankie by die hek                                                       |
-| Option d                          | Die uitslae is op 'n kennisgewingbord                                                  |
-| Answer                            | Amahle is teleurgesteld oor tweede plek, maar Oupa help haar sien hoe ver sy gekom het |
-| Hint                              | 'n Opsomming noem die belangrikste dinge, nie klein besonderhede nie.                  |
-| Why (after answering)             | Die opsomming moet die probleem (tweede plek) en die oplossing (Oupa se woorde) noem.  |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                    |
-| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                    |
-| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                    |
+|                                   | Afrikaans                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------- |
+| Passage                           | t2-storie                                                                             |
+| Question                          | Watter sin som die verhaal die beste op?                                              |
+| Option a ✔                        | Anke is teleurgesteld oor tweede plek, maar Oupa help haar sien hoe ver sy gekom het  |
+| Option b                          | Anke doen elke aand tien somme                                                        |
+| Option c                          | Oupa sit op 'n bankie by die hek                                                      |
+| Option d                          | Die uitslae is op 'n kennisgewingbord                                                 |
+| Answer                            | Anke is teleurgesteld oor tweede plek, maar Oupa help haar sien hoe ver sy gekom het  |
+| Hint                              | 'n Opsomming noem die belangrikste dinge, nie klein besonderhede nie.                 |
+| Why (after answering)             | Die opsomming moet die probleem (tweede plek) en die oplossing (Oupa se woorde) noem. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                   |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                   |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                   |
 
 ### AFRHL-G6-T2-02-02-Q5: Choose one
 
@@ -1823,8 +1823,8 @@ The gap is shown as `___`.
 | Option c                           | vinnig weggehardloop                                                                                     |
 | Option d ✔                         | sag en onduidelik gepraat                                                                                |
 | Answer                             | sag en onduidelik gepraat                                                                                |
-| Hint                               | Hoe voel Amahle op hierdie oomblik? Hoe praat iemand wat so voel gewoonlik?                              |
-| Why (after answering)              | Amahle is teleurgesteld en haar oë brand. Sy praat sag en onduidelik met haarself: sy mompel.            |
+| Hint                               | Hoe voel Anke op hierdie oomblik? Hoe praat iemand wat so voel gewoonlik?                                |
+| Why (after answering)              | Anke is teleurgesteld en haar oë brand. Sy praat sag en onduidelik met haarself: sy mompel.              |
 | Mix-up if a: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 | Mix-up if b: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                     |
 | Mix-up if c: WORD_MEANING_CONTEXT  | Raai 'n woord se betekenis sonder om die leidrade in die sin en die teks te gebruik.                     |
@@ -1834,43 +1834,43 @@ The gap is shown as `___`.
 |                                | Afrikaans                                                                                                |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | Passage                        | t2-storie                                                                                                |
-| Question                       | Uit die storie kan ons aflei dat Amahle hard gewerk het om vir die olimpiade gereed te wees.             |
+| Question                       | Uit die storie kan ons aflei dat Anke hard gewerk het om vir die olimpiade gereed te wees.               |
 | Answer                         | Waar                                                                                                     |
-| Hint                           | Wat het Amahle elke aand ná haar huiswerk gedoen?                                                        |
+| Hint                           | Wat het Anke elke aand ná haar huiswerk gedoen?                                                          |
 | Why (after answering)          | Waar: sy het die hele jaar geoefen en elke aand nog tien somme gedoen. Dit wys sy het hard gewerk.       |
 | Mix-up if false: DETAIL_MISSED | Lees 'n besonderheid (naam, getal, plek of tyd) onnoukeurig, of haal dit uit 'n ander deel van die teks. |
 
 ### AFRHL-G6-T2-02-02-Q7: Choose one
 
-|                                 | Afrikaans                                                                                                              |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Passage                         | t2-storie                                                                                                              |
-| Question                        | Wat is die skrywer se hoofdoel met hierdie storie?                                                                     |
-| Option a ✔                      | om 'n storie te vertel wat 'n les oor groei bevat                                                                      |
-| Option b                        | om stap vir stap te verduidelik hoe om moeilike somme op te los                                                        |
-| Option c                        | om inligting oor die reëls van 'n olimpiade te gee                                                                     |
-| Option d                        | om die leser te oortuig om 'n boek te koop                                                                             |
-| Answer                          | om 'n storie te vertel wat 'n les oor groei bevat                                                                      |
-| Hint                            | Watter soort teks is dit: 'n verhaal, 'n instruksie, 'n inligtingsteks of 'n advertensie?                              |
-| Why (after answering)           | Dit is 'n verhaal met karakters en 'n probleem. Deur die storie leer die leser saam met Amahle om na eie groei te kyk. |
-| Mix-up if b: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                      |
-| Mix-up if c: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                      |
-| Mix-up if d: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                      |
+|                                 | Afrikaans                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Passage                         | t2-storie                                                                                                            |
+| Question                        | Wat is die skrywer se hoofdoel met hierdie storie?                                                                   |
+| Option a ✔                      | om 'n storie te vertel wat 'n les oor groei bevat                                                                    |
+| Option b                        | om stap vir stap te verduidelik hoe om moeilike somme op te los                                                      |
+| Option c                        | om inligting oor die reëls van 'n olimpiade te gee                                                                   |
+| Option d                        | om die leser te oortuig om 'n boek te koop                                                                           |
+| Answer                          | om 'n storie te vertel wat 'n les oor groei bevat                                                                    |
+| Hint                            | Watter soort teks is dit: 'n verhaal, 'n instruksie, 'n inligtingsteks of 'n advertensie?                            |
+| Why (after answering)           | Dit is 'n verhaal met karakters en 'n probleem. Deur die storie leer die leser saam met Anke om na eie groei te kyk. |
+| Mix-up if b: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                    |
+| Mix-up if c: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                    |
+| Mix-up if d: TEXT_PURPOSE_MIXED | Verwar die doel van 'n teks (inlig, oortuig, vermaak, onderrig of 'n mening gee).                                    |
 
 ### AFRHL-G6-T2-02-02-Q8: Put in order
 
-|                       | Afrikaans                                                                                                                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage               | t2-storie                                                                                                                                                                                                    |
-| Question              | Rangskik die gebeure in die storie in volgorde.                                                                                                                                                              |
-| Option a (place 4)    | Oupa herinner haar aan haar tafels in Graad 4                                                                                                                                                                |
-| Option b (place 1)    | Amahle oefen elke aand by die kombuistafel                                                                                                                                                                   |
-| Option c (place 5)    | Amahle sit weer by die kombuistafel en glimlag                                                                                                                                                               |
-| Option d (place 2)    | Sy sien haar naam is tweede op die lys                                                                                                                                                                       |
-| Option e (place 3)    | Oupa vra wat haar pla                                                                                                                                                                                        |
-| Answer                | Amahle oefen elke aand by die kombuistafel → Sy sien haar naam is tweede op die lys → Oupa vra wat haar pla → Oupa herinner haar aan haar tafels in Graad 4 → Amahle sit weer by die kombuistafel en glimlag |
-| Hint                  | Volg die storie van begin tot einde. Wat lei tot wat?                                                                                                                                                        |
-| Why (after answering) | Sy oefen, sien die uitslag, Oupa vra wat fout is en herinner haar aan Graad 4, en die volgende aand oefen sy weer, met 'n glimlag.                                                                           |
+|                       | Afrikaans                                                                                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t2-storie                                                                                                                                                                                                |
+| Question              | Rangskik die gebeure in die storie in volgorde.                                                                                                                                                          |
+| Option a (place 4)    | Oupa herinner haar aan haar tafels in Graad 4                                                                                                                                                            |
+| Option b (place 1)    | Anke oefen elke aand by die kombuistafel                                                                                                                                                                 |
+| Option c (place 5)    | Anke sit weer by die kombuistafel en glimlag                                                                                                                                                             |
+| Option d (place 2)    | Sy sien haar naam is tweede op die lys                                                                                                                                                                   |
+| Option e (place 3)    | Oupa vra wat haar pla                                                                                                                                                                                    |
+| Answer                | Anke oefen elke aand by die kombuistafel → Sy sien haar naam is tweede op die lys → Oupa vra wat haar pla → Oupa herinner haar aan haar tafels in Graad 4 → Anke sit weer by die kombuistafel en glimlag |
+| Hint                  | Volg die storie van begin tot einde. Wat lei tot wat?                                                                                                                                                    |
+| Why (after answering) | Sy oefen, sien die uitslag, Oupa vra wat fout is en herinner haar aan Graad 4, en die volgende aand oefen sy weer, met 'n glimlag.                                                                       |
 
 ## AFRHL-G6-T2-02-03
 
@@ -2982,19 +2982,19 @@ The gap is shown as `___`.
 
 ### AFRHL-G6-T3-02-05-Q1: Choose one
 
-|                              | Afrikaans                                                                    |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| Passage                      | t3-strokie                                                                   |
-| Question                     | Wat wys die horlosie in Prent 1 en Prent 2?                                  |
-| Option a ✔                   | Tumi het twee en 'n half uur lank video's gekyk                              |
-| Option b                     | Die horlosie is stukkend                                                     |
-| Option c                     | Tumi het om 19:00 gaan slaap                                                 |
-| Option d                     | Tumi het net een video gekyk                                                 |
-| Answer                       | Tumi het twee en 'n half uur lank video's gekyk                              |
-| Hint                         | Vergelyk 19:00 en 21:30.                                                     |
-| Why (after answering)        | Van 19:00 tot 21:30 is twee en 'n half uur. Tumi het so lank video's gekyk.  |
-| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
-| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis. |
+|                              | Afrikaans                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| Passage                      | t3-strokie                                                                     |
+| Question                     | Wat wys die horlosie in Prent 1 en Prent 2?                                    |
+| Option a ✔                   | Aaliyah het twee en 'n half uur lank video's gekyk                             |
+| Option b                     | Die horlosie is stukkend                                                       |
+| Option c                     | Aaliyah het om 19:00 gaan slaap                                                |
+| Option d                     | Aaliyah het net een video gekyk                                                |
+| Answer                       | Aaliyah het twee en 'n half uur lank video's gekyk                             |
+| Hint                         | Vergelyk 19:00 en 21:30.                                                       |
+| Why (after answering)        | Van 19:00 tot 21:30 is twee en 'n half uur. Aaliyah het so lank video's gekyk. |
+| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.      |
+| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.   |
 
 ### AFRHL-G6-T3-02-05-Q2: Choose one
 
@@ -3007,7 +3007,7 @@ The gap is shown as `___`.
 | Option c              | Albei wys wat die verteller sê                                                       |
 | Option d              | Daar is geen verskil nie                                                             |
 | Answer                | 'n Spraakborrel wys wat iemand sê; 'n denkborrel wys wat iemand dink                 |
-| Hint                  | Wat sê Tumi hardop, en wat dink sy net?                                              |
+| Hint                  | Wat sê Aaliyah hardop, en wat dink sy net?                                           |
 | Why (after answering) | 'n Spraakborrel wys wat 'n karakter sê; 'n denkborrel wys wat die karakter net dink. |
 
 ### AFRHL-G6-T3-02-05-Q3: Best explanation
@@ -3015,7 +3015,7 @@ The gap is shown as `___`.
 |                              | Afrikaans                                                                         |
 | ---------------------------- | --------------------------------------------------------------------------------- |
 | Passage                      | t3-strokie                                                                        |
-| Question                     | Hoekom dink Tumi in Prent 3: 'Net nog een video ...'?                             |
+| Question                     | Hoekom dink Aaliyah in Prent 3: 'Net nog een video ...'?                          |
 | Option a ✔                   | Sy besef die video's is die rede dat haar huiswerk nie klaar is nie               |
 | Option b                     | Sy wil in die klas 'n video kyk                                                   |
 | Option c                     | Die onderwyser het 'n video gewys                                                 |
@@ -3036,74 +3036,74 @@ The gap is shown as `___`.
 | Option c                          | Horlosies is belangrik                                                    |
 | Option d                          | Huiswerk is te moeilik                                                    |
 | Answer                            | Eers werk, dan speel                                                      |
-| Hint                              | Wat sê Tumi in Prent 4?                                                   |
-| Why (after answering)             | In Prent 4 leer Tumi haar les: eers werk, dan speel.                      |
+| Hint                              | Wat sê Aaliyah in Prent 4?                                                |
+| Why (after answering)             | In Prent 4 leer Aaliyah haar les: eers werk, dan speel.                   |
 | Mix-up if b: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.       |
 | Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
 ### AFRHL-G6-T3-02-05-Q5: Choose one
 
-|                                | Afrikaans                                                                                                             |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Passage                        | t3-strokie                                                                                                            |
-| Question                       | Wat wys Tumi se rooi oë in Prent 2?                                                                                   |
-| Option a                       | Sy het oor haar huiswerk gehuil                                                                                       |
-| Option b ✔                     | Sy is moeg van al die skermtyd                                                                                        |
-| Option c                       | Sy het iets in haar oë gekry                                                                                          |
-| Option d                       | Sy is kwaad vir die onderwyser                                                                                        |
-| Answer                         | Sy is moeg van al die skermtyd                                                                                        |
-| Hint                           | Vergelyk die horlosie in Prent 1 en Prent 2. Wat het Tumi al die tyd gedoen?                                          |
-| Why (after answering)          | Tumi het van 19:00 tot 21:30 na die skerm gekyk. Die rooi oë wys sy is moeg. Die onderwyser kom eers in Prent 3 voor. |
-| Mix-up if a: INFERENCE_TOO_FAR | Lees meer in die teks in as wat die woorde en leidrade toelaat.                                                       |
-| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                             |
-| Mix-up if d: TEXT_PART_MIXED   | Gebruik 'n deel van die teks wat nie by die vraag pas nie (bv. die begin van die verhaal in plaas van die einde).     |
+|                                | Afrikaans                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Passage                        | t3-strokie                                                                                                               |
+| Question                       | Wat wys Aaliyah se rooi oë in Prent 2?                                                                                   |
+| Option a                       | Sy het oor haar huiswerk gehuil                                                                                          |
+| Option b ✔                     | Sy is moeg van al die skermtyd                                                                                           |
+| Option c                       | Sy het iets in haar oë gekry                                                                                             |
+| Option d                       | Sy is kwaad vir die onderwyser                                                                                           |
+| Answer                         | Sy is moeg van al die skermtyd                                                                                           |
+| Hint                           | Vergelyk die horlosie in Prent 1 en Prent 2. Wat het Aaliyah al die tyd gedoen?                                          |
+| Why (after answering)          | Aaliyah het van 19:00 tot 21:30 na die skerm gekyk. Die rooi oë wys sy is moeg. Die onderwyser kom eers in Prent 3 voor. |
+| Mix-up if a: INFERENCE_TOO_FAR | Lees meer in die teks in as wat die woorde en leidrade toelaat.                                                          |
+| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                |
+| Mix-up if d: TEXT_PART_MIXED   | Gebruik 'n deel van die teks wat nie by die vraag pas nie (bv. die begin van die verhaal in plaas van die einde).        |
 
 ### AFRHL-G6-T3-02-05-Q6: Best explanation
 
-|                              | Afrikaans                                                                                                                                                                   |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t3-strokie                                                                                                                                                                  |
-| Question                     | Hoekom wys die horlosie in Prent 4 weer 19:00?                                                                                                                              |
-| Option a                     | Om te wys dat die horlosie gaan staan het                                                                                                                                   |
-| Option b ✔                   | Om te wys dat Tumi die selfoon dié keer betyds wegsit                                                                                                                       |
-| Option c                     | Om te wys dat Prent 4 voor Prent 1 gebeur                                                                                                                                   |
-| Answer                       | Om te wys dat Tumi die selfoon dié keer betyds wegsit                                                                                                                       |
-| Hint                         | In Prent 1 was dit ook 19:00. Wat doen Tumi in Prent 4 anders as in Prent 1?                                                                                                |
-| Why (after answering)        | Om 19:00 het Tumi in Prent 1 begin video's kyk. In Prent 4, die volgende aand, sit sy die selfoon op dieselfde tyd weg: die tekenaar wys die verandering met dieselfde tyd. |
-| Mix-up if a: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                                                                |
-| Mix-up if c: DETAIL_MISSED   | Lees 'n besonderheid (naam, getal, plek of tyd) onnoukeurig, of haal dit uit 'n ander deel van die teks.                                                                    |
+|                              | Afrikaans                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t3-strokie                                                                                                                                                                     |
+| Question                     | Hoekom wys die horlosie in Prent 4 weer 19:00?                                                                                                                                 |
+| Option a                     | Om te wys dat die horlosie gaan staan het                                                                                                                                      |
+| Option b ✔                   | Om te wys dat Aaliyah die selfoon dié keer betyds wegsit                                                                                                                       |
+| Option c                     | Om te wys dat Prent 4 voor Prent 1 gebeur                                                                                                                                      |
+| Answer                       | Om te wys dat Aaliyah die selfoon dié keer betyds wegsit                                                                                                                       |
+| Hint                         | In Prent 1 was dit ook 19:00. Wat doen Aaliyah in Prent 4 anders as in Prent 1?                                                                                                |
+| Why (after answering)        | Om 19:00 het Aaliyah in Prent 1 begin video's kyk. In Prent 4, die volgende aand, sit sy die selfoon op dieselfde tyd weg: die tekenaar wys die verandering met dieselfde tyd. |
+| Mix-up if a: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                                                                   |
+| Mix-up if c: DETAIL_MISSED   | Lees 'n besonderheid (naam, getal, plek of tyd) onnoukeurig, of haal dit uit 'n ander deel van die teks.                                                                       |
 
 ### AFRHL-G6-T3-02-05-Q7: Put in order
 
-|                       | Afrikaans                                                                                                                                     |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t3-strokie                                                                                                                                    |
-| Question              | Rangskik die gebeure van die strokiesprent in volgorde.                                                                                       |
-| Option a (place 3)    | Die onderwyser vra na haar huiswerk                                                                                                           |
-| Option b (place 1)    | Tumi kyk video's op die bank                                                                                                                  |
-| Option c (place 4)    | Tumi sit haar selfoon in 'n laai                                                                                                              |
-| Option d (place 2)    | Haar huiswerkboek lê toe op die vloer                                                                                                         |
-| Answer                | Tumi kyk video's op die bank → Haar huiswerkboek lê toe op die vloer → Die onderwyser vra na haar huiswerk → Tumi sit haar selfoon in 'n laai |
-| Hint                  | Volg die prente van 1 tot 4, en let op die tye.                                                                                               |
-| Why (after answering) | Tumi kyk video's (Prent 1), die huiswerk bly ongedaan (Prent 2), die onderwyser vra daarna (Prent 3), en sy bêre die selfoon (Prent 4).       |
+|                       | Afrikaans                                                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t3-strokie                                                                                                                                          |
+| Question              | Rangskik die gebeure van die strokiesprent in volgorde.                                                                                             |
+| Option a (place 3)    | Die onderwyser vra na haar huiswerk                                                                                                                 |
+| Option b (place 1)    | Aaliyah kyk video's op die bank                                                                                                                     |
+| Option c (place 4)    | Aaliyah sit haar selfoon in 'n laai                                                                                                                 |
+| Option d (place 2)    | Haar huiswerkboek lê toe op die vloer                                                                                                               |
+| Answer                | Aaliyah kyk video's op die bank → Haar huiswerkboek lê toe op die vloer → Die onderwyser vra na haar huiswerk → Aaliyah sit haar selfoon in 'n laai |
+| Hint                  | Volg die prente van 1 tot 4, en let op die tye.                                                                                                     |
+| Why (after answering) | Aaliyah kyk video's (Prent 1), die huiswerk bly ongedaan (Prent 2), die onderwyser vra daarna (Prent 3), en sy bêre die selfoon (Prent 4).          |
 
 ### AFRHL-G6-T3-02-05-Q8: Choose one
 
-|                              | Afrikaans                                                                                                                   |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t3-strokie                                                                                                                  |
-| Question                     | Watter sin som die strokiesprent die beste op?                                                                              |
-| Option a                     | Tumi kry 'n nuwe selfoon en kyk die hele nag video's saam met vriende.                                                      |
-| Option b                     | Die onderwyser gee Tumi ekstra huiswerk omdat sy laat by die skool kom.                                                     |
-| Option c ✔                   | Tumi verloor tyd aan video's en besluit om eers haar werk te doen.                                                          |
-| Option d                     | Tumi se horlosie werk nie, en daarom weet sy nie hoe laat dit is nie.                                                       |
-| Answer                       | Tumi verloor tyd aan video's en besluit om eers haar werk te doen.                                                          |
-| Hint                         | 'n Goeie opsomming noem die probleem en hoe dit opgelos word.                                                               |
-| Why (after answering)        | Die probleem is dat Tumi te lank video's kyk en haar huiswerk nie doen nie. Die oplossing is dat sy eers werk en dan speel. |
-| Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                   |
-| Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                   |
-| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                |
+|                              | Afrikaans                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t3-strokie                                                                                                                     |
+| Question                     | Watter sin som die strokiesprent die beste op?                                                                                 |
+| Option a                     | Aaliyah kry 'n nuwe selfoon en kyk die hele nag video's saam met vriende.                                                      |
+| Option b                     | Die onderwyser gee Aaliyah ekstra huiswerk omdat sy laat by die skool kom.                                                     |
+| Option c ✔                   | Aaliyah verloor tyd aan video's en besluit om eers haar werk te doen.                                                          |
+| Option d                     | Aaliyah se horlosie werk nie, en daarom weet sy nie hoe laat dit is nie.                                                       |
+| Answer                       | Aaliyah verloor tyd aan video's en besluit om eers haar werk te doen.                                                          |
+| Hint                         | 'n Goeie opsomming noem die probleem en hoe dit opgelos word.                                                                  |
+| Why (after answering)        | Die probleem is dat Aaliyah te lank video's kyk en haar huiswerk nie doen nie. Die oplossing is dat sy eers werk en dan speel. |
+| Mix-up if a: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                      |
+| Mix-up if b: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                      |
+| Mix-up if d: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                                   |
 
 ## AFRHL-G6-T3-04-01
 

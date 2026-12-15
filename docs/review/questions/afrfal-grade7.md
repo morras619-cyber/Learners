@@ -22,9 +22,9 @@ Written for this app, not copied from a book.
 >
 > Een middag het ek die fiets voor die winkel gelos terwyl ek melk koop. Toe ek uitkom, was dit weg. Ek het oral gesoek. Niks.
 >
-> 'n Week later sien ek dit: Kevin, die nuwe seun in ons straat, ry daarop. Ek was woedend. Ek het na hom toe gestorm. "Dit is my fiets! Jy het dit gesteel!"
+> 'n Week later sien ek dit: Arjun, die nuwe seun in ons straat, ry daarop. Ek was woedend. Ek het na hom toe gestorm. "Dit is my fiets! Jy het dit gesteel!"
 >
-> Kevin het rooi geword. "Ek het dit by die rommelhoop agter die winkel gekry," het hy gesê. "Ek het gedink iemand het dit weggegooi."
+> Arjun het rooi geword. "Ek het dit by die rommelhoop agter die winkel gekry," het hy gesê. "Ek het gedink iemand het dit weggegooi."
 >
 > Ek wou nie glo nie. Maar toe sien ek sy oë. Hy het nie gelieg nie. Hy het nie 'n fiets gehad nie, en hy het ook nie maats in die straat gehad nie.
 >
@@ -55,13 +55,13 @@ Written for this app, not copied from a book.
 
 **Strokiesprent: Die selfie**
 
-> Prent 1: Twee meisies, Nadia en Bongi, staan by 'n pragtige waterval. Nadia hou haar foon hoog op. Spraakborrel: "Kom ons neem 'n selfie!"
+> Prent 1: Twee meisies, Emma en Bongi, staan by 'n pragtige waterval. Emma hou haar foon hoog op. Spraakborrel: "Kom ons neem 'n selfie!"
 >
-> Prent 2: Nadia neem foto na foto. Haar gesig frons. Spraakborrel: "Nee, my hare lyk sleg. Weer!" Bongi kyk verlangend na die waterval.
+> Prent 2: Emma neem foto na foto. Haar gesig frons. Spraakborrel: "Nee, my hare lyk sleg. Weer!" Bongi kyk verlangend na die waterval.
 >
-> Prent 3: Nadia hou die foon nog steeds op. Haar tong steek uit van konsentrasie. Agter hulle spring 'n regte reënboog oor die waterval. Bongi wys met haar vinger en haar mond hang oop.
+> Prent 3: Emma hou die foon nog steeds op. Haar tong steek uit van konsentrasie. Agter hulle spring 'n regte reënboog oor die waterval. Bongi wys met haar vinger en haar mond hang oop.
 >
-> Prent 4: Nadia kyk na haar skerm en glimlag breed. Spraakborrel: "Perfek! Nou kan ons gaan." Bongi sug. Die reënboog is weg.
+> Prent 4: Emma kyk na haar skerm en glimlag breed. Spraakborrel: "Perfek! Nou kan ons gaan." Bongi sug. Die reënboog is weg.
 
 ### Passage t1-roman
 
@@ -222,20 +222,20 @@ Written for this app, not copied from a book.
 
 **Radiodrama: Die stem in die nag**
 
-> KARAKTERS: Anele (13), Ruan (13), Verteller
+> KARAKTERS: Anele (13), Jamie (13), Verteller
 >
 > KLANKEFFEK: Wind wat huil. 'n Deur wat kraak.\
-> VERTELLER: Dit is middernag in die ou skoolkoshuis. Anele en Ruan kan nie slaap nie.\
-> ANELE: (fluister) Ruan ... hoor jy dit?\
+> VERTELLER: Dit is middernag in die ou skoolkoshuis. Anele en Jamie kan nie slaap nie.\
+> ANELE: (fluister) Jamie ... hoor jy dit?\
 > KLANKEFFEK: Voetstappe in die gang. Stadig. Een, twee, drie.\
-> RUAN: (bang) Dit kom van die solder af!\
+> JAMIE: (bang) Dit kom van die solder af!\
 > ANELE: Almal sê daar is iets snaaks op die solder. Kom ons gaan kyk.\
-> RUAN: Is jy mal? Ek bly in my bed!\
+> JAMIE: Is jy mal? Ek bly in my bed!\
 > KLANKEFFEK: 'n Swaar slag. Iets wat val.\
-> VERTELLER: Anele neem die flitslig en sluip die trappe op. Ruan volg, met die kombers om sy skouers.\
+> VERTELLER: Anele neem die flitslig en sluip die trappe op. Jamie volg, met die kombers om sy skouers.\
 > ANELE: (hard) Wie is daar?\
 > KLANKEFFEK: 'n Kat wat miaau.\
-> RUAN: (lag van verligting) Dis net Kaptein, die koshuiskat!\
+> JAMIE: (lag van verligting) Dis net Kaptein, die koshuiskat!\
 > ANELE: En kyk ... hy het die ou boks met trofeë omgestamp.\
 > VERTELLER: Die volgende oggend het die koshuisvader die boks oopgemaak. Daarin was foto's van die eerste leerders in 1952, wat almal vergeet het.
 
@@ -514,7 +514,7 @@ Written for this app, not copied from a book.
 | Passage               | t1-verhaal                                                 |
 | Question              | Wie is die verteller van die storie?                       |
 | Option a ✔            | Themba                                                     |
-| Option b              | Kevin                                                      |
+| Option b              | Arjun                                                      |
 | Option c              | oom Piet                                                   |
 | Option d              | 'n verteller wat nie in die storie is nie                  |
 | Answer                | Themba                                                     |
@@ -527,13 +527,13 @@ Written for this app, not copied from a book.
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-verhaal                                                                |
 | Question                 | Wat is die konflik in die storie?                                         |
-| Option a ✔               | Themba dink Kevin het sy fiets gesteel.                                   |
+| Option a ✔               | Themba dink Arjun het sy fiets gesteel.                                   |
 | Option b                 | Oom Piet wil sy onderdele terughê.                                        |
 | Option c                 | Themba kan nie fietsry nie.                                               |
-| Option d                 | Kevin wil nie langer saam met sy ouers in die straat bly nie.             |
-| Answer                   | Themba dink Kevin het sy fiets gesteel.                                   |
+| Option d                 | Arjun wil nie langer saam met sy ouers in die straat bly nie.             |
+| Answer                   | Themba dink Arjun het sy fiets gesteel.                                   |
 | Hint                     | Waaroor stry die twee seuns?                                              |
-| Why (after answering)    | Themba dink Kevin het sy fiets gesteel.                                   |
+| Why (after answering)    | Themba dink Arjun het sy fiets gesteel.                                   |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -544,12 +544,12 @@ Written for this app, not copied from a book.
 | ------------------------ | ------------------------------------------------------------------------------------ |
 | Passage                  | t1-verhaal                                                                           |
 | Question                 | Hoekom het Themba sy woede laat staan?                                               |
-| Option a ✔               | Omdat hy besef het Kevin was eerlik en alleen                                        |
-| Option b                 | Omdat Kevin hom geld vir 'n nuwe fiets aangebied het                                 |
+| Option a ✔               | Omdat hy besef het Arjun was eerlik en alleen                                        |
+| Option b                 | Omdat Arjun hom geld vir 'n nuwe fiets aangebied het                                 |
 | Option c                 | Omdat oom Piet gesê het hy moet ophou                                                |
-| Answer                   | Omdat hy besef het Kevin was eerlik en alleen                                        |
-| Hint                     | Wat sien Themba in Kevin se oë?                                                      |
-| Why (after answering)    | Hy besef Kevin het nie gelieg nie, en dat Kevin nie 'n fiets of maats gehad het nie. |
+| Answer                   | Omdat hy besef het Arjun was eerlik en alleen                                        |
+| Hint                     | Wat sien Themba in Arjun se oë?                                                      |
+| Why (after answering)    | Hy besef Arjun het nie gelieg nie, en dat Arjun nie 'n fiets of maats gehad het nie. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.            |
 
@@ -576,13 +576,13 @@ Written for this app, not copied from a book.
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Passage               | t1-verhaal                                                                                                                                              |
 | Question              | Rangskik die gebeure in die intrige.                                                                                                                    |
-| Option a (place 3)    | Themba sien Kevin op die fiets.                                                                                                                         |
+| Option a (place 3)    | Themba sien Arjun op die fiets.                                                                                                                         |
 | Option b (place 1)    | Themba bou 'n fiets uit ou onderdele.                                                                                                                   |
 | Option c (place 4)    | Die twee seuns bou saam 'n tweede fiets.                                                                                                                |
 | Option d (place 2)    | Die fiets verdwyn voor die winkel.                                                                                                                      |
-| Answer                | Themba bou 'n fiets uit ou onderdele. → Die fiets verdwyn voor die winkel. → Themba sien Kevin op die fiets. → Die twee seuns bou saam 'n tweede fiets. |
+| Answer                | Themba bou 'n fiets uit ou onderdele. → Die fiets verdwyn voor die winkel. → Themba sien Arjun op die fiets. → Die twee seuns bou saam 'n tweede fiets. |
 | Hint                  | Wat gebeur eerste?                                                                                                                                      |
-| Why (after answering) | Themba bou die fiets, dit verdwyn, hy sien Kevin daarop, en hulle bou saam nog een.                                                                     |
+| Why (after answering) | Themba bou die fiets, dit verdwyn, hy sien Arjun daarop, en hulle bou saam nog een.                                                                     |
 
 ### AFRFAL-G7-T1-02-01-Q6: Best explanation
 
@@ -682,32 +682,32 @@ Written for this app, not copied from a book.
 |                          | Afrikaans                                                                 |
 | ------------------------ | ------------------------------------------------------------------------- |
 | Passage                  | t1-strokie                                                                |
-| Question                 | Wat doen Nadia in die strokiesprent terwyl die reënboog verskyn?          |
+| Question                 | Wat doen Emma in die strokiesprent terwyl die reënboog verskyn?           |
 | Option a ✔               | Sy neem nog selfies.                                                      |
 | Option b                 | Sy kyk na die reënboog.                                                   |
 | Option c                 | Sy swem in die water.                                                     |
 | Option d                 | Sy bel haar ma.                                                           |
 | Answer                   | Sy neem nog selfies.                                                      |
 | Hint                     | Kyk na prent 3.                                                           |
-| Why (after answering)    | Nadia is so besig met haar selfie dat sy die reënboog agter haar mis.     |
+| Why (after answering)    | Emma is so besig met haar selfie dat sy die reënboog agter haar mis.      |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
 ### AFRFAL-G7-T1-02-02-Q5: Best explanation
 
-|                           | Afrikaans                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------------------- |
-| Passage                   | t1-strokie                                                                               |
-| Question                  | Wat is die boodskap van die strokiesprent?                                               |
-| Option a ✔                | As jy net op foto's fokus, mis jy die regte oomblik.                                     |
-| Option b                  | Watervalle is gevaarlik.                                                                 |
-| Option c                  | Selfies is die beste manier om 'n mooi plek te onthou.                                   |
-| Answer                    | As jy net op foto's fokus, mis jy die regte oomblik.                                     |
-| Hint                      | Wat het Nadia gemis?                                                                     |
-| Why (after answering)     | Nadia was so besig om die perfekte foto te kry dat sy die regte, mooi oomblik gemis het. |
-| Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                |
-| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).      |
+|                           | Afrikaans                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| Passage                   | t1-strokie                                                                              |
+| Question                  | Wat is die boodskap van die strokiesprent?                                              |
+| Option a ✔                | As jy net op foto's fokus, mis jy die regte oomblik.                                    |
+| Option b                  | Watervalle is gevaarlik.                                                                |
+| Option c                  | Selfies is die beste manier om 'n mooi plek te onthou.                                  |
+| Answer                    | As jy net op foto's fokus, mis jy die regte oomblik.                                    |
+| Hint                      | Wat het Emma gemis?                                                                     |
+| Why (after answering)     | Emma was so besig om die perfekte foto te kry dat sy die regte, mooi oomblik gemis het. |
+| Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.               |
+| Mix-up if c: FACT_OPINION | Verwar 'n mening (wat iemand dink of voel) en 'n feit (iets wat nagegaan kan word).     |
 
 ### AFRFAL-G7-T1-02-02-Q6: Choose one
 
@@ -2763,19 +2763,19 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T3-02-01-Q3: Match
 
-|                       | Afrikaans                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Passage               | t3-radio                                                                                                              |
-| Question              | Pas elke karakter by sy beskrywing.                                                                                   |
-| Option a              | Anele                                                                                                                 |
-| Option b              | Ruan                                                                                                                  |
-| Option c              | die verteller                                                                                                         |
-| Partner 1             | vertel wat die luisteraars nie kan sien nie                                                                           |
-| Partner 2             | nuuskierig en dapper                                                                                                  |
-| Partner 3             | bang, maar volg tog                                                                                                   |
-| Answer                | Anele – nuuskierig en dapper; Ruan – bang, maar volg tog; die verteller – vertel wat die luisteraars nie kan sien nie |
-| Hint                  | Wie is dapper en wie is bang?                                                                                         |
-| Why (after answering) | Anele is nuuskierig en dapper; Ruan is bang; die verteller vertel wat die luisteraars nie kan sien nie.               |
+|                       | Afrikaans                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t3-radio                                                                                                               |
+| Question              | Pas elke karakter by sy beskrywing.                                                                                    |
+| Option a              | Anele                                                                                                                  |
+| Option b              | Jamie                                                                                                                  |
+| Option c              | die verteller                                                                                                          |
+| Partner 1             | vertel wat die luisteraars nie kan sien nie                                                                            |
+| Partner 2             | nuuskierig en dapper                                                                                                   |
+| Partner 3             | bang, maar volg tog                                                                                                    |
+| Answer                | Anele – nuuskierig en dapper; Jamie – bang, maar volg tog; die verteller – vertel wat die luisteraars nie kan sien nie |
+| Hint                  | Wie is dapper en wie is bang?                                                                                          |
+| Why (after answering) | Anele is nuuskierig en dapper; Jamie is bang; die verteller vertel wat die luisteraars nie kan sien nie.               |
 
 ### AFRFAL-G7-T3-02-01-Q4: Choose one
 
@@ -3125,14 +3125,14 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                 |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
 | Passage                  | t1-verhaal                                                                                |
-| Question                 | Hersiening: In 'Die fiets', watter soort karakter is Kevin aan die begin, volgens Themba? |
+| Question                 | Hersiening: In 'Die fiets', watter soort karakter is Arjun aan die begin, volgens Themba? |
 | Option a ✔               | 'n dief                                                                                   |
 | Option b                 | 'n vriend                                                                                 |
 | Option c                 | 'n onderwyser                                                                             |
 | Option d                 | Themba se broer                                                                           |
 | Answer                   | 'n dief                                                                                   |
-| Hint                     | Wat dink Themba eers van Kevin?                                                           |
-| Why (after answering)    | Themba dink eers Kevin is 'n dief. Later besef hy Kevin is eerlik en eensaam.             |
+| Hint                     | Wat dink Themba eers van Arjun?                                                           |
+| Why (after answering)    | Themba dink eers Arjun is 'n dief. Later besef hy Arjun is eerlik en eensaam.             |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
@@ -3148,7 +3148,7 @@ The gap is shown as `___`.
 | Option c                 | 'n plaas                                                                  |
 | Option d                 | 'n skip                                                                   |
 | Answer                   | 'n ou skoolkoshuis                                                        |
-| Hint                     | Waar slaap Anele en Ruan?                                                 |
+| Hint                     | Waar slaap Anele en Jamie?                                                |
 | Why (after answering)    | Die drama speel af in 'n ou skoolkoshuis, in die nag.                     |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -4245,20 +4245,20 @@ The gap is shown as `___`.
 
 ### AFRFAL-G7-T4-02-04-Q3: Choose one
 
-|                          | Afrikaans                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| Passage                  | t1-strokie                                                                          |
-| Question                 | Eksamenhersiening: Hoekom het Bongi in die strokiesprent gesug?                     |
-| Option a ✔               | Hulle het die reënboog gemis.                                                       |
-| Option b                 | Sy was moeg.                                                                        |
-| Option c                 | Sy wou ook 'n selfie saam met Nadia by die waterval hê.                             |
-| Option d                 | Die waterval was te koud.                                                           |
-| Answer                   | Hulle het die reënboog gemis.                                                       |
-| Hint                     | Kyk na prent 4.                                                                     |
-| Why (after answering)    | Bongi het gesug omdat hulle die reënboog gemis het terwyl Nadia selfies geneem het. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.           |
+|                          | Afrikaans                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| Passage                  | t1-strokie                                                                         |
+| Question                 | Eksamenhersiening: Hoekom het Bongi in die strokiesprent gesug?                    |
+| Option a ✔               | Hulle het die reënboog gemis.                                                      |
+| Option b                 | Sy was moeg.                                                                       |
+| Option c                 | Sy wou ook 'n selfie saam met Nadia by die waterval hê.                            |
+| Option d                 | Die waterval was te koud.                                                          |
+| Answer                   | Hulle het die reënboog gemis.                                                      |
+| Hint                     | Kyk na prent 4.                                                                    |
+| Why (after answering)    | Bongi het gesug omdat hulle die reënboog gemis het terwyl Emma selfies geneem het. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.          |
 
 ### AFRFAL-G7-T4-02-04-Q4: True or false
 

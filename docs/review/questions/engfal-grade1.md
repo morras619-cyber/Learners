@@ -20,9 +20,9 @@ Written for this app, not copied from a book.
 
 ### Passage cake
 
-**Zola's birthday**
+**Kayla's birthday**
 
-> It is Zola's birthday. She is six. Her friends eat cake. They sing. Zola is happy.
+> It is Kayla's birthday. She is six. Her friends eat cake. They sing. Kayla is happy.
 
 ### Passage kite
 
@@ -40,7 +40,7 @@ Written for this app, not copied from a book.
 
 **Lost brush**
 
-> Thandi wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!
+> Ella wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!
 
 ### Passage mango
 
@@ -88,7 +88,7 @@ Written for this app, not copied from a book.
 
 **Muddy feet**
 
-> Kabelo plays in the garden. He comes in with mud on his feet. Gran looks at the floor. Kabelo gets a cloth.
+> Joshua plays in the garden. He comes in with mud on his feet. Gran looks at the floor. Joshua gets a cloth.
 
 ### Passage goat
 
@@ -112,7 +112,7 @@ Written for this app, not copied from a book.
 
 **The late bus**
 
-> Lerato waits for the bus. It is late. She sits and reads her book. At last the bus comes.
+> Hannah waits for the bus. It is late. She sits and reads her book. At last the bus comes.
 
 ### Passage beach
 
@@ -124,7 +124,7 @@ Written for this app, not copied from a book.
 
 **At the shop**
 
-> Thabo goes to the shop with Gran. They buy milk, bread and eggs. Gran pays. Thabo carries the bag home.
+> Daniel goes to the shop with Gran. They buy milk, bread and eggs. Gran pays. Daniel carries the bag home.
 
 ### Passage garden
 
@@ -2128,7 +2128,7 @@ The gap is shown as `___`.
 |                       | English                   |
 | --------------------- | ------------------------- |
 | Passage               | cake                      |
-| Question              | How old is Zola?          |
+| Question              | How old is Kayla?         |
 | Option a ✔            | six                       |
 | Option b              | five                      |
 | Option c              | seven                     |
@@ -2154,7 +2154,7 @@ The gap is shown as `___`.
 |                               | English                                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                       | cake                                                                                             |
-| Question                      | Zola's friends sing.                                                                             |
+| Question                      | Kayla's friends sing.                                                                            |
 | Answer                        | True                                                                                             |
 | Hint                          | Read the story again.                                                                            |
 | Why (after answering)         | The story says: They sing.                                                                       |
@@ -2208,11 +2208,11 @@ The gap is shown as `___`.
 | Passage                   | cake                                                                                             |
 | Question                  | Whose birthday is it?                                                                            |
 | Option a                  | Mom's                                                                                            |
-| Option b ✔                | Zola's                                                                                           |
+| Option b ✔                | Kayla's                                                                                          |
 | Option c                  | Sam's                                                                                            |
-| Answer                    | Zola's                                                                                           |
+| Answer                    | Kayla's                                                                                          |
 | Hint                      | Read the first sentence.                                                                         |
-| Why (after answering)     | The story says: It is Zola's birthday.                                                           |
+| Why (after answering)     | The story says: It is Kayla's birthday.                                                          |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -2221,13 +2221,13 @@ The gap is shown as `___`.
 |                           | English                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                   | cake                                                                                             |
-| Question                  | How does Zola feel?                                                                              |
+| Question                  | How does Kayla feel?                                                                             |
 | Option a                  | 😢 sad                                                                                           |
 | Option b                  | 😨 scared                                                                                        |
 | Option c ✔                | 😀 happy                                                                                         |
 | Answer                    | happy                                                                                            |
 | Hint                      | Read the last sentence.                                                                          |
-| Why (after answering)     | The story says: Zola is happy.                                                                   |
+| Why (after answering)     | The story says: Kayla is happy.                                                                  |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -2389,13 +2389,13 @@ The child sees the pictures without their words.
 |                           | English                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                   | mud                                                                                              |
-| Question                  | Why does Kabelo get a cloth?                                                                     |
+| Question                  | Why does Joshua get a cloth?                                                                     |
 | Option a                  | to dry the dog                                                                                   |
 | Option b ✔                | to clean the floor                                                                               |
 | Option c                  | to make a kite                                                                                   |
 | Answer                    | to clean the floor                                                                               |
 | Hint                      | Look at what is on the floor.                                                                    |
-| Why (after answering)     | There is mud on the floor, so Kabelo will clean it.                                              |
+| Why (after answering)     | There is mud on the floor, so Joshua will clean it.                                              |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if c: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -2410,7 +2410,7 @@ The child sees the pictures without their words.
 | Option c ✔                | mud from his feet                                                                                |
 | Answer                    | mud from his feet                                                                                |
 | Hint                      | Read the story again.                                                                            |
-| Why (after answering)     | Kabelo comes in with mud on his feet.                                                            |
+| Why (after answering)     | Joshua comes in with mud on his feet.                                                            |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -2421,7 +2421,7 @@ The child sees the pictures without their words.
 | Passage                    | mud                                                                                              |
 | Question                   | Who looks at the floor?                                                                          |
 | Option a ✔                 | Gran                                                                                             |
-| Option b                   | Kabelo                                                                                           |
+| Option b                   | Joshua                                                                                           |
 | Option c                   | Mom                                                                                              |
 | Answer                     | Gran                                                                                             |
 | Hint                       | Read the story again.                                                                            |
@@ -2449,10 +2449,10 @@ The child sees the pictures without their words.
 |                               | English                                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                       | mud                                                                                              |
-| Question                      | Kabelo plays in the garden.                                                                      |
+| Question                      | Joshua plays in the garden.                                                                      |
 | Answer                        | True                                                                                             |
 | Hint                          | Read the story again.                                                                            |
-| Why (after answering)         | The story says: Kabelo plays in the garden.                                                      |
+| Why (after answering)         | The story says: Joshua plays in the garden.                                                      |
 | Mix-up if false: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
 ## ENGFAL-G1-T1-04-06
@@ -10329,16 +10329,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G1-T4-03-01-Q1: Choose one
 
-|                       | English                      |
-| --------------------- | ---------------------------- |
-| Passage               | paint                        |
-| Question              | What does Thandi want to do? |
-| Option a ✔            | paint                        |
-| Option b              | sing                         |
-| Option c              | swim                         |
-| Answer                | paint                        |
-| Hint                  | Read the first sentence.     |
-| Why (after answering) | Thandi wants to paint.       |
+|                       | English                    |
+| --------------------- | -------------------------- |
+| Passage               | paint                      |
+| Question              | What does Ella want to do? |
+| Option a ✔            | paint                      |
+| Option b              | sing                       |
+| Option c              | swim                       |
+| Answer                | paint                      |
+| Hint                  | Read the first sentence.   |
+| Why (after answering) | Ella wants to paint.       |
 
 ### ENGFAL-G1-T4-03-01-Q2: Choose one
 
@@ -10358,7 +10358,7 @@ The gap is shown as `___`.
 |                               | English                                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                       | paint                                                                                            |
-| Question                      | Thandi finds her brush.                                                                          |
+| Question                      | Ella finds her brush.                                                                            |
 | Answer                        | True                                                                                             |
 | Hint                          | Read the story again.                                                                            |
 | Why (after answering)         | She looks in her bag. There it is! She finds it.                                                 |
@@ -10429,7 +10429,7 @@ The gap is shown as `___`.
 |                                    | English                                                   |
 | ---------------------------------- | --------------------------------------------------------- |
 | Passage                            | paint                                                     |
-| Question                           | Thandi is happy at the end.                               |
+| Question                           | Ella is happy at the end.                                 |
 | Answer                             | True                                                      |
 | Hint                               | She says: There it is! How does she feel?                 |
 | Why (after answering)              | She finds her brush, so she is happy.                     |
@@ -10606,9 +10606,9 @@ The gap is shown as `___`.
 | Passage               | bus                                                              |
 | Question              | Put the story in order.                                          |
 | Option a (place 3)    | The bus comes.                                                   |
-| Option b (place 1)    | Lerato waits for the bus.                                        |
+| Option b (place 1)    | Hannah waits for the bus.                                        |
 | Option c (place 2)    | She reads her book.                                              |
-| Answer                | Lerato waits for the bus. → She reads her book. → The bus comes. |
+| Answer                | Hannah waits for the bus. → She reads her book. → The bus comes. |
 | Hint                  | What happens first? What happens last?                           |
 | Why (after answering) | First she waits. Then she reads. Last, the bus comes.            |
 
@@ -10634,8 +10634,8 @@ The gap is shown as `___`.
 | Passage                     | bus                                                          |
 | Question                    | A late bus makes people wait.                                |
 | Answer                      | True                                                         |
-| Hint                        | Think about Lerato at the bus stop.                          |
-| Why (after answering)       | When a bus is late, people must wait, like Lerato.           |
+| Hint                        | Think about Hannah at the bus stop.                          |
+| Why (after answering)       | When a bus is late, people must wait, like Hannah.           |
 | Mix-up if false: WORLD_LINK | Does not yet link the story to what we know about the world. |
 
 ### ENGFAL-G1-T4-03-03-Q8: Choose one
@@ -10834,7 +10834,7 @@ The gap is shown as `___`.
 | Passage                    | shop                                                                                             |
 | Question                   | Who pays?                                                                                        |
 | Option a ✔                 | Gran                                                                                             |
-| Option b                   | Thabo                                                                                            |
+| Option b                   | Daniel                                                                                           |
 | Option c                   | Mom                                                                                              |
 | Answer                     | Gran                                                                                             |
 | Hint                       | Read the story again.                                                                            |
@@ -10849,11 +10849,11 @@ The gap is shown as `___`.
 | Passage                    | shop                                                                                             |
 | Question                   | Who carries the bag?                                                                             |
 | Option a                   | Gran                                                                                             |
-| Option b ✔                 | Thabo                                                                                            |
+| Option b ✔                 | Daniel                                                                                           |
 | Option c                   | Dad                                                                                              |
-| Answer                     | Thabo                                                                                            |
+| Answer                     | Daniel                                                                                           |
 | Hint                       | Read the story again.                                                                            |
-| Why (after answering)      | The story says: Thabo carries the bag home.                                                      |
+| Why (after answering)      | The story says: Daniel carries the bag home.                                                     |
 | Mix-up if a: CHARACTER_MIX | Mixes up who is who, or who did what, in the story.                                              |
 | Mix-up if c: NOT_IN_STORY  | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -10868,7 +10868,7 @@ The gap is shown as `___`.
 | Option c ✔                | to the shop                                                                                      |
 | Answer                    | to the shop                                                                                      |
 | Hint                      | Read the story again.                                                                            |
-| Why (after answering)     | Thabo goes to the shop with Gran.                                                                |
+| Why (after answering)     | Daniel goes to the shop with Gran.                                                               |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 
@@ -10887,23 +10887,23 @@ The gap is shown as `___`.
 
 ### ENGFAL-G1-T4-03-06-Q1: Choose one
 
-|                       | English                                   |
-| --------------------- | ----------------------------------------- |
-| Passage               | paint                                     |
-| Question              | Who helps Thandi?                         |
-| Option a ✔            | Nobody, she finds it.                     |
-| Option b              | Her mother                                |
-| Option c              | Her teacher                               |
-| Answer                | Nobody, she finds it.                     |
-| Hint                  | Read the story again.                     |
-| Why (after answering) | Thandi looks and finds the brush herself. |
+|                       | English                                 |
+| --------------------- | --------------------------------------- |
+| Passage               | paint                                   |
+| Question              | Who helps Ella?                         |
+| Option a ✔            | Nobody, she finds it.                   |
+| Option b              | Her mother                              |
+| Option c              | Her teacher                             |
+| Answer                | Nobody, she finds it.                   |
+| Hint                  | Read the story again.                   |
+| Why (after answering) | Ella looks and finds the brush herself. |
 
 ### ENGFAL-G1-T4-03-06-Q2: True or false
 
 |                               | English                                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                       | paint                                                                                            |
-| Question                      | Thandi looks in her bag.                                                                         |
+| Question                      | Ella looks in her bag.                                                                           |
 | Answer                        | True                                                                                             |
 | Hint                          | Read the story again.                                                                            |
 | Why (after answering)         | The story says: She looks in her bag.                                                            |
@@ -10914,7 +10914,7 @@ The gap is shown as `___`.
 |                           | English                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                   | paint                                                                                            |
-| Question                  | Where does Thandi look first?                                                                    |
+| Question                  | Where does Ella look first?                                                                      |
 | Option a ✔                | under the bed                                                                                    |
 | Option b                  | in her bag                                                                                       |
 | Option c                  | in the kitchen                                                                                   |
@@ -11099,13 +11099,13 @@ The gap is shown as `___`.
 |                           | English                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | Passage                   | shop                                                                                             |
-| Question                  | Was Thabo helpful?                                                                               |
+| Question                  | Was Daniel helpful?                                                                              |
 | Option a                  | No, he eats the bread.                                                                           |
 | Option b                  | No, he runs away.                                                                                |
 | Option c ✔                | Yes, he carries the bag.                                                                         |
 | Answer                    | Yes, he carries the bag.                                                                         |
-| Hint                      | What does Thabo do at the end?                                                                   |
-| Why (after answering)     | Thabo carries the bag home. That is helpful.                                                     |
+| Hint                      | What does Daniel do at the end?                                                                  |
+| Why (after answering)     | Daniel carries the bag home. That is helpful.                                                    |
 | Mix-up if a: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 | Mix-up if b: NOT_IN_STORY | Picks an answer the story does not say, so may be guessing or not yet reading the story closely. |
 

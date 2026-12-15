@@ -16,15 +16,15 @@ Written for this app, not copied from a book.
 
 **Die tweede kans**
 
-> Die bus was laat, en Karabo het geweet sy gaan die wiskundetoets mis. Sy het by die halte gestaan, die reën op haar gesig, en na die leë pad gestaar.
+> Die bus was laat, en Anke het geweet sy gaan die wiskundetoets mis. Sy het by die halte gestaan, die reën op haar gesig, en na die leë pad gestaar.
 >
 > Toe sien sy die ou man. Hy het langs die pad op sy knieë gesit en tussen sy uitgestorte appels rondgevroetel. Mense het verbygestap. Niemand het gestop nie.
 >
-> Karabo het op haar horlosie gekyk. As sy nou begin stap, kon sy die skool betyds haal. Sy het geaarsel. Toe het sy haar tas neergesit en langs hom gekniel.
+> Anke het op haar horlosie gekyk. As sy nou begin stap, kon sy die skool betyds haal. Sy het geaarsel. Toe het sy haar tas neergesit en langs hom gekniel.
 >
 > "Dankie, my kind," het hy gesê toe die laaste appel in die sak was. "Wat is jou naam?"
 >
-> Die volgende oggend het die skoolhoof haar na sy kantoor geroep. Karabo se hart het in haar skoene gesink. Maar langs die skoolhoof het die ou man gesit, glimlaggend.
+> Die volgende oggend het die skoolhoof haar na sy kantoor geroep. Anke se hart het in haar skoene gesink. Maar langs die skoolhoof het die ou man gesit, glimlaggend.
 >
 > "Mnr. Bester is die voorsitter van ons beheerliggaam," het die skoolhoof gesê. "Hy het my vertel hoekom jy laat was. Jy kan die toets Vrydag skryf."
 
@@ -167,13 +167,13 @@ Written for this app, not copied from a book.
 
 **Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9**
 
-> Lindi het die kelderdeur net 'n skrefie oopgedruk. Die skarniere het gekerm soos 'n ou hond.
+> Marli het die kelderdeur net 'n skrefie oopgedruk. Die skarniere het gekerm soos 'n ou hond.
 >
 > "Jy is mal," het Thabo agter haar gefluister. "Mnr. Venter sal ons uitskop as hy ons hier kry."
 >
-> "Mnr. Venter is in Kaapstad," het Lindi gesê, al was haar stem nie so seker soos haar woorde nie. "En die kaart sê die sleutel is hier onder."
+> "Mnr. Venter is in Kaapstad," het Marli gesê, al was haar stem nie so seker soos haar woorde nie. "En die kaart sê die sleutel is hier onder."
 >
-> Die kelder het na klam papier geruik. Rakke vol ou lêers het tot teen die plafon gestaan. Lindi se flits het oor die stof gedans - en toe gaan staan.
+> Die kelder het na klam papier geruik. Rakke vol ou lêers het tot teen die plafon gestaan. Marli se flits het oor die stof gedans - en toe gaan staan.
 >
 > Op die middelste rak, tussen die lêers, het 'n klein metaalkissie gelê. Daar was nie 'n stoffie op nie.
 >
@@ -264,19 +264,19 @@ Written for this app, not copied from a book.
 
 **Die rooi fiets**
 
-> Elke oggend het Jabu by die fietswinkel in Hoofstraat verbygeloop en na die rooi fiets in die venster gekyk. R1 800. Hy het R212 in sy blikkie gehad.
+> Elke oggend het Stefan by die fietswinkel in Hoofstraat verbygeloop en na die rooi fiets in die venster gekyk. R1 800. Hy het R212 in sy blikkie gehad.
 >
 > Daardie winter het hy karre gewas, gras gesny en vir tant Marie se hond gestap. Teen Augustus was daar R1 650 in die blikkie.
 >
-> Op 'n Saterdagoggend het sy maat Pule hom gebel. "Jabu, my ma is siek. Ons het nie geld vir die dokter nie." Sy stem het gebreek.
+> Op 'n Saterdagoggend het sy maat Pule hom gebel. "Stefan, my ma is siek. Ons het nie geld vir die dokter nie." Sy stem het gebreek.
 >
-> Jabu het lank na sy blikkie gekyk. Toe het hy sy baadjie aangetrek.
+> Stefan het lank na sy blikkie gekyk. Toe het hy sy baadjie aangetrek.
 >
-> Twee maande later het Pule se ma by Jabu se huis aangeklop. Sy het gesond gelyk, en sy het iets agter haar rug gehou. "Ons kon nie die geld teruggee nie," het sy gesê. "Maar ons kon dít doen."
+> Twee maande later het Pule se ma by Stefan se huis aangeklop. Sy het gesond gelyk, en sy het iets agter haar rug gehou. "Ons kon nie die geld teruggee nie," het sy gesê. "Maar ons kon dít doen."
 >
 > Dit was 'n ou, verweerde fiets. Pule het dit by die skrootwerf gekry en elke aand daaraan gewerk. Dit was blou geverf, met 'n bietjie rooi aan die kante waar die verf nie wou vat nie.
 >
-> Jabu het gedink dis die mooiste fiets wat hy nog ooit gesien het.
+> Stefan het gedink dis die mooiste fiets wat hy nog ooit gesien het.
 
 ### Passage t3-twiets
 
@@ -430,26 +430,26 @@ Written for this app, not copied from a book.
 
 **Strokiesprent: Die groot wedstryd (vier prente)**
 
-> Prent 1: Sipho staan voor die skool met 'n sokkerbal onder die arm. Hy glimlag breed. In 'n spraakborrel sê hy: "Vandag wen ons die finaal!"
+> Prent 1: Pieter staan voor die skool met 'n sokkerbal onder die arm. Hy glimlag breed. In 'n spraakborrel sê hy: "Vandag wen ons die finaal!"
 >
-> Prent 2: Swaar, donker wolke pak bo die sportveld saam. Sipho kyk op, met sy wenkbroue gefrons.
+> Prent 2: Swaar, donker wolke pak bo die sportveld saam. Pieter kyk op, met sy wenkbroue gefrons.
 >
-> Prent 3: Die reën stort neer. Die skeidsregter blaas sy fluitjie en wys na die saal. Sipho se skouers hang. Hy sê: "Ag nee ..."
+> Prent 3: Die reën stort neer. Die skeidsregter blaas sy fluitjie en wys na die saal. Pieter se skouers hang. Hy sê: "Ag nee ..."
 >
-> Prent 4: Sipho en sy span speel in die saal met 'n bal van opgefrommelde papier. Almal lag. Sipho skree in groot, vet letters: "GOOOOL!"
+> Prent 4: Pieter en sy span speel in die saal met 'n bal van opgefrommelde papier. Almal lag. Pieter skree in groot, vet letters: "GOOOOL!"
 
 ### Passage t3-drama
 
 **Jeugdrama: 'Die talentkompetisie' (toneel 2)**
 
-> Die skoolsaal, die middag van die talentkompetisie. AMAHLE sit agter die gordyn op 'n stoel. NEO kom ingestap met 'n kitaar.
+> Die skoolsaal, die middag van die talentkompetisie. AALIYAH sit agter die gordyn op 'n stoel. NEO kom ingestap met 'n kitaar.
 >
-> NEO: (opgewonde) Amahle! Hulle roep jou naam oor vyf minute!\
-> AMAHLE: (kyk na die grond) Ek gaan nie op nie, Neo. Wat as ek die woorde vergeet?\
+> NEO: (opgewonde) Aaliyah! Hulle roep jou naam oor vyf minute!\
+> AALIYAH: (kyk na die grond) Ek gaan nie op nie, Neo. Wat as ek die woorde vergeet?\
 > NEO: (gaan sit langs haar) Jy het die hele week geoefen. Ek het jou gehoor. Jy sing soos 'n voël.\
-> AMAHLE: Voor jou, ja. Maar daar sit driehonderd mense.\
+> AALIYAH: Voor jou, ja. Maar daar sit driehonderd mense.\
 > NEO: (dink 'n oomblik) Sing dan net vir my. Kyk na my op die eerste ry, en vergeet van die ander.\
-> AMAHLE: (staan stadig op en haal diep asem) Net vir jou?\
+> AALIYAH: (staan stadig op en haal diep asem) Net vir jou?\
 > NEO: (glimlag) Net vir my.
 >
 > Die lig op die verhoog word helderder. Musiek begin speel.
@@ -578,131 +578,131 @@ Written for this app, not copied from a book.
 
 ### AFRHL-G7-T1-02-01-Q1: Choose one
 
-|                          | Afrikaans                                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| Passage                  | t1-kortverhaal                                                                                     |
-| Question                 | Wat is die konflik in die kortverhaal?                                                             |
-| Option a ✔               | Karabo moet kies tussen die toets en die ou man help                                               |
-| Option b                 | Karabo baklei met die skoolhoof                                                                    |
-| Option c                 | Die bus breek op pad skool toe                                                                     |
-| Option d                 | Die ou man wil nie hê sy moet help nie                                                             |
-| Answer                   | Karabo moet kies tussen die toets en die ou man help                                               |
-| Hint                     | Watter moeilike keuse moet Karabo maak?                                                            |
-| Why (after answering)    | Karabo moet kies tussen betyds wees vir die toets en die ou man help. Dit is 'n innerlike konflik. |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
-| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                          |
+|                          | Afrikaans                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| Passage                  | t1-kortverhaal                                                                                   |
+| Question                 | Wat is die konflik in die kortverhaal?                                                           |
+| Option a ✔               | Anke moet kies tussen die toets en die ou man help                                               |
+| Option b                 | Anke baklei met die skoolhoof                                                                    |
+| Option c                 | Die bus breek op pad skool toe                                                                   |
+| Option d                 | Die ou man wil nie hê sy moet help nie                                                           |
+| Answer                   | Anke moet kies tussen die toets en die ou man help                                               |
+| Hint                     | Watter moeilike keuse moet Anke maak?                                                            |
+| Why (after answering)    | Anke moet kies tussen betyds wees vir die toets en die ou man help. Dit is 'n innerlike konflik. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                        |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                        |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                        |
 
 ### AFRHL-G7-T1-02-01-Q2: Choose one
 
-|                       | Afrikaans                                                                                                  |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Passage               | t1-kortverhaal                                                                                             |
-| Question              | Wie vertel die verhaal?                                                                                    |
-| Option a ✔            | 'n derdepersoonsverteller buite die verhaal                                                                |
-| Option b              | Karabo self, as 'ek'                                                                                       |
-| Option c              | die ou man, as 'ek'                                                                                        |
-| Option d              | die skoolhoof                                                                                              |
-| Answer                | 'n derdepersoonsverteller buite die verhaal                                                                |
-| Hint                  | Gebruik die verteller 'ek' of 'sy'?                                                                        |
-| Why (after answering) | 'n Verteller buite die verhaal vertel dit (derdepersoonsverteller): die verhaal sê 'Karabo', 'sy' en 'hy'. |
+|                       | Afrikaans                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-kortverhaal                                                                                           |
+| Question              | Wie vertel die verhaal?                                                                                  |
+| Option a ✔            | 'n derdepersoonsverteller buite die verhaal                                                              |
+| Option b              | Anke self, as 'ek'                                                                                       |
+| Option c              | die ou man, as 'ek'                                                                                      |
+| Option d              | die skoolhoof                                                                                            |
+| Answer                | 'n derdepersoonsverteller buite die verhaal                                                              |
+| Hint                  | Gebruik die verteller 'ek' of 'sy'?                                                                      |
+| Why (after answering) | 'n Verteller buite die verhaal vertel dit (derdepersoonsverteller): die verhaal sê 'Anke', 'sy' en 'hy'. |
 
 ### AFRHL-G7-T1-02-01-Q3: Best explanation
 
-|                              | Afrikaans                                                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Passage                      | t1-kortverhaal                                                                                                             |
-| Question                     | 'Karabo se hart het in haar skoene gesink.' Wat beteken dit?                                                               |
-| Option a ✔                   | Sy het skielik bekommerd geword                                                                                            |
-| Option b                     | Haar skoene was te groot                                                                                                   |
-| Option c                     | Sy het siek gevoel van die reën                                                                                            |
-| Answer                       | Sy het skielik bekommerd geword                                                                                            |
-| Hint                         | Dit is 'n idioom. Hoe voel 'n leerder as die skoolhoof hom of haar skielik roep?                                           |
-| Why (after answering)        | As iemand se hart in die skoene sink, word hy of sy skielik bekommerd of bang. Karabo het gedink sy is in die moeilikheid. |
-| Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                               |
-| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                  |
+|                              | Afrikaans                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Passage                      | t1-kortverhaal                                                                                                           |
+| Question                     | 'Anke se hart het in haar skoene gesink.' Wat beteken dit?                                                               |
+| Option a ✔                   | Sy het skielik bekommerd geword                                                                                          |
+| Option b                     | Haar skoene was te groot                                                                                                 |
+| Option c                     | Sy het siek gevoel van die reën                                                                                          |
+| Answer                       | Sy het skielik bekommerd geword                                                                                          |
+| Hint                         | Dit is 'n idioom. Hoe voel 'n leerder as die skoolhoof hom of haar skielik roep?                                         |
+| Why (after answering)        | As iemand se hart in die skoene sink, word hy of sy skielik bekommerd of bang. Anke het gedink sy is in die moeilikheid. |
+| Mix-up if b: LITERAL_READING | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                                             |
+| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                |
 
 ### AFRHL-G7-T1-02-01-Q4: Choose one
 
-|                                   | Afrikaans                                                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Passage                           | t1-kortverhaal                                                                                                     |
-| Question                          | Watter tema pas die beste by die verhaal?                                                                          |
-| Option a ✔                        | Om goed te doen is die moeite werd, al verg dit 'n opoffering                                                      |
-| Option b                          | Busse ry soggens stadig                                                                                            |
-| Option c                          | Wiskunde is belangriker as mense                                                                                   |
-| Option d                          | Appels is gesond                                                                                                   |
-| Answer                            | Om goed te doen is die moeite werd, al verg dit 'n opoffering                                                      |
-| Hint                              | Wat leer die verhaal oor goedheid?                                                                                 |
-| Why (after answering)             | Karabo help sonder om iets terug te verwag, en sy kry 'n tweede kans. Die tema is dat goedheid die moeite werd is. |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                |
-| Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                          |
-| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                |
+|                                   | Afrikaans                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-kortverhaal                                                                                                   |
+| Question                          | Watter tema pas die beste by die verhaal?                                                                        |
+| Option a ✔                        | Om goed te doen is die moeite werd, al verg dit 'n opoffering                                                    |
+| Option b                          | Busse ry soggens stadig                                                                                          |
+| Option c                          | Wiskunde is belangriker as mense                                                                                 |
+| Option d                          | Appels is gesond                                                                                                 |
+| Answer                            | Om goed te doen is die moeite werd, al verg dit 'n opoffering                                                    |
+| Hint                              | Wat leer die verhaal oor goedheid?                                                                               |
+| Why (after answering)             | Anke help sonder om iets terug te verwag, en sy kry 'n tweede kans. Die tema is dat goedheid die moeite werd is. |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                              |
+| Mix-up if c: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                              |
 
 ### AFRHL-G7-T1-02-01-Q5: Choose one
 
-|                                  | Afrikaans                                                                                                                     |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Passage                          | t1-kortverhaal                                                                                                                |
-| Question                         | Waar en wanneer begin die verhaal (die ruimte en agtergrond)?                                                                 |
-| Option a ✔                       | by die bushalte, op 'n reënerige oggend                                                                                       |
-| Option b                         | in die skoolhoof se kantoor, ná skool                                                                                         |
-| Option c                         | in die klaskamer, tydens die wiskundetoets                                                                                    |
-| Option d                         | op die appelplaas, op 'n warm middag                                                                                          |
-| Answer                           | by die bushalte, op 'n reënerige oggend                                                                                       |
-| Hint                             | Lees die eerste paragraaf. Waar staan Karabo, en hoe is die weer?                                                             |
-| Why (after answering)            | Die verhaal begin by die halte waar Karabo vir die bus wag, met reën op haar gesig. Die kantoor kom eers die volgende oggend. |
-| Mix-up if b: LITERARY_TERM_MIXED | Verwar die kenmerke van 'n verhaal of drama: karakter, intrige, konflik, ruimte, verteller en tema.                           |
-| Mix-up if c: NOT_IN_TEXT         | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                     |
-| Mix-up if d: NOT_IN_TEXT         | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                     |
+|                                  | Afrikaans                                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Passage                          | t1-kortverhaal                                                                                                              |
+| Question                         | Waar en wanneer begin die verhaal (die ruimte en agtergrond)?                                                               |
+| Option a ✔                       | by die bushalte, op 'n reënerige oggend                                                                                     |
+| Option b                         | in die skoolhoof se kantoor, ná skool                                                                                       |
+| Option c                         | in die klaskamer, tydens die wiskundetoets                                                                                  |
+| Option d                         | op die appelplaas, op 'n warm middag                                                                                        |
+| Answer                           | by die bushalte, op 'n reënerige oggend                                                                                     |
+| Hint                             | Lees die eerste paragraaf. Waar staan Anke, en hoe is die weer?                                                             |
+| Why (after answering)            | Die verhaal begin by die halte waar Anke vir die bus wag, met reën op haar gesig. Die kantoor kom eers die volgende oggend. |
+| Mix-up if b: LITERARY_TERM_MIXED | Verwar die kenmerke van 'n verhaal of drama: karakter, intrige, konflik, ruimte, verteller en tema.                         |
+| Mix-up if c: NOT_IN_TEXT         | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                   |
+| Mix-up if d: NOT_IN_TEXT         | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                   |
 
 ### AFRHL-G7-T1-02-01-Q6: Put in order
 
-|                       | Afrikaans                                                                                                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Passage               | t1-kortverhaal                                                                                                                                                                 |
-| Question              | Rangskik die gebeure in die volgorde van die intrige.                                                                                                                          |
-| Option a (place 2)    | Karabo help die ou man om sy appels op te tel                                                                                                                                  |
-| Option b (place 4)    | Karabo hoor sy mag die toets Vrydag skryf                                                                                                                                      |
-| Option c (place 1)    | Karabo wag by die halte vir die laat bus                                                                                                                                       |
-| Option d (place 3)    | Die skoolhoof roep Karabo na sy kantoor                                                                                                                                        |
-| Answer                | Karabo wag by die halte vir die laat bus → Karabo help die ou man om sy appels op te tel → Die skoolhoof roep Karabo na sy kantoor → Karabo hoor sy mag die toets Vrydag skryf |
-| Hint                  | Begin by die halte en volg die verhaal tot by die volgende oggend.                                                                                                             |
-| Why (after answering) | Eers wag Karabo, dan help sy die ou man. Die volgende oggend roep die skoolhoof haar, en sy hoor sy kry 'n tweede kans.                                                        |
+|                       | Afrikaans                                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-kortverhaal                                                                                                                                                         |
+| Question              | Rangskik die gebeure in die volgorde van die intrige.                                                                                                                  |
+| Option a (place 2)    | Anke help die ou man om sy appels op te tel                                                                                                                            |
+| Option b (place 4)    | Anke hoor sy mag die toets Vrydag skryf                                                                                                                                |
+| Option c (place 1)    | Anke wag by die halte vir die laat bus                                                                                                                                 |
+| Option d (place 3)    | Die skoolhoof roep Anke na sy kantoor                                                                                                                                  |
+| Answer                | Anke wag by die halte vir die laat bus → Anke help die ou man om sy appels op te tel → Die skoolhoof roep Anke na sy kantoor → Anke hoor sy mag die toets Vrydag skryf |
+| Hint                  | Begin by die halte en volg die verhaal tot by die volgende oggend.                                                                                                     |
+| Why (after answering) | Eers wag Anke, dan help sy die ou man. Die volgende oggend roep die skoolhoof haar, en sy hoor sy kry 'n tweede kans.                                                  |
 
 ### AFRHL-G7-T1-02-01-Q7: Best explanation
 
-|                                | Afrikaans                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Passage                        | t1-kortverhaal                                                                                         |
-| Question                       | 'Mense het verbygestap. Niemand het gestop nie.' Hoekom sit die skrywer hierdie sinne in?              |
-| Option a                       | Om te wys dat die ou man nie hulp wou hê nie                                                           |
-| Option b ✔                     | Om Karabo se goedheid te laat uitstaan                                                                 |
-| Option c                       | Om te wys dat die mense haastig was vir 'n toets                                                       |
-| Option d                       | Om te wys dat dit 'n stil straat sonder mense was                                                      |
-| Answer                         | Om Karabo se goedheid te laat uitstaan                                                                 |
-| Hint                           | Wat doen die ander mense, en wat doen Karabo net daarna?                                               |
-| Why (after answering)          | Almal stap verby, maar Karabo kniel langs die ou man. Die kontras laat haar goedheid sterker uitstaan. |
-| Mix-up if a: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.             |
-| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
-| Mix-up if d: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
+|                                | Afrikaans                                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Passage                        | t1-kortverhaal                                                                                       |
+| Question                       | 'Mense het verbygestap. Niemand het gestop nie.' Hoekom sit die skrywer hierdie sinne in?            |
+| Option a                       | Om te wys dat die ou man nie hulp wou hê nie                                                         |
+| Option b ✔                     | Om Anke se goedheid te laat uitstaan                                                                 |
+| Option c                       | Om te wys dat die mense haastig was vir 'n toets                                                     |
+| Option d                       | Om te wys dat dit 'n stil straat sonder mense was                                                    |
+| Answer                         | Om Anke se goedheid te laat uitstaan                                                                 |
+| Hint                           | Wat doen die ander mense, en wat doen Anke net daarna?                                               |
+| Why (after answering)          | Almal stap verby, maar Anke kniel langs die ou man. Die kontras laat haar goedheid sterker uitstaan. |
+| Mix-up if a: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.           |
+| Mix-up if c: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
+| Mix-up if d: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
 
 ### AFRHL-G7-T1-02-01-Q8: Choose one
 
-|                                   | Afrikaans                                                                                                                                           |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Passage                           | t1-kortverhaal                                                                                                                                      |
-| Question                          | Watter opsomming van die verhaal is die beste?                                                                                                      |
-| Option a                          | Karabo se bus is laat, en die reën maak haar nat terwyl sy by die halte staan en wag.                                                               |
-| Option b                          | 'n Ou man laat sy appels val, en niemand op straat stop om hom te help om dit op te tel nie.                                                        |
-| Option c ✔                        | Karabo help 'n ou man en kom laat skool toe, maar danksy hom kry sy 'n tweede kans met die toets.                                                   |
-| Option d                          | Karabo mis die wiskundetoets omdat sy verslaap, en die skoolhoof gee haar 'n tweede kans.                                                           |
-| Answer                            | Karabo help 'n ou man en kom laat skool toe, maar danksy hom kry sy 'n tweede kans met die toets.                                                   |
-| Hint                              | 'n Goeie opsomming noem die begin, die probleem en die einde kort.                                                                                  |
-| Why (after answering)             | Die beste opsomming dek die hele verhaal: Karabo help, kom laat en kry 'n tweede kans. Die ander noem net een deel, of iets wat nie gebeur het nie. |
-| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                                 |
-| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                                 |
-| Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                           |
+|                                   | Afrikaans                                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Passage                           | t1-kortverhaal                                                                                                                                    |
+| Question                          | Watter opsomming van die verhaal is die beste?                                                                                                    |
+| Option a                          | Anke se bus is laat, en die reën maak haar nat terwyl sy by die halte staan en wag.                                                               |
+| Option b                          | 'n Ou man laat sy appels val, en niemand op straat stop om hom te help om dit op te tel nie.                                                      |
+| Option c ✔                        | Anke help 'n ou man en kom laat skool toe, maar danksy hom kry sy 'n tweede kans met die toets.                                                   |
+| Option d                          | Anke mis die wiskundetoets omdat sy verslaap, en die skoolhoof gee haar 'n tweede kans.                                                           |
+| Answer                            | Anke help 'n ou man en kom laat skool toe, maar danksy hom kry sy 'n tweede kans met die toets.                                                   |
+| Hint                              | 'n Goeie opsomming noem die begin, die probleem en die einde kort.                                                                                |
+| Why (after answering)             | Die beste opsomming dek die hele verhaal: Anke help, kom laat en kry 'n tweede kans. Die ander noem net een deel, of iets wat nie gebeur het nie. |
+| Mix-up if a: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                               |
+| Mix-up if b: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                                                               |
+| Mix-up if d: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                         |
 
 ## AFRHL-G7-T1-02-02
 
@@ -2099,13 +2099,13 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                     |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
 | Passage                  | t2-roman                                                                                      |
-| Question                 | 'Lindi het gesê, al was haar stem nie so seker soos haar woorde nie.' Wat leer ons oor Lindi? |
+| Question                 | 'Marli het gesê, al was haar stem nie so seker soos haar woorde nie.' Wat leer ons oor Marli? |
 | Option a ✔               | Sy probeer dapper klink, maar sy is ook bang                                                  |
 | Option b                 | Sy is glad nie bang nie                                                                       |
 | Option c                 | Sy jok oor mnr. Venter                                                                        |
 | Answer                   | Sy probeer dapper klink, maar sy is ook bang                                                  |
 | Hint                     | Vergelyk wat sy sê en hoe sy klink.                                                           |
-| Why (after answering)    | Lindi probeer dapper klink, maar sy is eintlik ook bang.                                      |
+| Why (after answering)    | Marli probeer dapper klink, maar sy is eintlik ook bang.                                      |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                     |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                     |
 
@@ -2114,7 +2114,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                                                    |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | Passage                  | t2-roman                                                                                                                     |
-| Question                 | Hoekom sê Lindi 'iemand was nou net hier'?                                                                                   |
+| Question                 | Hoekom sê Marli 'iemand was nou net hier'?                                                                                   |
 | Option a ✔               | Daar is geen stof op die kissie nie, al is alles anders stowwerig                                                            |
 | Option b                 | Sy hoor voetstappe                                                                                                           |
 | Option c                 | Die deur was oop                                                                                                             |
@@ -2135,7 +2135,7 @@ The gap is shown as `___`.
 | Option c                 | in 'n klaskamer                                                           |
 | Option d                 | in 'n biblioteek                                                          |
 | Answer                   | in 'n stowwerige kelder                                                   |
-| Hint                     | Waar is Lindi en Thabo?                                                   |
+| Hint                     | Waar is Marli en Thabo?                                                   |
 | Why (after answering)    | Die uittreksel speel af in 'n donker, stowwerige kelder vol ou lêers.     |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
@@ -2153,7 +2153,7 @@ The gap is shown as `___`.
 | Option d                 | Hy is honger en wil gou huis toe gaan                                                                            |
 | Answer                   | Hy is bang om gevang te word                                                                                     |
 | Hint                     | Lees Thabo se woorde weer. Waaroor is hy bekommerd?                                                              |
-| Why (after answering)    | Thabo fluister dat Lindi mal is en dat mnr. Venter hulle sal uitskop: hy is versigtig en bang om gevang te word. |
+| Why (after answering)    | Thabo fluister dat Marli mal is en dat mnr. Venter hulle sal uitskop: hy is versigtig en bang om gevang te word. |
 | Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
 | Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
 | Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
@@ -2163,13 +2163,13 @@ The gap is shown as `___`.
 |                                  | Afrikaans                                                                                                                            |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Passage                          | t2-roman                                                                                                                             |
-| Question                         | 'Lindi het die kelderdeur net 'n skrefie oopgedruk.' Wat beteken 'n skrefie?                                                         |
+| Question                         | 'Marli het die kelderdeur net 'n skrefie oopgedruk.' Wat beteken 'n skrefie?                                                         |
 | Option a                         | 'n harde, skreeuende geluid                                                                                                          |
 | Option b ✔                       | 'n baie klein opening                                                                                                                |
 | Option c                         | 'n sleutel vir 'n ou deur                                                                                                            |
 | Option d                         | 'n klein, donker kamertjie                                                                                                           |
 | Answer                           | 'n baie klein opening                                                                                                                |
-| Hint                             | Hoe ver het Lindi die deur oopgedruk as sy versigtig wil wees?                                                                       |
+| Hint                             | Hoe ver het Marli die deur oopgedruk as sy versigtig wil wees?                                                                       |
 | Why (after answering)            | Sy druk die deur net 'n klein bietjie oop: 'n skrefie is 'n baie smal opening.                                                       |
 | Mix-up if a: CONTEXT_CLUE_MISSED | Gee 'n woord 'n betekenis net uit een deel van die woord of uit sy klank, sonder om die leidrade in die sinne rondom dit te gebruik. |
 | Mix-up if c: CONTEXT_CLUE_MISSED | Gee 'n woord 'n betekenis net uit een deel van die woord of uit sy klank, sonder om die leidrade in die sinne rondom dit te gebruik. |
@@ -2181,12 +2181,12 @@ The gap is shown as `___`.
 | ------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | Passage                        | t2-strokie                                                                                             |
 | Question                       | Hoekom is 'GOOOOL!' in prent 4 in groot, vet letters en met baie o's geskryf?                          |
-| Option a                       | Om te wys dat Sipho die woord nie kan spel nie                                                         |
+| Option a                       | Om te wys dat Pieter die woord nie kan spel nie                                                        |
 | Option b                       | Om te wys dat die skeidsregter die doel afkeur                                                         |
-| Option c ✔                     | Om te wys dat Sipho dit hard en opgewonde uitroep                                                      |
+| Option c ✔                     | Om te wys dat Pieter dit hard en opgewonde uitroep                                                     |
 | Option d                       | Om te wys dat die wedstryd in die reën verder gaan                                                     |
-| Answer                         | Om te wys dat Sipho dit hard en opgewonde uitroep                                                      |
-| Hint                           | Hoe lyk Sipho en sy maats in prent 4? Hoe sou hulle praat?                                             |
+| Answer                         | Om te wys dat Pieter dit hard en opgewonde uitroep                                                     |
+| Hint                           | Hoe lyk Pieter en sy maats in prent 4? Hoe sou hulle praat?                                            |
 | Why (after answering)          | In 'n strokiesprent wys groot, vet letters en gerekte klanke dat iemand hard en met baie gevoel skree. |
 | Mix-up if a: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.             |
 | Mix-up if b: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
@@ -2200,10 +2200,10 @@ The gap is shown as `___`.
 | Question                       | Wat is die tekenaar se boodskap (intensie) met hierdie strokiesprent?                                                 |
 | Option a                       | Skeidsregters is onregverdig teenoor skoolspanne                                                                      |
 | Option b                       | Kinders moet eerder binne as buite sokker speel                                                                       |
-| Option c                       | Sipho se span het die finaal op die veld gewen                                                                        |
+| Option c                       | Pieter se span het die finaal op die veld gewen                                                                       |
 | Option d ✔                     | 'n Mens kan pret hê al gaan dinge nie volgens plan nie                                                                |
 | Answer                         | 'n Mens kan pret hê al gaan dinge nie volgens plan nie                                                                |
-| Hint                           | Vergelyk Sipho se gesig in prent 3 met die laaste prent. Wat het verander?                                            |
+| Hint                           | Vergelyk Pieter se gesig in prent 3 met die laaste prent. Wat het verander?                                           |
 | Why (after answering)          | Die reën bederf die finaal, maar die span maak 'n ander plan en lag saam. Die boodskap gaan oor 'n positiewe houding. |
 | Mix-up if a: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                             |
 | Mix-up if b: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.                            |
@@ -2915,13 +2915,13 @@ The gap is shown as `___`.
 |                                | Afrikaans                                                                                        |
 | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | Passage                        | t3-drama                                                                                         |
-| Question                       | Wat wys die toneelaanwysing '(kyk na die grond)' oor Amahle?                                     |
+| Question                       | Wat wys die toneelaanwysing '(kyk na die grond)' oor Aaliyah?                                    |
 | Option a                       | Sy soek iets wat sy op die vloer laat val het                                                    |
 | Option b                       | Sy is kwaad vir Neo omdat hy so laat kom                                                         |
 | Option c ✔                     | Sy is senuweeagtig en onseker van haarself                                                       |
 | Option d                       | Sy is moeg ná 'n hele week se harde oefen                                                        |
 | Answer                         | Sy is senuweeagtig en onseker van haarself                                                       |
-| Hint                           | Lees wat Amahle direk daarna sê.                                                                 |
+| Hint                           | Lees wat Aaliyah direk daarna sê.                                                                |
 | Why (after answering)          | Sy kyk weg en sê sy gaan nie op nie, omdat sy bang is sy vergeet die woorde: sy is senuweeagtig. |
 | Mix-up if a: LITERAL_READING   | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                     |
 | Mix-up if b: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.       |
@@ -2929,20 +2929,20 @@ The gap is shown as `___`.
 
 ### AFRHL-G7-T3-02-01-Q6: Choose one
 
-|                          | Afrikaans                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Passage                  | t3-drama                                                                                                               |
-| Question                 | Wat is die konflik in hierdie toneel?                                                                                  |
-| Option a                 | Neo en Amahle stry oor wie eerste moet optree                                                                          |
-| Option b                 | Neo wil nie hê Amahle moet in die kompetisie sing nie                                                                  |
-| Option c                 | Die lig op die verhoog wil nie aanskakel nie                                                                           |
-| Option d ✔               | Amahle is bang om voor 'n groot gehoor te sing                                                                         |
-| Answer                   | Amahle is bang om voor 'n groot gehoor te sing                                                                         |
-| Hint                     | Wat staan tussen Amahle en die verhoog?                                                                                |
-| Why (after answering)    | Die konflik is in Amahle self: sy kan sing, maar sy is bang vir die driehonderd mense. Neo help haar om dit te oorkom. |
-| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                              |
-| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                              |
-| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                              |
+|                          | Afrikaans                                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Passage                  | t3-drama                                                                                                                |
+| Question                 | Wat is die konflik in hierdie toneel?                                                                                   |
+| Option a                 | Neo en Aaliyah stry oor wie eerste moet optree                                                                          |
+| Option b                 | Neo wil nie hê Aaliyah moet in die kompetisie sing nie                                                                  |
+| Option c                 | Die lig op die verhoog wil nie aanskakel nie                                                                            |
+| Option d ✔               | Aaliyah is bang om voor 'n groot gehoor te sing                                                                         |
+| Answer                   | Aaliyah is bang om voor 'n groot gehoor te sing                                                                         |
+| Hint                     | Wat staan tussen Aaliyah en die verhoog?                                                                                |
+| Why (after answering)    | Die konflik is in Aaliyah self: sy kan sing, maar sy is bang vir die driehonderd mense. Neo help haar om dit te oorkom. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                               |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                               |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                               |
 
 ### AFRHL-G7-T3-02-01-Q7: Choose one
 
@@ -3231,27 +3231,27 @@ The gap is shown as `___`.
 
 ### AFRHL-G7-T3-02-04-Q1: Choose one
 
-|                                   | Afrikaans                                                                                               |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Passage                           | t3-kortverhaal                                                                                          |
-| Question                          | Wat is die wending (die onverwagte verandering) in die verhaal?                                         |
-| Option a ✔                        | Pule gee vir Jabu 'n fiets wat hy self reggemaak het                                                    |
-| Option b                          | Jabu koop die rooi fiets                                                                                |
-| Option c                          | Pule se ma word siek                                                                                    |
-| Option d                          | Jabu was karre                                                                                          |
-| Answer                            | Pule gee vir Jabu 'n fiets wat hy self reggemaak het                                                    |
-| Hint                              | Wat kry Jabu aan die einde?                                                                             |
-| Why (after answering)             | Jabu het sy fietsgeld weggegee, maar aan die einde kry hy 'n fiets wat Pule self vir hom reggemaak het. |
-| Mix-up if b: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                               |
-| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                     |
-| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                     |
+|                                   | Afrikaans                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage                           | t3-kortverhaal                                                                                            |
+| Question                          | Wat is die wending (die onverwagte verandering) in die verhaal?                                           |
+| Option a ✔                        | Pule gee vir Stefan 'n fiets wat hy self reggemaak het                                                    |
+| Option b                          | Stefan koop die rooi fiets                                                                                |
+| Option c                          | Pule se ma word siek                                                                                      |
+| Option d                          | Stefan was karre                                                                                          |
+| Answer                            | Pule gee vir Stefan 'n fiets wat hy self reggemaak het                                                    |
+| Hint                              | Wat kry Stefan aan die einde?                                                                             |
+| Why (after answering)             | Stefan het sy fietsgeld weggegee, maar aan die einde kry hy 'n fiets wat Pule self vir hom reggemaak het. |
+| Mix-up if b: NOT_IN_TEXT          | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                 |
+| Mix-up if c: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                       |
+| Mix-up if d: DETAIL_FOR_MAIN_IDEA | Kies 'n klein besonderheid in plaas van waaroor die hele teks gaan.                                       |
 
 ### AFRHL-G7-T3-02-04-Q2: Best explanation
 
 |                          | Afrikaans                                                                                                             |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Passage                  | t3-kortverhaal                                                                                                        |
-| Question                 | 'Toe het hy sy baadjie aangetrek.' Wat het Jabu besluit om te doen?                                                   |
+| Question                 | 'Toe het hy sy baadjie aangetrek.' Wat het Stefan besluit om te doen?                                                 |
 | Option a ✔               | Om sy gespaarde geld vir die dokter te gee                                                                            |
 | Option b                 | Om die rooi fiets te gaan koop                                                                                        |
 | Option c                 | Om karre te gaan was                                                                                                  |
@@ -3266,7 +3266,7 @@ The gap is shown as `___`.
 |                          | Afrikaans                                                                                                |
 | ------------------------ | -------------------------------------------------------------------------------------------------------- |
 | Passage                  | t3-kortverhaal                                                                                           |
-| Question                 | Hoekom dink Jabu die ou blou fiets is die mooiste fiets?                                                 |
+| Question                 | Hoekom dink Stefan die ou blou fiets is die mooiste fiets?                                               |
 | Option a ✔               | Dit wys sy maat se dankbaarheid en vriendskap                                                            |
 | Option b                 | Dit is nuwer as die rooi fiets                                                                           |
 | Option c                 | Die prys daarvan was R1 800                                                                              |
@@ -3280,17 +3280,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G7-T3-02-04-Q4: Put in order
 
-|                       | Afrikaans                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------- |
-| Passage               | t3-kortverhaal                                                                                           |
-| Question              | Rangskik die gebeure in die volgorde van die intrige.                                                    |
-| Option a (place 1)    | Jabu spaar die hele winter                                                                               |
-| Option b (place 2)    | Pule bel oor sy siek ma                                                                                  |
-| Option c (place 3)    | Jabu gee sy geld weg                                                                                     |
-| Option d (place 4)    | Pule se ma bring die fiets                                                                               |
-| Answer                | Jabu spaar die hele winter → Pule bel oor sy siek ma → Jabu gee sy geld weg → Pule se ma bring die fiets |
-| Hint                  | Volg die tyd: winter, Augustus, twee maande later.                                                       |
-| Why (after answering) | Jabu spaar, Pule bel, Jabu gee sy geld, en later bring Pule se ma die fiets.                             |
+|                       | Afrikaans                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Passage               | t3-kortverhaal                                                                                               |
+| Question              | Rangskik die gebeure in die volgorde van die intrige.                                                        |
+| Option a (place 1)    | Stefan spaar die hele winter                                                                                 |
+| Option b (place 2)    | Pule bel oor sy siek ma                                                                                      |
+| Option c (place 3)    | Stefan gee sy geld weg                                                                                       |
+| Option d (place 4)    | Pule se ma bring die fiets                                                                                   |
+| Answer                | Stefan spaar die hele winter → Pule bel oor sy siek ma → Stefan gee sy geld weg → Pule se ma bring die fiets |
+| Hint                  | Volg die tyd: winter, Augustus, twee maande later.                                                           |
+| Why (after answering) | Stefan spaar, Pule bel, Stefan gee sy geld, en later bring Pule se ma die fiets.                             |
 
 ### AFRHL-G7-T3-02-04-Q5: Choose one
 
@@ -3311,31 +3311,31 @@ The gap is shown as `___`.
 
 ### AFRHL-G7-T3-02-04-Q6: Choose one
 
-|                                | Afrikaans                                                                                                        |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Passage                        | t3-kortverhaal                                                                                                   |
-| Question                       | 'Daardie winter het hy karre gewas, gras gesny en vir tant Marie se hond gestap.' Wat leer ons hieruit oor Jabu? |
-| Option a                       | Hy is lui en wag dat ander hom help                                                                              |
-| Option b ✔                     | Hy is hardwerkend en vasberade                                                                                   |
-| Option c                       | Hy hou meer van diere as van fietse                                                                              |
-| Option d                       | Hy is ryk en het nie geld nodig nie                                                                              |
-| Answer                         | Hy is hardwerkend en vasberade                                                                                   |
-| Hint                           | Hoeveel verskillende werkies doen Jabu, en hoekom?                                                               |
-| Why (after answering)          | Jabu doen baie werkies om vir die fiets te spaar: hy is hardwerkend en vasberade.                                |
-| Mix-up if a: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
-| Mix-up if c: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.                       |
-| Mix-up if d: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                        |
+|                                | Afrikaans                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Passage                        | t3-kortverhaal                                                                                                     |
+| Question                       | 'Daardie winter het hy karre gewas, gras gesny en vir tant Marie se hond gestap.' Wat leer ons hieruit oor Stefan? |
+| Option a                       | Hy is lui en wag dat ander hom help                                                                                |
+| Option b ✔                     | Hy is hardwerkend en vasberade                                                                                     |
+| Option c                       | Hy hou meer van diere as van fietse                                                                                |
+| Option d                       | Hy is ryk en het nie geld nodig nie                                                                                |
+| Answer                         | Hy is hardwerkend en vasberade                                                                                     |
+| Hint                           | Hoeveel verskillende werkies doen Stefan, en hoekom?                                                               |
+| Why (after answering)          | Stefan doen baie werkies om vir die fiets te spaar: hy is hardwerkend en vasberade.                                |
+| Mix-up if a: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                          |
+| Mix-up if c: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.                         |
+| Mix-up if d: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                          |
 
 ### AFRHL-G7-T3-02-04-Q7: True or false
 
-|                                     | Afrikaans                                                                                                 |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Passage                             | t3-kortverhaal                                                                                            |
-| Question                            | Jabu vertel self die verhaal as 'ek'.                                                                     |
-| Answer                              | Onwaar                                                                                                    |
-| Hint                                | Kyk hoe die verteller na Jabu verwys.                                                                     |
-| Why (after answering)               | Onwaar: 'n verteller buite die verhaal vertel dit en sê 'Jabu' en 'hy'. Dit is 'n derdepersoonsverteller. |
-| Mix-up if true: LITERARY_TERM_MIXED | Verwar die kenmerke van 'n verhaal of drama: karakter, intrige, konflik, ruimte, verteller en tema.       |
+|                                     | Afrikaans                                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage                             | t3-kortverhaal                                                                                              |
+| Question                            | Stefan vertel self die verhaal as 'ek'.                                                                     |
+| Answer                              | Onwaar                                                                                                      |
+| Hint                                | Kyk hoe die verteller na Stefan verwys.                                                                     |
+| Why (after answering)               | Onwaar: 'n verteller buite die verhaal vertel dit en sê 'Stefan' en 'hy'. Dit is 'n derdepersoonsverteller. |
+| Mix-up if true: LITERARY_TERM_MIXED | Verwar die kenmerke van 'n verhaal of drama: karakter, intrige, konflik, ruimte, verteller en tema.         |
 
 ### AFRHL-G7-T3-02-04-Q8: Choose one
 
