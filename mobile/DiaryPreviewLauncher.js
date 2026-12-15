@@ -20,6 +20,8 @@ const informationFixtures = require("./informationPreviewFixtures.json");
 const { readingLayout, parsePassage } = require("./readingPassage.cjs");
 const { storyEntries } = require("./storyPresentation.cjs");
 const { dramaEntries } = require("./dramaPresentation.cjs");
+const { instructionEntries } = require("./instructionsPresentation.cjs");
+const instructionFixtures = require("./instructionsPreviewFixtures.json");
 
 function Action({ label, onPress }) {
   return (
@@ -130,7 +132,7 @@ function DramaSample({ entry, onClose }) {
 }
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
-  const entry = [...entries, ...poetryEntries, ...newspaperEntries, ...informationEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
+  const entry = [...entries, ...poetryEntries, ...newspaperEntries, ...informationEntries, ...instructionEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
   const question = {
     type: "tap",
     prompt: fixture.prompt,
@@ -147,6 +149,7 @@ function DiarySample({ fixture, onClose }) {
     allowNewspaper: true,
     newspaperAssetsReady: newspaperReady,
     allowInformation: true,
+    allowInstructions: true,
     informationAssetsReady: true,
     allowStory: true,
     allowIllustration: true,
@@ -165,7 +168,7 @@ function DiarySample({ fixture, onClose }) {
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
       </View>
-      {!reading?.newspaper && !reading?.information && <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>}
+      {!reading?.newspaper && !reading?.information && !reading?.instructions && <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>}
       <Question
         question={question}
         lang={fixture.language === "af" ? 1 : 0}
@@ -304,6 +307,9 @@ export default function DiaryPreviewLauncher({ onClose }) {
         {dramaEntries.filter((e) => e.source.split("/")[2] === dramaSubject).map((e) =>
           <Action key={e.passageId} label={`Grade ${e.passageId.match(/-G([1-7])-/)[1]} · ${e.title}`} onPress={() => setSelected({ dramaEntry: e })} />
         )}
+        <Text style={s.title}>Instructions · pilot</Text>
+        <Text style={s.body}>Approved numbered-step design — inspect the real paper boat passage and question.</Text>
+        {instructionFixtures.map((f) => <Action key={f.id} label="Grade 5 · How to make a paper boat" onPress={() => setSelected(f)} />)}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>
