@@ -30,6 +30,7 @@ import { DiaryHeader, DiaryPassage } from "./DiaryReading";
 import { PoetryHeader, PoetryPassage } from "./PoetryReading";
 import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
 import { InformationHeader, InformationPassage } from "./InformationReading";
+import { InstructionsHeader, InstructionsPassage } from "./InstructionsReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 const { bannerSize } = require("./illustratedReadingLayout.cjs");
@@ -170,14 +171,17 @@ export default function ReadingComprehension({
   const poetry = !!layout.poetry;
   const newspaper = !!layout.newspaper;
   const information = !!layout.information;
-  const diaryChrome = illustrated || diary || poetry || newspaper || information;
+  const instructions = !!layout.instructions;
+  const diaryChrome = illustrated || diary || poetry || newspaper || information || instructions;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
     <View
       style={[s.root, diaryChrome && s.illustratedRoot, hidden && { display: "none" }]}
     >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {information ? (
+        {instructions ? (
+          <InstructionsHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.instructionsBoard} />
+        ) : information ? (
           <InformationHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.informationBoard} />
         ) : newspaper ? (
           <NewspaperHeader width={Math.max(1, frameWidth - gutter * 2)} compact={compact} label={words.newspaperBoard} />
@@ -279,12 +283,14 @@ export default function ReadingComprehension({
           style={[
             s.card,
             story && !illustrated && s.storyCard,
-            illustrated && s.illustratedCard,
+            (illustrated || instructions) && s.illustratedCard,
             (diary || poetry || newspaper || information) && s.diaryCard,
             (newspaper || information) && { padding: 0, borderWidth: 0 },
           ]}
         >
-          {information ? (
+          {instructions ? (
+            <InstructionsPassage layout={layout} />
+          ) : information ? (
             <InformationPassage layout={layout} width={frameWidth - gutter * 2} fontScale={fontScale} />
           ) : newspaper ? (
             <NewspaperPassage layout={layout} width={frameWidth - gutter * 2} fontScale={fontScale} />
