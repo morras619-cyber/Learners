@@ -1,0 +1,92 @@
+// RG3B.3 approved illustrated newspaper. Artwork and original native text remain separate.
+import React from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { newspaperArtwork } from "./assets/reading/newspaper";
+const { newspaperParts, newspaperGeometry } = require("./newspaperPresentation.cjs");
+
+export function NewspaperHeader({ width, label }) {
+  // The crop includes the approved dimensional foliage and baked lettering.
+  const height = (width * 242) / 1106;
+  return (
+    <View style={[s.header, { width, height }]} accessible accessibilityRole="header" accessibilityLabel={label}>
+      <Image source={newspaperArtwork.boardEn} style={s.board} resizeMode="contain" accessible={false} />
+    </View>
+  );
+}
+function Body({ paragraphs }) {
+  return paragraphs.map((raw, i) => <Text key={i} style={s.body}>{raw}</Text>);
+}
+export function NewspaperPassage({ layout, width, fontScale }) {
+  const parts = newspaperParts(layout);
+  if (!parts) return null;
+  const { beside, imageWidth, leadCount } = newspaperGeometry(width, fontScale);
+  const image = newspaperArtwork[layout.newspaper.art];
+  return (
+    <View style={s.paper}>
+      <Text accessibilityRole="header" style={s.title}>{layout.title}</Text>
+      <View style={s.meta}>
+        <Ionicons name="person-outline" size={17} color="#105B56" />
+        <Text style={s.byline}>{parts.byline}</Text>
+      </View>
+      <View style={s.rule} />
+      <View style={beside ? s.row : s.stacked}>
+        <View style={beside ? s.column : s.stacked}>
+          <Body paragraphs={parts.body.slice(0, beside ? leadCount : parts.body.length)} />
+        </View>
+        <View style={[s.picture, { width: imageWidth }]}>
+          <Image
+            source={image}
+            style={s.image}
+            resizeMode="cover"
+            accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
+          <Text style={s.caption}>{parts.caption}</Text>
+        </View>
+      </View>
+      {beside && <Body paragraphs={parts.body.slice(leadCount)} />}
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  header: { alignSelf: "center" },
+  board: { width: "100%", height: "100%" },
+  paper: {
+    borderRadius: 20,
+    backgroundColor: "#FFF9ED",
+    borderColor: "#E6D5B6",
+    borderWidth: 1,
+    padding: 13,
+    gap: 12,
+  },
+  title: {
+    fontFamily: "NunitoSans_800ExtraBold",
+    fontSize: 25,
+    lineHeight: 30,
+    textAlign: "center",
+    color: "#105B56",
+  },
+  meta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },
+  byline: { fontFamily: "NunitoSans_700Bold", color: "#193C38", fontSize: 15, flexShrink: 1 },
+  rule: { height: 1, backgroundColor: "#E5D3B0" },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+  column: { flex: 1, minWidth: 0, gap: 12 },
+  stacked: { gap: 12 },
+  body: { fontFamily: "NunitoSans_400Regular", fontSize: 16, lineHeight: 23, color: "#193C38" },
+  picture: {
+    borderRadius: 16,
+    padding: 5,
+    backgroundColor: "#FFFDF4",
+    shadowColor: "#7C5D34",
+    shadowOpacity: 0.15,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
+    alignSelf: "center",
+  },
+  image: { width: "100%", aspectRatio: 546 / 656, borderRadius: 11 },
+  caption: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 12, lineHeight: 17, padding: 5, textAlign: "center" },
+});

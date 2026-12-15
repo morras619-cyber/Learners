@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ENGHL-G4-T4-02-03-Q7",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-bottles",
+    "language": "en",
+    "format": "choose_one",
+    "prompt": "Why did the newspaper choose this picture?",
+    "options": [
+      {
+        "key": "a",
+        "text": "It shows the town dump."
+      },
+      {
+        "key": "b",
+        "text": "It shows the bottle garden itself."
+      },
+      {
+        "key": "c",
+        "text": "It shows the writer of the article."
+      },
+      {
+        "key": "d",
+        "text": "It shows the market in June."
+      }
+    ],
+    "hint": "Read the words in square brackets at the end."
+  }
+]

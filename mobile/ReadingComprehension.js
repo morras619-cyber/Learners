@@ -28,6 +28,7 @@ import { DramaHeader, DramaPassage } from "./DramaReading";
 import { StoryHeader, StoryPassage } from "./StoryReading";
 import { DiaryHeader, DiaryPassage } from "./DiaryReading";
 import { PoetryHeader, PoetryPassage } from "./PoetryReading";
+import { NewspaperHeader, NewspaperPassage } from "./NewspaperReading";
 import { mascotExpression } from "./mascotAssets";
 const { chrome, scriptLines } = require("./readingPassage.cjs");
 const { bannerSize } = require("./illustratedReadingLayout.cjs");
@@ -166,14 +167,17 @@ export default function ReadingComprehension({
   const diary = layout.diary === "personal" || layout.diary === "observation-log";
   const illustrated = story && !!layout.illustration;
   const poetry = !!layout.poetry;
-  const diaryChrome = illustrated || diary || poetry;
+  const newspaper = !!layout.newspaper;
+  const diaryChrome = illustrated || diary || poetry || newspaper;
   const imageSize = bannerSize(frameWidth, gutter);
   return (
     <View
       style={[s.root, diaryChrome && s.illustratedRoot, hidden && { display: "none" }]}
     >
       <View style={frame} onLayout={(e) => setFrameWidth(e.nativeEvent.layout.width)}>
-        {poetry ? (
+        {newspaper ? (
+          <NewspaperHeader width={frameWidth} label={words.newspaperBoard} />
+        ) : poetry ? (
           <PoetryHeader
             width={Math.max(1, frameWidth - gutter * 2)}
             compact={compact}
@@ -272,10 +276,13 @@ export default function ReadingComprehension({
             s.card,
             story && !illustrated && s.storyCard,
             illustrated && s.illustratedCard,
-            (diary || poetry) && s.diaryCard,
+            (diary || poetry || newspaper) && s.diaryCard,
+            newspaper && { padding: 0, borderWidth: 0 },
           ]}
         >
-          {poetry ? (
+          {newspaper ? (
+            <NewspaperPassage layout={layout} width={frameWidth - gutter * 2} fontScale={fontScale} />
+          ) : poetry ? (
             <PoetryPassage layout={layout} />
           ) : drama ? (
             <DramaPassage layout={layout} />

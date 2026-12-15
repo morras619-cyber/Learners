@@ -1,0 +1,3 @@
+# Approved RG3B.3 newspaper artwork
+
+The approved bottle-garden reference is the source for two extracted WebP assets: `newspaper-board-en.webp` (1106×242, includes original newspaper icon and foliage) and `newspaper-bottle-garden.webp` (546×656, actual illustrated garden only). Upload both files here. Once verified, replace the nulls in index.js with static require("./newspaper-board-en.webp") and require("./newspaper-bottle-garden.webp"). Until then the existing reader remains in use and the preview sample is disabled. No generic substitutes or full screenshot as live text. Afrikaans board and remaining passage illustrations are later, separately approved work.

@@ -1,0 +1,33 @@
+[
+  {
+    "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-bottles",
+    "language": "en",
+    "title": "Learners turn old bottles into a garden",
+    "text": "By Nomsa Khumalo\n\nMTHATHA - Grade 4 learners at Sunrise Primary School have built a vegetable garden out of old plastic bottles.\n\nOver three months, the learners collected more than 2 000 empty bottles from their homes and the streets. They cut the bottles open, filled them with soil and planted spinach, carrots and onions.\n\n\"We wanted to stop the bottles from going to the dump,\" said learner Kamo Sithole, 10.\n\nTheir teacher, Mr Pillay, said the vegetables will be cooked at the school's soup kitchen. \"Now the children see that waste can be useful,\" he said.\n\nThe school hopes to sell some vegetables at a market in June.\n\n[Picture: Learners water rows of spinach growing in cut plastic bottles.]",
+    "art": "bottleGarden",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Who wrote this article?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q5",
+        "format": "match",
+        "prompt": "Match each question to its answer from the article."
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "What is the central idea of the article?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Why did the newspaper choose this picture?"
+      }
+    ]
+  }
+]

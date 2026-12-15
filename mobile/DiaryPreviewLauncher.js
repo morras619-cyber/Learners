@@ -5,10 +5,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import PreviewConnection from "./PreviewConnection";
 import { Question } from "./LivePractice";
+import { newspaperReady } from "./assets/reading/newspaper";
 const entries = require("./diaryReview.json");
 const fixtures = require("./diaryPreviewFixtures.json");
 const poetryEntries = require("./poetryReview.json");
 const poetryFixtures = require("./poetryPreviewFixtures.json");
+const newspaperEntries = require("./newspaperReview.json");
+const newspaperFixtures = require("./newspaperPreviewFixtures.json");
 const { readingLayout } = require("./readingPassage.cjs");
 
 function Action({ label, onPress }) {
@@ -21,7 +24,7 @@ function Action({ label, onPress }) {
 
 function DiarySample({ fixture, onClose }) {
   const [memory] = useState(() => new Map());
-  const entry = [...entries, ...poetryEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
+  const entry = [...entries, ...poetryEntries, ...newspaperEntries].find((e) => e.source === fixture.source && e.key === fixture.key);
   const question = {
     type: "tap",
     prompt: fixture.prompt,
@@ -35,6 +38,8 @@ function DiarySample({ fixture, onClose }) {
   const reading = readingLayout(question, {
     allowDiary: true,
     allowPoetry: true,
+    allowNewspaper: true,
+    newspaperAssetsReady: newspaperReady,
     allowStory: true,
     allowIllustration: true,
   });
@@ -52,7 +57,7 @@ function DiarySample({ fixture, onClose }) {
         <View style={s.track}><View style={s.fill} /></View>
         <Text style={s.counter}>4/10</Text>
       </View>
-      <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>
+      {!reading?.newspaper && <Text style={s.notice}>LOCAL VISUAL TEST • no learner records</Text>}
       <Question
         question={question}
         lang={fixture.language === "af" ? 1 : 0}
@@ -117,6 +122,10 @@ export default function DiaryPreviewLauncher({ onClose }) {
           const grade = f.id.match(/-G([1-7])-/)[1];
           return <Action key={f.id} label={`Grade ${grade} · ${e.title}`} onPress={() => setSelected(f)} />;
         })}
+        <Text style={s.title}>Newspapers</Text>
+        {newspaperReady ? newspaperFixtures.map((f) => (
+          <Action key={f.id} label="Grade 4 · Learners turn old bottles into a garden" onPress={() => setSelected(f)} />
+        )) : <Text style={s.body}>Approved artwork pending upload. The illustrated sample will appear here when both assets are present.</Text>}
         <Action label="Open connected learner" onPress={() => setConnected(true)} />
         <Action label="Open sample home" onPress={onClose} />
       </ScrollView>
