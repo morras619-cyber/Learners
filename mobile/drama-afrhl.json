@@ -10,11 +10,6 @@
     "passageSha256": "d5c534cd653ed54c63b5290524ae5c3fe303a4bdeac8e4cdb08b4be55229a568",
     "questions": [
       {
-        "id": "AFRHL-G3-T3-03-09-Q1",
-        "format": "choose_one",
-        "prompt": "Wie is die karakters?"
-      },
-      {
         "id": "AFRHL-G3-T3-03-09-Q2",
         "format": "choose_one",
         "prompt": "Wat soek Ma?"
@@ -38,11 +33,6 @@
         "id": "AFRHL-G3-T3-03-09-Q7",
         "format": "choose_one",
         "prompt": "Hoe voel Ma aan die einde?"
-      },
-      {
-        "id": "AFRHL-G3-T3-03-09-Q8",
-        "format": "choose_one",
-        "prompt": "Hoe weet jy wie praat?"
       }
     ],
     "held": [
@@ -50,6 +40,18 @@
         "id": "AFRHL-G3-T3-03-09-Q3",
         "format": "choose_one",
         "prompt": "Wat wys die woorde tussen hakies?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q1",
+        "format": "choose_one",
+        "prompt": "Wie is die karakters?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G3-T3-03-09-Q8",
+        "format": "choose_one",
+        "prompt": "Hoe weet jy wie praat?",
         "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
@@ -105,22 +107,25 @@
         "prompt": "Wat is die probleem in hierdie toneelstuk?"
       },
       {
-        "id": "AFRHL-G4-T4-02-02-Q6",
-        "format": "choose_one",
-        "prompt": "Wat wys 'LIAM EN SANNIE: (saam)'?"
-      },
-      {
-        "id": "AFRHL-G4-T4-02-02-Q7",
-        "format": "choose_all",
-        "prompt": "Kies AL die maniere waarop hierdie toneelstuk anders lyk as 'n gewone storie."
-      },
-      {
         "id": "AFRHL-G4-T4-02-02-Q8",
         "format": "true_false",
         "prompt": "Liam dink eers die kat slaap dalk in die wasgoedmandjie."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "AFRHL-G4-T4-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys 'LIAM EN SANNIE: (saam)'?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-02-Q7",
+        "format": "choose_all",
+        "prompt": "Kies AL die maniere waarop hierdie toneelstuk anders lyk as 'n gewone storie.",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      }
+    ]
   },
   {
     "passageId": "AFRHL-G5-CORE-T2-DRAMA-AF",
@@ -214,11 +219,6 @@
         "prompt": "Rangskik die gebeure van die toneel (die intrige) in volgorde."
       },
       {
-        "id": "AFRHL-G6-T1-02-04-Q7",
-        "format": "match",
-        "prompt": "Pas elke deel van die toneelteks by wat dit vir die leser sê."
-      },
-      {
         "id": "AFRHL-G6-T1-02-04-Q8",
         "format": "choose_one",
         "prompt": "Watter woord beskryf die toon aan die einde van die toneel die beste?"
@@ -242,6 +242,12 @@
         "format": "written",
         "prompt": "Hoekom bly Lerato skielik stil? Wat wys haar laaste woorde oor haar karakter?",
         "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-04-Q7",
+        "format": "match",
+        "prompt": "Pas elke deel van die toneelteks by wat dit vir die leser sê.",
+        "reason": "Presentation-sensitive question: retain original delivery"
       }
     ]
   },
