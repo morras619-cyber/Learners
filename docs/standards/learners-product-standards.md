@@ -1,6 +1,6 @@
 # Learners Product and Educational Standards Charter
 
-Version 0.5 — 15 December 2026 | Living document | CPA1–CPA5 research baseline
+Version 0.6 — 15 December 2026 | Living document | CPA1–CPA6 research baseline
 
 **Purpose:** Build an exceptionally trustworthy South African Grades 1–7 learning product that children enjoy and parents consider worth paying for. This charter preserves research, founder decisions, standards, evidence and open questions. It supplements, never silently overrides, [educational standards](educational-standards.md), [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md), [project status](../../PROJECT_STATUS.md), [learning philosophy](../learners-philosophy.md) and the [product strategy](../product-strategy/00-README.md). Raise conflicts to the founder. Proposed additions require founder approval before implementation; this is not permission to deploy, expand scope or approve content.
 
@@ -93,16 +93,52 @@ Proposed Parent Centre:
 - Account control: minimal child data, secure family scope, consent/withdrawal, export/deletion, revocable device access and quiet optional notifications. No child data in push previews or raw homework photos in reports by default; no clinical labels, rankings, targeted child advertising or paid pressure. Respect POPIA and existing project legal/hosting gates.
 - Targets: all statements traceable to evidence, no assisted mastery claims, zero cross-family access, professional bilingual mobile/desktop experience, consistency across reports, parent can identify next action in 30 seconds (validate, not claim). 
 
-## 8. Cross-cutting release and governance
+## 8. CPA6 — Subscription, conversion and retention (15 December 2026)
+
+### Current public evidence
+
+- [StudyBug pricing](https://www.studybug.co.za/pricing): R49/month or R490/year, up to four children on Premium; no-signup worksheet, free parent account with three daily worksheets, sample exam pack, hints and saved progress. R19 founding rate advertised for first ten families while subscribed; availability not verified. Advertises cancellation from family settings and first-payment refund requested within seven days. This is a strong low-friction, price and household-value benchmark.
+- [Bala SA App Store](https://apps.apple.com/za/app/bala/id6808899947): seven-day trial; R89/month or R899/year for single learner; R149/month or R1,499/year family. Auto-renewal and Apple ID cancellation disclosed.
+- [MyEncore Academy](https://academy.myencore.co.za/): free limited practice; R69 Essentials, R99 Premium, R179 Family All-Access per month; annual/founding options; 50% discount for verified MyEncore-school families. School distribution is a meaningful competitive advantage.
+- [WorksheetCloud pricing](https://www.worksheetcloud.com/parent-pricing/) and [cancellation terms](https://help.worksheetcloud.com/article/49-4-month-minumum-commitment-period): monthly, three-month and annual structures; monthly cancellation anytime, term commitments differ. [FAQ](https://www.worksheetcloud.com/help/frequently-asked-questions/) advertises seven-day refund rather than a free trial. Verify specific plan price and term before comparison.
+- [iWhiz](https://www.iwhiz.co.za/) advertises R99/month 2027 launch offer and trial; offer conditions and current availability must be checked.
+- [RevenueCat 2026 subscription report](https://www.revenuecat.com/state-of-subscription-apps): global median day-35 download-to-paid ~2%; observed medians 10.7% hard paywall vs 2.1% freemium, longer trial groups tend to convert better, with education conversion often delayed. Observational, mixed global app sample; selection, audience, category and geography differ. Not causal and not a forecast for South African families; do not confuse trial-to-paid with download-to-paid. No local competitor private revenue, acquisition cost or retention metrics verified.
+
+### Commercial strategy and pilot (proposals only)
+
+Do not compete primarily on cheap worksheets or lock ordinary child progress behind surprise paywalls. Parents buy educational confidence, preparedness, convenience and ongoing support. Maintain R69/month as hypothesis; test R49/R69/R89 using comparable cohorts and actual paid uptake, not only surveys. R690/year (equivalent R57.50/month, two months free) is a possible later offer, not a commitment. Start with a single understandable family plan hypothesis (e.g. up to two child profiles at R69, measure incremental service cost; test four-child household expectations against StudyBug), not confusing tiers. Keep access to essential privacy, data export and cancellation regardless of payment.
+
+- Free entry: permitted no-registration sample without persistent child data; parental consent before persistent profile; meaningful lessons, limited recurring practice and honest progress preview. Enough value to demonstrate quality without advertising to children. Do not artificially limit essential corrective feedback or truncate a child's session mid-learning.
+- Premium: full available reviewed curriculum, personalised daily adventures, structured correction and independent verification where supported, exam planning, actionable weekly/monthly evidence reports. Advertise only what is delivered, not planned grade-wide adaptive capability.
+- Consider an opt-in, no-card 28-day founder pilot to observe repeat use and some delayed recall, then a transparent adult-only paid invitation. Not all 21-day checks will fall inside the window; do not force or reset evidence dates. Test shorter trials later if warranted. No auto-billing from the pilot without explicit adult consent; after launch show total price, period, renewal date, trial end, cancellation/refund terms before purchase and accessible settings. No fake urgency, guilt, child-facing upgrade prompts, dark patterns or guaranteed grades.
+- Offer cancellation as easily as sign-up, explain access expiry, preserve parent data controls, optionally gather cancellation reason, no harassment. Review applicable consumer law, POPIA, platform billing requirements, tax and refund rules with qualified advisers before billing. No paid provider or integration without approval.
+
+### Recurring value, not artificial retention
+
+Day 0: complete a useful activity quickly, see first honest progress. Week 1: return to appropriate learning activities, parent receives useful summary; no fabricated diagnosis. Weeks 2–4: targeted teaching, independent and due retention checks where available; next plan. School year: Jan baseline; Feb gaps; Mar term revision; Apr catch-up; May/Jun midyear preparation and report; Jul remediation; Aug retention; Sep term revision; Oct/Nov exams; Dec optional holiday discovery and grade transition. Adapt to actual school calendars and learner evidence. Keep older learning history accessible with consent. Renew because there is fresh relevant value, not because data is held hostage.
+
+### Unit economics and validation
+
+Illustrative only: R69 gross per paying household per month; 100/500/1,000/2,000 households = R6,900/R34,500/R69,000/R138,000 gross MRR. At a hypothetical 15% distribution fee, R58.65 per household remains before VAT treatment, taxes, refunds, support, hosting, payments, teacher review, development, acquisition or founder compensation. Google [service fee](https://support.google.com/googleplay/android-developer/answer/112622) lists 15% for auto-renewing subscriptions; [Apple small business program](https://developer.apple.com/app-store/small-business-program/) has conditional 15% commission. Verify actual eligibility, region, platform rules and payment flow; [Payfast fees](https://payfast.io/fees/) for web payments are separate. Do not assume web billing is permitted in native apps or that its fee applies simultaneously to store billing. Use actual transaction costs before forecasts. Net contribution = revenue net of applicable tax, refunds and collection fees less marginal service/support cost. Simplified steady-state LTV = monthly contribution / monthly churn only under constant churn assumptions, not a forecast. CAC = attributable acquisition spend / newly paying families. Track payback and cohort retention, including voluntary versus failed-payment churn. No speculative scale budgets until measured.
+
+Example 10,000 eligible unique installs, 1%, 2%, 5% paid by day 35 → 100, 200, 500 paid families respectively; at R69 → R6,900, R13,800, R34,500 gross MRR if all still subscribed. Illustrative sensitivity, not forecast; family accounts and installs not necessarily 1:1.
+
+First pilot: target 20–30 consenting South African families across Grades 1–3, 4–6, 7, English/Afrikaans and different device/data conditions after legal, hosting, teacher review and release gates. Small sample gives directional qualitative evidence, not statistically reliable price comparison. Interview parents before and after, record actual paid choices, useful repeat sessions, time to first useful activity, onboarding completion, 7/21-day evidence where due, report engagement, renewal intent versus actual renewal, cancellations and reasons. Define numerator/denominator and cohort windows (activation, D7/D30 repeat, D35 install-to-paid, trial-to-paid, first and later renewal, monthly churn, revenue per paying family, contribution and CAC); no tracking child behaviour via third-party advertising analytics. Aggregate minimal first-party operational measurements with consent, access control and retention policy; actual renewal requires elapsed billing cycles. Confirm product usefulness, marking safety and parent trust before paid acquisition. Provisional stop/go: no critical educational/privacy defects; teacher-reviewed release scope; genuine use and paid renewal evidence; positive contribution and feasible support capacity. Quantitative commercial go/no-go thresholds require founder approval and pilot baselines, not fabricated targets.
+
+### Permanent subscription standards
+
+Transparent family pricing and renewal; adult-only billing; optional reminders; no pressure or monetised cosmetics; honest claims of available reviewed content; no guaranteed academic results; clear cancellation and privacy controls; protect educational quality and independent evidence regardless of plan. Free and paid learning experiences must be safe. Track educational outcomes separately from engagement and revenue. Retention is earned by continuously relevant learning support. No plan, provider, price, billing workflow or acquisition spend is approved by this audit.
+
+## 9. Cross-cutting release and governance
 
 Priorities from CPA1–5: finish BMR first; validate Grade 6 fractions and teacher review; unified parent evidence; personalised daily adventures and purposeful companion; integrated educational game; curriculum coverage and marking integrity; preserve approved connected reading templates; exam readiness; accessibility, low-data and offline feasibility. No scope expansion or paywall implementation without founder decision.
 
 Before any PR, read existing standards/CLAUDE.md/AGENTS.md/PROJECT_STATUS.md and this charter. Proposed Definition of Done: specify educational purpose, exact scope and sources; document decision/approval and evidence level; independent review; tests (unit, DB, integration, e2e, mobile exports where relevant); verify connected profiles and both languages on devices; check family isolation, data minimisation, accessibility, performance, costs and regression locks; report uncertainties, held content and manual tests. No skipping tests, merging, deploying or activating experiments without permission. Existing CLAUDE.md governs if conflicts. Link this charter from agent guidance and PR checklist after founder approves final version. Update with dated evidence, change log, owner and next action; retain previous decisions and distinguish proposals.
 
-## 9. Open research and workstreams
+## 10. Open research and workstreams
 
-- CPA1–5 public/internal baseline complete; equivalent paid or logged-in competitor tests, current pricing/reviews, content sampling, retention sessions and real child/parent research remain outstanding. Do not publish comparative superiority.
-- CPA6 subscription/retention next; CPA7 gaps; CPA8 roadmap; final founder review and governance integration.
+- CPA1–6 public/internal baseline complete; equivalent paid or logged-in competitor tests, current pricing/reviews, content sampling, retention sessions and real child/parent research remain outstanding. Do not publish comparative superiority.
+- CPA6 public subscription/retention research complete; CPA7 gaps; CPA8 roadmap; final founder review and governance integration.
 - BMR3 reconciliation, registry, 2,684/2,684 unit tests and 11/11 marking tests passed at prior check; full CI outstanding. BMR4 read-only preflight; BMR5 controlled deployment with approval; BMR6 connected learner verification; BMR7 permanent synchronisation. No unrelated changes to BMR while drafting.
 - Confirm current curriculum corrections against latest branch, obtain official source clarity, commission qualified teacher review and legal/consent readiness, define pilot and measurable outcomes. All costs require approval.
 - Public-source follow-up links in CPA1 and internal source references throughout are research entry points. Preserve exact dated observations from future testing in audit appendix.
@@ -110,3 +146,5 @@ Before any PR, read existing standards/CLAUDE.md/AGENTS.md/PROJECT_STATUS.md and
 ## Change log
 
 - 2026-12-15 v0.5: Consolidated CPA1–CPA5 discussions and internal review baseline. Draft proposals, not new product approval.
+
+- 2026-12-15 v0.6: Added freshly sourced CPA6 pricing, conversion/retention research, ethical subscription proposals, financial sensitivity and pilot requirements.
