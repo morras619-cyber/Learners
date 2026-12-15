@@ -55,7 +55,7 @@ test("mobile action screens share the Wraggies gold and teal identity", () => {
     assert.ok(source.includes('import { WRAGGIES } from "./brandTheme";'), name);
     if (name === "AdventureHome.js") {
       // The dashboard delegates branded surfaces to the reusable native component system.
-      assert.match(source, /import \{ GoldButton, WoodenSign, GradePlaque, premium \} from "\.\/PremiumUI";/);
+      assert.match(source, /import \{ GoldButton, WoodenSign, GradePlaque, premium,[^}]*\} from "\.\/PremiumUI";/);
       assert.match(source, /mission: \{ \.\.\.premium\.tealPanel, zIndex: 1 \}/);
       assert.match(source, /start: \{ \.\.\.premium\.goldButton \}/);
       assert.match(source, /<GoldButton onPress=/);

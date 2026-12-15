@@ -1,7 +1,24 @@
 import React from "react";
-import { ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
 import { WRAGGIES } from "./brandTheme";
 const wood = require("./assets/adventure/wood.webp");
+export const graphics = require("./premiumGraphics.cjs");
+export const graphicsReady = ["gold", "teal", "hanging", "mission", "tile"].every((key) => !!graphics[key]);
+
+// Artwork is decorative only: the native container retains text, actions and accessibility.
+export function GraphicBackdrop({ source }) {
+  return <Image pointerEvents="none" accessible={false} importantForAccessibility="no"
+    source={source} resizeMode="stretch" style={s.backdrop} />;
+}
+
+export function MissionPanel({ children, style }) {
+  return (
+    <View style={[style, graphicsReady && s.graphicMission]}>
+      {graphicsReady && <GraphicBackdrop source={graphics.mission} />}
+      {children}
+    </View>
+  );
+}
 const shadow = (opacity, radius, height) => ({
   shadowColor: "#182B20", shadowOpacity: opacity, shadowRadius: radius,
   shadowOffset: { width: 0, height }, elevation: height,
@@ -50,16 +67,24 @@ export const premium = StyleSheet.create({
     padding: 12, gap: 5, ...shadow(0.22, 4, 3),
   },
 });
-export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel }) {
+export function GoldButton({ children, onPress, disabled = false, style, accessibilityLabel, variant = "gold" }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
-      style={({ pressed }) => [premium.goldButton, style, pressed && premium.pressed, disabled && premium.disabled]}>
+      style={({ pressed }) => [premium.goldButton, variant === "teal" && s.tealButton, style,
+        graphicsReady && s.graphicButton, pressed && premium.pressed, disabled && premium.disabled]}>
+      {graphicsReady && <GraphicBackdrop source={graphics[variant === "teal" ? "teal" : "gold"]} />}
       {children}
     </Pressable>
   );
 }
 export function WoodenSign({ children, style, light = false, hanging = false }) {
+  if (graphicsReady && hanging && !light) {
+    return <View style={[s.signWrap, style, s.graphicHanging]}>
+      <GraphicBackdrop source={graphics.hanging} />
+      {children}
+    </View>;
+  }
   return (
     <View style={[s.signWrap, style]}>
       {hanging && <View pointerEvents="none" style={s.ropeRow}>
@@ -79,6 +104,15 @@ export function GradePlaque({ children }) {
   return <View style={[premium.plaque, s.grade]}><Text style={s.gradeText}>{children}</Text></View>;
 }
 const s = StyleSheet.create({
+  backdrop: { ...StyleSheet.absoluteFillObject, width: "100%", height: "100%" },
+  graphicButton: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+    shadowOpacity: 0, elevation: 0, minHeight: 49, paddingHorizontal: 14, paddingTop: 7, paddingBottom: 11 },
+  tealButton: { backgroundColor: WRAGGIES.teal, borderTopColor: "#438A80", borderLeftColor: "#357C72",
+    borderRightColor: "#054140", borderBottomColor: "#032C2C" },
+  graphicMission: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+    shadowOpacity: 0, elevation: 0, minHeight: 142, paddingTop: 25, paddingBottom: 17, paddingHorizontal: 18 },
+  graphicHanging: { minHeight: 118, paddingTop: 36, paddingBottom: 10, paddingHorizontal: 15,
+    gap: 4, alignItems: "center" },
   signWrap: { justifyContent: "center", minWidth: 0 },
   wood: {
     backgroundColor: "#995628", borderRadius: 18, borderWidth: 3,

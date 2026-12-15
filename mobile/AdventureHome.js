@@ -1,5 +1,5 @@
 import { WRAGGIES } from "./brandTheme";
-import { GoldButton, WoodenSign, GradePlaque, premium } from "./PremiumUI";
+import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel } from "./PremiumUI";
 import { Ionicons } from "@expo/vector-icons";
 import { mascotExpression } from "./mascotAssets";
 import Mascot from "./Mascot";
@@ -101,7 +101,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
   return (
     <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }}>
-      <View style={s.mission}>
+      <MissionPanel style={s.mission}>
         <View style={s.ribbon}>
           <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
         </View>
@@ -135,8 +135,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             ]}
           />
         </View>
-        <Pressable
-          accessibilityRole="button"
+        <GoldButton
           disabled={completed === null || saving}
           onPress={() => {
             A(mission);
@@ -149,8 +148,8 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             {completed ? t("Review mission", "Hersien missie") : t("Start mission", "Begin missie")}{" "}
             ›
           </Text>
-        </Pressable>
-      </View>
+        </GoldButton>
+      </MissionPanel>
       {active && (
         <View style={s.calendar}>
           <Mascot
@@ -192,13 +191,13 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             </Text>
           )}
           {answer !== null && (
-            <Pressable disabled={saving} onPress={finish} style={s.start}>
+            <GoldButton disabled={saving} onPress={finish}>
               <Text style={s.startText}>{t("Finish mission", "Voltooi missie")}</Text>
-            </Pressable>
+            </GoldButton>
           )}
-          <Pressable onPress={() => A(null)} style={s.start}>
-            <Text style={s.startText}>{t("Close challenge", "Sluit uitdaging")}</Text>
-          </Pressable>
+          <GoldButton variant="teal" onPress={() => A(null)}>
+            <Text style={[s.startText, { color: "#FFF7E6" }]}>{t("Close challenge", "Sluit uitdaging")}</Text>
+          </GoldButton>
         </View>
       )}
     </AdventureDashboard>
@@ -238,7 +237,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
         </WoodenSign>
       </View>
       {children || (
-        <View style={s.mission}>
+        <MissionPanel style={s.mission}>
           <View style={s.ribbon}>
             <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
           </View>
@@ -257,7 +256,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
               </GoldButton>
             </View>
           </View>
-        </View>
+        </MissionPanel>
       )}
       <View style={s.grid}>
         {centres.map((c) => (
@@ -266,9 +265,10 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
             accessibilityRole="button"
             accessibilityLabel={c[lang ? 3 : 2]}
             onPress={() => open(c[0])}
-            style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" }, pressed && premium.pressed]}
+            style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" }, graphicsReady && s.graphicTile, pressed && premium.pressed]}
           >
-            <View style={[premium.tileWell, { backgroundColor: c[6] }]}>
+            {graphicsReady && <GraphicBackdrop source={graphics.tile} />}
+            <View style={[premium.tileWell, { backgroundColor: c[6] }, graphicsReady && s.graphicTileWell]}>
               <Image
                 source={art[c[0]]}
                 style={[s.art, responsive.wide && { height: 120 }]}
@@ -276,7 +276,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
                 accessible={false}
               />
             </View>
-            <View style={premium.tileCaption}><Text style={s.label}>{c[lang ? 3 : 2]}</Text></View>
+            <View style={[premium.tileCaption, graphicsReady && s.graphicTileCaption]}><Text style={[s.label, graphicsReady && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text></View>
           </Pressable>
         ))}
       </View>
@@ -327,6 +327,11 @@ const s = StyleSheet.create({
   missionCopy: { flex: 1, minWidth: 0, gap: 8 },
   missionAction: { flexDirection: "row", gap: 3 },
   actionLabel: { flex: 1, textAlign: "center", fontSize: 14 },
+  graphicTile: { backgroundColor: "transparent", borderWidth: 0, borderBottomWidth: 0,
+    shadowOpacity: 0, elevation: 0, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 12, minHeight: 130 },
+  graphicTileWell: { borderRadius: 9, marginBottom: 2 },
+  graphicTileCaption: { backgroundColor: "transparent", borderWidth: 0, minHeight: 31, paddingVertical: 1 },
+  graphicTileText: { fontSize: 13 },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,

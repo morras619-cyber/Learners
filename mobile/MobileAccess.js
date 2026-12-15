@@ -1,4 +1,5 @@
 import { WRAGGIES } from "./brandTheme";
+import { GoldButton } from "./PremiumUI";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
 import {
   View,
@@ -278,7 +279,8 @@ export default function MobileAccess({
                   disabled={busy || !/^\d{4}$/.test(pin)}
                 />
                 <ActionButton
-                  label={t("Back", "Terug")}
+                  variant="teal"
+                label={t("Back", "Terug")}
                   onPress={() => {
                     P("");
                     S("children");
@@ -301,6 +303,7 @@ export default function MobileAccess({
             )}
             {onClose && stage !== "profile" && stage !== "pin" && (
               <ActionButton
+                variant="teal"
                 label={t("Connection settings", "Verbindinginstellings")}
                 onPress={onClose}
                 disabled={busy}
@@ -319,16 +322,11 @@ export default function MobileAccess({
     </SafeAreaView>
   );
 }
-function ActionButton({ label, onPress, disabled }) {
+function ActionButton({ label, onPress, disabled, variant = "gold" }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[s.button, disabled && { opacity: 0.5 }]}
-    >
-      <Text style={s.label}>{label}</Text>
-    </Pressable>
+    <GoldButton onPress={onPress} disabled={disabled} variant={variant}>
+      <Text style={[s.label, variant === "teal" && { color: "#FFF7E6" }]}>{label}</Text>
+    </GoldButton>
   );
 }
 const s = StyleSheet.create({
