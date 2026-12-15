@@ -449,6 +449,7 @@ export default function LivePractice({
         allowNewspaper: view.noHints === false && !view.help,
         newspaperAssetsReady: newspaperReady,
         allowInformation: view.noHints === false && !view.help,
+        allowInstructions: view.noHints === false && !view.help,
         informationAssetsReady: informationReady,
         // Normal reading includes pictures; existing no-hints challenges stay unchanged.
         allowIllustration: view.noHints === false,
