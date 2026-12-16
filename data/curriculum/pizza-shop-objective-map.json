@@ -1,0 +1,6042 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "DRAFT_TRACEABILITY_ONLY",
+  "sourceCommit": "f8b2e499dbaecdf27ba8ef23ce57563306c9499d",
+  "sourceYearLabel": 2026,
+  "releaseAllowed": false,
+  "year2027": "BLOCKED_PENDING_CRA",
+  "objectiveIdentity": "Objective codes are source references, not stable learner skill IDs; resolve to active curriculum version and actual skill/topic records in PS2D/PS2E.",
+  "sourceCaution": "Repository templates are labelled 2026 ATP; this does not establish official applicability, exact weeks, approved numerical ranges, or independent assessment coverage. Never use a candidate as a runtime permission.",
+  "activities": {
+    "count": {
+      "description": "Count whole pizzas or objects",
+      "implementation": "existing-partial"
+    },
+    "share": {
+      "description": "Equal sharing/grouping; physical partition alone is not evidence",
+      "implementation": "existing-partial"
+    },
+    "unit": {
+      "description": "Identify/name unit fraction from equal parts",
+      "implementation": "existing-partial"
+    },
+    "nonunit": {
+      "description": "Identify/name non-unit fraction",
+      "implementation": "existing-partial"
+    },
+    "compare": {
+      "description": "Compare/order fractions",
+      "implementation": "not-implemented"
+    },
+    "portion": {
+      "description": "Calculate fraction of a whole number",
+      "implementation": "existing-partial"
+    },
+    "equivalent": {
+      "description": "Identify or construct equivalent fractions",
+      "implementation": "existing-partial"
+    },
+    "likeAdd": {
+      "description": "Add common fractions with like denominators",
+      "implementation": "existing-partial"
+    },
+    "relatedAdd": {
+      "description": "Add fractions with denominator-multiple relationship",
+      "implementation": "existing-partial"
+    },
+    "unrelatedAdd": {
+      "description": "Add fractions without denominator-multiple relationship",
+      "implementation": "not-implemented"
+    },
+    "fractionSubtract": {
+      "description": "Subtract fractions under grade-specific denominator rule",
+      "implementation": "not-implemented"
+    },
+    "mixed": {
+      "description": "Add/subtract mixed numbers; several pizzas alone is not evidence",
+      "implementation": "not-implemented"
+    },
+    "multiplyFraction": {
+      "description": "Multiply fractions under grade-specific operand rule",
+      "implementation": "not-implemented"
+    },
+    "price": {
+      "description": "Calculate total or price in financial context",
+      "implementation": "existing-partial"
+    },
+    "slicePrice": {
+      "description": "Calculate price per slice or quantity using multiplication/division",
+      "implementation": "existing-partial"
+    },
+    "change": {
+      "description": "Calculate change",
+      "implementation": "existing-partial"
+    },
+    "percent": {
+      "description": "Find percentage of a whole number (amount, not automatically final price)",
+      "implementation": "not-implemented"
+    },
+    "discount": {
+      "description": "Calculate percentage decrease/final price",
+      "implementation": "existing-partial"
+    },
+    "decimal": {
+      "description": "Calculate decimal amounts in financial context",
+      "implementation": "existing-partial"
+    },
+    "conversion": {
+      "description": "Fraction/decimal/percentage equivalence",
+      "implementation": "not-implemented"
+    },
+    "balance": {
+      "description": "Simplified cash balance (not accounting profit)",
+      "implementation": "existing-partial"
+    },
+    "stock": {
+      "description": "Stock count or arithmetic only when explicitly assessed",
+      "implementation": "existing-partial"
+    },
+    "kitchen": {
+      "description": "Roll, sauce/cheese, bake animation, cut tool, box tool, stock purchase click",
+      "implementation": "play-only"
+    },
+    "timer": {
+      "description": "Rush/speed, stars, completion and assisted attempts",
+      "implementation": "play-only"
+    },
+    "ratio": {
+      "description": "Ratios/rates as standalone mathematical challenge",
+      "implementation": "not-implemented"
+    }
+  },
+  "sources": [
+    {
+      "grade": 1,
+      "path": "data/curriculum/grade1_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 248
+    },
+    {
+      "grade": 2,
+      "path": "data/curriculum/grade2_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 234
+    },
+    {
+      "grade": 3,
+      "path": "data/curriculum/grade3_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 249
+    },
+    {
+      "grade": 4,
+      "path": "data/curriculum/grade4_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 76
+    },
+    {
+      "grade": 5,
+      "path": "data/curriculum/grade5_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 73
+    },
+    {
+      "grade": 6,
+      "path": "data/curriculum/grade6_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 102
+    },
+    {
+      "grade": 7,
+      "path": "data/curriculum/grade7_maths_question_templates.json",
+      "version": "2026 ATP",
+      "templateCount": 72
+    }
+  ],
+  "mappings": [
+    {
+      "activity": "count",
+      "grade": 1,
+      "term": 1,
+      "objectiveCode": "G1-T1-03-01",
+      "topicCode": "G1-T1-03",
+      "templateKey": "count-objects",
+      "source": "data/curriculum/grade1_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "min": 1,
+        "max": 10
+      },
+      "basis": "Give a reasonable estimate, check by counting out objects reliably encourage group counting [range 10 from the topic heading]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 1,
+      "term": 1,
+      "objectiveCode": "G1-T1-07-01",
+      "topicCode": "G1-T1-07",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade1_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "÷"
+        ],
+        "max": 5,
+        "factorMax": 5,
+        "groupMax": 5,
+        "noSigns": "times-divide",
+        "remainders": true
+      },
+      "basis": "Practically solve problems in context and explain solutions to problems involving: – addition and subtraction – equal sharing and grouping that may include remainders [range 20 NOT FROM ATP] [term settings: Grade 1 term ranges 5/10/15/20, no × or ÷ signs (repeated addition), remainders in words: CAPS FP 2011 p47-48 (PDF), p112]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 1,
+      "term": 2,
+      "objectiveCode": "G1-T2-07-03",
+      "topicCode": "G1-T2-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade1_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 20,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals, change [range 20 from the objective before]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 1,
+      "term": 2,
+      "objectiveCode": "G1-T2-07-03",
+      "topicCode": "G1-T2-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade1_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 20,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals, change [range 20 from the objective before]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "count",
+      "grade": 2,
+      "term": 1,
+      "objectiveCode": "G2-T1-03-01",
+      "topicCode": "G2-T1-03",
+      "templateKey": "count-objects",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "min": 1,
+        "max": 60
+      },
+      "basis": "Count objects reliably: Count concrete objects reliably to 60",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 2,
+      "term": 1,
+      "objectiveCode": "G2-T1-07-03",
+      "topicCode": "G2-T1-07",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "÷"
+        ],
+        "max": 20,
+        "factorMax": 10,
+        "groupMax": 20,
+        "tables": [
+          2
+        ],
+        "divisors": [
+          2
+        ],
+        "noSigns": "times-divide",
+        "remainders": true
+      },
+      "basis": "Solve problems in context and explain solutions to problems – equal grouping and sharing leading to division that may include remainders. [range 100 from the objective before] [term settings: Grade 2: + and − to 20/50/75/99, grouping and sharing to 20/30/40/50, tables 2 | 2,5 | 2,5,4 | 2,5,3,4; no × sign before Term 3 (ATP p8) and no ÷ sign: CAPS FP 2011 p63-64 (PDF)]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 2,
+      "term": 1,
+      "objectiveCode": "G2-T1-07-02",
+      "topicCode": "G2-T1-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 100,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals and change [range 100 from the objective before]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 2,
+      "term": 1,
+      "objectiveCode": "G2-T1-07-02",
+      "topicCode": "G2-T1-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 100,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals and change [range 100 from the objective before]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "unit",
+      "grade": 2,
+      "term": 2,
+      "objectiveCode": "G2-T2-09-01",
+      "topicCode": "G2-T2-09",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "words": true
+      },
+      "basis": "Fractions: Thirds, fifths",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "unit",
+      "grade": 2,
+      "term": 2,
+      "objectiveCode": "G2-T2-09-02",
+      "topicCode": "G2-T2-09",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade2_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "words": true
+      },
+      "basis": "Recognise fractions in diagrammatic form [halves to fifths NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "count",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-03-01",
+      "topicCode": "G3-T1-03",
+      "templateKey": "count-objects",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "min": 1,
+        "max": 180
+      },
+      "basis": "Count objects reliably: Count out concrete objects to 180",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-07-04",
+      "topicCode": "G3-T1-07",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−",
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "divisors": [
+          2,
+          5,
+          10
+        ],
+        "remainders": true
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [range 99 from the topic heading] [term settings: Grade 3: + and − to 99/400/700/999 (ATP; CAPS T3 says 800), × and ÷ stories to 50/50/75/100, CAPS tables and divisors per term: CAPS FP 2011 p80-81 (PDF)]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-07-02",
+      "topicCode": "G3-T1-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 99,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 99 from the topic heading]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-07-02",
+      "topicCode": "G3-T1-07",
+      "templateKey": "money",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 99,
+        "change": true
+      },
+      "basis": "Solve money problems involving totals & change [range 99 from the topic heading]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "slicePrice",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-07-03",
+      "topicCode": "G3-T1-07",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 99,
+        "factorMax": 10,
+        "groupMax": 50,
+        "tables": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "divisors": [
+          2,
+          5,
+          10
+        ],
+        "remainders": true
+      },
+      "basis": "Solve problems in context and explain solutions to – repeated addition leading to multiplication – equal grouping and sharing leading to division that may include remainders. [range 99 from the topic heading] [term settings: Grade 3: + and − to 99/400/700/999 (ATP; CAPS T3 says 800), × and ÷ stories to 50/50/75/100, CAPS tables and divisors per term: CAPS FP 2011 p80-81 (PDF)]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "unit",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-09-01",
+      "topicCode": "G3-T1-09",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "words": true
+      },
+      "basis": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5, recognise fractions in diagrammatic form, write as 1 half, 1 third, 1 quarter",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "portion",
+      "grade": 3,
+      "term": 1,
+      "objectiveCode": "G3-T1-07-04",
+      "topicCode": "G3-T1-07",
+      "templateKey": "fraction-of",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4
+        ],
+        "max": 40,
+        "words": true
+      },
+      "basis": "Solve problems in context and explain solutions – addition and subtraction – repeated addition leading to multiplication – sharing leading to fractions [wholes up to 40 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "nonunit",
+      "grade": 3,
+      "term": 3,
+      "objectiveCode": "G3-T3-09-01",
+      "topicCode": "G3-T3-09",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "words": true
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "equivalent",
+      "grade": 3,
+      "term": 3,
+      "objectiveCode": "G3-T3-09-01",
+      "topicCode": "G3-T3-09",
+      "templateKey": "equivalent-fraction",
+      "source": "data/curriculum/grade3_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          4
+        ],
+        "maxFactor": 2,
+        "words": true
+      },
+      "basis": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 4,
+      "term": 1,
+      "objectiveCode": "G4-T1-03-03",
+      "topicCode": "G4-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 9999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including the following: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 4,
+      "term": 1,
+      "objectiveCode": "G4-T1-03-03",
+      "topicCode": "G4-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 9999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including the following: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "balance",
+      "grade": 4,
+      "term": 1,
+      "objectiveCode": "G4-T1-03-03",
+      "topicCode": "G4-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 9999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including the following: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "slicePrice",
+      "grade": 4,
+      "term": 1,
+      "objectiveCode": "G4-T1-05-08",
+      "topicCode": "G4-T1-05",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 1000,
+        "factorMax": 10,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) [factors up to 10 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 4,
+      "term": 2,
+      "objectiveCode": "G4-T2-02-04",
+      "topicCode": "G4-T2-02",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 999,
+        "factorMax": 9,
+        "money": false
+      },
+      "basis": "Solve problems in contexts involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate) – Grouping and equal sharing with remainders",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "compare",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-01",
+      "topicCode": "G4-T3-02",
+      "templateKey": "compare-fractions",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mode": [
+          "unit",
+          "related"
+        ]
+      },
+      "basis": "Compare and order common fractions with different denominators (halves, thirds, quarters, fifths, sixths, sevenths and eighths) (different denominators where one is a multiple of the other, CAPS IP 2011 p.16, PDF p.21)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "unit",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-02",
+      "topicCode": "G4-T3-02",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "basis": "Describe and compare common fractions in diagram form",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "nonunit",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-02",
+      "topicCode": "G4-T3-02",
+      "templateKey": "name-fraction",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "basis": "Describe and compare common fractions in diagram form",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "likeAdd",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-04",
+      "topicCode": "G4-T3-02",
+      "templateKey": "add-fractions",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "basis": "Addition of common fractions with same denominators. Denominators from G4-T3-02-01 (thirds to eighths; halves left out because two halves cannot add to less than 1). NOT FROM ATP: answers kept below 1.",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "portion",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-05",
+      "topicCode": "G4-T3-02",
+      "templateKey": "fraction-of",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "max": 100
+      },
+      "basis": "Solve problems in contexts involving fractions, including grouping and equal sharing [wholes up to 100 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-05",
+      "topicCode": "G4-T3-02",
+      "templateKey": "share-equally",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "maxPeople": 8,
+        "maxThings": 7,
+        "properOnly": true
+      },
+      "basis": "Solve problems in contexts involving fractions, including grouping and equal sharing [people up to 8, things up to 7 NOT FROM ATP; less than one each]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "equivalent",
+      "grade": 4,
+      "term": 3,
+      "objectiveCode": "G4-T3-02-06",
+      "topicCode": "G4-T3-02",
+      "templateKey": "equivalent-fraction",
+      "source": "data/curriculum/grade4_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "maxFactor": 4
+      },
+      "basis": "Recognise and use equivalent forms of common fractions (denominators which are multiples of one another) [factor up to 4 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 5,
+      "term": 1,
+      "objectiveCode": "G5-T1-03-03",
+      "topicCode": "G5-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 5,
+      "term": 1,
+      "objectiveCode": "G5-T1-03-03",
+      "topicCode": "G5-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "balance",
+      "grade": 5,
+      "term": 1,
+      "objectiveCode": "G5-T1-03-03",
+      "topicCode": "G5-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 99999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "slicePrice",
+      "grade": 5,
+      "term": 1,
+      "objectiveCode": "G5-T1-05-05",
+      "topicCode": "G5-T1-05",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 9999,
+        "factorMax": 12,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-07",
+      "topicCode": "G5-T2-03",
+      "templateKey": "share-equally",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 20
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [people up to 10, things up to 20 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "compare",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-02",
+      "topicCode": "G5-T2-03",
+      "templateKey": "compare-fractions",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": [
+          "same",
+          "unit",
+          "related"
+        ]
+      },
+      "basis": "Compare and order common fractions to at least twelfths (different denominators where one is a multiple of the other, CAPS IP 2011 p.16, PDF p.21)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "likeAdd",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-03",
+      "topicCode": "G5-T2-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "same",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of common fractions with the same denominators",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "fractionSubtract",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-03",
+      "topicCode": "G5-T2-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "same",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of common fractions with the same denominators",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "mixed",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-04",
+      "topicCode": "G5-T2-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "same",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of mixed numbers [same bottom numbers NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "portion",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-05",
+      "topicCode": "G5-T2-03",
+      "templateKey": "fraction-of",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 120
+      },
+      "basis": "Fractions of whole numbers which result in whole numbers [wholes up to 120 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "equivalent",
+      "grade": 5,
+      "term": 2,
+      "objectiveCode": "G5-T2-03-08",
+      "topicCode": "G5-T2-03",
+      "templateKey": "equivalent-fraction",
+      "source": "data/curriculum/grade5_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "maxFactor": 6
+      },
+      "basis": "Recognize and use equivalent forms of common fractions (fractions in [factor up to 6 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 6,
+      "term": 1,
+      "objectiveCode": "G6-T1-02-05",
+      "topicCode": "G6-T1-02",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 999999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 6,
+      "term": 1,
+      "objectiveCode": "G6-T1-02-05",
+      "topicCode": "G6-T1-02",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 999999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "balance",
+      "grade": 6,
+      "term": 1,
+      "objectiveCode": "G6-T1-02-05",
+      "topicCode": "G6-T1-02",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "max": 999999,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "slicePrice",
+      "grade": 6,
+      "term": 1,
+      "objectiveCode": "G6-T1-03-09",
+      "topicCode": "G6-T1-03",
+      "templateKey": "word-problem",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "×",
+          "÷"
+        ],
+        "max": 99999,
+        "factorMax": 100,
+        "money": true
+      },
+      "basis": "Solve problems involving whole numbers, including: – Financial contexts – Measurement contexts – Comparing two or more quantities of the same kind (ratio) – Comparing two quantities of different kinds (rate)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "compare",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-01",
+      "topicCode": "G6-T2-05",
+      "templateKey": "compare-fractions",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          100
+        ],
+        "mode": [
+          "same",
+          "unit",
+          "related"
+        ]
+      },
+      "basis": "Compare and order common fractions, including specifically tenths and hundredths (different denominators where one is a multiple of the other, CAPS IP 2011 p.16, PDF p.21)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "relatedAdd",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-02",
+      "topicCode": "G6-T2-05",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "mode": "related",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of common fractions in which one denominator is a multiple of another",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "fractionSubtract",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-02",
+      "topicCode": "G6-T2-05",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "mode": "related",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": false,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of common fractions in which one denominator is a multiple of another",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "mixed",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-03",
+      "topicCode": "G6-T2-05",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "mode": "related",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true,
+        "keepBottom": true
+      },
+      "basis": "Addition and subtraction of mixed numbers",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "portion",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-04",
+      "topicCode": "G6-T2-05",
+      "templateKey": "fraction-of",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 240
+      },
+      "basis": "COMMON FRACTIONS: Fractions of whole numbers [wholes up to 240 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "share",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-05",
+      "topicCode": "G6-T2-05",
+      "templateKey": "share-equally",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 25
+      },
+      "basis": "Solve problems in contexts involving common fractions, including grouping and sharing [people up to 10, things up to 25 NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "percent",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-06",
+      "topicCode": "G6-T2-05",
+      "templateKey": "percent-of",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "percents": [
+          10,
+          20,
+          25,
+          50,
+          75
+        ],
+        "max": 1000,
+        "change": false
+      },
+      "basis": "COMMON FRACTIONS: Find percentages of whole numbers [these percentages NOT FROM ATP]",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "equivalent",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-07",
+      "topicCode": "G6-T2-05",
+      "templateKey": "equivalent-fraction",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 10
+      },
+      "basis": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "conversion",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-05-08",
+      "topicCode": "G6-T2-05",
+      "templateKey": "fraction-decimal-percent",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "pairs": [
+          "fp",
+          "pf"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction and percentage forms of the same number",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "decimal",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-06-04",
+      "topicCode": "G6-T2-06",
+      "templateKey": "decimal-calc",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "places": 2,
+        "maxWhole": 100
+      },
+      "basis": "Addition and subtraction of decimal fractions of at least two decimal places",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "conversion",
+      "grade": 6,
+      "term": 2,
+      "objectiveCode": "G6-T2-06-08",
+      "topicCode": "G6-T2-06",
+      "templateKey": "fraction-decimal-percent",
+      "source": "data/curriculum/grade6_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "pairs": [
+          "fd",
+          "df",
+          "fp",
+          "pf",
+          "dp",
+          "pd"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "price",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-01-06",
+      "topicCode": "G7-T1-01",
+      "templateKey": "money",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 1000,
+        "change": true
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "change",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-01-06",
+      "topicCode": "G7-T1-01",
+      "templateKey": "money",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "max": 1000,
+        "change": true
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "discount",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-01-06",
+      "topicCode": "G7-T1-01",
+      "templateKey": "percent-of",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "percents": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          50
+        ],
+        "max": 5000,
+        "change": true
+      },
+      "basis": "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: – Profit, loss and discount – Budgets – Accounts – Loans – Simple interest",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "percent",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-07",
+      "topicCode": "G7-T1-03",
+      "templateKey": "fraction-decimal-percent",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "pairs": [
+          "fp"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Calculate the percentage of part of a whole",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "unrelatedAdd",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-02",
+      "topicCode": "G7-T1-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "any",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "fractionSubtract",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-02",
+      "topicCode": "G7-T1-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "any",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "mixed",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-02",
+      "topicCode": "G7-T1-03",
+      "templateKey": "add-subtract-fractions",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "mode": "any",
+        "ops": [
+          "+",
+          "−"
+        ],
+        "mixed": true
+      },
+      "basis": "Addition and subtraction of fractions including mixed numbers where one denominator is not a multiple of the other",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "multiplyFraction",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-03",
+      "topicCode": "G7-T1-03",
+      "templateKey": "multiply-fractions",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "withWhole": true,
+        "withFraction": true
+      },
+      "basis": "Multiplication common fractions, including mixed numbers, not limited to fractions where one denominator is a multiple of another",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "equivalent",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-06",
+      "topicCode": "G7-T1-03",
+      "templateKey": "equivalent-fraction",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "maxFactor": 12
+      },
+      "basis": "Use knowledge of equivalent fractions to add and subtract common fractions",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "portion",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-09",
+      "topicCode": "G7-T1-03",
+      "templateKey": "fraction-of",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "denominators": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "max": 1000
+      },
+      "basis": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "discount",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-03-08",
+      "topicCode": "G7-T1-03",
+      "templateKey": "percent-of",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "percents": [
+          5,
+          10,
+          20,
+          25,
+          50
+        ],
+        "max": 2000,
+        "change": true
+      },
+      "basis": "Calculate percentage increase or decrease of whole numbers",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "decimal",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-04-05",
+      "topicCode": "G7-T1-04",
+      "templateKey": "decimal-calc",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "ops": [
+          "+",
+          "−"
+        ],
+        "places": 3,
+        "maxWhole": 100
+      },
+      "basis": "Addition and subtraction to decimal fractions of at least three decimal places",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    },
+    {
+      "activity": "conversion",
+      "grade": 7,
+      "term": 1,
+      "objectiveCode": "G7-T1-04-12",
+      "topicCode": "G7-T1-04",
+      "templateKey": "fraction-decimal-percent",
+      "source": "data/curriculum/grade7_maths_question_templates.json",
+      "sourceVersion": "2026 ATP",
+      "params": {
+        "pairs": [
+          "fd",
+          "df",
+          "fp",
+          "pf",
+          "dp",
+          "pd"
+        ],
+        "denominators": [
+          2,
+          4,
+          5,
+          10,
+          20,
+          25,
+          50,
+          100
+        ]
+      },
+      "basis": "Recognise equivalence between common fraction, decimal fraction and percentage forms of the same number",
+      "status": "CANDIDATE_ONLY",
+      "requiresTaughtTopic": true
+    }
+  ],
+  "profiles": [
+    {
+      "grade": 1,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "count:G1-T1-03-01:count-objects"
+          ],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G1-T1-07-01:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 1,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G1-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G1-T1-07-01:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G1-T2-07-03:money"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G1-T2-07-03:money"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 1,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G1-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G1-T1-07-01:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G1-T2-07-03:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G1-T2-07-03:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 1,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G1-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G1-T1-07-01:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G1-T2-07-03:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G1-T2-07-03:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 2,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "count:G2-T1-03-01:count-objects"
+          ],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G2-T1-07-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G2-T1-07-02:money"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G2-T1-07-02:money"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 2,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G2-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G2-T1-07-03:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "unit:G2-T2-09-01:name-fraction",
+            "unit:G2-T2-09-02:name-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G2-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G2-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 2,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G2-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G2-T1-07-03:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G2-T2-09-01:name-fraction",
+            "unit:G2-T2-09-02:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G2-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G2-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 2,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G2-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G2-T1-07-03:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G2-T2-09-01:name-fraction",
+            "unit:G2-T2-09-02:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G2-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G2-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 3,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "count:G3-T1-03-01:count-objects"
+          ],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G3-T1-07-04:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "unit:G3-T1-09-01:name-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "portion:G3-T1-07-04:fraction-of"
+          ],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G3-T1-07-02:money"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "slicePrice:G3-T1-07-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G3-T1-07-02:money"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 3,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G3-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G3-T1-07-04:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G3-T1-09-01:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G3-T1-07-04:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G3-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G3-T1-07-03:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G3-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 3,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G3-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G3-T1-07-04:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G3-T1-09-01:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "nonunit:G3-T3-09-01:name-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G3-T1-07-04:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "equivalent:G3-T3-09-01:equivalent-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G3-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G3-T1-07-03:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G3-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 3,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "count:G3-T1-03-01:count-objects"
+          ]
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G3-T1-07-04:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G3-T1-09-01:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "nonunit:G3-T3-09-01:name-fraction"
+          ]
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G3-T1-07-04:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G3-T3-09-01:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G3-T1-07-02:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G3-T1-07-03:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G3-T1-07-02:money"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 4,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G4-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "slicePrice:G4-T1-05-08:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G4-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "balance:G4-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 4,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G4-T2-02-04:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G4-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G4-T1-05-08:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G4-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G4-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 4,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G4-T3-02-05:share-equally"
+          ],
+          "priorTermRevision": [
+            "share:G4-T2-02-04:word-problem"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "unit:G4-T3-02-02:name-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "nonunit:G4-T3-02-02:name-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "compare:G4-T3-02-01:compare-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "portion:G4-T3-02-05:fraction-of"
+          ],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "equivalent:G4-T3-02-06:equivalent-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "likeAdd:G4-T3-02-04:add-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G4-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G4-T1-05-08:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G4-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G4-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 4,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G4-T2-02-04:word-problem",
+            "share:G4-T3-02-05:share-equally"
+          ]
+        },
+        "unit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unit:G4-T3-02-02:name-fraction"
+          ]
+        },
+        "nonunit": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "nonunit:G4-T3-02-02:name-fraction"
+          ]
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "compare:G4-T3-02-01:compare-fractions"
+          ]
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G4-T3-02-05:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G4-T3-02-06:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "likeAdd:G4-T3-02-04:add-fractions"
+          ]
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G4-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G4-T1-05-08:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G4-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G4-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 5,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G5-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "slicePrice:G5-T1-05-05:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G5-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "balance:G5-T1-03-03:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 5,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G5-T2-03-07:share-equally"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "compare:G5-T2-03-02:compare-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "portion:G5-T2-03-05:fraction-of"
+          ],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "equivalent:G5-T2-03-08:equivalent-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "likeAdd:G5-T2-03-03:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "fractionSubtract:G5-T2-03-03:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "mixed:G5-T2-03-04:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G5-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G5-T1-05-05:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G5-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G5-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 5,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G5-T2-03-07:share-equally"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "compare:G5-T2-03-02:compare-fractions"
+          ]
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G5-T2-03-05:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G5-T2-03-08:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "likeAdd:G5-T2-03-03:add-subtract-fractions"
+          ]
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G5-T2-03-03:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G5-T2-03-04:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G5-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G5-T1-05-05:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G5-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G5-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 5,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G5-T2-03-07:share-equally"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "compare:G5-T2-03-02:compare-fractions"
+          ]
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G5-T2-03-05:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G5-T2-03-08:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "likeAdd:G5-T2-03-03:add-subtract-fractions"
+          ]
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G5-T2-03-03:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G5-T2-03-04:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G5-T1-03-03:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G5-T1-05-05:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G5-T1-03-03:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G5-T1-03-03:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 6,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G6-T1-02-05:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "slicePrice:G6-T1-03-09:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G6-T1-02-05:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "balance:G6-T1-02-05:word-problem"
+          ],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 6,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "share:G6-T2-05-05:share-equally"
+          ],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "compare:G6-T2-05-01:compare-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "portion:G6-T2-05-04:fraction-of"
+          ],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "equivalent:G6-T2-05-07:equivalent-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "relatedAdd:G6-T2-05-02:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "fractionSubtract:G6-T2-05-02:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "mixed:G6-T2-05-03:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G6-T1-02-05:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G6-T1-03-09:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G6-T1-02-05:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "percent:G6-T2-05-06:percent-of"
+          ],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "decimal:G6-T2-06-04:decimal-calc"
+          ],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "conversion:G6-T2-05-08:fraction-decimal-percent",
+            "conversion:G6-T2-06-08:fraction-decimal-percent"
+          ],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G6-T1-02-05:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 6,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G6-T2-05-05:share-equally"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "compare:G6-T2-05-01:compare-fractions"
+          ]
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G6-T2-05-04:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G6-T2-05-07:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "relatedAdd:G6-T2-05-02:add-subtract-fractions"
+          ]
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G6-T2-05-02:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G6-T2-05-03:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G6-T1-02-05:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G6-T1-03-09:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G6-T1-02-05:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "percent:G6-T2-05-06:percent-of"
+          ]
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "decimal:G6-T2-06-04:decimal-calc"
+          ]
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "conversion:G6-T2-05-08:fraction-decimal-percent",
+            "conversion:G6-T2-06-08:fraction-decimal-percent"
+          ]
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G6-T1-02-05:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 6,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "share:G6-T2-05-05:share-equally"
+          ]
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "compare:G6-T2-05-01:compare-fractions"
+          ]
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G6-T2-05-04:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G6-T2-05-07:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "relatedAdd:G6-T2-05-02:add-subtract-fractions"
+          ]
+        },
+        "unrelatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G6-T2-05-02:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G6-T2-05-03:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G6-T1-02-05:word-problem"
+          ]
+        },
+        "slicePrice": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "slicePrice:G6-T1-03-09:word-problem"
+          ]
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G6-T1-02-05:word-problem"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "percent:G6-T2-05-06:percent-of"
+          ]
+        },
+        "discount": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "decimal:G6-T2-06-04:decimal-calc"
+          ]
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "conversion:G6-T2-05-08:fraction-decimal-percent",
+            "conversion:G6-T2-06-08:fraction-decimal-percent"
+          ]
+        },
+        "balance": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "balance:G6-T1-02-05:word-problem"
+          ]
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 7,
+      "term": 1,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "portion:G7-T1-03-09:fraction-of"
+          ],
+          "priorTermRevision": []
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "equivalent:G7-T1-03-06:equivalent-fraction"
+          ],
+          "priorTermRevision": []
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "unrelatedAdd:G7-T1-03-02:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "fractionSubtract:G7-T1-03-02:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "mixed:G7-T1-03-02:add-subtract-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "multiplyFraction": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "multiplyFraction:G7-T1-03-03:multiply-fractions"
+          ],
+          "priorTermRevision": []
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "price:G7-T1-01-06:money"
+          ],
+          "priorTermRevision": []
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "change:G7-T1-01-06:money"
+          ],
+          "priorTermRevision": []
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "percent:G7-T1-03-07:fraction-decimal-percent"
+          ],
+          "priorTermRevision": []
+        },
+        "discount": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "discount:G7-T1-01-06:percent-of",
+            "discount:G7-T1-03-08:percent-of"
+          ],
+          "priorTermRevision": []
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "decimal:G7-T1-04-05:decimal-calc"
+          ],
+          "priorTermRevision": []
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [
+            "conversion:G7-T1-04-12:fraction-decimal-percent"
+          ],
+          "priorTermRevision": []
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 7,
+      "term": 2,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G7-T1-03-09:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G7-T1-03-06:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unrelatedAdd:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "multiplyFraction:G7-T1-03-03:multiply-fractions"
+          ]
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G7-T1-01-06:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G7-T1-01-06:money"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "percent:G7-T1-03-07:fraction-decimal-percent"
+          ]
+        },
+        "discount": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "discount:G7-T1-01-06:percent-of",
+            "discount:G7-T1-03-08:percent-of"
+          ]
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "decimal:G7-T1-04-05:decimal-calc"
+          ]
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "conversion:G7-T1-04-12:fraction-decimal-percent"
+          ]
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 7,
+      "term": 3,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G7-T1-03-09:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G7-T1-03-06:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unrelatedAdd:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "multiplyFraction:G7-T1-03-03:multiply-fractions"
+          ]
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G7-T1-01-06:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G7-T1-01-06:money"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "percent:G7-T1-03-07:fraction-decimal-percent"
+          ]
+        },
+        "discount": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "discount:G7-T1-01-06:percent-of",
+            "discount:G7-T1-03-08:percent-of"
+          ]
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "decimal:G7-T1-04-05:decimal-calc"
+          ]
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "conversion:G7-T1-04-12:fraction-decimal-percent"
+          ]
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    },
+    {
+      "grade": 7,
+      "term": 4,
+      "status": "BLOCKED_RELEASE",
+      "activities": {
+        "count": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "share": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "nonunit": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "compare": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "portion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "portion:G7-T1-03-09:fraction-of"
+          ]
+        },
+        "equivalent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "equivalent:G7-T1-03-06:equivalent-fraction"
+          ]
+        },
+        "likeAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "relatedAdd": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "unrelatedAdd": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "unrelatedAdd:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "fractionSubtract": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "fractionSubtract:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "mixed": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "mixed:G7-T1-03-02:add-subtract-fractions"
+          ]
+        },
+        "multiplyFraction": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "multiplyFraction:G7-T1-03-03:multiply-fractions"
+          ]
+        },
+        "price": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "price:G7-T1-01-06:money"
+          ]
+        },
+        "slicePrice": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "change": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "change:G7-T1-01-06:money"
+          ]
+        },
+        "percent": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "percent:G7-T1-03-07:fraction-decimal-percent"
+          ]
+        },
+        "discount": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "discount:G7-T1-01-06:percent-of",
+            "discount:G7-T1-03-08:percent-of"
+          ]
+        },
+        "decimal": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "decimal:G7-T1-04-05:decimal-calc"
+          ]
+        },
+        "conversion": {
+          "status": "CANDIDATE_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": [
+            "conversion:G7-T1-04-12:fraction-decimal-percent"
+          ]
+        },
+        "balance": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "stock": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "kitchen": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "timer": {
+          "status": "PLAY_ONLY",
+          "currentTerm": [],
+          "priorTermRevision": []
+        },
+        "ratio": {
+          "status": "BLOCKED_NO_SAME_GRADE_MAPPING",
+          "currentTerm": [],
+          "priorTermRevision": []
+        }
+      }
+    }
+  ]
+}
