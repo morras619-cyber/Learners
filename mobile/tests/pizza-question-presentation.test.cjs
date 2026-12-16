@@ -33,5 +33,5 @@ test("choice position varies; assistance and worked solutions never promote",()=
    const done=s.submit(n.question.id,right.id);assert.equal(done.outcome,"assisted");assert.ok(done.solution.en);assert.equal(s.snapshot().groups[0].tier,1);
    n=s.next();if(n.status==="question"){const shown=s.showSolution(n.question.id);assert.equal(shown.masteryAllowed,false);assert.equal(s.snapshot().groups[0].tier,1);assert.throws(()=>s.submit(n.question.id,"option-1"));}
  }
- assert.ok(positions.size>=2);
+ assert.equal(positions.size,3);
 });

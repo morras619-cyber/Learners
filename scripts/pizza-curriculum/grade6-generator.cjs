@@ -67,8 +67,8 @@ function buildPool(policy,kind){
         if(ans.n<=0||ans.n>ans.d)continue;
         const key=(isAdd?[fractionText(a),fractionText(b)].sort():[fractionText(a),fractionText(b)]).join("-");
         make(key,{a,b,op:sign},fa(ans),
-          isAdd?"A customer wants olives on "+fractionText(a)+" of a pizza and on another "+fractionText(b)+". What fraction gets olives in total?":"The shop has "+fractionText(a)+" of a pizza left. A customer buys "+fractionText(b)+" of the whole pizza. What fraction of the whole pizza remains?",
-          isAdd?"’n Klant wil olywe op "+fractionText(a)+" van ’n pizza en op nog "+fractionText(b)+" hê. Watter breuk kry altesaam olywe?":"Die winkel het "+fractionText(a)+" van ’n pizza oor. ’n Klant koop "+fractionText(b)+" van die hele pizza. Watter breuk van die hele pizza bly oor?");
+          isAdd?"A customer wants olives on "+fractionText(a)+" of a pizza and on a separate part of "+fractionText(b)+". What fraction of the pizza gets olives altogether?":"The shop has "+fractionText(a)+" of a pizza left. A customer buys "+fractionText(b)+" of the whole pizza. What fraction of the whole pizza remains?",
+          isAdd?"’n Klant wil olywe op "+fractionText(a)+" van ’n pizza en op ’n ander deel van "+fractionText(b)+" hê. Op watter breuk van die pizza moet jy altesaam olywe sit?":"Die winkel het "+fractionText(a)+" van ’n pizza oor. ’n Klant koop "+fractionText(b)+" van die hele pizza. Watter breuk van die hele pizza bly oor?");
       }
     }
   }else if(kind==="compare"){
@@ -79,8 +79,8 @@ function buildPool(policy,kind){
         if(d!==e&&d%e!==0&&e%d!==0&&!(n===1&&m===1))continue;
         const a=f(n,d),b=f(m,e),v=n*e-m*d,answer=v===0?"=":v<0?"<":">";
         make(fractionText(a)+"-"+fractionText(b),{a,b},{kind:"comparison",value:answer},
-          "Ben and Aisha order "+fractionText(a)+" and "+fractionText(b)+" of equally sized pizzas. Choose <, = or > to compare their orders in that order.",
-          "Ben en Aisha bestel "+fractionText(a)+" en "+fractionText(b)+" van ewe groot pizzas. Kies <, = of > om hul bestellings in daardie volgorde te vergelyk.");
+          "Ben orders "+fractionText(a)+" of a pizza. Aisha orders "+fractionText(b)+" of a pizza of the same size. Compare Ben’s order with Aisha’s using <, = or >.",
+          "Ben bestel "+fractionText(a)+" van ’n pizza. Aisha bestel "+fractionText(b)+" van ’n ewe groot pizza. Vergelyk Ben se bestelling met Aisha s’n. Kies <, = of >.");
       }
     }
   }else if(kind==="mixed"){
@@ -93,12 +93,12 @@ function buildPool(policy,kind){
       const key=op+"-"+(op==="+"?[at,bt].sort():[at,bt]).join("-");
       make(key,{a,b,op,mixedA:{whole:w,n,d},mixedB:{whole:v,n:m,d}},fa(ans),
         op==="+"?"Two orders need "+at+" and "+bt+" pizzas. How many pizzas are needed altogether?":"There are "+at+" pizzas in stock. The shop sells "+bt+". How many pizzas remain?",
-        op==="+"?"Twee bestellings benodig "+at+" en "+bt+" pizzas. Hoeveel pizzas is altesaam nodig?":"Daar is "+at+" pizzas in voorraad. Die winkel verkoop "+bt+". Hoeveel pizzas bly oor?");
+        op==="+"?"Jy moet "+at+" pizzas vir een bestelling en "+bt+" vir ’n ander bestelling maak. Hoeveel pizzas het jy altesaam nodig?":"Daar is "+at+" pizzas gereed om te verkoop. Jy verkoop "+bt+" pizzas. Hoeveel pizzas bly oor?");
     }
   }else if(kind==="portion"){
     for(const d of ds)for(let n=1;n<d;n++)for(const factor of [2,3,4,5,6,8]){
       const total=d*factor;if(total>p.max||gcd(n,d)!==1)continue;
-      make(n+"-"+d+"-"+total,{a:f(n,d),total},int(n*factor),"The shop has "+total+" mushrooms. Use "+n+"/"+d+" of them. How many mushrooms are needed?","Die winkel het "+total+" sampioene. Gebruik "+n+"/"+d+" daarvan. Hoeveel sampioene is nodig?");
+      make(n+"-"+d+"-"+total,{a:f(n,d),total},int(n*factor),"The shop has "+total+" mushrooms. Use "+n+"/"+d+" of them. How many mushrooms are needed?","Jy het "+total+" sampioene. Gebruik "+n+"/"+d+" daarvan. Hoeveel sampioene moet jy gebruik?");
     }
   }else if(kind==="equivalent"){
     for(const d of ds)for(let n=1;n<d;n++)for(let k=2;k<=p.maxFactor;k++){
@@ -126,8 +126,8 @@ function buildPool(policy,kind){
       if(a>max||b>max||value<=0||value>max)continue;
       const key=op+"-"+(op==="+"?[a,b].sort((x,y)=>x-y):[a,b]).join("-");
       make(key,{a,b,op},{kind:"cents",value},
-        op==="+"?"A pizza ingredient costs "+moneyText(a,false)+" and another ingredient costs "+moneyText(b,false)+". What is the total cost?":"The shop has "+moneyText(a,false)+" left in its ingredient budget. It spends "+moneyText(b,false)+". How much money remains?",
-        op==="+"?"Een pizzabestanddeel kos "+moneyText(a,true)+" en ’n ander bestanddeel kos "+moneyText(b,true)+". Wat is die totale koste?":"Die winkel het "+moneyText(a,true)+" in sy bestanddeelbegroting oor. Dit bestee "+moneyText(b,true)+". Hoeveel geld bly oor?");
+        op==="+"?"Cheese costs "+moneyText(a,false)+" and mushrooms cost "+moneyText(b,false)+". What is the total cost?":"The shop has "+moneyText(a,false)+" left in its ingredient budget. It spends "+moneyText(b,false)+". How much money remains?",
+        op==="+"?"Kaas kos "+moneyText(a,true)+" en sampioene kos "+moneyText(b,true)+". Hoeveel kos dit saam?":"Jy het "+moneyText(a,true)+" oor om bestanddele te koop. Jy bestee "+moneyText(b,true)+". Hoeveel geld bly oor?");
     }
   }else throw Error("Unsupported question activity");
   if(!result.length)throw Error("Selected activity has no questions");

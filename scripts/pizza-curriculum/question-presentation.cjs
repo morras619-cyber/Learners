@@ -21,8 +21,9 @@ function label(q,a,af){
  if(a.kind==="fraction"){
    const visual=q.presentation?.answerRepresentation==="words";
    const d=q.presentation?.targetParts??q.presentation?.parts;
+   if(visual&&q.objectiveCode.startsWith("G2-")&&q.kind==="unit"){return word(a.n,a.d,af);}
    if(visual){const n=a.n*d/a.d;if(!Number.isInteger(n)||n<0||n>d)throw Error("Invalid visual fraction");return word(n,d,af);}
-   if(q.kind==="mixed"){const whole=Math.floor(a.n/a.d),rem=a.n%a.d;return rem?`${whole} ${rem}/${a.d}`:String(whole);}
+   if(q.kind==="mixed"){const whole=Math.floor(a.n/a.d),rem=a.n%a.d;return rem?(whole?`${whole} ${rem}/${a.d}`:`${rem}/${a.d}`):String(whole);}
    return a.d===1?String(a.n):`${a.n}/${a.d}`;
  }
  if(a.kind==="comparison")return a.value;
@@ -35,16 +36,20 @@ function label(q,a,af){
 function hints(q){
  const {o,a,b,d,e}=parts(q),k=q.kind;
  const h=(en,af)=>({en,af});
- if(k==="count")return [h("Point to each mushroom once.","Wys een keer na elke sampioen."),h("Count them one by one without counting any twice.","Tel hulle een vir een sonder om enigeen twee keer te tel.")];
- if(k==="share"||k==="slicePrice")return [h("Make equal groups.","Maak ewe groot groepe."),h("Share the whole amount equally; check that every group gets the same amount.","Verdeel die hele hoeveelheid gelykop; maak seker elke groep kry ewe veel.")];
- if(k==="unit"||k==="nonunit"||k==="equivalent"&&q.presentation?.kind==="equivalentDiagrams")return [h("Look at the equal parts of the whole pizza.","Kyk na die gelyke dele van die hele pizza."),h("Compare the highlighted parts with all the equal parts. For equivalent fractions, the amount stays the same.","Vergelyk die ingekleurde dele met al die gelyke dele. By ekwivalente breuke bly die hoeveelheid dieselfde.")];
+ if(k==="count")return [h("Point to each mushroom as you count.","Wys na elke sampioen terwyl jy tel."),h("Start at one. Count each mushroom only once.","Begin by een. Tel elke sampioen net een keer.")];
+ if(k==="share"&&q.presentation?.kind==="sharing")return [h("Give each pizza one mushroom at a time.","Sit een sampioen op elke pizza, een vir een."),h("Keep going until all the mushrooms are used. Count the mushrooms on one pizza.","Hou aan totdat al die sampioene gebruik is. Tel die sampioene op een pizza.")];
+ if(k==="share"||k==="slicePrice")return [h("Make equal groups.","Maak ewe groot groepe."),h("Share the whole amount equally. Check that each group gets the same amount.","Verdeel die hele hoeveelheid gelykop. Maak seker elke groep kry ewe veel.")];
+ if(k==="unit"||k==="nonunit")return [h("Count all the equal slices of the pizza.","Tel al die ewe groot skywe van die pizza."),h("Now count only the highlighted slices. Compare this with the total number of slices.","Tel nou net die ingekleurde skywe. Vergelyk dit met die totale aantal skywe.")];
+ if(k==="equivalent"&&q.presentation?.kind==="equivalentDiagrams")return [h("Look at two pizzas of the same size.","Kyk na twee ewe groot pizzas."),h("Look for the same amount of shaded pizza, even if it has more or fewer slices.","Soek ewe veel ingekleurde pizza, al is daar meer of minder skywe.")];
  if(k==="equivalent")return [h("Equivalent fractions show the same amount.","Ekwivalente breuke stel dieselfde hoeveelheid voor."),h("Find what you multiply the denominator by. Multiply the numerator by that same number.","Bepaal waarmee jy die noemer vermenigvuldig. Vermenigvuldig die teller met dieselfde getal.")];
- if(k==="compare")return [h("Compare equal-sized wholes.","Vergelyk ewe groot heles."),h("Use equal denominators, or compare the size of equal parts before comparing the numerators.","Gebruik gelyke noemers, of vergelyk die grootte van gelyke dele voordat jy die tellers vergelyk.")];
+ if(k==="compare")return [h("Compare pizzas of the same size.","Vergelyk ewe groot pizzas."),h("Use equal denominators, or compare the size of equal parts before comparing the numerators.","Gebruik gelyke noemers, of vergelyk die grootte van gelyke dele voordat jy die tellers vergelyk.")];
  if(k==="portion")return q.objectiveCode.startsWith("G3-")?[h("Share the mushrooms into equal groups.","Verdeel die sampioene in ewe groot groepe."),h("Find one equal part of the whole group.","Bepaal een gelyke deel van die hele groep.")]:[h("Find one equal part of the total first.","Bepaal eers een gelyke deel van die totaal."),h("Divide by the denominator, then multiply by the numerator.","Deel deur die noemer en vermenigvuldig dan met die teller.")];
  if(k==="discount"||k==="percent"&&o.total!==undefined)return [h("A percentage is a part out of one hundred.","’n Persentasie is ’n deel uit honderd."),h(k==="discount"?"Find the discount amount first, then subtract it from the original price.":"Find the stated percentage of the original price, not the remaining price.",k==="discount"?"Bepaal eers die afslagbedrag en trek dit dan van die oorspronklike prys af.":"Bepaal die gegewe persentasie van die oorspronklike prys, nie die oorblywende prys nie.")];
  if(k==="percent"||k==="conversion")return [h("A percentage means out of one hundred.","’n Persentasie beteken uit honderd."),h("Find an equivalent fraction out of one hundred.","Bepaal ’n ekwivalente breuk uit honderd.")];
  if(k==="decimal")return [h("Keep the decimal places aligned.","Hou die desimale plekwaardes in lyn."),h("Work with the same unit and regroup where needed.","Werk met dieselfde eenheid en hergroepeer waar nodig.")];
- if(k==="price"||k==="change"||k==="balance")return [h(k==="price"?"Find the total cost.":"Find what remains after the amount spent.",k==="price"?"Bepaal die totale koste.":"Bepaal wat oorbly nadat die bedrag bestee is."),h(k==="price"?"Add the two amounts.":"Subtract the cost from the starting amount.",k==="price"?"Tel die twee bedrae bymekaar.":"Trek die koste van die beginbedrag af.")];
+ if(k==="price")return [h("Look at the two prices.","Kyk na die twee pryse."),h("Add the prices together.","Tel die twee pryse bymekaar.")];
+ if(k==="change")return [h("Start with the money the customer gives you.","Begin met die geld wat die klant vir jou gee."),h("Take away the price of the order.","Trek die prys van die bestelling af.")];
+ if(k==="balance")return [h("Start with the money available to spend.","Begin met die geld wat jy beskikbaar het."),h("Subtract what the shop spends.","Trek af wat die winkel bestee.")];
  if(k==="multiplyFraction")return [h("Find a fraction of a fraction.","Bepaal ’n breuk van ’n breuk."),h("Multiply the numerators and multiply the denominators; simplify if possible.","Vermenigvuldig die tellers en vermenigvuldig die noemers; vereenvoudig indien moontlik.")];
  if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract","mixed"].includes(k))return [h(k==="mixed"?"Work with the whole numbers and fractional parts.":"Make sure the parts have the same size.",k==="mixed"?"Werk met die heelgetalle en breukdele.":"Maak seker die dele is ewe groot."),h(k==="mixed"?"Use equal denominators and regroup a whole if necessary.":"Use a common denominator, then "+(o.op==="+"?"add":"subtract")+" the numerators.",k==="mixed"?"Gebruik gelyke noemers en hergroepeer ’n hele indien nodig.":"Gebruik ’n gemene noemer en "+(o.op==="+"?"tel dan die tellers bymekaar.":"trek dan die tellers af."))];
  throw Error("Unsupported hints: "+k);
@@ -66,7 +71,7 @@ function explanation(q){
  else if(k==="multiplyFraction")eq=`${a}/${d} × ${b}/${e} = ${a*b}/${d*e}`;
  else if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract","mixed"].includes(k)){const l=d*e/gcd(d,e);eq=`${a}/${d} ${o.op} ${b}/${e} = ${a*l/d}/${l} ${o.op} ${b*l/e}/${l} = ${(a*l/d)+(o.op==="+"?1:-1)*(b*l/e)}/${l}`;}
  else throw Error("Unsupported solution");
- return {en:(enText?enText+" ":"")+(eq?eq+(k==="compare"?"":"; ") :"")+"Answer: "+en,af:(afText?afText+" ":"")+(eq?eq+(k==="compare"?"":"; "):"")+"Antwoord: "+af};
+ return {en:(enText?enText+" ":"")+(eq?eq+"; ":"")+"Answer: "+en,af:(afText?afText+" ":"")+(eq?eq+"; ":"")+"Antwoord: "+af};
 }
 
 function buildChoices(q,{seed=0,bounds={}}={}){
@@ -75,7 +80,7 @@ function buildChoices(q,{seed=0,bounds={}}={}){
  const list=[{answer:ans,reason:"correct"}];const cap=ans.kind==="percent"?100:ans.kind==="cents"?(bounds.maxWhole??100)*100:ans.kind==="grams"?(bounds.maxWhole??100)*1000:bounds.max??(k==="count"?20:k==="equivalent"?100:100000);
  const put=(v,reason)=>{
    if(!v||v.kind!==ans.kind||list.some(x=>same(x.answer,v)))return;
-   if(v.kind==="fraction"){if(v.n<0||v.d<1||v.d>10000||(k!=="mixed"&&v.n>v.d))return;const target=q.presentation?.targetParts??q.presentation?.parts;if(q.presentation?.answerRepresentation==="words"&&!Number.isInteger(v.n*target/v.d))return;}
+   if(v.kind==="fraction"){if(v.n<0||v.d<1||v.d>10000||(k!=="mixed"&&v.n>v.d))return;const target=q.presentation?.targetParts??q.presentation?.parts;if(q.objectiveCode.startsWith("G2-")&&k==="unit"){if(v.n!==1||!bounds.denominators?.includes(v.d))return;}else if(q.presentation?.answerRepresentation==="words"&&!Number.isInteger(v.n*target/v.d))return;}
    else if(v.kind!=="comparison"&&(!Number.isSafeInteger(v.value)||v.value<0||v.value>cap))return;
    list.push({answer:v,reason});
  };
@@ -83,7 +88,8 @@ function buildChoices(q,{seed=0,bounds={}}={}){
  const f=(n,d,r)=>put(fraction(n,d),r);
  if(ans.kind==="comparison"){for(const v of ["<","=",">"])num(v,v==="="?"assumes_equal":"reverses_comparison");}
  else if(ans.kind==="fraction"){
-   if(k==="unit"||k==="nonunit"||o.otherD){const den=q.presentation?.targetParts??q.presentation?.parts??d;const n=ans.n*den/ans.d;f(den-n,den,"counts_unhighlighted");f(n-1,den,"one_part_too_few");f(n+1,den,"one_part_too_many");}
+   if(k==="unit"&&q.objectiveCode.startsWith("G2-")){for(const den of bounds.denominators||[])f(1,den,"different_unit_fraction");}
+   else if(k==="unit"||k==="nonunit"||o.otherD){const den=q.presentation?.targetParts??q.presentation?.parts??d;const n=ans.n*den/ans.d;f(den-n,den,"counts_unhighlighted");f(n-1,den,"one_part_too_few");f(n+1,den,"one_part_too_many");}
    else if(k==="share"){f(o.people,o.total,"reverses_sharing");f(o.total-1,o.people,"one_whole_missing");}
    else if(k==="multiplyFraction"){f(a*b,d+e,"adds_denominators");f(a+b,d*e,"adds_numerators");}
    else {const sign=o.op==="+"?1:-1;f(a+sign*b,d+e,"adds_denominators");f(a+sign*b,d,"ignores_denominator_difference");if(k==="mixed"){f(ans.n+ans.d,ans.d,"whole_number_error");f(ans.n-ans.d,ans.d,"whole_number_error");}}
@@ -106,7 +112,7 @@ function buildChoices(q,{seed=0,bounds={}}={}){
  const chosen=list.slice(0,3);if(chosen.length<2)throw Error("Insufficient valid choices: "+q.id);
  const out=chosen.map((v,i)=>({...v,id:"choice-"+i}));
  // Opaque positional ids assigned after shuffling, so no fixed correct option id.
- let state=seed>>>0;for(let i=out.length-1;i>0;i--){state=(Math.imul(1664525,state)+1013904223)>>>0;const j=Math.floor(state/4294967296*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ let state=seed>>>0;for(let i=out.length-1;i>0;i--){state=(state+0x9e3779b9)>>>0;let z=state;z=Math.imul(z^(z>>>16),0x21f0aaad);z=Math.imul(z^(z>>>15),0x735a2d97);z=(z^(z>>>15))>>>0;const j=Math.floor(z/4294967296*(i+1));[out[i],out[j]]=[out[j],out[i]];}
  return out.map((v,i)=>({...v,id:"option-"+(i+1),label:{en:label(q,v.answer,false),af:label(q,v.answer,true)}}));
 }
 

@@ -46,7 +46,7 @@ function makePool(policy,mappingId){
       const peopleList=p.divisors||[2,3,4,5];
       for(const people of peopleList)for(let each=1;each<=Math.min(p.factorMax||10,10);each++){
         const total=people*each;if(total>bound||people>(p.maxPeople||Infinity))continue;
-        add(total+"-"+people,{total,people},integer(each),`Share ${total} mushrooms equally among ${people} pizzas. How many go on each pizza?`,`Verdeel ${total} sampioene gelykop tussen ${people} pizzas. Hoeveel kom op elke pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
+        add(total+"-"+people,{total,people},integer(each),`You have ${total} mushrooms and ${people} pizzas. Put the same number of mushrooms on each pizza. How many go on each pizza?`,`Jy het ${total} sampioene en ${people} pizzas. Sit ewe veel sampioene op elke pizza. Hoeveel kom op elke pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
       }
     }
   }else if(["price","change","balance"].includes(k)){
@@ -57,7 +57,7 @@ function makePool(policy,mappingId){
       if(p.change===false)throw Error("Change blocked");
       for(const tender of [5,10,20,50,100,200])for(let price=2;price<tender;price+=g<=3?2:7){
         if(tender>limit)continue;
-        add(tender+"-"+price,{a:tender,b:price,op:"−"},integer(tender-price),`A customer pays R${tender} for an order costing R${price}. How much change?`,`’n Klant betaal R${tender} vir ’n bestelling van R${price}. Hoeveel kleingeld?`);
+        add(tender+"-"+price,{a:tender,b:price,op:"−"},integer(tender-price),`An order costs R${price}. A customer pays R${tender}. How much change must you give?`,`’n Bestelling kos R${price}. ’n Klant betaal R${tender}. Hoeveel kleingeld moet jy teruggee?`);
       }
     }else{
       for(let a=20;a<=limit;a+=10)for(let b=5;b<a;b+=10)add(a+"-"+b,{a,b,op:"−"},integer(a-b),`The shop has R${a} in its ingredient budget and spends R${b}. How much remains?`,`Die winkel het R${a} in sy bestanddeelbegroting en bestee R${b}. Hoeveel bly oor?`);
@@ -84,7 +84,7 @@ function makePool(policy,mappingId){
     for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=8;factor++){
       if(gcd(n,d)!==1||d*factor>p.max||(g===3&&n!==1))continue;
       const total=d*factor, en=g===3?wordFraction(n,d,false):frac(n,d),af=g===3?wordFraction(n,d,true):frac(n,d);
-      add(n+"-"+d+"-"+total,{n,d,total},integer(n*factor),`Use ${en} of ${total} mushrooms. How many are needed?`,`Gebruik ${af} van ${total} sampioene. Hoeveel is nodig?`,g===3?{kind:"objects",object:"mushroom",count:total}:{kind:"text"});
+      add(n+"-"+d+"-"+total,{n,d,total},integer(n*factor),`You have ${total} mushrooms. Use ${en} of them. How many mushrooms must you use?`,`Jy het ${total} sampioene. Gebruik ${af} daarvan. Hoeveel sampioene moet jy gebruik?`,g===3?{kind:"objects",object:"mushroom",count:total}:{kind:"text"});
     }
   }else if(k==="compare"){
     for(const d of ds)for(const e of ds)for(const n of [1,d-1])for(const h of [1,e-1]){
@@ -107,8 +107,8 @@ function makePool(policy,mappingId){
           if(N<=0||(!mixed&&N>D)||(g===4&&k==="likeAdd"&&N===D))continue;
           const at=mixed?"2 "+frac(n,d):frac(n,d),bt=mixed?"1 "+frac(h,e):frac(h,e);
           const key=op+"-"+((op==="+"||op==="×")?[at,bt].sort():[at,bt]).join("-");
-          const en=op==="×"?`The shop has ${at} of a bag of cheese. Use ${bt} of that amount. What fraction of the full bag is used?`:op==="+"?mixed?`Two orders need ${at} and ${bt} pizzas. How many in total?`:`Two separate parts of a pizza are ${at} and ${bt}. What fraction is that altogether?`:mixed?`The shop has ${at} pizzas and sells ${bt}. How much remains?`:`The shop has ${at} of a pizza and sells ${bt} of a whole pizza. What fraction remains?`;
-          const af=op==="×"?`Die winkel het ${at} van ’n sak kaas. Gebruik ${bt} van dié hoeveelheid. Watter breuk van die volle sak word gebruik?`:op==="+"?mixed?`Twee bestellings benodig ${at} en ${bt} pizzas. Hoeveel altesaam?`:`Twee afsonderlike dele van ’n pizza is ${at} en ${bt}. Watter breuk is dit altesaam?`:mixed?`Die winkel het ${at} pizzas en verkoop ${bt}. Hoeveel bly oor?`:`Die winkel het ${at} van ’n pizza en verkoop ${bt} van ’n hele pizza. Watter breuk bly oor?`;
+          const en=op==="×"?`The shop has ${at} of a bag of cheese. Use ${bt} of that amount. What fraction of the full bag is used?`:op==="+"?mixed?`Two orders need ${at} and ${bt} pizzas. How many in total?`:`Put olives on ${at} of a pizza and on a separate part of ${bt}. What fraction of the pizza gets olives altogether?`:mixed?`The shop has ${at} pizzas and sells ${bt}. How much remains?`:`The shop has ${at} of a pizza and sells ${bt} of a whole pizza. What fraction remains?`;
+          const af=op==="×"?`Die winkel het ${at} van ’n sak kaas. Gebruik ${bt} van dié hoeveelheid. Watter breuk van die volle sak word gebruik?`:op==="+"?mixed?`Twee bestellings benodig ${at} en ${bt} pizzas. Hoeveel altesaam?`:`Sit olywe op ${at} van ’n pizza en op ’n ander deel van ${bt}. Op watter breuk van die pizza moet jy altesaam olywe sit?`:mixed?`Die winkel het ${at} pizzas en verkoop ${bt}. Hoeveel bly oor?`:`Die winkel het ${at} van ’n pizza en verkoop ${bt} van ’n hele pizza. Watter breuk bly oor?`;
           add(key,{a,d,b,e,op,mixed},rat(N,D),en,af);
         }
       }
@@ -117,7 +117,7 @@ function makePool(policy,mappingId){
     if(p.change!==true)throw Error("Expected percentage change");
     for(const percent of p.percents)for(let total=20;total<=Math.min(p.max,300);total+=10){
       const reduction=total*percent/100;if(!Number.isInteger(reduction))continue;
-      add(percent+"-"+total,{percent,total},integer(total-reduction),`A pizza order costs R${total}. Apply a ${percent}% discount. What is the new price?`,`’n Pizzabestelling kos R${total}. Trek ${percent}% afslag af. Wat is die nuwe prys?`);
+      add(percent+"-"+total,{percent,total},integer(total-reduction),`A pizza order costs R${total}. The shop offers a ${percent}% discount. What is the new price?`,`’n Pizzabestelling kos R${total}. Die winkel bied ${percent}% afslag. Wat is die nuwe prys?`);
     }
   }else if(k==="percent"||k==="conversion"){
     if(!p.pairs.includes("fp"))throw Error("Only fraction to percentage currently implemented");
@@ -130,7 +130,7 @@ function makePool(policy,mappingId){
     const fmt=(v,af)=>Math.floor(v/1000)+(af?",":".")+String(v%1000).padStart(3,"0");
     for(const a of [1250,1875,2375,3125,4625,5175])for(const b of [125,375,650,1125,1750,2250])for(const op of p.ops){
       const value=op==="+"?a+b:a-b;if(value<=0||Math.max(a,b,value)>p.maxWhole*1000)continue;
-      add(op+"-"+a+"-"+b,{a,b,op,scale:1000},{kind:"grams",value},op==="+"?`Combine ${fmt(a,false)} kg and ${fmt(b,false)} kg of flour. What is the total mass in kilograms?`:`There are ${fmt(a,false)} kg of flour. Use ${fmt(b,false)} kg. How many kilograms remain?`,op==="+"?`Meng ${fmt(a,true)} kg en ${fmt(b,true)} kg meel. Wat is die totale massa in kilogram?`:`Daar is ${fmt(a,true)} kg meel. Gebruik ${fmt(b,true)} kg. Hoeveel kilogram bly oor?`,{kind:"decimal",places:3,unit:"kg"});
+      add(op+"-"+a+"-"+b,{a,b,op,scale:1000},{kind:"grams",value},op==="+"?`Combine ${fmt(a,false)} kg and ${fmt(b,false)} kg of flour. What is the total mass in kilograms?`:`There are ${fmt(a,false)} kg of flour. Use ${fmt(b,false)} kg. How many kilograms remain?`,op==="+"?`Jy meng ${fmt(a,true)} kg meel met ${fmt(b,true)} kg meel. Hoeveel kilogram meel het jy altesaam?`:`Daar is ${fmt(a,true)} kg meel. Gebruik ${fmt(b,true)} kg. Hoeveel kilogram bly oor?`,{kind:"decimal",places:3,unit:"kg"});
     }
   }else throw Error("Unsupported activity: "+k);
   if(!out.length)throw Error("Empty candidate mapping: "+mappingId);
