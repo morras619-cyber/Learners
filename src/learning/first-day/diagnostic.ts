@@ -88,7 +88,7 @@ function validateScope(scope: Scope) {
 }
 /** Conservative fingerprint: existing prompt/answer convention plus same-language history. */
 function fingerprint(q: DxQuestion) {
-  return JSON.stringify([q.prompt, q.answer, q.type === "multiple_choice" ? q.choices.map(c => c.key).sort() : null]);
+  return JSON.stringify([q.prompt, q.answer]);
 }
 function choose(scope: Scope, history: readonly Observation[], skill: Skill): Question | null {
   const mine = history.filter(x => x.skill === skill);
@@ -115,7 +115,8 @@ function choose(scope: Scope, history: readonly Observation[], skill: Skill): Qu
   return null;
 }
 function skillOrder(scope: Scope, history: readonly Observation[]): Skill[] {
-  const eligible = FD_SKILLS.filter(s => scope.eligibleSkills.includes(s));
+  const baselineOrder: readonly Skill[] = ["FR6-ADDSUB", "FR6-COMPARE", "FR6-EQUIV"];
+  const eligible = baselineOrder.filter(s => scope.eligibleSkills.includes(s));
   const summary = findings(eligible, history);
   const last = history.at(-1);
   // Probe the prerequisite after a wrong addition answer, but only if in explicitly eligible scope.

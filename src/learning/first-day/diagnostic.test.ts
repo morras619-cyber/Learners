@@ -34,6 +34,9 @@ describe("FD1 first-day fractions diagnostic",()=>{
     expect(q.skill).toBe("FR6-ADDSUB");
     expect(s.submit(q.id,null).accepted).toBe(true);
     expect(s.nextForServer()!.skill).toBe("FR6-EQUIV");
+    const control = session(); const first = control.nextForServer()!;
+    control.submit(first.id,first.content.answer);
+    expect(control.nextForServer()!.skill).toBe("FR6-COMPARE");
     expect(s.report().next.action).toBe("offer-support");
     expect(s.report().findings[0].possibleMixUp).toBeNull();
   });
