@@ -12,10 +12,48 @@
  *   Being active is not enough: `activeVersionFor` also checks status, gates and official sources.
  * - Source roles: `official_*` for documents the DBE or the gazette published; `internal_topic_map`
  *   for spreadsheets this project built from them. An internal file never satisfies an approval gate.
- * - Gates are set only by the people named in them: educator review by an educator, founder
- *   approval by the founder. Code never sets them.
+ * - Gates are set only by the people named in them: founder approval by the founder, and
+ *   `educationalQualityAssured` only once the evidence in `qualityEvidence` is complete (policy of
+ *   16 December 2026). Code never sets a gate. External educator feedback is optional and is
+ *   recorded in `educatorFeedback`; it is never a gate.
  */
-import type { CurriculumVersionRecord } from "./version-registry";
+import {
+  QA_AREAS,
+  type CurriculumVersionRecord,
+  type QaArea,
+  type QualityEvidence,
+} from "./version-registry";
+
+const QA_ENTRY_NOT_STARTED = { status: "not_started" as const, evidence: [], openIssues: [] };
+
+/**
+ * Quality evidence for a record. Every area starts not started. Areas with existing audit work
+ * point at that work (reused, not repeated). Open conflicts stay listed as open issues, which
+ * blocks the area until they are resolved.
+ */
+function qualityEvidence(
+  entries: Partial<Record<QaArea, QualityEvidence[QaArea]>>,
+): QualityEvidence {
+  const out = {} as QualityEvidence;
+  for (const area of QA_AREAS) out[area] = entries[area] ?? { ...QA_ENTRY_NOT_STARTED };
+  return out;
+}
+
+const AUDIT = "docs/review/curriculum-audit";
+
+/** 2027 records: the 2027 source is not yet covered by the 2025 circular (U-07), so alignment stays open. */
+function qa2027(extraIssues: string[]): QualityEvidence {
+  return qualityEvidence({
+    sourceAlignment: {
+      status: "partial",
+      evidence: [`${AUDIT}/02-source-register.md`, `${AUDIT}/09-unresolved-conflicts.md`],
+      openIssues: [
+        "U-07: 2027 is not covered by the 2025 S19 circular (09-unresolved-conflicts.md)",
+        ...extraIssues,
+      ],
+    },
+  });
+}
 
 const CAPS_SS_4_6 = {
   id: "caps-ss-4-6-2011",
@@ -112,7 +150,7 @@ const ATP_2027 = {
 const NOT_YET_GATED = {
   sourcesVerified: true,
   contentAudited: false,
-  educatorReviewed: false,
+  educationalQualityAssured: false,
   founderApproved: false,
 };
 
@@ -148,10 +186,51 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     gates: {
       sourcesVerified: false,
       contentAudited: false,
-      educatorReviewed: false,
+      educationalQualityAssured: false,
       founderApproved: false,
     },
     dbName: "2026 ATP",
+    qualityEvidence: qualityEvidence({
+      sourceAlignment: {
+        status: "partial",
+        evidence: [`${AUDIT}/02-source-register.md`, `${AUDIT}/09-unresolved-conflicts.md`],
+        openIssues: [
+          "Conflicts U-01 to U-25 in 09-unresolved-conflicts.md are not closed by this record",
+        ],
+      },
+      contentAudit: {
+        status: "partial",
+        evidence: [
+          `${AUDIT}/04-content-audit.md`,
+          `${AUDIT}/05-progression-audit.md`,
+          `${AUDIT}/12-verified-share.md`,
+        ],
+        openIssues: [
+          "Verified share is partial (12-verified-share.md); correction plan in 10-correction-plan.md",
+        ],
+      },
+      bilingualVerification: {
+        status: "partial",
+        evidence: [`${AUDIT}/08-terminology-audit.md`],
+        openIssues: [],
+      },
+      mathematicalAccuracy: {
+        status: "partial",
+        evidence: [
+          "src/practice/maths/answer-guards.test.ts",
+          "src/practice/maths/grade-range-guards.test.ts",
+        ],
+        openIssues: [
+          "Grade 4-7 fraction, decimal, percentage and money limits not yet sourced (docs/specs/numeric-registry.md)",
+        ],
+      },
+      technicalValidation: {
+        status: "partial",
+        evidence: ["src/curriculum/version-registry.test.ts", "npm run ci"],
+        openIssues: [],
+      },
+    }),
+    educatorFeedback: [],
     notes: [
       "Live in the database today. Content is not yet teacher-reviewed; PrototypeBanner applies.",
       "Label is misleading: it holds 2023/24 content. Renaming is a database change for CRA5E, with approval.",
@@ -168,6 +247,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027([
+      "U-19: CAPS-only SS topics and 'and/or' wording (09-unresolved-conflicts.md)",
+      "U-20: printed errors in the SS ATP text (09-unresolved-conflicts.md)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Topic mapping in CRA4B (14). Skill identities unchanged; content is unreviewed.",
       "Blueprint term lists differ from the Programme of Assessment (16, D10–D11): fix before activation.",
@@ -184,6 +268,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027([
+      "U-19: CAPS-only SS topics and 'and/or' wording (09-unresolved-conflicts.md)",
+      "U-20: printed errors in the SS ATP text (09-unresolved-conflicts.md)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Heritage skill (commemoration) is ATP-only removal; CAPS aim 2.4.3 retained (D17). Questions preserved as supplementary practice.",
     ],
@@ -199,6 +288,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027([
+      "U-19: CAPS-only SS topics and 'and/or' wording (09-unresolved-conflicts.md)",
+      "U-20: printed errors in the SS ATP text (09-unresolved-conflicts.md)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Assessment allocation 15+25 = 40 retained, supported by the official 2027 Grade 6 ATP (founder decision, CRA5 instructions). The Programme of Assessment lists 10+20 = 30 against 40-mark tasks; recorded as an interpretation for educator review.",
     ],
@@ -216,6 +310,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027([
+      "U-19: CAPS-only SS topics and 'and/or' wording (09-unresolved-conflicts.md)",
+      "U-20: printed errors in the SS ATP text (09-unresolved-conflicts.md)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Scheduling defects in the 2027 ATP are corrected from the gazetted calendar (CRA5 instructions).",
     ],
@@ -231,6 +330,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027([
+      "U-01: Maths Gr 6-7 plan for 2026 (09-unresolved-conflicts.md)",
+      "U-11: Maths Gr 4-6 placement (09-unresolved-conflicts.md)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Probability: up to 50 trials, accepted (CRA5 instructions). No Grade 6 probability template exists yet (CRA6).",
       "Composite shapes/tessellations and four-operations wording: ATP-only removals; templates kept as supplementary practice.",
@@ -247,6 +351,8 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED },
+    qualityEvidence: qa2027(["U-12: Maths Gr 7 placement (09-unresolved-conflicts.md)"]),
+    educatorFeedback: [],
     notes: [
       "Probability (CAPS 5.4, printed p.36) and algebraic expressions (CAPS 2.3/2.4) accepted as CAPS content requiring development (CRA6).",
     ],
@@ -273,6 +379,11 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     status: "draft",
     isActive: false,
     gates: { ...NOT_YET_GATED, sourcesVerified: false },
+    qualityEvidence: qa2027([
+      "U-11: Maths Gr 4-6 placement (09-unresolved-conflicts.md)",
+      "2026 Grade 4 Maths ATP retained provisionally; no 2027 ATP in the repository (version record notes)",
+    ]),
+    educatorFeedback: [],
     notes: [
       "Retained provisionally (founder decision). Discrepancy goes to DBE correspondence (letter Q4).",
     ],

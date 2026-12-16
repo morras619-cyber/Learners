@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { CURRICULUM_VERSION_REGISTRY } from "./version-registry-data";
 import {
   GATE_NAMES,
+  QA_AREAS,
+  qaEvidenceGaps,
   activationBlockers,
   activeVersionFor,
   changedFrozenFields,
@@ -29,13 +31,13 @@ const BASELINE_PATH = join(ROOT, "src/curriculum/version-registry.baseline.json"
 const NOTHING_PASSED = {
   sourcesVerified: false,
   contentAudited: false,
-  educatorReviewed: false,
+  educationalQualityAssured: false,
   founderApproved: false,
 };
 const ALL_PASSED = {
   sourcesVerified: true,
   contentAudited: true,
-  educatorReviewed: true,
+  educationalQualityAssured: true,
   founderApproved: true,
 };
 
@@ -49,8 +51,19 @@ function fullyApproved(overrides: Partial<CurriculumVersionRecord> = {}): Curric
     isActive: true,
     gates: { ...ALL_PASSED },
     missingSources: [],
+    qualityEvidence: completeQa(),
+    educatorFeedback: [],
     ...overrides,
   };
+}
+
+/** Every quality area complete, with evidence and no open issues. For rule tests only. */
+function completeQa(): CurriculumVersionRecord["qualityEvidence"] {
+  const out = {} as CurriculumVersionRecord["qualityEvidence"];
+  for (const area of QA_AREAS) {
+    out[area] = { status: "complete", evidence: [`evidence for ${area}`], openIssues: [] };
+  }
+  return out;
 }
 
 /** The same record, but with its gates and status left as they are in the registry. */
@@ -102,7 +115,7 @@ describe("registry data", () => {
       expect(r.isActive).toBe(false);
       expect(r.status).toBe("draft");
       expect(r.gates.contentAudited).toBe(false);
-      expect(r.gates.educatorReviewed).toBe(false);
+      expect(r.gates.educationalQualityAssured).toBe(false);
       expect(r.gates.founderApproved).toBe(false);
     }
   });
@@ -115,8 +128,11 @@ describe("registry data", () => {
     expect(activationBlockers(g7).join(" ")).toMatch(/missing sources/);
   });
 
-  it("does not claim educator approval anywhere", () => {
-    for (const r of REGISTRY) expect(r.gates.educatorReviewed).toBe(false);
+  it("does not claim quality assurance for any record (no backfill from the policy decision)", () => {
+    for (const r of REGISTRY) {
+      expect(r.gates.educationalQualityAssured, r.id).toBe(false);
+      expect(qaEvidenceGaps(r).length, r.id).toBeGreaterThan(0);
+    }
   });
 
   it("classifies the Grade 4 Maths topic map as internal, never as an official ATP", () => {
@@ -243,7 +259,7 @@ describe("activation safeguards (CRA5B.1): selection enforces every gate", () =>
     expect(parentLabel(fullyApproved({ isActive: false }))).toBeNull();
     expect(parentLabel(fullyApproved({ status: "in_review" }))).toBeNull();
     expect(
-      parentLabel(fullyApproved({ gates: { ...ALL_PASSED, educatorReviewed: false } })),
+      parentLabel(fullyApproved({ gates: { ...ALL_PASSED, educationalQualityAssured: false } })),
     ).toBeNull();
     expect(
       parentLabel(fullyApproved({ gates: { ...ALL_PASSED, founderApproved: false } })),
@@ -470,5 +486,172 @@ describe("calendar-only sources do not approve curriculum (CRA5B.1)", () => {
     expect(
       activeVersionFor([calendarOnly], { grade: 6, subject: "MATH", academicYear: 2027 }),
     ).toBeNull();
+  });
+});
+
+describe("educational quality assurance (policy of 16 December 2026)", () => {
+  const q = { grade: 6, subject: "MATH", academicYear: 2027 };
+
+  it("uses the evidence-backed gate, and no educator gate, in the schema", () => {
+    expect(GATE_NAMES).toContain("educationalQualityAssured");
+    expect(GATE_NAMES).not.toContain("educatorReviewed" as never);
+    expect(GATE_NAMES).toContain("founderApproved");
+    expect(GATE_NAMES).toContain("sourcesVerified");
+    expect(GATE_NAMES).toContain("contentAudited");
+  });
+
+  it("names the evidence areas the policy requires", () => {
+    expect([...QA_AREAS].sort()).toEqual(
+      [
+        "ageAppropriateWording",
+        "bilingualVerification",
+        "contentAudit",
+        "learnerUsability",
+        "mathematicalAccuracy",
+        "simulatedLearnerReasoning",
+        "sourceAlignment",
+        "technicalValidation",
+      ].sort(),
+    );
+  });
+
+  it("refuses the old educatorReviewed gate key on any record", () => {
+    const old = { ...fullyApproved(), gates: { ...ALL_PASSED, educatorReviewed: true } };
+    expect(validateRegistry([old]).join(" ")).toMatch(/educatorReviewed|Unrecognized/);
+  });
+
+  it("refuses an activation claim that has no quality evidence", () => {
+    const claim = fullyApproved({
+      qualityEvidence: {
+        ...completeQa(),
+        mathematicalAccuracy: { status: "not_started", evidence: [], openIssues: [] },
+      },
+    });
+    expect(activeVersionFor([claim], q)).toBeNull();
+    expect(validateRegistry([claim]).join(" ")).toMatch(
+      /claims quality assurance without complete evidence/,
+    );
+  });
+
+  it("blocks selection while any single evidence area is not complete", () => {
+    for (const area of QA_AREAS) {
+      const rec = fullyApproved({
+        qualityEvidence: {
+          ...completeQa(),
+          [area]: { status: "partial", evidence: ["x"], openIssues: [] },
+        },
+      });
+      expect(activeVersionFor([rec], q), `area ${area}`).toBeNull();
+    }
+  });
+
+  it("blocks a complete area that has no evidence recorded", () => {
+    const rec = fullyApproved({
+      qualityEvidence: {
+        ...completeQa(),
+        bilingualVerification: { status: "complete", evidence: [], openIssues: [] },
+      },
+    });
+    expect(activeVersionFor([rec], q)).toBeNull();
+    expect(qaEvidenceGaps(rec).join(" ")).toMatch(/bilingualVerification has no evidence/);
+  });
+
+  it("blocks any area with an open issue, even when its status says complete", () => {
+    const rec = fullyApproved({
+      qualityEvidence: {
+        ...completeQa(),
+        sourceAlignment: { status: "complete", evidence: ["x"], openIssues: ["U-07 unresolved"] },
+      },
+    });
+    expect(activeVersionFor([rec], q)).toBeNull();
+    expect(qaEvidenceGaps(rec).join(" ")).toMatch(/sourceAlignment has 1 open issue/);
+  });
+
+  it("passes with complete evidence and every other gate, and selects the version", () => {
+    expect(activeVersionFor([fullyApproved()], q)?.id).toBe("test-2027-g6-maths");
+    expect(validateRegistry([fullyApproved()]).filter((e) => e.includes("quality"))).toEqual([]);
+  });
+
+  it("keeps founder approval required even when all quality evidence is complete", () => {
+    const rec = fullyApproved({ gates: { ...ALL_PASSED, founderApproved: false } });
+    expect(activeVersionFor([rec], q)).toBeNull();
+    expect(activationBlockers(rec).join(" ")).toMatch(/gate "founderApproved" not passed/);
+  });
+
+  it("keeps the other gates required (sources, content audit) when quality evidence is complete", () => {
+    expect(
+      activeVersionFor([fullyApproved({ gates: { ...ALL_PASSED, contentAudited: false } })], q),
+    ).toBeNull();
+    expect(
+      activeVersionFor([fullyApproved({ gates: { ...ALL_PASSED, sourcesVerified: false } })], q),
+    ).toBeNull();
+  });
+
+  it("records optional educator feedback without it counting as a gate", () => {
+    const withFeedback = fullyApproved({
+      gates: { ...ALL_PASSED, educationalQualityAssured: false },
+      educatorFeedback: [
+        {
+          role: "Grade 6 teacher",
+          scope: "Gr 6 Maths percentages wording",
+          receivedOn: "2027-02-01",
+        },
+      ],
+    });
+    expect(activeVersionFor([withFeedback], q)).toBeNull();
+    expect(validateRegistry([withFeedback]).filter((e) => e.includes("quality"))).toEqual([]);
+  });
+
+  it("does not require educator feedback: complete evidence with none recorded is enough", () => {
+    expect(activeVersionFor([fullyApproved({ educatorFeedback: [] })], q)?.id).toBe(
+      "test-2027-g6-maths",
+    );
+  });
+
+  it("rejects feedback without a valid date or scope", () => {
+    const badDate = fullyApproved({
+      educatorFeedback: [{ role: "teacher", scope: "x", receivedOn: "yesterday" }],
+    });
+    expect(validateRegistry([badDate]).join(" ")).toMatch(/receivedOn/);
+    const noScope = fullyApproved({
+      educatorFeedback: [{ role: "teacher", scope: "", receivedOn: "2027-02-01" }],
+    });
+    expect(validateRegistry([noScope]).join(" ")).toMatch(/scope/);
+  });
+
+  it("rejects an evidence area with an unknown key", () => {
+    const bad = {
+      ...fullyApproved(),
+      qualityEvidence: {
+        ...completeQa(),
+        extraArea: { status: "complete", evidence: ["x"], openIssues: [] },
+      },
+    };
+    expect(validateRegistry([bad]).join(" ")).toMatch(/Unrecognized/);
+  });
+
+  it("gives no record a completed quality gate or complete evidence in the committed registry", () => {
+    for (const r of REGISTRY) {
+      expect(r.gates.educationalQualityAssured).toBe(false);
+      for (const area of QA_AREAS) expect(r.qualityEvidence[area].status).not.toBe("complete");
+    }
+  });
+
+  it("keeps the 2027 unresolved source conflict (U-07) as an open issue on every 2027 record", () => {
+    for (const r of REGISTRY.filter((x) => x.academicYear === 2027)) {
+      expect(r.qualityEvidence.sourceAlignment.openIssues.join(" "), r.id).toMatch(/U-07/);
+    }
+  });
+
+  it("gives every record a QA evidence record, with reused audit paths that exist in the repository", () => {
+    for (const r of REGISTRY) {
+      for (const area of QA_AREAS) {
+        for (const ev of r.qualityEvidence[area].evidence) {
+          if (ev.startsWith("docs/") || ev.startsWith("src/")) {
+            expect(existsSync(join(ROOT, ev)), `${r.id} ${area}: ${ev}`).toBe(true);
+          }
+        }
+      }
+    }
   });
 });

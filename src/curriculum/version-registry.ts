@@ -52,12 +52,64 @@ const SourceSchema = z.object({
   role: z.enum(SOURCE_ROLES),
 });
 
-const GatesSchema = z.object({
-  sourcesVerified: z.boolean(),
-  contentAudited: z.boolean(),
-  educatorReviewed: z.boolean(),
-  founderApproved: z.boolean(),
-});
+/**
+ * The evidence areas behind `educationalQualityAssured` (policy: docs/specs/curriculum-educational-quality-policy.md
+ * on learners-mobile-development, decided 16 December 2026). External educator review is not one
+ * of them; it is recorded separately as optional feedback.
+ */
+export const QA_AREAS = [
+  "sourceAlignment",
+  "contentAudit",
+  "bilingualVerification",
+  "mathematicalAccuracy",
+  "ageAppropriateWording",
+  "simulatedLearnerReasoning",
+  "learnerUsability",
+  "technicalValidation",
+] as const;
+export type QaArea = (typeof QA_AREAS)[number];
+
+const QaAreaSchema = z
+  .object({
+    status: z.enum(["not_started", "partial", "complete"]),
+    /** Repository paths or audit reports that show the work (reused where they cover the same content). */
+    evidence: z.array(z.string().min(1)),
+    /** Unresolved discrepancies or concerns. Any entry blocks the area, even if the status says complete. */
+    openIssues: z.array(z.string().min(1)),
+  })
+  .strict();
+
+const QualityEvidenceSchema = z
+  .object(
+    Object.fromEntries(QA_AREAS.map((a) => [a, QaAreaSchema])) as Record<
+      QaArea,
+      typeof QaAreaSchema
+    >,
+  )
+  .strict();
+export type QualityEvidence = z.infer<typeof QualityEvidenceSchema>;
+
+/**
+ * Optional external educator feedback. Recorded for transparency and scope only. It never
+ * satisfies a gate, and a record without it is not blocked by it. No names: the role only.
+ */
+const EducatorFeedbackSchema = z
+  .object({
+    role: z.string().min(1),
+    scope: z.string().min(1),
+    receivedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  .strict();
+export type EducatorFeedback = z.infer<typeof EducatorFeedbackSchema>;
+
+const GatesSchema = z
+  .object({
+    sourcesVerified: z.boolean(),
+    contentAudited: z.boolean(),
+    educationalQualityAssured: z.boolean(),
+    founderApproved: z.boolean(),
+  })
+  .strict();
 
 /**
  * `.strict()`: any key this schema does not know (for example a `legacyLive` flag on a new
@@ -75,6 +127,8 @@ export const VersionRecordSchema = z
     status: z.enum(VERSION_STATUSES),
     isActive: z.boolean(),
     gates: GatesSchema,
+    qualityEvidence: QualityEvidenceSchema,
+    educatorFeedback: z.array(EducatorFeedbackSchema),
     dbName: z.string().optional(),
     notes: z.array(z.string()),
   })
@@ -109,9 +163,24 @@ export type FrozenPart = Pick<CurriculumVersionRecord, FrozenField>;
 export const GATE_NAMES = [
   "sourcesVerified",
   "contentAudited",
-  "educatorReviewed",
+  "educationalQualityAssured",
   "founderApproved",
 ] as const;
+
+/**
+ * What is still missing from the quality evidence. An empty list means every area is complete,
+ * has evidence, and has no open issues. Educator feedback is not counted here.
+ */
+export function qaEvidenceGaps(r: CurriculumVersionRecord): string[] {
+  const out: string[] = [];
+  for (const area of QA_AREAS) {
+    const e = r.qualityEvidence[area];
+    if (e.status !== "complete") out.push(`${area} is ${e.status.replace("_", " ")}`);
+    else if (e.evidence.length === 0) out.push(`${area} has no evidence recorded`);
+    if (e.openIssues.length > 0) out.push(`${area} has ${e.openIssues.length} open issue(s)`);
+  }
+  return out;
+}
 
 /**
  * The reasons a record cannot be activated. An empty list means it can. Grandfathered records
@@ -123,6 +192,7 @@ export function activationBlockers(r: CurriculumVersionRecord): string[] {
   for (const g of GATE_NAMES) {
     if (!r.gates[g]) out.push(`gate "${g}" not passed`);
   }
+  for (const gap of qaEvidenceGaps(r)) out.push(`quality evidence: ${gap}`);
   if (r.sources.length === 0) out.push("no source documents");
   else if (!r.sources.some((s) => CURRICULUM_SOURCE_ROLES.includes(s.role as CurriculumSourceRole)))
     out.push(
@@ -273,6 +343,11 @@ export function validateRegistry(records: readonly unknown[]): string[] {
     for (const s of r.sources) {
       if (sourceIds.has(s.id)) errors.push(`${r.id}: duplicate source ${s.id}`);
       sourceIds.add(s.id);
+    }
+    if (r.gates.educationalQualityAssured && qaEvidenceGaps(r).length > 0) {
+      errors.push(
+        `${r.id}: claims quality assurance without complete evidence (${qaEvidenceGaps(r).join("; ")})`,
+      );
     }
     if (isGrandfathered(r)) {
       if (!r.isActive) errors.push(`${r.id}: the grandfathered legacy record must stay active`);

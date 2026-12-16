@@ -18,18 +18,20 @@ The parent-facing label follows the academic year, and only after approval ("202
 
 ## Record
 
-| Field                | Meaning                                                                                                    | Frozen? |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- | ------- |
-| `id`                 | Immutable identifier, lowercase words joined by hyphens, carrying the academic year (`caps-2027-g6-maths`) | yes     |
-| `academicYear`       | School year the version applies to                                                                         | yes     |
-| `grades`, `subjects` | Grades (1–7) and subject codes it covers (`MATH`, `SSH`, `SSG`, …)                                         | yes     |
-| `sources`            | Documents: id, title, repository path, SHA-256, role (see source roles below)                              | yes     |
-| `sourceAtp`          | Human description of the source family                                                                     | no      |
-| `missingSources`     | Known gaps; a version with gaps cannot be activated                                                        | no      |
-| `status`             | `draft` → `in_review` → `approved` → `retired`                                                             | no      |
-| `isActive`           | Whether learners see it                                                                                    | no      |
-| `gates`              | `sourcesVerified`, `contentAudited`, `educatorReviewed`, `founderApproved`                                 | no      |
-| `dbName`             | Name in the database, if any (for the legacy record only, so far)                                          | no      |
+| Field                | Meaning                                                                                                             | Frozen? |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- | ------- |
+| `id`                 | Immutable identifier, lowercase words joined by hyphens, carrying the academic year (`caps-2027-g6-maths`)          | yes     |
+| `academicYear`       | School year the version applies to                                                                                  | yes     |
+| `grades`, `subjects` | Grades (1–7) and subject codes it covers (`MATH`, `SSH`, `SSG`, …)                                                  | yes     |
+| `sources`            | Documents: id, title, repository path, SHA-256, role (see source roles below)                                       | yes     |
+| `sourceAtp`          | Human description of the source family                                                                              | no      |
+| `missingSources`     | Known gaps; a version with gaps cannot be activated                                                                 | no      |
+| `status`             | `draft` → `in_review` → `approved` → `retired`                                                                      | no      |
+| `isActive`           | Whether learners see it                                                                                             | no      |
+| `gates`              | `sourcesVerified`, `contentAudited`, `educationalQualityAssured`, `founderApproved` (strict: no other keys)         | no      |
+| `qualityEvidence`    | Evidence for `educationalQualityAssured`: eight areas, each with status, evidence paths and open issues (see below) | no      |
+| `educatorFeedback`   | Optional external educator feedback: role, scope, date received. Never a gate. No names.                            | no      |
+| `dbName`             | Name in the database, if any (for the legacy record only, so far)                                                   | no      |
 
 The record schema is strict: any key not listed here (for example a `legacyLive` flag) makes the record invalid.
 
@@ -46,10 +48,36 @@ The record schema is strict: any key not listed here (for example a `legacyLive`
 A version needs at least one `official_atp`, `official_programme_of_assessment` or `official_caps` source to be approved. A calendar alone is not enough.
 | `notes` | Decisions and interpretations, each traced to a founder decision or a source | no |
 
+## Educational quality assurance (policy of 16 December 2026)
+
+External educator approval is **not** a mandatory development or release gate. The registry gate that replaced `educatorReviewed` is `educationalQualityAssured`. It is true only when evidence supports it. The full policy is `docs/specs/curriculum-educational-quality-policy.md` on the `learners-mobile-development` branch; this registry applies it.
+
+Eight evidence areas, each `not_started`, `partial` or `complete`, with evidence paths and open issues:
+
+| Area                        | What the evidence must show                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| `sourceAlignment`           | CAPS/KABV and ATP traceability by year, grade, term and objective; conflicts resolved or blocked |
+| `contentAudit`              | Displayed content inspected: wording, distractors, hints, worked answers, contextual fidelity    |
+| `bilingualVerification`     | English and Afrikaans wording and terminology checked as displayed                               |
+| `mathematicalAccuracy`      | Answer keys, alternative answers, numerical constraints, wrong-answer and boundary cases         |
+| `ageAppropriateWording`     | Reading level and wording suited to the grade band                                               |
+| `simulatedLearnerReasoning` | Simulated learner reasoning and misconception coverage; no assisted work counted as mastery      |
+| `learnerUsability`          | Practical testing with learners or supervised test users, with consent and privacy safeguards    |
+| `technicalValidation`       | Fail-closed version and skill selection, shared numerical policy, family isolation, tests        |
+
+Rules (enforced by `activationBlockers`, `qaEvidenceGaps` and `validateRegistry`, tested in `version-registry.test.ts`):
+
+- A version cannot be selected unless all eight areas are `complete`, each has at least one evidence path, and none has an open issue. A `complete` status with an open issue is still blocked.
+- `educationalQualityAssured: true` with incomplete evidence is a registry error.
+- Founder approval, `sourcesVerified`, `contentAudited` and the official-source rule all still apply.
+- Educator feedback is recorded for transparency and scope only. It never satisfies the gate, and a version with no feedback is not blocked by it.
+- Existing audits are reused, not repeated: the CA-series curriculum audits (`docs/review/curriculum-audit/`), the maths answer and range guards, and the CAPS/KABV source register. Unresolved conflicts (U-numbers in `09-unresolved-conflicts.md`) are open issues and block the area.
+- **No record is marked complete by this change.** Every gate remains as it was, and every 2027 record keeps U-07 (2027 not covered by the 2025 circular) as an open alignment issue.
+
 ## Rules (implemented in `src/curriculum/version-registry.ts`, tested in `version-registry.test.ts`)
 
 1. **Never overwrite.** A correction is a new record with a new id. `changedFrozenFields()` reports any change to id, academic year, grades, subjects or sources. Status, gates and notes may change.
-2. **Activation needs every gate.** `activationBlockers()` lists what is missing: status not approved, any gate not passed, no sources, no official curriculum source, or missing sources. No code path sets an educator or founder gate.
+2. **Activation needs every gate.** `activationBlockers()` lists what is missing: status not approved, any gate not passed, no sources, no official curriculum source, missing sources, or any incomplete quality evidence. No code path sets the quality or founder gate.
    2a. **Selection enforces the gates, not `isActive`.** `isUsable()` is the single check: a record is used only if it is `isActive`, not `retired`, and either grandfathered (below) or has no activation blockers. `activeVersionFor()` uses `isUsable()`, so an active but unapproved record is never returned.
    2b. **Grandfathering is an allowlist, not a flag.** `GRANDFATHERED` names exactly one record: `legacy-2026-atp-db`, database name "2026 ATP", academic year 2026. Match is on all three. No new record can claim the exception: the schema has no such field, and `validateRegistry()` rejects any record that reuses the legacy id with another database name.
 3. **One usable version per grade, subject and year.** `activeVersionFor()` throws if two are usable.
