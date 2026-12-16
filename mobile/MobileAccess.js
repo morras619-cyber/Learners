@@ -19,6 +19,7 @@ import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
+const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
 const storage = createDeviceStorage(SecureStore);
 export default function MobileAccess({
   onClose,
@@ -57,7 +58,7 @@ export default function MobileAccess({
     try {
       await fn(api);
     } catch (e) {
-      if (active.current) E(e.message);
+      if (active.current) E(e.message === "network_error" || e.message === "timeout" || e.message === "invalid_response" || e.message === "unexpected_redirect" || e.message === "request_failed" ? connectionDiagnostic(e) : e.message);
     } finally {
       running.current = false;
       if (active.current) B(false);
@@ -299,6 +300,7 @@ export default function MobileAccess({
                         "Verkeerde PIN. Oorblywende pogings: ",
                       ) + error.split(":")[1]
                     : null) ||
+                  (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" && /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(error) ? error : null) ||
                   t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
               </Text>
             )}
