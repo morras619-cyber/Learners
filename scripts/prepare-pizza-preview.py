@@ -25,6 +25,17 @@ def main():
     if html.count("<head>") != 1:
         raise SystemExit("Unexpected game HTML")
     html = html.replace("<head>", "<head>" + CSP, 1)
+    # Extend the answer-reading interval by 1.5 seconds; synchronize progress and engine.
+    bake_duration = "4.5"
+    bake_changes = {
+        "s.bake=Math.min(3,s.bake+dt)": f"s.bake=Math.min({bake_duration},s.bake+dt)",
+        "if(s.bake>=3)s.phase='cut'": f"if(s.bake>={bake_duration})s.phase='cut'",
+        '<progress id="heat" max="3" value="': f'<progress id="heat" max="{bake_duration}" value="',
+    }
+    for old, new in bake_changes.items():
+        if html.count(old) != 1:
+            raise SystemExit("Unexpected baking timing anchor: " + old)
+        html = html.replace(old, new, 1)
     # Keep the audited ZIP immutable; install the reviewed playtest overlay in its UI scope.
     anchor = "\nload()\nif(location.hash==="
     if html.count(anchor) != 1:

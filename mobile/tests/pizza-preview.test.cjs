@@ -32,3 +32,24 @@ test("pizza preview payload is stub or CSP-protected local HTML", () => {
     assert.doesNotMatch(payload.html, /Smeer die sous|Strooi die kaas/);
   } else assert.equal(payload.html, null);
 });
+
+test("prepared preview keeps the baking timer and progress synchronized at 4.5 seconds", () => {
+  const payload = JSON.parse(read("pizzaShopPreviewPayload.json"));
+  if (payload.html === null) return;
+  const html = payload.html;
+  assert.match(html, /<progress id="heat" max="4\.5"/);
+  const clock = html.match(/function clock\(s,dt,paused=false\)\{[\s\S]*?\n\}\nfunction bill\(s\)/);
+  assert.ok(clock, "original engine clock must remain identifiable");
+  const vm = require("node:vm");
+  const runClock = vm.runInNewContext(clock[0].replace(/\nfunction bill\(s\)$/, "") + "\nclock", {ensure(condition) { assert.ok(condition); }});
+  for (const rush of [false,true]) for (const dt of [0.125,0.25,0.5,1.5]) {
+    const state = {phase:"oven",bake:0,rush,clock:0,wait:0};
+    runClock(state,3);
+    assert.equal(state.phase,"oven");
+    runClock(state,100,true);
+    assert.equal(state.bake,3);
+    for (let t=0;t<1.5;t+=dt) runClock(state,dt);
+    assert.equal(state.bake,4.5);
+    assert.equal(state.phase,"cut");
+  }
+});
