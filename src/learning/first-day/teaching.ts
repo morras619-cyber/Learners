@@ -192,6 +192,9 @@ export function createFirstDayTeaching(input: Scope) {
       return { version: FD2_VERSION, phase, outcome, diagnostic: diagnostic.report(),
         skill, idea: skill ? LESSON[skill] : null, lessonContentVersion: content.version,
         lessonContentStatus: content.status, completedLessons: [...completedLessons],
+        completedApproaches: completedLessons.map((m) => ({
+          method: m, title: { ...lesson()![m].approach },
+        })),
         rounds: (["A","B"] as const).map((m) => ({ method: m, guided: stats("guided",m), independent: stats("check",m) })),
         next: outcome === "early-independent-success" ? "recheck-on-another-day"
           : outcome === "no-support-indicated" ? "continue-observing"

@@ -107,7 +107,7 @@ type PlanItem = {
 };
 const PLAN: Record<PlanAction, { title: Words; reason: Words }> = {
   "resume-session": {
-    title: { en: "Continue the unfinished activity", af: "Gaan voort met die onvoltooide aktiwiteit" },
+    title: { en: "Return to the unfinished learning activity", af: "Keer terug na die onvoltooide leeraktiwiteit" },
     reason: { en: "Complete the activity before drawing further conclusions.", af: "Voltooi die aktiwiteit voordat verdere gevolgtrekkings gemaak word." },
   },
   "review-content": {
@@ -203,7 +203,11 @@ export function buildFirstDayParentReport(source: SessionReport, language: Langu
     findings, teaching: {
       skill: source.skill, title: source.skill ? say(SKILLS[source.skill]) : null,
       contentStatus: source.lessonContentStatus,
-      completedLessons: [...source.completedLessons], rounds: roundReports,
+      completedLessons: [...source.completedLessons],
+      explanations: source.completedApproaches.map((m) => ({
+        method: m.method, title: say(m.title),
+      })),
+      rounds: roundReports,
       totalGuided, totalIndependent,
     },
     outcome: source.outcome, summary: say(OUTCOMES[source.outcome]), plan,

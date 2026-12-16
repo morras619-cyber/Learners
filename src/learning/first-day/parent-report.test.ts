@@ -36,6 +36,9 @@ describe("FD3 parent report and learning plan", () => {
     expect(en.diagnosticAnswered).toBe(1);
     expect(en.findings[0].counts).toEqual({answered:1,right:0,wrong:0,notSure:1});
     expect(en.teaching.completedLessons).toEqual(["A"]);
+    expect(en.teaching.explanations).toHaveLength(1);
+    expect(en.teaching.explanations[0].title).toBe(report.completedApproaches[0].title.en);
+    expect(af.teaching.explanations[0].title).toBe(report.completedApproaches[0].title.af);
     expect(en.teaching.totalGuided).toBe(2);
     expect(en.teaching.totalIndependent).toBe(2);
     expect(en.teaching.rounds[0].independent.right).toBe(2);
@@ -74,6 +77,27 @@ describe("FD3 parent report and learning plan", () => {
       expect(r.findings).toHaveLength(1);
       expect(r.masteryConfirmed).toBe(false);
     }
+  });
+  it("renders a named pattern only when FD1 reports repeated supporting evidence", () => {
+    let found = 0;
+    for(let seed=1;seed<=20;seed++){
+      const s=make({seed,eligibleSkills:["FR6-EQUIV"]});
+      for(let i=0;i<8;i++){
+        const q=s.nextForServer();if(!q)break;
+        const wrong=Object.entries(q.content.wrong).find(([,v])=>v==="EQUIV_ADDS_SAME_NUMBER");
+        s.submit(q.id,wrong?.[0]??q.content.answer);
+      }
+      s.stop();
+      const raw=s.report();
+      const report=buildFirstDayParentReport(raw);
+      if(raw.diagnostic.findings[0].possibleMixUp==="EQUIV_ADDS_SAME_NUMBER"){
+        found++;
+        expect(report.findings[0].possiblePattern).toContain("adding the same number");
+        expect(report.findings[0].evidenceIds.length).toBeGreaterThanOrEqual(2);
+      }
+      expect(report.persistentMisconceptionConfirmed).toBe(false);
+    }
+    expect(found).toBeGreaterThan(0);
   });
   it("does not invent a weakness when all responses were correct", () => {
     const s=make();
