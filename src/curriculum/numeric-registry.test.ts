@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { CURRICULUM_VERSION_REGISTRY, REFERENCE_SOURCES } from "./version-registry-data";
+import type { CurriculumVersionRecord } from "./version-registry";
+import {
+  numericRegistryReport,
+  numericReportSummary,
+  RUNTIME_BLOCKED_REASON,
+} from "./numeric-registry-report";
 import {
   AFRIKAANS_TERMS,
   APPLICATION_CANDIDATES,
@@ -18,6 +24,7 @@ import {
   findAsciiMultiplication,
   parseMathsObjectiveCode,
   percentOfCents,
+  VERIFIED_OBJECTIVE_MEMBERSHIP,
   randToCents,
   resolveNumeric,
   validateNumericRegistry,
@@ -408,7 +415,65 @@ const withLimits = (
   skills: { ...base.skills, [skill]: { status: "sourced", limits } },
 });
 
-const APPROVED = [{ id: "caps-2027-g7-maths", status: "approved" }];
+/** A version record that passes every activation rule. Test fixture only. */
+function versionRecord(
+  id: string,
+  over: Partial<CurriculumVersionRecord> = {},
+): CurriculumVersionRecord {
+  const area = {
+    status: "complete" as const,
+    evidence: ["docs/review/fixture.md"],
+    openIssues: [] as string[],
+  };
+  const qualityEvidence: CurriculumVersionRecord["qualityEvidence"] = {
+    sourceAlignment: area,
+    contentAudit: area,
+    bilingualVerification: area,
+    mathematicalAccuracy: area,
+    ageAppropriateWording: area,
+    simulatedLearnerReasoning: area,
+    learnerUsability: area,
+    technicalValidation: area,
+  };
+  return {
+    id,
+    academicYear: REGISTRY_YEAR,
+    grades: [7],
+    subjects: ["MATH"],
+    sourceAtp: "fixture ATP",
+    sources: [
+      {
+        id: "fixture-atp",
+        title: "Fixture ATP",
+        path: "docs/sources/fixture.pdf",
+        sha256: "a".repeat(64),
+        role: "official_atp",
+      },
+    ],
+    missingSources: [],
+    status: "approved",
+    isActive: true,
+    gates: {
+      sourcesVerified: true,
+      contentAudited: true,
+      educationalQualityAssured: true,
+      founderApproved: true,
+    },
+    qualityEvidence,
+    educatorFeedback: [],
+    notes: [],
+    ...over,
+  };
+}
+
+const APPROVED = [versionRecord("caps-2027-g7-maths")];
+const MEMBERS = { "caps-2027-g7-maths": new Set(["MA-G7-T1-01-02"]) };
+/** Runtime authorisation with the membership map the fixtures use. */
+const authorise = (
+  r: RuntimeRequest,
+  policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
+  versions: readonly CurriculumVersionRecord[] = APPROVED,
+) => authoriseNumeric(r, policies, versions, MEMBERS);
 
 const req = (over: Partial<RuntimeRequest> = {}): RuntimeRequest => ({
   academicYear: REGISTRY_YEAR,
@@ -581,7 +646,7 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
   });
 
   it("refuses an approved version when the lookup has no bound (coverage is not permission)", () => {
-    const r = authoriseNumeric(req({ operation: "comparing" }), NUMERIC_POLICIES, APPROVED);
+    const r = authorise(req({ operation: "comparing" }), NUMERIC_POLICIES, APPROVED);
     expect(r.status === "refused" && r.reason).toContain("confirmed_no_bound");
   });
 
@@ -592,7 +657,7 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
       [bLimit({ value: 50, operation: "comparing", measure: "denominator_max" })],
       { versionIds: ["caps-2027-g7-maths"] },
     );
-    const r = authoriseNumeric(req(), [linked], APPROVED);
+    const r = authorise(req(), [linked], APPROVED);
     expect(r.status === "permitted" && r.bound.value).toBe(50);
   });
 
@@ -605,7 +670,7 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
         versionIds: [],
       },
     );
-    const r = authoriseNumeric(req(), [unlinked], APPROVED);
+    const r = authorise(req(), [unlinked], APPROVED);
     expect(r.status === "refused" && r.reason).toContain("is linked to curriculum version");
   });
 
@@ -625,7 +690,7 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
       ],
       { versionIds: ["caps-2027-g7-maths"] },
     );
-    const r = authoriseNumeric(req(), [provisional], APPROVED);
+    const r = authorise(req(), [provisional], APPROVED);
     expect(r.status === "refused" && r.reason).toContain("provisional offline");
   });
 
@@ -645,18 +710,18 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
       ],
       { versionIds: ["caps-2027-g7-maths"] },
     );
-    expect(authoriseNumeric(req(), [accepted], APPROVED).status).toBe("permitted");
+    expect(authorise(req(), [accepted], APPROVED).status).toBe("permitted");
     expect(
-      authoriseNumeric(req(), [accepted], [{ id: "caps-2027-g7-maths", status: "draft" }]).status,
+      authorise(
+        req(),
+        [accepted],
+        [versionRecord("caps-2027-g7-maths", { status: "draft", isActive: false })],
+      ).status,
     ).toBe("refused");
   });
 
   it("refuses an unknown curriculum version", () => {
-    const r = authoriseNumeric(
-      req({ curriculumVersionId: "not-a-version" }),
-      NUMERIC_POLICIES,
-      APPROVED,
-    );
+    const r = authorise(req({ curriculumVersionId: "not-a-version" }), NUMERIC_POLICIES, APPROVED);
     expect(r.status === "refused" && r.reason).toContain("is not in the registry");
   });
 
@@ -670,17 +735,13 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
       { role: undefined },
     ];
     for (const over of cases) {
-      const r = authoriseNumeric(
-        { ...req(), ...over } as RuntimeRequest,
-        NUMERIC_POLICIES,
-        APPROVED,
-      );
+      const r = authorise({ ...req(), ...over } as RuntimeRequest, NUMERIC_POLICIES, APPROVED);
       expect(r.status, JSON.stringify(over)).toBe("refused");
     }
   });
 
   it("refuses a request whose objective is in another term", () => {
-    const r = authoriseNumeric(req({ term: 2 }), NUMERIC_POLICIES, APPROVED);
+    const r = authorise(req({ term: 2 }), NUMERIC_POLICIES, APPROVED);
     expect(r.status === "refused" && r.reason).toContain("is in term 1");
   });
 });
@@ -815,8 +876,18 @@ describe("CRA5C.3: integer-cent money", () => {
   it("is exact at the largest amount, where a floating-point product would lose cents", () => {
     // 1% of R999 999 999.99 is 1 000 000 000 cents (half up from 999 999 999.99).
     expect(percentOfCents(MAX_RAND_CENTS, 100)).toBe(1_000_000_000);
-    // 10 000% of the largest amount, exactly.
-    expect(percentOfCents(MAX_RAND_CENTS, MAX_PERCENT_HUNDREDTHS)).toBe(MAX_RAND_CENTS * 100);
+  });
+
+  it("refuses a result above the money ceiling, even when both inputs are in range", () => {
+    // 10 000% of the largest amount would be 100 times the ceiling: refused, not returned.
+    expect(percentOfCents(MAX_RAND_CENTS, MAX_PERCENT_HUNDREDTHS)).toBeNull();
+    // 100.01% of the largest amount is just above the ceiling: refused.
+    expect(percentOfCents(MAX_RAND_CENTS, 10001)).toBeNull();
+  });
+
+  it("allows a result exactly at the ceiling", () => {
+    expect(percentOfCents(MAX_RAND_CENTS, 10000)).toBe(MAX_RAND_CENTS);
+    expect(percentOfCents(MAX_RAND_CENTS - 1, 10000)).toBe(MAX_RAND_CENTS - 1);
   });
 
   it("refuses out-of-range inputs to percentOfCents", () => {
@@ -1070,5 +1141,233 @@ describe("the validator refuses bad registry entries", () => {
       ),
     ).toMatch(/needs objective codes/);
     expect(validateNumericRegistry([base, base]).join(" ")).toMatch(/duplicate policy/);
+  });
+});
+
+describe("CRA5D: runtime safeguards", () => {
+  const gradeBounds = (limits: Limit[]) =>
+    withLimits(g7, "fractions", limits, { versionIds: ["caps-2027-g7-maths"] });
+
+  it("1. refuses a version that passes status but fails a gate, is inactive, or is a different year, grade or subject", () => {
+    const cases: [CurriculumVersionRecord, string][] = [
+      [
+        versionRecord("caps-2027-g7-maths", {
+          gates: { ...versionRecord("x").gates, founderApproved: false },
+        }),
+        'gate "founderApproved" not passed',
+      ],
+      [versionRecord("caps-2027-g7-maths", { isActive: false }), "not usable"],
+      [versionRecord("caps-2027-g7-maths", { academicYear: 2026 }), "is for 2026"],
+      [versionRecord("caps-2027-g7-maths", { grades: [6] }), "does not cover Grade 7"],
+      [versionRecord("caps-2027-g7-maths", { subjects: ["ENG"] }), "does not cover Mathematics"],
+      [
+        versionRecord("caps-2027-g7-maths", {
+          qualityEvidence: {
+            ...versionRecord("x").qualityEvidence,
+            contentAudit: { status: "partial", evidence: [], openIssues: [] },
+          },
+        }),
+        "quality evidence",
+      ],
+    ];
+    for (const [version, text] of cases) {
+      const linked = gradeBounds([
+        bLimit({ value: 50, operation: "comparing", measure: "denominator_max" }),
+      ]);
+      const r = authorise(req(), [linked], [version]);
+      expect(r.status, text).toBe("refused");
+      expect(r.status === "refused" && r.reason).toContain(text);
+    }
+  });
+
+  it("1b. a retired version is never usable, even when everything else passes", () => {
+    const linked = gradeBounds([
+      bLimit({ value: 50, operation: "comparing", measure: "denominator_max" }),
+    ]);
+    const r = authorise(
+      req(),
+      [linked],
+      [versionRecord("caps-2027-g7-maths", { status: "retired", isActive: false })],
+    );
+    expect(r.status).toBe("refused");
+  });
+
+  it("2. refuses an objective code that is well formed but not verified in the version", () => {
+    const linked = gradeBounds([
+      bLimit({ value: 50, operation: "comparing", measure: "denominator_max" }),
+    ]);
+    const r = authoriseNumeric(req(), [linked], APPROVED, {});
+    expect(r.status === "refused" && r.reason).toContain(
+      "not verified as part of curriculum version",
+    );
+    const other = authoriseNumeric(
+      req({ objectiveCode: "MA-G7-T1-09-09" }),
+      [linked],
+      APPROVED,
+      MEMBERS,
+    );
+    expect(other.status === "refused" && other.reason).toContain("not verified");
+  });
+
+  it("2b. the live membership map is empty, so no objective is verified yet", () => {
+    expect(Object.keys(VERIFIED_OBJECTIVE_MEMBERSHIP)).toHaveLength(0);
+  });
+
+  it("3. an objective-specific bound cannot loosen a grade-level bound", () => {
+    const gradeLevel = gradeBounds([
+      bLimit({ value: 20, operation: null, measure: "denominator_max" }),
+    ]);
+    const objective: GradeNumericPolicy = {
+      ...g7,
+      scope: "objective",
+      objectiveCodes: ["MA-G7-T1-01-02"],
+      versionIds: ["caps-2027-g7-maths"],
+      skills: {
+        ...g7.skills,
+        fractions: {
+          status: "sourced",
+          limits: [bLimit({ value: 50, operation: null, measure: "denominator_max" })],
+        },
+      },
+    };
+    const r = resolveNumeric(
+      ctx(7, "fractions", null, {
+        objectiveCode: "MA-G7-T1-01-02",
+        term: 1,
+        curriculumVersionId: "caps-2027-g7-maths",
+      }),
+      [gradeLevel, objective],
+    );
+    expect(r.status === "bounded" && r.strictest.value).toBe(20);
+  });
+
+  it("3b. a grade-level restriction is still applied when an objective policy is selected", () => {
+    const restriction = bLimit({
+      basis: "official_restriction",
+      value: null,
+      measure: "none",
+      operation: null,
+      quote: "restriction fixture",
+    });
+    const gradeLevel = gradeBounds([
+      restriction,
+      bLimit({ value: 100, operation: null, measure: "denominator_max" }),
+    ]);
+    const objective: GradeNumericPolicy = {
+      ...g7,
+      scope: "objective",
+      objectiveCodes: ["MA-G7-T1-01-02"],
+      versionIds: ["caps-2027-g7-maths"],
+      skills: {
+        ...g7.skills,
+        fractions: {
+          status: "sourced",
+          limits: [bLimit({ value: 500, operation: null, measure: "denominator_max" })],
+        },
+      },
+    };
+    const r = resolveNumeric(
+      ctx(7, "fractions", null, { objectiveCode: "MA-G7-T1-01-02", term: 1 }),
+      [gradeLevel, objective],
+    );
+    expect(r.status === "bounded" && r.restrictions.map((l) => l.quote)).toContain(
+      "restriction fixture",
+    );
+    expect(r.status === "bounded" && r.strictest.value).toBe(100);
+  });
+
+  it("3c. an objective policy cannot stand alone when the grade-level evidence is not sourced", () => {
+    const gradeLevel: GradeNumericPolicy = {
+      ...g7,
+      skills: { ...g7.skills, fractions: { status: "not_yet_sourced", reason: "fixture" } },
+    };
+    const objective: GradeNumericPolicy = {
+      ...g7,
+      scope: "objective",
+      objectiveCodes: ["MA-G7-T1-01-02"],
+      skills: {
+        ...g7.skills,
+        fractions: {
+          status: "sourced",
+          limits: [bLimit({ value: 50, operation: null, measure: "denominator_max" })],
+        },
+      },
+    };
+    const r = resolveNumeric(
+      ctx(7, "fractions", null, { objectiveCode: "MA-G7-T1-01-02", term: 1 }),
+      [gradeLevel, objective],
+    );
+    expect(r.status === "missing_evidence" && r.reason).toContain("cannot stand alone");
+  });
+
+  it("4. an operation available only in another term gets no permission from general bounds", () => {
+    const limits = [
+      bLimit({
+        value: 100,
+        operation: "division",
+        terms: [2],
+        measure: "denominator_max",
+        role: "any",
+      }),
+      bLimit({ value: 999, operation: null, measure: "denominator_max" }),
+    ];
+    const policies = [gradeBounds(limits)];
+    const inTerm1 = resolveNumeric(
+      ctx(7, "fractions", "division", { term: 1, objectiveCode: "MA-G7-T1-01-02" }),
+      policies,
+    );
+    expect(inTerm1.status).toBe("missing_evidence");
+    expect(inTerm1.status === "missing_evidence" && inTerm1.reason).toContain(
+      "not available in term 1",
+    );
+    const inTerm2 = resolveNumeric(ctx(7, "fractions", "division", { term: 2 }), policies);
+    expect(inTerm2.status === "bounded" && inTerm2.strictest.value).toBe(100);
+  });
+
+  it("4b. a term-restricted rule is not silently dropped when no term is stated", () => {
+    const limits = [
+      bLimit({ value: 100, operation: "division", terms: [2], measure: "denominator_max" }),
+      bLimit({ value: 999, operation: null, measure: "denominator_max" }),
+    ];
+    const policies = [gradeBounds(limits)];
+    const noTerm = resolveNumeric(ctx(7, "fractions", "division", { term: null }), policies);
+    expect(noTerm.status === "missing_evidence" && noTerm.reason).toContain("state the term");
+    const noTermGeneral = resolveNumeric(ctx(7, "fractions", null, { term: null }), policies);
+    expect(noTermGeneral.status).toBe("missing_evidence");
+  });
+
+  it("4c. a general bound with no term-restricted rule still answers when no term is stated", () => {
+    const policies = [
+      gradeBounds([bLimit({ value: 999, operation: null, measure: "denominator_max" })]),
+    ];
+    const r = resolveNumeric(ctx(7, "fractions", null, { term: null }), policies);
+    expect(r.status === "bounded" && r.strictest.value).toBe(999);
+  });
+});
+
+describe("CRA5D: read-only report", () => {
+  it("has one row per grade and skill, every row blocked, and totals that add up", () => {
+    const rows = numericRegistryReport();
+    expect(rows).toHaveLength(GRADES.length * NUMERIC_SKILLS.length);
+    const summary = numericReportSummary(rows);
+    expect(summary.rows).toBe(rows.length);
+    expect(summary.sourced + summary.notYetSourced).toBe(rows.length);
+    expect(summary.runtimeBlocked).toBe(rows.length);
+    expect(rows.every((r) => r.runtime === "blocked")).toBe(true);
+  });
+
+  it("shows coverage-only skills as sourced with no bound, and some skills with a bound", () => {
+    const rows = numericRegistryReport();
+    // Grade 7 fractions are sourced for coverage ("extend to thousandths"), with no generation bound.
+    const g7Fractions = rows.find((r) => r.grade === 7 && r.skill === "fractions");
+    expect(g7Fractions?.status).toBe("sourced");
+    expect(g7Fractions?.boundCount).toBe(0);
+    expect(rows.some((r) => r.boundCount > 0)).toBe(true);
+    const none = numericRegistryReport([]);
+    expect(none.every((r) => r.status === "not_yet_sourced" && r.boundCount === 0)).toBe(true);
+  });
+
+  it("reports the blocked reason as a CRA6 dependency", () => {
+    expect(RUNTIME_BLOCKED_REASON).toContain("CRA6");
   });
 });

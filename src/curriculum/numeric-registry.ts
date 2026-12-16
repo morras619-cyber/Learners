@@ -18,6 +18,7 @@
  * Pure functions and data only. No database, no clock, no environment variables.
  */
 import { CURRICULUM_VERSION_REGISTRY, REFERENCE_SOURCES } from "./version-registry-data";
+import { activationBlockers, isUsable, type CurriculumVersionRecord } from "./version-registry";
 
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export const GRADES: readonly Grade[] = [1, 2, 3, 4, 5, 6, 7];
@@ -1488,23 +1489,55 @@ export function resolveNumeric(
       reason: `no numeric policy is linked to curriculum version ${ctx.curriculumVersionId}`,
     };
   }
-  const s = policy.skills[ctx.skill];
-  if (s.status === "not_yet_sourced") return { status: "missing_evidence", reason: s.reason };
+  const own = policy.skills[ctx.skill];
+  if (own.status === "not_yet_sourced") return { status: "missing_evidence", reason: own.reason };
+
+  // An objective-specific policy adds to the grade-level rules. It never replaces them, so a grade
+  // restriction or bound always still applies. The grade-level evidence for the skill must exist.
+  let allLimits = own.limits;
+  if (policy.scope === "objective") {
+    const general = policies.find(
+      (p) => p.grade === ctx.grade && p.academicYear === ctx.academicYear && p.scope === "grade",
+    );
+    const gradeSkill = general?.skills[ctx.skill];
+    if (!gradeSkill || gradeSkill.status === "not_yet_sourced")
+      return {
+        status: "missing_evidence",
+        reason: `grade-level evidence for ${ctx.skill} is not sourced, so objective ${ctx.objectiveCode ?? ""} cannot stand alone`,
+      };
+    allLimits = [...own.limits, ...gradeSkill.limits];
+  }
 
   const termOk = (l: Limit) => l.terms === null || (ctx.term != null && l.terms.includes(ctx.term));
-  const limits = s.limits.filter(termOk);
   const op = ctx.operation ?? null;
+  const applies = (l: Limit) => op === null || l.operation === null || l.operation === op;
 
-  if (op !== null && !s.limits.some((l) => l.operation === op)) {
+  // A term-restricted rule that applies here cannot be read without a term. Dropping it would let
+  // the general rules answer for a term the rule covers, so the lookup stops and asks for the term.
+  if (ctx.term == null && allLimits.some((l) => l.terms !== null && applies(l)))
+    return {
+      status: "missing_evidence",
+      reason: `a rule for ${ctx.skill}${op ? ` (${op})` : ""} depends on the term; state the term`,
+    };
+  const limits = allLimits.filter(termOk);
+
+  if (op !== null && !allLimits.some((l) => l.operation === op)) {
     return {
       status: "missing_evidence",
       reason: `operation "${op}" is not listed for Grade ${ctx.grade} ${ctx.skill}`,
     };
   }
+  // An operation listed only for other terms is unavailable in this term. General rules must not
+  // give it permission.
+  if (op !== null && !limits.some((l) => l.operation === op)) {
+    return {
+      status: "missing_evidence",
+      reason: `operation "${op}" is not available in term ${String(ctx.term)} for Grade ${ctx.grade} ${ctx.skill}`,
+    };
+  }
   // With no operation stated, every rule for the skill applies (the strictest bound wins). Filtering
   // to operation-free rules here would silently drop operation-specific bounds: a fail-open error.
-  const relevant =
-    op === null ? limits : limits.filter((l) => l.operation === null || l.operation === op);
+  const relevant = op === null ? limits : limits.filter(applies);
   const roleOk = (l: Limit) => ctx.role == null || l.role === "any" || l.role === ctx.role;
   const bounds = relevant.filter(
     (l) =>
@@ -1548,6 +1581,15 @@ export function resolveNumeric(
   };
 }
 
+/**
+ * Which objective codes each curriculum version has been verified to contain: version id -> codes.
+ * Empty on purpose. A code's format is not evidence that the version contains it, and the
+ * per-version topic maps that would show this are CRA6 work. Until a version has verified
+ * membership here, `authoriseNumeric` refuses every objective in it.
+ */
+export type ObjectiveMembership = Readonly<Record<string, ReadonlySet<string>>>;
+export const VERIFIED_OBJECTIVE_MEMBERSHIP: ObjectiveMembership = {};
+
 export type Authorisation =
   | {
       status: "permitted";
@@ -1558,7 +1600,9 @@ export type Authorisation =
 
 /**
  * Runtime generation permission. Every field of `RuntimeRequest` is required. Refused unless:
- * - the curriculum version is in the registry and approved;
+ * - the curriculum version is in the registry and usable (`isUsable`: active, approved, every gate
+ *   passed, quality evidence complete, an official source), and it covers the year, grade and maths;
+ * - the objective code is verified as a member of that version (`membership`). A code's format is not evidence;
  * - the lookup is `bounded` for the measure and role asked for;
  * - the strictest bound is an official maximum or a founder-accepted application limit. A
  *   `provisional_offline` value never becomes a permission.
@@ -1568,7 +1612,8 @@ export type Authorisation =
 export function authoriseNumeric(
   req: RuntimeRequest,
   policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
-  versions: readonly { id: string; status: string }[] = CURRICULUM_VERSION_REGISTRY,
+  versions: readonly CurriculumVersionRecord[] = CURRICULUM_VERSION_REGISTRY,
+  membership: ObjectiveMembership = VERIFIED_OBJECTIVE_MEMBERSHIP,
 ): Authorisation {
   const refuse = (reason: string): Authorisation => ({ status: "refused", reason });
   if (!req.curriculumVersionId) return refuse("no curriculum version given");
@@ -1580,8 +1625,27 @@ export function authoriseNumeric(
   const version = versions.find((v) => v.id === req.curriculumVersionId);
   if (!version)
     return refuse(`curriculum version ${req.curriculumVersionId} is not in the registry`);
-  if (version.status !== "approved")
-    return refuse(`curriculum version ${version.id} is ${version.status}, not approved`);
+  // The full activation rules (status, gates, quality evidence, official source), not just "approved".
+  // A grandfathered record is usable but is never judged by those rules, so it also needs no blockers.
+  const blockers = activationBlockers(version);
+  if (!isUsable(version) || blockers.length > 0)
+    return refuse(
+      `curriculum version ${version.id} is not usable: ${blockers[0] ?? "it is not active"}`,
+    );
+  if (version.academicYear !== req.academicYear)
+    return refuse(
+      `curriculum version ${version.id} is for ${version.academicYear}, not ${req.academicYear}`,
+    );
+  if (!version.grades.includes(req.grade))
+    return refuse(`curriculum version ${version.id} does not cover Grade ${req.grade}`);
+  if (!version.subjects.includes("MATH"))
+    return refuse(`curriculum version ${version.id} does not cover Mathematics`);
+  // An objective code is only a format until the version is shown to contain it.
+  const members: ReadonlySet<string> | undefined = membership[version.id];
+  if (!members?.has(req.objectiveCode))
+    return refuse(
+      `objective ${req.objectiveCode} is not verified as part of curriculum version ${version.id} (membership evidence missing)`,
+    );
 
   const r = resolveNumeric(req, policies);
   if (r.status !== "bounded") return refuse(`${r.status}: ${r.reason}`);
@@ -1711,7 +1775,8 @@ export function percentOfCents(cents: number, percentHundredths: number): number
     return null;
   const product = BigInt(cents) * BigInt(percentHundredths) + BigInt(5000);
   const result = Number(product / BigInt(10000));
-  return Number.isSafeInteger(result) ? result : null;
+  // The result is money too: a result above the ceiling is refused, not returned.
+  return Number.isSafeInteger(result) && result <= MAX_RAND_CENTS ? result : null;
 }
 
 /** Where the letter x is used between numbers ("3 x 4"). Such a multiplication must use ×. */

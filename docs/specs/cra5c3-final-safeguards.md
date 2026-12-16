@@ -106,3 +106,11 @@ Run on `learners-cra5a-academic-calendar` after these changes:
 2. Confirm that runtime generation stays refused until a curriculum version is approved. Nothing in the registry is approved today.
 3. Confirm the Grade 1–3 application safeguards (100, 200, 1000) as founder-accepted. They are refused at runtime until they are linked to an approved version.
 4. Confirm the money ceiling of R999 999 999.99 for the helpers. It is a technical ceiling, not a curriculum rule.
+
+## Update after CRA5D (read-only)
+
+The five safeguards raised after CRA5C.3 are implemented in CRA5D. Acceptance criteria and test names: `docs/specs/cra5d-acceptance-criteria.md`.
+
+- `percentOfCents` now also refuses a **result** above `MAX_RAND_CENTS`. Section 4 above described the input check only; the result check is the addition.
+- `authoriseNumeric` now uses `isUsable` and the activation blockers, and checks year, grade and subject. Objective membership is required.
+- Objective policies add to grade-level limits. Term-specific operations are refused in terms where they are not listed, and a missing term stops the lookup when a term-restricted rule applies.

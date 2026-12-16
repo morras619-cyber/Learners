@@ -18,7 +18,8 @@ The registry answers two questions. Neither answer alone allows generation.
 | `missing_evidence`   | Not checked, the year is not covered, the version is not linked, the term or objective does not match, or the operation is not listed. | **Refused.**              |
 
 2. **Runtime generation authorisation** — `authoriseNumeric(request, policies?, versions?)`. Every field of `RuntimeRequest` is required: curriculum version, term (1–4), objective code, operation, measure and role. It permits generation only when:
-   - the curriculum version is in the registry **and approved** (nothing is approved yet, so every request is refused today);
+   - the curriculum version is in the registry and usable (active, approved, every gate passed, quality evidence complete, an official source), and covers the year, grade and maths (CRA5D);
+   - the objective code is verified as a member of that version in `VERIFIED_OBJECTIVE_MEMBERSHIP` (empty today, so every request is refused, CRA5D);
    - the lookup is `bounded` for the measure and role asked for;
    - the strictest bound is an official maximum or a **founder-accepted** application limit. A `provisional_offline` value is never a permission.
 
@@ -120,7 +121,7 @@ Grades 4–7 refuse every whole-number generation until a bound is approved. The
 - Every amount is an integer number of cents. The largest amount the helpers accept is `MAX_RAND_CENTS` = 99 999 999 999 cents (R999 999 999.99). This is a technical ceiling for the helpers, not a curriculum limit.
 - `randToCents(text)` takes "12", "12.5", "12.50" or "12,50". The Afrikaans decimal comma and the English decimal point give the same value. Refused: a rand sign, thousands separators, a third decimal place, negatives, empty or oversize text, and amounts above the ceiling. It uses string arithmetic, not floating point.
 - `centsToRandText(cents, locale = "en")` returns "R12.50" (English) or "R12,50" (Afrikaans). Only the decimal mark changes; the stored value does not. No thousands separators. Refused: non-integers, negatives, unsafe numbers and amounts above the ceiling.
-- `percentOfCents(cents, percentHundredths)` rounds **half up** to whole cents, so a half cent goes to the higher cent (0.5 → 1, 0.4999 → 0). The percentage is given times 100 (12.5% = 1250). It is calculated with BigInt, so the product cannot lose precision. The percentage ceiling is `MAX_PERCENT_HUNDREDTHS` (10 000%). Out-of-range inputs return null.
+- `percentOfCents(cents, percentHundredths)` rounds **half up** to whole cents, so a half cent goes to the higher cent (0.5 → 1, 0.4999 → 0). The percentage is given times 100 (12.5% = 1250). It is calculated with BigInt, so the product cannot lose precision. The percentage ceiling is `MAX_PERCENT_HUNDREDTHS` (10 000%). Out-of-range inputs return null, and so does a result above `MAX_RAND_CENTS` (CRA5D), so a percentage can never produce an amount the helpers cannot show.
 
 ## Gaps: missing evidence, not permission (CRA5C.3)
 
@@ -151,7 +152,7 @@ The Pizza Shop denominator ranges are kept as **provisional offline generator se
 ## Checks
 
 - `resolveNumeric(context, policies?)`: the annual lookup described above.
-- `authoriseNumeric(request, policies?, versions?)`: runtime permission, which refuses unless the version is approved and the bound is official or founder-accepted.
+- `authoriseNumeric(request, policies?, versions?, membership?)`: runtime permission, which refuses unless the version is usable, the objective is verified in it, and the bound is official or founder-accepted.
 - `selectPolicy(context, policies?)`: the one policy for a context. It refuses a mismatched objective, a mismatched term, a non-maths code, and two policies claiming one objective.
 - `checkWholeNumber(grade, n, operation?, role?)`: lookup-based, fails closed.
 - `validateNumericRegistry()`: refuses: an official limit without a quote or registered source; an official maximum without a value; an application limit without an approval, with an official source, or without a value; an approval on an official rule; an unknown version id; a gap without a reason; duplicate policies; objective scope without codes; grade scope with objective codes; an objective code that is not a maths code, or belongs to another grade; a rule with no measure that has a value; a role other than `any` on a non-range rule.
@@ -180,3 +181,12 @@ The Pizza Shop denominator ranges are kept as **provisional offline generator se
 - No question, template, objective, skill identity or learner record changed.
 - No curriculum activated. No database change. No deployment. No change to `learners-mobile-development`.
 - No educator or founder approval recorded. Educator feedback is optional and is not a gate.
+
+## CRA5D changes (read-only stage)
+
+- **Authorisation** now uses `isUsable` and `activationBlockers` on the full version record, not a status check. It also checks academic year, grade and the `MATH` subject.
+- **Objective membership** is required. `VERIFIED_OBJECTIVE_MEMBERSHIP` is empty, so runtime stays refused.
+- **Objective policies** add to the grade-level rules and never replace them. Grade-level evidence must be sourced.
+- **Term rules**: an operation listed only for other terms is refused. With no term stated, a term-restricted rule that applies stops the lookup and asks for the term.
+- **Money**: `percentOfCents` refuses a result above `MAX_RAND_CENTS`.
+- **Report**: `src/curriculum/numeric-registry-report.ts` (pure, read-only). Acceptance criteria: `docs/specs/cra5d-acceptance-criteria.md`. Open source and content items: `docs/specs/cra6-reconciliation-register.md`.
