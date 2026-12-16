@@ -43,4 +43,15 @@ function grade6Review(q){
  if(q.kind==="equivalent"||q.kind==="conversion"||q.kind==="compare")stage="order-card-calculation";
  return {...c,stage,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
 }
-module.exports={classify,foundationReview,intermediateReview,grade6Review};
+function grade7Review(q){
+ const c=classify(q);if(c.grade!==7)throw Error("Grade 7 review only");
+ const issues=[],limitations=[];
+ if(q.objectiveCode==="G7-T1-03-06"&&q.kind==="equivalent")issues.push("G7-01: missing-numerator equivalence is prerequisite practice, not direct evidence of adding or subtracting fractions under this objective");
+ if(q.objectiveCode==="G7-T1-04-12"&&q.kind==="conversion")limitations.push("G7-02: fraction-to-percentage only; other conversion directions and decimal equivalence not generated");
+ if(q.kind==="multiplyFraction")limitations.push("G7-03: two proper fractions only; whole-number and mixed-number multiplication not generated");
+ if(q.kind==="discount")limitations.push("G7-04: final price after percentage decrease only; increases, profit, loss and other financial contexts not generated");
+ let stage=c.stage;
+ if(["equivalent","conversion","percent","unrelatedAdd"].includes(q.kind))stage="order-card-calculation";
+ return {...c,stage,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,limitations,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
+}
+module.exports={classify,foundationReview,intermediateReview,grade6Review,grade7Review};

@@ -78,7 +78,7 @@ function makePool(policy,mappingId){
       for(const [n,d,otherN,otherD] of [[1,2,2,4],[2,4,1,2]])add(n+"-"+d,{n,d,otherN,otherD},rat(otherN,otherD),"Look at the coloured part of this pizza. Choose the picture with the same amount coloured in.","Kyk na die ingekleurde deel van hierdie pizza. Kies die prent met ewe veel pizza ingekleur.",{kind:"equivalentDiagrams",parts:d,highlight:n,targetParts:otherD,answerRepresentation:"words",answerLabel:{en:wordFraction(otherN,otherD,false),af:wordFraction(otherN,otherD,true)}});
     }else for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=p.maxFactor&&d*factor<=100;factor++){
       if(gcd(n,d)!==1)continue;
-      add(n+"-"+d+"-"+factor,{n,d,target:d*factor},integer(n*factor),g===4||g===5?`An order card shows ${frac(n,d)} of a pizza. Complete the equivalent fraction with denominator ${d*factor}. What is the missing numerator?`:`Write ${frac(n,d)} of a pizza as an equivalent fraction with denominator ${d*factor}. Find its numerator.`,g===4||g===5?`’n Bestelkaart wys ${frac(n,d)} van ’n pizza. Voltooi die ekwivalente breuk met noemer ${d*factor}. Watter teller ontbreek?`:`Skryf ${frac(n,d)} van ’n pizza as ’n ekwivalente breuk met noemer ${d*factor}. Bepaal die teller.`);
+      add(n+"-"+d+"-"+factor,{n,d,target:d*factor},integer(n*factor),`An order card shows ${frac(n,d)} of a pizza. Complete the equivalent fraction with denominator ${d*factor}. What is the missing numerator?`,`’n Bestelkaart wys ${frac(n,d)} van ’n pizza. Voltooi die ekwivalente breuk met noemer ${d*factor}. Watter teller ontbreek?`);
     }
   }else if(k==="portion"){
     for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=8;factor++){
@@ -107,8 +107,8 @@ function makePool(policy,mappingId){
           if(N<=0||(!mixed&&N>D)||(g===4&&k==="likeAdd"&&N===D))continue;
           const at=mixed?"2 "+frac(n,d):frac(n,d),bt=mixed?"1 "+frac(h,e):frac(h,e);
           const key=op+"-"+((op==="+"||op==="×")?[at,bt].sort():[at,bt]).join("-");
-          const en=op==="×"?`The shop has ${at} of a bag of cheese. Use ${bt} of that amount. What fraction of the full bag is used?`:op==="+"?mixed?`Two orders need ${at} and ${bt} pizzas. How many in total?`:`Put olives on ${at} of a pizza and on a separate part of ${bt}. What fraction of the pizza gets olives altogether?`:mixed?`The shop has ${at} pizzas and sells ${bt}. How much remains?`:`The shop has ${at} of a pizza and sells ${bt} of a whole pizza. What fraction remains?`;
-          const af=op==="×"?`Jy het ${at} van ’n sak kaas oor. Gebruik ${bt} van dié hoeveelheid. Watter breuk van ’n vol sak kaas gebruik jy?`:op==="+"?mixed?`Een bestelling vra vir ${at} pizzas en ’n ander vir ${bt} pizzas. Hoeveel pizzas moet jy altesaam maak?`:`Sit olywe op ${at} van ’n pizza en op ’n ander deel van ${bt}. Op watter breuk van die pizza moet jy altesaam olywe sit?`:mixed?`Daar is ${at} pizzas gereed om te verkoop. Jy verkoop ${bt} pizzas. Hoeveel pizzas bly oor?`:`Die winkel het ${at} van ’n pizza en verkoop ${bt} van ’n hele pizza. Watter breuk bly oor?`;
+          const en=op==="×"?`You have ${at} of a bag of grated cheese left. Use ${bt} of the remaining cheese. What fraction of a full bag will you use?`:op==="+"?mixed?`One order needs ${at} pizzas and another needs ${bt} pizzas. How many pizzas must you prepare altogether?`:`Put olives on ${at} of a pizza and on a separate part of ${bt}. What fraction of the pizza gets olives altogether?`:mixed?`You have ${at} pizzas ready to sell. You sell ${bt} pizzas. How many pizzas remain?`:`You have ${at} of a pizza left. A customer buys ${bt} of the original whole pizza. What fraction of the original pizza remains?`;
+          const af=op==="×"?`Jy het ${at} van ’n sak gerasperde kaas oor. Gebruik ${bt} van die oorblywende kaas. Watter breuk van ’n vol sak kaas gebruik jy?`:op==="+"?mixed?`Een bestelling vra vir ${at} pizzas en ’n ander vir ${bt} pizzas. Hoeveel pizzas moet jy altesaam maak?`:`Sit olywe op ${at} van ’n pizza en op ’n ander deel van ${bt}. Op watter breuk van die pizza moet jy altesaam olywe sit?`:mixed?`Daar is ${at} pizzas gereed om te verkoop. Jy verkoop ${bt} pizzas. Hoeveel pizzas bly oor?`:`Jy het ${at} van ’n pizza oor. ’n Klant koop ${bt} van die oorspronklike hele pizza. Watter breuk van die oorspronklike pizza bly oor?`;
           add(key,{a,d,b,e,op,mixed},rat(N,D),en,af);
         }
       }
@@ -117,20 +117,20 @@ function makePool(policy,mappingId){
     if(p.change!==true)throw Error("Expected percentage change");
     for(const percent of p.percents)for(let total=20;total<=Math.min(p.max,300);total+=10){
       const reduction=total*percent/100;if(!Number.isInteger(reduction))continue;
-      add(percent+"-"+total,{percent,total},integer(total-reduction),`A pizza order costs R${total}. The shop offers a ${percent}% discount. What is the new price?`,`’n Pizzabestelling kos R${total}. Die winkel bied ${percent}% afslag. Wat is die nuwe prys?`);
+      add(percent+"-"+total,{percent,total},integer(total-reduction),`A pizza order costs R${total} before the discount. The shop offers a ${percent}% discount. What is the price after the discount?`,`’n Pizzabestelling kos R${total} voor afslag. Die winkel bied ${percent}% afslag. Wat is die prys ná afslag?`);
     }
   }else if(k==="percent"||k==="conversion"){
     if(!p.pairs.includes("fp"))throw Error("Only fraction to percentage currently implemented");
     for(const d of ds)for(let n=1;n<d;n++){
       if(gcd(n,d)!==1||!Number.isInteger(n*100/d))continue;
-      add(n+"-"+d,{n,d},{kind:"percent",value:n*100/d},`What percentage of a pizza is ${frac(n,d)}?`,`Watter persentasie van ’n pizza is ${frac(n,d)}?`);
+      add(n+"-"+d,{n,d},{kind:"percent",value:n*100/d},`An order card shows ${frac(n,d)} of a pizza. What percentage of the whole pizza is that?`,`’n Bestelkaart wys ${frac(n,d)} van ’n pizza. Watter persentasie van die hele pizza is dit?`);
     }
   }else if(k==="decimal"){
     if(p.places!==3)throw Error("Expected Grade 7 precision");
     const fmt=(v,af)=>Math.floor(v/1000)+(af?",":".")+String(v%1000).padStart(3,"0");
     for(const a of [1250,1875,2375,3125,4625,5175])for(const b of [125,375,650,1125,1750,2250])for(const op of p.ops){
       const value=op==="+"?a+b:a-b;if(value<=0||Math.max(a,b,value)>p.maxWhole*1000)continue;
-      add(op+"-"+a+"-"+b,{a,b,op,scale:1000},{kind:"grams",value},op==="+"?`Combine ${fmt(a,false)} kg and ${fmt(b,false)} kg of flour. What is the total mass in kilograms?`:`There are ${fmt(a,false)} kg of flour. Use ${fmt(b,false)} kg. How many kilograms remain?`,op==="+"?`Jy meng ${fmt(a,true)} kg meel met ${fmt(b,true)} kg meel. Hoeveel kilogram meel het jy altesaam?`:`Daar is ${fmt(a,true)} kg meel. Gebruik ${fmt(b,true)} kg. Hoeveel kilogram bly oor?`,{kind:"decimal",places:3,unit:"kg"});
+      add(op+"-"+a+"-"+b,{a,b,op,scale:1000},{kind:"grams",value},op==="+"?`You mix ${fmt(a,false)} kg of flour with ${fmt(b,false)} kg of flour. How many kilograms of flour do you have altogether?`:`You have ${fmt(a,false)} kg of flour. You use ${fmt(b,false)} kg. How many kilograms of flour remain?`,op==="+"?`Jy meng ${fmt(a,true)} kg meel met ${fmt(b,true)} kg meel. Hoeveel kilogram meel het jy altesaam?`:`Daar is ${fmt(a,true)} kg meel. Gebruik ${fmt(b,true)} kg. Hoeveel kilogram bly oor?`,{kind:"decimal",places:3,unit:"kg"});
     }
   }else throw Error("Unsupported activity: "+k);
   if(!out.length)throw Error("Empty candidate mapping: "+mappingId);
