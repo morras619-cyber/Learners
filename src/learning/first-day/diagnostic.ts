@@ -141,6 +141,7 @@ export function createFirstDayDiagnostic(input: Scope) {
   validateScope(input);
   const scope: Scope = { ...input, eligibleSkills: [...input.eligibleSkills], avoid: new Set(input.avoid) };
   const history: Observation[] = [];
+  const exposed = new Set<string>();
   let pending: Question | null = null;
   let stopped = false;
   function nextForServer(): Question | null {
@@ -150,7 +151,7 @@ export function createFirstDayDiagnostic(input: Scope) {
     if (history.length >= 3 && history.slice(-3).every(x => x.notSure)) return null;
     for (const skill of skillOrder(scope, history)) {
       const q = choose(scope, history, skill);
-      if (q) { pending = q; return q; }
+      if (q) { pending = q; exposed.add(q.fingerprint); return q; }
     }
     return null;
   }
@@ -172,6 +173,8 @@ export function createFirstDayDiagnostic(input: Scope) {
       return { accepted:true as const }; // No feedback during diagnostic.
     },
     stop() { stopped = true; pending = null; },
+    /** Internal adapter only: includes a displayed but unanswered question. */
+    seenForServer() { return new Set(exposed); },
     report() {
       const results = findings(scope.eligibleSkills, history);
       const recommended = results.filter(f => f.status === "support-suggested" || f.status === "check-further")

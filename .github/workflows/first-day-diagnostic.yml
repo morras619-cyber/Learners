@@ -1,4 +1,4 @@
-name: First-day diagnostic FD1
+name: First-day diagnostic FD1-FD2
 on:
   push:
     branches: [wraggies-first-day-diagnostic]
@@ -15,5 +15,5 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - name: First-day diagnostic and existing engine regression
-        run: npx vitest run --project unit src/learning/first-day/diagnostic.test.ts src/learning/brain.test.ts src/learning/engine/policy.test.ts src/learning/packs/grade6-fractions.test.ts
+      - name: First-day diagnostic, teaching and existing engine regression
+        run: npx vitest run --project unit src/learning/first-day src/learning/brain.test.ts src/learning/engine/policy.test.ts src/learning/packs/grade6-fractions.test.ts
