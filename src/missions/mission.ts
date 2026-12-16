@@ -25,6 +25,7 @@ import { classTopicsForLearner, topicForLearner } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 import { addDays, dateToDay, dayToDate, daysBetween, todayInSA, weekdayOf } from "@/lib/calendar";
+import { allowsNewContent, dayKind, termForDay, type DayKind } from "@/lib/school-calendar";
 import { getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
 import { dueForMemory, startMemory } from "@/practice/activities";
@@ -133,17 +134,17 @@ async function topicsWithQuestions(
 }
 
 /**
- * The term by the calendar month. An approximation until school term dates are in the app
- * (flagged to the founder): January-March term 1, April-June 2, July-September 3, then 4.
+ * The school term on this day, from the school calendar (CRA5A). Null during school holidays
+ * and for years that are not in the calendar data.
  */
-export const termOf = (day: string) => Math.ceil(Number(day.slice(5, 7)) / 3);
+export const termOf = (day: string) => termForDay(day);
 
 /** Everything plan.ts needs about this child today. */
 export async function missionFacts(
   db: Db,
   learner: Learner,
   opts: Opts,
-): Promise<MissionInput & { showsDraft: boolean }> {
+): Promise<MissionInput & { showsDraft: boolean; calendarDay: DayKind }> {
   const now = opts.now ?? new Date();
   const today = todayInSA(now);
   const options: Options = learnerOptions(learner, opts.allowDraftContent);
@@ -281,12 +282,18 @@ export async function missionFacts(
     });
 
   // Something new: per subject, the first topic of this term not started yet, in ATP order.
+  // Only on a school day (CRA5A): holidays, public holidays and administrative days offer
+  // revision instead, and new content is never introduced automatically.
   const started = new Set(byTopic.keys());
-  const termTopics = await db.topic.findMany({
-    where: { ...topicFilter(options), term: { number: termOf(today) } },
-    select: { id: true, subject: { select: { code: true } } },
-    orderBy: [{ subject: { name: "asc" } }, { sortOrder: "asc" }],
-  });
+  const termNumber = termOf(today);
+  const termTopics =
+    termNumber === null || !allowsNewContent(today)
+      ? []
+      : await db.topic.findMany({
+          where: { ...topicFilter(options), term: { number: termNumber } },
+          select: { id: true, subject: { select: { code: true } } },
+          orderBy: [{ subject: { name: "asc" } }, { sortOrder: "asc" }],
+        });
   const fresh = termTopics.filter((t) => !started.has(t.id));
   const freshAskable = await topicsWithQuestions(
     db,
@@ -336,6 +343,7 @@ export async function missionFacts(
     secondsPerQuestion: secondsPerQuestion(answers.map((a) => a.timeTakenMs)),
     practisedToday: [...new Set(doneToday.map((d) => d.topicId))],
     showsDraft,
+    calendarDay: dayKind(today),
   };
 }
 

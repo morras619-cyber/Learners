@@ -156,9 +156,24 @@ describe("keeping the day's mission", () => {
     expect(facts.studyDay).toBe("extra");
   });
 
-  it("knows the term by the month (an approximation until term dates are in the app)", () => {
-    expect([termOf("2027-01-15"), termOf("2027-03-31"), termOf("2027-04-01")]).toEqual([1, 1, 2]);
-    expect([termOf("2027-09-30"), termOf("2027-10-01"), termOf("2027-12-31")]).toEqual([3, 4, 4]);
+  it("knows the term from the school calendar (no term during holidays)", () => {
+    // Term 1 ends 19 March, Term 2 starts 6 April, Term 3 ends 22 September, Term 4 starts 5 October.
+    expect([termOf("2027-01-15"), termOf("2027-03-19"), termOf("2027-03-31")]).toEqual([
+      1,
+      1,
+      null,
+    ]);
+    expect([termOf("2027-04-06"), termOf("2027-07-19"), termOf("2027-07-20")]).toEqual([
+      2,
+      null,
+      3,
+    ]);
+    expect([termOf("2027-09-22"), termOf("2027-09-30"), termOf("2027-10-05")]).toEqual([
+      3,
+      null,
+      4,
+    ]);
+    expect(termOf("2027-12-31")).toBeNull();
   });
 });
 
