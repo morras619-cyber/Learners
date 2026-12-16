@@ -38,3 +38,18 @@ test("addition retains a fraction answer and visual profiles avoid symbolic frac
   assert.equal(mathsFirstShare([1,2],true),"die helfte van die pizza");
   assert.equal(mathsFirstShare([1,1],false),"the whole pizza");
 });
+
+test("addition questions do not confuse operand count with slices or reveal the result in either language", () => {
+  for (const [parts, n] of [
+    [[[1,4],[1,2]],4],
+    [[[1,4],[1,4]],4],
+    [[[1,8],[1,4]],8],
+    [[[1,4],[1,4],[1,2]],4]
+  ]) {
+    const row = {id:1,parts};
+    const af = mathsFirstContext(row,n,"Aisha","Olywe","stacked",true);
+    const en = mathsFirstContext(row,n,"Aisha","Olives","stacked",false);
+    assert.deepEqual(af,{request:"Aisha wil olywe op die pizza hê.",count:"Die pizza het "+n+" ewe groot skywe.",prompt:"Watter breuk van die pizza moet altesaam olywe kry?"});
+    assert.deepEqual(en,{request:"Aisha wants olives on the pizza.",count:"The pizza has "+n+" equal slices.",prompt:"What fraction of the pizza gets olives in total?"});
+  }
+});

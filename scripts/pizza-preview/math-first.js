@@ -33,9 +33,9 @@ function mathsFirstContext(row, n, name, topping, notation, af) {
     ? (af ? name + " wil " + topping.toLowerCase() + " op die ingekleurde skywe hê." : name + " wants " + topping.toLowerCase() + " on the highlighted slices.")
     : mode === "portion"
       ? (af ? name + " wil " + topping.toLowerCase() + " op " + mathsFirstShare(row.parts[0], true) + " hê." : name + " wants " + topping.toLowerCase() + " on " + mathsFirstShare(row.parts[0], false) + ".")
-      : (af ? name + " wil " + topping.toLowerCase() + " op twee dele van die pizza hê." : name + " wants " + topping.toLowerCase() + " on two portions of the pizza.");
+      : (af ? name + " wil " + topping.toLowerCase() + " op die pizza hê." : name + " wants " + topping.toLowerCase() + " on the pizza.");
   const prompt = mode === "sum"
-    ? (af ? "Watter breuk van die pizza kry " + topping.toLowerCase() + "?" : "What fraction of the pizza gets " + topping.toLowerCase() + "?")
+    ? (af ? "Watter breuk van die pizza moet altesaam " + topping.toLowerCase() + " kry?" : "What fraction of the pizza gets " + topping.toLowerCase() + " in total?")
     : (af ? "Hoeveel skywe moet " + topping.toLowerCase() + " kry?" : "How many slices need " + topping.toLowerCase() + "?");
   return {request, count, prompt};
 }
