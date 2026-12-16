@@ -1,4 +1,6 @@
 # PS2A — Pizza Shop V2 curriculum audit and release gates
+
+> Policy update (16 December 2026): mandatory external educator approval is superseded by [Curriculum and educational quality assurance](curriculum-educational-quality-policy.md). Historical audit findings remain valid; unresolved source and quality issues remain blocked. No release or activation is granted.
 16 December 2026 | Status: PARTIAL PS2; technical inventory complete; curriculum release blocked.
 Baseline: mobile/assets/games/pizza-shop/Wraggies-Pizza-Shop-V2-integration.zip, SHA-256 5609eb673bacd51afbb514575dd26986416de4b5f24eb1785cccb2da766dd958; Git blob cfef875b134f919061e994b55126722d53dfc524. Retrieved exact archive from founder's library, extracted separately, compiled all 28 profiles and enumerated Progression.stages. npm test exited successfully (baseline and adaptive suites). No code, ZIP, database, deployment or reward changes.
 ## Source register (DBE, reviewed 2026-12-16)

@@ -1,4 +1,6 @@
 # PS2C.1 — Isolated Grade 6 maths generator
+
+> Policy update (16 December 2026): mandatory external educator approval is superseded by [Curriculum and educational quality assurance](curriculum-educational-quality-policy.md). Historical audit findings remain valid; unresolved source and quality issues remain blocked. No release or activation is granted.
 Status: implemented candidate only, not active. Source commit cbb01419e9c486dd221cebcc1748c9625ffc84e7.
 Purpose: exercise question construction from the existing Grade 6 Term 2 source snapshot while CRA5C develops the shared numerical registry. Not a second approved curriculum. Explicit source-set, grade, term, offline purpose and selected objective codes are required. Unknown selection fails closed. Candidate objective and diagnostic codes are traceable; no DB UUIDs or mastery claims.
 ## Inventory

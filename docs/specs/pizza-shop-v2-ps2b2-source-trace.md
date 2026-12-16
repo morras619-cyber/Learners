@@ -1,4 +1,6 @@
 # PS2B.2 — Source trace and diagnostic identity (partial)
+
+> Policy update (16 December 2026): mandatory external educator approval is superseded by [Curriculum and educational quality assurance](curriculum-educational-quality-policy.md). Historical audit findings remain valid; unresolved source and quality issues remain blocked. No release or activation is granted.
 Source commit 2c2ed302eb95c151ab04f5d7ec28a6ef545a451a; 2026-12-16. 70 activity links / 51 distinct objectives resolved to seven repository ATP transcriptions by topic code and objective ordinal, matching the spreadsheet builder's numbering scheme. Each trace records the source file, document, objective concept, page and topic week window. This verifies repository traceability, not the accuracy of all original PDFs.
 8 activity links have existing target diagnostic codes across six distinct Grade 6 skills. The diagnostic file is draft; codes are version-scoped. Other links remain objective-only, including Grade 4/5 earlier diagnostic skills, which are not standalone grade-target skills. No new UUID or stable skill ID is invented; no database access.
 ## Official checks on selected new documents

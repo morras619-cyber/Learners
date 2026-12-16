@@ -1,4 +1,6 @@
 # PS2B — Practice Centre traceability baseline (partial)
+
+> Policy update (16 December 2026): mandatory external educator approval is superseded by [Curriculum and educational quality assurance](curriculum-educational-quality-policy.md). Historical audit findings remain valid; unresolved source and quality issues remain blocked. No release or activation is granted.
 Date: 2026-12-16. Source mobile commit f8b2e499dbaecdf27ba8ef23ce57563306c9499d. PS2B is not a release gate approval.
 ## Delivered
 - `data/curriculum/pizza-shop-objective-map.json`: 70 exact objective/template links across all seven grades, 25 activity types, 28 grade/term profiles (700 decisions). Source parameters and basis copied verbatim from the pinned repository files, including NOT FROM ATP notes.
