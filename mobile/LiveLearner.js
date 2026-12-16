@@ -15,11 +15,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import AdventureHome from "./AdventureHome";
 import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
+import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
 
 export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
   const [page, setPage] = useState("home");
   const [practice, setPractice] = useState(false);
+  const [atPracticeRoot, setAtPracticeRoot] = useState(true);
   const [viewportHeight, setViewportHeight] = useState(0);
   const scrollRef = useRef(null);
   const practiceChanged = (active) => {
@@ -28,7 +30,11 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   };
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
-  const open = (id) => setPage(id === "practice" ? "learn" : id);
+  const open = (id) => {
+    if (id === "practice") setAtPracticeRoot(true);
+    setPage(id === "practice" ? "learn" : id);
+  };
+  const showLandscape = page === "learn" && atPracticeRoot && !practice && isRealArtwork(landscape);
   const selected = centres.find((item) => item[0] === page);
   return (
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
@@ -54,7 +60,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
       <ImageBackground
         source={
           page === "learn"
-            ? require("./assets/adventure/academy.webp")
+            ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
             : require("./assets/adventure/landscape.webp")
         }
         style={s.background}
@@ -83,7 +89,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             />
           ) : (
             <View
-              style={[s.panel, page === "learn" && s.learningPanel, practice && s.practicePanel]}
+              style={[s.panel, page === "learn" && s.learningPanel, showLandscape && s.landscapePanel, practice && s.practicePanel]}
             >
               {page === "learn" ? (
                 <LiveLearningCentre
@@ -93,6 +99,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                   buddy={buddy}
                   onExpired={onExpired}
                   onPracticeChange={practiceChanged}
+                  onRootChange={setAtPracticeRoot}
                   viewportHeight={viewportHeight}
                 />
               ) : (
@@ -119,6 +126,7 @@ const s = StyleSheet.create({
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
   learningPanel: { paddingTop: 0 },
+  landscapePanel: { backgroundColor: "transparent", paddingBottom: 18 },
   homeButton: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
   button: { flexDirection: "row", gap: 4, paddingHorizontal: 9 },
   label: { fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink, textAlign: "center" },

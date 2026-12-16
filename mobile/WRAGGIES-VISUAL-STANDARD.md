@@ -56,3 +56,7 @@ Founder approved cream subject board and all 12 blank-caption subject graphics, 
 ### PC1-B/C asset upload complete
 
 The founder-uploaded ZIP was extracted directly from GitHub; all 13 WebP files passed archive CRC, alpha and dimension checks. The original ZIP is retained for provenance. The subject grid is now enabled by the bundled artwork; device visual approval remains pending.
+
+## PC1-D — Practice Centre polish, 16 December 2026
+
+Founder approved the separate alpine valley landscape and dynamic 3D progress bar assets. The connected Practice Centre root uses the new background only when the actual landscape asset is present, preserving all other screens and the approved dashboard. Carry on uses the original round.topic.subject.code for subject artwork, not the text or language of the title; unknown subjects use a neutral icon. Use actual round.index/round.total with clamped green fill and an empty track at zero; this is session completion, not mastery. The original resume action is unchanged. Keep readable native fallbacks until the approved WebP archive is uploaded/extracted; no production deployment. Prepared folder mobile/assets/practice-centre/polish contains 15 temporary placeholders until upload; on-device review required.

@@ -33,6 +33,7 @@ export default function LiveLearningCentre({
   buddy,
   onExpired,
   onPracticeChange,
+  onRootChange,
   viewportHeight,
 }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
@@ -43,6 +44,9 @@ export default function LiveLearningCentre({
     [retry, R] = useState(0);
   const [sessionId, setSessionId] = useState(null);
   const [checkupId, setCheckupId] = useState(null);
+  useEffect(() => {
+    onRootChange?.(!subject && !sessionId && !checkupId);
+  }, [subject, sessionId, checkupId, onRootChange]);
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticError, setDiagnosticError] = useState(null);
   const diagnosticRequest = useRef(0);
