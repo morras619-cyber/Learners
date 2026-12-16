@@ -1,12 +1,12 @@
-name: Learners mobile preview
+name: Wraggies V3 mobile preview
 on:
   push:
-    branches: [learners-mobile-development]
+    branches: [wraggies-v3-mobile]
     paths: [".github/workflows/mobile-preview.yml", "mobile/.preview-request"]
 permissions:
   contents: read
 concurrency:
-  group: mobile-preview
+  group: wraggies-v3-mobile-preview
   cancel-in-progress: true
 jobs:
   preview:
@@ -60,7 +60,7 @@ jobs:
             url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const j=JSON.parse(s);const u=new URL(j.launchAsset.url);if(u.hostname.endsWith(".on.expo.app") || u.hostname.endsWith(".exp.direct"))console.log((u.protocol==="https:"?"exps://":"exp://")+u.host)}catch{}})' || true)
             if [ -n "$url" ]; then
               echo "Expo Go preview: $url"
-              printf "## Open Learners in Expo Go\n\nCopy this address into Safari:\n\n\x60%s\x60\n\nCommit: %s\n" "$url" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              printf "## Open Wraggies V3 in Expo Go\n\nCopy this address into Safari:\n\n\x60%s\x60\n\nCommit: %s\n" "$url" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
               break
             fi
             sleep 2
