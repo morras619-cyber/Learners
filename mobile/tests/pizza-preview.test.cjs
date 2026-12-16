@@ -6,7 +6,12 @@ const read = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
 test("pizza preview entry and production gate", () => {
   assert.match(read("App.js"), /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"\s*\? require\("\.\/PizzaShopPreview"\)/);
   assert.match(read("DiaryPreviewLauncher.js"), /Play Pizza Shop/);
-  assert.doesNotMatch(read("LiveLearner.js"), /PizzaShopPreview/);
+  const live = read("LiveLearner.js");
+  assert.match(live, /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"\s*\? require\("\.\/PizzaShopPreview"\)/);
+  assert.match(live, /page === "world" && PizzaShopPreview/);
+  assert.match(live, /onPress=\{\(\) => setPage\("pizza-preview"\)\}/);
+  assert.match(live, /<PizzaShopPreview onClose=\{\(\) => setPage\("world"\)\} \/>/);
+  assert.equal((live.match(/<PizzaShopPreview\b/g) || []).length, 1);
 });
 test("pizza preview has no native bridge or external navigation", () => {
   const source = read("PizzaShopPreview.js");

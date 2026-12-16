@@ -5,6 +5,7 @@ import { GoldButton, premium } from "./PremiumUI";
 import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
+  Image,
   ImageBackground,
   ScrollView,
   StyleSheet,
@@ -17,6 +18,10 @@ import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
+const PizzaShopPreview =
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
+    ? require("./PizzaShopPreview").default
+    : null;
 
 export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
   const [page, setPage] = useState("home");
@@ -36,6 +41,8 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   };
   const showLandscape = page === "learn" && atPracticeRoot && !practice && isRealArtwork(landscape);
   const selected = centres.find((item) => item[0] === page);
+  if (page === "pizza-preview" && PizzaShopPreview)
+    return <PizzaShopPreview onClose={() => setPage("world")} />;
   return (
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
       {!practice && (
@@ -102,6 +109,24 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                   onRootChange={setAtPracticeRoot}
                   viewportHeight={viewportHeight}
                 />
+              ) : page === "world" && PizzaShopPreview ? (
+                <>
+                  <Text style={s.worldTitle}>{selected?.[lang ? 3 : 2] || t("Learner’s World", "Leerderwêreld")}</Text>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t("Play Pizza Shop", "Speel Pizzawinkel")}
+                    onPress={() => setPage("pizza-preview")}
+                    style={s.gameCard}
+                  >
+                    <Image source={require("./assets/adventure/pizza.webp")} resizeMode="cover" style={s.gameImage} />
+                    <View style={s.gameDetails}>
+                      <Text style={s.gameTitle}>{t("Pizza Shop", "Pizzawinkel")}</Text>
+                      <Text style={s.body}>{t("Make pizzas and complete orders!", "Maak pizzas en voltooi bestellings!")}</Text>
+                      <Text style={s.gameAction}>{t("Play now  ›", "Speel nou  ›")}</Text>
+                    </View>
+                  </Pressable>
+                  <Text style={s.playtestNote}>{t("Development playtest · Game stars do not count toward learner progress or rewards.", "Ontwikkelingstoets · Spelsterre tel nie vir leerdervordering of belonings nie.")}</Text>
+                </>
               ) : (
                 <>
                   <Text style={s.label}>{page === "calendar" ? t("My calendar", "My kalender") : selected?.[lang ? 3 : 2]}</Text>
@@ -131,4 +156,11 @@ const s = StyleSheet.create({
   button: { flexDirection: "row", gap: 4, paddingHorizontal: 9 },
   label: { fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 16 },
+  worldTitle: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 26, color: WRAGGIES.teal, textAlign: "center", marginVertical: 6 },
+  gameCard: { backgroundColor: "#FFF7E6", borderWidth: 2, borderColor: WRAGGIES.gold, borderRadius: 20, padding: 12, gap: 12, flexDirection: "row", alignItems: "center" },
+  gameImage: { width: 96, height: 96, borderRadius: 14 },
+  gameDetails: { flex: 1, gap: 4 },
+  gameTitle: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 22, color: WRAGGIES.teal },
+  gameAction: { fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal, fontSize: 16 },
+  playtestNote: { fontFamily: "NunitoSans_400Regular", fontSize: 12, color: WRAGGIES.ink, textAlign: "center" },
 });
