@@ -41,14 +41,23 @@ function qualityEvidence(
 
 const AUDIT = "docs/review/curriculum-audit";
 
-/** 2027 records: the 2027 source is not yet covered by the 2025 circular (U-07), so alignment stays open. */
+/**
+ * 2027 records. U-07 was reassessed in CRA5C.1 against S19 of 2026 (the circular that covers 2027):
+ * it changes sequencing and Algebraic Language, and Social Sciences week alignment. Its effect on
+ * this ATP is not yet checked line by line, so alignment stays partial.
+ */
 function qa2027(extraIssues: string[]): QualityEvidence {
   return qualityEvidence({
     sourceAlignment: {
       status: "partial",
-      evidence: [`${AUDIT}/02-source-register.md`, `${AUDIT}/09-unresolved-conflicts.md`],
+      evidence: [
+        `${AUDIT}/02-source-register.md`,
+        `${AUDIT}/09-unresolved-conflicts.md`,
+        "docs/sources/2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf",
+        "docs/specs/cra5c1-source-reconciliation.md",
+      ],
       openIssues: [
-        "U-07: 2027 is not covered by the 2025 S19 circular (09-unresolved-conflicts.md)",
+        "S19 of 2026 is read; its changes to this ATP are not yet checked line by line (docs/specs/cra5c1-source-reconciliation.md)",
         ...extraIssues,
       ],
     },
@@ -146,6 +155,31 @@ const ATP_2027 = {
     role: "official_programme_of_assessment" as const,
   },
 };
+
+const CAPS_MATHS_FP_1_3 = {
+  id: "caps-maths-fp-1-3-2011",
+  title: "CAPS Mathematics Foundation Phase Grades R-3 (2011), English",
+  path: "docs/sources/caps/CAPS_FP_Mathematics_Gr1-3_2011_English.pdf",
+  sha256: "e3b5bc415912b6f0eb13ca8d18a57d7c951d23b399e20f38315fc13f2feed011",
+  role: "official_caps" as const,
+};
+
+const S19_2026 = {
+  id: "s19-2026-circular",
+  title:
+    "Circular S19 of 2026: Retention of Grades R-12 2023/2024 ATPs including revised ATPs for 2027",
+  path: "docs/sources/2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf",
+  sha256: "3b715b9f159ce7eeaaee7fa309625a1e114550b53d66b3c7a580b7aad97bb448",
+  role: "official_circular" as const,
+};
+
+/**
+ * Official reference documents that are NOT attached to any curriculum version. They are evidence
+ * for numeric rules (numeric-registry.ts) and for source reconciliation. Attaching one to a record
+ * would change that record's frozen `sources`, which is not allowed (see FROZEN_FIELDS). Checked
+ * by the same checksum test as the record sources.
+ */
+export const REFERENCE_SOURCES = [CAPS_MATHS_FP_1_3, S19_2026] as const;
 
 const NOT_YET_GATED = {
   sourcesVerified: true,
@@ -294,7 +328,7 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     ]),
     educatorFeedback: [],
     notes: [
-      "Assessment allocation 15+25 = 40 retained, supported by the official 2027 Grade 6 ATP (founder decision, CRA5 instructions). The Programme of Assessment lists 10+20 = 30 against 40-mark tasks; recorded as an interpretation for educator review.",
+      "Assessment allocation 15+25 = 40 retained, supported by the official 2027 Grade 6 ATP (founder decision, CRA5 instructions). The Programme of Assessment lists 10+20 = 30 against 40-mark tasks; recorded as an interpretation, open to optional educator feedback.",
     ],
   },
   {

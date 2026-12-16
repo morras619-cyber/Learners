@@ -29,6 +29,7 @@ export const SOURCE_ROLES = [
   "official_programme_of_assessment",
   "official_caps",
   "official_calendar",
+  "official_circular",
   "internal_topic_map",
 ] as const;
 export type SourceRole = (typeof SOURCE_ROLES)[number];

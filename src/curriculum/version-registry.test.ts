@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CURRICULUM_VERSION_REGISTRY } from "./version-registry-data";
+import { CURRICULUM_VERSION_REGISTRY, REFERENCE_SOURCES } from "./version-registry-data";
 import {
   GATE_NAMES,
   QA_AREAS,
@@ -637,9 +637,25 @@ describe("educational quality assurance (policy of 16 December 2026)", () => {
     }
   });
 
-  it("keeps the 2027 unresolved source conflict (U-07) as an open issue on every 2027 record", () => {
+  it("reassesses U-07 against S19 of 2026: no 2027 record still cites the old open issue", () => {
     for (const r of REGISTRY.filter((x) => x.academicYear === 2027)) {
-      expect(r.qualityEvidence.sourceAlignment.openIssues.join(" "), r.id).toMatch(/U-07/);
+      expect(r.qualityEvidence.sourceAlignment.openIssues.join(" "), r.id).not.toMatch(/U-07/);
+    }
+  });
+
+  it("keeps an open line-by-line check against S19 of 2026 on every 2027 record", () => {
+    for (const r of REGISTRY.filter((x) => x.academicYear === 2027)) {
+      expect(r.qualityEvidence.sourceAlignment.openIssues.join(" "), r.id).toMatch(/S19 of 2026/);
+      expect(r.qualityEvidence.sourceAlignment.status, r.id).toBe("partial");
+    }
+  });
+
+  it("checks every reference source's checksum against the file in the repository", () => {
+    for (const s of REFERENCE_SOURCES) {
+      const file = join(ROOT, s.path);
+      expect(existsSync(file), `missing ${s.path}`).toBe(true);
+      const hash = createHash("sha256").update(readFileSync(file)).digest("hex");
+      expect(hash, `checksum changed for ${s.path}`).toBe(s.sha256);
     }
   });
 

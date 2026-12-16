@@ -1,19 +1,19 @@
 /**
- * Numerical range registry (CRA5C). The shared curriculum reference for the Practice Centre, the
- * teaching engine and educational games: what number sizes, fractions, decimals, percentages,
- * money and notation a grade may use, and where each rule comes from.
+ * Numerical range registry (CRA5C, corrected in CRA5C.1). The shared curriculum reference for the
+ * Practice Centre, the teaching engine and educational games: what the curriculum expects for each
+ * grade, what a question may use at runtime, and where each rule comes from.
  *
- * Every limit says what kind of rule it is, because the kinds mean different things:
- * - `official_maximum`: the official document sets a ceiling. Only this kind is ever a maximum.
- * - `official_minimum_only`: the document says "at least" (for example "at least 9-digit numbers").
- *   It is a floor. It is never used as a ceiling. Tests enforce this.
- * - `application_limit`: a limit the app chooses for question generation. It is labelled as the
- *   app's choice, never as an official restriction.
- * - `founder_decision`: a rule the founder has decided (for example × for multiplication).
+ * Two different questions are kept apart, because they have different answers:
+ * - Coverage (`coverageFor`): what the official document says learners are expected to work with,
+ *   for example "at least 4-digit numbers". This describes the curriculum. It is never a ceiling and
+ *   never permission to use only that size.
+ * - Runtime limit (`runtimeLimitFor`): the largest size a generated question may use. Only an
+ *   official maximum or an approved application limit gives one. A missing limit is NOT permission:
+ *   generation is refused (fail closed).
  *
  * Pure functions and data only. No database, no clock, no environment variables.
  */
-import { CURRICULUM_VERSION_REGISTRY } from "./version-registry-data";
+import { CURRICULUM_VERSION_REGISTRY, REFERENCE_SOURCES } from "./version-registry-data";
 
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export const GRADES: readonly Grade[] = [1, 2, 3, 4, 5, 6, 7];
@@ -28,14 +28,45 @@ export const NUMERIC_SKILLS = [
 ] as const;
 export type NumericSkill = (typeof NUMERIC_SKILLS)[number];
 
-export type Basis =
-  "official_maximum" | "official_minimum_only" | "application_limit" | "founder_decision";
+/**
+ * What a rule describes:
+ * - `digits`: the number of digits of a whole number.
+ * - `range`: counting or number range, up to a value.
+ * - `denominator_max`: the largest denominator named.
+ * - `denominator_digits`: the number of digits of a denominator.
+ * - `decimal_places`: the number of decimal places.
+ * - `none`: a non-numeric expectation (for example a list of operations or contexts).
+ */
+export const MEASURES = [
+  "digits",
+  "range",
+  "denominator_max",
+  "denominator_digits",
+  "decimal_places",
+  "none",
+] as const;
+export type Measure = (typeof MEASURES)[number];
 
 /**
- * Where a rule comes from. `registrySourceId` links to a source in the curriculum version
- * registry (checksummed). It is null where the citation is recorded but the document is not yet
- * registered; such a rule is `cited_unregistered` and is not final.
+ * The kind of rule. The kinds are never mixed:
+ * - `official_maximum`: the official document sets a ceiling. The only official kind that limits
+ *   generation.
+ * - `official_coverage`: the document says learners are expected to work at this level ("at least
+ *   4-digit numbers", "to at least twelfths"). Never a ceiling, never a runtime limit.
+ * - `official_restriction`: the document says learners are not expected to do something (for
+ *   example read or write fraction symbols in the Foundation Phase). Generators should avoid it.
+ * - `application_limit`: a limit the app chooses for generating questions. Labelled as the app's
+ *   choice, never as curriculum. None is approved yet.
+ * - `founder_decision`: a rule the founder has decided (for example × for multiplication).
  */
+export type Basis =
+  | "official_maximum"
+  | "official_coverage"
+  | "official_restriction"
+  | "application_limit"
+  | "founder_decision";
+
+/** Where a rule comes from. `registrySourceId` must be a source in the version registry. */
 export interface SourceRef {
   document: string;
   page: string;
@@ -44,7 +75,10 @@ export interface SourceRef {
 
 export interface Limit {
   basis: Basis;
-  value: number;
+  measure: Measure;
+  value: number | null;
+  /** The operation or topic the rule is about, for example "addition_subtraction". */
+  operation: string | null;
   source: SourceRef | null;
   /** The official wording, copied from the source. Null for app choices and founder decisions. */
   quote: string | null;
@@ -52,8 +86,9 @@ export interface Limit {
 }
 
 export type SkillStatus =
-  | { status: "sourced"; limits: Limit[] }
-  | { status: "cited_unregistered"; limits: Limit[] }
+  /** The source was checked for this skill. Empty `limits` means checked and nothing expected. */
+  | { status: "sourced"; limits: Limit[]; note?: string }
+  /** Not checked yet. A reason is required, so a gap is never mistaken for a rule. */
   | { status: "not_yet_sourced"; reason: string };
 
 export interface GradeNumericPolicy {
@@ -85,14 +120,14 @@ export const GLOBAL_RULES: readonly {
     skill: "money",
     basis: "application_limit",
     rule: "Money is calculated in whole cents. No fractional cent is ever shown or used.",
-    note: "App rule for exact currency arithmetic. Not an official restriction. Teacher review pending.",
+    note: "App rule for exact currency arithmetic. Not an official restriction. Founder to confirm.",
   },
 ];
 
 /**
  * Candidate limits from the Pizza Shop mapping (mobile branch, read-only review, CRA5C). They are
- * candidates for the generator, not permissions. They are never enforced at runtime until the
- * founder approves them, and they are never presented as curriculum requirements.
+ * candidates for the generator, not permissions. They are never enforced until the founder approves
+ * them, and they are never presented as curriculum requirements.
  */
 export const APPLICATION_CANDIDATES: readonly {
   id: string;
@@ -138,13 +173,44 @@ export const APPLICATION_CANDIDATES: readonly {
 ];
 
 const notYet = (reason: string): SkillStatus => ({ status: "not_yet_sourced", reason });
+const checkedEmpty = (note: string): SkillStatus => ({ status: "sourced", limits: [], note });
 
-const CAPS_IP_4_6 = "CAPS Intermediate Phase Mathematics Gr 4-6 (2011)";
-const KABV_FP = "KABV Gr R-3 Wiskunde (2011)";
+function limit(
+  basis: Basis,
+  measure: Measure,
+  value: number | null,
+  operation: string | null,
+  source: SourceRef | null,
+  quote: string | null,
+  note: string,
+): Limit {
+  return { basis, measure, value, operation, source, quote, note };
+}
+
+const FP: SourceRef = {
+  document: "CAPS Mathematics Foundation Phase Grades R-3 (2011), English",
+  page: "",
+  registrySourceId: "caps-maths-fp-1-3-2011",
+};
+const IP: SourceRef = {
+  document: "CAPS Mathematics Intermediate Phase Grades 4-6 (2011)",
+  page: "",
+  registrySourceId: "caps-maths-4-6-2011",
+};
+const SP: SourceRef = {
+  document: "CAPS Mathematics Senior Phase Grades 7-9 (2011)",
+  page: "",
+  registrySourceId: "caps-maths-7-9-2011",
+};
+const at = (ref: SourceRef, page: string): SourceRef => ({ ...ref, page });
+
+const COUNTING_PAGE = "PDF p23 (topics 1.1 and 1.2)";
+const NOTATION_PAGE = "PDF p14 (Foundation Phase overview)";
 
 /**
- * The numerical policy per grade. Only what the repository's existing sources support is recorded
- * as a limit. Everything else says it is not yet sourced, so no one can mistake a gap for a rule.
+ * The numerical policy per grade, from the official documents in the version registry. Anything not
+ * checked yet says so. Printed page numbers are given where they were checked; "PDF pN" is the
+ * page of the file in the repository.
  */
 export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
   {
@@ -154,24 +220,48 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
     objectiveCodes: [],
     skills: {
       whole_numbers: {
-        status: "cited_unregistered",
+        status: "sourced",
         limits: [
-          {
-            basis: "official_maximum",
-            value: 100,
-            source: { document: KABV_FP, page: "p23/18", registrySourceId: null },
-            quote: "Tel in eens aan (en terug) vanaf enige getal tussen 0 en 100",
-            note: "Also 2023/24 ATP Gr 1 p10 ('from any number between 1-100'). Cited by the existing range guard; the document is not yet registered (CRA6).",
-          },
+          limit(
+            "official_maximum",
+            "range",
+            100,
+            "counting",
+            at(FP, COUNTING_PAGE),
+            "Count forwards and backwards in ones from any number between 0 and 100.",
+            "Counting range for Grade 1, recorded as the Grade 1 whole-number ceiling (the same ceiling the earlier range guard used). Founder to confirm that CAPS means a ceiling, not only an example range.",
+          ),
+          limit(
+            "official_coverage",
+            "range",
+            50,
+            "counting_objects",
+            at(FP, COUNTING_PAGE),
+            "Estimate and count to at least 50 everyday objects reliably.",
+            "Coverage only. Not a ceiling.",
+          ),
         ],
       },
       fractions: notYet(
-        "No Grade 1 fraction limit recorded. Fractions are not in the Grade 1 range; check the CAPS text (CRA6).",
+        "Grade 1 fraction content not yet extracted from the CAPS R-3 file (CRA6).",
       ),
-      decimals: notYet("Decimals not in the Grade 1 range; check the CAPS text (CRA6)."),
-      percentages: notYet("Not in the Grade 1 range."),
-      money: notYet("Money limits for Grade 1 not yet sourced (CRA6)."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      decimals: notYet("Grade 1 decimal content not yet extracted (CRA6)."),
+      percentages: notYet("Grade 1 percentage content not yet extracted (CRA6)."),
+      money: notYet("Grade 1 money content not yet extracted (CRA6)."),
+      notation: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_restriction",
+            "none",
+            null,
+            "fraction_symbols",
+            at(FP, NOTATION_PAGE),
+            "In this phase, learners are not expected to read or write fraction symbols.",
+            "Applies to Grades 1-3. Generators must not show fraction symbols.",
+          ),
+        ],
+      },
     },
   },
   {
@@ -181,22 +271,46 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
     objectiveCodes: [],
     skills: {
       whole_numbers: {
-        status: "cited_unregistered",
+        status: "sourced",
         limits: [
-          {
-            basis: "official_maximum",
-            value: 200,
-            source: { document: KABV_FP, page: "p23/18", registrySourceId: null },
-            quote: "tussen 0 en 200",
-            note: "Also 2023/24 ATP Gr 2 p10 ('0 to 200'). Not yet registered (CRA6).",
-          },
+          limit(
+            "official_maximum",
+            "range",
+            200,
+            "counting",
+            at(FP, COUNTING_PAGE),
+            "1s from any number between 0 and 200",
+            "Counting range for Grade 2, recorded as the Grade 2 whole-number ceiling. Founder to confirm, as for Grade 1.",
+          ),
+          limit(
+            "official_coverage",
+            "range",
+            200,
+            "counting_objects",
+            at(FP, COUNTING_PAGE),
+            "Estimate and count to at least 200 everyday objects reliably.",
+            "Coverage only.",
+          ),
         ],
       },
-      fractions: notYet("No Grade 2 fraction limit recorded (CRA6)."),
-      decimals: notYet("No Grade 2 decimal limit recorded (CRA6)."),
-      percentages: notYet("Not in the Grade 2 range."),
-      money: notYet("Money limits for Grade 2 not yet sourced (CRA6)."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      fractions: notYet("Grade 2 fraction content not yet extracted (CRA6)."),
+      decimals: notYet("Grade 2 decimal content not yet extracted (CRA6)."),
+      percentages: notYet("Grade 2 percentage content not yet extracted (CRA6)."),
+      money: notYet("Grade 2 money content not yet extracted (CRA6)."),
+      notation: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_restriction",
+            "none",
+            null,
+            "fraction_symbols",
+            at(FP, NOTATION_PAGE),
+            "In this phase, learners are not expected to read or write fraction symbols.",
+            "Applies to Grades 1-3.",
+          ),
+        ],
+      },
     },
   },
   {
@@ -206,22 +320,46 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
     objectiveCodes: [],
     skills: {
       whole_numbers: {
-        status: "cited_unregistered",
+        status: "sourced",
         limits: [
-          {
-            basis: "official_maximum",
-            value: 1000,
-            source: { document: KABV_FP, page: "p23/18", registrySourceId: null },
-            quote: "tussen 0 en 1000",
-            note: "Also 2023/24 ATP Gr 3 p10 ('0 to 1000'). Not yet registered (CRA6).",
-          },
+          limit(
+            "official_maximum",
+            "range",
+            1000,
+            "counting",
+            at(FP, COUNTING_PAGE),
+            "1s from any number between 0 and 1000",
+            "Counting range for Grade 3, recorded as the Grade 3 whole-number ceiling. Founder to confirm, as for Grade 1.",
+          ),
+          limit(
+            "official_coverage",
+            "range",
+            1000,
+            "counting_objects",
+            at(FP, COUNTING_PAGE),
+            "Estimate and counts to at least 1000 everyday objects reliably.",
+            "Coverage only.",
+          ),
         ],
       },
-      fractions: notYet("No Grade 3 fraction limit recorded (CRA6)."),
-      decimals: notYet("No Grade 3 decimal limit recorded (CRA6)."),
-      percentages: notYet("Not in the Grade 3 range."),
-      money: notYet("Money limits for Grade 3 not yet sourced (CRA6)."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      fractions: notYet("Grade 3 fraction content not yet extracted (CRA6)."),
+      decimals: notYet("Grade 3 decimal content not yet extracted (CRA6)."),
+      percentages: notYet("Grade 3 percentage content not yet extracted (CRA6)."),
+      money: notYet("Grade 3 money content not yet extracted (CRA6)."),
+      notation: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_restriction",
+            "none",
+            null,
+            "fraction_symbols",
+            at(FP, NOTATION_PAGE),
+            "In this phase, learners are not expected to read or write fraction symbols.",
+            "Applies to Grades 1-3.",
+          ),
+        ],
+      },
     },
   },
   {
@@ -233,26 +371,86 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
       whole_numbers: {
         status: "sourced",
         limits: [
-          {
-            basis: "official_minimum_only",
-            value: 100000000,
-            source: {
-              document: CAPS_IP_4_6,
-              page: "p19/14",
-              registrySourceId: "caps-maths-4-6-2011",
-            },
-            quote: "at least 9-digit numbers",
-            note: "A floor only. There is no official ceiling for Grade 4 whole numbers. Page per grade to be confirmed by curriculum-researcher.",
-          },
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "representation",
+            at(IP, "printed p14 (PDF p19)"),
+            "Order, compare and represent numbers to at least 4-digit numbers.",
+            "Coverage only. No ceiling.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "addition_subtraction",
+            at(IP, "printed p14 (PDF p19)"),
+            "Addition and subtraction of whole numbers of at least 4 digits.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            2,
+            "multiplication",
+            at(IP, "printed p14 (PDF p19)"),
+            "Multiplication of at least whole 2-digit by 2-digit numbers.",
+            "Two-digit by two-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            3,
+            "division",
+            at(IP, "printed p14 (PDF p19)"),
+            "Division of at least whole 3-digit by 1-digit numbers.",
+            "Three-digit by one-digit. Coverage only.",
+          ),
         ],
       },
-      fractions: notYet(
-        "Grade 4 fraction rules (denominators, relationships) not yet sourced; check CAPS IP Gr 4-6 (CRA6).",
+      fractions: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "denominator_max",
+            8,
+            "comparing",
+            at(IP, "printed p16 (PDF p21)"),
+            "Compare and order common fractions with different denominators (halves; thirds, quarters; fifths; sixths; sevenths; eighths).",
+            "A listed set of denominators (2 to 8), not 'at least'.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "same_denominator_addition",
+            at(IP, "printed p16 (PDF p21)"),
+            "Addition of common fractions with the same denominators.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "fraction_division_equivalence",
+            at(IP, "printed p16 (PDF p21)"),
+            "Recognize, describe and use the equivalence of division and fractions.",
+            "",
+          ),
+        ],
+      },
+      decimals: checkedEmpty(
+        "CAPS IP Gr 4-6: decimal fractions appear only in the Grade 6 column (checked). Nothing is expected in Grade 4.",
       ),
-      decimals: notYet("Grade 4 decimal precision not yet sourced."),
-      percentages: notYet("Not yet sourced for Grade 4."),
-      money: notYet("Grade 4 money precision not yet sourced."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      percentages: notYet("Grade 4 percentage expectations not yet extracted (CRA6)."),
+      money: checkedEmpty(
+        "CAPS IP Gr 4-6: no money or financial expectation found in the text (checked).",
+      ),
+      notation: notYet(
+        "Grade 4 symbol expectations (fraction, decimal, percentage) not yet extracted (CRA6). The × rule is global.",
+      ),
     },
   },
   {
@@ -264,24 +462,104 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
       whole_numbers: {
         status: "sourced",
         limits: [
-          {
-            basis: "official_minimum_only",
-            value: 100000000,
-            source: {
-              document: CAPS_IP_4_6,
-              page: "p19/14 (same document; grade page to confirm)",
-              registrySourceId: "caps-maths-4-6-2011",
-            },
-            quote: "at least 9-digit numbers",
-            note: "Floor only. No official ceiling. Grade page to be confirmed.",
-          },
+          limit(
+            "official_coverage",
+            "digits",
+            6,
+            "representation",
+            at(IP, "printed p14 (PDF p19)"),
+            "Order, compare and represent numbers to at least 6-digit numbers.",
+            "Coverage only. No ceiling.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            5,
+            "addition_subtraction",
+            at(IP, "printed p14 (PDF p19)"),
+            "Addition and subtraction of whole numbers of at least 5 digits.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            3,
+            "multiplication",
+            at(IP, "printed p14 (PDF p19)"),
+            "Multiplication of at least whole 3-digit by 2-digit numbers.",
+            "Three-digit by two-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            3,
+            "division",
+            at(IP, "printed p14 (PDF p19)"),
+            "Division of at least whole 3-digit by 2-digit numbers.",
+            "Three-digit by two-digit. Coverage only.",
+          ),
         ],
       },
-      fractions: notYet("Grade 5 fraction rules not yet sourced (CRA6)."),
-      decimals: notYet("Grade 5 decimal precision not yet sourced."),
-      percentages: notYet("Grade 5 percentage operations not yet sourced."),
-      money: notYet("Grade 5 money precision not yet sourced."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      fractions: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "denominator_max",
+            12,
+            "comparing",
+            at(IP, "printed p16 (PDF p21)"),
+            "Compare and order common fractions to at least twelfths.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "same_denominator_addition_subtraction",
+            at(IP, "printed p16 (PDF p21)"),
+            "Addition and subtraction of common fractions with the same denominators.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "mixed_numbers",
+            at(IP, "printed p16 (PDF p21)"),
+            "Addition and subtraction of mixed numbers.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "fractions_of_whole_numbers",
+            at(IP, "printed p16 (PDF p21)"),
+            "Fractions of whole numbers which result in whole numbers.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "equivalent_forms",
+            at(IP, "printed p16 (PDF p21)"),
+            "fractions in which one denominator is a multiple of another",
+            "Equivalent forms.",
+          ),
+        ],
+      },
+      decimals: checkedEmpty(
+        "CAPS IP Gr 4-6: decimal fractions appear only in the Grade 6 column (checked). Nothing is expected in Grade 5.",
+      ),
+      percentages: notYet("Grade 5 percentage expectations not yet extracted (CRA6)."),
+      money: checkedEmpty(
+        "CAPS IP Gr 4-6: no money or financial expectation found in the text (checked).",
+      ),
+      notation: notYet(
+        "Grade 5 symbol expectations not yet extracted (CRA6). The × rule is global.",
+      ),
     },
   },
   {
@@ -293,28 +571,182 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
       whole_numbers: {
         status: "sourced",
         limits: [
-          {
-            basis: "official_minimum_only",
-            value: 100000000,
-            source: {
-              document: CAPS_IP_4_6,
-              page: "p19/14 (same document; grade page to confirm)",
-              registrySourceId: "caps-maths-4-6-2011",
-            },
-            quote: "at least 9-digit numbers",
-            note: "Floor only. No official ceiling. Grade page to be confirmed.",
-          },
+          limit(
+            "official_coverage",
+            "digits",
+            9,
+            "representation",
+            at(IP, "printed p14 (PDF p19)"),
+            "Order, compare and represent numbers to at least 9-digit numbers.",
+            "Grade 6 only. Coverage, not a ceiling.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            6,
+            "addition_subtraction",
+            at(IP, "printed p14 (PDF p19)"),
+            "Addition and subtraction of whole numbers of at least 6 digits.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "multiplication",
+            at(IP, "printed p14 (PDF p19)"),
+            "Multiplication of at least whole 4-digit by 3-digit numbers.",
+            "Four-digit by three-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "division",
+            at(IP, "printed p14 (PDF p19)"),
+            "Division of at least whole 4-digit by 3-digit numbers.",
+            "Four-digit by three-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "multiple_operations",
+            at(IP, "printed p14 (PDF p19)"),
+            "Multiple operations on whole numbers with or without brackets.",
+            "",
+          ),
         ],
       },
-      fractions: notYet(
-        "Grade 6 fraction rules (related denominators) not yet sourced as official; see APPLICATION_CANDIDATES.",
+      fractions: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "denominator_max",
+            100,
+            "comparing",
+            at(IP, "printed p16 (PDF p21)"),
+            "Compare and order common fractions, including tenths and hundredths.",
+            "Denominators 10 and 100.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "addition_subtraction_multiple_denominator",
+            at(IP, "printed p16 (PDF p21)"),
+            "Addition and subtraction of common fractions in which one denominator is a multiple of another.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "mixed_numbers",
+            at(IP, "printed p16 (PDF p21)"),
+            "Addition and subtraction of mixed numbers.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "fractions_of_whole_numbers",
+            at(IP, "printed p16 (PDF p21)"),
+            "Fractions of whole numbers.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "denominator_digits",
+            2,
+            "equivalent_forms",
+            at(IP, "printed p16 (PDF p21)"),
+            "fractions with 1-digit or 2-digit denominators (fractions in which one denominator is a multiple of another)",
+            "Equivalent forms with denominators of one or two digits.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "fraction_decimal_percentage_equivalence",
+            at(IP, "printed p16 (PDF p21)"),
+            "Recognize equivalence between common fraction, decimal fraction and percentage forms of the same number.",
+            "",
+          ),
+        ],
+      },
+      decimals: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "decimal_places",
+            2,
+            "counting",
+            at(IP, "printed p17 (PDF p22)"),
+            "Count forwards and backwards in decimal fractions to at least two decimal places.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "decimal_places",
+            2,
+            "comparing",
+            at(IP, "printed p17 (PDF p22)"),
+            "Compare and order decimal fractions to at least two decimal places.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "decimal_places",
+            2,
+            "addition_subtraction",
+            at(IP, "printed p17 (PDF p22)"),
+            "Addition and subtraction of decimal fractions with at least two decimal places.",
+            "Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "multiply_by_10_100",
+            at(IP, "printed p17 (PDF p22)"),
+            "Multiply decimal fractions by 10 and 100.",
+            "",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "decimal_context_problems",
+            at(IP, "printed p17 (PDF p22)"),
+            "Solve problems in context involving decimal fractions.",
+            "",
+          ),
+        ],
+      },
+      percentages: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "percent_of_whole_numbers",
+            at(IP, "printed p16 (Gr 6 column; page to confirm)"),
+            "Find percentages of whole numbers.",
+            "Coverage only. Percentage change is not sourced.",
+          ),
+        ],
+      },
+      money: checkedEmpty(
+        "CAPS IP Gr 4-6: no money or financial expectation found in the text (checked). Financial contexts start in Grade 7.",
       ),
-      decimals: notYet("Grade 6 decimal precision not yet sourced."),
-      percentages: notYet(
-        "Grade 6 percentage operations not yet sourced (the Pizza Shop note that a percentage of a whole number is not a final discounted price is a design point, not a rule).",
+      notation: notYet(
+        "Grade 6 symbol expectations beyond the equivalence rows not yet extracted (CRA6). The × rule is global.",
       ),
-      money: notYet("Grade 6 money precision not yet sourced."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
     },
   },
   {
@@ -323,44 +755,121 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
     scope: "grade",
     objectiveCodes: [],
     skills: {
-      whole_numbers: notYet(
-        "Grade 7 whole-number limits not checked against CAPS SP Gr 7-9 (2011) in this pass (CRA6).",
-      ),
+      whole_numbers: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "digits",
+            6,
+            "addition_subtraction",
+            at(SP, "printed p13 (PDF p17)"),
+            "Addition and subtraction of whole numbers to at least 6-digit numbers",
+            "Coverage only. No ceiling.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "multiplication",
+            at(SP, "printed p13 (PDF p17)"),
+            "Multiplication of at least whole 4-digit by 2-digit numbers",
+            "Four-digit by two-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "digits",
+            4,
+            "division",
+            at(SP, "printed p13 (PDF p17)"),
+            "Division of at least whole 4-digit by 2-digit numbers",
+            "Four-digit by two-digit. Coverage only.",
+          ),
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "four_operations",
+            at(SP, "printed p13 (PDF p17)"),
+            "Perform calculations using all four operations on whole numbers, estimating and using calculators where appropriate.",
+            "",
+          ),
+        ],
+      },
       fractions: notYet(
-        "Grade 7 fraction rules not yet sourced as official (see APPLICATION_CANDIDATES).",
+        "Grade 7 fraction expectations not yet extracted from CAPS SP Gr 7-9 (CRA6). See APPLICATION_CANDIDATES.",
       ),
-      decimals: notYet("Grade 7 decimal precision not yet sourced."),
-      percentages: notYet(
-        "Grade 7 percentage change not yet sourced (kept separate from percentage of an amount).",
+      decimals: notYet(
+        "Grade 7 decimal expectations not yet extracted (CRA6). Decimals in financial contexts are under money.",
       ),
-      money: notYet("Grade 7 financial calculations and currency precision not yet sourced."),
-      notation: notYet("Notation rules are global; see GLOBAL_RULES."),
+      percentages: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "percentages_financial_contexts",
+            at(SP, "printed p14 (PDF p18)"),
+            "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: profit, loss, discount; budgets; accounts; loans; simple interest.",
+            "Percentages in financial contexts only. Percentage change is not sourced.",
+          ),
+        ],
+      },
+      money: {
+        status: "sourced",
+        limits: [
+          limit(
+            "official_coverage",
+            "none",
+            null,
+            "financial_contexts",
+            at(SP, "printed p14 (PDF p18)"),
+            "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: profit, loss, discount; budgets; accounts; loans; simple interest.",
+            "Calculation precision is set by the global whole-cent rule (app rule).",
+          ),
+        ],
+      },
+      notation: notYet(
+        "Grade 7 symbol expectations not yet extracted (CRA6). The × rule is global.",
+      ),
     },
   },
 ];
 
-/** The official maximum for a grade and skill, or null. Minimum-only limits are never returned. */
-export function maximumFor(grade: Grade, skill: NumericSkill): Limit | null {
-  const policy = NUMERIC_POLICIES.find((p) => p.grade === grade);
-  if (!policy) return null;
-  const s = policy.skills[skill];
-  if (s.status === "not_yet_sourced") return null;
-  return s.limits.find((l) => l.basis === "official_maximum") ?? null;
+/** The policy for a grade, or null. */
+function policyFor(grade: Grade): GradeNumericPolicy | null {
+  return NUMERIC_POLICIES.find((p) => p.grade === grade) ?? null;
 }
 
-/** The official floor ("at least") for a grade and skill, or null. A floor is never a ceiling. */
-export function minimumFor(grade: Grade, skill: NumericSkill): Limit | null {
-  const policy = NUMERIC_POLICIES.find((p) => p.grade === grade);
-  if (!policy) return null;
-  const s = policy.skills[skill];
-  if (s.status === "not_yet_sourced") return null;
-  return s.limits.find((l) => l.basis === "official_minimum_only") ?? null;
+/** Every limit of one basis for a grade and skill. Empty when not sourced. */
+function limitsOf(grade: Grade, skill: NumericSkill, basis: Basis): Limit[] {
+  const s = policyFor(grade)?.skills[skill];
+  if (!s || s.status === "not_yet_sourced") return [];
+  return s.limits.filter((l) => l.basis === basis);
+}
+
+/** What the curriculum expects learners to work with (coverage). Never a ceiling. */
+export function coverageFor(grade: Grade, skill: NumericSkill): Limit[] {
+  return limitsOf(grade, skill, "official_coverage");
+}
+
+/** The official maximum for a grade and skill, or null. Coverage is never returned. */
+export function maximumFor(grade: Grade, skill: NumericSkill): Limit | null {
+  return limitsOf(grade, skill, "official_maximum")[0] ?? null;
 }
 
 /**
- * Whether a whole number may be used as an operand or a result for a grade. It is refused only
- * when an official maximum exists and is exceeded. "No ceiling recorded" is allowed, and the
- * caller can see that from `maximumFor` returning null.
+ * The runtime limit a generated question must respect: the official maximum, else an approved
+ * application limit, else null. Null means no limit is recorded, and generation is refused.
+ */
+export function runtimeLimitFor(grade: Grade, skill: NumericSkill): Limit | null {
+  return maximumFor(grade, skill) ?? limitsOf(grade, skill, "application_limit")[0] ?? null;
+}
+
+/**
+ * Whether a whole number may be used as an operand or a result for a grade. Fails closed: when no
+ * runtime limit is recorded, the number is refused. A missing policy is not permission.
  */
 export function checkWholeNumber(
   grade: Grade,
@@ -368,11 +877,20 @@ export function checkWholeNumber(
 ): { ok: true } | { ok: false; reason: string } {
   if (!Number.isInteger(n) || n < 0)
     return { ok: false, reason: "must be a whole number, zero or more" };
-  const max = maximumFor(grade, "whole_numbers");
-  if (max && n > max.value) {
+  const limit = runtimeLimitFor(grade, "whole_numbers");
+  if (!limit) {
     return {
       ok: false,
-      reason: `${n} is above the official Grade ${grade} maximum of ${max.value} (${max.source?.document}, ${max.source?.page})`,
+      reason: `no sourced runtime limit for Grade ${grade} whole numbers; generation is not permitted until one is recorded`,
+    };
+  }
+  if (limit.measure !== "range" || limit.value === null) {
+    return { ok: false, reason: "the recorded limit is not a number range; refused" };
+  }
+  if (n > limit.value) {
+    return {
+      ok: false,
+      reason: `${n} is above the Grade ${grade} limit of ${limit.value} (${limit.source?.document ?? "no source"}, ${limit.source?.page ?? ""})`,
     };
   }
   return { ok: true };
@@ -395,13 +913,20 @@ export function findAsciiMultiplication(text: string): string[] {
   return text.match(/\d\s?x\s?\d/g) ?? [];
 }
 
-/** The reference check for a registry: returns problems, an empty list means it is consistent. */
+/**
+ * The reference check for a registry: returns problems, an empty list means it is consistent.
+ * Sources may be curriculum-version sources or reference sources (for example the S19 circular).
+ */
 export function validateNumericRegistry(
   policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
   versionRegistry = CURRICULUM_VERSION_REGISTRY,
+  references = REFERENCE_SOURCES,
 ): string[] {
   const errors: string[] = [];
-  const registrySourceIds = new Set(versionRegistry.flatMap((r) => r.sources.map((s) => s.id)));
+  const registrySourceIds = new Set([
+    ...versionRegistry.flatMap((r) => r.sources.map((s) => s.id)),
+    ...references.map((s) => s.id),
+  ]);
   const seen = new Set<string>();
   for (const p of policies) {
     const key = `${p.grade}-${p.academicYear}-${p.scope}`;
@@ -417,12 +942,15 @@ export function validateNumericRegistry(
         continue;
       }
       for (const l of s.limits) {
-        if (l.basis === "official_maximum" || l.basis === "official_minimum_only") {
-          if (!l.source || !l.quote)
-            errors.push(`${key} ${skill}: an official limit needs a source and a quote`);
-          if (s.status === "sourced" && l.source?.registrySourceId == null) {
-            errors.push(`${key} ${skill}: "sourced" needs a registered source`);
-          }
+        const official = l.basis.startsWith("official_");
+        if (official && (!l.source || !l.quote)) {
+          errors.push(`${key} ${skill}: an official limit needs a source and a quote`);
+        }
+        if (official && l.source && l.source.registrySourceId == null) {
+          errors.push(`${key} ${skill}: "sourced" needs a registered source`);
+        }
+        if (l.basis === "official_maximum" && l.value === null) {
+          errors.push(`${key} ${skill}: an official maximum needs a value`);
         }
         if (l.source?.registrySourceId && !registrySourceIds.has(l.source.registrySourceId)) {
           errors.push(
