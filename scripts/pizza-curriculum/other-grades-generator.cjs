@@ -64,7 +64,7 @@ function makePool(policy,mappingId){
     }
   }else if(k==="slicePrice"){
     for(const q of p.divisors||[2,3,4,5,6,8])for(let price=2;price<=Math.min(p.factorMax||10,10);price++){
-      const total=q*price;if(total>p.max||q>(p.factorMax||Infinity))continue;
+      const total=q*price;if(total>p.max||total>(p.groupMax||Infinity)||q>(p.factorMax||Infinity))continue;
       add(q+"-"+price,{total,q},integer(price),`${q} equal slices cost R${total} in total. What does one slice cost?`,`${q} ewe groot skywe kos altesaam R${total}. Wat kos een skyf?`);
     }
   }else if(k==="unit"||k==="nonunit"){
@@ -104,7 +104,7 @@ function makePool(policy,mappingId){
           if(p.ops&&!p.ops.includes(op))continue;
           const a=mixed?2*d+n:n,b=mixed?e+h:h;
           const N=op==="×"?a*b:a*e+(op==="+"?1:-1)*b*d,D=d*e;
-          if(N<=0||(!mixed&&N>D))continue;
+          if(N<=0||(!mixed&&N>D)||(g===4&&k==="likeAdd"&&N===D))continue;
           const at=mixed?"2 "+frac(n,d):frac(n,d),bt=mixed?"1 "+frac(h,e):frac(h,e);
           const key=op+"-"+((op==="+"||op==="×")?[at,bt].sort():[at,bt]).join("-");
           const en=op==="×"?`The shop has ${at} of a bag of cheese. Use ${bt} of that amount. What fraction of the full bag is used?`:op==="+"?mixed?`Two orders need ${at} and ${bt} pizzas. How many in total?`:`Two separate parts of a pizza are ${at} and ${bt}. What fraction is that altogether?`:mixed?`The shop has ${at} pizzas and sells ${bt}. How much remains?`:`The shop has ${at} of a pizza and sells ${bt} of a whole pizza. What fraction remains?`;

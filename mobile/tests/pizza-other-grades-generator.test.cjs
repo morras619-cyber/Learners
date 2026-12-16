@@ -33,6 +33,8 @@ test("every selected mapping produces exact, bilingual draft candidates",()=>{
     if(q.kind==="count")assert.ok(o.n>=p.min&&o.n<=p.max);
     if(["price","change","balance"].includes(q.kind))assert.ok(Math.max(o.a,o.b,q.answer.value)<=p.max);
     if(q.kind==="portion")assert.ok(p.denominators.includes(o.d)&&o.total<=p.max);
+    if(q.kind==="slicePrice")assert.ok(o.total<=p.max&&o.total<=(p.groupMax||Infinity));
+    if(g===4&&q.kind==="likeAdd")assert.ok(q.answer.n<q.answer.d);
     if(["unit","nonunit"].includes(q.kind))assert.ok(p.denominators.includes(o.d)&&o.n<o.d);
     if(["likeAdd","fractionSubtract","mixed","unrelatedAdd","multiplyFraction"].includes(q.kind)){
       assert.ok(p.denominators.includes(o.d)&&p.denominators.includes(o.e));
@@ -44,7 +46,7 @@ test("every selected mapping produces exact, bilingual draft candidates",()=>{
    }
   }totals[g]=n;
  }
- assert.equal(links,55);assert.deepEqual(totals,{"1":63,"2":467,"3":540,"4":1348,"5":2965,"7":6691});
+ assert.equal(links,55);assert.deepEqual(totals,{"1":63,"2":467,"3":536,"4":1333,"5":2965,"7":6691});
 });
 test("all 24 other-grade term profiles select only explicit taught-scope candidates without duplicates",()=>{
  for(const g of [1,2,3,4,5,7])for(let t=1;t<=4;t++){
