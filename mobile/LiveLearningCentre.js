@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import SubjectCarousel from "./SubjectCarousel";
+import PracticeSubjectGrid from "./PracticeSubjectGrid";
 import PracticeCentreHeading from "./PracticeCentreHeading";
 import AdventureHeader from "./AdventureHeader";
 import LivePractice from "./LivePractice";
@@ -275,19 +275,7 @@ export default function LiveLearningCentre({
           )}
           {!subject ? (
             <>
-              <Text accessibilityRole="header" style={s.subjectHeading}>{t("Choose your subject", "Kies jou vak")}</Text>
-              {subjects.length ? (
-                <SubjectCarousel
-                  subjects={subjects}
-                  art={art}
-                  lang={lang}
-                  onOpen={(x) => S(x.code)}
-                />
-              ) : (
-                <Text style={s.body}>
-                  {t("No subjects available.", "Geen vakke beskikbaar nie.")}
-                </Text>
-              )}
+              <PracticeSubjectGrid subjects={subjects} art={art} lang={lang} onOpen={(x) => S(x.code)} />
               <OpenPractice
                 api={api}
                 token={token}

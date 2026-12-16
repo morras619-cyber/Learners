@@ -2,7 +2,7 @@ import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
-import SubjectCarousel from "./SubjectCarousel";
+import PracticeSubjectGrid from "./PracticeSubjectGrid";
 import PracticeCentreHeading from "./PracticeCentreHeading";
 import LessonScreen from "./LessonScreen";
 import AdventureHeader from "./AdventureHeader";
@@ -75,30 +75,8 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
       </View>
       {!active ? (
         <>
-          <View style={s.ribbon}>
-            <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
-          </View>
-          {subjects.length > 0 && (
-            <SubjectCarousel
-              key={grade}
-              subjects={subjects}
-              art={art}
-              lang={lang}
-              onOpen={(item) => {
-                setSubject(item.code);
-                setTerm(null);
-                setTopic(null);
-              }}
-            />
-          )}
-          {!subjects.length && (
-            <Text style={s.body}>
-              {t(
-                "No preview subjects for this grade yet.",
-                "Nog geen voorbeeldvakke vir hierdie graad nie.",
-              )}
-            </Text>
-          )}
+          <PracticeSubjectGrid key={grade} subjects={subjects} art={art} lang={lang}
+            onOpen={(item) => { setSubject(item.code); setTerm(null); setTopic(null); }} />
         </>
       ) : (
         <>

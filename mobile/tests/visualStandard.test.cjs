@@ -25,7 +25,7 @@ test("approved dashboard source, core geometry and rendered art stay unchanged d
 });
 test("practice centre retains actual curriculum, warning and unfinished sessions below subject selection", () => {
   const live = read("LiveLearningCentre.js");
-  const subject = live.indexOf("<SubjectCarousel");
+  const subject = live.indexOf("<PracticeSubjectGrid");
   const resume = live.indexOf("<OpenPractice");
   assert.ok(subject >= 0 && resume > subject);
   assert.match(live, /<PracticeCentreHeading lang=\{lang\} grade=\{profile.gradeNumber\}/);
