@@ -21,6 +21,7 @@ import {
   topicsForSubject,
 } from "@/curriculum/browse";
 import { getChild, ChildNotFoundError } from "./learners";
+import { dayInSouthAfrica } from "./school-calendar";
 
 export const EVENT_KINDS = [
   "test",
@@ -61,14 +62,8 @@ const MAX_DAYS_AHEAD = 731;
 
 // ─── Days ───
 
-const SA_DAY = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Africa/Johannesburg",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-/** Today's date in South Africa, "YYYY-MM-DD". */
-export const todayInSA = (now = new Date()) => SA_DAY.format(now);
+/** Today's date in South Africa, "YYYY-MM-DD" (the school calendar's own helper, CRA5A.1). */
+export const todayInSA = (now = new Date()) => dayInSouthAfrica(now);
 export const dayToDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
 export const dateToDay = (d: Date) => d.toISOString().slice(0, 10);
 /** The moment a South African day starts (midnight SAST, UTC+2, no daylight saving). Use this,
