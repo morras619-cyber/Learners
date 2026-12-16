@@ -69,8 +69,16 @@ async function sessionUpTo(
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db); // imports data/questions too
-  photosynthesisId = (await db.topic.findFirstOrThrow({ where: { code: "NST-G6-T1-01" } })).id;
-  foodWebsId = (await db.topic.findFirstOrThrow({ where: { code: "NST-G6-T1-04" } })).id;
+  photosynthesisId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "NST-G6-T1-01", curriculumVersion: { isActive: true } },
+    })
+  ).id;
+  foodWebsId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "NST-G6-T1-04", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   englishId = (
     await db.objective.findFirstOrThrow({
       where: { code: "ENGHL-G6-T1-04-01" },
@@ -282,7 +290,11 @@ describe("practising tap questions", () => {
 
   it("a reading question shows its passage, in the subject's language", async () => {
     const anri = await makeChild("Anri", 6, "af");
-    const readingId = (await db.topic.findFirstOrThrow({ where: { code: "ENGHL-G6-T1-02" } })).id;
+    const readingId = (
+      await db.topic.findFirstOrThrow({
+        where: { code: "ENGHL-G6-T1-02", curriculumVersion: { isActive: true } },
+      })
+    ).id;
     const id = (await startPractice(db, anri, readingId, { ...DRAFTS, rng: seededRng(1) }))!;
     const view = (await practiceView(db, anri.id, id))!;
     expect(view.current?.tap?.passage?.title).toBeTruthy();

@@ -239,7 +239,9 @@ describe("phone practice: language and content status", () => {
 
   it("with draft content switched off (the production rule) no draft question is offered", async () => {
     const { token } = await phoneChild(4);
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     state.allowDraft = false;
     try {
       // All content is still draft (not yet teacher-reviewed), so nothing can start.
@@ -258,7 +260,9 @@ describe("phone practice: language and content status", () => {
 describe("phone practice: carrying on, and starts sent twice", () => {
   it("a start sent twice gives the same untouched round; a different size makes a new one", async () => {
     const { token, childId } = await phoneChild(4);
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     const first = await startRoute(post(token, { topicId: topic.id }));
     expect(first.status).toBe(201);
     const a = await first.json();
@@ -284,7 +288,9 @@ describe("phone practice: carrying on, and starts sent twice", () => {
   it("unfinished rounds are listed to carry on with; finished ones and other families' are not", async () => {
     const { token } = await phoneChild(4);
     const other = await phoneChild(4);
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     const { sessionId } = await (await startRoute(post(token, { topicId: topic.id }))).json();
     for (let i = 0; i < 3; i++) {
       const right = await scriptedAnswer(db, sessionId, i, true);
@@ -315,7 +321,9 @@ describe("phone practice: carrying on, and starts sent twice", () => {
     expect(before).toMatchObject({ version: 1, subjects: [] });
     // A quick challenge mixes topics practised before: at least two Maths topics.
     for (const code of ["G4-T1-05", "G4-T1-01"]) {
-      const topic = await db.topic.findFirstOrThrow({ where: { code } });
+      const topic = await db.topic.findFirstOrThrow({
+        where: { code, curriculumVersion: { isActive: true } },
+      });
       const { sessionId } = await (await startRoute(post(token, { topicId: topic.id }))).json();
       expect(sessionId).toBeTruthy();
       for (let i = 0; i < 10; i++) {

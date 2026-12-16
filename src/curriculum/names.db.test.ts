@@ -138,7 +138,9 @@ describe("what an Afrikaans child sees", () => {
   });
 
   it("the grown-ups list is in Afrikaans where official wording exists, else English (marked)", async () => {
-    const t = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     const topic = await topicForLearner(db, t.id, G4_AF);
     expect(topic!.title).toBe("Heelgetalle: Vermenigvuldiging");
     expect(topic!.subject.name).toBe("Wiskunde");
@@ -160,14 +162,18 @@ describe("what an Afrikaans child sees", () => {
       "Social Sciences (Geography)",
       "Social Sciences (History)",
     ]);
-    const t = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     const topic = await topicForLearner(db, t.id, G4_EN);
     expect(topic!.title).toBe("WHOLE NUMBERS: MULTIPLICATION");
     expect(topic!.objectives.every((o) => !o.english)).toBe(true);
   });
 
   it("with drafts off, an approved topic shows its English name until the Afrikaans is approved", async () => {
-    const t = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     await db.topic.update({ where: { id: t.id }, data: { status: "approved" } });
     const live = { ...G4_AF, allowDraftContent: false };
     let topic = await topicForLearner(db, t.id, live);
@@ -184,7 +190,9 @@ describe("what an Afrikaans child sees", () => {
   });
 
   it("a draft Afrikaans name on an approved topic still shows the prototype banner", async () => {
-    const t = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const t = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     await db.topic.update({ where: { id: t.id }, data: { status: "approved" } });
     await db.objective.updateMany({ where: { topicId: t.id }, data: { status: "approved" } });
     const topic = await topicForLearner(db, t.id, G4_AF); // drafts on

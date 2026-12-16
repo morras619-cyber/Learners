@@ -300,8 +300,10 @@ export async function journeyStartCheck(
   if (!pack) return no(new EngineOffError(`No subject pack teaches ${skillCode}.`));
   const blocked = pack.blocked(skillCode, mixUp);
   if (blocked) return no(new EngineOffError(blocked));
+  // A skill code is unique only within a curriculum version, so look in the active one
+  // (CRA5E.2). Without this, a newer inactive version with the same code would be chosen.
   const skill = await db.diagnosticSkill.findFirst({
-    where: { code: skillCode },
+    where: { code: skillCode, curriculumVersion: { isActive: true } },
     orderBy: { createdAt: "desc" },
     select: { id: true, topicId: true },
   });

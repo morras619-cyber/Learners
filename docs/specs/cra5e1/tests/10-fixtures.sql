@@ -29,6 +29,15 @@ INSERT INTO curriculum.diagnostic_skills (id, "curriculumVersionId", code, "topi
   VALUES ('00000000-0000-4000-8000-000000000050', '00000000-0000-4000-8000-000000000010', 'FR-EQUIV', '00000000-0000-4000-8000-000000000030',
           'target'::curriculum."DiagnosticSkillKind", 'Grade 4', 'Equivalent fractions', 'Fixture', 'Fixture', 'Fixture', 1, now());
 
+-- A second subject (CRA5E.2): a link from this English objective to a maths skill must be refused.
+INSERT INTO curriculum.subjects (id, code, name) VALUES ('00000000-0000-4000-8000-000000000004', 'ENGHL', 'English Home Language');
+INSERT INTO curriculum.topics (id, "curriculumVersionId", "subjectId", "gradeId", "termId", code, kind, title, weeks, hours, "sortOrder", "sourceDocumentId", "sourcePages", "updatedAt")
+  VALUES ('00000000-0000-4000-8000-000000000032', '00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000004',
+          '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000020', 'EN-G4-T1-01', 'topic', 'Reading', 2, 4, 2,
+          '00000000-0000-4000-8000-000000000003', '7', now());
+INSERT INTO curriculum.objectives (id, "curriculumVersionId", "topicId", code, concept, text, "sortOrder", "sourceDocumentId", "sourcePage", "updatedAt") VALUES
+  ('00000000-0000-4000-8000-000000000043', '00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000032', 'EN-G4-T1-01-01', 'c', 'Compare characters.', 1, '00000000-0000-4000-8000-000000000003', 7, now());
+
 INSERT INTO app.users (id, email, "updatedAt") VALUES ('00000000-0000-4000-8000-000000000060', 'fixture-parent@test.invalid', now());
 INSERT INTO app.learner_profiles (id, nickname, "gradeNumber", "avatarKey", "pinHash", "updatedAt")
   VALUES ('00000000-0000-4000-8000-000000000061', 'Fixture', 4, 'lion', 'fixture-hash', now());

@@ -7,6 +7,9 @@ BEGIN;
 
 DO $$
 BEGIN
+  IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'curriculum_versions_activation_guard') THEN
+    RAISE EXCEPTION 'refused: the activation guard still exists. Run rollback-activation-guard.sql first.';
+  END IF;
   IF to_regclass('"curriculum"."objective_numeric_scopes"') IS NOT NULL
      AND EXISTS (SELECT 1 FROM "curriculum"."objective_numeric_scopes") THEN
     RAISE EXCEPTION 'refused: numeric scope rows exist. Export them and obtain a separate decision first.';
@@ -24,7 +27,6 @@ END $$;
 
 -- The trigger and its function go with the table, but are dropped explicitly first.
 DROP TRIGGER IF EXISTS "objective_numeric_scopes_guard_update" ON "curriculum"."objective_numeric_scopes";
-DROP TRIGGER IF EXISTS "objective_numeric_scopes_guard_truncate" ON "curriculum"."objective_numeric_scopes";
 DROP TABLE IF EXISTS "curriculum"."objective_numeric_scopes";
 DROP FUNCTION IF EXISTS "curriculum"."objective_numeric_scopes_guard"();
 

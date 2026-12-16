@@ -48,7 +48,11 @@ let made = 0;
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db); // imports data/questions too
-  multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
+  multiplicationId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   // A Grade 6 Natural Sciences topic with hand-written tap questions.
   const nst = await db.question.findFirstOrThrow({
     where: {

@@ -103,7 +103,11 @@ async function evidence(childId: string, sessionId: string) {
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db); // imports data/questions too
-  multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
+  multiplicationId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   nstTopicIds = (
     await db.topic.findMany({
       where: { code: { startsWith: "NST-G6-" } },

@@ -49,7 +49,7 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("stores objective wording exactly as it is in the spreadsheet", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
+    const { version } = await importTopicMap(db, await readTopicMap(FILE));
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.readFile(FILE);
     const ws = wb.getWorksheet("Objectives")!;
@@ -58,7 +58,9 @@ describe("Grade 4 topic map import", () => {
       const code = String(ws.getRow(r).getCell(1).value ?? "");
       if (!code) continue;
       const text = String(ws.getRow(r).getCell(6).value);
-      const obj = await db.objective.findFirstOrThrow({ where: { code } });
+      const obj = await db.objective.findFirstOrThrow({
+        where: { code, topic: { curriculumVersion: { name: version } } },
+      });
       expect(obj.text).toBe(text);
       checked++;
     }
@@ -114,8 +116,10 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("refuses to change wording, and changes nothing at all when it refuses", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
-    const original = await db.objective.findFirstOrThrow({ where: { code: "G4-T1-01-01" } });
+    const { version } = await importTopicMap(db, await readTopicMap(FILE));
+    const original = await db.objective.findFirstOrThrow({
+      where: { code: "G4-T1-01-01", topic: { curriculumVersion: { name: version } } },
+    });
     const changed = await editedCopy("Objectives", 2, 6, "Count forwards in 2s (REWORDED)");
     const topicsBefore = await db.topic.count();
 

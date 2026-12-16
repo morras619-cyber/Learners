@@ -9,13 +9,13 @@ or migration change, no pull request.
 
 ## 1. Founder decisions and how this stage answers them
 
-| Decision | Answer in this stage |
-|---|---|
+| Decision                                                                                                                                      | Answer in this stage                                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | D1: separate row identities for curriculum objectives and diagnostic skills; permanent skill identity with verified cross-version equivalence | Objectives and diagnostic skills stay separate rows. A new `learning_skills` table gives a permanent, curriculum-independent identity; `learning_skill_equivalences` links objective and diagnostic rows to it with a relation and verified evidence. Cross-version links are tested (section 5). No mastery moves. |
-| D2: recovery branch approved in principle | Not created. Remains a precondition for CRA5E.2. |
-| D3: keep the grandfathered 2026 curriculum live | The legacy row keeps `isActive = true`, name, id and createdAt. Backfill only fills new columns. Checked by digests (section 4). |
-| D4: store reviewer roles, not names | `verifiedBy` accepts only `cra6-reviewer`, `numeric-reviewer` or `founder` (SQL CHECK, and `REVIEWER_ROLES` in code). Tested. |
-| D5: migration and backfill are separate stages with separate approval | Three separate scripts: `proposed-migration.sql` (stage A, additive), `proposed-backfill.sql` (stage A2, data), `rollback-data.sql` / `rollback-schema.sql` (stages C and B). Each needs its own approval. |
+| D2: recovery branch approved in principle                                                                                                     | Not created. Remains a precondition for CRA5E.2.                                                                                                                                                                                                                                                                    |
+| D3: keep the grandfathered 2026 curriculum live                                                                                               | The legacy row keeps `isActive = true`, name, id and createdAt. Backfill only fills new columns. Checked by digests (section 4).                                                                                                                                                                                    |
+| D4: store reviewer roles, not names                                                                                                           | `verifiedBy` accepts only `cra6-reviewer`, `numeric-reviewer` or `founder` (SQL CHECK, and `REVIEWER_ROLES` in code). Tested.                                                                                                                                                                                       |
+| D5: migration and backfill are separate stages with separate approval                                                                         | Three separate scripts: `proposed-migration.sql` (stage A, additive), `proposed-backfill.sql` (stage A2, data), `rollback-data.sql` / `rollback-schema.sql` (stages C and B). Each needs its own approval.                                                                                                          |
 
 ## 2. Corrected proposal, item by item
 
@@ -25,6 +25,7 @@ stay as history; a replacement can be added. A rejected row needs a `rejectionRe
 after rejection, a replacement is accepted and both rows remain.
 
 **Item 2: atomic, idempotent backfill.** `proposed-backfill.sql` is one transaction. Before any write it:
+
 - refuses a malformed hash (must be 64 lowercase hex);
 - refuses if the version count differs from the expected count (passed in by the operator);
 - requires exactly one `2026 ATP` row, and that it is the only active version;
@@ -38,13 +39,15 @@ Rerun: no change, no second audit row. Tested (section 4).
 
 **Item 3: foreign-key deletion assumptions.** The CRA5E.1 plan said a scope row is blocked by `Restrict`. That was
 wrong. The accurate rules, checked in tests:
+
 - Deleting an **objective** is blocked by `RESTRICT` from scope rows, attempts, mastery, questions and diagnostic items.
 - Deleting a **scope row** is blocked by a trigger, because scope rows are never deleted (a rejection is recorded instead).
 - Deleting a **curriculum version** with scope rows, objectives or topics is blocked by `RESTRICT`.
 - A scope row's version must match its objective's version (composite foreign key, tested).
-The CRA5E.1 plan is corrected by a supersession note.
+  The CRA5E.1 plan is corrected by a supersession note.
 
 **Item 4: data rollback separated from schema rollback.**
+
 - `rollback-data.sql` (stage C, reversible): resets only the legacy row's new columns to defaults, in one transaction.
   Refuses if any other version has registry facts, or if the legacy lifecycle is no longer `draft`. Audit row only on change.
 - `rollback-schema.sql` (stage B, destructive, separate approval): refuses while scope rows exist, while
@@ -62,6 +65,7 @@ code, skill, operation and term against a verified scope. A scope for one skill,
 The old "objective code is a member" test was replaced with this.
 
 **Item 7: readers and writers.** Verified by search of `src/` (not by running the app):
+
 - Production objective and diagnostic-skill lookups use the version-aware compound key (`curriculumVersionId_code`) in
   `import.ts`, `names.ts`, `diagnosis/import.ts`, `questions/import.ts` and `import-written.ts`. `preflight.ts` keys by
   `version|code`. Updates by id in `status.ts`, `diagnosis/import.ts` and `checkup.ts`.
@@ -94,6 +98,7 @@ The old "objective code is a member" test was replaced with this.
 **Isolated runner:** `docs/specs/cra5e1/tests/run-isolated.sh`. It refuses any host other than localhost or 127.0.0.1,
 and any database name not ending in `_test`. It rebuilds each database from the real migrations. Last run: **31 checks
 passed, exit 0** (`docs/specs/cra5e1/tests/last-run.txt`).
+
 - Database A, migration: fixtures; migration applies; skill identity applies; 20-migration checks (existing data
   digests unchanged, legacy row defaults, live-key duplicate refused, rejected row replaced, every invalid shape refused,
   verified scope frozen, DELETE and TRUNCATE refused, FK and Restrict protections, learner rows survive refused deletes,
@@ -107,6 +112,7 @@ passed, exit 0** (`docs/specs/cra5e1/tests/last-run.txt`).
   schema rollback. The `curriculum` and `app` schema dump afterwards is **identical** to the dump before the migration.
 
 **Unit and static checks** (`/home/user/learners-cra5a`):
+
 - `npm run typecheck`: passed (types generated).
 - `eslint` on the changed TypeScript files: passed.
 - `prettier --check` on `src/curriculum` and `docs/specs/cra5e1`: passed.
@@ -120,6 +126,7 @@ PostgreSQL 17; the mobile branches (not touched).
 ## 5. Learning skill identity and cross-version equivalence (item 8)
 
 **Design.** Three layers, which must not be merged:
+
 1. **Objective rows** (`curriculum.objectives`): one per curriculum version and code. They are the "what the curriculum says".
 2. **Diagnostic skill rows** (`curriculum.diagnostic_skills`): the diagnosis unit. Kept separate from objectives (D1).
 3. **Learning skills** (`curriculum.learning_skills`, new): a permanent, curriculum-independent identity with a stable
@@ -127,6 +134,7 @@ PostgreSQL 17; the mobile branches (not touched).
    can be part of it. A skill is never deleted; it is deprecated, with a successor.
 
 Links (`curriculum.learning_skill_equivalences`) point an objective row or a diagnostic row to a learning skill, with:
+
 - a relation: `same_skill`, `narrower`, `broader` or `overlaps`;
 - a verification state: `proposed`, `verified` or `rejected`, with the same evidence rules as scopes;
 - at most one live link per (row, skill); at most one verified `same_skill` home per row.
@@ -172,6 +180,7 @@ are required. The reviewer must confirm the relation for each link before any le
 ## 8. Acceptance criteria for CRA5E.2 (migration execution) and the backfill, separately
 
 CRA5E.2 (migration execution) may start only when all of these hold:
+
 - Founder approval of this review, and of each of D1–D5 as applied.
 - The recovery branch for the shared database exists (D2), created by the founder's go-ahead, not by this work.
 - `run-isolated.sh` passes on PostgreSQL 17 (not only 16).
@@ -180,6 +189,7 @@ CRA5E.2 (migration execution) may start only when all of these hold:
 - The migration runs under a role that cannot disable triggers.
 
 The backfill is a **separate** execution and needs its own approval, which must check:
+
 - the hash and count against the reviewed files;
 - the legacy row is still the only `2026 ATP` row and still the only active version;
 - after the run: `isActive` true, `academicYear` 2026, `lifecycleStatus` draft, `isGrandfathered` true, one audit row;

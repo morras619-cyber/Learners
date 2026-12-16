@@ -383,7 +383,9 @@ describe("English and Afrikaans (Grades 4-7)", () => {
     // A subject the child does not take cannot be opened by typing its address either.
     const opts = { gradeNumber: 6, allowDraftContent: true, homeLanguage: "en" as const };
     expect(await topicsForSubject(db, "ENGFAL", opts)).toBeNull();
-    const hidden = await db.topic.findFirstOrThrow({ where: { code: "AFRHL-G6-T1-01" } });
+    const hidden = await db.topic.findFirstOrThrow({
+      where: { code: "AFRHL-G6-T1-01", curriculumVersion: { isActive: true } },
+    });
     expect(await topicForLearner(db, hidden.id, opts)).toBeNull();
     expect(await topicsForSubject(db, "ENGHL", opts)).not.toBeNull();
   });
@@ -441,7 +443,9 @@ describe("English and Afrikaans (Grades 4-7)", () => {
   });
 
   it("the Afrikaans plans are Afrikaans wording, not English awaiting a translation", async () => {
-    const af = await db.topic.findFirstOrThrow({ where: { code: "AFRHL-G5-T2-01" } });
+    const af = await db.topic.findFirstOrThrow({
+      where: { code: "AFRHL-G5-T2-01", curriculumVersion: { isActive: true } },
+    });
     for (const language of ["af", "en"] as const) {
       const shown = await topicForLearner(db, af.id, {
         gradeNumber: 5,
@@ -450,7 +454,9 @@ describe("English and Afrikaans (Grades 4-7)", () => {
       });
       expect(shown!.objectives.every((o) => !o.english && o.afrikaans)).toBe(true);
     }
-    const en = await db.topic.findFirstOrThrow({ where: { code: "ENGHL-G5-T2-01" } });
+    const en = await db.topic.findFirstOrThrow({
+      where: { code: "ENGHL-G5-T2-01", curriculumVersion: { isActive: true } },
+    });
     const shown = await topicForLearner(db, en.id, {
       gradeNumber: 5,
       allowDraftContent: true,
@@ -628,7 +634,9 @@ describe("Grade 7 Economic and Management Sciences, Life Orientation, Technology
     expect(await arts([])).toEqual(["CADANCE", "CADRAMA", "CAMUSIC", "CAVISUAL"]);
     expect(await arts(["CADRAMA", "CAVISUAL"])).toEqual(["CADRAMA", "CAVISUAL"]);
     // A topic of an art form not taken cannot be opened either.
-    const music = await db.topic.findFirstOrThrow({ where: { code: "CAMUSIC-G7-T1-01" } });
+    const music = await db.topic.findFirstOrThrow({
+      where: { code: "CAMUSIC-G7-T1-01", curriculumVersion: { isActive: true } },
+    });
     const chosen = { ...opts, artForms: ["CADRAMA", "CAVISUAL"] };
     expect(await topicForLearner(db, music.id, chosen)).toBeNull();
     expect(await topicForLearner(db, music.id, opts)).not.toBeNull();

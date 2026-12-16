@@ -22,7 +22,11 @@ let skillIds: Record<string, string> = {};
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  topicId = (await db.topic.findFirstOrThrow({ where: { code: "G6-T2-05" } })).id;
+  topicId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   const skills = await db.diagnosticSkill.findMany();
   skillIds = Object.fromEntries(skills.map((s) => [s.code, s.id]));
 });

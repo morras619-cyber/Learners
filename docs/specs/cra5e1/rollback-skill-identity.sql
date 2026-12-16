@@ -14,12 +14,12 @@ BEGIN
   END IF;
 END $$;
 DROP TRIGGER IF EXISTS "learning_skill_equivalences_guard_update" ON "curriculum"."learning_skill_equivalences";
-DROP TRIGGER IF EXISTS "learning_skill_equivalences_guard_truncate" ON "curriculum"."learning_skill_equivalences";
+DROP TRIGGER IF EXISTS "learning_skill_equivalences_check_write" ON "curriculum"."learning_skill_equivalences";
 DROP TRIGGER IF EXISTS "learning_skills_guard_update" ON "curriculum"."learning_skills";
-DROP TRIGGER IF EXISTS "learning_skills_guard_truncate" ON "curriculum"."learning_skills";
 DROP TABLE IF EXISTS "curriculum"."learning_skill_equivalences";
 DROP TABLE IF EXISTS "curriculum"."learning_skills";
 DROP FUNCTION IF EXISTS "curriculum"."learning_skill_equivalences_guard"();
+DROP FUNCTION IF EXISTS "curriculum"."learning_skill_equivalences_check"();
 DROP FUNCTION IF EXISTS "curriculum"."learning_skills_guard"();
 DROP TYPE IF EXISTS "curriculum"."EquivalenceVerification";
 DROP TYPE IF EXISTS "curriculum"."EquivalenceRelation";

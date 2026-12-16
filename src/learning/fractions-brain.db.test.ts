@@ -94,8 +94,16 @@ async function brainOf(childId: string, day: number) {
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  fractionsId = (await db.topic.findFirstOrThrow({ where: { code: "G6-T2-05" } })).id;
-  equivId = (await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FR6-EQUIV" } })).id;
+  fractionsId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
+  equivId = (
+    await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-EQUIV", curriculumVersion: { isActive: true } },
+    })
+  ).id;
 });
 beforeEach(async () => {
   await db.learnerProfile.deleteMany();

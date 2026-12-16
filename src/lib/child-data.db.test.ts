@@ -62,7 +62,11 @@ const childRows = async (childId: string) => ({
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
+  multiplicationId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
 });
 beforeEach(async () => {
   await db.user.deleteMany();

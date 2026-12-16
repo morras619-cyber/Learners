@@ -102,7 +102,9 @@ async function makeFamily(email: string, nickname: string) {
   const { token: deviceToken, device } = await createFamilyDevice(db, parent.id);
   const login = await childLogin(db, deviceToken, child.id, "1234");
   if (!login.ok) throw new Error("login failed");
-  const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+  const topic = await db.topic.findFirstOrThrow({
+    where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+  });
   const sessionId = (await startPractice(db, { id: child.id, gradeNumber: 4 }, topic.id, {
     allowDraftContent: true,
     rng: seededRng(1),
@@ -252,7 +254,9 @@ describe("another CHILD cannot see or answer the owner's child's practice", () =
   });
   it("help in fractions practice (Stage 49a): no view, no try, nothing stored", async () => {
     const opts = { allowDraftContent: true, rng: seededRng(5) };
-    const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FR6-EQUIV" } });
+    const skill = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-EQUIV", curriculumVersion: { isActive: true } },
+    });
     const started = await startSkillSession(
       db,
       { id: owner.childId, gradeNumber: 6, language: "en" },
@@ -319,7 +323,9 @@ describe("another family cannot reach the owner's CALENDAR", () => {
 describe("another family cannot reach the owner's STUDY PLAN", () => {
   it("cannot see the plan, change study times or skip days; their child gets no session", async () => {
     const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     await createEvent(
       db,
       owner.parentId,
@@ -356,7 +362,9 @@ describe("another family cannot reach the owner's STUDY PLAN", () => {
 describe("another family cannot reach the owner's PRACTICE TESTS", () => {
   it("cannot start, see, answer, read the results of or delete them", async () => {
     const opts = { allowDraftContent: true, now: new Date("2027-03-01T10:00:00Z") };
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     await createEvent(
       db,
       owner.parentId,
@@ -456,7 +464,9 @@ describe("another family cannot reach the owner's DAILY MISSIONS", () => {
 
 describe("only admins change curriculum status", () => {
   it("a parent is refused", async () => {
-    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } });
+    const topic = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    });
     await expect(
       changeContentStatus(db, nosy.parentId, { type: "topic", id: topic.id, to: "in_review" }),
     ).rejects.toBeInstanceOf(NotAuthorizedError);

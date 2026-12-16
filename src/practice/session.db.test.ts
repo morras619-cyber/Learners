@@ -92,9 +92,17 @@ async function playSession(
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  multiplicationId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T1-05" } })).id;
+  multiplicationId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   // Transformations: every objective is done away from the screen, so no questions.
-  timeId = (await db.topic.findFirstOrThrow({ where: { code: "G4-T3-05" } })).id;
+  timeId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G4-T3-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   // The level and mastery tests need a topic where every answer lands on one objective:
   // retire every other Grade 4 fractions question in this test database (retired questions
   // are never practised; re-running the import leaves their status alone).
@@ -334,7 +342,11 @@ describe("answering", () => {
 describe("difficulty levels: start small, climb", () => {
   async function fractionsTopic() {
     // One objective only, so every answer moves the same level.
-    return (await db.topic.findFirstOrThrow({ where: { code: "G4-T3-02" } })).id;
+    return (
+      await db.topic.findFirstOrThrow({
+        where: { code: "G4-T3-02", curriculumVersion: { isActive: true } },
+      })
+    ).id;
   }
 
   it("a new child starts at level 1, where answers are tapped, not typed", async () => {
@@ -538,7 +550,9 @@ describe("finishing, mastery and XP", () => {
 
   it("struggling across sessions raises the flag; improving clears it and earns bonus XP", async () => {
     const child = await makeChild();
-    const fractions = await db.topic.findFirstOrThrow({ where: { code: "G4-T3-02" } });
+    const fractions = await db.topic.findFirstOrThrow({
+      where: { code: "G4-T3-02", curriculumVersion: { isActive: true } },
+    });
     // Only one template in this topic, so all 10 answers are on the same objective.
     await playSession(child.id, fractions.id, () => false);
     let m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });

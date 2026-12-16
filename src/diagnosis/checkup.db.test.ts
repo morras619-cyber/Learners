@@ -115,7 +115,11 @@ async function checkup(childId: string, at: Date, how: (it: Item, i: number) => 
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  fractionsId = (await db.topic.findFirstOrThrow({ where: { code: "G6-T2-05" } })).id;
+  fractionsId = (
+    await db.topic.findFirstOrThrow({
+      where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },
+    })
+  ).id;
   const skills = await db.diagnosticSkill.findMany();
   skillIds = Object.fromEntries(skills.map((s) => [s.code, s.id]));
 });
