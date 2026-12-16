@@ -1,30 +1,39 @@
-# 07 Validation and educator review (CRA4, partial)
+# 07 Validation and educator review (CRA4)
 
-## Checks actually run
+## 1. Reproducible read-only validation
+Run from the repository root: `bash scripts/audit2027/run_all.sh`. It writes only under `reports/2027-curriculum-reconciliation/`.
 
-| Check | Result | Evidence |
+| Check | Script | Result (16 Dec 2026) |
 |---|---|---|
-| SHA-256 of each downloaded DBE PDF | done | `02-source-register.csv`, `docs/sources/2027/` |
-| Page counts (pdfinfo) | done | 3, 10, 7, 5, 5, 6 pages |
-| OCR of the scanned circular (tesseract, 300 dpi) plus page-image check | done | circular title, date and signatory confirmed |
-| Word-set comparison, 2027 vs 2023/24, for Gr 4 and Gr 6 Social Sciences | done | results in `03-topic-reconciliation.csv` |
-| Visual check of Gr 6 Maths Term 3 page | done | composite shapes and tessellations absent |
-| `scripts/audit2027/count_impact.py` (read-only) | done | `04-question-impact.json` |
-| `npm run ci` | NOT RUN. No code changed; the audit worktree holds only documents and one script | n/a |
-| Existing unit and e2e tests | NOT RUN for this audit | n/a |
+| Question records by affected objective | `count_questions.py` -> `04b-question-records.json` | Run. SS counts from data/questions; Maths shows 0 records (templates only) |
+| Template counts | `count_impact.py` -> `04-question-impact.json` | Run. Gr 6 102 templates, Gr 7 72 |
+| ATP item diffs (Maths 6, 7; SS 4, 5, 6, 7) | `atp_item_diff.py` -> `diffs/*.txt` | Run. Layout noise present; flagged items checked by reading text |
+| 2027 SS week dates vs Gazette 52178 term windows | `calendar_check.py` | Gr 4, 5, 6: no issues. Gr 7: two defects (week 1 starts 11 Jan; week 3 prints 25-29 Feb, an invalid 2027 date) |
+| Mobile vs integration question files | `mobile_reconcile.py` -> `diffs/mobile_vs_integration_questions.txt` | Run. Mobile lacks 107 AFRFAL Gr 7, 103 NS Gr 7, 74 NST Gr 6 records and marking-lock.json present on integration; plus same-ID changes |
+| SHA-256 of every source file | `sha256sum docs/sources/2027/*` | Recorded in `02-source-register.csv` |
+| PDF page counts | `pdfinfo` | Recorded |
 
-## Checks not yet possible
-- Gr 5 and Gr 7 Social Sciences: the 2027 ATPs were not found.
-- 2027 school calendar: not found. Week dates are only taken from the printed SS ATP.
-- Gr 7 Maths: term-level wording comparison is incomplete.
+## 2. Tests and CI
+- `npm run ci`: **NOT RUN.** The audit branch changes no runtime code. The audit scripts are read-only and have no test suite of their own yet. Running the app's suite would test code that this audit did not change.
+- Existing unit and e2e tests: **NOT RUN** for the same reason.
+- Calendar fixtures in `src/lib/study-plan.test.ts` already use 2027 dates. Not run.
 
-## Items for educator review (teacher-review line)
-1. Gr 6 Maths "Use all four basic operations to solve problems in context" is missing from the 2027 Term 4 text. Does it remain part of CAPS practice? Four templates depend on it.
-2. Gr 6 composite shapes and tessellations are missing from the 2027 Term 3 text. Keep these templates as enrichment or retire them?
-3. Gr 7 algebraic expressions are added in Term 2. The Gr 7 map has no algebra objectives, so there is nothing to test against yet. A new content plan is needed, which is out of scope here.
-4. Gr 6 "Number sentences" moved to Term 1. The mapping of the circular's wording ("Number Sense") to this heading is an inference. An educator should confirm it.
-5. Gr 4 Maths file: DBE labels it 2027 but the title says 2026. Confirm with DBE.
+## 3. Educator and teacher review required
+1. **Maths Gr 6 "Use all four basic operations in context"** (Term 4): removed from 2027 ATP. Four templates depend on it. The exact wording is not in CAPS IP 2011 (checked), so the CAPS basis is unverified. Decide with an educator whether it stays in practice. Do not delete templates.
+2. **Maths Gr 6 composite shapes and tessellations** (Term 3): removed from the 2027 ATP; CAPS IP 2011 lists them. Decide whether they remain required, enrichment, or teacher choice. Three templates; two objectives have none.
+3. **Maths Gr 6 probability** and **Gr 7 probability**: Gr 6 looks like reinstated CAPS content (2011 CAPS and 2026 Gr 4-5 ATPs). The 2027 Gr 6 text raises the trial count from up to 20 to up to 50. Gr 7 basis needs CAPS SP 2011 (not in repo).
+4. **Maths Gr 7 algebraic expressions** (Term 2): reinstated per circular; the repo has no algebra objectives. Content authoring is required before any teaching claim.
+5. **SS Gr 5 History Term 4**: the skill on public remembrance and commemoration, and the resource on celebrations, museums and monuments, are absent in 2027. Decide whether required.
+6. **SS Gr 7 History Term 3**: the climate rationale for Cape farming (sorghum, millet, summer rainfall, 500 mm) is absent in 2027. Decide whether required.
+7. **Gr 6 Maths number sentences and time**: moved terms. An educator should confirm that the circular's "Number Sense" maps to number sentences.
+8. **Gr 4 Maths 2026 ATP** label discrepancy: confirm with DBE.
+9. **Social Sciences one-teacher and two-teacher rules**: confirm the "old (2025) ATP" reference and how two-teacher schools should be assessed.
 
-## Open questions (not decided here)
-- Does the 2027 Programme of Assessment change the formal-task blueprint in the repo?
-- Do any other subjects change for 2027? The circular does not say so in its list.
+## 4. Open questions (not decided here)
+- Does the 2027 Programme of Assessment change formal-task blueprints in `data/exams` for SS? Not compared.
+- Do NST Gr 4-7 (2026 ATPs) remain in force for 2027? S19 2026 does not say.
+- Is there a DBE 2027 ATP for any language or other subject? None found on the index.
+- Does the 2027 calendar's Term 2 twelve-week structure match the 2027 SS ATP week counts? Not fully compared.
+
+## 5. Founder accuracy principle
+No new curriculum content, status or question was created or changed. Every "reinstated" or "removed" statement names its source and its verification status.

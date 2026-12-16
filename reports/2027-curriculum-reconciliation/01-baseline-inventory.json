@@ -138,5 +138,21 @@
       "source": "circular para 7"
     }
   ],
-  "2027_school_calendar": "not found (blocker for week dates outside printed SS ATP weeks)"
+  "2027_school_calendar": "not found (blocker for week dates outside printed SS ATP weeks)",
+  "updated_16_dec_2026": {
+    "new_sources_registered": [
+      "2027 School Calendar (Gazette 52178)",
+      "ATP 2027 Gr 5 SS",
+      "ATP 2027 Gr 7 SS",
+      "Circular S19 of 2025"
+    ],
+    "mobile_branch": {
+      "ref": "origin/learners-mobile-development",
+      "head": "6f45555",
+      "ancestor_of_integration": false,
+      "merge_base_with_integration": "db4eaf0"
+    },
+    "integration_ref": "origin/integration 169afaf (provisional baseline per founder)",
+    "correction": "docs/sources contains CAPS_IP_Mathematics_Gr4-6_2011.pdf and CAPS_FP_Life_Skills_GrR-3_2011.pdf only; CAPS Maths Gr 7-9 2011 is not in the repository"
+  }
 }
