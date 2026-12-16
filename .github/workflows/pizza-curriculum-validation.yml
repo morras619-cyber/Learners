@@ -11,6 +11,7 @@ on:
       - 'mobile/tests/pizza-curriculum-map.test.cjs'
       - 'mobile/tests/pizza-source-trace.test.cjs'
       - 'mobile/tests/pizza-grade6-generator.test.cjs'
+      - 'mobile/tests/pizza-other-grades-generator.test.cjs'
       - '.github/workflows/pizza-curriculum-validation.yml'
   workflow_dispatch:
 permissions:
@@ -25,4 +26,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run isolated curriculum and generator tests
-        run: node --test mobile/tests/pizza-curriculum-map.test.cjs mobile/tests/pizza-source-trace.test.cjs mobile/tests/pizza-grade6-generator.test.cjs
+        run: node --test mobile/tests/pizza-curriculum-map.test.cjs mobile/tests/pizza-source-trace.test.cjs mobile/tests/pizza-grade6-generator.test.cjs mobile/tests/pizza-other-grades-generator.test.cjs
