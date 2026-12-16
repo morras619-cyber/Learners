@@ -24,6 +24,8 @@ import {
   findAsciiMultiplication,
   parseMathsObjectiveCode,
   percentOfCents,
+  REVIEWER_ROLES,
+  type ObjectiveMembership,
   VERIFIED_OBJECTIVE_MEMBERSHIP,
   randToCents,
   resolveNumeric,
@@ -467,7 +469,11 @@ function versionRecord(
 }
 
 const APPROVED = [versionRecord("caps-2027-g7-maths")];
-const MEMBERS = { "caps-2027-g7-maths": new Set(["MA-G7-T1-01-02"]) };
+const MEMBERS: ObjectiveMembership = {
+  "caps-2027-g7-maths": [
+    { objectiveCode: "MA-G7-T1-01-02", skill: "fractions", operation: "comparing", term: 1 },
+  ],
+};
 /** Runtime authorisation with the membership map the fixtures use. */
 const authorise = (
   r: RuntimeRequest,
@@ -725,12 +731,50 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
     expect(r.status === "refused" && r.reason).toContain("is not in the registry");
   });
 
+  it("permits only the exact verified scope: wrong operation, term or skill is refused", () => {
+    const linked = withLimits(
+      g7,
+      "fractions",
+      [bLimit({ value: 50, operation: "comparing", measure: "denominator_max" })],
+      { versionIds: ["caps-2027-g7-maths"] },
+    );
+    expect(authorise(req(), [linked], APPROVED).status).toBe("permitted");
+    const wrongOp = authorise(req({ operation: "ordering" }), [linked], APPROVED);
+    expect(wrongOp.status === "refused" && wrongOp.reason).toContain(
+      "not verified for fractions / ordering",
+    );
+    const wrongSkill = authorise(req({ skill: "decimals" }), [linked], APPROVED);
+    expect(wrongSkill.status === "refused" && wrongSkill.reason).toContain(
+      "not verified for decimals",
+    );
+    const wrongTerm = authorise(req({ term: 3 }), [linked], APPROVED);
+    expect(wrongTerm.status === "refused" && wrongTerm.reason).toContain("term 3");
+  });
+
+  it("a null or blank operation can never match a verified scope", () => {
+    const linked = withLimits(
+      g7,
+      "fractions",
+      [bLimit({ value: 50, operation: "comparing", measure: "denominator_max" })],
+      { versionIds: ["caps-2027-g7-maths"] },
+    );
+    for (const operation of [null, undefined, "", "   "] as const) {
+      const r = authorise(req({ operation: operation as unknown as string }), [linked], APPROVED);
+      expect(r.status, String(operation)).toBe("refused");
+    }
+  });
+
+  it("the reviewer roles are the stored roles, not personal names (D4)", () => {
+    expect([...REVIEWER_ROLES]).toEqual(["cra6-reviewer", "numeric-reviewer", "founder"]);
+  });
+
   it("refuses each missing runtime field, even when the caller ignores the type", () => {
     const cases: Partial<Record<keyof RuntimeRequest, unknown>>[] = [
       { curriculumVersionId: "" },
       { term: undefined },
       { objectiveCode: "" },
       { operation: "" },
+      { operation: "   " },
       { measure: undefined },
       { role: undefined },
     ];
@@ -742,7 +786,9 @@ describe("CRA5C.3: runtime generation permission is stricter than lookup", () =>
 
   it("refuses a request whose objective is in another term", () => {
     const r = authorise(req({ term: 2 }), NUMERIC_POLICIES, APPROVED);
-    expect(r.status === "refused" && r.reason).toContain("is in term 1");
+    expect(r.status === "refused" && r.reason).toContain(
+      "not verified for fractions / comparing / term 2",
+    );
   });
 });
 
@@ -1198,7 +1244,7 @@ describe("CRA5D: runtime safeguards", () => {
     ]);
     const r = authoriseNumeric(req(), [linked], APPROVED, {});
     expect(r.status === "refused" && r.reason).toContain(
-      "not verified as part of curriculum version",
+      "is not verified for fractions / comparing / term 1",
     );
     const other = authoriseNumeric(
       req({ objectiveCode: "MA-G7-T1-09-09" }),

@@ -4,12 +4,21 @@ Status: **prepared, not executed.** Nothing here has run against any database. N
 change, no activation, no deployment, no merge, no edit to the mobile development branches.
 Founder approval is required before CRA5E.2 (migration execution).
 
+> **Superseded in part by CRA5E.1B** (`docs/specs/cra5e1b-migration-safety-review.md`). Corrections:
+> (1) the rule "a scope row cannot be deleted while an objective exists (Restrict)" was wrong. Deleting an
+> objective is refused by `Restrict` on its scope, attempt, mastery and question rows. Deleting a scope row
+> is refused by a trigger, because scope rows are never deleted. (2) `rollback.sql` is split into
+> `rollback-data.sql` (reversible) and `rollback-schema.sql` (destructive, refuses while scope rows exist),
+> plus `rollback-skill-identity.sql`. (3) The backfill is one transaction with preconditions and row-count
+> checks, not a bare `UPDATE`. (4) The unique index on scopes excludes rejected rows, so a rejected scope
+> can be replaced. The text below is kept as the CRA5E.1 record; where it differs, CRA5E.1B governs.
+
 Files:
 
 - This document (the plan).
 - `docs/specs/cra5e1/proposed-migration.sql`: additive DDL (not in `prisma/migrations`).
 - `docs/specs/cra5e1/proposed-backfill.sql`: legacy row backfill (separate script).
-- `docs/specs/cra5e1/rollback.sql`: rollback stages B and C.
+- `docs/specs/cra5e1/rollback-data.sql`, `rollback-schema.sql`, `rollback-skill-identity.sql`: rollback stages (split in CRA5E.1B).
 - `src/curriculum/cra5e1-proposal.test.ts`: guard tests (additive only; skill list equals the numeric registry; backfill and rollback touch only the legacy row).
 
 ## 1. Proposed Prisma schema changes
@@ -186,7 +195,7 @@ Rollback is staged, from least to most invasive.
 | Stage     | What                                                                                                                      | When                                                                                                             | Data risk                                                                                                          |
 | --------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | A. Code   | Revert the application code that reads the new columns. The old code is unaffected by the migration.                      | Any time                                                                                                         | None                                                                                                               |
-| C. Data   | Run the data rollback in `rollback.sql`: reset only the legacy row's new columns to their defaults, inside a transaction. | If the backfill is wrong                                                                                         | None to learner data. Reversible by rerunning the backfill.                                                        |
+| C. Data   | Run the data rollback in `rollback-data.sql`: reset only the legacy row's new columns to their defaults, inside a transaction. | If the backfill is wrong                                                                                         | None to learner data. Reversible by rerunning the backfill.                                                        |
 | B. Schema | Drop the new table, indexes, columns and enum types.                                                                      | Founder approval only, and only after confirming no verified scope row exists and no code reads the new columns. | Deletes new columns and the scope table. Registry facts can be re-derived from code. Learner tables are untouched. |
 
 **Before execution (CRA5E.2), founder checks:**
@@ -212,7 +221,7 @@ These tests must pass before CRA5E.2 is allowed to touch anything shared.
    - the skill and term checks refuse invalid values (`numericSkill` outside the list, `termNumber` 0 or 5, `verified` without evidence);
    - the composite key refuses a scope whose version differs from the objective's version;
    - the same objective and skill and term cannot appear twice, with and without an operation (the COALESCE index);
-   - a scope row cannot be deleted while an objective exists (Restrict);
+   - an objective with scope rows cannot be deleted (Restrict); a scope row itself is never deleted (trigger, CRA5E.1B correction);
    - the existing `schema.db.test.ts` and `import.db.test.ts` pass unchanged.
 5. **Apply the backfill.** It updates exactly one row. A second run updates zero. The legacy row's `id`, `name`, `isActive` and `createdAt` are unchanged.
 6. **Rollback.** Run stage C: the legacy row returns to the pre-backfill values and the learner checksums still match. Run stage B on an empty scope table: it succeeds and the schema returns to its original state (compare with `prisma migrate diff`).

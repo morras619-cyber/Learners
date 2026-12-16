@@ -1581,13 +1581,27 @@ export function resolveNumeric(
   };
 }
 
+/** Who may verify a numeric scope. Stored as roles, never personal names (founder decision D4). */
+export const REVIEWER_ROLES = ["cra6-reviewer", "numeric-reviewer", "founder"] as const;
+
 /**
- * Which objective codes each curriculum version has been verified to contain: version id -> codes.
- * Empty on purpose. A code's format is not evidence that the version contains it, and the
- * per-version topic maps that would show this are CRA6 work. Until a version has verified
- * membership here, `authoriseNumeric` refuses every objective in it.
+ * One verified numeric scope: the curriculum has been checked to contain this objective, skill,
+ * operation and term. It mirrors a verified row of curriculum.objective_numeric_scopes.
+ * Every field must match exactly. A null or blank operation can never match.
  */
-export type ObjectiveMembership = Readonly<Record<string, ReadonlySet<string>>>;
+export interface VerifiedScope {
+  objectiveCode: string;
+  skill: NumericSkill;
+  operation: string;
+  term: number;
+}
+
+/**
+ * Curriculum version id -> verified scopes. Empty on purpose: no scope has been verified yet, and
+ * a code's format is not evidence. Until a version has a verified scope here, `authoriseNumeric`
+ * refuses every request for it.
+ */
+export type ObjectiveMembership = Readonly<Record<string, readonly VerifiedScope[]>>;
 export const VERIFIED_OBJECTIVE_MEMBERSHIP: ObjectiveMembership = {};
 
 export type Authorisation =
@@ -1602,7 +1616,7 @@ export type Authorisation =
  * Runtime generation permission. Every field of `RuntimeRequest` is required. Refused unless:
  * - the curriculum version is in the registry and usable (`isUsable`: active, approved, every gate
  *   passed, quality evidence complete, an official source), and it covers the year, grade and maths;
- * - the objective code is verified as a member of that version (`membership`). A code's format is not evidence;
+ * - the objective, skill, operation and term are a verified scope of that version (`membership`). A code's format is not evidence;
  * - the lookup is `bounded` for the measure and role asked for;
  * - the strictest bound is an official maximum or a founder-accepted application limit. A
  *   `provisional_offline` value never becomes a permission.
@@ -1618,7 +1632,7 @@ export function authoriseNumeric(
   const refuse = (reason: string): Authorisation => ({ status: "refused", reason });
   if (!req.curriculumVersionId) return refuse("no curriculum version given");
   if (!req.objectiveCode) return refuse("no objective code given");
-  if (!req.operation) return refuse("no operation given");
+  if (!req.operation || req.operation.trim() === "") return refuse("no operation given");
   if (!req.measure) return refuse("no measure given");
   if (!req.role) return refuse("no role (operand or result) given");
   if (!Number.isInteger(req.term)) return refuse("no term given");
@@ -1640,11 +1654,18 @@ export function authoriseNumeric(
     return refuse(`curriculum version ${version.id} does not cover Grade ${req.grade}`);
   if (!version.subjects.includes("MATH"))
     return refuse(`curriculum version ${version.id} does not cover Mathematics`);
-  // An objective code is only a format until the version is shown to contain it.
-  const members: ReadonlySet<string> | undefined = membership[version.id];
-  if (!members?.has(req.objectiveCode))
+  // The exact scope must be verified for this version: objective, skill, operation and term.
+  const scopes: readonly VerifiedScope[] = membership[version.id] ?? [];
+  const verified = scopes.some(
+    (s) =>
+      s.objectiveCode === req.objectiveCode &&
+      s.skill === req.skill &&
+      s.operation === req.operation &&
+      s.term === req.term,
+  );
+  if (!verified)
     return refuse(
-      `objective ${req.objectiveCode} is not verified as part of curriculum version ${version.id} (membership evidence missing)`,
+      `objective ${req.objectiveCode} is not verified for ${req.skill} / ${req.operation} / term ${req.term} in curriculum version ${version.id} (scope evidence missing)`,
     );
 
   const r = resolveNumeric(req, policies);
