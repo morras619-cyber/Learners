@@ -71,3 +71,7 @@ The WLI data foundation should be considered early so valuable educational evide
 ## Companion research laboratory
 
 [WVLL — Wraggies Virtual Learning Laboratory](wraggies-virtual-learning-laboratory.md) specifies synthetic pretraining, simulator families, model candidates, controlled comparisons and release gates. It is a research proposal, not evidence of real-child improvement or permission to train/deploy. Keep WLI decisions constrained by authoritative evidence rules.
+
+## Continuous learning and World integration
+
+[CLC and Content Engine](wraggies-continuous-learning-cycle.md) coordinates next-step recommendations, fresh content, daily missions and parent reports. [Wraggies World](wraggies-world.md) supplies reviewed game-based practice/transfer opportunities. Begin with safe rule-based coordination and later consider validated WLI models; gameplay and homework completion do not automatically establish mastery.

@@ -9,3 +9,7 @@ Founder requested preservation of two important proposals: [Wraggies Homework In
 ### Third strategic research priority — WVLL
 
 [Wraggies Virtual Learning Laboratory](../specs/wraggies-virtual-learning-laboratory.md) is the proposed offline synthetic learner and machine learning research environment supporting WLI and WHIE. Founder requests preservation and Claude handover. WVLL1 is a separately approved audit/protocol milestone; no automatic change to current delivery order, production activation or spending.
+
+### Continuous learning and Wraggies World
+
+Founder endorses [CLC and Content Engine](../specs/wraggies-continuous-learning-cycle.md) and [Wraggies World](../specs/wraggies-world.md) as major strategic pillars. CLC1 audits content and connected learning depth; WW1 audits the world/game architecture, followed by a bounded Pizza Shop proposal. Link these with WHIE/WLI/WVLL; preserve current release priorities, cost and privacy gates, and require individual milestone approval.
