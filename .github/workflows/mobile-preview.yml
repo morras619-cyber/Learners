@@ -30,9 +30,16 @@ jobs:
         run: |
           set -euo pipefail
           npx expo export --platform ios --output-dir dist-ios
-          if grep -aR -l -E 'LOCAL VISUAL TEST|x-vercel-protection-bypass|learners\.preview\.connection\.v1' dist-ios/_expo/static/js; then
+          if grep -aR -l -E 'LOCAL VISUAL TEST|x-vercel-protection-bypass|learners\.preview\.connection\.v1|WRAGGIES_PIZZA_PREVIEW_ONLY' dist-ios/_expo/static/js; then
             echo 'Preview-only code found in production export'; exit 1
           fi
+      - name: Prepare isolated Pizza Shop preview
+        run: |
+          set -euo pipefail
+          npx expo install react-native-webview --npm
+          python3 ../scripts/prepare-pizza-preview.py
+          node -e 'const expo=require("expo/bundledNativeModules.json"); console.log("Expo WebView compatibility:",expo["react-native-webview"]); console.log("Installed WebView:",require("react-native-webview/package.json").version)'
+          npm test
       - name: Verify preview export
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "1"

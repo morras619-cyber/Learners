@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Prepare a local-only preview payload from the immutable audited game ZIP."""
+import hashlib
+import json
+from pathlib import Path
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "mobile/assets/games/pizza-shop/Wraggies-Pizza-Shop-V2-integration.zip"
+OUTPUT = ROOT / "mobile/pizzaShopPreviewPayload.json"
+ZIP_SHA = "5609eb673bacd51afbb514575dd26986416de4b5f24eb1785cccb2da766dd958"
+HTML_SHA = "9d251d3d0daf67117f54d32966a1bd3ca9acc7461afdb65736f35c68b545e24c"
+CSP = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' data:; img-src data:; font-src data:; media-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">"""
+
+def main():
+    if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != ZIP_SHA:
+        raise SystemExit("Unexpected game archive fingerprint")
+    with zipfile.ZipFile(ARCHIVE) as package:
+        if package.testzip() is not None:
+            raise SystemExit("Corrupt ZIP")
+        raw = package.read("Wraggies-V2.html")
+    if hashlib.sha256(raw).hexdigest() != HTML_SHA:
+        raise SystemExit("Unexpected HTML fingerprint")
+    html = raw.decode("utf-8")
+    if html.count("<head>") != 1:
+        raise SystemExit("Unexpected game HTML")
+    html = html.replace("<head>", "<head>" + CSP, 1)
+    OUTPUT.write_text(json.dumps({"html": html}, ensure_ascii=True), encoding="utf-8")
+    print("Verified original HTML and prepared isolated preview payload.")
+
+if __name__ == "__main__":
+    main()

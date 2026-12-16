@@ -21,6 +21,10 @@ const AccountAccess =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
     ? require("./DiaryPreviewLauncher").default
     : MobileAccess;
+const PizzaShopPreview =
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
+    ? require("./PizzaShopPreview").default
+    : null;
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { buddies } from "./mascotAssets";
 const { ids, labels, af, mascotId } = require("./previewProfile.cjs");
@@ -147,6 +151,8 @@ function Learner() {
     ["space", "☆", "My space", "My ruimte"],
   ];
   if (access) return <AccountAccess onClose={() => setAccess(false)} />;
+  if (page === "pizza-preview" && PizzaShopPreview)
+    return <PizzaShopPreview onClose={() => P("world")} />;
   if (page === "sample-practice")
     return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={() => P("learn")} />;
   return (
@@ -364,13 +370,15 @@ function Learner() {
                   ),
                 )}
               {page === "world" &&
-                card(
+                (PizzaShopPreview ? (
+                  <>
+                    {card(t("Pizza Shop", "Pizzawinkel"), t("Development playtest only. Curriculum and rewards are not approved.", "Slegs ontwikkelingstoets. Kurrikulum en belonings is nie goedgekeur nie."))}
+                    {button(t("Play Pizza Shop", "Speel Pizzawinkel"), () => P("pizza-preview"))}
+                  </>
+                ) : card(
                   t("Pizza Shop", "Pizzawinkel"),
-                  t(
-                    "Planned fraction adventure. Not playable yet.",
-                    "Beplande breukavontuur. Nog nie speelbaar nie.",
-                  ),
-                )}
+                  t("Planned fraction adventure. Not playable yet.", "Beplande breukavontuur. Nog nie speelbaar nie."),
+                ))}
               {button(t("Back home", "Terug huis toe"), () => P("home"))}
             </>
           ) : null}
