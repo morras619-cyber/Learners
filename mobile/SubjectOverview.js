@@ -1,3 +1,4 @@
+import WorkshopEntry from "./Workshop";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
@@ -129,6 +130,9 @@ export default function SubjectOverview({
             )}
           </Text>
         </View>
+      )}
+      {grade === 6 && subjectCode === "MATH" && showsDraft === true && (
+        <WorkshopEntry lang={lang} buddy={buddy} />
       )}
       <Text accessibilityRole="header" style={s.section}>
         {t("Explore your curriculum", "Verken jou kurrikulum")}

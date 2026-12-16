@@ -1,8 +1,7 @@
 import { WRAGGIES } from "./brandTheme";
-import { mascotExpression } from "./mascotAssets";
+import BuddyPortrait from "./BuddyPortrait";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import Mascot from "./Mascot";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
@@ -569,7 +568,7 @@ export default function LivePractice({
       {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}
       {ready && view.completed && !view.help && (
         <View style={s.card}>
-          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
+          <BuddyPortrait buddy={buddy} excited style={s.mascot} />
           <Text style={s.heading}>
             {t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
           </Text>
@@ -582,7 +581,7 @@ export default function LivePractice({
           {!example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && (
             <View style={s.teaching}>
-              <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
+              <BuddyPortrait buddy={buddy} style={s.mascot} />
               <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
               <Text style={s.heading}>{example.prompt}</Text>
               <View style={s.card}>
@@ -612,13 +611,7 @@ export default function LivePractice({
           )}
           {feedback && !feedback.help ? (
             <View style={s.card}>
-              <Mascot
-                source={mascotExpression(
-                  buddy,
-                  feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)
-                    ? "excited"
-                    : "neutral",
-                )}
+              <BuddyPortrait buddy={buddy} excited={feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)}
                 style={s.mascot}
               />
               <Text style={s.heading}>

@@ -39,7 +39,7 @@ function subjectTiles(subjects, lang) {
 }
 function gridGeometry(width,fontScale) {
   const padding = 16, gap = 8;
-  const columns = width >= 350 && fontScale <= 1.15 ? 3 : 2;
+  const columns = width >= 550 && fontScale <= 1.15 ? 3 : 2;
   const size = Math.max(1, Math.floor((width - 2*padding - (columns-1)*gap)/columns));
   return { padding, gap, columns, size };
 }
