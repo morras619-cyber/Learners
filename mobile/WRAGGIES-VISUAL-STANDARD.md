@@ -60,3 +60,7 @@ The founder-uploaded ZIP was extracted directly from GitHub; all 13 WebP files p
 ## PC1-D — Practice Centre polish, 16 December 2026
 
 Founder approved the separate alpine valley landscape and dynamic 3D progress bar assets. The connected Practice Centre root uses the new background only when the actual landscape asset is present, preserving all other screens and the approved dashboard. Carry on uses the original round.topic.subject.code for subject artwork, not the text or language of the title; unknown subjects use a neutral icon. Use actual round.index/round.total with clamped green fill and an empty track at zero; this is session completion, not mastery. The original resume action is unchanged. Keep readable native fallbacks until the approved WebP archive is uploaded/extracted; no production deployment. Prepared folder mobile/assets/practice-centre/polish contains 15 temporary placeholders until upload; on-device review required.
+
+### PC1-D asset installation complete
+
+All 15 approved polish assets extracted from founder-uploaded ZIP; archive CRC, WebP dimensions, and transparency of all 14 overlay assets verified. Original archive retained. Practice Centre landscape and session progress artwork now installed; device visual approval pending.
