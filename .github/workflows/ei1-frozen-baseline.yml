@@ -1,0 +1,32 @@
+name: EI1 frozen educational intelligence baseline
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: ["scripts/review/ei1-baseline.ts", ".github/workflows/ei1-frozen-baseline.yml", "docs/specs/ei1-baseline-protocol.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen engine and learner models
+        run: |
+          set -euo pipefail
+          git diff --exit-code 5389ea5b072cabf5bac383090358638546899d59 HEAD -- src data package.json package-lock.json tsconfig.json
+      - run: npm ci
+      - name: Measure frozen baseline
+        run: npx tsx scripts/review/ei1-baseline.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei1-frozen-baseline
+          path: artifacts/ei1/
+      - name: Record benchmark summary
+        run: cat artifacts/ei1/summary.txt >> "$GITHUB_STEP_SUMMARY"
