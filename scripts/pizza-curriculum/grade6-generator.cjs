@@ -92,30 +92,30 @@ function buildPool(policy,kind){
       const at=w+" "+n+"/"+d,bt=v+" "+m+"/"+d;
       const key=op+"-"+(op==="+"?[at,bt].sort():[at,bt]).join("-");
       make(key,{a,b,op,mixedA:{whole:w,n,d},mixedB:{whole:v,n:m,d}},fa(ans),
-        op==="+"?"Two orders need "+at+" and "+bt+" pizzas. How many pizzas are needed altogether?":"There are "+at+" pizzas in stock. The shop sells "+bt+". How many pizzas remain?",
+        op==="+"?"You need to prepare "+at+" pizzas for one order and "+bt+" for another. How many pizzas do you need altogether?":"There are "+at+" pizzas ready to sell. You sell "+bt+" pizzas. How many pizzas remain?",
         op==="+"?"Jy moet "+at+" pizzas vir een bestelling en "+bt+" vir ’n ander bestelling maak. Hoeveel pizzas het jy altesaam nodig?":"Daar is "+at+" pizzas gereed om te verkoop. Jy verkoop "+bt+" pizzas. Hoeveel pizzas bly oor?");
     }
   }else if(kind==="portion"){
     for(const d of ds)for(let n=1;n<d;n++)for(const factor of [2,3,4,5,6,8]){
       const total=d*factor;if(total>p.max||gcd(n,d)!==1)continue;
-      make(n+"-"+d+"-"+total,{a:f(n,d),total},int(n*factor),"The shop has "+total+" mushrooms. Use "+n+"/"+d+" of them. How many mushrooms are needed?","Jy het "+total+" sampioene. Gebruik "+n+"/"+d+" daarvan. Hoeveel sampioene moet jy gebruik?");
+      make(n+"-"+d+"-"+total,{a:f(n,d),total},int(n*factor),"You have "+total+" mushrooms. Use "+n+"/"+d+" of them. How many mushrooms must you use?","Jy het "+total+" sampioene. Gebruik "+n+"/"+d+" daarvan. Hoeveel sampioene moet jy gebruik?");
     }
   }else if(kind==="equivalent"){
     for(const d of ds)for(let n=1;n<d;n++)for(let k=2;k<=p.maxFactor;k++){
       const denominator=d*k;if(denominator>100||gcd(n,d)!==1)continue;
-      make(n+"-"+d+"-"+denominator,{a:f(n,d),denominator},int(n*k),"A customer orders "+n+"/"+d+" of a pizza. Write an equivalent fraction with denominator "+denominator+". What is its numerator?","’n Klant bestel "+n+"/"+d+" van ’n pizza. Skryf ’n ekwivalente breuk met noemer "+denominator+". Wat is die teller?");
+      make(n+"-"+d+"-"+denominator,{a:f(n,d),denominator},int(n*k),"An order card shows "+n+"/"+d+" of a pizza. Complete the equivalent fraction with denominator "+denominator+". What is the missing numerator?","’n Bestelkaart wys "+n+"/"+d+" van ’n pizza. Voltooi die ekwivalente breuk met noemer "+denominator+". Watter teller ontbreek?");
     }
   }else if(kind==="percent"){
     if(p.change!==false)throw Error("Percentage-of policy must not be a discount-final-price policy");
     for(const percent of p.percents)for(let total=20;total<=Math.min(p.max,200);total+=10){
       const value=percent*total/100;if(!Number.isInteger(value))continue;
-      make(percent+"-"+total,{percent,total},int(value),"A pizza order costs R"+total+". The shop offers a "+percent+"% discount. How many rand is the discount?","’n Pizzabestelling kos R"+total+". Die winkel bied "+percent+"% afslag. Hoeveel rand is die afslag?");
+      make(percent+"-"+total,{percent,total},int(value),"A pizza order costs R"+total+" before the discount. The shop offers a "+percent+"% discount. How many rand will be taken off the original price?","’n Pizzabestelling kos R"+total+" voor afslag. Die winkel bied "+percent+"% afslag. Hoeveel rand word van die oorspronklike prys afgetrek?");
     }
   }else if(kind==="conversion"){
     if(!p.pairs.includes("fp"))throw Error("Fraction to percentage is not selected");
     for(const d of ds)for(let n=1;n<d;n++){
       const value=n*100/d;if(!Number.isInteger(value)||gcd(n,d)!==1)continue;
-      make(n+"-"+d,{a:f(n,d)},{kind:"percent",value},"A customer orders "+n+"/"+d+" of a pizza. What percentage of the pizza is that?","’n Klant bestel "+n+"/"+d+" van ’n pizza. Watter persentasie van die pizza is dit?");
+      make(n+"-"+d,{a:f(n,d)},{kind:"percent",value},"An order card shows "+n+"/"+d+" of a pizza. What percentage of the whole pizza is that?","’n Bestelkaart wys "+n+"/"+d+" van ’n pizza. Watter persentasie van die hele pizza is dit?");
     }
   }else if(kind==="decimal"){
     if(p.places!==2||!p.ops.includes("+")||!p.ops.includes("−"))throw Error("Unexpected money policy");
@@ -126,7 +126,7 @@ function buildPool(policy,kind){
       if(a>max||b>max||value<=0||value>max)continue;
       const key=op+"-"+(op==="+"?[a,b].sort((x,y)=>x-y):[a,b]).join("-");
       make(key,{a,b,op},{kind:"cents",value},
-        op==="+"?"Cheese costs "+moneyText(a,false)+" and mushrooms cost "+moneyText(b,false)+". What is the total cost?":"The shop has "+moneyText(a,false)+" left in its ingredient budget. It spends "+moneyText(b,false)+". How much money remains?",
+        op==="+"?"Cheese costs "+moneyText(a,false)+" and mushrooms cost "+moneyText(b,false)+". What is the total cost?":"You have "+moneyText(a,false)+" left to buy ingredients. You spend "+moneyText(b,false)+". How much money remains?",
         op==="+"?"Kaas kos "+moneyText(a,true)+" en sampioene kos "+moneyText(b,true)+". Hoeveel kos dit saam?":"Jy het "+moneyText(a,true)+" oor om bestanddele te koop. Jy bestee "+moneyText(b,true)+". Hoeveel geld bly oor?");
     }
   }else throw Error("Unsupported question activity");

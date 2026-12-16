@@ -17,6 +17,7 @@ on:
       - 'mobile/tests/pizza-educational-quality.test.cjs'
       - 'mobile/tests/pizza-foundation-review.test.cjs'
       - 'mobile/tests/pizza-intermediate-review.test.cjs'
+      - 'mobile/tests/pizza-grade6-review.test.cjs'
       - '.github/workflows/pizza-curriculum-validation.yml'
   workflow_dispatch:
 permissions:
@@ -31,4 +32,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run isolated curriculum and generator tests
-        run: node --test mobile/tests/pizza-curriculum-map.test.cjs mobile/tests/pizza-source-trace.test.cjs mobile/tests/pizza-grade6-generator.test.cjs mobile/tests/pizza-other-grades-generator.test.cjs mobile/tests/pizza-adaptive-session.test.cjs mobile/tests/pizza-question-presentation.test.cjs mobile/tests/pizza-educational-quality.test.cjs mobile/tests/pizza-foundation-review.test.cjs mobile/tests/pizza-intermediate-review.test.cjs
+        run: node --test mobile/tests/pizza-curriculum-map.test.cjs mobile/tests/pizza-source-trace.test.cjs mobile/tests/pizza-grade6-generator.test.cjs mobile/tests/pizza-other-grades-generator.test.cjs mobile/tests/pizza-adaptive-session.test.cjs mobile/tests/pizza-question-presentation.test.cjs mobile/tests/pizza-educational-quality.test.cjs mobile/tests/pizza-foundation-review.test.cjs mobile/tests/pizza-intermediate-review.test.cjs mobile/tests/pizza-grade6-review.test.cjs

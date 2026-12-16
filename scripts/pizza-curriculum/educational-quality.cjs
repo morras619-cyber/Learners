@@ -35,4 +35,12 @@ function intermediateReview(q){
  if(q.kind==="equivalent"&&!q.presentation?.targetParts)stage="order-card-calculation";
  return {...c,stage,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
 }
-module.exports={classify,foundationReview,intermediateReview};
+function grade6Review(q){
+ const c=classify(q);if(c.grade!==6)throw Error("Grade 6 review only");
+ const issues=[],o=q.operands;
+ if(q.kind==="equivalent"&&q.objectiveCode==="G6-T2-05-07"&&o.denominator>99)issues.push("G6-01: three-digit target denominator exceeds this objective's one- or two-digit scope");
+ let stage=c.stage;
+ if(q.kind==="equivalent"||q.kind==="conversion"||q.kind==="compare")stage="order-card-calculation";
+ return {...c,stage,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
+}
+module.exports={classify,foundationReview,intermediateReview,grade6Review};
