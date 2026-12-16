@@ -29,3 +29,6 @@ dialog[data-maths-first="1"]{width:min(94vw,440px);padding:20px;color:#105b56;ba
 .mf-baking-centre:has(.mf-baking-row:nth-of-type(4)) .mf-equation{font-size:clamp(23px,7vw,32px)}
 .mf-baking-centre .mf-check{font-size:clamp(24px,6vw,30px)}
 @media(max-aspect-ratio:11/10){body:is([data-phase=sauce],[data-phase=cheese]) footer .gold{min-width:0;max-width:78vw;font-size:4.5rem;padding:0 .65em;gap:.28em}}
+
+/* Tie the mathematics to the real customer and order. */
+.mf-customer{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto}.mf-customer .kid{display:inline-block;width:54px;height:54px;flex-shrink:0;margin:0;animation:none;clip-path:inset(0 0 8% round 30%)}.mf-customer h2{font-size:clamp(20px,6vw,26px);margin:0;text-align:left}.mf-card .mf-context{font:700 16px/1.35 Nunito;margin:10px 0}.mf-card .mf-prompt{font:800 16px/1.3 Nunito;margin:9px 0}.mf-of{font-size:.58em;white-space:nowrap}.mf-choices .mf-choice small{display:block;font:700 12px Nunito;line-height:1.2;margin-top:5px}.mf-application{font:800 14px/1.2 Nunito;color:#227b4d;text-align:center;margin-top:8px}.mf-baking-result{display:flex;flex-direction:column;align-items:center}.mf-baking-result .mf-application{margin-top:3px;font-size:12px}.mf-baking-centre:has(.mf-baking-result:nth-of-type(4)) .mf-equation{font-size:clamp(23px,7vw,32px)}
