@@ -25,6 +25,16 @@ def main():
     if html.count("<head>") != 1:
         raise SystemExit("Unexpected game HTML")
     html = html.replace("<head>", "<head>" + CSP, 1)
+    # Keep the audited ZIP immutable; install the reviewed playtest overlay in its UI scope.
+    anchor = "\nload()\nif(location.hash==="
+    if html.count(anchor) != 1:
+        raise SystemExit("Unexpected game boot anchor")
+    overlay = (ROOT / "scripts/pizza-preview/math-first.js").read_text(encoding="utf-8")
+    styles = (ROOT / "scripts/pizza-preview/math-first.css").read_text(encoding="utf-8")
+    if "</script" in overlay.lower() or "</style" in styles.lower():
+        raise SystemExit("Unsafe overlay terminator")
+    html = html.replace(anchor, "\n" + overlay + anchor, 1)
+    html = html.replace("</head>", "<style>" + styles + "</style></head>", 1)
     OUTPUT.write_text(json.dumps({"html": html}, ensure_ascii=True), encoding="utf-8")
     print("Verified original HTML and prepared isolated preview payload.")
 
