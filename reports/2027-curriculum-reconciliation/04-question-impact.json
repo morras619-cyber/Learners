@@ -22,19 +22,13 @@
           "label": "Symmetry / transformations (composite shapes and tessellations absent in 2027)",
           "objectives": 5,
           "templates": 3,
-          "objectives_with_zero_templates": [
-            "G6-T3-04-03",
-            "G6-T3-04-04"
-          ]
+          "objectives_with_zero_templates": ["G6-T3-04-03", "G6-T3-04-04"]
         },
         "G6-T4-02": {
           "label": "Time (moved Term 4 -> Term 2 in 2027)",
           "objectives": 6,
           "templates": 5,
-          "objectives_with_zero_templates": [
-            "G6-T4-02-02",
-            "G6-T4-02-05"
-          ]
+          "objectives_with_zero_templates": ["G6-T4-02-02", "G6-T4-02-05"]
         },
         "G6-T4-05": {
           "label": "Use all four basic operations (absent from 2027 Term 4 ATP)",

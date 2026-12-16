@@ -1,77 +1,74 @@
-# CRA2027 consolidated findings (for founder approval)
+# CRA4B consolidated findings: Final reconciliation and audit closeout (for founder approval)
 
-Status: **CRA1 to CRA4 complete for Grades 1-7 at the depth stated below. Nothing in curriculum content, questions, app code or database was changed.** Stop point: for your approval. Not merged, not deployed.
+Status: **CRA4B complete. Stop point: founder approval required before CRA5.** Nothing in runtime code, curriculum maps, question banks, templates, IDs, learner records or the database was changed. Nothing merged, deployed or sent to DBE.
 
-Audit branch: `learners-2027-curriculum-audit`, from `origin/integration` at `169afaf` (your provisional baseline). Commits and push are listed in the chat reply.
+Audit branch: `learners-2027-curriculum-audit` (worktree `/home/user/learners-2027-audit`). Baseline: integration `169afaf`, accepted provisionally by you and retained as baseline. The audit branch is separate and was not moved, merged or overwritten.
 
-## 1. What the official documents say
+## 1. What changed in CRA4B
 
-**Circulars**
-- **S19 of 2025** (11 Dec 2025): keeps the 2023/24 ATPs for 2026, except CAT and IT (updated by S9 of 2025), and **NS, NST Gr 4-9 and Maths Gr 4-5 and 8-9**, which get a new directive to restore COVID-reduced topics for TIMSS 2027. Maths Gr 6-7 are not excluded.
-- **S19 of 2026** (25 Nov 2026): keeps the 2023/24 ATPs for 2027 and lists revisions for Maths Gr 6, 7, 8; SS Gr 4-9; PS Gr 11. Not a curriculum review.
+- **CAPS documents obtained and registered** (`docs/sources/caps/`):
+  - `CAPS_SP_Mathematics_Gr7-9_2011.pdf`: 164 pages, sha256 `64dcd19e…d8f8`.
+  - `CAPS_IP_Social_Sciences_Gr4-6_2011.pdf`: 60 pages, sha256 `8f3d9007…2222`.
+  - Both in `02-source-register.csv`. The missing-source row was replaced.
+- **Eight CAPS classifications resolved** (`13`), including Gr 7 Probability (5.4, printed p.36) and Gr 7 Algebra (2.3/2.4, pp.23–24), both confirmed as CAPS content.
+- **Gr 4 Social Sciences mapped** to the 2027 combined table (`14`). All 8 topics, terms and assessment match the 2023/24 structure.
+- **Downstream dependency trace** (`15`): only the stored term number and one calendar rule (`termOf()`) reach the app. Lessons, check-ups and reports key on codes, not terms.
+- **SS Programme of Assessment vs blueprints** (`16`): Gr 5 and Gr 7 consistent. Gr 6 PoA is internally inconsistent (component marks 30 against 40-mark tasks). Gr 4 blueprint term lists and year-end type differ from the PoA.
+- **Calendar and versioning architecture** (`17`): design only. Replace `termOf()` with a school-calendar table; rename the misleading "2026 ATP" label; never overwrite versions.
+- **Branch reconciliation strategy** (`18`): plan only. Integration is the curriculum source; mobile work is preserved in staged steps; no merge performed.
+- **Maths generator audit** (`19`): bounded seeded sample, 104,400 samples over 174 Gr 6–7 templates: 0 generation errors, 0 wrong-option clashes, 0 non-whole numeric answers. No Gr 6 or Gr 7 probability template or Gr 7 algebra template exists.
+- **DBE clarification letter** (`20`) and **educator review checklist** (`21`): drafts only, not sent.
+- **Regression baseline** (`22`): see section 4.
 
-**2027 calendar** (Gazette 52178): Term 1 13 Jan-19 Mar; Term 2 6 Apr-25 Jun; Term 3 20 Jul-22 Sep; Term 4 5 Oct-8/10 Dec.
+## 2. Key findings for your decision
 
-**2027 ATPs now verified**
-- Maths Gr 6, Gr 7; SS Gr 4, 5, 6, 7; SS Programme of Assessment Gr 4-9.
+| Item                                                       | Finding                                                                                                                                       | Status                                                 |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Gr 6 Probability                                           | CAPS 2011 5.4 (printed p.32) gives "up to 20 trials" for Gr 4–5 and "up to 50 trials" for Gr 6. 2027 ATP says 50. Accepted per your decision. | Accepted; no template exists                           |
+| Gr 7 Probability                                           | Confirmed in CAPS 2011 section 5.4, printed p.36                                                                                              | Verified; **content gap** (no template)                |
+| Gr 7 Algebra                                               | Confirmed in CAPS 2011 sections 2.3/2.4, printed pp.23–24                                                                                     | Verified; **content gap** (no template)                |
+| Gr 6 composite shapes and tessellations                    | In CAPS 2011 3.4 (PDF p.28); removed from 2027 ATP                                                                                            | ATP-only removal; keep templates                       |
+| Gr 6 four operations in context                            | Not in CAPS 2011; removed from 2027 ATP                                                                                                       | ATP-only removal; keep templates                       |
+| Gr 5 heritage skill ("publicly remembered… commemorated…") | In CAPS 2011 aims 2.4.3 (PDF p.16); removed from 2027 ATP                                                                                     | ATP-only removal; CAPS aim retained; educator decision |
+| Gr 7 SS Cape farming rationale                             | Absent from 2027 ATP; CAPS detail not confirmed                                                                                               | Unverified; educator + DBE                             |
+| Gr 6 SS Programme of Assessment                            | PoA marks 10+20 and 10+20 (=30) against 40-mark tasks; blueprints use 15+25 (=40)                                                             | **Raise with DBE** (letter Q1)                         |
+| Gr 7 SS ATP dates                                          | Week 1 "11–15 Jan" (term starts 13 Jan); Week 3 "25–29 Feb"                                                                                   | **Raise with DBE** (letter Q2)                         |
+| Term 4 end date                                            | 8 Dec in one place, 10 Dec in another in Gazette 52178                                                                                        | **Raise with DBE** (letter Q3)                         |
+| Gr 4 Maths 2026 ATP                                        | Retained provisionally; labelled 2027 on index                                                                                                | Retained; DBE question (letter Q4)                     |
+| Number ranges                                              | CAPS uses "at least" wording; generator goes to 9,000,000 at Gr 6; no ceiling exists                                                          | Founder decision (ceiling for Gr 4–7)                  |
+| "2026 ATP" version label                                   | Holds 2023/24 content                                                                                                                         | Rename in versioning work (17)                         |
+| Mission term rule                                          | Calendar quarter, wrong at 2027 term boundaries                                                                                               | Fix via calendar table (B1)                            |
 
-## 2. Curriculum decisions you asked for
+## 3. Question impact
 
-| Item | Finding | Status |
-|---|---|---|
-| Probability (Gr 6) | Reinstated CAPS content: CAPS IP 2011 section 5.4 and 2026 Gr 4-5 ATPs have probability experiments. The 2027 text raises the trial count from up to 20 to up to 50. Absent only from the 2023/24 Gr 6 ATP. | Reinstated, with a scope increase to confirm |
-| Probability (Gr 7) | Added in 2027 Term 4. CAPS SP 2011 is needed to confirm the basis. It is not in the repo. | Unverified |
-| Gr 7 algebraic expressions | Reinstated per circular 6.1. Repo has no algebra objectives. | Reinstated; content gap |
-| Gr 6 composite shapes and tessellations | Removed from 2027 ATP; present in CAPS IP 2011 section 3.4. | ATP removal, CAPS basis to confirm. Keep templates |
-| Gr 6 "use all four operations in context" | Removed from 2027 ATP. Not found in CAPS IP 2011. | ATP removal. Keep 4 templates |
-| Gr 6 number sentences and time | Moved term (Term 2 to 1; Term 4 to 2). Sequencing only. | Moved term |
-| Gr 4 Maths 2026 ATP | Retained provisionally. S19 2025 restored Gr 4-5 topics. DBE label says 2027, file says 2026. | Retained, discrepancy open |
-| SS Gr 5 History Term 4 | Remembrance and commemoration skill and celebrations/museums/monuments resource absent in 2027. | Educator decision |
-| SS Gr 7 History Term 3 | Cape farming climate rationale absent in 2027. | Educator decision |
-| SS one-teacher / two-teacher rules | One-teacher: the discipline taught first is assessed mid-term, the other at term end. Two-teacher: the "old (2025) ATP" is used and a formal assessment is given at term end. Common assessment: papers sent in advance. | Found in all four 2027 SS ATPs; reference to "old (2025) ATP" to confirm |
+- No question, template, ID or status was changed or removed.
+- Maths Gr 6–7: 174 templates; instances are generated, not stored, so none are enumerated (bounded sample only).
+- Templates touching 2027-affected topics: G6-T2-02 (6), G6-T3-04 (3), G6-T4-05 (4), G6-T4-02 (5), G6-T1-05 (6), G7-T2-05 (6), G7-T4-03 (7).
 
-## 3. Question impact (individual records and templates)
-Counts from `04-question-impact.json` and `04b-question-records.json`.
-- Maths Gr 6 and 7: **no individual Maths question records exist.** Questions are generated from 102 (Gr 6) and 72 (Gr 7) templates. Instance counts are NOT enumerated.
-- Affected objectives (templates): Gr 6 number sentences 6; time 5; symmetry/transformations 3 (2 objectives none); four operations 4. Gr 7 functions and relationships 6; data handling 7 (6 of 12 objectives none).
-- SS individual records: Gr 5 history T4 heritage 48; Gr 5 geography T4 56; Gr 7 history T3 68; Gr 6 history 260; Gr 6 geography 250.
-- No question, template or status was removed or changed.
+## 4. Regression baseline (`22`)
 
-## 4. Downstream effects (traced)
-- **Daily mission term** (`src/missions/mission.ts` `termOf()`): uses calendar quarters, not school term dates. Wrong at 2027 boundaries (for example, the first week of term 2 and the last week of term 3). The code comment already says it is an approximation. Fix needs the gazette dates (backlog B1).
-- Practice Centre, class-this-week, topic maps, grade profiles and coverage: keyed on term. A 2027 topic map must be a new version; 2023/24 maps stay.
-- Not traced: Homework Helper, lessons, memory checks, reports, parent dashboard (open, B10).
+| Check                                                     | Result                                                                                                                                       |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci`                                                  | Pass                                                                                                                                         |
+| `npx eslint .`                                            | **Pass**                                                                                                                                     |
+| `npx prettier --check .`                                  | Failed on audit files; **fixed** with `prettier --write` on audit files only; re-check passes                                                |
+| `npx tsc --noEmit` (after `next typegen`)                 | **Pass** (one type error in my audit script fixed)                                                                                           |
+| Unit tests (`vitest --project unit`)                      | 2683 passed; 1 timing test (`dx3` 5 s timeout) failed under concurrent load, **passed 8/8 alone**. Not disabled.                             |
+| `npm run test:db`, `test:e2e`, `build`, full `npm run ci` | **NOT RUN**: need database or server; `npm run ci` runs `prisma generate`, which rewrites tracked files. Equivalent steps were run directly. |
 
-## 5. Repository reconciliation (mobile branch)
-- `origin/integration` and `origin/learners-mobile-development` are **not** ancestors of each other (common base `db4eaf0`).
-- Mobile lacks approved integration work: 107 Afrikaans Gr 7 FAL records, 103 NS Gr 7, 74 NST Gr 6, 15 LS records (Gr 1, 3, 4), 4 SSH Gr 6 records, 1 Technology Gr 7 record, and the marking-lock file. Mobile also still holds older versions of 4+4 NST questions that integration replaced with v2.
-- **Recommendation:** do not merge mobile into the audit branch. Keep integration as baseline. Details: `09-mobile-reconciliation.md`.
+## 5. Mobile reconciliation
 
-## 6. Verified defects in the 2027 documents (raise with DBE)
-- Gr 7 SS ATP Week 1 printed 11-15 Jan (term starts 13 Jan; other grades print 13-15 Jan).
-- Gr 7 SS ATP Week 3 printed "25-29 Feb" (not a valid 2027 date).
-- Gr 4 Maths file labelled 2027 on the index but titled 2026.
-- SS ATP refers to "old (2025) ATP" for two-teacher schools; confirm.
+Integration and mobile branches are not ancestors of each other (base `db4eaf0`). Mobile lacks approved integration work (Gr 7 FAL, NS Gr 7, NST Gr 6, LS records, SSH Gr 6 records, marking lock). **Recommendation unchanged:** do not merge; follow the staged plan in `18`, starting with security hardening.
 
-## 7. Languages and other subjects (Gr 1-7)
-- No 2027 language ATP found. Status: retained (2023/24, Gr 1-3 2021 ATPs and CAPS FP 2011), unverified.
-- Life Skills, EMS, LO, Creative Arts, Technology: retained (2023/24); not listed in S19 2026.
-- NST Gr 4-6 and NS Gr 7: 2026 ATPs, with the 2025 new directive. Whether they stay for 2027 is NOT stated by S19 2026. Confirm with DBE.
-- CAT and IT: excluded from scope.
+## 6. Decisions I need from you
 
-## 8. What is still open
-- CAPS SS Gr 4-6 (2011) and CAPS Maths Gr 7-9 (2011) are not in the repo, so every "CAPS basis" conclusion that depends on them is unverified.
-- Gr 4 SS topic mapping of the combined 2027 table.
-- Maths instance enumeration for Gr 6-7 (generator run).
-- Full trace of Homework Helper, lessons, memory checks and reports.
+1. Gr 6 SS Programme of Assessment: confirm approach to the 30 vs 40 inconsistency, and whether the DBE letter (`20`) should be sent and by whom.
+2. Ceiling for Gr 4–7 number ranges (`19`, D9).
+3. Calendar holiday fallback for the daily mission and whether re-checks skip school holidays (`17`).
+4. Version naming for the calendar and curriculum versions (`17`).
+5. Educator review of `21` items (D1–D21), in particular the Gr 5 heritage skill, Gr 7 Cape farming, and content gaps for Gr 6–7 Probability and Gr 7 Algebra.
+6. Approve the audit-branch push of CRA4B deliverables (done after the commit below, if the push succeeds).
 
-## 9. Validation
-`bash scripts/audit2027/run_all.sh` reproduces every number above (read-only). `npm run ci` and existing tests: **NOT RUN** (no runtime code changed). See `07`.
+## 7. Next step
 
-## 10. Decisions I need from you
-1. Accept integration `169afaf` as the baseline (confirmed provisional).
-2. Accept the Gr 4 Maths 2026 ATP as provisionally retained.
-3. Educator review of the flagged items in `07` section 3 (nine items).
-4. Whether to ask DBE about the Gr 7 date defects and the NST/NS 2027 status.
-5. Whether to supply CAPS SS (Gr 4-6) and CAPS Maths Gr 7-9 (2011) to the repo so the remaining CAPS conclusions can be verified.
-6. Approve the audit branch push (requested in your instructions; done once verified).
+Stop for approval before **CRA5**. No further changes will be made until you respond.

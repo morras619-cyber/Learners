@@ -1,17 +1,25 @@
 # 08 Implementation backlog (for approval only; nothing started)
 
-| # | Item | Depends on | Needs |
-|---|---|---|---|
-| B1 | Gazette 2027 term dates into the app; replace `termOf()` quarter approximation in `src/missions/mission.ts` | founder approval | code change, tests, privacy review not needed (calendar only) |
-| B2 | Confirm 2027 Gr 7 SS date defects (week 1 11 Jan; week 3 "25-29 Feb") with DBE | none | DBE contact |
-| B3 | Obtain CAPS SS Gr 4-6 (2011) and CAPS Maths Gr 7-9 (2011) into docs/sources | founder | document supply |
-| B4 | Topic-level map of Gr 4 SS 2027 combined table to the repo's two Gr 4 maps | none | read-only mapping |
-| B5 | Educator decisions D1-D9 in 07 section 3 | educator, founder | decisions |
-| B6 | Draft 2027 topic-map version for Maths Gr 6-7 (new files; 2023/24 unchanged) | B5 | founder approval |
-| B7 | Author Gr 7 algebraic expressions content (no content until objectives approved) | B5, B6 | educator and content audit |
-| B8 | Enumerate Maths generator instances for Gr 6-7 affected objectives (read-only generator run) | none | read-only run |
-| B9 | Compare formal-task blueprints in data/exams with 2027 Programme of Assessment (SS and Maths) | B3 | none |
-| B10 | Trace remaining surfaces: Homework Helper, lessons, memory checks, reports, parent dashboard | none | read-only trace |
-| B11 | Mobile branch: decide whether to ever merge; run mobile_reconcile.py first; keep integration-only records | founder | decision |
-| B12 | Confirm status of 2026 NST and NS ATPs for 2027 | DBE | DBE contact |
-| B13 | Push audit branch and present for approval | founder approval for push (requested) | done at end of this run if verified |
+| #   | Item                                                                                                                             | Depends on                               | Needs                                 |
+| --- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------- |
+| B1  | Gazette 2027 school-calendar table; replace `termOf()` quarter approximation in `src/missions/mission.ts` (17)                   | founder approval (D6, D8)                | code change, tests at 2027 boundaries |
+| B2  | Confirm 2027 Gr 7 SS date defects and Term 4 end date (8 vs 10 Dec) with DBE (20, Q2–Q3)                                         | none                                     | DBE letter                            |
+| B3  | ~~Obtain CAPS SS Gr 4-6 and CAPS Maths Gr 7-9~~ **Done in CRA4B** (`docs/sources/caps/`, registered in 02)                       | none                                     | none                                  |
+| B4  | ~~Gr 4 SS topic mapping~~ **Done in CRA4B** (14)                                                                                 | none                                     | none                                  |
+| B5  | Correct SS blueprints after DBE answers Gr 6 PoA split (16); add `writtenInTerms` enforcement with test (`practice-test.ts:122`) | DBE answer, founder                      | decision, code, tests                 |
+| B6  | Educator review checklist D1–D21 (21)                                                                                            | educator, founder                        | sign-off                              |
+| B7  | Gr 6–7 Probability content (no template exists; CAPS 5.4)                                                                        | B6, content process                      | draft → review → approval             |
+| B8  | Gr 7 Algebraic expressions content (CAPS 2.3/2.4; no template exists)                                                            | B6, content process                      | draft → review → approval             |
+| B9  | Founder decision: ceiling for Gr 4–7 number ranges; add guard that flags numbers above a stated maximum (19, D9)                 | founder                                  | decision                              |
+| B10 | Trace done in CRA4B (15). Follow-up: Homework Helper is not built; design only when founder approves (docs/product-strategy/05)  | none                                     | none                                  |
+| B11 | Mobile branch: staged reconciliation per 18; run `mobile_reconcile.py` dry-run first; security hardening first                   | founder                                  | decision                              |
+| B12 | Confirm 2027 status of NST/NS 2027 ATPs and "old (2025) ATP" meaning (20, Q4–Q6)                                                 | DBE                                      | DBE letter                            |
+| B13 | Versioning: rename "2026 ATP" label to say what it holds (2023-24); named versions, one active per grade and subject (17)        | founder decision D7                      | migration, tests                      |
+| B14 | Gr 4 SS wording and Gr 4 blueprint term lists / year-end type (16, D10–D11, D19)                                                 | educator                                 | review                                |
+| B15 | Gr 6 composite/tessellation and four-operations ATP-only removals: keep templates, confirm with DBE (20, Q9)                     | DBE                                      | letter                                |
+| B16 | Gr 5 heritage skill wording and Gr 7 Cape farming detail (13, 20 Q7–Q8, D17–D18)                                                 | DBE, educator                            | letter, review                        |
+| B17 | Low-variety maths items (fewer than 10 variants at level 3) and × vs x notation decision (19, D20–D21)                           | educator                                 | review                                |
+| B18 | Prettier formatting for audit files (done in CRA4B); keep `npm run ci` clean on any future branch                                | none                                     | none                                  |
+| B19 | Run `npm run test:db`, `test:e2e`, `build` and full `npm run ci` before any merge (22)                                           | test database (not production), approval | run                                   |
+| B20 | dx3 timing test is load-sensitive (5 s): owner to decide whether to change the timeout (22). Not changed silently.               | founder                                  | decision                              |
+| B21 | Push CRA4B deliverables to audit branch (done after commit if successful); no PR                                                 | founder                                  | none further                          |
