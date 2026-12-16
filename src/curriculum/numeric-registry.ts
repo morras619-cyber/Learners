@@ -72,12 +72,21 @@ export interface SourceRef {
   registrySourceId: string | null;
 }
 
+/**
+ * Which number a range rule limits: the numbers used in the sum (`operand`), the answer (`result`),
+ * or either (`any`). A result bound does not limit operands, so a generator must check each separately.
+ */
+export const ROLES = ["operand", "result", "any"] as const;
+export type Role = (typeof ROLES)[number];
+
 export interface Limit {
   basis: Basis;
   measure: Measure;
   value: number | null;
   /** The operation the rule is about, for example "addition_subtraction_results". Null = any operation. */
   operation: string | null;
+  /** Which number the rule limits. Defaults to `any`. Only meaningful for range rules. */
+  role: Role;
   /** The terms the rule applies to. Null = every term. Not yet extracted for any rule. */
   terms: readonly number[] | null;
   source: SourceRef | null;
@@ -348,10 +357,10 @@ type LimitInit = Pick<
   Limit,
   "basis" | "measure" | "value" | "operation" | "source" | "quote" | "note"
 > &
-  Partial<Pick<Limit, "approval" | "terms">>;
+  Partial<Pick<Limit, "approval" | "terms" | "role">>;
 
 function L(init: LimitInit): Limit {
-  return { terms: null, approval: null, ...init };
+  return { terms: null, approval: null, role: "any", ...init };
 }
 
 const FP_SRC = "CAPS Mathematics Foundation Phase Grades R-3 (2011), English";
@@ -386,6 +395,7 @@ const SP_FIN = sp("printed p14 (PDF p18)");
 const SP_EQUIV = sp("printed p18 (PDF p22)");
 const SP_FRACTIONS = sp("printed p17 (PDF p21)");
 const SP_DECIMALS = sp("printed p19 (PDF p23)");
+const SP_PERCENT = sp("printed p18 (PDF p22)");
 
 const COUNTING_SAFEGUARD = (max: number, grade: number): LimitInit => ({
   basis: "application_limit",
@@ -414,18 +424,20 @@ function fpRanges(
       measure: "range",
       value: max,
       operation: "comparing_ordering",
+      role: "operand",
       source: { ...FP_COMPARE, page: comparePage },
       quote: compareQuote,
-      note: `Comparison range (${max}). ${orderQuote}`,
+      note: `Comparison range (${max}), applies to the numbers compared. ${orderQuote}`,
     }),
     L({
       basis: "official_maximum",
       measure: "range",
       value: max,
       operation: "addition_subtraction_results",
+      role: "result",
       source: FP_ADD_ROW,
       quote: `${addQuote}; ${subQuote}`,
-      note: `Addition and subtraction answers up to ${max} (row 1.13).`,
+      note: `Addition and subtraction answers up to ${max} (row 1.13). A result bound does not limit the operands.`,
     }),
     L({
       basis: "official_coverage",
@@ -1041,9 +1053,9 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
             measure: "none",
             value: null,
             operation: "percent_of_whole_numbers",
-            source: ip("printed p16 (Gr 6 column; page to confirm)"),
-            quote: "Find percentages of whole numbers.",
-            note: "Coverage only. Percentage change is not sourced for Grade 6.",
+            source: IP_FRACTIONS,
+            quote: "Percentages: Find percentages of whole numbers.",
+            note: "Coverage only (Grade 6 column, printed p16 / PDF p21, rendered and checked in CRA5C.3). Percentage change is not sourced for Grade 6.",
           }),
         ],
       },
@@ -1136,7 +1148,7 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
             operation: "comparing",
             source: SP_FRACTIONS,
             quote: "Extend to thousandths",
-            note: "Stated as an extension in the Grade 7 column (rendered-page check: left column).",
+            note: "Grade 7 column, printed p17 / PDF p21 (rendered and checked in CRA5C.3).",
           }),
           L({
             basis: "official_coverage",
@@ -1182,7 +1194,7 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
       },
       decimals: {
         status: "sourced",
-        note: "Grade 7 decimal calculations (addition, subtraction, multiplication, division) are not extracted: missing evidence for those operations.",
+        note: "Grade 7 decimal rows checked on the rendered page (SP printed p19 / PDF p23, CRA5C.3). Division of decimal fractions by decimal fractions is not in the Grade 7 column (it is in Grade 8), so it is refused as not listed. Coverage only: no decimal bound is recorded.",
         limits: [
           L({
             basis: "official_coverage",
@@ -1192,7 +1204,7 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
             source: SP_DECIMALS,
             quote:
               "count forwards and backwards in decimal fractions to at least two decimal places",
-            note: "Revised from Grade 6.",
+            note: "Revised from Grade 6 (printed p19, Grade 7 column).",
           }),
           L({
             basis: "official_coverage",
@@ -1201,7 +1213,76 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
             operation: "comparing",
             source: SP_DECIMALS,
             quote: "compare and order decimal fractions to at least two decimal places",
-            note: "Revised from Grade 6.",
+            note: "Revised from Grade 6 (printed p19, Grade 7 column).",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 3,
+            operation: "counting_comparing_extended",
+            source: SP_DECIMALS,
+            quote:
+              "Extend all of the above to decimal fractions to at least three decimal places and rounding off to at least 2 decimal places",
+            note: "Extension in the Grade 7 column: counting, comparing and place value to at least three places.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 2,
+            operation: "rounding",
+            source: SP_DECIMALS,
+            quote:
+              "Extend all of the above to decimal fractions to at least three decimal places and rounding off to at least 2 decimal places",
+            note: "Rounding off to at least 2 decimal places.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "none",
+            value: null,
+            operation: "multiply_by_10_100",
+            source: SP_DECIMALS,
+            quote:
+              "Revise the following done in Grade 6: multiplication of decimal fractions by 10 and 100",
+            note: "Revision from Grade 6.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 3,
+            operation: "addition_subtraction",
+            source: SP_DECIMALS,
+            quote:
+              "Extend addition and subtraction to decimal fractions of at least three decimal places",
+            note: "Decimal places of the numbers calculated.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 3,
+            operation: "multiply_decimal_by_whole_number",
+            source: SP_DECIMALS,
+            quote: "decimal fractions to at least 3 decimal places by whole numbers",
+            note: "Decimal places of the decimal factor.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 2,
+            operation: "multiply_decimal_by_decimal",
+            source: SP_DECIMALS,
+            quote:
+              "decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place",
+            note: "Value 2 is the first factor's decimal places. The second factor has at least 1 decimal place (not separately recorded).",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "decimal_places",
+            value: 3,
+            operation: "divide_decimal_by_whole_number",
+            source: SP_DECIMALS,
+            quote:
+              "Divide decimal fractions to include decimal fractions to at least 3 decimal places by whole numbers",
+            note: "Decimal places of the dividend.",
           }),
           L({
             basis: "official_coverage",
@@ -1217,8 +1298,44 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
       },
       percentages: {
         status: "sourced",
-        note: "General percentage operations for Grade 7 (finding percentages of whole numbers, percentage increase or decrease) are not confirmed against the rendered column: missing evidence.",
+        note: "Grade 7 percentage rows checked on the rendered page (SP printed p18 / PDF p22, CRA5C.3). Coverage only: no percentage bound is recorded.",
         limits: [
+          L({
+            basis: "official_coverage",
+            measure: "none",
+            value: null,
+            operation: "percent_of_whole_numbers",
+            source: SP_PERCENT,
+            quote: "Revise the following done in Grade 6: Finding percentages of whole numbers",
+            note: "Revision from Grade 6.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "none",
+            value: null,
+            operation: "percent_of_part_of_whole",
+            source: SP_PERCENT,
+            quote: "Calculate the percentage of part of a whole",
+            note: "Grade 7 column.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "none",
+            value: null,
+            operation: "percentage_increase_decrease",
+            source: SP_PERCENT,
+            quote: "Calculate percentage increase or decrease of whole numbers",
+            note: "Grade 7 column.",
+          }),
+          L({
+            basis: "official_coverage",
+            measure: "none",
+            value: null,
+            operation: "contextual_percentage_problems",
+            source: SP_PERCENT,
+            quote: "Solve problems in contexts involving percentages",
+            note: "Grade 7 column.",
+          }),
           L({
             basis: "official_coverage",
             measure: "none",
@@ -1227,7 +1344,7 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
             source: SP_FIN,
             quote:
               "Solve problems that involve whole numbers, percentages and decimal fractions in financial contexts such as: profit, loss, discount; budgets; accounts; loans; simple interest",
-            note: "Financial contexts only.",
+            note: "Financial contexts.",
           }),
         ],
       },
@@ -1253,9 +1370,14 @@ export const NUMERIC_POLICIES: readonly GradeNumericPolicy[] = [
   },
 ];
 
-/** The policy for a grade and academic year, or null. */
-function policyFor(grade: Grade, academicYear: number): GradeNumericPolicy | null {
-  return NUMERIC_POLICIES.find((p) => p.grade === grade && p.academicYear === academicYear) ?? null;
+/** The objective code format used by the maths topic maps, for example "MA-G7-T1-01-02". */
+const MATHS_OBJECTIVE = /^MA-G([1-7])-T([1-4])-/;
+
+/** Grade and term read from a maths objective code, or null if the code is not in that format. */
+export function parseMathsObjectiveCode(code: string): { grade: Grade; term: number } | null {
+  const m = MATHS_OBJECTIVE.exec(code);
+  if (!m) return null;
+  return { grade: Number(m[1]) as Grade, term: Number(m[2]) };
 }
 
 export interface NumericContext {
@@ -1264,37 +1386,102 @@ export interface NumericContext {
   skill: NumericSkill;
   /** Operation or topic, for example "addition_subtraction_results". Null/undefined = skill in general. */
   operation?: string | null;
+  /** Term 1 to 4. Null/undefined = not stated (a term-restricted rule then does not apply). */
   term?: number | null;
   /** Curriculum version record id, if the caller is working from one. */
   curriculumVersionId?: string | null;
+  /** A maths objective code, for example "MA-G7-T1-01-02". Its grade and term must match the context. */
   objectiveCode?: string | null;
+  /** The dimension being checked. Null = any, but bounds of different measures then refuse. */
+  measure?: Measure | null;
+  /** Which number is being checked. Null = conservative: every bound applies. */
+  role?: Role | null;
+}
+
+/** Runtime generation needs every field below. Lookups do not. */
+export interface RuntimeRequest extends NumericContext {
+  curriculumVersionId: string;
+  term: number;
+  objectiveCode: string;
+  operation: string;
+  measure: Measure;
+  role: Role;
 }
 
 export type Resolution =
-  /** Not checked, the year or version is not covered, or the operation is not listed. Refused. */
+  /** Not checked, the year, version, term, objective or operation is not covered. Refused. */
   | { status: "missing_evidence"; reason: string }
   /** Checked: the curriculum lists the operation, but no bound is recorded. Refused. */
   | { status: "confirmed_no_bound"; reason: string; coverage: Limit[]; restrictions: Limit[] }
-  /** A bound applies. The strictest matching bound is `strictest`. */
+  /** A bound applies. `strictest` is the smallest bound of the measure being checked. */
   | {
       status: "bounded";
+      measure: Measure;
       strictest: Limit;
       bounds: Limit[];
       coverage: Limit[];
       restrictions: Limit[];
     };
 
+type PolicySelection = { policy: GradeNumericPolicy } | { refusal: string };
+
 /**
- * Resolve the numerical policy for one context. See the header: only `bounded` allows generation up
- * to a value. Operation-specific bounds are combined with the general (operation-free) bounds.
+ * Choose the one policy for a context. An objective-specific policy (scope "objective") wins when it
+ * lists the objective code. Otherwise the grade-level policy applies. The objective code must belong to
+ * the context's grade and term, or the context is refused.
  */
-export function resolveNumeric(ctx: NumericContext): Resolution {
-  const policy = policyFor(ctx.grade, ctx.academicYear);
-  if (!policy)
+export function selectPolicy(
+  ctx: NumericContext,
+  policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
+): PolicySelection {
+  if (ctx.term != null && !(Number.isInteger(ctx.term) && ctx.term >= 1 && ctx.term <= 4))
+    return { refusal: `term ${String(ctx.term)} is not a term from 1 to 4` };
+  const sameGrade = policies.filter(
+    (p) => p.grade === ctx.grade && p.academicYear === ctx.academicYear,
+  );
+  if (sameGrade.length === 0)
+    return { refusal: `no numeric policy for Grade ${ctx.grade} in ${ctx.academicYear}` };
+
+  if (ctx.objectiveCode != null) {
+    const code = ctx.objectiveCode;
+    const parsed = parseMathsObjectiveCode(code);
+    if (!parsed) return { refusal: `"${code}" is not a maths objective code` };
+    if (parsed.grade !== ctx.grade)
+      return {
+        refusal: `objective ${code} belongs to Grade ${parsed.grade}, not Grade ${ctx.grade}`,
+      };
+    if (ctx.term != null && parsed.term !== ctx.term)
+      return { refusal: `objective ${code} is in term ${parsed.term}, not term ${ctx.term}` };
+    const byObjective = sameGrade.filter(
+      (p) => p.scope === "objective" && p.objectiveCodes.includes(code),
+    );
+    if (byObjective.length > 1) return { refusal: `more than one policy lists objective ${code}` };
+    if (byObjective.length === 1) return { policy: byObjective[0] };
+  }
+
+  const general = sameGrade.filter((p) => p.scope === "grade");
+  if (general.length === 0)
     return {
-      status: "missing_evidence",
-      reason: `no numeric policy for Grade ${ctx.grade} in ${ctx.academicYear}`,
+      refusal: `no grade-level numeric policy for Grade ${ctx.grade} in ${ctx.academicYear}`,
     };
+  if (general.length > 1)
+    return { refusal: `more than one grade-level policy for Grade ${ctx.grade}` };
+  return { policy: general[0] };
+}
+
+/**
+ * Annual reference lookup: what the curriculum records for one context. Only `bounded` gives a bound,
+ * and a bound here is NOT permission to generate. Generation needs `authoriseNumeric`.
+ *
+ * Bounds are compared only within one measure. A role of null is conservative: every bound applies.
+ */
+export function resolveNumeric(
+  ctx: NumericContext,
+  policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
+): Resolution {
+  const selected = selectPolicy(ctx, policies);
+  if ("refusal" in selected) return { status: "missing_evidence", reason: selected.refusal };
+  const policy = selected.policy;
   if (ctx.curriculumVersionId && !policy.versionIds.includes(ctx.curriculumVersionId)) {
     return {
       status: "missing_evidence",
@@ -1314,9 +1501,16 @@ export function resolveNumeric(ctx: NumericContext): Resolution {
       reason: `operation "${op}" is not listed for Grade ${ctx.grade} ${ctx.skill}`,
     };
   }
-  const relevant = limits.filter((l) => l.operation === null || l.operation === op);
+  // With no operation stated, every rule for the skill applies (the strictest bound wins). Filtering
+  // to operation-free rules here would silently drop operation-specific bounds: a fail-open error.
+  const relevant =
+    op === null ? limits : limits.filter((l) => l.operation === null || l.operation === op);
+  const roleOk = (l: Limit) => ctx.role == null || l.role === "any" || l.role === ctx.role;
   const bounds = relevant.filter(
-    (l) => (l.basis === "official_maximum" || l.basis === "application_limit") && l.value !== null,
+    (l) =>
+      (l.basis === "official_maximum" || l.basis === "application_limit") &&
+      l.value !== null &&
+      roleOk(l),
   );
   if (bounds.length === 0) {
     return {
@@ -1326,21 +1520,91 @@ export function resolveNumeric(ctx: NumericContext): Resolution {
       restrictions: relevant.filter((l) => l.basis === "official_restriction"),
     };
   }
-  const strictest = bounds.reduce((a, b) =>
+  const measures = new Set(bounds.map((l) => l.measure));
+  const measure = ctx.measure ?? (measures.size === 1 ? [...measures][0] : null);
+  if (measure === null)
+    return {
+      status: "missing_evidence",
+      reason: `bounds use more than one measure (${[...measures].join(", ")}); state the measure being checked`,
+    };
+  const sameMeasure = bounds.filter((l) => l.measure === measure);
+  if (sameMeasure.length === 0)
+    return {
+      status: "confirmed_no_bound",
+      reason: `checked: no ${measure} bound is recorded for Grade ${ctx.grade} ${ctx.skill}${op ? ` (${op})` : ""}`,
+      coverage: relevant.filter((l) => l.basis === "official_coverage"),
+      restrictions: relevant.filter((l) => l.basis === "official_restriction"),
+    };
+  const strictest = sameMeasure.reduce((a, b) =>
     (b.value ?? Infinity) < (a.value ?? Infinity) ? b : a,
   );
   return {
     status: "bounded",
+    measure,
     strictest,
-    bounds,
+    bounds: sameMeasure,
     coverage: relevant.filter((l) => l.basis === "official_coverage"),
     restrictions: relevant.filter((l) => l.basis === "official_restriction"),
   };
 }
 
+export type Authorisation =
+  | {
+      status: "permitted";
+      bound: Limit;
+      restrictions: Limit[];
+    }
+  | { status: "refused"; reason: string };
+
+/**
+ * Runtime generation permission. Every field of `RuntimeRequest` is required. Refused unless:
+ * - the curriculum version is in the registry and approved;
+ * - the lookup is `bounded` for the measure and role asked for;
+ * - the strictest bound is an official maximum or a founder-accepted application limit. A
+ *   `provisional_offline` value never becomes a permission.
+ *
+ * Nothing in the registry is approved yet, so this refuses every request until a version is approved.
+ */
+export function authoriseNumeric(
+  req: RuntimeRequest,
+  policies: readonly GradeNumericPolicy[] = NUMERIC_POLICIES,
+  versions: readonly { id: string; status: string }[] = CURRICULUM_VERSION_REGISTRY,
+): Authorisation {
+  const refuse = (reason: string): Authorisation => ({ status: "refused", reason });
+  if (!req.curriculumVersionId) return refuse("no curriculum version given");
+  if (!req.objectiveCode) return refuse("no objective code given");
+  if (!req.operation) return refuse("no operation given");
+  if (!req.measure) return refuse("no measure given");
+  if (!req.role) return refuse("no role (operand or result) given");
+  if (!Number.isInteger(req.term)) return refuse("no term given");
+  const version = versions.find((v) => v.id === req.curriculumVersionId);
+  if (!version)
+    return refuse(`curriculum version ${req.curriculumVersionId} is not in the registry`);
+  if (version.status !== "approved")
+    return refuse(`curriculum version ${version.id} is ${version.status}, not approved`);
+
+  const r = resolveNumeric(req, policies);
+  if (r.status !== "bounded") return refuse(`${r.status}: ${r.reason}`);
+  const b = r.strictest;
+  if (b.approval === "provisional_offline")
+    return refuse("a provisional offline value is never a runtime permission");
+  if (b.basis === "application_limit" && b.approval !== "founder_accepted")
+    return refuse("an application limit needs founder acceptance");
+  return { status: "permitted", bound: b, restrictions: r.restrictions };
+}
+
+/** The grade-level policy for a grade and year (not an objective-specific one), or null. */
+function gradePolicy(grade: Grade, year: number): GradeNumericPolicy | null {
+  return (
+    NUMERIC_POLICIES.find(
+      (p) => p.grade === grade && p.academicYear === year && p.scope === "grade",
+    ) ?? null
+  );
+}
+
 /** Coverage (what is expected) for a grade and skill, optionally for one operation. Never a ceiling. */
 export function coverageFor(grade: Grade, skill: NumericSkill, operation?: string): Limit[] {
-  const s = policyFor(grade, REGISTRY_YEAR)?.skills[skill];
+  const s = gradePolicy(grade, REGISTRY_YEAR)?.skills[skill];
   if (!s || s.status === "not_yet_sourced") return [];
   return s.limits.filter(
     (l) =>
@@ -1350,7 +1614,7 @@ export function coverageFor(grade: Grade, skill: NumericSkill, operation?: strin
 
 /** The official maximum for a grade and skill, or null. */
 export function maximumFor(grade: Grade, skill: NumericSkill): Limit | null {
-  const s = policyFor(grade, REGISTRY_YEAR)?.skills[skill];
+  const s = gradePolicy(grade, REGISTRY_YEAR)?.skills[skill];
   if (!s || s.status === "not_yet_sourced") return null;
   return s.limits.find((l) => l.basis === "official_maximum") ?? null;
 }
@@ -1370,14 +1634,20 @@ export function checkWholeNumber(
   grade: Grade,
   n: number,
   operation?: string,
+  role?: Role,
 ): { ok: true; bound: Limit } | { ok: false; reason: string } {
-  if (!Number.isInteger(n) || n < 0)
-    return { ok: false, reason: "must be a whole number, zero or more" };
+  if (!Number.isSafeInteger(n) || n < 0)
+    return {
+      ok: false,
+      reason: "must be a whole number, zero or more, within the safe integer range",
+    };
   const r = resolveNumeric({
     academicYear: REGISTRY_YEAR,
     grade,
     skill: "whole_numbers",
     operation: operation ?? null,
+    measure: "range",
+    role: role ?? null,
   });
   if (r.status !== "bounded") return { ok: false, reason: `${r.status}: ${r.reason}` };
   if (r.strictest.value !== null && n > r.strictest.value) {
@@ -1389,32 +1659,59 @@ export function checkWholeNumber(
   return { ok: true, bound: r.strictest };
 }
 
-/** Parse a rand amount to integer cents. Refuses fractional cents, negatives and non-amounts. */
-export function randToCents(text: string): number | null {
-  const m = /^(\d+)(?:\.(\d{1,2}))?$/.exec(text.trim());
-  if (!m) return null;
-  return Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0"));
-}
+/**
+ * Money limits. Every amount is an integer number of cents. The largest amount the helpers accept is
+ * R999 999 999.99. This is a technical ceiling for the helpers, not a curriculum limit.
+ */
+export const MAX_RAND_CENTS = 99_999_999_999;
+/** The largest percentage accepted by `percentOfCents`: 10 000% (a hundredth of a percent per unit). */
+export const MAX_PERCENT_HUNDREDTHS = 1_000_000;
 
-/** Format integer cents as rand text, for example 1250 -> "R12.50". Null for non-integer or negative. */
-export function centsToRandText(cents: number): string | null {
-  if (!Number.isInteger(cents) || cents < 0) return null;
-  return `R${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+/**
+ * Parse rand text to integer cents. Accepts "12", "12.5", "12.50", "12,50" (Afrikaans decimal comma)
+ * and "12.5" style values with one or two decimal places. Refuses a rand sign, thousands separators,
+ * a third decimal place, negatives, and amounts above MAX_RAND_CENTS. Pure string arithmetic, so no
+ * floating-point rounding.
+ */
+export function randToCents(text: string): number | null {
+  const t = text.trim();
+  if (t.length === 0 || t.length > 14) return null;
+  const m = /^(\d{1,9})(?:[.,](\d{1,2}))?$/.exec(t);
+  if (!m) return null;
+  const whole = Number(m[1]);
+  const frac = Number((m[2] ?? "").padEnd(2, "0"));
+  const cents = whole * 100 + frac;
+  return cents <= MAX_RAND_CENTS ? cents : null;
 }
 
 /**
- * A percentage of an integer amount of cents, rounded half up to whole cents, in integer arithmetic.
- * `percentHundredths` is the percentage times 100 (12.5% = 1250). Null for non-integer inputs.
+ * Format integer cents as rand text. The number is the same in every locale; only the decimal mark
+ * changes: "en" gives "R12.50", "af" gives "R12,50". No thousands separators. Null for anything that is
+ * not an integer number of cents from 0 to MAX_RAND_CENTS.
+ */
+export function centsToRandText(cents: number, locale: "en" | "af" = "en"): string | null {
+  if (!Number.isSafeInteger(cents) || cents < 0 || cents > MAX_RAND_CENTS) return null;
+  const mark = locale === "af" ? "," : ".";
+  return `R${Math.floor(cents / 100)}${mark}${String(cents % 100).padStart(2, "0")}`;
+}
+
+/**
+ * A percentage of an integer amount of cents, rounded to whole cents with ROUND HALF UP (a half cent
+ * goes to the higher cent, for example 0.5 -> 1 and 0.4999 -> 0). Calculated with BigInt, so the
+ * intermediate product cannot lose precision. `percentHundredths` is the percentage times 100
+ * (12.5% = 1250, 100% = 10000). Null if the amount or percentage is out of range.
  */
 export function percentOfCents(cents: number, percentHundredths: number): number | null {
+  if (!Number.isSafeInteger(cents) || cents < 0 || cents > MAX_RAND_CENTS) return null;
   if (
-    !Number.isInteger(cents) ||
-    cents < 0 ||
-    !Number.isInteger(percentHundredths) ||
-    percentHundredths < 0
+    !Number.isSafeInteger(percentHundredths) ||
+    percentHundredths < 0 ||
+    percentHundredths > MAX_PERCENT_HUNDREDTHS
   )
     return null;
-  return Math.floor((cents * percentHundredths + 5000) / 10000);
+  const product = BigInt(cents) * BigInt(percentHundredths) + BigInt(5000);
+  const result = Number(product / BigInt(10000));
+  return Number.isSafeInteger(result) ? result : null;
 }
 
 /** Where the letter x is used between numbers ("3 x 4"). Such a multiplication must use ×. */
@@ -1438,11 +1735,19 @@ export function validateNumericRegistry(
   const versionIds = new Set(versionRegistry.map((r) => r.id));
   const seen = new Set<string>();
   for (const p of policies) {
-    const key = `${p.grade}-${p.academicYear}-${p.scope}`;
+    const key = `${p.grade}-${p.academicYear}-${p.scope}-${p.objectiveCodes.join("|")}`;
     if (seen.has(key)) errors.push(`duplicate policy ${key}`);
     seen.add(key);
     if (p.scope === "objective" && p.objectiveCodes.length === 0)
       errors.push(`${key}: objective scope needs objective codes`);
+    if (p.scope === "grade" && p.objectiveCodes.length > 0)
+      errors.push(`${key}: grade scope must not list objective codes`);
+    for (const code of p.objectiveCodes) {
+      const parsed = parseMathsObjectiveCode(code);
+      if (!parsed) errors.push(`${key}: ${code} is not a maths objective code`);
+      else if (parsed.grade !== p.grade)
+        errors.push(`${key}: ${code} belongs to Grade ${parsed.grade}`);
+    }
     for (const v of p.versionIds)
       if (!versionIds.has(v)) errors.push(`${key}: version ${v} is not in the version registry`);
     for (const skill of NUMERIC_SKILLS) {
@@ -1459,6 +1764,19 @@ export function validateNumericRegistry(
           errors.push(`${key} ${skill}: "sourced" needs a registered source`);
         if (l.basis === "official_maximum" && l.value === null)
           errors.push(`${key} ${skill}: an official maximum needs a value`);
+        if (l.measure === "none" && l.value !== null)
+          errors.push(`${key} ${skill}: a rule with no measure takes no value`);
+        if (
+          l.measure !== "none" &&
+          l.measure !== "range" &&
+          l.value === null &&
+          l.basis !== "official_restriction"
+        )
+          errors.push(`${key} ${skill}: a ${l.measure} rule needs a value`);
+        if (l.role !== "any" && l.measure !== "range")
+          errors.push(`${key} ${skill}: only a range rule can limit an operand or result`);
+        if (l.basis === "application_limit" && l.value === null)
+          errors.push(`${key} ${skill}: an application limit needs a value`);
         if (l.source?.registrySourceId && !registrySourceIds.has(l.source.registrySourceId)) {
           errors.push(
             `${key} ${skill}: source ${l.source.registrySourceId} is not in the version registry`,

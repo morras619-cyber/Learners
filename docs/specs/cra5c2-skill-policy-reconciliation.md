@@ -1,5 +1,7 @@
 # CRA5C.2: skill-specific numerical policy reconciliation
 
+> **Superseded in part by CRA5C.3** (`docs/specs/cra5c3-final-safeguards.md`). Grade 7 decimal calculations (addition, subtraction, multiplication by whole numbers and by decimals, division by whole numbers), Grade 7 general percentages, the Grade 6 percentage page and the Grade 7 thousandths row are now checked and recorded as coverage. Lookup now also uses objective, term, measure and role, and runtime generation needs an approved version. Where this document says otherwise, CRA5C.3 applies.
+
 Status: implemented for review on `learners-cra5a-academic-calendar`. **Presented for founder approval. CRA5D and CRA6 have not started.** No database change, no curriculum activation, no learner record change, no production deployment, and no change to `learners-mobile-development`.
 
 Code: `src/curriculum/numeric-registry.ts`, `src/curriculum/numeric-registry.test.ts`, `src/curriculum/version-registry-data.ts` (`REFERENCE_SOURCES`).

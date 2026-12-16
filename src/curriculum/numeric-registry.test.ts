@@ -4,15 +4,19 @@ import {
   AFRIKAANS_TERMS,
   APPLICATION_CANDIDATES,
   GRADES,
+  MAX_PERCENT_HUNDREDTHS,
+  MAX_RAND_CENTS,
   NUMERIC_POLICIES,
   NUMERIC_SKILLS,
   PROPOSED_OPERATION_LIMITS,
   REGISTRY_YEAR,
+  authoriseNumeric,
   centsToRandText,
   checkWholeNumber,
   coverageFor,
   denominatorRelationshipsFor,
   findAsciiMultiplication,
+  parseMathsObjectiveCode,
   percentOfCents,
   randToCents,
   resolveNumeric,
@@ -22,6 +26,7 @@ import {
   type Limit,
   type NumericContext,
   type NumericSkill,
+  type RuntimeRequest,
 } from "./numeric-registry";
 
 const allLimits = () =>
@@ -165,10 +170,12 @@ describe("Foundation Phase: operation-specific ranges, not one universal ceiling
     }
   });
 
-  it("applies the stricter operation bound: 50 is allowed to count but refused as an addition result in Grade 1", () => {
-    expect(checkWholeNumber(1, 50).ok).toBe(true);
+  it("applies the stricter operation bound: 50 may be counted, but not used as an addition result in Grade 1", () => {
+    expect(checkWholeNumber(1, 50, "counting_objects").ok).toBe(true);
     expect(checkWholeNumber(1, 50, "addition_subtraction_results").ok).toBe(false);
     expect(checkWholeNumber(1, 20, "addition_subtraction_results").ok).toBe(true);
+    // No operation stated: the strictest Grade 1 bound (20) applies, so 50 is refused.
+    expect(checkWholeNumber(1, 50).ok).toBe(false);
   });
 
   it("refuses a Grade 1 comparison above 20 and a Grade 2 addition result above 99", () => {
@@ -178,8 +185,8 @@ describe("Foundation Phase: operation-specific ranges, not one universal ceiling
   });
 
   it("refuses a Grade 1 count above the 100 safeguard", () => {
-    expect(checkWholeNumber(1, 100).ok).toBe(true);
-    expect(checkWholeNumber(1, 101).ok).toBe(false);
+    expect(checkWholeNumber(1, 100, "counting_objects").ok).toBe(true);
+    expect(checkWholeNumber(1, 101, "counting_objects").ok).toBe(false);
   });
 
   it("records the place-value coverage: two-digit to 20, two-digit to 99, three-digit to 999", () => {
@@ -260,7 +267,8 @@ describe("coverage is never a ceiling, and refusal is the default", () => {
   });
 
   it("treats an operation that is not listed as missing evidence, not permission", () => {
-    expect(resolveNumeric(ctx(7, "decimals", "addition_subtraction")).status).toBe(
+    // Grade 7 decimal division by decimals is in Grade 8, not in the Grade 7 column.
+    expect(resolveNumeric(ctx(7, "decimals", "division_decimal_by_decimal")).status).toBe(
       "missing_evidence",
     );
     expect(resolveNumeric(ctx(4, "whole_numbers", "percentages_of_amounts")).status).toBe(
@@ -362,10 +370,509 @@ describe("decimals and percentages", () => {
     );
   });
 
-  it("Grade 7 general percentage operations are missing evidence until checked on the rendered page", () => {
-    expect(resolveNumeric(ctx(7, "percentages", "percentage_increase_decrease")).status).toBe(
-      "missing_evidence",
+  it("Grade 7 general percentage operations are checked coverage: listed, but no bound, so refused", () => {
+    // Checked on SP printed p18 (PDF p22) in CRA5C.3. Coverage is not a generation limit.
+    const r = resolveNumeric(ctx(7, "percentages", "percentage_increase_decrease"));
+    expect(r.status).toBe("confirmed_no_bound");
+  });
+});
+
+// ---- CRA5C.3: safeguards -------------------------------------------------------------------------
+
+const bLimit = (over: Partial<Limit>): Limit => ({
+  basis: "official_maximum",
+  measure: "range",
+  value: 50,
+  operation: "comparing",
+  terms: null,
+  source: { document: "test fixture", page: "1", registrySourceId: "caps-maths-7-9-2011" },
+  quote: "test fixture quote",
+  note: "",
+  approval: null,
+  role: "any",
+  ...over,
+});
+
+const g7 = NUMERIC_POLICIES.find((p) => p.grade === 7)!;
+const g4 = NUMERIC_POLICIES.find((p) => p.grade === 4)!;
+
+/** A copy of a policy with one skill replaced by the given limits. Test fixtures only. */
+const withLimits = (
+  base: GradeNumericPolicy,
+  skill: NumericSkill,
+  limits: Limit[],
+  over: Partial<GradeNumericPolicy> = {},
+): GradeNumericPolicy => ({
+  ...base,
+  ...over,
+  skills: { ...base.skills, [skill]: { status: "sourced", limits } },
+});
+
+const APPROVED = [{ id: "caps-2027-g7-maths", status: "approved" }];
+
+const req = (over: Partial<RuntimeRequest> = {}): RuntimeRequest => ({
+  academicYear: REGISTRY_YEAR,
+  grade: 7,
+  skill: "fractions",
+  operation: "comparing",
+  curriculumVersionId: "caps-2027-g7-maths",
+  term: 1,
+  objectiveCode: "MA-G7-T1-01-02",
+  measure: "denominator_max",
+  role: "operand",
+  ...over,
+});
+
+describe("CRA5C.3: objective-specific policy selection", () => {
+  const objectivePolicy: GradeNumericPolicy = {
+    ...g7,
+    scope: "objective",
+    objectiveCodes: ["MA-G7-T1-01-02"],
+    skills: { ...g7.skills, fractions: { status: "sourced", limits: [bLimit({ value: 50 })] } },
+  };
+
+  it("reads grade and term from a maths objective code, and nothing else", () => {
+    expect(parseMathsObjectiveCode("MA-G7-T1-01-02")).toEqual({ grade: 7, term: 1 });
+    expect(parseMathsObjectiveCode("AFRFAL-G3-T2-02")).toBeNull();
+    expect(parseMathsObjectiveCode("MA-G9-T1-01")).toBeNull();
+  });
+
+  it("an objective-specific policy applies to its own objective only", () => {
+    const policies = [g7, objectivePolicy];
+    const own = resolveNumeric(
+      ctx(7, "fractions", null, { objectiveCode: "MA-G7-T1-01-02", term: 1 }),
+      policies,
     );
+    expect(own.status === "bounded" && own.strictest.value).toBe(50);
+    const other = resolveNumeric(
+      ctx(7, "fractions", null, { objectiveCode: "MA-G7-T2-01-01", term: 2 }),
+      policies,
+    );
+    expect(other.status).toBe("confirmed_no_bound");
+  });
+
+  it("refuses an objective from another grade", () => {
+    const r = resolveNumeric(ctx(7, "fractions", null, { objectiveCode: "MA-G6-T1-01-01" }));
+    expect(r.status).toBe("missing_evidence");
+    expect(r.status === "missing_evidence" && r.reason).toContain("belongs to Grade 6");
+  });
+
+  it("refuses an objective whose term does not match the stated term", () => {
+    const r = resolveNumeric(
+      ctx(7, "fractions", null, { objectiveCode: "MA-G7-T1-01-02", term: 2 }),
+    );
+    expect(r.status === "missing_evidence" && r.reason).toContain("is in term 1");
+  });
+
+  it("refuses an invalid term: 0, 5, and a fraction", () => {
+    for (const term of [0, 5, 1.5]) {
+      const r = resolveNumeric(ctx(7, "fractions", null, { term }));
+      expect(r.status, `term ${term}`).toBe("missing_evidence");
+    }
+  });
+
+  it("refuses a code that is not a maths objective code", () => {
+    const r = resolveNumeric(
+      ctx(3, "whole_numbers", null, { objectiveCode: "AFRFAL-G3-T2-02-01" }),
+    );
+    expect(r.status === "missing_evidence" && r.reason).toContain("not a maths objective code");
+  });
+
+  it("refuses when two policies claim the same objective", () => {
+    const r = resolveNumeric(ctx(7, "fractions", null, { objectiveCode: "MA-G7-T1-01-02" }), [
+      g7,
+      objectivePolicy,
+      objectivePolicy,
+    ]);
+    expect(r.status === "missing_evidence" && r.reason).toContain("more than one policy");
+  });
+});
+
+describe("CRA5C.3: bounds are compared only within one measure", () => {
+  const mixed = withLimits(g7, "fractions", [
+    bLimit({ value: 50, measure: "range", operation: "comparing" }),
+    bLimit({ value: 2, measure: "decimal_places", operation: "comparing" }),
+  ]);
+
+  it("refuses when the measure is not stated and bounds of several measures exist", () => {
+    const r = resolveNumeric(ctx(7, "fractions", "comparing"), [mixed]);
+    expect(r.status === "missing_evidence" && r.reason).toContain("more than one measure");
+  });
+
+  it("returns only the bound of the measure asked for", () => {
+    const range = resolveNumeric(ctx(7, "fractions", "comparing", { measure: "range" }), [mixed]);
+    expect(range.status === "bounded" && range.strictest.value).toBe(50);
+    const places = resolveNumeric(ctx(7, "fractions", "comparing", { measure: "decimal_places" }), [
+      mixed,
+    ]);
+    expect(places.status === "bounded" && places.strictest.value).toBe(2);
+  });
+
+  it("with no bound of the measure asked for, the answer is confirmed_no_bound", () => {
+    const r = resolveNumeric(ctx(7, "fractions", "comparing", { measure: "digits" }), [mixed]);
+    expect(r.status).toBe("confirmed_no_bound");
+  });
+});
+
+describe("CRA5C.3: operand and result restrictions are kept apart", () => {
+  const fp = withLimits(g4, "whole_numbers", [
+    bLimit({ value: 20, role: "result", operation: "addition_subtraction_results" }),
+    bLimit({ value: 100, role: "operand", operation: "addition_subtraction_results" }),
+  ]);
+
+  it("a result bound does not limit operands", () => {
+    const operands = resolveNumeric(
+      ctx(4, "whole_numbers", "addition_subtraction_results", { role: "operand" }),
+      [fp],
+    );
+    expect(operands.status === "bounded" && operands.strictest.value).toBe(100);
+  });
+
+  it("a result bound limits results", () => {
+    const results = resolveNumeric(
+      ctx(4, "whole_numbers", "addition_subtraction_results", { role: "result" }),
+      [fp],
+    );
+    expect(results.status === "bounded" && results.strictest.value).toBe(20);
+  });
+
+  it("with no role stated, every bound applies (the strictest wins)", () => {
+    const any = resolveNumeric(ctx(4, "whole_numbers", "addition_subtraction_results"), [fp]);
+    expect(any.status === "bounded" && any.strictest.value).toBe(20);
+  });
+
+  it("a general query with no operation still applies the operation-specific bounds (fail-closed)", () => {
+    // Grade 1: the official comparison and result ranges (20) are stricter than the safeguard (100).
+    const general = resolveNumeric(ctx(1, "whole_numbers", null));
+    expect(general.status === "bounded" && general.strictest.value).toBe(20);
+    expect(checkWholeNumber(1, 21).ok).toBe(false);
+  });
+
+  it("a result-only bound leaves the operands with no bound", () => {
+    const onlyResult = withLimits(g4, "whole_numbers", [
+      bLimit({ value: 20, role: "result", operation: "addition_subtraction_results" }),
+    ]);
+    const r = resolveNumeric(
+      ctx(4, "whole_numbers", "addition_subtraction_results", { role: "operand" }),
+      [onlyResult],
+    );
+    expect(r.status).toBe("confirmed_no_bound");
+  });
+
+  it("checkWholeNumber applies the role it is given", () => {
+    expect(checkWholeNumber(1, 20, "addition_subtraction_results", "result").ok).toBe(true);
+    expect(checkWholeNumber(1, 21, "addition_subtraction_results", "result").ok).toBe(false);
+    expect(checkWholeNumber(1, 21, "addition_subtraction_results").ok).toBe(false);
+  });
+
+  it("a rule can only limit an operand or result if it is a range rule (validator)", () => {
+    const errors = validateNumericRegistry([
+      withLimits(g4, "whole_numbers", [bLimit({ measure: "digits", role: "result", value: 4 })]),
+    ]);
+    expect(errors.join("\n")).toContain("only a range rule");
+  });
+});
+
+describe("CRA5C.3: runtime generation permission is stricter than lookup", () => {
+  it("refuses everything on the live registry, because no version is approved", () => {
+    const r = authoriseNumeric(req());
+    expect(r.status).toBe("refused");
+    expect(r.status === "refused" && r.reason).toContain("draft, not approved");
+  });
+
+  it("refuses an approved version when the lookup has no bound (coverage is not permission)", () => {
+    const r = authoriseNumeric(req({ operation: "comparing" }), NUMERIC_POLICIES, APPROVED);
+    expect(r.status === "refused" && r.reason).toContain("confirmed_no_bound");
+  });
+
+  it("permits a bound that is linked to an approved version", () => {
+    const linked = withLimits(
+      g7,
+      "fractions",
+      [bLimit({ value: 50, operation: "comparing", measure: "denominator_max" })],
+      { versionIds: ["caps-2027-g7-maths"] },
+    );
+    const r = authoriseNumeric(req(), [linked], APPROVED);
+    expect(r.status === "permitted" && r.bound.value).toBe(50);
+  });
+
+  it("refuses a bound that is not linked to the version asked for", () => {
+    const unlinked = withLimits(
+      g7,
+      "fractions",
+      [bLimit({ operation: "comparing", measure: "denominator_max" })],
+      {
+        versionIds: [],
+      },
+    );
+    const r = authoriseNumeric(req(), [unlinked], APPROVED);
+    expect(r.status === "refused" && r.reason).toContain("is linked to curriculum version");
+  });
+
+  it("never permits a provisional offline value", () => {
+    const provisional = withLimits(
+      g7,
+      "fractions",
+      [
+        bLimit({
+          basis: "application_limit",
+          value: 50,
+          source: null,
+          approval: "provisional_offline",
+          operation: "comparing",
+          measure: "denominator_max",
+        }),
+      ],
+      { versionIds: ["caps-2027-g7-maths"] },
+    );
+    const r = authoriseNumeric(req(), [provisional], APPROVED);
+    expect(r.status === "refused" && r.reason).toContain("provisional offline");
+  });
+
+  it("permits a founder-accepted application limit only through an approved version", () => {
+    const accepted = withLimits(
+      g7,
+      "fractions",
+      [
+        bLimit({
+          basis: "application_limit",
+          value: 50,
+          source: null,
+          approval: "founder_accepted",
+          operation: "comparing",
+          measure: "denominator_max",
+        }),
+      ],
+      { versionIds: ["caps-2027-g7-maths"] },
+    );
+    expect(authoriseNumeric(req(), [accepted], APPROVED).status).toBe("permitted");
+    expect(
+      authoriseNumeric(req(), [accepted], [{ id: "caps-2027-g7-maths", status: "draft" }]).status,
+    ).toBe("refused");
+  });
+
+  it("refuses an unknown curriculum version", () => {
+    const r = authoriseNumeric(
+      req({ curriculumVersionId: "not-a-version" }),
+      NUMERIC_POLICIES,
+      APPROVED,
+    );
+    expect(r.status === "refused" && r.reason).toContain("is not in the registry");
+  });
+
+  it("refuses each missing runtime field, even when the caller ignores the type", () => {
+    const cases: Partial<Record<keyof RuntimeRequest, unknown>>[] = [
+      { curriculumVersionId: "" },
+      { term: undefined },
+      { objectiveCode: "" },
+      { operation: "" },
+      { measure: undefined },
+      { role: undefined },
+    ];
+    for (const over of cases) {
+      const r = authoriseNumeric(
+        { ...req(), ...over } as RuntimeRequest,
+        NUMERIC_POLICIES,
+        APPROVED,
+      );
+      expect(r.status, JSON.stringify(over)).toBe("refused");
+    }
+  });
+
+  it("refuses a request whose objective is in another term", () => {
+    const r = authoriseNumeric(req({ term: 2 }), NUMERIC_POLICIES, APPROVED);
+    expect(r.status === "refused" && r.reason).toContain("is in term 1");
+  });
+});
+
+describe("CRA5C.3: source findings from the rendered PDFs", () => {
+  it("Grade 6 percentages of whole numbers: IP printed p16 (PDF p21)", () => {
+    const l = coverageFor(6, "percentages")[0];
+    expect(l.operation).toBe("percent_of_whole_numbers");
+    expect(l.source?.page).toContain("PDF p21");
+  });
+
+  it("Grade 7 fractions extend to thousandths: SP printed p17 (PDF p21)", () => {
+    const l = coverageFor(7, "fractions").find((x) => x.quote === "Extend to thousandths");
+    expect(l?.source?.page).toContain("PDF p21");
+  });
+
+  it("Grade 7 percentages: the three general rows, SP printed p18 (PDF p22)", () => {
+    const ops = [
+      "percent_of_part_of_whole",
+      "percentage_increase_decrease",
+      "contextual_percentage_problems",
+    ];
+    const rows = coverageFor(7, "percentages");
+    for (const op of ops) {
+      const row = rows.find((l) => l.operation === op);
+      expect(row, op).toBeDefined();
+      expect(row?.source?.page).toContain("PDF p22");
+    }
+  });
+
+  it("Grade 7 decimal calculations: addition, subtraction and multiplication listed (SP printed p19)", () => {
+    const ops = [
+      "addition_subtraction",
+      "multiply_decimal_by_whole_number",
+      "multiply_decimal_by_decimal",
+      "divide_decimal_by_whole_number",
+    ];
+    const rows = coverageFor(7, "decimals");
+    for (const op of ops) {
+      const row = rows.find((l) => l.operation === op);
+      expect(row, op).toBeDefined();
+      expect(row?.source?.page).toContain("PDF p23");
+    }
+    expect(rows.find((l) => l.operation === "addition_subtraction")?.value).toBe(3);
+    expect(rows.find((l) => l.operation === "divide_decimal_by_whole_number")?.value).toBe(3);
+  });
+
+  it("Grade 7 division of decimals by decimals is not in the Grade 7 column: refused", () => {
+    const r = resolveNumeric(ctx(7, "decimals", "division_decimal_by_decimal"));
+    expect(r.status).toBe("missing_evidence");
+  });
+
+  it("coverage is never a ceiling: every Grade 7 decimal and percentage coverage row is refused for generation", () => {
+    const rows: { skill: NumericSkill; op: string | null }[] = [
+      ...coverageFor(7, "decimals").map((l) => ({ skill: "decimals" as const, op: l.operation })),
+      ...coverageFor(7, "percentages").map((l) => ({
+        skill: "percentages" as const,
+        op: l.operation,
+      })),
+    ];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const { skill, op } of rows) {
+      const r = resolveNumeric(ctx(7, skill, op));
+      expect(r.status, `${skill} ${op}`).toBe("confirmed_no_bound");
+    }
+  });
+});
+
+describe("CRA5C.3: integer-cent money", () => {
+  it("parses English and Afrikaans decimal marks to the same cents", () => {
+    expect(randToCents("12.50")).toBe(1250);
+    expect(randToCents("12,50")).toBe(1250);
+    expect(randToCents("12.5")).toBe(1250);
+    expect(randToCents("12")).toBe(1200);
+    expect(randToCents("0,05")).toBe(5);
+  });
+
+  it("refuses sign, thousands separators, a third decimal place, empty and oversize text", () => {
+    for (const bad of [
+      "R12",
+      "-1",
+      "1 000",
+      "12.345",
+      "",
+      "1000000000",
+      "1234567890123",
+      "12.5.0",
+    ]) {
+      expect(randToCents(bad), bad).toBeNull();
+    }
+  });
+
+  it("accepts the largest amount and refuses one cent more", () => {
+    expect(randToCents("999999999.99")).toBe(MAX_RAND_CENTS);
+    expect(randToCents("1000000000.00")).toBeNull();
+  });
+
+  it("formats with the decimal mark of the locale, and round-trips", () => {
+    expect(centsToRandText(1250)).toBe("R12.50");
+    expect(centsToRandText(1250, "af")).toBe("R12,50");
+    expect(centsToRandText(0)).toBe("R0.00");
+    expect(centsToRandText(MAX_RAND_CENTS)).toBe("R999999999.99");
+    // The "R" sign is for display only; the parser takes the number itself.
+    const number = (s: string | null) => (s ?? "").replace(/^R/, "");
+    for (const c of [0, 1, 5, 99, 100, 1250, 123456789]) {
+      expect(randToCents(number(centsToRandText(c, "af")))).toBe(c);
+      expect(randToCents(number(centsToRandText(c, "en")))).toBe(c);
+    }
+  });
+
+  it("refuses formatting for non-cents, negatives, unsafe numbers and amounts above the ceiling", () => {
+    for (const bad of [
+      -1,
+      1.5,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      MAX_RAND_CENTS + 1,
+      Number.MAX_SAFE_INTEGER,
+    ]) {
+      expect(centsToRandText(bad), String(bad)).toBeNull();
+    }
+  });
+
+  it("rounds a percentage of cents half up (a half cent goes up)", () => {
+    expect(percentOfCents(50, 5000)).toBe(25);
+    expect(percentOfCents(1, 5000)).toBe(1);
+    expect(percentOfCents(1, 4999)).toBe(0);
+    expect(percentOfCents(2, 2500)).toBe(1);
+    expect(percentOfCents(3, 3333)).toBe(1);
+  });
+
+  it("is exact at the largest amount, where a floating-point product would lose cents", () => {
+    // 1% of R999 999 999.99 is 1 000 000 000 cents (half up from 999 999 999.99).
+    expect(percentOfCents(MAX_RAND_CENTS, 100)).toBe(1_000_000_000);
+    // 10 000% of the largest amount, exactly.
+    expect(percentOfCents(MAX_RAND_CENTS, MAX_PERCENT_HUNDREDTHS)).toBe(MAX_RAND_CENTS * 100);
+  });
+
+  it("refuses out-of-range inputs to percentOfCents", () => {
+    expect(percentOfCents(MAX_RAND_CENTS + 1, 100)).toBeNull();
+    expect(percentOfCents(Number.MAX_SAFE_INTEGER, 100)).toBeNull();
+    expect(percentOfCents(10, MAX_PERCENT_HUNDREDTHS + 1)).toBeNull();
+    expect(percentOfCents(1.5, 100)).toBeNull();
+    expect(percentOfCents(-1, 100)).toBeNull();
+  });
+});
+
+describe("CRA5C.3: validator refuses each new unsafe shape", () => {
+  const lim = (over: Partial<Limit>): Limit => bLimit({ ...over });
+  const errorsFor = (policy: GradeNumericPolicy) => validateNumericRegistry([policy]).join("\n");
+
+  it("an objective policy whose code belongs to another grade", () => {
+    expect(errorsFor({ ...g4, scope: "objective", objectiveCodes: ["MA-G6-T1-01-01"] })).toContain(
+      "belongs to Grade 6",
+    );
+  });
+
+  it("a grade-level policy that lists objective codes", () => {
+    expect(errorsFor({ ...g4, objectiveCodes: ["MA-G4-T1-01-01"] })).toContain(
+      "grade scope must not list objective codes",
+    );
+  });
+
+  it("an objective code that is not a maths code", () => {
+    expect(errorsFor({ ...g4, scope: "objective", objectiveCodes: ["AFRFAL-G4-T1-01"] })).toContain(
+      "not a maths objective code",
+    );
+  });
+
+  it("a rule with no measure that still has a value", () => {
+    expect(
+      errorsFor(withLimits(g4, "whole_numbers", [lim({ measure: "none", value: 3 })])),
+    ).toContain("takes no value");
+  });
+
+  it("an application limit with no value", () => {
+    expect(
+      errorsFor(
+        withLimits(g4, "whole_numbers", [
+          lim({
+            basis: "application_limit",
+            value: null,
+            source: null,
+            approval: "founder_accepted",
+          }),
+        ]),
+      ),
+    ).toContain("an application limit needs a value");
+  });
+
+  it("the live registry is still valid", () => {
+    expect(validateNumericRegistry()).toEqual([]);
   });
 });
 
@@ -460,6 +967,7 @@ describe("the validator refuses bad registry entries", () => {
     quote: "q",
     note: "",
     approval: null,
+    role: "any",
     ...over,
   });
   const withWhole = (limits: Limit[]): GradeNumericPolicy => ({
