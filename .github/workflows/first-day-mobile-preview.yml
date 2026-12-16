@@ -1,0 +1,77 @@
+name: Wraggies first-day mobile preview
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/first-day-mobile-preview.yml","mobile/.first-day-preview-request"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: first-day-mobile-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Run first-day and teaching regression tests
+        run: npx vitest run --project unit src/learning/first-day src/learning/brain.test.ts src/learning/engine/policy.test.ts src/learning/packs/grade6-fractions.test.ts
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: |
+          npm ci
+          npx expo install react-native-webview --npm
+      - name: Prepare validated offline learning preview
+        run: npx tsx scripts/first-day-preview/prepare.ts
+      - name: Check production export excludes the first-day preview
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          EXPO_PUBLIC_FIRST_DAY_PREVIEW: "0"
+        run: |
+          set -euo pipefail
+          npx expo export --platform ios --output-dir dist-fd-production
+          if grep -aR -l -E 'WRAGGIES_FIRST_DAY_PREVIEW_ONLY|fd3-preview-1' dist-fd-production/_expo/static/js; then
+            echo 'First-day preview code found in production export'; exit 1
+          fi
+      - name: Verify first-day preview export
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          EXPO_PUBLIC_FIRST_DAY_PREVIEW: "1"
+        run: npx expo export --platform ios --output-dir dist-fd-preview
+      - name: Start temporary Expo Go tunnel
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.Expo }}
+          EXPO_UNSTABLE_TUNNEL_V2: "1"
+          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          EXPO_PUBLIC_FIRST_DAY_PREVIEW: "1"
+          CI: "1"
+        run: |
+          set -euo pipefail
+          npx expo start --go --tunnel --port 8081 > /tmp/expo-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if ! kill -0 "$pid" 2>/dev/null; then cat /tmp/expo-preview.log; exit 1; fi
+            url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const j=JSON.parse(s);const u=new URL(j.launchAsset.url);if(u.hostname.endsWith(".on.expo.app") || u.hostname.endsWith(".exp.direct"))console.log((u.protocol==="https:"?"exps://":"exp://")+u.host)}catch{}})' || true)
+            if [ -n "$url" ]; then
+              echo "Expo Go preview: $url"
+              printf "## Open Wraggies first-day preview in Expo Go\n\nCopy this address into Safari:\n\n\x60%s\x60\n\nCommit: %s\n" "$url" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            sleep 2
+          done
+          cat /tmp/expo-preview.log
+          test -n "$url"
+          echo "Preview available for up to 60 minutes."
+          for i in $(seq 1 360); do
+            kill -0 "$pid"
+            sleep 10
+          done
