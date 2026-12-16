@@ -44,13 +44,26 @@ function makeQuestion(skill: Skill, form: string, seed: number, scope: Scope): D
   if (!item) throw new Error("Missing fraction question form");
   // Use the existing generator parameters, narrowed to numbers not used in the fixed A/B
   // lesson examples. Still provisional scope; no independent CAPS authorisation is claimed.
-  const params = skill === "FR6-ADDSUB"
-    ? { ...item.params, pairs: [[3,9],[5,10],[3,12],[4,12],[6,12]] }
-    : skill === "FR6-EQUIV"
-      ? { ...item.params, fractions: ["1/3","2/3","2/5","3/5","3/10"], maxMultiplier: 4 }
-      : form === "compare-symbol" || form === "compare-story"
-        ? { ...item.params, pairs: [[3,6],[3,9],[5,10],[4,12]] }
-        : { ...item.params, denominators: [3,5,6,8,10,12] };
+  const original = item.params as {
+    pairs?: number[][];
+    fractions?: string[];
+    denominators?: number[];
+    maxMultiplier?: number;
+  };
+  const params = { ...item.params };
+  // Intersect with the original form's own parameter list: never widen a generator's scope.
+  if (original.pairs) Object.assign(params, {
+    pairs: original.pairs.filter(([a,b]) => a !== 2 && !(a === 4 && b === 8)),
+  });
+  if (original.fractions) Object.assign(params, {
+    fractions: original.fractions.filter((f) => f !== "1/2" && f !== "1/4" && f !== "3/4"),
+  });
+  if (original.denominators) Object.assign(params, {
+    denominators: original.denominators.filter((d) => d !== 2 && d !== 4),
+  });
+  if (original.maxMultiplier) Object.assign(params, {
+    maxMultiplier: Math.min(original.maxMultiplier, 4),
+  });
   return generateDx(form, params, seededRng(seed), messagesFor(scope.language));
 }
 
@@ -77,10 +90,13 @@ export function createFirstDayTeaching(input: Scope) {
   function beginSupport() {
     if (phase !== "diagnostic") return false;
     const report = diagnostic.report();
+    // Do not imply that a prematurely stopped, all-correct screen completed its scope.
+    const needsSupport = report.next.action === "offer-support";
+    const diagnosticExhausted = needsSupport ? false : diagnostic.nextForServer() === null;
     diagnostic.stop();
     for (const key of diagnostic.seenForServer()) seen.add(key);
     if (report.next.action !== "offer-support") {
-      finish(report.answered ? "no-support-indicated" : "incomplete");
+      finish(report.answered && diagnosticExhausted ? "no-support-indicated" : "incomplete");
       return true;
     }
     skill = report.next.skill;

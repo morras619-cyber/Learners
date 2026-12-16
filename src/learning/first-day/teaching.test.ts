@@ -70,6 +70,12 @@ describe("FD2 same-session teaching",()=>{
     expect(s.report().outcome).toBe("no-support-indicated");
     expect(s.report().completedLessons).toEqual([]);
   });
+  it("does not treat an early exit after one correct answer as a completed assessment",()=>{
+    const s=make(); const q=s.nextForServer()!;
+    s.submit(q.id,q.content.answer); s.beginSupport();
+    expect(s.report().outcome).toBe("incomplete");
+    expect(s.report().completedLessons).toEqual([]);
+  });
   it("switches to B after a missed independent question and verifies afresh",()=>{
     const s=make({eligibleSkills:["FR6-EQUIV"]});
     const first=s.nextForServer()!;s.submit(first.id,null);s.beginSupport();
