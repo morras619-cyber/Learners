@@ -3,90 +3,39 @@ import { Image, Text, View, StyleSheet, useWindowDimensions } from "react-native
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
-import { premium } from "./PremiumUI";
+import { icons, isRealArtwork } from "./PracticePolishArt";
 import SubjectCarousel from "./SubjectCarousel";
-const { centres, subjectTiles, gridGeometry } = require("./practiceSubjectGrid.cjs");
-const approvedArt = {
-  languages: require("./assets/practice-centre/subject-art/languages.webp"),
-  math: require("./assets/practice-centre/subject-art/math.webp"),
-  science: require("./assets/practice-centre/subject-art/science.webp"),
-  social: require("./assets/practice-centre/subject-art/social.webp"),
-  creative: require("./assets/practice-centre/subject-art/creative.webp"),
-  life: require("./assets/practice-centre/subject-art/life.webp"),
-  english: require("./assets/practice-centre/subject-art/english.webp"),
-  afrikaans: require("./assets/practice-centre/subject-art/afrikaans.webp"),
-  geography: require("./assets/practice-centre/subject-art/geography.webp"),
-  ems: require("./assets/practice-centre/subject-art/ems.webp"),
-  technology: require("./assets/practice-centre/subject-art/technology.webp"),
-  history: require("./assets/practice-centre/subject-art/history.webp"),
-};
-const artworkReady = Object.values(approvedArt).every((source) => {
-  const info = Image.resolveAssetSource(source);
-  return info?.width > 1 && info?.height > 1;
-});
+const { captionParts, subjectTiles, gridGeometry } = require("./practiceSubjectGrid.cjs");
+const artworkReady = Object.values(icons).every(isRealArtwork);
 
-function SubjectTile({ tile, size, fontScale, onPress }) {
+function SubjectTile({ tile, size, iconWidth, onPress }) {
   const [failed, setFailed] = useState(false);
-  const long = tile.label.split("\n").some((line) => line.length > 18);
-  const accessible = fontScale > 1.25 || size < 85;
+  const { title, detail } = captionParts(tile.label);
+  const source = icons[tile.art];
+  const info = Image.resolveAssetSource(source);
+  // The illustrations have different aspect ratios. Align their bases along the caption.
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={tile.fullLabel}
       onPress={onPress}
-      style={{ width: size }}
+      style={({ pressed }) => [s.tile, { width: size }, pressed && s.pressed]}
     >
-      {failed || accessible ? (
-        <View style={[premium.creamCard, s.fallbackTile, { minHeight: size }]}>
-          <Text style={s.fallbackLabel}>{tile.fullLabel}</Text>
-        </View>
-      ) : (
-        <View style={{ width: size, height: size, overflow: "hidden" }}>
+      {!failed && (
+        <View style={[s.art, { height: Math.ceil(iconWidth * 0.625) }]}>
           <Image
-            source={approvedArt[tile.art]}
+            source={source}
             accessible={false}
             resizeMode="contain"
             onError={() => setFailed(true)}
-            style={{ position: "absolute", top: 0, left: 0, width: size, height: size }}
+            style={{ width: iconWidth, height: (iconWidth * info.height) / info.width }}
           />
-          <View
-            style={[
-              {
-                position: "absolute",
-                left: size * 0.055,
-                width: size * 0.89,
-                top: size * (centres[tile.art] - (long ? 0.17 : 0.12)),
-                height: size * (long ? 0.34 : 0.24),
-                alignItems: "center",
-                justifyContent: "center",
-              },
-              long && {
-                backgroundColor: "#fff3de",
-                borderRadius: 18,
-                borderBottomWidth: 3,
-                borderColor: "#d99853",
-              },
-            ]}
-          >
-            <Text
-              numberOfLines={long ? 3 : 2}
-              adjustsFontSizeToFit
-              minimumFontScale={0.65}
-              style={[
-                s.tileText,
-                {
-                  fontSize: Math.min(
-                    18,
-                    size * (long ? 0.083 : tile.label.length > 21 ? 0.084 : 0.102),
-                  ),
-                },
-              ]}
-            >
-              {tile.label}
-            </Text>
-          </View>
         </View>
       )}
+      <View style={s.caption}>
+        <Text style={[s.tileText, { fontSize: title.length > 14 ? 15 : 17 }]}>{title}</Text>
+        {detail !== "" && <Text style={s.detail}>{detail}</Text>}
+      </View>
     </Pressable>
   );
 }
@@ -113,7 +62,7 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
         )}
       </>
     );
-  const { size, gap, padding } = gridGeometry(panelWidth || 1, fontScale);
+  const { size, gap, padding, iconWidth } = gridGeometry(panelWidth || 1, fontScale);
   return (
     <View onLayout={(e) => setPanelWidth(e.nativeEvent.layout.width)} style={s.panel}>
       {active && (
@@ -139,7 +88,7 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
               key={tile.id}
               tile={tile}
               size={size}
-              fontScale={fontScale}
+              iconWidth={iconWidth}
               onPress={() => (tile.children ? setGroupId(tile.id) : onOpen(tile.item))}
             />
           ))}
@@ -178,13 +127,28 @@ const s = StyleSheet.create({
     textAlign: "center",
     includeFontPadding: false,
   },
-  fallbackTile: { justifyContent: "center", alignItems: "center" },
-  fallbackLabel: {
-    fontFamily: DISPLAY_SEMIBOLD,
-    color: WRAGGIES.ink,
-    textAlign: "center",
-    fontSize: 15,
+  tile: { alignItems: "center" },
+  pressed: { opacity: 0.85, transform: [{ translateY: 2 }] },
+  art: { justifyContent: "flex-end", marginBottom: -5 },
+  caption: {
+    width: "100%",
+    flexGrow: 1,
+    minHeight: 54,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    backgroundColor: "#fff6e4",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderTopWidth: 2,
+    borderBottomWidth: 3,
+    borderColor: "#f0cd95",
+    borderTopColor: "#fffef7",
+    borderBottomColor: "#c88942",
+    boxShadow: "0px 3px 5px rgba(50,32,8,0.22)",
   },
+  detail: { fontFamily: "NunitoSans_700Bold", fontSize: 13, color: "#315755", textAlign: "center" },
   empty: {
     fontFamily: "NunitoSans_400Regular",
     color: WRAGGIES.ink,
