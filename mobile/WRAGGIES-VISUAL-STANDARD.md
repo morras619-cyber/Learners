@@ -52,3 +52,7 @@ The founder's first live screenshot showed the heading artwork overflowing at in
 ## PC1-B/C artwork approved — 16 December 2026
 
 Founder approved cream subject board and all 12 blank-caption subject graphics, including the corrected numbered calculator and separate Afrikaans/English, Technology, EMS, Geography and History. Asset filenames are board, languages, math, science, social, creative, life, english, afrikaans, geography, ems, technology, history.webp under mobile/assets/practice-centre/subject-art. Board 960×565; tiles 480×480, transparent, aspect preserved. PracticeSubjectGrid replaces the oversized carousel when the complete artwork set is uploaded. Until then, 1-pixel bootstrap assets intentionally retain the existing working carousel. Keep two languages separate, preserve HL/FAL labels and original curriculum IDs, group Social Sciences (History and Geography) and Creative Arts (only assigned disciplines), preserve draft warnings and resume cards below. No new subjects, no change to main menu or learning APIs. PC1-D resume-card design and landscape/mascot composition remain separate work. Verify on iPhone after upload.
+
+### PC1-B/C asset upload complete
+
+The founder-uploaded ZIP was extracted directly from GitHub; all 13 WebP files passed archive CRC, alpha and dimension checks. The original ZIP is retained for provenance. The subject grid is now enabled by the bundled artwork; device visual approval remains pending.
