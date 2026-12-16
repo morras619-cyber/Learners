@@ -10,7 +10,7 @@ export default function PracticeCentreHeading({ lang, grade }) {
   const t = (en, af) => (lang ? af : en);
   const [failed, setFailed] = React.useState(false);
   const boardWidth = Math.min(340, Math.max(160, width - 48));
-  const boardHeight = boardWidth / RATIO;
+  const boardHeight = Math.round(boardWidth / RATIO);
   const source = Image.resolveAssetSource(artwork);
   const ready = !failed && source?.width > 1 && fontScale <= 1.25 && width >= 320;
   const title = t("Practice Centre", "Oefensentrum");
@@ -24,14 +24,14 @@ export default function PracticeCentreHeading({ lang, grade }) {
     );
   }
   return (
-    <View style={[s.board, { width: boardWidth, height: boardHeight }]}>
+    <View style={[s.board, s.artFrame, { width: boardWidth, height: boardHeight }]}>
       <Image source={artwork} accessible={false} resizeMode="contain"
-        onError={() => setFailed(true)} style={StyleSheet.absoluteFillObject} />
-      <View style={[s.titleSlot, { left: boardWidth * .13, width: boardWidth * .73, top: boardHeight * .30, height: boardHeight * .15 }]}>
+        onError={() => setFailed(true)} style={[s.art, { width: boardWidth, height: boardHeight }]} />
+      <View style={[s.titleSlot, { left: boardWidth * .14, width: boardWidth * .72, top: boardHeight * .32, height: boardHeight * .17 }]}>
         <Text accessibilityRole="header" style={[s.title, { fontSize: boardWidth * .071 }]}
           numberOfLines={1} adjustsFontSizeToFit>{title}</Text>
       </View>
-      <View style={[s.gradeSlot, { left: boardWidth * .24, width: boardWidth * .43, top: boardHeight * .59, height: boardHeight * .17 }]}>
+      <View style={[s.gradeSlot, { left: boardWidth * .24, width: boardWidth * .43, top: boardHeight * .59, height: boardHeight * .18 }]}>
         <Text style={[s.grade, { fontSize: boardWidth * .061 }]}
           numberOfLines={1} adjustsFontSizeToFit>{gradeLabel}</Text>
       </View>
@@ -40,6 +40,10 @@ export default function PracticeCentreHeading({ lang, grade }) {
 }
 const s = StyleSheet.create({
   board: { alignSelf: "center", position: "relative" },
+  // A bundled RN Image has intrinsic pixel dimensions. Absolute fill alone
+  // does not override those dimensions on iOS. Explicitly constrain both axes.
+  artFrame: { overflow: "hidden", flexShrink: 0 },
+  art: { position: "absolute", top: 0, left: 0 },
   fallback: { backgroundColor: "#8D5029", borderRadius: 16, padding: 14, maxWidth: "100%", marginTop: 8, alignItems: "center", gap: 4 },
   titleSlot: { position: "absolute", justifyContent: "center", alignItems: "center" },
   gradeSlot: { position: "absolute", justifyContent: "center", alignItems: "center" },

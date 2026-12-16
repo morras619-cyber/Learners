@@ -83,6 +83,10 @@ test("PC1-A approved heading preserves dynamic title and grade, with safe image 
   const heading = read("PracticeCentreHeading.js");
   assert.match(heading, /require\("\.\/assets\/practice-centre\/practice-heading\.webp"\)/);
   assert.match(heading, /1100 \/ 608/);
+  assert.match(heading, /style=\{\[s\.art, \{ width: boardWidth, height: boardHeight \}\]\}/);
+  assert.match(heading, /artFrame: \{ overflow: "hidden", flexShrink: 0 \}/);
+  assert.doesNotMatch(heading, /StyleSheet\.absoluteFillObject/);
+  assert.match(heading, /Math\.round\(boardWidth \/ RATIO\)/);
   assert.match(heading, /source\?\.width > 1/);
   assert.match(heading, /fontScale <= 1\.25/);
   assert.match(heading, /t\("Practice Centre", "Oefensentrum"\)/);
