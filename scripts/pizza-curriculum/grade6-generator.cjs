@@ -109,7 +109,7 @@ function buildPool(policy,kind){
     if(p.change!==false)throw Error("Percentage-of policy must not be a discount-final-price policy");
     for(const percent of p.percents)for(let total=20;total<=Math.min(p.max,200);total+=10){
       const value=percent*total/100;if(!Number.isInteger(value))continue;
-      make(percent+"-"+total,{percent,total},int(value),"A pizza order costs R"+total+". Calculate "+percent+"% of that amount, in rand.","’n Pizzabestelling kos R"+total+". Bereken "+percent+"% van dié bedrag, in rand.");
+      make(percent+"-"+total,{percent,total},int(value),"A pizza order costs R"+total+". The shop offers a "+percent+"% discount. How many rand is the discount?","’n Pizzabestelling kos R"+total+". Die winkel bied "+percent+"% afslag. Hoeveel rand is die afslag?");
     }
   }else if(kind==="conversion"){
     if(!p.pairs.includes("fp"))throw Error("Fraction to percentage is not selected");
@@ -126,8 +126,8 @@ function buildPool(policy,kind){
       if(a>max||b>max||value<=0||value>max)continue;
       const key=op+"-"+(op==="+"?[a,b].sort((x,y)=>x-y):[a,b]).join("-");
       make(key,{a,b,op},{kind:"cents",value},
-        op==="+"?"One pizza costs "+moneyText(a,false)+" and another costs "+moneyText(b,false)+". What is the total cost?":"A customer pays "+moneyText(a,false)+" for an order costing "+moneyText(b,false)+". How much change is due?",
-        op==="+"?"Een pizza kos "+moneyText(a,true)+" en ’n ander kos "+moneyText(b,true)+". Wat is die totale koste?":"’n Klant betaal "+moneyText(a,true)+" vir ’n bestelling van "+moneyText(b,true)+". Hoeveel kleingeld moet die klant kry?");
+        op==="+"?"A pizza ingredient costs "+moneyText(a,false)+" and another ingredient costs "+moneyText(b,false)+". What is the total cost?":"The shop has "+moneyText(a,false)+" left in its ingredient budget. It spends "+moneyText(b,false)+". How much money remains?",
+        op==="+"?"Een pizzabestanddeel kos "+moneyText(a,true)+" en ’n ander bestanddeel kos "+moneyText(b,true)+". Wat is die totale koste?":"Die winkel het "+moneyText(a,true)+" in sy bestanddeelbegroting oor. Dit bestee "+moneyText(b,true)+". Hoeveel geld bly oor?");
     }
   }else throw Error("Unsupported question activity");
   if(!result.length)throw Error("Selected activity has no questions");
