@@ -52,12 +52,12 @@ function makePool(policy,mappingId){
   }else if(["price","change","balance"].includes(k)){
     const limit=Math.min(p.max,g===1?20:g<=3?99:300);
     if(k==="price"){
-      for(let a=2;a<=Math.min(80,limit);a+=2)for(let b=1;b<=Math.min(30,limit-a);b+=3)add(a+"-"+b,{a,b,op:"+"},integer(a+b),`Extra cheese costs R${a}. Extra mushrooms cost R${b}. How much do both toppings cost?`,`Ekstra kaas kos R${a}. Ekstra sampioene kos R${b}. Hoeveel kos albei saam?`);
+      for(let a=2;a<=Math.min(80,limit);a+=2)for(let b=1;b<=Math.min(30,limit-a);b+=3)add(a+"-"+b,{a,b,op:"+"},integer(a+b),g===4||g===5?`For a group order, extra cheese costs R${a} and extra mushrooms cost R${b}. What is the total cost of the extra toppings?`:`Extra cheese costs R${a}. Extra mushrooms cost R${b}. How much do both toppings cost?`,g===4||g===5?`Vir ’n groepbestelling kos ekstra kaas R${a} en ekstra sampioene R${b}. Wat is die totale koste van die ekstra bestanddele?`:`Ekstra kaas kos R${a}. Ekstra sampioene kos R${b}. Hoeveel kos albei saam?`);
     }else if(k==="change"){
       if(p.change===false)throw Error("Change blocked");
       for(const tender of [5,10,20,50,100,200])for(let price=2;price<tender;price+=g<=3?2:7){
         if(tender>limit)continue;
-        add(tender+"-"+price,{a:tender,b:price,op:"−"},integer(tender-price),`An order costs R${price}. A customer pays R${tender}. How much change must you give?`,`’n Bestelling kos R${price}. ’n Klant betaal R${tender}. Hoeveel kleingeld moet jy teruggee?`);
+        add(tender+"-"+price,{a:tender,b:price,op:"−"},integer(tender-price),g===4||g===5?`A customer buys pizza or extra toppings for R${price} and pays R${tender}. How much change must you give?`:`An order costs R${price}. A customer pays R${tender}. How much change must you give?`,g===4||g===5?`’n Klant koop pizza of ekstra bestanddele vir R${price} en betaal R${tender}. Hoeveel kleingeld moet jy teruggee?`:`’n Bestelling kos R${price}. ’n Klant betaal R${tender}. Hoeveel kleingeld moet jy teruggee?`);
       }
     }else{
       for(let a=20;a<=limit;a+=10)for(let b=5;b<a;b+=10)add(a+"-"+b,{a,b,op:"−"},integer(a-b),`The shop has R${a} in its ingredient budget and spends R${b}. How much remains?`,`Jy het R${a} om bestanddele te koop. Jy bestee R${b}. Hoeveel geld bly oor?`);
@@ -65,7 +65,7 @@ function makePool(policy,mappingId){
   }else if(k==="slicePrice"){
     for(const q of p.divisors||[2,3,4,5,6,8])for(let price=2;price<=Math.min(p.factorMax||10,10);price++){
       const total=q*price;if(total>p.max||total>(p.groupMax||Infinity)||q>(p.factorMax||Infinity))continue;
-      add(q+"-"+price,{total,q},integer(price),`${q} equal slices cost R${total} in total. What does one slice cost?`,`${q} ewe groot skywe kos altesaam R${total}. Wat kos een skyf?`);
+      add(q+"-"+price,{total,q},integer(price),`${q} slices of pizza cost R${total} in total. Each slice costs the same. What does one slice cost?`,`${q} skywe pizza kos altesaam R${total}. Elke skyf kos ewe veel. Wat kos een skyf?`);
     }
   }else if(k==="unit"||k==="nonunit"){
     for(const d of ds)for(let n=k==="unit"?1:2;n<=(k==="unit"?1:d-1);n++){
@@ -78,7 +78,7 @@ function makePool(policy,mappingId){
       for(const [n,d,otherN,otherD] of [[1,2,2,4],[2,4,1,2]])add(n+"-"+d,{n,d,otherN,otherD},rat(otherN,otherD),"Look at the coloured part of this pizza. Choose the picture with the same amount coloured in.","Kyk na die ingekleurde deel van hierdie pizza. Kies die prent met ewe veel pizza ingekleur.",{kind:"equivalentDiagrams",parts:d,highlight:n,targetParts:otherD,answerRepresentation:"words",answerLabel:{en:wordFraction(otherN,otherD,false),af:wordFraction(otherN,otherD,true)}});
     }else for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=p.maxFactor&&d*factor<=100;factor++){
       if(gcd(n,d)!==1)continue;
-      add(n+"-"+d+"-"+factor,{n,d,target:d*factor},integer(n*factor),`Write ${frac(n,d)} of a pizza as an equivalent fraction with denominator ${d*factor}. Find its numerator.`,`Skryf ${frac(n,d)} van ’n pizza as ’n ekwivalente breuk met noemer ${d*factor}. Bepaal die teller.`);
+      add(n+"-"+d+"-"+factor,{n,d,target:d*factor},integer(n*factor),g===4||g===5?`An order card shows ${frac(n,d)} of a pizza. Complete the equivalent fraction with denominator ${d*factor}. What is the missing numerator?`:`Write ${frac(n,d)} of a pizza as an equivalent fraction with denominator ${d*factor}. Find its numerator.`,g===4||g===5?`’n Bestelkaart wys ${frac(n,d)} van ’n pizza. Voltooi die ekwivalente breuk met noemer ${d*factor}. Watter teller ontbreek?`:`Skryf ${frac(n,d)} van ’n pizza as ’n ekwivalente breuk met noemer ${d*factor}. Bepaal die teller.`);
     }
   }else if(k==="portion"){
     for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=8;factor++){
@@ -91,7 +91,7 @@ function makePool(policy,mappingId){
       if(d===e&&!p.mode.includes("same"))continue;
       if(d!==e&&d%e!==0&&e%d!==0&&!(n===1&&h===1&&p.mode.includes("unit")))continue;
       const x=n*e-h*d;
-      add([n,d,h,e].join("-"),{n,d,h,e},{kind:"comparison",value:x<0?"<":x>0?">":"="},`Compare ${frac(n,d)} and ${frac(h,e)} of two equally sized pizzas. Choose <, = or >.`,`Vergelyk ${frac(n,d)} en ${frac(h,e)} van twee ewe groot pizzas. Kies <, = of >.`);
+      add([n,d,h,e].join("-"),{n,d,h,e},{kind:"comparison",value:x<0?"<":x>0?">":"="},g===4||g===5?`Ben orders ${frac(n,d)} of a pizza. Aisha orders ${frac(h,e)} of a pizza of the same size. Compare Ben’s order with Aisha’s. Choose <, = or >.`:`Compare ${frac(n,d)} and ${frac(h,e)} of two equally sized pizzas. Choose <, = or >.`,g===4||g===5?`Ben bestel ${frac(n,d)} van ’n pizza. Aisha bestel ${frac(h,e)} van ’n ewe groot pizza. Vergelyk Ben se bestelling met Aisha s’n. Kies <, = of >.`:`Vergelyk ${frac(n,d)} en ${frac(h,e)} van twee ewe groot pizzas. Kies <, = of >.`);
     }
   }else if(["likeAdd","unrelatedAdd","fractionSubtract","mixed","multiplyFraction"].includes(k)){
     const mixed=k==="mixed",multiply=k==="multiplyFraction";

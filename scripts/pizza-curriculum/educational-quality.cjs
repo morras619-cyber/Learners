@@ -23,4 +23,16 @@ function foundationReview(q){
  if(q.objectiveCode==="G2-T2-09-01"&&q.kind==="unit"&&![3,5].includes(q.operands.d))issues.push("FP-01: objective text specifies thirds and fifths; halves/quarters need a distinct verified mapping");
  return {...c,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
 }
-module.exports={classify,foundationReview};
+function intermediateReview(q){
+ const c=classify(q);
+ if(c.grade!==4&&c.grade!==5)throw Error("Grade 4–5 review only");
+ const issues=[];
+ if(q.objectiveCode==="G5-T2-03-07"&&q.kind==="share"&&q.answer.kind!=="fraction")issues.push("IP-01: whole-number sharing does not directly assess the mapped common-fraction sharing objective");
+ if(q.objectiveCode==="G4-T3-02-05"&&q.kind==="portion"&&q.operands.n!==1)issues.push("IP-02: non-unit fraction of a quantity requires explicit source interpretation for this grouping/sharing objective");
+ if(q.objectiveCode==="G5-T2-03-08"&&q.kind==="equivalent")issues.push("IP-03: repository transcription is truncated; complete official objective text and exact range must be reconciled");
+ let stage=c.stage;
+ if(q.kind==="share"&&q.answer.kind==="fraction")stage="order-planning";
+ if(q.kind==="equivalent"&&!q.presentation?.targetParts)stage="order-card-calculation";
+ return {...c,stage,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
+}
+module.exports={classify,foundationReview,intermediateReview};

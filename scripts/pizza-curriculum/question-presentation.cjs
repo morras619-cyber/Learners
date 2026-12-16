@@ -16,9 +16,13 @@ function word(n,d,af){
  return n+" "+p[n===1?0:1];
 }
 
+function isIntermediate(q){return /^G[45]-/.test(q.objectiveCode);}
+function sameDenominatorExercise(q){return isIntermediate(q)&&["likeAdd","fractionSubtract"].includes(q.kind)&&q.operands.d===q.operands.e;}
 function label(q,a,af){
  const o=q.operands;
  if(a.kind==="fraction"){
+   if(sameDenominatorExercise(q)&&a.shownDenominator){return `${a.n*a.shownDenominator/a.d}/${a.shownDenominator}`;}
+   if(sameDenominatorExercise(q)&&Number.isInteger(a.n*o.d/a.d))return `${a.n*o.d/a.d}/${o.d}`;
    const visual=q.presentation?.answerRepresentation==="words";
    const d=q.presentation?.targetParts??q.presentation?.parts;
    if(visual&&/^G[23]-/.test(q.objectiveCode)&&q.kind==="unit"){return word(a.n,a.d,af);}
@@ -40,11 +44,14 @@ function hints(q){
  if(k==="count")return [h("Point to each mushroom as you count.","Wys na elke sampioen terwyl jy tel."),h("Start at one. Count each mushroom only once.","Begin by een. Tel elke sampioen net een keer.")];
  if(k==="share"&&q.presentation?.kind==="sharing")return [h("Give each pizza one mushroom at a time.","Sit een sampioen op elke pizza, een vir een."),h("Keep going until all the mushrooms are used. Count the mushrooms on one pizza.","Hou aan totdat al die sampioene gebruik is. Tel die sampioene op een pizza.")];
  if(k==="slicePrice")return [h("Look at the total price and the number of slices.","Kyk na die totale prys en die aantal skywe."),h("Share the total price equally between the slices to find the price of one slice.","Verdeel die totale prys gelykop tussen die skywe om die prys van een skyf te kry.")];
+ if(k==="share"&&q.answer.kind==="fraction")return [h("Share every pizza equally among the customers.","Verdeel elke pizza gelykop tussen die klante."),h("Each customer receives one equal part from each pizza. Put those parts together.","Elke klant kry een gelyke deel van elke pizza. Voeg daardie dele bymekaar.")];
  if(k==="share")return [h("Make equal groups.","Maak ewe groot groepe."),h("Share the whole amount equally. Check that each group gets the same amount.","Verdeel die hele hoeveelheid gelykop. Maak seker elke groep kry ewe veel.")];
  if(k==="unit"||k==="nonunit")return [h("Count all the equal slices of the pizza.","Tel al die ewe groot skywe van die pizza."),h("Now count only the highlighted slices. Compare this with the total number of slices.","Tel nou net die ingekleurde skywe. Vergelyk dit met die totale aantal skywe.")];
  if(k==="equivalent"&&q.presentation?.kind==="equivalentDiagrams")return [h("Look at two pizzas of the same size.","Kyk na twee ewe groot pizzas."),h("Look for the same amount of shaded pizza, even if it has more or fewer slices.","Soek ewe veel ingekleurde pizza, al is daar meer of minder skywe.")];
  if(k==="equivalent")return [h("Equivalent fractions show the same amount.","Ekwivalente breuke stel dieselfde hoeveelheid voor."),h("Find what you multiply the denominator by. Multiply the numerator by that same number.","Bepaal waarmee jy die noemer vermenigvuldig. Vermenigvuldig die teller met dieselfde getal.")];
- if(k==="compare")return [h("Compare pizzas of the same size.","Vergelyk ewe groot pizzas."),h("Use equal denominators, or compare the size of equal parts before comparing the numerators.","Gebruik gelyke noemers, of vergelyk die grootte van gelyke dele voordat jy die tellers vergelyk.")];
+ if(k==="compare"&&d===e)return [h("The pizzas have the same number of equal slices.","Die pizzas het dieselfde aantal ewe groot skywe."),h("Compare how many slices each customer ordered.","Vergelyk hoeveel skywe elke klant bestel het.")];
+ if(k==="compare"&&a===1&&b===1)return [h("Each customer orders just one slice of an equally sized pizza.","Elke klant bestel net een skyf van ’n ewe groot pizza."),h("A pizza cut into more equal slices has smaller slices.","Hoe meer ewe groot skywe ’n pizza het, hoe kleiner is elke skyf.")];
+ if(k==="compare")return [h("Compare pizzas of the same size.","Vergelyk ewe groot pizzas."),h("Use equivalent fractions with the same denominator, then compare the numerators.","Gebruik ekwivalente breuke met dieselfde noemer en vergelyk dan die tellers.")];
  if(k==="portion")return q.objectiveCode.startsWith("G3-")?[h("Make "+d+" equal groups of mushrooms.","Maak "+d+" ewe groot groepe sampioene."),h("Use one of those groups. Count its mushrooms.","Gebruik een van daardie groepe. Tel die sampioene daarin.")]:[h("Find one equal part of the total first.","Bepaal eers een gelyke deel van die totaal."),h("Divide by the denominator, then multiply by the numerator.","Deel deur die noemer en vermenigvuldig dan met die teller.")];
  if(k==="discount"||k==="percent"&&o.total!==undefined)return [h("A percentage is a part out of one hundred.","’n Persentasie is ’n deel uit honderd."),h(k==="discount"?"Find the discount amount first, then subtract it from the original price.":"Find the stated percentage of the original price, not the remaining price.",k==="discount"?"Bepaal eers die afslagbedrag en trek dit dan van die oorspronklike prys af.":"Bepaal die gegewe persentasie van die oorspronklike prys, nie die oorblywende prys nie.")];
  if(k==="percent"||k==="conversion")return [h("A percentage means out of one hundred.","’n Persentasie beteken uit honderd."),h("Find an equivalent fraction out of one hundred.","Bepaal ’n ekwivalente breuk uit honderd.")];
@@ -52,6 +59,8 @@ function hints(q){
  if(k==="price")return [h("Look at the two prices.","Kyk na die twee pryse."),h("Add the prices together.","Tel die twee pryse bymekaar.")];
  if(k==="change")return [h("Start with the money the customer gives you.","Begin met die geld wat die klant vir jou gee."),h("Take away the price of the order.","Trek die prys van die bestelling af.")];
  if(k==="balance")return [h("Start with the money available to spend.","Begin met die geld wat jy beskikbaar het."),h("Subtract what the shop spends.","Trek af wat die winkel bestee.")];
+ if(sameDenominatorExercise(q))return [h("The denominators are the same, so the slices are the same size.","Die noemers is dieselfde, dus is die skywe ewe groot."),h(o.op==="+"?"Add the numerators. Keep the denominator unchanged.":"Subtract the second numerator from the first. Keep the denominator unchanged.",o.op==="+"?"Tel die tellers bymekaar. Hou die noemer dieselfde.":"Trek die tweede teller van die eerste af. Hou die noemer dieselfde.")];
+ if(k==="mixed"&&isIntermediate(q)&&d===e)return [h("Separate the whole pizzas from the fractional parts.","Skei die heel pizzas van die breukdele."),h(o.op==="+"?"Add the whole numbers and then the fractions. If the fractions make a whole, regroup them.":"Subtract the whole numbers and the fractions. If needed, exchange one whole pizza for equal slices.",o.op==="+"?"Tel die heelgetalle en dan die breuke bymekaar. As die breuke ’n hele vorm, hergroepeer dit.":"Trek die heelgetalle en die breuke af. Ruil indien nodig een hele pizza vir ewe groot skywe.")];
  if(k==="multiplyFraction")return [h("Find a fraction of a fraction.","Bepaal ’n breuk van ’n breuk."),h("Multiply the numerators and multiply the denominators; simplify if possible.","Vermenigvuldig die tellers en vermenigvuldig die noemers; vereenvoudig indien moontlik.")];
  if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract","mixed"].includes(k))return [h(k==="mixed"?"Work with the whole numbers and fractional parts.":"Make sure the parts have the same size.",k==="mixed"?"Werk met die heelgetalle en breukdele.":"Maak seker die dele is ewe groot."),h(k==="mixed"?"Use equal denominators and regroup a whole if necessary.":"Use a common denominator, then "+(o.op==="+"?"add":"subtract")+" the numerators.",k==="mixed"?"Gebruik gelyke noemers en hergroepeer ’n hele indien nodig.":"Gebruik ’n gemene noemer en "+(o.op==="+"?"tel dan die tellers bymekaar.":"trek dan die tellers af."))];
  throw Error("Unsupported hints: "+k);
@@ -63,14 +72,25 @@ function explanation(q){
  if(k==="count"){enText="Count every mushroom once.";afText="Tel elke sampioen een keer.";}
  else if(k==="unit"||k==="nonunit"){enText=`${o.n} highlighted parts out of ${o.d} equal parts.`;afText=`${o.n} ingekleurde dele uit ${o.d} gelyke dele.`;}
  else if(k==="equivalent"&&o.otherD){enText=`${word(o.n,o.d,false)} of a pizza is the same amount as ${word(o.otherN,o.otherD,false)} of an equally sized pizza.`;afText=`${word(o.n,o.d,true)} van ’n pizza is ewe veel as ${word(o.otherN,o.otherD,true)} van ’n ewe groot pizza.`;}
- else if(k==="share"||k==="slicePrice"){const total=o.total,groups=o.people??o.q;if(q.objectiveCode.startsWith("G1-")||q.objectiveCode.startsWith("G2-")||q.objectiveCode.startsWith("G3-")){enText=k==="share"?`Share ${total} mushrooms equally among ${groups} pizzas. Each pizza gets ${ans.value}.`:`Share R${total} equally among ${groups} slices. One slice costs R${ans.value}.`;afText=k==="share"?`Verdeel ${total} sampioene gelykop tussen ${groups} pizzas. Elke pizza kry ${ans.value}.`:`Verdeel R${total} gelykop tussen ${groups} skywe. Een skyf kos R${ans.value}.`;}else eq=`${total} ÷ ${groups}`;}
+ else if(k==="share"&&ans.kind==="fraction"){eq=`${o.total} ÷ ${o.people} = ${o.total}/${o.people}`;enText="Each customer gets the same share of the pizzas.";afText="Elke klant kry ’n ewe groot deel van die pizzas.";}
+ else if(k==="share"||k==="slicePrice"){const total=o.total,groups=o.people??o.q;if(q.objectiveCode.startsWith("G1-")||q.objectiveCode.startsWith("G2-")||q.objectiveCode.startsWith("G3-")){enText=k==="share"?`Share ${total} mushrooms equally among ${groups} pizzas. Each pizza gets ${ans.value}.`:`Share R${total} equally among ${groups} slices. One slice costs R${ans.value}.`;afText=k==="share"?`Verdeel ${total} sampioene gelykop tussen ${groups} pizzas. Elke pizza kry ${ans.value}.`:`Verdeel R${total} gelykop tussen ${groups} skywe. Een skyf kos R${ans.value}.`;}else eq=k==="slicePrice"?`R${total} ÷ ${groups} = R${ans.value}`:`${total} ÷ ${groups} = ${ans.value}`;}
  else if(k==="price"||k==="change"||k==="balance")eq=`R${a} ${o.op} R${b}`;
- else if(k==="compare")eq=`${a}/${d} ${ans.value} ${b}/${e}`;
- else if(k==="portion"){if(q.objectiveCode.startsWith("G3-")){enText=`Share ${o.total} into ${d} equal groups and take one group.`;afText=`Verdeel ${o.total} in ${d} ewe groot groepe en neem een groep.`;}else eq=`(${o.total} ÷ ${d}) × ${a}`;}
- else if(k==="equivalent")eq=`${a}/${d} = ${ans.value}/${o.denominator??o.target}`;
+ else if(k==="compare"){const l=d*e/gcd(d,e);eq=d===e?`${a}/${d} ${ans.value} ${b}/${e}`:`${a}/${d} = ${a*l/d}/${l}; ${b}/${e} = ${b*l/e}/${l}; ${a*l/d}/${l} ${ans.value} ${b*l/e}/${l}`;if(a===1&&b===1&&d!==e){eq=`${a}/${d} ${ans.value} ${b}/${e}`;enText="More equal slices means each slice is smaller.";afText="Hoe meer ewe groot skywe, hoe kleiner is elke skyf.";}}
+ else if(k==="portion"){if(q.objectiveCode.startsWith("G3-")){enText=`Share ${o.total} into ${d} equal groups and take one group.`;afText=`Verdeel ${o.total} in ${d} ewe groot groepe en neem een groep.`;}else {eq=`${o.total} ÷ ${d} = ${o.total/d}; ${o.total/d} × ${a} = ${ans.value}`;enText="Find one equal part, then take the required number of parts.";afText="Bepaal een gelyke deel en neem dan die vereiste aantal dele.";}}
+ else if(k==="equivalent"){const target=o.denominator??o.target,factor=target/d;eq=`${d} × ${factor} = ${target}; ${a} × ${factor} = ${ans.value}; ${a}/${d} = ${ans.value}/${target}`;enText="Multiply the numerator and denominator by the same number.";afText="Vermenigvuldig die teller en noemer met dieselfde getal.";}
  else if(k==="percent"||k==="conversion"||k==="discount"){if(o.total===undefined)eq=`${a}/${d} = ${ans.value}/100`;else eq=k==="discount"?`R${o.total} − (${o.percent}% × R${o.total})`:`${o.percent}% × R${o.total}`;}
  else if(k==="decimal"){const unit=ans.kind,fmt=(v,af)=>label(q,{kind:unit,value:v},af);return {en:`${fmt(a,false)} ${o.op} ${fmt(b,false)} = ${en}`,af:`${fmt(a,true)} ${o.op} ${fmt(b,true)} = ${af}`};}
  else if(k==="multiplyFraction")eq=`${a}/${d} × ${b}/${e} = ${a*b}/${d*e}`;
+ else if(k==="mixed"&&isIntermediate(q)&&d===e){
+   let wa=Math.floor(a/d),wb=Math.floor(b/e),na=a%d,nb=b%e;const original=`${wa} ${na}/${d} ${o.op} ${wb} ${nb}/${d}`;let step="";
+   if(o.op==="−"&&na<nb){step=`${wa} ${na}/${d} = ${wa-1} + ${na+d}/${d}; `;wa--;na+=d;}
+   const w=wa+(o.op==="+"?wb:-wb),n=na+(o.op==="+"?nb:-nb);
+   eq=original+" = "+(step?`(${wa} + ${na}/${d}) − (${wb} + ${nb}/${d}) = `:"")+`${w} + ${n}/${d} = ${en}`;
+   // A regrouping identity is a separate equation, not part of an invalid chained equality.
+   if(step)eq=step+eq;
+   enText=o.op==="−"&&a%d<b%e?"Exchange one whole pizza for equal slices before subtracting.":"Calculate the whole numbers and fractional parts separately.";
+   afText=o.op==="−"&&a%d<b%e?"Ruil een hele pizza vir ewe groot skywe voordat jy aftrek.":"Bereken die heelgetalle en breukdele afsonderlik.";
+ }
  else if(k==="mixed"){
    const ma=o.mixedA??{whole:Math.floor(a/d),n:a%d,d},mb=o.mixedB??{whole:Math.floor(b/e),n:b%e,d:e};
    const l=d*e/gcd(d,e),textA=ma.whole+" "+ma.n+"/"+ma.d,textB=mb.whole+" "+mb.n+"/"+mb.d;
@@ -78,6 +98,7 @@ function explanation(q){
    enText="Convert the mixed numbers to improper fractions.";
    afText="Skakel die gemengde getalle na onegte breuke om.";
  }
+ else if(sameDenominatorExercise(q)){const n=a+(o.op==="+"?b:-b);eq=`${a}/${d} ${o.op} ${b}/${d} = ${n}/${d}`;enText="The denominator stays the same.";afText="Die noemer bly dieselfde.";}
  else if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract"].includes(k)){const l=d*e/gcd(d,e);eq=`${a}/${d} ${o.op} ${b}/${e} = ${a*l/d}/${l} ${o.op} ${b*l/e}/${l} = ${(a*l/d)+(o.op==="+"?1:-1)*(b*l/e)}/${l}`;}
  else throw Error("Unsupported solution");
  return {en:(enText?enText+" ":"")+(eq?eq+"; ":"")+"Answer: "+en,af:(afText?afText+" ":"")+(eq?eq+"; ":"")+"Antwoord: "+af};
@@ -95,17 +116,19 @@ function buildChoices(q,{seed=0,bounds={}}={}){
  };
  const num=(v,r)=>put({kind:ans.kind,value:v},r);
  const f=(n,d,r)=>put(fraction(n,d),r);
+ const shown=(n,d,r)=>{if(!bounds.denominators?.includes(d))return;const v=fraction(n,d);if(v)put({...v,shownDenominator:d},r);};
  if(ans.kind==="comparison"){for(const v of ["<","=",">"])num(v,v==="="?"assumes_equal":"reverses_comparison");}
  else if(ans.kind==="fraction"){
    if(k==="unit"&&/^G[23]-/.test(q.objectiveCode)){for(const den of bounds.denominators||[])f(1,den,"different_unit_fraction");}
    else if(k==="unit"||k==="nonunit"||o.otherD){const den=q.presentation?.targetParts??q.presentation?.parts??d;const n=ans.n*den/ans.d;f(den-n,den,"counts_unhighlighted");f(n-1,den,"one_part_too_few");f(n+1,den,"one_part_too_many");}
    else if(k==="share"){f(o.people,o.total,"reverses_sharing");f(o.total-1,o.people,"one_whole_missing");}
+   else if(sameDenominatorExercise(q)){const n=a+(o.op==="+"?b:-b);shown(n,2*d,"adds_denominators");for(const offset of [-1,1,-2,2])shown(n+offset,d,"numerator_error");}
    else if(k==="multiplyFraction"){f(a*b,d+e,"adds_denominators");f(a+b,d*e,"adds_numerators");}
    else {const sign=o.op==="+"?1:-1;f(a+sign*b,d+e,"adds_denominators");f(a+sign*b,d,"ignores_denominator_difference");if(k==="mixed"){f(ans.n+ans.d,ans.d,"whole_number_error");f(ans.n-ans.d,ans.d,"whole_number_error");}}
    const target=q.presentation?.targetParts??q.presentation?.parts??ans.d;
    const center=ans.n*target/ans.d;
-   if(Number.isInteger(center)){for(const offset of [-1,1,-2,2])f(center+offset,target,"nearby_fraction");}
-   if(!q.presentation?.answerRepresentation){f(0,1,"zero_amount");f(1,1,"whole_amount");}
+   if(!sameDenominatorExercise(q)&&Number.isInteger(center)){for(const offset of [-1,1,-2,2])f(center+offset,target,"nearby_fraction");}
+   if(!sameDenominatorExercise(q)&&!q.presentation?.answerRepresentation){f(0,1,"zero_amount");f(1,1,"whole_amount");}
  }else{
    if(k==="count"){num(o.n-1,"misses_object");num(o.n+1,"counts_twice");}
    if(k==="share"){num(o.total,"does_not_share");num(o.people,"confuses_groups_with_amount");}
