@@ -18,7 +18,7 @@ test("all candidates have an explicit game context and no premature physical or 
    const c=classify(q);n++;assert.equal(c.grade,g);assert.ok(c.stage);assert.equal(c.releaseAllowed,false);assert.equal(c.physicalToppingEligible,false);
    if(c.stage==="topping-plan"){assert.ok(Number.isInteger(c.requiredPartition)&&c.requiredPartition>1);assert.match(q.prompt.en,/separate part/);}
    if(g<=3){const all=[q.prompt,...hints(q),explanation(q)];for(const s of all){assert.doesNotMatch(s.en+s.af,/\d+\/\d+|[×÷]/);assert.ok(s.en.length<220&&s.af.length<240,q.id);}}
-   if(g===2&&q.kind==="unit"){const choices=buildChoices(q,{seed:n,bounds:bounds(q)});assert.equal(choices.length,3);assert.ok(choices.every(x=>x.answer.n===1&&bounds(q).denominators.includes(x.answer.d)));}
+   if(g===2&&q.kind==="unit"){const choices=buildChoices(q,{seed:n,bounds:bounds(q)});assert.equal(choices.length,q.objectiveCode==="G2-T2-09-01"&&[3,5].includes(q.answer.d)?2:3);assert.ok(choices.every(x=>x.answer.n===1&&bounds(q).denominators.includes(x.answer.d)));}
    if(q.kind==="mixed"){const choices=buildChoices(q,{seed:n,bounds:bounds(q)});assert.ok(choices.every(x=>!/^0 \d+\//.test(x.label.en)));}
    if(q.kind==="compare")assert.match(explanation(q).af,/; Antwoord:/);
  }assert.equal(n,15772);

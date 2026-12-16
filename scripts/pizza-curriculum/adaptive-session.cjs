@@ -85,6 +85,7 @@ function createAdaptiveSession(candidates,{seed,grade,term,maxQuestions=40}){
    active={g,row,help:false,wrong:false,attempts:0};seen.add(row.fingerprint);issued++;g.shown++;lastKind=g.kind;
    const q=copy(row.q);delete q.answer;delete q.diagnosticCandidate;
    if(q.presentation)delete q.presentation.answerLabel;
+   if(q.presentation?.kind==="equivalentDiagrams"&&q.operands)delete q.operands.otherN;
    return {status:"question",question:q,difficulty:row.tier+1};
  }
  function current(id){if(!active||active.row.q.id!==id)throw Error("Stale or unknown question");return active;}

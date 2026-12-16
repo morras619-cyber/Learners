@@ -16,4 +16,11 @@ function classify(q){
  // No actual game renderer has been verified against any candidate. All are contextual exercises.
  return {grade,stage:kinds[k],requiredPartition:partition,physicalToppingEligible:false,requiresRenderer:q.presentation?.kind!=="text"&&!!q.presentation,releaseAllowed:false};
 }
-module.exports={classify};
+function foundationReview(q){
+ const c=classify(q);
+ if(c.grade>3)throw Error("Foundation review only");
+ const issues=[];
+ if(q.objectiveCode==="G2-T2-09-01"&&q.kind==="unit"&&![3,5].includes(q.operands.d))issues.push("FP-01: objective text specifies thirds and fifths; halves/quarters need a distinct verified mapping");
+ return {...c,reviewDisposition:issues.length?"blocked-source-scope":"candidate-template-reviewed",issues,rendererGateOpen:true,learnerTestingGateOpen:true,releaseAllowed:false};
+}
+module.exports={classify,foundationReview};

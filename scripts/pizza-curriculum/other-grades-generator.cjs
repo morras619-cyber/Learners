@@ -46,13 +46,13 @@ function makePool(policy,mappingId){
       const peopleList=p.divisors||[2,3,4,5];
       for(const people of peopleList)for(let each=1;each<=Math.min(p.factorMax||10,10);each++){
         const total=people*each;if(total>bound||people>(p.maxPeople||Infinity))continue;
-        add(total+"-"+people,{total,people},integer(each),`You have ${total} mushrooms and ${people} pizzas. Put the same number of mushrooms on each pizza. How many mushrooms go on one pizza?`,`Jy het ${total} sampioene en ${people} pizzas. Sit ewe veel sampioene op elke pizza. Hoeveel sampioene kom op een pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
+        add(total+"-"+people,{total,people},integer(each),`You have ${total} mushrooms and ${people} pizzas. Use all the mushrooms. Put the same number on each pizza. How many mushrooms go on one pizza?`,`Jy het ${total} sampioene en ${people} pizzas. Gebruik al die sampioene. Sit ewe veel op elke pizza. Hoeveel sampioene kom op een pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
       }
     }
   }else if(["price","change","balance"].includes(k)){
     const limit=Math.min(p.max,g===1?20:g<=3?99:300);
     if(k==="price"){
-      for(let a=2;a<=Math.min(80,limit);a+=2)for(let b=1;b<=Math.min(30,limit-a);b+=3)add(a+"-"+b,{a,b,op:"+"},integer(a+b),`Cheese costs R${a} and mushrooms cost R${b}. How much do they cost together?`,`Kaas kos R${a} en sampioene kos R${b}. Hoeveel kos dit saam?`);
+      for(let a=2;a<=Math.min(80,limit);a+=2)for(let b=1;b<=Math.min(30,limit-a);b+=3)add(a+"-"+b,{a,b,op:"+"},integer(a+b),`Extra cheese costs R${a}. Extra mushrooms cost R${b}. How much do both toppings cost?`,`Ekstra kaas kos R${a}. Ekstra sampioene kos R${b}. Hoeveel kos albei saam?`);
     }else if(k==="change"){
       if(p.change===false)throw Error("Change blocked");
       for(const tender of [5,10,20,50,100,200])for(let price=2;price<tender;price+=g<=3?2:7){
@@ -75,7 +75,7 @@ function makePool(policy,mappingId){
     }
   }else if(k==="equivalent"){
     if(g===3){
-      for(const [n,d,otherN,otherD] of [[1,2,2,4],[2,4,1,2]])add(n+"-"+d,{n,d,otherN,otherD},rat(otherN,otherD),"Choose the fraction showing the same amount of pizza.","Kies die breuk wat ewe veel pizza wys.",{kind:"equivalentDiagrams",parts:d,highlight:n,targetParts:otherD,answerRepresentation:"words",answerLabel:{en:wordFraction(otherN,otherD,false),af:wordFraction(otherN,otherD,true)}});
+      for(const [n,d,otherN,otherD] of [[1,2,2,4],[2,4,1,2]])add(n+"-"+d,{n,d,otherN,otherD},rat(otherN,otherD),"Look at the coloured part of this pizza. Choose the picture with the same amount coloured in.","Kyk na die ingekleurde deel van hierdie pizza. Kies die prent met ewe veel pizza ingekleur.",{kind:"equivalentDiagrams",parts:d,highlight:n,targetParts:otherD,answerRepresentation:"words",answerLabel:{en:wordFraction(otherN,otherD,false),af:wordFraction(otherN,otherD,true)}});
     }else for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=p.maxFactor&&d*factor<=100;factor++){
       if(gcd(n,d)!==1)continue;
       add(n+"-"+d+"-"+factor,{n,d,target:d*factor},integer(n*factor),`Write ${frac(n,d)} of a pizza as an equivalent fraction with denominator ${d*factor}. Find its numerator.`,`Skryf ${frac(n,d)} van ’n pizza as ’n ekwivalente breuk met noemer ${d*factor}. Bepaal die teller.`);
@@ -83,7 +83,7 @@ function makePool(policy,mappingId){
   }else if(k==="portion"){
     for(const d of ds)for(let n=1;n<d;n++)for(let factor=2;factor<=8;factor++){
       if(gcd(n,d)!==1||d*factor>p.max||(g===3&&n!==1))continue;
-      const total=d*factor, en=g===3?wordFraction(n,d,false):frac(n,d),af=g===3?wordFraction(n,d,true):frac(n,d);
+      const total=d*factor, en=g===3?(d===2?"half":d===3?"one third":"one quarter"):frac(n,d),af=g===3?(d===2?"die helfte":d===3?"een derde":"een kwart"):frac(n,d);
       add(n+"-"+d+"-"+total,{n,d,total},integer(n*factor),`You have ${total} mushrooms. Use ${en} of them. How many mushrooms must you use?`,`Jy het ${total} sampioene. Gebruik ${af} daarvan. Hoeveel sampioene moet jy gebruik?`,g===3?{kind:"objects",object:"mushroom",count:total}:{kind:"text"});
     }
   }else if(k==="compare"){
