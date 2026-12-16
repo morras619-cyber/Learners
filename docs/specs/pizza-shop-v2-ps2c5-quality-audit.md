@@ -18,3 +18,7 @@ Source 8d53556b7e71a1974ea1582ad8124d4e5eb2969e. Offline only. Review of the act
 | 7 | Unrelated denominators, multiplication, discounts, three-place kg quantities | Dedicated contextual exercise UI; no fractional cents |
 ## QA limits and next gates
 All 15,772 candidates retain draft status. Tests enumerate them for context routing, notation, options, hints and explanations. Automated checks cannot establish natural wording, real classroom suitability or game usability by themselves. Remaining: full bilingual sample review by template and boundary, visual rendering, actual game order/tender reconciliation, CRA numerical policy, learner testing, founder release approval. No educator sign-off required, as per founder QA policy. No database, production, mobile UI or archive changes.
+
+## Follow-up quality refinements
+- Mixed-number worked solutions now start with the original displayed mixed numbers before conversion to improper fractions. Grade 3 equivalence explanations name both equal quantities in words. Visual slice naming preserves the pictured partition in choices rather than silently simplifying it. Foundation sharing explanations tell the child how many mushrooms each pizza receives. Singular/plural pizza wording, named units and direct budget questions corrected.
+- Additional regression checks cover mixed examples, concrete sharing and singular pizza wording. These remain source-level and automated checks; classroom/child testing and actual renderer checks are not complete.

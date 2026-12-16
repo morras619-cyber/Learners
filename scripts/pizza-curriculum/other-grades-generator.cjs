@@ -40,13 +40,13 @@ function makePool(policy,mappingId){
     for(let n=Math.max(1,p.min||1);n<=Math.min(p.max, g===1?10:20);n++)add(String(n),{n},integer(n),"How many mushrooms can you see?","Hoeveel sampioene kan jy sien?",{kind:"objects",object:"mushroom",count:n});
   }else if(k==="share"){
     if(p.properOnly){
-      for(let people=2;people<=p.maxPeople;people++)for(let total=1;total<people&&total<=p.maxThings;total++)add(total+"-"+people,{total,people},rat(total,people),`Share ${total} pizzas equally among ${people} customers. How much pizza does each get?`,`Verdeel ${total} pizzas gelykop tussen ${people} klante. Hoeveel pizza kry elkeen?`);
+      for(let people=2;people<=p.maxPeople;people++)for(let total=1;total<people&&total<=p.maxThings;total++)add(total+"-"+people,{total,people},rat(total,people),`Share ${total} ${total===1?"pizza":"pizzas"} equally among ${people} customers. What fraction of one pizza does each customer get?`,`Verdeel ${total} ${total===1?"pizza":"pizzas"} gelykop tussen ${people} klante. Watter breuk van een pizza kry elkeen?`);
     }else{
       const bound=Math.min(p.groupMax||p.maxThings||p.max||20,p.max||Infinity,g===1?5:40);
       const peopleList=p.divisors||[2,3,4,5];
       for(const people of peopleList)for(let each=1;each<=Math.min(p.factorMax||10,10);each++){
         const total=people*each;if(total>bound||people>(p.maxPeople||Infinity))continue;
-        add(total+"-"+people,{total,people},integer(each),`You have ${total} mushrooms and ${people} pizzas. Put the same number of mushrooms on each pizza. How many go on each pizza?`,`Jy het ${total} sampioene en ${people} pizzas. Sit ewe veel sampioene op elke pizza. Hoeveel kom op elke pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
+        add(total+"-"+people,{total,people},integer(each),`You have ${total} mushrooms and ${people} pizzas. Put the same number of mushrooms on each pizza. How many mushrooms go on one pizza?`,`Jy het ${total} sampioene en ${people} pizzas. Sit ewe veel sampioene op elke pizza. Hoeveel sampioene kom op een pizza?`,g<=3?{kind:"sharing",object:"mushroom",count:total,groups:people}:{kind:"text"});
       }
     }
   }else if(["price","change","balance"].includes(k)){
@@ -60,7 +60,7 @@ function makePool(policy,mappingId){
         add(tender+"-"+price,{a:tender,b:price,op:"−"},integer(tender-price),`An order costs R${price}. A customer pays R${tender}. How much change must you give?`,`’n Bestelling kos R${price}. ’n Klant betaal R${tender}. Hoeveel kleingeld moet jy teruggee?`);
       }
     }else{
-      for(let a=20;a<=limit;a+=10)for(let b=5;b<a;b+=10)add(a+"-"+b,{a,b,op:"−"},integer(a-b),`The shop has R${a} in its ingredient budget and spends R${b}. How much remains?`,`Die winkel het R${a} in sy bestanddeelbegroting en bestee R${b}. Hoeveel bly oor?`);
+      for(let a=20;a<=limit;a+=10)for(let b=5;b<a;b+=10)add(a+"-"+b,{a,b,op:"−"},integer(a-b),`The shop has R${a} in its ingredient budget and spends R${b}. How much remains?`,`Jy het R${a} om bestanddele te koop. Jy bestee R${b}. Hoeveel geld bly oor?`);
     }
   }else if(k==="slicePrice"){
     for(const q of p.divisors||[2,3,4,5,6,8])for(let price=2;price<=Math.min(p.factorMax||10,10);price++){
@@ -108,7 +108,7 @@ function makePool(policy,mappingId){
           const at=mixed?"2 "+frac(n,d):frac(n,d),bt=mixed?"1 "+frac(h,e):frac(h,e);
           const key=op+"-"+((op==="+"||op==="×")?[at,bt].sort():[at,bt]).join("-");
           const en=op==="×"?`The shop has ${at} of a bag of cheese. Use ${bt} of that amount. What fraction of the full bag is used?`:op==="+"?mixed?`Two orders need ${at} and ${bt} pizzas. How many in total?`:`Put olives on ${at} of a pizza and on a separate part of ${bt}. What fraction of the pizza gets olives altogether?`:mixed?`The shop has ${at} pizzas and sells ${bt}. How much remains?`:`The shop has ${at} of a pizza and sells ${bt} of a whole pizza. What fraction remains?`;
-          const af=op==="×"?`Die winkel het ${at} van ’n sak kaas. Gebruik ${bt} van dié hoeveelheid. Watter breuk van die volle sak word gebruik?`:op==="+"?mixed?`Twee bestellings benodig ${at} en ${bt} pizzas. Hoeveel altesaam?`:`Sit olywe op ${at} van ’n pizza en op ’n ander deel van ${bt}. Op watter breuk van die pizza moet jy altesaam olywe sit?`:mixed?`Die winkel het ${at} pizzas en verkoop ${bt}. Hoeveel bly oor?`:`Die winkel het ${at} van ’n pizza en verkoop ${bt} van ’n hele pizza. Watter breuk bly oor?`;
+          const af=op==="×"?`Jy het ${at} van ’n sak kaas oor. Gebruik ${bt} van dié hoeveelheid. Watter breuk van ’n vol sak kaas gebruik jy?`:op==="+"?mixed?`Een bestelling vra vir ${at} pizzas en ’n ander vir ${bt} pizzas. Hoeveel pizzas moet jy altesaam maak?`:`Sit olywe op ${at} van ’n pizza en op ’n ander deel van ${bt}. Op watter breuk van die pizza moet jy altesaam olywe sit?`:mixed?`Daar is ${at} pizzas gereed om te verkoop. Jy verkoop ${bt} pizzas. Hoeveel pizzas bly oor?`:`Die winkel het ${at} van ’n pizza en verkoop ${bt} van ’n hele pizza. Watter breuk bly oor?`;
           add(key,{a,d,b,e,op,mixed},rat(N,D),en,af);
         }
       }

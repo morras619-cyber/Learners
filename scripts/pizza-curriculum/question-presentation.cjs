@@ -8,8 +8,8 @@ function same(a,b){return !!a&&!!b&&a.kind===b.kind&&(a.kind==="fraction"?a.n*b.
 function parts(q){const o=q.operands;return {o,a:typeof o.a==="object"?o.a.n:o.a??o.n,b:typeof o.b==="object"?o.b.n:o.b??o.h,d:typeof o.a==="object"?o.a.d:o.d,e:typeof o.b==="object"?o.b.d:o.e};}
 
 function word(n,d,af){
- if(n===0)return af?"Niks":"None";
- if(n===d)return af?"Een hele":"One whole";
+ if(n===0)return af?"Geen deel nie":"No part";
+ if(n===d)return af?"Een hele pizza":"One whole pizza";
  const en={2:["half","halves"],3:["third","thirds"],4:["quarter","quarters"],5:["fifth","fifths"],6:["sixth","sixths"],7:["seventh","sevenths"],8:["eighth","eighths"]};
  const afr={2:["helfte","helftes"],3:["derde","derdes"],4:["kwart","kwarte"],5:["vyfde","vyfdes"],6:["sesde","sesdes"],7:["sewende","sewendes"],8:["agste","agstes"]};
  const p=(af?afr:en)[d];if(!p)throw Error("Unsupported word denominator");
@@ -23,6 +23,7 @@ function label(q,a,af){
    const d=q.presentation?.targetParts??q.presentation?.parts;
    if(visual&&q.objectiveCode.startsWith("G2-")&&q.kind==="unit"){return word(a.n,a.d,af);}
    if(visual){const n=a.n*d/a.d;if(!Number.isInteger(n)||n<0||n>d)throw Error("Invalid visual fraction");return word(n,d,af);}
+   if((q.kind==="unit"||q.kind==="nonunit")&&q.presentation?.kind==="pizzaParts"){const parts=q.presentation.parts,n=a.n*parts/a.d;if(Number.isInteger(n))return `${n}/${parts}`;}
    if(q.kind==="mixed"){const whole=Math.floor(a.n/a.d),rem=a.n%a.d;return rem?(whole?`${whole} ${rem}/${a.d}`:`${rem}/${a.d}`):String(whole);}
    return a.d===1?String(a.n):`${a.n}/${a.d}`;
  }
@@ -60,8 +61,8 @@ function explanation(q){
  let eq="",enText="",afText="";
  if(k==="count"){enText="Count every mushroom once.";afText="Tel elke sampioen een keer.";}
  else if(k==="unit"||k==="nonunit"){enText=`${o.n} highlighted parts out of ${o.d} equal parts.`;afText=`${o.n} ingekleurde dele uit ${o.d} gelyke dele.`;}
- else if(k==="equivalent"&&o.otherD){enText="Both pictures show the same amount of a whole.";afText="Albei prente wys dieselfde hoeveelheid van ’n hele.";}
- else if(k==="share"||k==="slicePrice"){const total=o.total,groups=o.people??o.q;if(q.objectiveCode.startsWith("G1-")||q.objectiveCode.startsWith("G2-")||q.objectiveCode.startsWith("G3-")){enText=`Share ${total} equally into ${groups} groups.`;afText=`Verdeel ${total} gelykop in ${groups} groepe.`;}else eq=`${total} ÷ ${groups}`;}
+ else if(k==="equivalent"&&o.otherD){enText=`${word(o.n,o.d,false)} of a pizza is the same amount as ${word(o.otherN,o.otherD,false)} of an equally sized pizza.`;afText=`${word(o.n,o.d,true)} van ’n pizza is ewe veel as ${word(o.otherN,o.otherD,true)} van ’n ewe groot pizza.`;}
+ else if(k==="share"||k==="slicePrice"){const total=o.total,groups=o.people??o.q;if(q.objectiveCode.startsWith("G1-")||q.objectiveCode.startsWith("G2-")||q.objectiveCode.startsWith("G3-")){enText=k==="share"?`Share ${total} mushrooms equally among ${groups} pizzas. Each pizza gets ${ans.value}.`:`Share R${total} equally among ${groups} slices.`;afText=k==="share"?`Verdeel ${total} sampioene gelykop tussen ${groups} pizzas. Elke pizza kry ${ans.value}.`:`Verdeel R${total} gelykop tussen ${groups} skywe.`;}else eq=`${total} ÷ ${groups}`;}
  else if(k==="price"||k==="change"||k==="balance")eq=`R${a} ${o.op} R${b}`;
  else if(k==="compare")eq=`${a}/${d} ${ans.value} ${b}/${e}`;
  else if(k==="portion"){if(q.objectiveCode.startsWith("G3-")){enText=`Share ${o.total} into ${d} equal groups and take one group.`;afText=`Verdeel ${o.total} in ${d} ewe groot groepe en neem een groep.`;}else eq=`(${o.total} ÷ ${d}) × ${a}`;}
@@ -69,7 +70,14 @@ function explanation(q){
  else if(k==="percent"||k==="conversion"||k==="discount"){if(o.total===undefined)eq=`${a}/${d} = ${ans.value}/100`;else eq=k==="discount"?`R${o.total} − (${o.percent}% × R${o.total})`:`${o.percent}% × R${o.total}`;}
  else if(k==="decimal"){const unit=ans.kind,fmt=(v,af)=>label(q,{kind:unit,value:v},af);return {en:`${fmt(a,false)} ${o.op} ${fmt(b,false)} = ${en}`,af:`${fmt(a,true)} ${o.op} ${fmt(b,true)} = ${af}`};}
  else if(k==="multiplyFraction")eq=`${a}/${d} × ${b}/${e} = ${a*b}/${d*e}`;
- else if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract","mixed"].includes(k)){const l=d*e/gcd(d,e);eq=`${a}/${d} ${o.op} ${b}/${e} = ${a*l/d}/${l} ${o.op} ${b*l/e}/${l} = ${(a*l/d)+(o.op==="+"?1:-1)*(b*l/e)}/${l}`;}
+ else if(k==="mixed"){
+   const ma=o.mixedA??{whole:Math.floor(a/d),n:a%d,d},mb=o.mixedB??{whole:Math.floor(b/e),n:b%e,d:e};
+   const l=d*e/gcd(d,e),textA=ma.whole+" "+ma.n+"/"+ma.d,textB=mb.whole+" "+mb.n+"/"+mb.d;
+   eq=textA+" "+o.op+" "+textB+" = "+a+"/"+d+" "+o.op+" "+b+"/"+e+" = "+(a*l/d)+"/"+l+" "+o.op+" "+(b*l/e)+"/"+l+" = "+(a*l/d+(o.op==="+"?1:-1)*b*l/e)+"/"+l;
+   enText="Convert the mixed numbers to improper fractions.";
+   afText="Skakel die gemengde getalle na onegte breuke om.";
+ }
+ else if(["likeAdd","relatedAdd","unrelatedAdd","fractionSubtract"].includes(k)){const l=d*e/gcd(d,e);eq=`${a}/${d} ${o.op} ${b}/${e} = ${a*l/d}/${l} ${o.op} ${b*l/e}/${l} = ${(a*l/d)+(o.op==="+"?1:-1)*(b*l/e)}/${l}`;}
  else throw Error("Unsupported solution");
  return {en:(enText?enText+" ":"")+(eq?eq+"; ":"")+"Answer: "+en,af:(afText?afText+" ":"")+(eq?eq+"; ":"")+"Antwoord: "+af};
 }
@@ -80,7 +88,7 @@ function buildChoices(q,{seed=0,bounds={}}={}){
  const list=[{answer:ans,reason:"correct"}];const cap=ans.kind==="percent"?100:ans.kind==="cents"?(bounds.maxWhole??100)*100:ans.kind==="grams"?(bounds.maxWhole??100)*1000:bounds.max??(k==="count"?20:k==="equivalent"?100:100000);
  const put=(v,reason)=>{
    if(!v||v.kind!==ans.kind||list.some(x=>same(x.answer,v)))return;
-   if(v.kind==="fraction"){if(v.n<0||v.d<1||v.d>10000||(k!=="mixed"&&v.n>v.d))return;const target=q.presentation?.targetParts??q.presentation?.parts;if(q.objectiveCode.startsWith("G2-")&&k==="unit"){if(v.n!==1||!bounds.denominators?.includes(v.d))return;}else if(q.presentation?.answerRepresentation==="words"&&!Number.isInteger(v.n*target/v.d))return;}
+   if(v.kind==="fraction"){if(v.n<0||v.d<1||v.d>10000||(k!=="mixed"&&v.n>v.d))return;const target=q.presentation?.targetParts??q.presentation?.parts;if(q.objectiveCode.startsWith("G2-")&&k==="unit"){if(v.n!==1||!bounds.denominators?.includes(v.d))return;}else if((q.presentation?.answerRepresentation==="words"||q.presentation?.kind==="pizzaParts")&&!Number.isInteger(v.n*target/v.d))return;}
    else if(v.kind!=="comparison"&&(!Number.isSafeInteger(v.value)||v.value<0||v.value>cap))return;
    list.push({answer:v,reason});
  };

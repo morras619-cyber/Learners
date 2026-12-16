@@ -28,3 +28,13 @@ test("correct answer position is not predictable across sequential seeds",()=>{
  for(let seed=0;seed<300;seed++){const options=buildChoices(q,{seed,bounds:bounds(q)});assert.equal(options.length,3);counts[options.findIndex(x=>same(x.answer,q.answer))]++;}
  assert.ok(counts.every(n=>n>=65&&n<=135),JSON.stringify(counts));
 });
+
+test("worked mixed-number examples begin with displayed operands, and money and sharing prompts name the task",()=>{
+ for(const g of [5,6,7])for(const q of pool(g).filter(q=>q.kind==="mixed")){
+  const o=q.operands,a=o.mixedA??{whole:Math.floor(o.a/o.d),n:o.a%o.d,d:o.d},b=o.mixedB??{whole:Math.floor(o.b/o.e),n:o.b%o.e,d:o.e};
+  const expression=a.whole+" "+a.n+"/"+a.d+" "+o.op+" "+b.whole+" "+b.n+"/"+b.d;
+  const ex=explanation(q);assert.ok(ex.en.includes(expression)&&ex.af.includes(expression),q.id);
+ }
+ for(const q of pool(1).filter(q=>q.kind==="share")){assert.match(q.prompt.af,/Hoeveel sampioene kom op een pizza/);assert.match(explanation(q).af,/Elke pizza kry/);}
+ for(const q of pool(4).filter(q=>q.kind==="share"&&q.operands.total===1&&q.answer.kind==="fraction")){assert.match(q.prompt.en,/Share 1 pizza equally/);assert.match(q.prompt.af,/Verdeel 1 pizza gelykop/);}
+});
