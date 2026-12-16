@@ -5,3 +5,7 @@ Proposed sequence: (1) audit mobile architecture, routes, auth and existing feat
 ## Strategic architecture priorities — 16 December 2026
 
 Founder requested preservation of two important proposals: [Wraggies Homework Intelligence Engine (WHIE)](../specs/wraggies-homework-intelligence-engine.md) and [Wraggies Learning Intelligence (WLI)](../specs/wraggies-learning-intelligence.md). Consider the WLI evidence and evaluation foundation early, without changing the existing delivery sequence or authorizing new data collection or implementation. Both require an audit, agreed acceptance criteria, privacy review and founder-approved milestones.
+
+### Third strategic research priority — WVLL
+
+[Wraggies Virtual Learning Laboratory](../specs/wraggies-virtual-learning-laboratory.md) is the proposed offline synthetic learner and machine learning research environment supporting WLI and WHIE. Founder requests preservation and Claude handover. WVLL1 is a separately approved audit/protocol milestone; no automatic change to current delivery order, production activation or spending.

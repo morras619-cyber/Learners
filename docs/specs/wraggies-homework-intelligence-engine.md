@@ -54,3 +54,7 @@ Measure OCR/transcription accuracy, supported-question classification, solution 
 No per-scan generative AI expenditure for the proposed local path. Development, native builds, hosting, model downloads, storage, periodic training and qualified reviews can still cost money. Minimise network requests and avoid permanent photo storage or transmission by default. Strip unnecessary metadata and avoid logging raw homework or identifying details. Assess POPIA children's information requirements and consent, retention, deletion and export procedures before any production collection. Never reuse children's photos for training by default.
 
 Audit the existing implementation before changing it; preserve family isolation and the current educational evidence rules. See [existing Homework Helper strategy](../product-strategy/05-homework-helper.md), [teaching engine plan](teaching-engine-plan.md), and [Wraggies Learning Intelligence](wraggies-learning-intelligence.md). No live feature, database migration, API dependency or production deployment is authorized by this document alone.
+
+## Companion research laboratory
+
+[WVLL — Wraggies Virtual Learning Laboratory](wraggies-virtual-learning-laboratory.md) may later validate learned bilingual question classification and teaching recommendations. Synthetic learner answer trajectories do not substitute for independently validated OCR/notation data, and WHIE's exact solvers and verified content remain authoritative.

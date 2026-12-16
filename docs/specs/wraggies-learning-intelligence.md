@@ -67,3 +67,7 @@ Version datasets, rules, content, model and evaluations. Hold out data by learne
 6. Release only validated models, with review and rollback.
 
 The WLI data foundation should be considered early so valuable educational evidence is not lost, but this proposal does not change existing roadmap sequencing or authorize collection, experiments, migration or production deployment. See [Wraggies Homework Intelligence Engine](wraggies-homework-intelligence-engine.md) and [teaching engine plan](teaching-engine-plan.md).
+
+## Companion research laboratory
+
+[WVLL — Wraggies Virtual Learning Laboratory](wraggies-virtual-learning-laboratory.md) specifies synthetic pretraining, simulator families, model candidates, controlled comparisons and release gates. It is a research proposal, not evidence of real-child improvement or permission to train/deploy. Keep WLI decisions constrained by authoritative evidence rules.

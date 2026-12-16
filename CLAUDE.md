@@ -117,3 +117,7 @@ Mobile-first. Child screens: large touch targets (min 48px), big text, minimal r
 Font: Nunito Sans, stored in the project and served by our own server (founder decision,
 Stage 24; `src/app/fonts/`), with system fonts as fallback. Never load fonts from other sites.
 Brand colours and look: `docs/design/visual-direction.md`.
+
+## Founder-priority intelligence research — 16 December 2026
+
+Before any work on homework intelligence, machine learning or simulated learners, read the three saved specifications on `learners-mobile-development`: [WHIE](docs/specs/wraggies-homework-intelligence-engine.md), [WLI](docs/specs/wraggies-learning-intelligence.md), and [WVLL](docs/specs/wraggies-virtual-learning-laboratory.md). The founder specifically requested that Claude see the WVLL research handover after usage limits reset. WVLL's proposed first phase is a read-only audit and research/evaluation design; begin only when asked by the founder, report and stop for approval. Do not treat synthetic scores as real-child efficacy, select a model in advance, change protected baselines or activate experiments. Existing rules and canonical standards remain binding.
