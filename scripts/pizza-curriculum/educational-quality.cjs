@@ -7,8 +7,9 @@ function classify(q){
  const kinds={count:"ingredient-prep",share:"ingredient-prep",unit:"visual-fraction",nonunit:"visual-fraction",compare:"order-planning",likeAdd:"topping-plan",relatedAdd:"topping-plan",unrelatedAdd:"topping-plan",fractionSubtract:"order-planning",mixed:"order-planning",portion:"ingredient-prep",equivalent:"visual-fraction",multiplyFraction:"ingredient-prep",price:"checkout-practice",change:"checkout-practice",slicePrice:"checkout-practice",balance:"stock-budget",percent:o.total===undefined?"order-planning":"checkout-practice",discount:"checkout-practice",conversion:"order-planning",decimal:q.answer.kind==="grams"?"ingredient-prep":"stock-budget"};
  if(!kinds[k])throw Error("Unclassified activity "+k);
  let partition=null;
- if(k==="topping-plan"){
+ if(kinds[k]==="topping-plan"){
    const d=typeof o.a==="object"?o.a.d:o.d,e=typeof o.b==="object"?o.b.d:o.e;
+   if(!Number.isSafeInteger(d)||!Number.isSafeInteger(e)||d<2||e<2)throw Error("Invalid topping denominator");
    let a=d,b=e;while(b){const r=a%b;a=b;b=r;}
    partition=d*e/a;
  }
