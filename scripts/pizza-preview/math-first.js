@@ -59,8 +59,11 @@ if (typeof module === "object") {
   function bakingMath() {
     const g = s.mathsFirst;
     if (s.phase !== "oven" || !g?.acknowledged || g.key !== mathsFirstKey(s)) return;
-    $("actions").innerHTML = '<div class="mf-baking" aria-label="'+t("Your correct calculations","Jou korrekte somme")+'">'+
-      rows().map((row,i)=>'<div class="mf-baking-row"><span class="mf-check">✓</span>'+equation(row,g.answers[i])+'</div>').join("")+'</div>';
+    $("work").querySelector(".mf-baking")?.remove();
+    $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre" aria-label="'+t("Your correct calculations","Jou korrekte somme")+'">'+
+      '<div class="mf-baking-heading">'+t("Your correct answer","Jou korrekte antwoord")+'</div>'+
+      rows().map((row,i)=>'<div class="mf-baking-row"><span class="mf-check">✓</span>'+equation(row,g.answers[i])+'</div>').join("")+'</div>');
+    $("actions").innerHTML = "";
   }
   render = function() {
     originalRender();

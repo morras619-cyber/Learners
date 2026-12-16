@@ -30,9 +30,25 @@ def main():
     if html.count(anchor) != 1:
         raise SystemExit("Unexpected game boot anchor")
     overlay = (ROOT / "scripts/pizza-preview/math-first.js").read_text(encoding="utf-8")
+    overlay += "\n" + (ROOT / "scripts/pizza-preview/quick-prep.js").read_text(encoding="utf-8")
     styles = (ROOT / "scripts/pizza-preview/math-first.css").read_text(encoding="utf-8")
     if "</script" in overlay.lower() or "</style" in styles.lower():
         raise SystemExit("Unsafe overlay terminator")
+    # Replace the original fallback stage and help labels as well as the live UI.
+    labels = {
+        "Spread the sauce": "Add sauce and cheese",
+        "Smeer die sous": "Voeg sous en kaas by",
+        "Sprinkle the cheese": "Add sauce and cheese",
+        "Strooi die kaas": "Voeg sous en kaas by",
+        "Swipe over the pizza or tap Spread to cover all four parts.": "Tap once to add sauce and cheese.",
+        "Vee oor die pizza of tik op Smeer om al vier dele te bedek.": "Tik een keer om sous en kaas by te voeg.",
+        "Cover the sauce with cheese. Swipe or tap Sprinkle.": "Tap once to add sauce and cheese.",
+        "Bedek die sous met kaas. Vee of tik op Strooi.": "Tik een keer om sous en kaas by te voeg.",
+    }
+    for old, new in labels.items():
+        if html.count(old) != 1:
+            raise SystemExit("Unexpected base-preparation label: " + old)
+        html = html.replace(old, new, 1)
     html = html.replace(anchor, "\n" + overlay + anchor, 1)
     html = html.replace("</head>", "<style>" + styles + "</style></head>", 1)
     OUTPUT.write_text(json.dumps({"html": html}, ensure_ascii=True), encoding="utf-8")

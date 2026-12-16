@@ -27,6 +27,8 @@ test("pizza preview payload is stub or CSP-protected local HTML", () => {
     assert.match(payload.html, /connect-src 'none'/);
     assert.match(payload.html, /Wraggies Pizza Shop/);
     assert.match(payload.html, /mathsFirstChoices/);
-    assert.match(payload.html, /mf-baking/);
+    assert.match(payload.html, /mf-baking-centre/);
+    assert.match(payload.html, /completePizzaBase/);
+    assert.doesNotMatch(payload.html, /Smeer die sous|Strooi die kaas/);
   } else assert.equal(payload.html, null);
 });

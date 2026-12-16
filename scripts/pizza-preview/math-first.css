@@ -21,3 +21,11 @@ dialog[data-maths-first="1"]{width:min(94vw,440px);padding:20px;color:#105b56;ba
 .mf-baking-row{display:flex;align-items:center;gap:6px}
 .mf-baking .mf-equation{font-size:clamp(20px,6vw,28px)}
 .mf-baking .mf-check{font:800 20px Nunito;color:#227b4d}
+
+/* Keep the answer in the centre of the cooking area, not in the footer. */
+.mf-baking.mf-baking-centre{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px;max-width:min(92vw,420px);min-width:148px;padding:12px 18px;box-shadow:0 4px #bd8147,0 8px 18px #542b2b40}
+.mf-baking-centre .mf-baking-heading{font:800 12px/1.2 Nunito;white-space:normal;text-align:center}
+.mf-baking-centre .mf-equation{font-size:clamp(27px,9vw,42px)}
+.mf-baking-centre:has(.mf-baking-row:nth-of-type(4)) .mf-equation{font-size:clamp(23px,7vw,32px)}
+.mf-baking-centre .mf-check{font-size:clamp(24px,6vw,30px)}
+@media(max-aspect-ratio:11/10){body:is([data-phase=sauce],[data-phase=cheese]) footer .gold{min-width:0;max-width:78vw;font-size:4.5rem;padding:0 .65em;gap:.28em}}
