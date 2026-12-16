@@ -4,6 +4,12 @@ Status: implemented for review on `learners-cra5a-academic-calendar`. **Presente
 
 Code: `src/curriculum/numeric-registry.ts`, `src/curriculum/numeric-registry.test.ts`, `src/curriculum/version-registry-data.ts` (`REFERENCE_SOURCES`), `src/curriculum/version-registry.test.ts`.
 
+**Corrections made in CRA5C.2** (see `docs/specs/cra5c2-skill-policy-reconciliation.md`). The statements below are superseded:
+
+- Section 4 and section 6: Intermediate Phase financial contexts do exist in Grades 4, 5 and 6 (IP PDF p20 = printed p15). They do not begin in Grade 7.
+- Section 3: the Grade 1–3 values 100, 200 and 1000 are application-wide counting safeguards (founder accepted), not official ceilings. The official Foundation Phase ranges are 20, 99 and 999 for comparing, ordering and adding results in Grades 1, 2 and 3.
+- Section 6: Foundation Phase fraction-symbol restriction and Grade 7 fraction, decimal and financial rows are now recorded; Grade 7 decimal calculations and general percentages remain missing evidence.
+
 ## 1. Circular S19 of 2026 (signed 25 November 2026, per the founder; the signing date is not clearly legible in the scan)
 
 - File: `docs/sources/2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf`

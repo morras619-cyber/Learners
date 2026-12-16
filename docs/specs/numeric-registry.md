@@ -1,142 +1,130 @@
-# Numerical range registry (CRA5C, corrected in CRA5C.1)
+# Numerical policy registry (CRA5C, corrected in CRA5C.1 and CRA5C.2)
 
-Status: implemented for review on `learners-cra5a-academic-calendar`. **Presented for founder approval. CRA5D and CRA6 have not started.** No question, template, skill identity or learner record was changed. No curriculum was activated. Source reconciliation is in `docs/specs/cra5c1-source-reconciliation.md`.
+Status: implemented for review on `learners-cra5a-academic-calendar`. **Presented for founder approval. CRA5D and CRA6 have not started.** No question, template, skill identity or learner record was changed. No curriculum was activated.
 
-Code: `src/curriculum/numeric-registry.ts` (rules and checks), `src/curriculum/numeric-registry.test.ts` (tests).
+Code: `src/curriculum/numeric-registry.ts` (policies, lookup and checks), `src/curriculum/numeric-registry.test.ts`.
+Source reconciliation: `docs/specs/cra5c1-source-reconciliation.md` (CRA5C.1) and `docs/specs/cra5c2-skill-policy-reconciliation.md` (CRA5C.2).
 
-## Purpose
+## What the registry answers
 
-One shared reference that the Practice Centre, the teaching engine and the educational games all read, so they give the same answers to "what may a Grade 5 child be asked?". It is data plus pure checks. It does not generate questions and does not change existing ones.
+Each question is asked with a context: academic year, grade, skill, operation, term, curriculum version and (later) objective. The lookup `resolveNumeric(context)` returns one of four results:
 
-## Two questions, kept apart
+| Result               | Meaning                                                                         | Generation                         |
+| -------------------- | ------------------------------------------------------------------------------- | ---------------------------------- |
+| `bounded`            | A bound applies (official maximum, or a founder-accepted application limit).    | Allowed up to the strictest bound. |
+| `confirmed_no_bound` | Checked: the curriculum lists the operation, but no bound is recorded.          | **Refused.**                       |
+| `missing_evidence`   | Not checked, the year or version is not linked, or the operation is not listed. | **Refused.**                       |
 
-| Function                        | Question it answers                                                                                    | Is it a ceiling?                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `coverageFor(grade, skill)`     | What does the official document expect learners to work with? (for example "at least 4-digit numbers") | **No.** It describes the curriculum.                                              |
-| `runtimeLimitFor(grade, skill)` | What is the largest size a generated question may use?                                                 | Yes. It is the official maximum, else an approved application limit, else `null`. |
+A missing record is never permission. `checkWholeNumber(grade, n, operation?)` uses the same lookup and fails closed.
 
-A missing runtime limit means **no generation**. It is never read as permission (fail closed).
+## Kinds of rule (never mixed)
 
-## Kinds of rule
+| Basis                  | Meaning                                                                       | Limits generation?            |
+| ---------------------- | ----------------------------------------------------------------------------- | ----------------------------- |
+| `official_maximum`     | The official document sets a ceiling for an operation                         | Yes                           |
+| `official_coverage`    | The document says "at least" or lists what is expected                        | No                            |
+| `official_restriction` | The document says learners are not expected to do something                   | Generators avoid it           |
+| `application_limit`    | An app choice, with an approval (`founder_accepted` or `provisional_offline`) | Yes, only if founder-accepted |
+| `founder_decision`     | A decision the founder has made (× sign, integer cents)                       | Per decision                  |
 
-| Basis                  | Meaning                                                            | Limits generation?  |
-| ---------------------- | ------------------------------------------------------------------ | ------------------- |
-| `official_maximum`     | The official document sets a ceiling                               | Yes                 |
-| `official_coverage`    | The document says "at least" or lists what is expected             | **No**              |
-| `official_restriction` | The document says learners are not expected to do something        | Generators avoid it |
-| `application_limit`    | The app's choice for generating questions (none approved yet)      | Yes, once approved  |
-| `founder_decision`     | A decision the founder has made (for example × for multiplication) | Per decision        |
+## Sources and pages
 
-## Sources
+- Every official limit carries a quote and a registered source (curriculum version record or `REFERENCE_SOURCES`).
+- Registered and checksummed: CAPS Foundation Phase Grades R–3 (English, 2011); CAPS Intermediate Phase Grades 4–6 (2011); KABV Intermediate Phase Wiskunde Grades 4–6 (Afrikaans, 2011); CAPS Senior Phase Grades 7–9 (2011).
+- Reference only: Circular S19 of 2026 (sequencing; no numeric rule cites it).
+- Pages: `printed pN (PDF pM)` where both were checked against the rendered file. Foundation Phase: printed = PDF − 5 (checked on PDF p25, p27, p28). Intermediate Phase: printed = PDF − 5 (checked on PDF p20). Senior Phase: printed = PDF − 4 (checked on PDF p18, p21, p23).
 
-- Every official limit carries a quote and a source. The source must be in the version registry, or in `REFERENCE_SOURCES` (checksummed, not attached to a curriculum version).
-- Registered for numeric rules: CAPS Foundation Phase Grades R–3 (English, 2011), CAPS Intermediate Phase Grades 4–6 (2011), CAPS Senior Phase Grades 7–9 (2011).
-- Reference only: Circular S19 of 2026. Its changes are sequencing and Algebraic Language, not number sizes. No numeric rule cites it.
-- Pages: "printed pN" is the printed page; "PDF pN" is the page of the file in the repository. Where a printed page was not checked, the page says so.
-
-## What is recorded
+## Current policy summary
 
 ### Whole numbers
 
-| Grade | Runtime limit (generation)              | Coverage (curriculum expects)                                                                                                                                                |
-| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | Counting range 0–100 (CAPS FP, PDF p23) | Count to at least 50 everyday objects                                                                                                                                        |
-| 2     | Counting range 0–200                    | Count to at least 200 everyday objects                                                                                                                                       |
-| 3     | Counting range 0–1000                   | Count to at least 1000 everyday objects                                                                                                                                      |
-| 4     | **None** (refused)                      | Representation to at least 4-digit numbers; add/subtract at least 4 digits; multiply at least 2-digit by 2-digit; divide at least 3-digit by 1-digit (printed p14 = PDF p19) |
-| 5     | **None** (refused)                      | Representation to at least 6-digit numbers; add/subtract at least 5 digits; multiply at least 3-digit by 2-digit; divide at least 3-digit by 2-digit                         |
-| 6     | **None** (refused)                      | Representation to at least 9-digit numbers; add/subtract at least 6 digits; multiply and divide at least 4-digit by 3-digit; multiple operations with brackets               |
-| 7     | **None** (refused)                      | Add/subtract to at least 6-digit numbers; multiply at least 4-digit by 2-digit; divide at least 4-digit by 2-digit (CAPS SP, printed p13 = PDF p17)                          |
+| Grade | Generation bound (general)                                                      | Operation-specific bounds                                                                    | Curriculum coverage                                                                                        |
+| ----- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1     | 100 counting safeguard (application, founder accepted, not an official ceiling) | Comparing and ordering to **20**; add/subtract results to **20** (official, PDF p25 and p27) | Count to at least 50 objects; place value to 20                                                            |
+| 2     | 200 counting safeguard                                                          | Comparing and ordering to **99**; add/subtract results to **99**                             | Count to at least 200 objects; place value to 99                                                           |
+| 3     | 1000 counting safeguard                                                         | Comparing and ordering to **999**; add/subtract results to **999**                           | Count to at least 1000 objects; place value to 999                                                         |
+| 4     | None                                                                            | None                                                                                         | Representation 4-digit; add/subtract 4 digits; multiply 2-digit by 2-digit; divide 3-digit by 1-digit      |
+| 5     | None                                                                            | None                                                                                         | Representation 6-digit; add/subtract 5 digits; multiply and divide 3-digit by 2-digit                      |
+| 6     | None                                                                            | None                                                                                         | Representation 9-digit; add/subtract 6 digits; multiply and divide 4-digit by 3-digit; multiple operations |
+| 7     | None                                                                            | None                                                                                         | Add/subtract 6-digit; multiply 4-digit by 2-digit; divide 4-digit by 2-digit                               |
 
-**Correction (CRA5C.1):** the earlier registry gave Grades 4, 5 and 6 a 9-digit floor. The 9-digit expectation is Grade 6 only. Grades 4 and 5 do not have it.
+Grades 4–7 therefore refuse every whole-number generation until a bound is approved. The proposed operation limits in `PROPOSED_OPERATION_LIMITS` (derived from the "at least N digits" coverage) are for the founder to decide. They are not enforced.
 
-The Grade 1–3 counting ranges are cited as ceilings. Founder to confirm that CAPS means a ceiling and not only an example range.
+**Correction (CRA5C.1):** the 9-digit expectation is Grade 6 only.
+
+**Correction (CRA5C.2):** 100, 200 and 1000 are conservative application safeguards, not official ceilings. The official Foundation Phase ranges are the operation-specific ones (20, 99, 999).
 
 ### Fractions
 
-- Grade 4: denominators compared as halves to eighths (a listed set, not "at least"). Same-denominator addition. Division and fractions equivalence.
-- Grade 5: at least twelfths. Same-denominator addition and subtraction, mixed numbers, fractions of whole numbers, equivalent forms where one denominator is a multiple of another.
-- Grade 6: tenths and hundredths. Addition and subtraction where one denominator is a multiple of another, mixed numbers, equivalent forms with one- or two-digit denominators, equivalence with decimal and percentage forms.
-- Grade 7: not yet extracted from CAPS SP Gr 7–9.
+- Grade 4: compare denominators halves to eighths (a listed set). Same-denominator addition. Division and fractions equivalence.
+- Grade 5: compare to at least twelfths. Same-denominator addition and subtraction, mixed numbers, fractions of whole numbers, equivalent forms where one denominator is a multiple of the other.
+- Grade 6: compare tenths and hundredths. Addition and subtraction only where one denominator is a multiple of the other. Equivalent forms with one- or two-digit denominators.
+- Grade 7: compare to tenths, hundredths and thousandths. Addition and subtraction extended to **unrelated denominators**. Multiplication with any denominators. Equivalent forms with one- or two-digit denominators.
+- Grade 1: naming unitary fractions (halves, quarters, thirds, fifths). Grade 2: naming unitary and non-unitary fractions (list truncated in the extraction; verify).
+- Grade 3 Foundation Phase fractions: not yet extracted.
 
 ### Decimals
 
-- Grade 4 and 5: checked, no decimal expectation (decimals appear only in the Grade 6 column).
-- Grade 6: at least two decimal places; counting, comparing and adding; multiply by 10 and 100; problems in context.
-- Grade 7: not yet extracted (financial decimals are under money).
+- Grades 4 and 5: checked; no decimal expectation. Nothing is generated.
+- Grade 6: at least two decimal places (count, compare, add and subtract); multiply by 10 and 100; problems in context and in financial contexts.
+- Grade 7: count and compare to at least two decimal places. Calculations are **missing evidence** (not yet extracted). Financial contexts recorded.
 
 ### Percentages
 
-- Grade 6: percentages of whole numbers. Percentage change is not sourced.
-- Grade 7: percentages in financial contexts (CAPS SP, printed p14 = PDF p18).
-- Grades 4, 5 and 7 general percentages: not yet extracted.
+- Grade 6: percentages of whole numbers (page to confirm). Percentage change not sourced.
+- Grade 7: percentages in financial contexts (printed p14 = PDF p18). General percentage operations are missing evidence until checked on the rendered Grade 7 column.
 
-### Money and financial
+### Money and financial contexts
 
-- Grades 4–6: checked, no money or financial expectation in the Intermediate Phase text.
-- Grade 7: financial contexts "profit, loss, discount; budgets; accounts; loans; simple interest" (CAPS SP, printed p14 = PDF p18).
-- Whole cents: an application rule, not an official text. Founder to confirm.
+- **Grades 4 and 5:** financial contexts with whole numbers (Topic 1.1, Solving problems; printed p15 = PDF p20).
+- **Grade 6:** financial contexts with whole numbers and decimal fractions (same row).
+- **Grade 7:** profit, loss, discount; budgets; accounts; loans; simple interest, with whole numbers, percentages and decimal fractions (printed p14 = PDF p18).
+- Money is stored and paid as integer cents (founder decision, CRA5C.2). Helpers: `randToCents`, `centsToRandText`, and `percentOfCents` (half up, integer arithmetic).
 
 ### Notation
 
-- Grades 1–3: "learners are not expected to read or write fraction symbols" (CAPS FP, PDF p14). Recorded as an official restriction.
-- All grades: multiplication is written with ×, never a letter x between numbers (founder decision). Letters are for variables only.
-- Grades 4–7 symbol expectations beyond these: not yet extracted.
+- Grades 1–3: learners are not expected to read or write fraction symbols (PDF p14). Official restriction.
+- All grades: multiplication is written with ×, never a letter x between numbers (founder decision).
+- Other symbol expectations: not yet extracted.
 
-## Application candidates (not enforced, not curriculum)
+## Pizza Shop candidates
 
-These come from the Pizza Shop mapping. They are template choices, not official ceilings, and they stay `candidate_not_enforced` until the founder approves them:
+The Pizza Shop denominator ranges are kept as **provisional offline generator settings** (`APPLICATION_CANDIDATES`, status `provisional_offline`). They are not live curriculum permissions. Runtime lookup never returns them. The Grade 7 range of 2 to 12 is not sourced, although CAPS allows unrelated denominators from Grade 7.
 
-- Grade 4 same-denominator addition: denominators 3–8.
-- Grade 5 fraction templates: denominators 2–12.
-- Grade 6 related-denominator addition: 2, 3, 4, 6, 8, 10, 12.
-- Grade 7 unrelated-denominator addition: 2–12.
+## Afrikaans terminology
+
+`AFRIKAANS_TERMS` lists the KABV terms used for the rows above: finansiële kontekste, gewone breuke, desimale breuke, persentasies, minstens. Pages are to be confirmed on the rendered KABV file.
 
 ## Checks
 
-- `checkWholeNumber(grade, n)`: refuses a non-whole or negative number, refuses any number when no runtime limit is recorded (Grades 4–7 today), and refuses a number above the recorded range (Grades 1–3).
-- `randToCents("12.50")`: whole cents only. Refuses more than two decimal places, negatives and non-numbers.
+- `resolveNumeric(context)`: the lookup described above.
+- `checkWholeNumber(grade, n, operation?)`: fails closed.
+- `validateNumericRegistry()`: refuses an official limit without a quote or registered source; an official maximum without a value; an application limit without an approval or with an official source; an approval on an official rule; an unknown version id; a gap without a reason; duplicate policies; objective scope without codes.
+- `randToCents`, `centsToRandText`, `percentOfCents`: integer cents only.
 - `findAsciiMultiplication(text)`: flags a letter x between digits.
-- `validateNumericRegistry()`: refuses an official limit without a quote or source, an official limit whose source is not registered, a maximum without a value, a source id not in the registry or reference list, an application limit that claims an official source, a gap without a reason, duplicate policies, and objective scope without codes.
 
 ## Regression check of existing content
 
-- Grades 1–3: the existing guard `src/practice/maths/grade-range-guards.test.ts` checks numbers against the 100 / 200 / 1000 ceilings. Its cited source (KABV) is still not registered; the ceilings are now also sourced from the English CAPS file (CRA5C.1).
-- Grades 4–7: there is no runtime limit, so no generator output can be checked against one here. Nothing was changed.
-- Notation: a scan of `data/curriculum/grade*_maths_question_templates.json` for a letter x between digits found **no matches** in this pass. The 600 occurrences in an earlier audit (Grade 7, G7-T2-05-01) were **not re-verified** here and should be re-checked before anyone relies on either result.
+- Grades 1–3: the existing guard `src/practice/maths/grade-range-guards.test.ts` checks numbers against 100 / 200 / 1000. Those are now application safeguards, not official ceilings. Operation-specific checks (20 / 99 / 999) are not yet wired into the guard (CRA6).
+- Grades 4–7: no bound is recorded, so no generator output is checked against one.
+- Templates: the Practice Centre templates take their ranges as per-question parameters. This stage did not audit each question file's parameters against the proposed operation limits (CRA6).
+- Notation: no letter x between digits in `data/curriculum/grade*_maths_question_templates.json` in an earlier scan; the earlier 600 occurrences were not re-verified.
 
-## Gaps this leaves open (CRA6 or the founder)
+## Open items (CRA6 or the founder)
 
-1. Grade 1–3 fraction, decimal, percentage and money content not yet extracted from the CAPS Foundation Phase file.
-2. Grade 4–5 general percentages and Grade 4–6 notation beyond the rows recorded.
-3. Grade 7 fraction, decimal and general percentage content from CAPS SP Gr 7–9.
-4. Runtime limits for Grades 4–7: none is recorded, so no Grade 4–7 whole-number generation is permitted. The founder must approve an application limit or the curriculum reading must give one.
-5. Whether a 9-digit representation should apply to every Grade 6 whole-number question is a design choice, not decided here.
+1. Approve or reject the Grade 1 and 2 counting ranges as application safeguards (100, 200), and confirm the 20 / 99 / 999 operation ranges.
+2. Decide the Grade 4–7 operation bounds (proposed in `PROPOSED_OPERATION_LIMITS`), or leave generation blocked.
+3. Extract: Grade 3 fractions; Grade 1–2 money and decimal rows; Grade 7 decimal calculations; Grade 7 general percentages (Grade 7 column check); Grade 4–5 percentages; remaining symbol rows.
+4. Term-specific restrictions: none has been extracted. Every rule currently applies to all terms.
+5. Map operations to objective codes via the topic maps.
+6. Whether a curriculum version should link to each numeric policy. Grades 1–3 and 5 have no version record yet.
 
-## Pizza Shop compatibility review (read-only; mobile branch not edited)
+## Pizza Shop compatibility (read-only; mobile branch not edited)
 
-Reviewed on `origin/learners-mobile-development`: `data/curriculum/pizza-shop-objective-map.json`, `data/curriculum/pizza-shop-source-trace.json`, `docs/specs/pizza-shop-v2-ps2b2-source-trace.md`.
-
-Compatible:
-
-- Status is draft and traceability only (`DRAFT_TRACEABILITY_ONLY`, `PARTIAL_SOURCE_TRACE_NO_RELEASE`, `releaseAllowed: false`). That matches the not-activated design.
-- Objective codes are described as source references, not stable skill IDs. That matches the identifier policy.
-- The 2027 rows are marked as corroborated but not activated, and `year2027` is blocked pending CRA. Correct.
-- Candidate limits are described as template choices and are not runtime permissions. That matches this registry.
-
-Needs changing on their side (requests for ChatGPT, not edits here):
-
-1. **Commit mismatch.** The objective map cites source commit `f8b2e49…`; the source trace cites `2c2ed30…`. They should state one commit, or explain both.
-2. **Repository paths.** Some references use repo paths such as `docs/sources/2023-24_ATP_Mathematics_Grade_1.pdf`; others use web URLs. Every source the games rely on needs a repository path and a SHA-256. Web URLs cannot be checksummed.
-3. **"2026 ATP" label.** Their `sourceVersion: 2026 ATP` must map to the record id `legacy-2026-atp-db`. That record is grandfathered and holds 2023/24 content, so "2026 ATP" should not be read as the 2026 curriculum.
-4. **2027 ATP references.** The 2027 ATP PDFs are in the repository under `docs/sources/2027/`. The source trace should cite those files, not web pages.
-5. **Candidate parameters.** Their `params` (min/max) are generator candidates. They must be read from this registry once the founder approves them, not hard-coded in the mobile app.
-6. **Percentages.** Their note that a percentage of a whole number is not a final discounted price is a sound design point. The percentage rules are partly sourced (see Percentages above).
-
-Nothing in the Pizza Shop work was edited or released.
+Unchanged from CRA5C.1: status is draft and traceability only; objective codes are source references; candidate ranges are not permissions. Requests to the Pizza Shop team: one commit for the source trace; repository paths and checksums for every source the games rely on; "2026 ATP" maps to `legacy-2026-atp-db`; cite the 2027 PDFs under `docs/sources/2027/`; read candidate parameters from this registry once approved.
 
 ## What this does not do
 
 - No question, template, objective, skill identity or learner record changed.
-- No curriculum activated. No database change. No deployment.
+- No curriculum activated. No database change. No deployment. No change to `learners-mobile-development`.
 - No educator or founder approval recorded. Educator feedback is optional and is not a gate.

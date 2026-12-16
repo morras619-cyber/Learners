@@ -179,7 +179,15 @@ const S19_2026 = {
  * would change that record's frozen `sources`, which is not allowed (see FROZEN_FIELDS). Checked
  * by the same checksum test as the record sources.
  */
-export const REFERENCE_SOURCES = [CAPS_MATHS_FP_1_3, S19_2026] as const;
+const KABV_IP_4_6 = {
+  id: "kabv-if-wiskunde-4-6-2011",
+  title: "KABV Intermediate Phase Wiskunde Grade 4-6 (2011), Afrikaans translation of CAPS",
+  path: "docs/sources/KABV_IF_Wiskunde_Gr4-6_2011.pdf",
+  sha256: "6613d07e57aaf5c77556728a9275ee71d335f393cca1de1506bc74f47d360aa3",
+  role: "official_caps" as const,
+};
+
+export const REFERENCE_SOURCES = [CAPS_MATHS_FP_1_3, KABV_IP_4_6, S19_2026] as const;
 
 const NOT_YET_GATED = {
   sourcesVerified: true,
