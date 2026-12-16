@@ -6,9 +6,9 @@
  * it is for learners, which school term it belongs to, and what the app may do that day.
  *
  * What the rest of the app may rely on:
- * - New curriculum content is introduced only on a day where `newContentAllowed` is true:
- *   a term day that is an instructional weekday or a weekend day inside a term. Never on a
- *   public holiday, special school holiday, administrative day or school holiday.
+ * - New curriculum content is introduced only on an instructional day (`newContentAllowed`):
+ *   a weekday inside a term that is not a public holiday, special school holiday or
+ *   administrative day. Weekends and holidays offer optional revision instead.
  * - Holidays never remove access: games and the Practice Centre stay open, and optional
  *   revision is offered. Nothing here penalises a learner for days without activity.
  * - Memory checks (7 and 21 days) are counted in elapsed calendar days by the learning engine,
@@ -19,7 +19,7 @@ import { SCHOOL_CALENDARS, type SchoolCalendarYear, type TermNumber } from "./sc
 export type DayKind =
   /** A weekday inside a school term, not a holiday, special or administrative day. */
   | "instructional"
-  /** A Saturday or Sunday. Its term is still given, so new content can be planned for it. */
+  /** A Saturday or Sunday. Its term is still given, but it never introduces new content. */
   | "weekend"
   /** A national public holiday (observed dates included). */
   | "public_holiday"
@@ -37,7 +37,8 @@ export type DayInfo = {
   kind: DayKind;
   /** The school term the day falls in, or null in a holiday or outside the year's terms. */
   term: TermNumber | null;
-  /** True only on a term day that is not a holiday, special or administrative day. */
+  /** True only on an instructional day (a term weekday that is not a holiday, special or
+   * administrative day). Weekends and holidays never introduce new content. */
   newContentAllowed: boolean;
   /** Optional revision is offered on every day that is not a new-content day. */
   revisionOffered: boolean;
@@ -106,11 +107,13 @@ export function dayKind(day: string): DayKind {
 export function dayInfo(day: string): DayInfo {
   const kind = dayKind(day);
   const term = termForDay(day);
-  const newContentAllowed = term !== null && (kind === "instructional" || kind === "weekend");
+  // CRA5B.1: new content only on instructional days. Weekends (even inside a term) and holidays
+  // offer revision instead.
+  const newContentAllowed = kind === "instructional";
   return { day, kind, term, newContentAllowed, revisionOffered: !newContentAllowed };
 }
 
-/** Whether new curriculum content may be introduced on this day. */
+/** Whether new curriculum content may be introduced on this day (instructional days only). */
 export function allowsNewContent(day: string): boolean {
   return dayInfo(day).newContentAllowed;
 }

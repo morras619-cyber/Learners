@@ -35,7 +35,7 @@ Checked in this order:
 
 `dayInfo(day)` returns the kind, the term number (or null), `newContentAllowed` and `revisionOffered`.
 
-- New content: only on an instructional day, or a weekend day inside a term.
+- New content: only on an instructional day. Weekends, including weekends inside a term, get revision only (CRA5B.1).
 - Revision: offered on every other day.
 
 ## Official totals (checked by tests)

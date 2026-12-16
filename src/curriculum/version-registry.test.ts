@@ -4,19 +4,27 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CURRICULUM_VERSION_REGISTRY } from "./version-registry-data";
 import {
+  GATE_NAMES,
   activationBlockers,
   activeVersionFor,
   changedFrozenFields,
   firstLearnerDay,
+  frozenPart,
   isBeforeFirstSchoolDay,
+  isGrandfathered,
+  isUsable,
   parentLabel,
-  revisionOnlyOn,
+  planRollback,
+  resolveForLearner,
   validateRegistry,
   type CurriculumVersionRecord,
+  type FrozenPart,
 } from "./version-registry";
 
 const ROOT = process.cwd();
 const REGISTRY = CURRICULUM_VERSION_REGISTRY;
+const LEGACY_ID = "legacy-2026-atp-db";
+const BASELINE_PATH = join(ROOT, "src/curriculum/version-registry.baseline.json");
 
 const NOTHING_PASSED = {
   sourcesVerified: false,
@@ -45,6 +53,13 @@ function fullyApproved(overrides: Partial<CurriculumVersionRecord> = {}): Curric
   };
 }
 
+/** The same record, but with its gates and status left as they are in the registry. */
+function draftButActive(overrides: Partial<CurriculumVersionRecord> = {}): CurriculumVersionRecord {
+  return fullyApproved({ status: "draft", gates: { ...NOTHING_PASSED }, ...overrides });
+}
+
+const legacy = () => REGISTRY.find((r) => r.id === LEGACY_ID)!;
+
 describe("registry data", () => {
   it("is valid against the schema and the structural rules", () => {
     expect(validateRegistry(REGISTRY)).toEqual([]);
@@ -52,7 +67,7 @@ describe("registry data", () => {
 
   it("has the frozen set of record ids (no silent renames or removals)", () => {
     expect(REGISTRY.map((r) => r.id)).toEqual([
-      "legacy-2026-atp-db",
+      LEGACY_ID,
       "caps-2027-g4-ss",
       "caps-2027-g5-ss",
       "caps-2027-g6-ss",
@@ -75,11 +90,11 @@ describe("registry data", () => {
   });
 
   it("keeps the legacy database version live under its existing name, and not renamed", () => {
-    const legacy = REGISTRY.find((r) => r.id === "legacy-2026-atp-db")!;
-    expect(legacy.dbName).toBe("2026 ATP");
-    expect(legacy.isActive).toBe(true);
-    expect(legacy.legacyLive).toBe(true);
-    expect(parentLabel(legacy)).toBeNull();
+    const l = legacy();
+    expect(l.dbName).toBe("2026 ATP");
+    expect(l.isActive).toBe(true);
+    expect(isGrandfathered(l)).toBe(true);
+    expect(parentLabel(l)).toBeNull();
   });
 
   it("sets no 2027 record active, approved or gated beyond source verification", () => {
@@ -103,12 +118,20 @@ describe("registry data", () => {
   it("does not claim educator approval anywhere", () => {
     for (const r of REGISTRY) expect(r.gates.educatorReviewed).toBe(false);
   });
+
+  it("classifies the Grade 4 Maths topic map as internal, never as an official ATP", () => {
+    const provisional = REGISTRY.find((r) => r.id === "caps-2027-g4-maths-provisional")!;
+    const topicMap = provisional.sources.find((s) => s.path.endsWith(".xlsx"))!;
+    expect(topicMap.role).toBe("internal_topic_map");
+    expect(provisional.sources.some((s) => s.role === "official_atp")).toBe(false);
+    expect(activationBlockers(provisional).join(" ")).toMatch(/no official curriculum document/);
+  });
 });
 
 describe("which version learners see", () => {
   it("gives the legacy 2026 version to 2026 grade 4 Social Sciences, and nothing for 2030", () => {
     expect(activeVersionFor(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2026 })?.id).toBe(
-      "legacy-2026-atp-db",
+      LEGACY_ID,
     );
     expect(activeVersionFor(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2030 })).toBeNull();
   });
@@ -122,13 +145,12 @@ describe("which version learners see", () => {
   });
 
   it("does not fall back to another year", () => {
-    // 2027 has no active version, so 2026 content must not be shown for 2027.
     expect(
       activeVersionFor(REGISTRY, { grade: 6, subject: "MATH", academicYear: 2027 }),
     ).toBeNull();
   });
 
-  it("refuses a registry with two active versions for the same grade, subject and year", () => {
+  it("refuses a registry with two usable versions for the same grade, subject and year", () => {
     const two = [fullyApproved({ id: "a-2027-x" }), fullyApproved({ id: "b-2027-x" })];
     expect(() => activeVersionFor(two, { grade: 6, subject: "MATH", academicYear: 2027 })).toThrow(
       /More than one active version/,
@@ -136,12 +158,88 @@ describe("which version learners see", () => {
   });
 });
 
-describe("the parent-facing label", () => {
-  it("shows '2027 CAPS/KABV' only for an active, fully approved version", () => {
-    expect(parentLabel(fullyApproved())).toBe("2027 CAPS/KABV");
+describe("activation safeguards (CRA5B.1): selection enforces every gate", () => {
+  const q = { grade: 6, subject: "MATH", academicYear: 2027 };
+
+  it("positive control: a fully approved, active, sourced record is selected", () => {
+    expect(activeVersionFor([fullyApproved()], q)?.id).toBe("test-2027-g6-maths");
+    expect(isUsable(fullyApproved())).toBe(true);
   });
 
-  it("shows no official label while any gate is open or the record is not active", () => {
+  it("never selects a new record just because isActive is true", () => {
+    expect(activeVersionFor([draftButActive()], q)).toBeNull();
+    expect(isUsable(draftButActive())).toBe(false);
+  });
+
+  it("never selects an approved record while any single gate is still open", () => {
+    for (const gate of GATE_NAMES) {
+      const rec = fullyApproved({ gates: { ...ALL_PASSED, [gate]: false } });
+      expect(activeVersionFor([rec], q), `gate ${gate}`).toBeNull();
+    }
+  });
+
+  it("never selects an approved, gated record that has no official source", () => {
+    const internalOnly = fullyApproved({
+      sources: fullyApproved().sources.map((s) => ({ ...s, role: "internal_topic_map" as const })),
+    });
+    expect(activeVersionFor([internalOnly], q)).toBeNull();
+    expect(activationBlockers(internalOnly).join(" ")).toMatch(/no official curriculum document/);
+  });
+
+  it("never selects a record with missing sources, even if everything else passes", () => {
+    const missing = fullyApproved({ missingSources: ["a source the founder has not registered"] });
+    expect(activeVersionFor([missing], q)).toBeNull();
+  });
+
+  it("never selects a retired record, even if it is still marked active", () => {
+    expect(activeVersionFor([fullyApproved({ status: "retired" })], q)).toBeNull();
+    expect(validateRegistry([fullyApproved({ status: "retired" })]).join(" ")).toMatch(
+      /retired version cannot be active/,
+    );
+  });
+
+  it("does not let a legacyLive flag bypass the gates (schema rejects it, selection ignores it)", () => {
+    const bypass = { ...draftButActive(), legacyLive: true } as unknown as CurriculumVersionRecord;
+    expect(validateRegistry([bypass]).join(" ")).toMatch(/legacyLive/);
+    expect(activeVersionFor([bypass], q)).toBeNull();
+    expect(isGrandfathered(bypass)).toBe(false);
+  });
+
+  it("does not grandfather a copy of the legacy record under a new id or database name", () => {
+    const copy = { ...legacy(), id: "legacy-2026-copy", dbName: "2026 ATP copy" };
+    expect(isUsable(copy)).toBe(false);
+    expect(activeVersionFor([copy], { grade: 4, subject: "SSH", academicYear: 2026 })).toBeNull();
+    expect(validateRegistry([copy]).join(" ")).toMatch(/cannot be activated/);
+  });
+
+  it("reserves the legacy id: the same id with another database name is rejected", () => {
+    expect(validateRegistry([{ ...legacy(), dbName: "2026 ATP copy" }]).join(" ")).toMatch(
+      /reserved for the grandfathered/,
+    );
+  });
+
+  it("grandfathers only the exact legacy record, not a record of the same year", () => {
+    const sameYear = draftButActive({
+      id: "other-2026-ss",
+      academicYear: 2026,
+      grades: [4],
+      subjects: ["SSH"],
+      dbName: "2026 ATP other",
+    });
+    expect(
+      activeVersionFor([sameYear], { grade: 4, subject: "SSH", academicYear: 2026 }),
+    ).toBeNull();
+  });
+
+  it("a registry that makes an unusable record active fails validation", () => {
+    expect(validateRegistry([draftButActive({ isActive: true })]).join(" ")).toMatch(
+      /cannot be activated/,
+    );
+  });
+
+  it("gives the official label only to a usable version", () => {
+    expect(parentLabel(fullyApproved())).toBe("2027 CAPS/KABV");
+    expect(parentLabel(draftButActive())).toBeNull();
     expect(parentLabel(fullyApproved({ isActive: false }))).toBeNull();
     expect(parentLabel(fullyApproved({ status: "in_review" }))).toBeNull();
     expect(
@@ -153,8 +251,7 @@ describe("the parent-facing label", () => {
   });
 
   it("never shows a label for the legacy record", () => {
-    const legacy = REGISTRY.find((r) => r.legacyLive)!;
-    expect(parentLabel({ ...legacy, status: "approved", gates: { ...ALL_PASSED } })).toBeNull();
+    expect(parentLabel({ ...legacy(), status: "approved", gates: { ...ALL_PASSED } })).toBeNull();
   });
 });
 
@@ -185,9 +282,13 @@ describe("validation catches bad records", () => {
     expect(validateRegistry([bad]).join(" ")).toMatch(/path/);
   });
 
+  it("rejects a source role that is not one of the known roles", () => {
+    const bad = { ...good, sources: [{ ...good.sources[0]!, role: "atp" }] };
+    expect(validateRegistry([bad]).join(" ")).toMatch(/role/);
+  });
+
   it("rejects two records with the same database name", () => {
-    const legacy = REGISTRY.find((r) => r.legacyLive)!;
-    expect(validateRegistry([legacy, { ...legacy, id: "legacy-2026-copy" }]).join(" ")).toMatch(
+    expect(validateRegistry([legacy(), { ...legacy(), id: "legacy-2026-copy" }]).join(" ")).toMatch(
       /duplicate database name/,
     );
   });
@@ -209,18 +310,116 @@ describe("historical records are never overwritten", () => {
     ).toEqual(["sources"]);
   });
 
+  it("reports a source role change as a frozen change", () => {
+    const before = REGISTRY.find((r) => r.id === "caps-2027-g6-maths")!;
+    const reclassified = {
+      ...before,
+      sources: before.sources.map((s, i) =>
+        i === 0 ? { ...s, role: "internal_topic_map" as const } : s,
+      ),
+    };
+    expect(changedFrozenFields(before, reclassified)).toEqual(["sources"]);
+  });
+
   it("does not count status, gates or notes as frozen", () => {
     const before = REGISTRY.find((r) => r.id === "caps-2027-g6-maths")!;
+    const after: CurriculumVersionRecord = {
+      ...before,
+      status: "approved",
+      isActive: true,
+      gates: { ...ALL_PASSED },
+      notes: ["new note"],
+      missingSources: [],
+    };
+    expect(changedFrozenFields(before, after)).toEqual([]);
+  });
+
+  it("matches every committed baseline entry: no record is changed or removed", () => {
+    const baseline = JSON.parse(readFileSync(BASELINE_PATH, "utf8")) as FrozenPart[];
+    expect(baseline.length).toBeGreaterThan(0);
+    for (const entry of baseline) {
+      const current = REGISTRY.find((r) => r.id === entry.id);
+      expect(current, `baseline record ${entry.id} was removed`).toBeDefined();
+      expect(changedFrozenFields(entry, frozenPart(current!)), `${entry.id} changed`).toEqual([]);
+    }
+  });
+
+  it("has a baseline entry for every record in the registry as it stands at CRA5B.1", () => {
+    const baseline = JSON.parse(readFileSync(BASELINE_PATH, "utf8")) as FrozenPart[];
+    expect(baseline.map((b) => b.id).sort()).toEqual(REGISTRY.map((r) => r.id).sort());
+  });
+});
+
+describe("resolving what a learner sees, and rollback", () => {
+  const twentySevenActive = (): CurriculumVersionRecord[] => [
+    ...REGISTRY,
+    fullyApproved({ id: "caps-2027-g6-maths-approved" }),
+  ];
+  const q27 = { grade: 6, subject: "MATH", academicYear: 2027 };
+
+  it("returns the active version for the same year", () => {
+    const out = resolveForLearner(twentySevenActive(), { ...q27, day: "2027-02-01" });
+    expect(out).toMatchObject({
+      outcome: "active",
+      version: { id: "caps-2027-g6-maths-approved" },
+    });
+  });
+
+  it("offers revision only before the first school day when no 2027 version is usable", () => {
+    expect(resolveForLearner(REGISTRY, { ...q27, day: "2027-01-05" })).toEqual({
+      outcome: "revision_only",
+      reason: "before_first_school_day",
+    });
+  });
+
+  it("says nothing is available once school has started and no 2027 version is usable", () => {
+    expect(resolveForLearner(REGISTRY, { ...q27, day: "2027-02-01" })).toEqual({
+      outcome: "not_available",
+      reason: "no_usable_version",
+    });
+  });
+
+  it("rollback switches the version off and nothing else changes", () => {
+    const before = twentySevenActive();
+    const after = planRollback(before, "caps-2027-g6-maths-approved");
+    const rolled = after.find((r) => r.id === "caps-2027-g6-maths-approved")!;
+    expect(rolled.isActive).toBe(false);
     expect(
-      changedFrozenFields(before, {
-        ...before,
-        status: "approved",
-        isActive: true,
-        gates: { ...ALL_PASSED },
-        notes: ["new note"],
-        missingSources: [],
-      }),
+      changedFrozenFields(
+        before.find((r) => r.id === rolled.id)!,
+        rolled,
+      ),
     ).toEqual([]);
+    expect(after.filter((r) => r.isActive).map((r) => r.id)).toEqual(
+      before.filter((r) => r.isActive && r.id !== rolled.id).map((r) => r.id),
+    );
+    expect(before.find((r) => r.id === "caps-2027-g6-maths-approved")!.isActive).toBe(true);
+  });
+
+  it("after rollback, 2027 is never replaced by the 2026 version", () => {
+    const after = planRollback(twentySevenActive(), "caps-2027-g6-maths-approved");
+    const out = resolveForLearner(after, {
+      grade: 4,
+      subject: "SSH",
+      academicYear: 2027,
+      day: "2027-02-01",
+    });
+    expect(out.outcome).toBe("not_available");
+    const sixth = resolveForLearner(after, { ...q27, day: "2027-02-01" });
+    expect(sixth.outcome).toBe("not_available");
+  });
+
+  it("rollback refuses a version that is not active, or that does not exist", () => {
+    expect(() => planRollback(REGISTRY, "caps-2027-g6-maths")).toThrow(/not active/);
+    expect(() => planRollback(REGISTRY, "no-such-version")).toThrow(/No version/);
+  });
+
+  it("rollback keeps the legacy 2026 record's history: its id and name stay the same", () => {
+    const after = planRollback(
+      [...REGISTRY, fullyApproved({ id: "caps-2027-g6-maths-approved" })],
+      "caps-2027-g6-maths-approved",
+    );
+    expect(after.find((r) => r.id === LEGACY_ID)).toEqual(legacy());
   });
 });
 
@@ -239,24 +438,37 @@ describe("the 2026–2027 transition and optional revision", () => {
     expect(isBeforeFirstSchoolDay(2028, "2027-01-05")).toBe(false);
   });
 
-  it("offers revision-only before the 2027 first school day while 2027 is not active", () => {
-    expect(
-      revisionOnlyOn(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2027, day: "2027-01-05" }),
-    ).toBe(true);
-    expect(
-      revisionOnlyOn(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2027, day: "2027-02-01" }),
-    ).toBe(false);
-  });
-
   it("does not offer 2027 revision in years with no data", () => {
     expect(
-      revisionOnlyOn(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2030, day: "2030-01-05" }),
-    ).toBe(false);
+      resolveForLearner(REGISTRY, {
+        grade: 4,
+        subject: "SSH",
+        academicYear: 2030,
+        day: "2030-01-05",
+      }).outcome,
+    ).toBe("not_available");
   });
 
   it("keeps 2026 usable through the transition", () => {
     expect(
-      revisionOnlyOn(REGISTRY, { grade: 4, subject: "SSH", academicYear: 2026, day: "2026-01-05" }),
-    ).toBe(false); // the legacy 2026 version is active, so learners keep their normal app
+      resolveForLearner(REGISTRY, {
+        grade: 4,
+        subject: "SSH",
+        academicYear: 2026,
+        day: "2026-01-05",
+      }).outcome,
+    ).toBe("active");
+  });
+});
+
+describe("calendar-only sources do not approve curriculum (CRA5B.1)", () => {
+  it("a record whose only official source is the gazette calendar cannot be activated", () => {
+    const calendarOnly = fullyApproved({
+      sources: fullyApproved().sources.filter((s) => s.role === "official_calendar"),
+    });
+    expect(calendarOnly.sources.length).toBeGreaterThan(0);
+    expect(
+      activeVersionFor([calendarOnly], { grade: 6, subject: "MATH", academicYear: 2027 }),
+    ).toBeNull();
   });
 });

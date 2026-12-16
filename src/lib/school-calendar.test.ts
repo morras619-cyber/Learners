@@ -196,9 +196,11 @@ describe("weekend behaviour", () => {
     }
   });
 
-  it("allows new content on a weekend inside a term, but not on one outside", () => {
+  it("allows no new content on a weekend, even inside a term (CRA5B.1)", () => {
     expect(dayKind("2027-04-10")).toBe("weekend");
-    expect(allowsNewContent("2027-04-10")).toBe(true);
+    expect(termForDay("2027-04-10")).toBe(2);
+    expect(allowsNewContent("2027-04-10")).toBe(false);
+    expect(dayInfo("2027-04-10").revisionOffered).toBe(true);
     expect(dayKind("2027-03-20")).toBe("weekend");
     expect(termForDay("2027-03-20")).toBeNull();
     expect(allowsNewContent("2027-03-20")).toBe(false);
@@ -207,7 +209,7 @@ describe("weekend behaviour", () => {
 });
 
 describe("new content and revision", () => {
-  it("allows new content only on instructional and in-term weekend days", () => {
+  it("allows new content only on instructional days", () => {
     expect(allowsNewContent("2027-01-13")).toBe(true);
     expect(allowsNewContent("2027-04-08")).toBe(true);
     expect(allowsNewContent("2027-04-27")).toBe(false); // Freedom Day
@@ -222,6 +224,14 @@ describe("new content and revision", () => {
     expect(dayInfo("2027-04-26").revisionOffered).toBe(true);
     expect(dayInfo("2027-12-09").revisionOffered).toBe(true);
     expect(dayInfo("2027-04-08").revisionOffered).toBe(false);
+  });
+
+  it("allows new content on exactly the instructional days, for 2026 and 2027", () => {
+    for (const year of [2026, 2027]) {
+      for (const d of yearDays(year)) {
+        expect(allowsNewContent(d)).toBe(dayKind(d) === "instructional");
+      }
+    }
   });
 
   it("allows no new content on any day outside the terms of 2026 or 2027", () => {

@@ -9,6 +9,9 @@
  * - Every source has a path in the repository and its SHA-256 checksum. The test suite checks
  *   each checksum against the file, so a changed source file is noticed.
  * - `isActive` says whether learners see the version. Nothing in CRA5B sets a 2027 record active.
+ *   Being active is not enough: `activeVersionFor` also checks status, gates and official sources.
+ * - Source roles: `official_*` for documents the DBE or the gazette published; `internal_topic_map`
+ *   for spreadsheets this project built from them. An internal file never satisfies an approval gate.
  * - Gates are set only by the people named in them: educator review by an educator, founder
  *   approval by the founder. Code never sets them.
  */
@@ -19,7 +22,7 @@ const CAPS_SS_4_6 = {
   title: "CAPS Social Sciences Intermediate Phase Grades 4-6 (2011)",
   path: "docs/sources/caps/CAPS_IP_Social_Sciences_Gr4-6_2011.pdf",
   sha256: "8f3d900799c699ba95aa86a38182948fcd970288c4c933006e59ab0122846222",
-  role: "caps" as const,
+  role: "official_caps" as const,
 };
 
 const CAPS_MATHS_4_6 = {
@@ -27,7 +30,7 @@ const CAPS_MATHS_4_6 = {
   title: "CAPS Mathematics Intermediate Phase Grades 4-6 (2011)",
   path: "docs/sources/CAPS_IP_Mathematics_Gr4-6_2011.pdf",
   sha256: "7fec668a6d3b0ed4ae6974a9739970a2128a80553589f682ff5d5bffc02a783e",
-  role: "caps" as const,
+  role: "official_caps" as const,
 };
 
 const CAPS_MATHS_7_9 = {
@@ -35,7 +38,7 @@ const CAPS_MATHS_7_9 = {
   title: "CAPS Mathematics Senior Phase Grades 7-9 (2011)",
   path: "docs/sources/caps/CAPS_SP_Mathematics_Gr7-9_2011.pdf",
   sha256: "64dcd19ee1d67109ff4172d9b098259954a2e77a55aeae0d11ee7ec033b0d8f8",
-  role: "caps" as const,
+  role: "official_caps" as const,
 };
 
 const GAZETTE_2027 = {
@@ -43,7 +46,7 @@ const GAZETTE_2027 = {
   title: "2027 Calendar for Public Schools, Government Gazette No. 52178",
   path: "docs/sources/calendar/Gazette_52178_2027_School_Calendar.pdf",
   sha256: "342efede8a3061f134442e0c5beaf64f47b44eb26ec14c5d9cf04a57ad2e551a",
-  role: "calendar" as const,
+  role: "official_calendar" as const,
 };
 
 const GAZETTE_2026 = {
@@ -51,7 +54,7 @@ const GAZETTE_2026 = {
   title: "2026 Calendar for Public Schools, Government Gazette No. 52177",
   path: "docs/sources/calendar/Gazette_52177_2026_School_Calendar.pdf",
   sha256: "4fdea7b7be5d844e1982be98746a1199184ae173486fa22a0259d3e11c1efb96",
-  role: "calendar" as const,
+  role: "official_calendar" as const,
 };
 
 const ATP_2027 = {
@@ -60,49 +63,49 @@ const ATP_2027 = {
     title: "2027 Annual Teaching Plan, Mathematics Grade 6",
     path: "docs/sources/2027/2027_ATP_Mathematics_Grade_6.pdf",
     sha256: "ae3c224dc611743e7f0bf3bb03e16c8727f6ea5e6f6a2a6f3fa19ab2cbca3462",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   maths7: {
     id: "atp-2027-maths-7",
     title: "2027 Annual Teaching Plan, Mathematics Grade 7",
     path: "docs/sources/2027/2027_ATP_Mathematics_Grade_7.pdf",
     sha256: "828d5629ac2dced9466571417730a78a7e7c28b329fd5b2b0c47fc34648c09f7",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   ss4: {
     id: "atp-2027-ss-4",
     title: "2027 Annual Teaching Plan, Social Sciences Grade 4",
     path: "docs/sources/2027/2027_ATP_Social_Sciences_Grade_4.pdf",
     sha256: "30fa359694e6842e3fa5ffff268b6a8a7c16c5a4851c6fa89ff40efc2d5fef1e",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   ss5: {
     id: "atp-2027-ss-5",
     title: "2027 Annual Teaching Plan, Social Sciences Grade 5",
     path: "docs/sources/2027/2027_ATP_Social_Sciences_Grade_5.pdf",
     sha256: "7cfabbe6bacbb05481861e3f74119aef81022d8f13e22424585b79bbd7768557",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   ss6: {
     id: "atp-2027-ss-6",
     title: "2027 Annual Teaching Plan, Social Sciences Grade 6",
     path: "docs/sources/2027/2027_ATP_Social_Sciences_Grade_6.pdf",
     sha256: "4b1221346aca37a46b40374b150e11808f95c0035c988c9729d0a0db00fd0746",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   ss7: {
     id: "atp-2027-ss-7",
     title: "2027 Annual Teaching Plan, Social Sciences Grade 7",
     path: "docs/sources/2027/2027_ATP_Social_Sciences_Grade_7.pdf",
     sha256: "5bc4a5c5487b15930ea0fec4cc2781329ea5675faccb06e0e8cd3905d958434a",
-    role: "atp" as const,
+    role: "official_atp" as const,
   },
   ssPoa: {
     id: "poa-2027-ss-4-9",
     title: "2027 Programme of Assessment, Social Sciences Grades 4-9",
     path: "docs/sources/2027/2027_Programme_of_Assessment_Social_Sciences_Gr4-9.pdf",
     sha256: "8b472c8469aefc369a3c0b0abfaf522a35d4788f010db63a6d8ce6a4b02aa5cd",
-    role: "programme_of_assessment" as const,
+    role: "official_programme_of_assessment" as const,
   },
 };
 
@@ -142,7 +145,6 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
     missingSources: [],
     status: "draft",
     isActive: true,
-    legacyLive: true,
     gates: {
       sourcesVerified: false,
       contentAudited: false,
@@ -261,7 +263,7 @@ export const CURRICULUM_VERSION_REGISTRY: readonly CurriculumVersionRecord[] = [
         title: "Grade 4 Mathematics 2026 ATP topic map (repository file)",
         path: "data/curriculum/grade4_maths_2026_atp_topic_map.xlsx",
         sha256: "66b6595f7c4bbf4a59faee9059e53589e4beadd710f15e9d4aceea2bed20759e",
-        role: "atp",
+        role: "internal_topic_map",
       },
       GAZETTE_2027,
     ],

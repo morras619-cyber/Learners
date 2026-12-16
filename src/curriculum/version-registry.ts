@@ -1,14 +1,18 @@
 /**
- * Curriculum versioning rules (CRA5B). Pure functions over the registry in
+ * Curriculum versioning rules (CRA5B, corrected in CRA5B.1). Pure functions over the registry in
  * `version-registry-data.ts`. No database, no clock, no environment variables.
  *
  * Three things are kept apart:
  * - the academic year a version applies to ("2027"),
- * - the source document family it was built from ("2027 ATP", "2023/24 ATP", "2026 ATP retained"),
+ * - the source documents it was built from (official documents and internal topic maps),
  * - the version record itself, with an immutable id and its own approval state.
  *
- * A version can be used by learners only when it is `isActive`, `approved`, and every gate
- * is passed. Nothing falls back to another year, and no version is ever overwritten.
+ * A version reaches learners only when ALL of these hold, checked here in `isUsable`:
+ * - it is `isActive`, and not `retired`,
+ * - and either it is the one explicitly grandfathered legacy record (`GRANDFATHERED`), or it is
+ *   `approved`, every gate has passed, it has at least one official source, and no source is missing.
+ *
+ * Nothing falls back to another year, and no version is ever overwritten.
  */
 import { z } from "zod";
 import { assertCalendarDay, calendarForYear } from "@/lib/school-calendar";
@@ -16,7 +20,26 @@ import { assertCalendarDay, calendarForYear } from "@/lib/school-calendar";
 export const VERSION_STATUSES = ["draft", "in_review", "approved", "retired"] as const;
 export type VersionStatus = (typeof VERSION_STATUSES)[number];
 
-export const SOURCE_ROLES = ["atp", "programme_of_assessment", "caps", "calendar"] as const;
+/**
+ * Official documents are published by the DBE or the Government Gazette. `internal_topic_map`
+ * is a spreadsheet this project built from them: useful, but never an official source.
+ */
+export const SOURCE_ROLES = [
+  "official_atp",
+  "official_programme_of_assessment",
+  "official_caps",
+  "official_calendar",
+  "internal_topic_map",
+] as const;
+export type SourceRole = (typeof SOURCE_ROLES)[number];
+
+/** Official documents that define curriculum content. A calendar does not count towards approval. */
+export const CURRICULUM_SOURCE_ROLES = [
+  "official_atp",
+  "official_programme_of_assessment",
+  "official_caps",
+] as const;
+export type CurriculumSourceRole = (typeof CURRICULUM_SOURCE_ROLES)[number];
 
 const SHA256 = /^[0-9a-f]{64}$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -36,29 +59,51 @@ const GatesSchema = z.object({
   founderApproved: z.boolean(),
 });
 
-export const VersionRecordSchema = z.object({
-  id: z.string().regex(ID),
-  academicYear: z.number().int().min(2000).max(2100),
-  grades: z.array(z.number().int().min(1).max(7)).min(1),
-  subjects: z.array(z.string().min(2)).min(1),
-  sourceAtp: z.string().min(1),
-  sources: z.array(SourceSchema),
-  missingSources: z.array(z.string()),
-  status: z.enum(VERSION_STATUSES),
-  isActive: z.boolean(),
-  legacyLive: z.boolean().optional(),
-  gates: GatesSchema,
-  dbName: z.string().optional(),
-  notes: z.array(z.string()),
-});
+/**
+ * `.strict()`: any key this schema does not know (for example a `legacyLive` flag on a new
+ * record) makes the record invalid. A new record cannot carry special status.
+ */
+export const VersionRecordSchema = z
+  .object({
+    id: z.string().regex(ID),
+    academicYear: z.number().int().min(2000).max(2100),
+    grades: z.array(z.number().int().min(1).max(7)).min(1),
+    subjects: z.array(z.string().min(2)).min(1),
+    sourceAtp: z.string().min(1),
+    sources: z.array(SourceSchema),
+    missingSources: z.array(z.string()),
+    status: z.enum(VERSION_STATUSES),
+    isActive: z.boolean(),
+    gates: GatesSchema,
+    dbName: z.string().optional(),
+    notes: z.array(z.string()),
+  })
+  .strict();
 export type CurriculumVersionRecord = z.infer<typeof VersionRecordSchema>;
 
 /**
- * Fields that must never change once a record exists. A correction is a new record with a new
+ * The only record that may be active without passing the gates: the live 2026 content already in
+ * the database, kept working unchanged. The match is exact on id, database name and academic
+ * year. No other record can claim this exception, and a record that reuses this id with any other
+ * database name is rejected by `validateRegistry`.
+ */
+export const GRANDFATHERED = [
+  { id: "legacy-2026-atp-db", dbName: "2026 ATP", academicYear: 2026 },
+] as const;
+
+export function isGrandfathered(r: CurriculumVersionRecord): boolean {
+  return GRANDFATHERED.some(
+    (g) => g.id === r.id && g.dbName === r.dbName && g.academicYear === r.academicYear,
+  );
+}
+
+/**
+ * Frozen fields must never change once a record exists. A correction is a new record with a new
  * id, and the old record stays as it was (history is kept, learner records point at it).
  */
 export const FROZEN_FIELDS = ["id", "academicYear", "grades", "subjects", "sources"] as const;
 export type FrozenField = (typeof FROZEN_FIELDS)[number];
+export type FrozenPart = Pick<CurriculumVersionRecord, FrozenField>;
 
 /** The gates a version must pass before it can be activated. */
 export const GATE_NAMES = [
@@ -68,7 +113,10 @@ export const GATE_NAMES = [
   "founderApproved",
 ] as const;
 
-/** The reasons a record cannot be activated. An empty list means it can. */
+/**
+ * The reasons a record cannot be activated. An empty list means it can. Grandfathered records
+ * are not judged by these rules (see `isUsable`).
+ */
 export function activationBlockers(r: CurriculumVersionRecord): string[] {
   const out: string[] = [];
   if (r.status !== "approved") out.push(`status is ${r.status}, not approved`);
@@ -76,22 +124,37 @@ export function activationBlockers(r: CurriculumVersionRecord): string[] {
     if (!r.gates[g]) out.push(`gate "${g}" not passed`);
   }
   if (r.sources.length === 0) out.push("no source documents");
+  else if (!r.sources.some((s) => CURRICULUM_SOURCE_ROLES.includes(s.role as CurriculumSourceRole)))
+    out.push(
+      "no official curriculum document (ATP, programme of assessment or CAPS); a calendar or an internal topic map does not count",
+    );
   if (r.missingSources.length > 0) out.push(`missing sources: ${r.missingSources.length}`);
   return out;
 }
 
 /**
- * The parent-facing curriculum label. Only an active, fully approved version gets the official
- * label ("2027 CAPS/KABV"); everything else keeps the label the app already shows.
+ * Whether learners may use this record right now. This is the single place where the approval
+ * gates are enforced for selection. `isActive` alone is never enough.
  */
-export function parentLabel(r: CurriculumVersionRecord): string | null {
-  if (!r.isActive || r.legacyLive) return null;
-  return activationBlockers(r).length === 0 ? `${r.academicYear} CAPS/KABV` : null;
+export function isUsable(r: CurriculumVersionRecord): boolean {
+  if (!r.isActive || r.status === "retired") return false;
+  if (isGrandfathered(r)) return true;
+  return activationBlockers(r).length === 0;
 }
 
 /**
- * The one active version for a grade, subject and academic year, or null. It never falls back
- * to another year. Two active records for the same grade and subject are an error.
+ * The parent-facing curriculum label. Only a usable, fully approved version gets the official
+ * label ("2027 CAPS/KABV"). The grandfathered legacy record never gets it.
+ */
+export function parentLabel(r: CurriculumVersionRecord): string | null {
+  if (isGrandfathered(r)) return null;
+  return isUsable(r) ? `${r.academicYear} CAPS/KABV` : null;
+}
+
+/**
+ * The one usable version for a grade, subject and academic year, or null. It never falls back
+ * to another year. An active record that fails any gate is simply not returned. Two usable
+ * records for the same grade and subject are an error.
  */
 export function activeVersionFor(
   records: readonly CurriculumVersionRecord[],
@@ -99,10 +162,10 @@ export function activeVersionFor(
 ): CurriculumVersionRecord | null {
   const matches = records.filter(
     (r) =>
-      r.isActive &&
       r.academicYear === q.academicYear &&
       r.grades.includes(q.grade) &&
-      r.subjects.includes(q.subject),
+      r.subjects.includes(q.subject) &&
+      isUsable(r),
   );
   if (matches.length > 1) {
     throw new Error(
@@ -113,7 +176,7 @@ export function activeVersionFor(
 }
 
 /** The frozen part of a record, for comparing against an earlier copy. */
-export function frozenPart(r: CurriculumVersionRecord): Pick<CurriculumVersionRecord, FrozenField> {
+export function frozenPart(r: FrozenPart): FrozenPart {
   return {
     id: r.id,
     academicYear: r.academicYear,
@@ -123,20 +186,57 @@ export function frozenPart(r: CurriculumVersionRecord): Pick<CurriculumVersionRe
   };
 }
 
-/** Which frozen fields differ between an earlier copy and the current one. */
-export function changedFrozenFields(
-  before: CurriculumVersionRecord,
-  after: CurriculumVersionRecord,
-): FrozenField[] {
+/** Which frozen fields differ between an earlier copy (or a baseline entry) and the current one. */
+export function changedFrozenFields(before: FrozenPart, after: FrozenPart): FrozenField[] {
   const a = frozenPart(before);
   const b = frozenPart(after);
   return FROZEN_FIELDS.filter((f) => JSON.stringify(a[f]) !== JSON.stringify(b[f]));
 }
 
+/** What a learner is offered for a grade, subject and day. */
+export type LearnerCurriculum =
+  | { outcome: "active"; version: CurriculumVersionRecord }
+  | { outcome: "revision_only"; reason: "before_first_school_day" }
+  | { outcome: "not_available"; reason: "no_usable_version" };
+
 /**
- * Structural checks for a whole registry: schema, unique ids, unique database names, the id
- * carries its academic year, and every active record can actually be activated (the legacy
- * live record is the only exception, and only if it is marked legacy).
+ * What a learner sees for a grade, subject and day in a given year. Only the same year is ever
+ * used. If no version for that year is usable, the learner gets revision only (before the first
+ * school day) or nothing. An older year is never presented as the current curriculum.
+ */
+export function resolveForLearner(
+  records: readonly CurriculumVersionRecord[],
+  q: { grade: number; subject: string; academicYear: number; day: string },
+): LearnerCurriculum {
+  const version = activeVersionFor(records, q);
+  if (version) return { outcome: "active", version };
+  if (isBeforeFirstSchoolDay(q.academicYear, q.day)) {
+    return { outcome: "revision_only", reason: "before_first_school_day" };
+  }
+  return { outcome: "not_available", reason: "no_usable_version" };
+}
+
+/**
+ * Rollback: switch one version off. The record is otherwise unchanged, so learner records that
+ * point at its id keep their history. No other record is activated, so nothing falls back to
+ * another year. Returns a new array; the input is not changed.
+ */
+export function planRollback(
+  records: readonly CurriculumVersionRecord[],
+  versionId: string,
+): CurriculumVersionRecord[] {
+  const target = records.find((r) => r.id === versionId);
+  if (!target) throw new Error(`No version with id ${versionId}`);
+  if (!target.isActive) {
+    throw new Error(`${versionId} is not active, so there is nothing to roll back`);
+  }
+  return records.map((r) => (r.id === versionId ? { ...r, isActive: false } : r));
+}
+
+/**
+ * Structural checks for a whole registry: schema (no unknown keys), unique ids and database
+ * names, the id carries its academic year, grandfathering only for the exact allowlisted record,
+ * and every active record that is not grandfathered can actually be used.
  */
 export function validateRegistry(records: readonly unknown[]): string[] {
   const errors: string[] = [];
@@ -163,14 +263,19 @@ export function validateRegistry(records: readonly unknown[]): string[] {
     if (!r.id.includes(String(r.academicYear))) {
       errors.push(`${r.id}: id does not carry academic year ${r.academicYear}`);
     }
+    if (GRANDFATHERED.some((g) => g.id === r.id) && !isGrandfathered(r)) {
+      errors.push(`${r.id}: this id is reserved for the grandfathered legacy record`);
+    }
+    if (r.status === "retired" && r.isActive) {
+      errors.push(`${r.id}: a retired version cannot be active`);
+    }
     const sourceIds = new Set<string>();
     for (const s of r.sources) {
       if (sourceIds.has(s.id)) errors.push(`${r.id}: duplicate source ${s.id}`);
       sourceIds.add(s.id);
     }
-    if (r.legacyLive) {
-      if (!r.isActive || !r.dbName)
-        errors.push(`${r.id}: legacy records must be active and named in the database`);
+    if (isGrandfathered(r)) {
+      if (!r.isActive) errors.push(`${r.id}: the grandfathered legacy record must stay active`);
     } else if (r.isActive && activationBlockers(r).length > 0) {
       errors.push(`${r.id}: active but cannot be activated (${activationBlockers(r).join("; ")})`);
     }
@@ -205,14 +310,4 @@ export function firstLearnerDay(year: number): string | null {
   const cal = calendarForYear(year);
   if (!cal || cal.terms.length === 0) return null;
   return [...cal.terms].sort((a, b) => (a.start < b.start ? -1 : 1))[0]!.start;
-}
-
-/** Whether the revision-only offer applies: before the first school day of the year, the
- * version for that year is not yet active, and no new content is introduced. */
-export function revisionOnlyOn(
-  records: readonly CurriculumVersionRecord[],
-  q: { grade: number; subject: string; academicYear: number; day: string },
-): boolean {
-  const active = activeVersionFor(records, q);
-  return active === null && isBeforeFirstSchoolDay(q.academicYear, q.day);
 }
