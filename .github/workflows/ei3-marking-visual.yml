@@ -1,0 +1,29 @@
+name: EI3.3.3C marking and representation
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-marking-visual.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen engine, draft bank and registry
+        run: git diff --exit-code db302e511654249f6b25a6f79bce2ecb79179030 HEAD -- data src/simulation src/diagnosis src/i18n src/learning/first-day ':(exclude)src/learning/first-day/ei3-marking-visual.test.ts' scripts/review/ei3-investigative-draft.ts scripts/review/ei3-evidence-registry.ts scripts/review/ei-fresh-stress.ts docs/specs/ei3-investigative-draft docs/specs/ei3-evidence-registry
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx scripts/review/check-ei3-visual-browser.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ei3-marking-visual
+          path: artifacts/ei3-marking-visual/
