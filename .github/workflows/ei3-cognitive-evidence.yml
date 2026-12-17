@@ -1,0 +1,30 @@
+name: EI3.3.2 cognitive evidence architecture
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-cognitive-evidence.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen engines, content and evaluators
+        run: |
+          git diff --exit-code 1e2967ea784231ee4f7d1e7f5cfc974679028819 HEAD -- data src/simulation src/diagnosis scripts/review/ei3-investigation.ts scripts/review/ei3-refinement.ts scripts/review/ei3-confirmation.ts scripts/review/ei-fresh-stress.ts docs/specs/ei3-prospective-validation.md
+          git diff --name-only 1e2967ea784231ee4f7d1e7f5cfc974679028819 HEAD -- src/learning/first-day | grep -vE '^src/learning/first-day/ei3-cognitive-evidence(\.test)?\.ts$' > /tmp/unexpected || true
+          test ! -s /tmp/unexpected
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/ei3-cognitive-inventory.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-cognitive-evidence
+          path: artifacts/ei3-cognitive-evidence/
