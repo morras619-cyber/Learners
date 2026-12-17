@@ -1,0 +1,55 @@
+--- PracticeDesk.js
++++ PracticeDesk.js
+@@ -20 +20 @@
+-const { tokens, clues, move } = require("./practiceDesk.cjs");
++const { tokens, move } = require("./practiceDesk.cjs");
+@@ -44,23 +43,0 @@
+-function MarkedQuestion({ prompt, hint, maths, marks = [], toggle }) {
+-  const parts = tokens(prompt);
+-  const focus = clues(parts, hint, maths);
+-  return (
+-    <Text style={s.prompt} accessibilityRole="header">
+-      {parts.map((part, i) => {
+-        if (!part.trim()) return part;
+-        const marked = marks.includes(i);
+-        return (
+-          <Text
+-            key={i}
+-            suppressHighlighting
+-            onPress={toggle ? () => toggle(i) : undefined}
+-            style={[focus.has(i) && s.guided, marked && s.yellow]}
+-          >
+-            {part}
+-          </Text>
+-        );
+-      })}
+-    </Text>
+-  );
+-}
+-
+@@ -72 +49 @@
+-      {buddy && <BuddyPortrait buddy={buddy} style={s.buddy} />}
++      {buddy && <View pointerEvents="none" style={s.ledge}><BuddyPortrait buddy={buddy} style={s.buddy} /></View>}
+@@ -212 +189 @@
+-  hint,
++  attention,
+@@ -226,4 +203,11 @@
+-    <MarkedQuestion
+-      {...{ prompt, maths, hint, marks }}
+-      toggle={highlight && !disabled ? toggle : undefined}
+-    />
++    <Text style={s.prompt}>
++      {prompt.map(({id,text}) => {
++        const role = attention.find(group=>group.targets.includes(id))?.role;
++        return tokens(text).map((part,i)=>{
++          const key=JSON.stringify([id,text,i]);
++          return part.trim() ? <Text key={key}
++            onPress={highlight && !disabled ? () => toggle(key) : undefined}
++            style={[role === "clue" && s.guided, role === "focus" && {textDecorationLine:"underline",textDecorationColor:"#AD6400",fontWeight:"bold"},marks.includes(key) && s.yellow]}>{part}</Text> : part;
++        });
++      })}
++    </Text>
+@@ -293 +277,2 @@
+-  buddy: { position: "absolute", bottom: "10.5%", left: "-3%", width: "38%", aspectRatio: 1 },
++  ledge: { position:"absolute", top:0, bottom:"11.3%", left:0, right:0, overflow:"hidden" },
++  buddy: { position: "absolute", bottom: "-6%", left: "-3%", width: "38%", aspectRatio: 1 },
