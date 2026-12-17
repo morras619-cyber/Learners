@@ -41,9 +41,11 @@ async function main(){
    const radii=await page.locator("svg > circle").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("r")));
    invariant(radii.length===3&&new Set(radii).size===1,"source and destination whole sizes differ");
    invariant(await page.locator('svg [data-filled="true"]').count()===3,"quarter conservation during move");
+   invariant(await page.locator('svg [data-focus-piece="true"]').count()===1,"next quarter not uniquely highlighted");
    await click("move");
   }
   invariant(await page.locator('svg [data-filled="true"]').count()===3,"joined quarter count");
+  invariant(await page.locator('svg [data-focus-piece="true"]').count()===0,"finished move still highlights source");await focus("joined",["first-numerator","second-numerator"]);
   await audit(page,language,width,"join");
   if(width===320)await page.screenshot({path:out+"/join-"+language+".png",fullPage:true});
   await click("next");await click("denom-6");invariant(await page.getByTestId("next").count()===0,"denominator bypass");await click("denom-4");await focus("solved",["first-numerator","second-numerator","result-numerator"],["result-denominator"]);await click("next");
