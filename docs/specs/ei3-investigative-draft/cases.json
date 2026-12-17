@@ -1,0 +1,192 @@
+{
+  "version": "ei3.3.3a-draft-1",
+  "status": "unapproved-draft",
+  "grade": 6,
+  "scope": "isolated-preview",
+  "cases": [
+    {
+      "id": "A01",
+      "skill": "FR6-ADDSUB",
+      "family": "add-related",
+      "a": "1/2",
+      "b": "1/4",
+      "op": "+",
+      "answer": "3/4",
+      "distractors": [
+        "2/6",
+        "2/4",
+        "1/4"
+      ],
+      "reason": {
+        "en": "One half is two quarters. Two quarters plus one quarter makes three quarters.",
+        "af": "Een helfte is twee kwarte. Twee kwarte plus een kwart is drie kwarte."
+      }
+    },
+    {
+      "id": "A02",
+      "skill": "FR6-ADDSUB",
+      "family": "add-related",
+      "a": "1/3",
+      "b": "2/6",
+      "op": "+",
+      "answer": "2/3",
+      "distractors": [
+        "3/9",
+        "3/6",
+        "1/6"
+      ],
+      "reason": {
+        "en": "One third is two sixths. Two sixths plus two sixths is four sixths.",
+        "af": "Een derde is twee sesdes. Twee sesdes plus twee sesdes is vier sesdes."
+      }
+    },
+    {
+      "id": "A03",
+      "skill": "FR6-ADDSUB",
+      "family": "subtract-related",
+      "a": "5/6",
+      "b": "1/3",
+      "op": "-",
+      "answer": "1/2",
+      "distractors": [
+        "4/3",
+        "4/6",
+        "1/6"
+      ],
+      "reason": {
+        "en": "One third is two sixths. Five sixths minus two sixths is three sixths.",
+        "af": "Een derde is twee sesdes. Vyf sesdes minus twee sesdes is drie sesdes."
+      }
+    },
+    {
+      "id": "A04",
+      "skill": "FR6-ADDSUB",
+      "family": "subtract-related",
+      "a": "3/4",
+      "b": "1/2",
+      "op": "-",
+      "answer": "1/4",
+      "distractors": [
+        "2/2",
+        "2/4",
+        "3/8"
+      ],
+      "reason": {
+        "en": "One half is two quarters. Three quarters minus two quarters is one quarter.",
+        "af": "Een helfte is twee kwarte. Drie kwarte minus twee kwarte is een kwart."
+      }
+    },
+    {
+      "id": "E01",
+      "skill": "FR6-EQUIV",
+      "family": "equivalence-scaling",
+      "a": "2/3",
+      "b": "4/6",
+      "op": "rel",
+      "answer": "=",
+      "distractors": [],
+      "reason": {
+        "en": "Each third is split into two sixths, so four sixths covers the same amount as two thirds.",
+        "af": "Elke derde word in twee sesdes verdeel; vier sesdes bedek dus dieselfde hoeveelheid as twee derdes."
+      }
+    },
+    {
+      "id": "E02",
+      "skill": "FR6-EQUIV",
+      "family": "equivalence-scaling",
+      "a": "1/4",
+      "b": "3/12",
+      "op": "rel",
+      "answer": "=",
+      "distractors": [],
+      "reason": {
+        "en": "Each quarter is split into three twelfths, so three twelfths equals one quarter.",
+        "af": "Elke kwart word in drie twaalfdes verdeel; drie twaalfdes is dus gelyk aan een kwart."
+      }
+    },
+    {
+      "id": "E03",
+      "skill": "FR6-EQUIV",
+      "family": "equivalence-scaling",
+      "a": "2/3",
+      "b": "4/9",
+      "op": "rel",
+      "answer": ">",
+      "distractors": [],
+      "reason": {
+        "en": "Two thirds is six ninths, which is more than four ninths.",
+        "af": "Twee derdes is ses negendes, wat meer as vier negendes is."
+      }
+    },
+    {
+      "id": "E04",
+      "skill": "FR6-EQUIV",
+      "family": "equivalence-scaling",
+      "a": "1/3",
+      "b": "3/6",
+      "op": "rel",
+      "answer": "<",
+      "distractors": [],
+      "reason": {
+        "en": "One third is two sixths, which is less than three sixths.",
+        "af": "Een derde is twee sesdes, wat minder as drie sesdes is."
+      }
+    },
+    {
+      "id": "C01",
+      "skill": "FR6-COMPARE",
+      "family": "compare-same-numerator",
+      "a": "2/3",
+      "b": "2/5",
+      "op": "rel",
+      "answer": ">",
+      "distractors": [],
+      "reason": {
+        "en": "Both have two parts, but thirds are larger than fifths of the same whole.",
+        "af": "Albei het twee dele, maar derdes is groter as vyfdes van dieselfde hele."
+      }
+    },
+    {
+      "id": "C02",
+      "skill": "FR6-COMPARE",
+      "family": "compare-same-numerator",
+      "a": "1/6",
+      "b": "1/3",
+      "op": "rel",
+      "answer": "<",
+      "distractors": [],
+      "reason": {
+        "en": "A sixth is smaller than a third of the same whole.",
+        "af": "Een sesde is kleiner as een derde van dieselfde hele."
+      }
+    },
+    {
+      "id": "C03",
+      "skill": "FR6-COMPARE",
+      "family": "compare-related",
+      "a": "3/4",
+      "b": "5/8",
+      "op": "rel",
+      "answer": ">",
+      "distractors": [],
+      "reason": {
+        "en": "Three quarters is six eighths, which is more than five eighths.",
+        "af": "Drie kwarte is ses agtstes, wat meer as vyf agtstes is."
+      }
+    },
+    {
+      "id": "C04",
+      "skill": "FR6-COMPARE",
+      "family": "compare-related",
+      "a": "2/4",
+      "b": "3/6",
+      "op": "rel",
+      "answer": "=",
+      "distractors": [],
+      "reason": {
+        "en": "Two quarters and three sixths both cover half of the same-sized whole.",
+        "af": "Twee kwarte en drie sesdes bedek albei die helfte van 'n ewe groot hele."
+      }
+    }
+  ]
+}
