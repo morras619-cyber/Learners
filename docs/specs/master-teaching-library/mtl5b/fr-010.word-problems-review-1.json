@@ -1,0 +1,2919 @@
+{
+  "schema": "mtl.authoring/0.2",
+  "interfaceTarget": "1.0.0-rc.2 provisional; choice prediction and sector primitives pending agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4b-advanced.html"
+  },
+  "struggleId": "FR-010",
+  "skillId": "FR6-ADDSUB",
+  "lessonId": "LESSON-FR-010-A",
+  "lessonRevision": "word-problems-review-1",
+  "entryFrame": "predict-operation",
+  "tasks": [
+    {
+      "id": "fr6.ribbon.subtract.3-4.1-4",
+      "role": "worked",
+      "operation": "subtract",
+      "operands": [
+        "3/4",
+        "1/4"
+      ],
+      "answer": "1/2",
+      "demand": "ribbon-removal",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "A ribbon is 3/4 metre long. Cut off 1/4 metre. What length remains?",
+        "af": "'n Lint is 3/4 meter lank. Sny 1/4 meter af. Watter lengte bly oor?"
+      }
+    },
+    {
+      "id": "fr6.ribbon.add.1-4.2-4",
+      "role": "worked",
+      "operation": "add",
+      "operands": [
+        "1/4",
+        "2/4"
+      ],
+      "answer": "3/4",
+      "demand": "ribbon-joining",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "Join ribbons of 1/4 metre and 2/4 metre. What is their total length?",
+        "af": "Voeg linte van 1/4 meter en 2/4 meter saam. Wat is hulle totale lengte?"
+      }
+    },
+    {
+      "id": "fr6.liquid.subtract.3-4.1-2",
+      "role": "guided",
+      "operation": "subtract",
+      "operands": [
+        "3/4",
+        "1/2"
+      ],
+      "answer": "1/4",
+      "demand": "liquid-removal",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "A jug holds 3/4 litre. Pour out 1/2 litre. How many litres remain?",
+        "af": "'n Beker bevat 3/4 liter. Gooi 1/2 liter uit. Hoeveel liter bly oor?"
+      }
+    },
+    {
+      "id": "fr6.ribbon.add.5-8.1-4",
+      "role": "independent",
+      "operation": "add",
+      "operands": [
+        "5/8",
+        "1/4"
+      ],
+      "answer": "7/8",
+      "demand": "ribbon-joining",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "A ribbon is 5/8 metre long. Add 1/4 metre. What is the total length in metres?",
+        "af": "'n Lint is 5/8 meter lank. Voeg 1/4 meter by. Wat is die totale lengte in meter?"
+      }
+    },
+    {
+      "id": "fr6.liquid.subtract.7-10.2-5",
+      "role": "independent",
+      "operation": "subtract",
+      "operands": [
+        "7/10",
+        "2/5"
+      ],
+      "answer": "3/10",
+      "demand": "liquid-removal",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "A bottle holds 7/10 litre. Remove 2/5 litre. How many litres remain?",
+        "af": "'n Bottel bevat 7/10 liter. Verwyder 2/5 liter. Hoeveel liter bly oor?"
+      }
+    }
+  ],
+  "independentTasks": [
+    "fr6.ribbon.add.5-8.1-4",
+    "fr6.liquid.subtract.7-10.2-5"
+  ],
+  "frames": [
+    {
+      "id": "predict-operation",
+      "stepId": "predict-operation",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "look",
+      "questionKind": "prediction",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think first.",
+        "af": "Dink eers."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A ribbon is ",
+            "af": "'n Lint is "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre long. ",
+            "af": " meter lank. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Cut off ",
+            "af": "Sny "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre",
+            "af": " meter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " af. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What length remains?",
+            "af": "Watter lengte bly oor?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [],
+      "attention": [],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "add",
+            "label": {
+              "en": "+",
+              "af": "+"
+            }
+          },
+          {
+            "id": "subtract",
+            "label": {
+              "en": "−",
+              "af": "−"
+            }
+          },
+          {
+            "id": "multiply",
+            "label": {
+              "en": "×",
+              "af": "×"
+            }
+          },
+          {
+            "id": "divide",
+            "label": {
+              "en": "÷",
+              "af": "÷"
+            }
+          }
+        ],
+        "correct": "subtract",
+        "onCorrect": "explain-operation",
+        "onOther": "coach-operation"
+      }
+    },
+    {
+      "id": "coach-operation",
+      "stepId": "coach-operation",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think about what happens to the ribbon.",
+        "af": "Dink aan wat met die lint gebeur."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A ribbon is ",
+            "af": "'n Lint is "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre long. ",
+            "af": " meter lank. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Cut off ",
+            "af": "Sny "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre",
+            "af": " meter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " af. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What length remains?",
+            "af": "Watter lengte bly oor?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "actionPhrase",
+            "actionSuffix",
+            "requestedQuantity"
+          ],
+          "why": {
+            "en": "We need the length left after cutting, not the length removed.",
+            "af": "Ons soek die lengte wat oorbly nadat ons gesny het, nie die afgesnyde lengte nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "explain-operation"
+      }
+    },
+    {
+      "id": "explain-operation",
+      "stepId": "explain-operation",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the starting length, the change and what is asked.",
+        "af": "Kyk na die beginlengte, die verandering en wat gevra word."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A ribbon is ",
+            "af": "'n Lint is "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre long. ",
+            "af": " meter lank. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Cut off ",
+            "af": "Sny "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre",
+            "af": " meter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " af. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What length remains?",
+            "af": "Watter lengte bly oor?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "startingAmount",
+            "first.n"
+          ],
+          "why": {
+            "en": "Three quarters is the length before cutting.",
+            "af": "Drie kwarte is die lengte voordat ons sny."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "changeAmount",
+            "second.n"
+          ],
+          "why": {
+            "en": "One quarter is the length we remove.",
+            "af": "Een kwart is die lengte wat ons wegneem."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "actionPhrase",
+            "actionSuffix",
+            "requestedQuantity",
+            "operator"
+          ],
+          "why": {
+            "en": "We subtract because the question asks for the smaller amount left after a piece is removed.",
+            "af": "Ons trek af omdat die vraag vra vir die kleiner hoeveelheid wat oorbly nadat 'n deel weggeneem is."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "unit1",
+            "unit2",
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "Both lengths use quarters of a metre.",
+            "af": "Albei lengtes bestaan uit kwarte van 'n meter."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "cut"
+      }
+    },
+    {
+      "id": "cut",
+      "stepId": "cut",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the outlined quarter.",
+        "af": "Kyk na die gemerkte kwart."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Cut off one quarter of a metre.",
+            "af": "Sny een kwart van 'n meter af."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "remaining.part.2"
+          ],
+          "why": {
+            "en": "Take away one of the three matching pieces.",
+            "af": "Neem een van die drie ewe groot dele weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "Each piece is a quarter of a metre.",
+            "af": "Elke deel is 'n kwart van 'n meter."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "c",
+        "from": "remaining.part.2",
+        "to": "tray.part.0",
+        "nextFrame": "answer",
+        "label": {
+          "en": "Cut one piece",
+          "af": "Sny een deel af"
+        }
+      }
+    },
+    {
+      "id": "answer",
+      "stepId": "answer",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Which part of the story asks for the answer?",
+        "af": "Watter deel van die storie vra vir die antwoord?"
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A ribbon is ",
+            "af": "'n Lint is "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre long. ",
+            "af": " meter lank. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Cut off ",
+            "af": "Sny "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre",
+            "af": " meter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " af. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What length remains?",
+            "af": "Watter lengte bly oor?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "?",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "c",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "requestedQuantity",
+            "remaining.part.0",
+            "remaining.part.1",
+            "result.n"
+          ],
+          "why": {
+            "en": "Count the ribbon left on the table, not the removed piece.",
+            "af": "Tel die lint wat op die tafel oorbly, nie die afgesnyde deel nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "result.d"
+          ],
+          "why": {
+            "en": "The whole metre still has four equal positions.",
+            "af": "Die hele meter het steeds vier gelyke plekke."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "removed",
+            "label": {
+              "en": "1/4",
+              "af": "1/4"
+            }
+          },
+          {
+            "id": "left",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          },
+          {
+            "id": "whole",
+            "label": {
+              "en": "4/4",
+              "af": "4/4"
+            }
+          }
+        ],
+        "correct": "left",
+        "onCorrect": "restore",
+        "onOther": "answer-coach"
+      }
+    },
+    {
+      "id": "answer-coach",
+      "stepId": "answer-coach",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Two quarters are left.",
+        "af": "Twee kwarte bly oor."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "One quarter was cut off. The two quarters still on the table answer the question.",
+            "af": "Een kwart is afgesny. Die twee kwarte wat nog op die tafel is, beantwoord die vraag."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "c",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "restore"
+      }
+    },
+    {
+      "id": "restore",
+      "stepId": "restore",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Put the cut piece back.",
+        "af": "Sit die afgesnyde deel terug."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "We can check subtraction by restoring the removed piece.",
+            "af": "Ons kan die aftrekking kontroleer deur die afgesnyde deel terug te sit."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "c",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "tray.part.0"
+          ],
+          "why": {
+            "en": "This is the same piece we removed.",
+            "af": "Dit is dieselfde deel wat ons weggeneem het."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "c",
+        "from": "tray.part.0",
+        "to": "remaining.part.2",
+        "nextFrame": "checked",
+        "label": {
+          "en": "Restore the piece",
+          "af": "Sit die deel terug"
+        }
+      }
+    },
+    {
+      "id": "checked",
+      "stepId": "checked",
+      "task": "fr6.ribbon.subtract.3-4.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "We recovered the original length.",
+        "af": "Ons het die oorspronklike lengte teruggekry."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two quarters plus the removed quarter gives three quarters. Before restoring, two quarters of a metre remained.",
+            "af": "Twee kwarte plus die afgesnyde kwart gee drie kwarte. Voordat ons dit teruggesit het, het twee kwarte van 'n meter oorgebly."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Ribbon",
+            "af": "Lint"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed ribbon",
+            "af": "Afgesnyde lint"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "predict-join"
+      }
+    },
+    {
+      "id": "predict-join",
+      "stepId": "predict-join",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "look",
+      "questionKind": "prediction",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think first.",
+        "af": "Dink eers."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "Join a ribbon of ",
+            "af": "Voeg 'n lint van "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre ",
+            "af": " meter "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "with another of ",
+            "af": "saam met een van "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "2/4",
+            "af": "2/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre. ",
+            "af": " meter. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What is the total length?",
+            "af": "Wat is die totale lengte?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [],
+      "attention": [],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "add",
+            "label": {
+              "en": "+",
+              "af": "+"
+            }
+          },
+          {
+            "id": "subtract",
+            "label": {
+              "en": "−",
+              "af": "−"
+            }
+          },
+          {
+            "id": "multiply",
+            "label": {
+              "en": "×",
+              "af": "×"
+            }
+          },
+          {
+            "id": "divide",
+            "label": {
+              "en": "÷",
+              "af": "÷"
+            }
+          }
+        ],
+        "correct": "add",
+        "onCorrect": "explain-join",
+        "onOther": "coach-join"
+      }
+    },
+    {
+      "id": "coach-join",
+      "stepId": "coach-join",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think about the requested total.",
+        "af": "Dink aan die totale lengte wat gevra word."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "Join a ribbon of ",
+            "af": "Voeg 'n lint van "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre ",
+            "af": " meter "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "with another of ",
+            "af": "saam met een van "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "2/4",
+            "af": "2/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre. ",
+            "af": " meter. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What is the total length?",
+            "af": "Wat is die totale lengte?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "b",
+            "c",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "requestedQuantity",
+            "actionPhrase"
+          ],
+          "why": {
+            "en": "We need both lengths together, not the difference.",
+            "af": "Ons benodig albei lengtes saam, nie die verskil nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "explain-join"
+      }
+    },
+    {
+      "id": "explain-join",
+      "stepId": "explain-join",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare this story with the cutting story.",
+        "af": "Vergelyk hierdie storie met die storie oor afsny."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "Join a ribbon of ",
+            "af": "Voeg 'n lint van "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "1/4",
+            "af": "1/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " metre ",
+            "af": " meter "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "with another of ",
+            "af": "saam met een van "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "2/4",
+            "af": "2/4"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " metre. ",
+            "af": " meter. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "What is the total length?",
+            "af": "Wat is die totale lengte?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "b",
+            "c",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "startingAmount",
+            "changeAmount",
+            "requestedQuantity",
+            "operator"
+          ],
+          "why": {
+            "en": "Joining the two lengths makes a larger total. Add because of the action and the question, not one keyword.",
+            "af": "Deur die twee lengtes saam te voeg, kry ons 'n groter totaal. Tel op volgens die aksie en die vraag, nie net een sleutelwoord nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "unit1",
+            "unit2",
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "Both lengths use quarter-metres.",
+            "af": "Albei lengtes bestaan uit kwartmeters."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "join-0"
+      }
+    },
+    {
+      "id": "join-0",
+      "stepId": "join-0",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Move the outlined quarter to the combined ribbon.",
+        "af": "Skuif die gemerkte kwart na die saamgevoegde lint."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Join the pieces, one at a time.",
+            "af": "Voeg die dele een vir een saam."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "b",
+            "c",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "firstRibbon.part.0",
+            "operator"
+          ],
+          "why": {
+            "en": "The total includes both starting lengths.",
+            "af": "Die totaal sluit albei beginlengtes in."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "a",
+        "from": "firstRibbon.part.0",
+        "to": "combined.part.0",
+        "nextFrame": "join-1",
+        "label": {
+          "en": "Join one piece",
+          "af": "Voeg een deel by"
+        }
+      }
+    },
+    {
+      "id": "join-1",
+      "stepId": "join-1",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Move the outlined quarter to the combined ribbon.",
+        "af": "Skuif die gemerkte kwart na die saamgevoegde lint."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Join the pieces, one at a time.",
+            "af": "Voeg die dele een vir een saam."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "b",
+            "c",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "secondRibbon.part.0",
+            "operator"
+          ],
+          "why": {
+            "en": "The total includes both starting lengths.",
+            "af": "Die totaal sluit albei beginlengtes in."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "b",
+        "from": "secondRibbon.part.0",
+        "to": "combined.part.1",
+        "nextFrame": "join-2",
+        "label": {
+          "en": "Join one piece",
+          "af": "Voeg een deel by"
+        }
+      }
+    },
+    {
+      "id": "join-2",
+      "stepId": "join-2",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Move the outlined quarter to the combined ribbon.",
+        "af": "Skuif die gemerkte kwart na die saamgevoegde lint."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Join the pieces, one at a time.",
+            "af": "Voeg die dele een vir een saam."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            "c",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "secondRibbon.part.1",
+            "operator"
+          ],
+          "why": {
+            "en": "The total includes both starting lengths.",
+            "af": "Die totaal sluit albei beginlengtes in."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "c",
+        "from": "secondRibbon.part.1",
+        "to": "combined.part.2",
+        "nextFrame": "joined",
+        "label": {
+          "en": "Join one piece",
+          "af": "Voeg een deel by"
+        }
+      }
+    },
+    {
+      "id": "joined",
+      "stepId": "joined",
+      "task": "fr6.ribbon.add.1-4.2-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "The combined ribbon is three quarters of a metre.",
+        "af": "Die saamgevoegde lint is driekwart meter lank."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "The total is larger than either starting length. This checks our choice to add.",
+            "af": "Die totaal is groter as enigeen van die beginlengtes. Dit bevestig ons keuse om op te tel."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First ribbon",
+            "af": "Eerste lint"
+          }
+        },
+        {
+          "id": "secondRibbon",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second ribbon",
+            "af": "Tweede lint"
+          }
+        },
+        {
+          "id": "combined",
+          "kind": "bar",
+          "whole": "metre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Combined ribbon",
+            "af": "Saamgevoegde lint"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "predict-water"
+      }
+    },
+    {
+      "id": "predict-water",
+      "stepId": "predict-water",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "teaching",
+      "moment": "look",
+      "questionKind": "prediction",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think first.",
+        "af": "Dink eers."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A jug holds ",
+            "af": "'n Beker bevat "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " litre. ",
+            "af": " liter. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Pour out ",
+            "af": "Gooi "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/2",
+            "af": "1/2"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " litre",
+            "af": " liter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " uit. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "How many litres remain?",
+            "af": "Hoeveel liter bly oor?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [],
+      "attention": [],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "add",
+            "label": {
+              "en": "+",
+              "af": "+"
+            }
+          },
+          {
+            "id": "subtract",
+            "label": {
+              "en": "−",
+              "af": "−"
+            }
+          },
+          {
+            "id": "multiply",
+            "label": {
+              "en": "×",
+              "af": "×"
+            }
+          },
+          {
+            "id": "divide",
+            "label": {
+              "en": "÷",
+              "af": "÷"
+            }
+          }
+        ],
+        "correct": "subtract",
+        "onCorrect": "explain-water",
+        "onOther": "coach-water"
+      }
+    },
+    {
+      "id": "coach-water",
+      "stepId": "coach-water",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at what the question asks.",
+        "af": "Kyk wat die vraag vra."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A jug holds ",
+            "af": "'n Beker bevat "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " litre. ",
+            "af": " liter. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Pour out ",
+            "af": "Gooi "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/2",
+            "af": "1/2"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " litre",
+            "af": " liter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " uit. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "How many litres remain?",
+            "af": "Hoeveel liter bly oor?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "actionPhrase",
+            "actionSuffix",
+            "requestedQuantity"
+          ],
+          "why": {
+            "en": "We want the amount still inside the jug after pouring, not the amount poured out.",
+            "af": "Ons soek die hoeveelheid wat in die beker oorbly nadat ons uitgegooi het, nie die uitgegooide hoeveelheid nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "explain-water"
+      }
+    },
+    {
+      "id": "explain-water",
+      "stepId": "explain-water",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at three quarters and one half.",
+        "af": "Kyk na drie kwarte en een helfte."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A jug holds ",
+            "af": "'n Beker bevat "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " litre. ",
+            "af": " liter. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Pour out ",
+            "af": "Gooi "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/2",
+            "af": "1/2"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " litre",
+            "af": " liter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " uit. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "How many litres remain?",
+            "af": "Hoeveel liter bly oor?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "startingAmount",
+            "changeAmount",
+            "operator",
+            "requestedQuantity"
+          ],
+          "why": {
+            "en": "Pouring out reduces the amount. A half litre is two quarter-litres. Remove two from three.",
+            "af": "Uitgooi verminder die hoeveelheid. 'n Halwe liter is twee kwartliters. Neem twee van drie weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d",
+            "unit1",
+            "unit2"
+          ],
+          "why": {
+            "en": "Both amounts now use quarters of a litre.",
+            "af": "Albei hoeveelhede bestaan nou uit kwarte van 'n liter."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "pour-0"
+      }
+    },
+    {
+      "id": "pour-0",
+      "stepId": "pour-0",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the outlined quarter-litre.",
+        "af": "Kyk na die gemerkte kwartliter."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move one measured quarter-litre to the other container.",
+            "af": "Skuif een afgemete kwartliter na die ander houer."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            "c",
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "remaining.part.2",
+            "operator"
+          ],
+          "why": {
+            "en": "We are removing water from the starting amount.",
+            "af": "Ons neem water van die beginhoeveelheid weg."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "c",
+        "from": "remaining.part.2",
+        "to": "tray.part.0",
+        "nextFrame": "pour-1",
+        "label": {
+          "en": "Pour out one quarter-litre",
+          "af": "Gooi een kwartliter uit"
+        }
+      }
+    },
+    {
+      "id": "pour-1",
+      "stepId": "pour-1",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the outlined quarter-litre.",
+        "af": "Kyk na die gemerkte kwartliter."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move one measured quarter-litre to the other container.",
+            "af": "Skuif een afgemete kwartliter na die ander houer."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "c",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "remaining.part.1",
+            "operator"
+          ],
+          "why": {
+            "en": "We are removing water from the starting amount.",
+            "af": "Ons neem water van die beginhoeveelheid weg."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "b",
+        "from": "remaining.part.1",
+        "to": "tray.part.1",
+        "nextFrame": "water-answer",
+        "label": {
+          "en": "Pour out one quarter-litre",
+          "af": "Gooi een kwartliter uit"
+        }
+      }
+    },
+    {
+      "id": "water-answer",
+      "stepId": "water-answer",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the water left in the jug.",
+        "af": "Kyk na die water wat in die beker oorbly."
+      },
+      "prompt": [
+        {
+          "id": "opening",
+          "text": {
+            "en": "A jug holds ",
+            "af": "'n Beker bevat "
+          }
+        },
+        {
+          "id": "startingAmount",
+          "text": {
+            "en": "3/4",
+            "af": "3/4"
+          }
+        },
+        {
+          "id": "unit1",
+          "text": {
+            "en": " litre. ",
+            "af": " liter. "
+          }
+        },
+        {
+          "id": "actionPhrase",
+          "text": {
+            "en": "Pour out ",
+            "af": "Gooi "
+          }
+        },
+        {
+          "id": "changeAmount",
+          "text": {
+            "en": "1/2",
+            "af": "1/2"
+          }
+        },
+        {
+          "id": "unit2",
+          "text": {
+            "en": " litre",
+            "af": " liter"
+          }
+        },
+        {
+          "id": "actionSuffix",
+          "text": {
+            "en": ". ",
+            "af": " uit. "
+          }
+        },
+        {
+          "id": "requestedQuantity",
+          "text": {
+            "en": "How many litres remain?",
+            "af": "Hoeveel liter bly oor?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "?",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "c",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "requestedQuantity",
+            "remaining.part.0",
+            "result.n"
+          ],
+          "why": {
+            "en": "Count what remains, not what was poured out.",
+            "af": "Tel wat oorbly, nie wat uitgegooi is nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "quarter",
+            "label": {
+              "en": "1/4",
+              "af": "1/4"
+            }
+          },
+          {
+            "id": "half",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          },
+          {
+            "id": "five",
+            "label": {
+              "en": "5/4",
+              "af": "5/4"
+            }
+          }
+        ],
+        "correct": "quarter",
+        "onCorrect": "water-done",
+        "onOther": "water-coach"
+      }
+    },
+    {
+      "id": "water-coach",
+      "stepId": "water-coach",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "One quarter-litre remains.",
+        "af": "Een kwartliter bly oor."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Three quarters minus two quarters leaves one quarter. The answer is the water still inside the jug.",
+            "af": "Drie kwarte minus twee kwarte laat een kwart oor. Die antwoord is die water wat nog in die beker is."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "−"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "c",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "water-done"
+      }
+    },
+    {
+      "id": "water-done",
+      "stepId": "water-done",
+      "task": "fr6.liquid.subtract.3-4.1-2",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "One quarter plus two quarters gives three quarters.",
+        "af": "Een kwart plus twee kwarte gee drie kwarte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Check the starting amount, then try new questions on your own or exit.",
+            "af": "Kontroleer die beginhoeveelheid en probeer dan nuwe vrae op jou eie, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "remaining",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "a",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water in jug",
+            "af": "Water in beker"
+          }
+        },
+        {
+          "id": "tray",
+          "kind": "liquid",
+          "whole": "litre",
+          "parts": 4,
+          "slots": [
+            "c",
+            "b",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Water poured out",
+            "af": "Water wat uitgegooi is"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "finish",
+        "kind": "finishTeaching",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}
