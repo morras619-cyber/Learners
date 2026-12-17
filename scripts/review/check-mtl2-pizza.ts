@@ -28,7 +28,13 @@ async function main(){
   await click("cut");invariant(await page.locator('svg [data-filled="true"]').count()===3,"cut quantity count");
   await audit(page,language,width,"cut");
   if(width===320)await page.screenshot({path:out+"/cut-"+language+".png",fullPage:true});
-  await click("next");for(let i=0;i<3;i++)await click("move");
+  await click("next");
+  for(let i=0;i<3;i++){
+   const radii=await page.locator("svg > circle").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("r")));
+   invariant(radii.length===3&&new Set(radii).size===1,"source and destination whole sizes differ");
+   invariant(await page.locator('svg [data-filled="true"]').count()===3,"quarter conservation during move");
+   await click("move");
+  }
   invariant(await page.locator('svg [data-filled="true"]').count()===3,"joined quarter count");
   await audit(page,language,width,"join");
   if(width===320)await page.screenshot({path:out+"/join-"+language+".png",fullPage:true});
