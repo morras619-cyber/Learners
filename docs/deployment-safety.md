@@ -29,6 +29,10 @@ setting change or redeploy (see "Approval list" at the end).
 
 ## 2. Safeguards (what now protects us)
 
+Prepared, not merged (A2, 17 December 2026): with the Vercel setting `BUILD_DATABASE_CHANGES=workflow`
+builds stop changing the database and an approved GitHub workflow does it instead. Until that
+setting is made, everything below is unchanged. See `docs/specs/cra5e3/a2-database-changes.md`.
+
 | #   | Safeguard                                                                                                                     | Where                                                                                                                                                                                 | Stops                                                                                      |
 | --- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | S1  | Marking lock: a published question id keeps its marking for ever                                                              | `data/questions/marking-lock.json`, `src/questions/marking-lock.ts`, test `src/questions/marking-lock.test.ts` (runs in GitHub CI on every push)                                      | a3bfe7d / f7ee310-type changes, before they reach any database                             |
