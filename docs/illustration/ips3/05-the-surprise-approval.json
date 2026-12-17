@@ -1,0 +1,87 @@
+{
+  "version": "IPS3.5-v2",
+  "date": "2026-12-14",
+  "priority": 5,
+  "passageId": "[\"data/questions/enghl/grade3.json\",\"surprise\",\"en\"]",
+  "title": "The surprise",
+  "textSha256": "0a38b91fadace157cb34a84f8e66c3edbb2bdba2bd5f17ebef0738784c9d8c68",
+  "exactContentSha256": "bbac1765174c1ea6ca81e9211482bfbc06b84ff224ea091aa058a61342686ce7",
+  "linkedQuestionCount": 6,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "Revised expressions; user said 'Its approved. Please continue with the next one'",
+    "generationId": "21ebca1e-fbbd-45ec-a023-0e335ded6a8e"
+  },
+  "master": {
+    "filename": "a_crisp_cinematic_highly_detailed_3d_cgi_illustr.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2868858,
+    "sha256": "275c0e9626b49e07593ff3d54831505e0f4a7838eceb0d2d6cd73897fb2a8d20",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-surprise-v02.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 152102,
+    "sha256": "e091f4d29a765c18563508b1b99e0a042e67d28424189341e22455cf4cd055ca",
+    "webpQuality": 75,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-runtime-pending",
+    "resolved": [
+      "Nandi appears disappointed and puzzled; Gran is quiet and attentive. No surprise reveal."
+    ],
+    "findings": [
+      "Character designs and two-person table scene substantially retained; Gran's pose and some background details also changed in approved revision.",
+      "Setting and appearance are creative choices. Protagonist and surprise rationale are assessed; supported-reading-only."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "v2 supersedes v1 for production planning. Founder visual approval only. Backend exposure/evidence safeguards and runtime asset integration remain pending.",
+  "revisionMilestone": "IPS4.1",
+  "versionHistory": [
+    {
+      "version": "IPS3.5-v1",
+      "founderVisualApproval": {
+        "status": "approved",
+        "scope": "exact generated artwork; user said 'Good. This is approved'",
+        "generationId": "de5a9084-b1f5-4eec-9a46-42864b61a1d0"
+      },
+      "master": {
+        "filename": "a_bright_heartwarming_highly_detailed_3d_animate.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 2815553,
+        "sha256": "671ad426c7be62e096f7f9944ab386cb1df2c4eea67d1e8a77b363753e570af8",
+        "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+      },
+      "delivery": {
+        "filename": "the-surprise-v01.webp",
+        "width": 1440,
+        "height": 720,
+        "bytes": 152914,
+        "sha256": "86a34a70c14a1be46e580595e28a7165aa59e9f9e21988cfd12998b054d3fae8",
+        "webpQuality": 77,
+        "opaque": true,
+        "visualCheck": "Full frame resized without cropping or stretching; single frame, RGB, visually inspected.",
+        "repositoryBinaryStatus": "not uploaded; optimized copy prepared in conversation"
+      },
+      "qualityReview": {
+        "status": "visual-approved-source-fidelity-review-pending",
+        "findings": [
+          "Birthday cake, decorations and surprise reveal are absent.",
+          "Both characters smile broadly in a kitchen-like setting, whereas Nandi is sad during the story's opening and Gran is quiet. Approved as a general character moment, not a literal depiction of the opening; review this discrepancy before release.",
+          "Clothing, appearance and background details are design choices, not source-stated facts.",
+          "Protagonist and surprise rationale are assessed; supported-reading-only; exposure and evidence safeguards pending."
+        ]
+      },
+      "supersededBy": "IPS3.5-v2"
+    }
+  ]
+}

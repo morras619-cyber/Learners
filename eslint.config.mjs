@@ -17,6 +17,12 @@ const eslintConfig = defineConfig([
     // run by `npm run lint` in mobile/ and by .github/workflows/mobile-ci.yml.
     "mobile/**",
   ]),
+  // CommonJS review tools (docs/reading-r1, review/mtl5a, the MTL compiler) load modules with
+  // require(), which is correct for .cjs files (WUI consolidation, 17 December 2026).
+  {
+    files: ["**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;
