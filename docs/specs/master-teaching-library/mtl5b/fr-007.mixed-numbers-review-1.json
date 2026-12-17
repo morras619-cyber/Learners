@@ -131,8 +131,8 @@
             "w.exchange"
           ],
           "label": {
-            "en": "Whole to exchange",
-            "af": "Geheel om te ruil"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -290,8 +290,8 @@
             "w.exchange"
           ],
           "label": {
-            "en": "Whole to exchange",
-            "af": "Geheel om te ruil"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -433,8 +433,8 @@
             "w.exchange"
           ],
           "label": {
-            "en": "Whole to exchange",
-            "af": "Geheel om te ruil"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -637,8 +637,8 @@
             "w.exchange.3"
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -815,8 +815,8 @@
             "w.exchange.3"
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -963,8 +963,8 @@
             "w.exchange.3"
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1076,12 +1076,13 @@
         "kind": "moveOne",
         "pieceId": "w.exchange.3",
         "from": "exchange.part.3",
-        "to": "remove-1",
+        "to": "tray.part.0",
         "id": "act",
         "label": {
           "en": "Remove one quarter",
           "af": "Neem een kwart weg"
-        }
+        },
+        "nextFrame": "remove-1"
       }
     },
     {
@@ -1151,8 +1152,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1264,12 +1265,13 @@
         "kind": "moveOne",
         "pieceId": "w.exchange.2",
         "from": "exchange.part.2",
-        "to": "remove-2",
+        "to": "tray.part.1",
         "id": "act",
         "label": {
           "en": "Remove one quarter",
           "af": "Neem een kwart weg"
-        }
+        },
+        "nextFrame": "remove-2"
       }
     },
     {
@@ -1339,8 +1341,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1452,12 +1454,13 @@
         "kind": "moveOne",
         "pieceId": "w.exchange.1",
         "from": "exchange.part.1",
-        "to": "check",
+        "to": "tray.part.2",
         "id": "act",
         "label": {
           "en": "Remove one quarter",
           "af": "Neem een kwart weg"
-        }
+        },
+        "nextFrame": "check"
       }
     },
     {
@@ -1518,8 +1521,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1680,8 +1683,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1817,8 +1820,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -1923,8 +1926,8 @@
             "g.exchange"
           ],
           "label": {
-            "en": "Whole to exchange",
-            "af": "Geheel om te ruil"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -2056,8 +2059,8 @@
             "g.exchange.3"
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -2109,12 +2112,13 @@
         "kind": "moveOne",
         "pieceId": "g.exchange.3",
         "from": "exchange.part.3",
-        "to": "guided-remove-1",
+        "to": "tray.part.0",
         "id": "act",
         "label": {
           "en": "Remove one quarter",
           "af": "Neem een kwart weg"
-        }
+        },
+        "nextFrame": "guided-remove-1"
       }
     },
     {
@@ -2178,8 +2182,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -2231,12 +2235,13 @@
         "kind": "moveOne",
         "pieceId": "g.exchange.2",
         "from": "exchange.part.2",
-        "to": "guided",
+        "to": "tray.part.1",
         "id": "act",
         "label": {
           "en": "Remove one quarter",
           "af": "Neem een kwart weg"
-        }
+        },
+        "nextFrame": "guided"
       }
     },
     {
@@ -2248,8 +2253,8 @@
       "questionKind": "guided-question",
       "chalkPolicy": "manual",
       "look": {
-        "en": "Look at 3 1/4 − 2/4. One loose quarter is not enough.",
-        "af": "Kyk na 3 1/4 − 2/4. Een los kwart is nie genoeg nie."
+        "en": "Two whole bars and three quarters remain. Count the pieces left, not those in the tray.",
+        "af": "Twee hele stroke en drie kwarte bly oor. Tel die dele wat oorbly, nie dié in die bakkie nie."
       },
       "prompt": [
         {
@@ -2319,8 +2324,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -2462,8 +2467,8 @@
       "questionKind": "none",
       "chalkPolicy": "manual",
       "look": {
-        "en": "Let's look again.",
-        "af": "Kom ons kyk weer."
+        "en": "Two whole bars and three quarters remain. Count the pieces left, not those in the tray.",
+        "af": "Twee hele stroke en drie kwarte bly oor. Tel die dele wat oorbly, nie dié in die bakkie nie."
       },
       "prompt": [
         {
@@ -2533,8 +2538,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
@@ -2722,8 +2727,8 @@
             null
           ],
           "label": {
-            "en": "Exchanged quarters",
-            "af": "Geruilde kwarte"
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
           }
         },
         {
