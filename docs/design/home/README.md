@@ -8,11 +8,11 @@ Founder-approved direction for the learner home on iOS, Android, tablets and web
 
 Every graphical change is a cross-format change. Supply and inspect portrait and landscape for phones and tablets, plus responsive desktop and browser widths, together in one review. Update shared art once and verify every surface. Include the same screenshots for unchanged surfaces and explain any intentional differences. An isolated mobile or web screenshot is insufficient for approval. Preserve all ten selected companions, both languages, readable type, screen reader order and reduced motion. Record source hashes, licenses, dimensions, clipping limits and physical-device findings. Require visual sign-off before promotion.
 
-| Surface | Minimum review viewports in logical points or CSS pixels | Arrangement |
-|---|---|---|
-| Phone | 320×568, 375×667, 390×844, 430×932 and each reversed | Stack in portrait, mission and calendar beside tiles in landscape |
-| Tablet and split windows | 600×960, 768×1024, 820×1180, 1024×1366 and each reversed, 800×800 | Reflow by available space and rotate during use |
-| Browser | 360×800, 1024×768, 1280×720, 1440×900, 1920×1080, 2560×1080 | Full-width panorama with a bounded working area. Preserve learner detail below. |
+| Surface                  | Minimum review viewports in logical points or CSS pixels          | Arrangement                                                                     |
+| ------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Phone                    | 320×568, 375×667, 390×844, 430×932 and each reversed              | Stack in portrait, mission and calendar beside tiles in landscape               |
+| Tablet and split windows | 600×960, 768×1024, 820×1180, 1024×1366 and each reversed, 800×800 | Reflow by available space and rotate during use                                 |
+| Browser                  | 360×800, 1024×768, 1280×720, 1440×900, 1920×1080, 2560×1080       | Full-width panorama with a bounded working area. Preserve learner detail below. |
 
 Check compact safe areas, sensor cutouts, home indicator, 100%, 150% and 200% type, long names, EN and AF, keyboard and touch. The default home fits in one view. At accessibility sizes allow content to flow before sacrificing readability. Let safe areas inset controls only. No flat edge bars, repeated seams, stretched faces, baked buttons or empty side rails. Keep the wood continuous behind the ivory navigation. Keep mission state, school calendar and all six destinations functional or honestly labelled when unavailable.
 
@@ -29,12 +29,12 @@ Check compact safe areas, sensor cutouts, home indicator, 100%, 150% and 200% ty
 
 `src/app/kids/home/Horizon.tsx` and `Horizon.module.css` use the same assets and geometry for the authenticated website's /kids/home. A ResizeObserver updates frames on browser resize. Keep the existing learner sections, warnings, journeys, progress, events and profile tools below this first viewport. Practice links to subjects, Study plan to study, clubhouse to dress-up and My space to profile. The web app has no separate Exam Centre, Homework Helper or Learners World routes here. Those controls explain their availability. Do not supply fake results or activate services. Fredoka 600 and 700 are self-hosted copies from @expo-google-fonts/fredoka under the accompanying SIL license. Source art for the four new layers was generated for Wraggies against the approved compositions. The WebP assets and their Git hashes are in the repository and mobile/wraggies-dashboard-baseline.json. Preserve the approved reference images without editing them.
 
-| Simulated implementation | Portrait | Landscape |
-|---|---|---|
-| Phone browser | [390 × 844](checks/phone.webp) | [844 × 390](checks/phone-wide.webp) |
-| Tablet browser | [768 × 1024](checks/tablet.webp) | [1024 × 768](checks/tablet-wide.webp) |
-| Afrikaans native layout simulation | [390 × 844](checks/native.webp) | [568 × 320](checks/native-wide.webp) |
-| Desktop browser | | [1440 × 900](checks/desktop.webp) · [2560 × 1080](checks/ultrawide.webp) |
+| Simulated implementation           | Portrait                         | Landscape                                                                |
+| ---------------------------------- | -------------------------------- | ------------------------------------------------------------------------ |
+| Phone browser                      | [390 × 844](checks/phone.webp)   | [844 × 390](checks/phone-wide.webp)                                      |
+| Tablet browser                     | [768 × 1024](checks/tablet.webp) | [1024 × 768](checks/tablet-wide.webp)                                    |
+| Afrikaans native layout simulation | [390 × 844](checks/native.webp)  | [568 × 320](checks/native-wide.webp)                                     |
+| Desktop browser                    |                                  | [1440 × 900](checks/desktop.webp) · [2560 × 1080](checks/ultrawide.webp) |
 
 These are development captures with synthetic data. Web captures use an isolated Next.js component fixture. Native captures use a React Native Web harness with simulated system insets. Neither is physical-device acceptance. No learner data was used.
 
