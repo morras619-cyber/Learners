@@ -77,7 +77,8 @@ const copy={
 let lang="en",stage=0,predicted=false,split=false,removed=0,checked=false,gSplit=false,gRemoved=0,gAnswer=false,answers=[],entry="",feedback="";
 const t=()=>copy[lang],panel=document.getElementById("panel");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const btn=(id,label,secondary=false)=>'<button type="button" data-testid="'+id+'" class="'+(secondary?"secondary":"")+'">'+esc(label)+'</button>';
+const cutterIcon='<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;margin-right:8px;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16L21 3"/></svg>';
+const btn=(id,label,secondary=false)=>'<button type="button" data-testid="'+id+'" class="'+(secondary?"secondary":"")+'">'+(["split","remove","guided-split","guided-remove"].includes(id)?cutterIcon:"")+esc(label)+'</button>';
 const eq=s=>'<div class="equation">'+esc(s)+'</div>';
 const hi="focus-token",hold="hold-token";
 const f=(k,n,d,nr="",dr="")=>'<span class="frac"><span class="top-num '+nr+'" data-number="'+k+'-numerator">'+esc(n)+'</span><span class="'+dr+'" data-number="'+k+'-denominator">'+esc(d)+'</span></span>';
@@ -102,6 +103,7 @@ function scene(d,start,refD,refN,count,removeMode=false){
  const l=t(),n=start-count;
  let s=strip(24,d,n,"remaining",l.ribbon,removeMode&&count<2?n-1:-1);
  s+=strip(88,refD,refN,"reference",l.reference);
+ if((stage===3&&!split)||(stage===6&&!gSplit)){const w=270/refD;for(let i=0;i<refD;i++){const x=32+(i+.5)*w;s+='<line data-cut-guide="true" x1="'+x+'" x2="'+x+'" y1="88" y2="118" stroke="#105b56" stroke-width="2.5" stroke-dasharray="4 3"/>';}}
  if(removeMode)s+=strip(152,d,count,"removed",l.removedLabel);
  const desc=l.ribbon+" "+n+"/"+d+"; "+l.reference+" "+refN+"/"+refD+(removeMode?"; "+l.removedLabel+" "+count+"/"+d:"");
  return '<figure><svg viewBox="0 0 340 '+(removeMode?208:143)+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg><figcaption>'+esc(l.caption)+'</figcaption></figure>';
