@@ -19,11 +19,17 @@
  *
  * Unchanged content is not re-imported: the seed compares a content fingerprint first
  * (scripts/db/content-fingerprint.ts), so most builds read almost nothing from the database.
+ *
+ * Who changes the database (A2 preparation, scripts/build/database-readiness.ts): with the Vercel
+ * setting BUILD_DATABASE_CHANGES=workflow the build changes nothing in the database. The approved
+ * "Database changes" GitHub workflow does that instead, and the build only checks, read-only, that
+ * the database already matches this commit. Without the setting, everything above is unchanged.
  */
 import { execSync } from "node:child_process";
 import { parseConfig } from "@/lib/config";
 import { approvalDecision, readApproval } from "./build/database-approval";
 import { connectionCheck, databaseLabel, databaseWritesAllowed } from "./build/database-branches";
+import { buildDatabaseMode, checkDatabaseFor } from "./build/database-readiness";
 import { contentFingerprint } from "./db/content-fingerprint";
 
 const run = (cmd: string) => execSync(cmd, { stdio: "inherit" });
@@ -48,6 +54,19 @@ async function main() {
   const connections = connectionCheck(process.env);
   console.log(`Database connections: ${connections.line}.`);
   const writes = databaseWritesAllowed(process.env);
+  const changes = buildDatabaseMode(process.env);
+  if (changes.problem) {
+    console.error(`Stopped, and nothing is deployed: ${changes.problem}.`);
+    process.exit(1);
+  }
+  if (changes.mode === "workflow") {
+    console.log(
+      "Database changes: made only by the approved GitHub workflow, never by this build.",
+    );
+    if (hasRealDatabase() && writes.allowed) await checkDatabaseIsReady();
+    run("next build");
+    return;
+  }
   if (!hasRealDatabase()) {
     console.log("No real database connected yet: skipping migrations and seed.");
   } else if (!writes.allowed) {
@@ -85,6 +104,23 @@ async function main() {
       });
   }
   run("next build");
+}
+
+/**
+ * Integration and main only (the branches whose code must match the shared database): read-only,
+ * stop before deploying when the database lacks a migration or content this commit needs.
+ */
+async function checkDatabaseIsReady() {
+  const r = await checkDatabaseFor(process.env);
+  if (!r.ready) {
+    console.error(
+      "Stopped, and nothing is deployed: the database is not ready for this commit.\n" +
+        r.problems.map((p) => `  - ${p}`).join("\n") +
+        `\nRun the "Database changes" workflow in GitHub for ${r.mode} (founder approval), then redeploy. See docs/specs/cra5e3/a2-database-changes.md.`,
+    );
+    process.exit(1);
+  }
+  console.log(`Database ready for this commit (read-only check, ${r.mode}).`);
 }
 
 main().catch((e) => {

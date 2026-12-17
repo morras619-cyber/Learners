@@ -272,17 +272,36 @@ How the browser tests got there, stated plainly:
    and date-dependent: since CRA5A (school calendar, commit `ce5de57`) a new child is correctly
    offered nothing new during school holidays, and 17 December is a holiday, so the daily-missions
    test, which assumed a school day, found no adventure card. **Fixed in the test only**
-   (`e2e/daily-missions.spec.ts`: the parent first marks four "in class now" topics, so the test
-   works on any date). The rest of that test, including the seeded "Something new" step, is
-   unchanged.
+   (`e2e/daily-missions.spec.ts`: the parent first marks an "in class now" topic for every subject
+   the child takes, so the test works on any date). The rest of that test, including the seeded
+   "Something new" step, is unchanged.
 3. Third run: 67 of 67.
 
-Open question from this (not fixed, outside this stage): when the parent marked an "in class now"
-topic for every subject of the Grade 4 child (languages and Life Skills included), the child's home
-showed no adventure card at all, while four subjects work. To investigate before CRA6; it does
-not touch the database release.
+Correction (CRA5E.3 follow-up, 17 December 2026): an earlier draft of this section reported an open
+question, that marking an "in class now" topic for every subject made the adventure card disappear.
+That was wrong. The cause was my own test: it counted the subject boxes before the page had drawn
+them, so it chose nothing, and the page still said "Saved." With the count made after the form is
+visible, all seven subjects of the Grade 4 test child work and the card appears. There is no
+application fault. The test now chooses every subject (and checks at least four were found), and
+three new planner tests (`src/missions/plan.test.ts`) cover school holidays with every subject in
+class. Details: `docs/specs/holiday-missions.md`, section 1.
 
 ---
+
+## 5a. Follow-up after the founder's review (17 December 2026)
+
+A0 approved; shared-database execution remains no-go. Prepared since, on this branch only:
+
+- **A1**: step-by-step Neon website instructions, no PowerShell:
+  `cra5e3/a1-neon-dashboard-preflight.md`, with the one-SELECT query
+  `cra5e3/hosted-preflight-dashboard.sql` (rehearsed: 0 STOP before, 13 STOP after the release
+  candidate, PostgreSQL 16 and 17).
+- **A2** (for review, not merged): `cra5e3/a2-database-changes.md`. A Vercel setting
+  `BUILD_DATABASE_CHANGES=workflow` stops builds changing the database; the "Database changes"
+  GitHub workflow does it with founder approval. Without the setting nothing changes.
+- Daily-missions "every subject" note corrected (section 5, run 2): a test race, no app fault.
+- Holiday missions design and CRA/MTL compatibility: `holiday-missions.md`,
+  `cra-mtl-compatibility.md` (with a new learner-schema recovery-review guard, principle 7).
 
 ## 6. Execution order, rollback conditions and founder approvals
 

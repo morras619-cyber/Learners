@@ -92,15 +92,14 @@ test("a child follows Today's adventure; the parent turns missions off", async (
   // with no history there would be nothing to revise either.
   await page.goto(childHref!);
   await page.getByRole("link", { name: "Choose what Ama is doing in class" }).click();
-  // Four subjects, so the adventure has more choices than steps and "Something else" can swap.
-  for (const subject of [
-    "Mathematics",
-    "Natural Sciences and Technology",
-    "Social Sciences (History)",
-    "Social Sciences (Geography)",
-  ]) {
-    await page.getByLabel(subject, { exact: true }).selectOption({ index: 2 });
-  }
+  // Every subject the child takes (seven for this Grade 4 child), so the adventure has more
+  // choices than steps and "Something else" can swap. Wait for the form before counting: count()
+  // does not wait, and counting too early silently chose nothing.
+  const selects = page.locator("form select");
+  await expect(selects.first()).toBeVisible();
+  const subjects = await selects.count();
+  expect(subjects).toBeGreaterThanOrEqual(4);
+  for (let i = 0; i < subjects; i++) await selects.nth(i).selectOption({ index: 1 });
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Saved.")).toBeVisible();
   await page.goto("/account");

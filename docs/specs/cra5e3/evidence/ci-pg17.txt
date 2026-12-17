@@ -24,8 +24,10 @@ PW_CHROMIUM_PATH setting is the documented fix). Not a test or application failu
   secret). Passed in run 3 with one fixed secret.
 - e2e/daily-missions.spec.ts: no 'Today's adventure' card. Cause: since CRA5A (commit ce5de57, school
   calendar) a new child is offered nothing new during school holidays, and 17 December is a holiday; the
-  test assumed a school day. Test fixed (the parent first marks four 'in class now' topics, so the
-  adventure has steps on any date). No application change.
+  test assumed a school day. Test fixed (the parent first marks an 'in class now' topic for every
+  subject, so the adventure has steps on any date). No application change.
+  Correction (follow-up): a draft note that 'every subject' hid the card was a test race in my own
+  check (subjects counted before the form appeared, so nothing was chosen). Not an application fault.
 
 ## Run 3: test:e2e on a freshly migrated learners_test, one fixed AUTH_SECRET, fixed missions test
 fresh learners_test, migrations: 37
@@ -35,3 +37,17 @@ end 2026-12-17T03:34:26Z
 npm run test:e2e exit=0
 
 ## After the test fix: format:check, lint, typecheck (whole project) all exit 0
+
+## Follow-up run (17 December 2026, after the founder's review): npm run ci, fresh learners_test
+Includes the A2 build files, the learner-schema review guard, 3 new planner tests and the final
+daily-missions test (every subject chosen).
+PostgreSQL server: 17.12
+start 2026-12-17T10:09:07Z
+format:check, lint, typecheck: passed
+ Test Files  146 passed (146)
+      Tests  4324 passed (4324)
+build: compiled successfully, 67/67 pages
+  ✓ e2e/daily-missions.spec.ts › a child follows Today's adventure; the parent turns missions off
+  67 passed (5.2m)
+end 2026-12-17T10:37:12Z
+npm run ci exit=0

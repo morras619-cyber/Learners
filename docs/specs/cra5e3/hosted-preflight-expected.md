@@ -1,5 +1,9 @@
 # Hosted read-only preflight: what each result should be
 
+No terminal? Use the Neon website version instead: step-by-step instructions in
+`a1-neon-dashboard-preflight.md`, query `hosted-preflight-dashboard.sql` (same checks, results as
+OK / STOP / INFO rows).
+
 `hosted-preflight.sql` only reads. It runs in a `READ ONLY` transaction that is rolled back, with a
 20-second limit per statement, and reads the system catalog plus what the existing read-only login
 `learners_preflight` may already read. It never reads learner or parent data.

@@ -1,0 +1,73 @@
+# hosted-preflight-dashboard.sql rehearsal, PostgreSQL 17.12, run as non-superuser owner neondb_owner
+## before the release candidate (database built by the code on integration/main today)
+                                   check                                   |                         found                          |                 expected                 |                result                
+---------------------------------------------------------------------------+--------------------------------------------------------+------------------------------------------+--------------------------------------
+ P1 PostgreSQL version                                                     | 17.12                                                  | 16 or 17                                 | OK
+ P1 login used by the editor                                               | neondb_owner                                           | (the owner, normally neondb_owner)       | INFO
+ P1 login is a superuser                                                   | false                                                  | false                                    | OK
+ P1 database                                                               | learners_cra5e3_dashboard_test                         | (the Learners database, normally neondb) | INFO
+ P2 owner of app schema / its tables                                       | neondb_owner / neondb_owner (34 tables)                | one owner, 34 tables                     | OK
+ P2 owner of curriculum schema / its tables                                | neondb_owner / neondb_owner (22 tables)                | one owner, 22 tables                     | OK
+ P2 both schemas present                                                   | 2                                                      | 2                                        | OK
+ P3 role neondb_owner                                                      | can log in, createrole, createdb                       | (a login you recognise)                  | INFO
+ P3 role postgres                                                          | can log in, SUPERUSER, createrole, createdb, bypassrls | (a login you recognise)                  | INFO
+ P4 group learners_app exists                                              | false                                                  | false                                    | OK
+ P4 group learners_cra6_reviewer exists                                    | false                                                  | false                                    | OK
+ P4 group learners_founder exists                                          | false                                                  | false                                    | OK
+ P4 group learners_numeric_reviewer exists                                 | false                                                  | false                                    | OK
+ P4 group learners_reviewer exists                                         | false                                                  | false                                    | OK
+ P5 curriculum versions (total / active / active "2026 ATP" / active 2027) | 1 / 1 / 1 / 0                                          | 1 / 1 / 1 / 0                            | OK
+ P5 version 2026 ATP                                                       | active                                                 | ("2026 ATP" active)                      | INFO
+ P6 release candidate column registryId present                            | false                                                  | false                                    | OK
+ P6 release candidate table learning_skills present                        | false                                                  | false                                    | OK
+ P6 release candidate table objective_numeric_scopes present               | false                                                  | false                                    | OK
+ P7 migrations applied / failed or rolled back                             | 35 / 0                                                 | 35 / 0                                   | OK
+ P7 last migration                                                         | 20270513090000_buddies_ten                             | 20270513090000_buddies_ten               | OK
+ P7 migration history fingerprint                                          | 400230784ffd002969a1ff6767c1d8c2                       | 400230784ffd002969a1ff6767c1d8c2         | OK
+ P8 schema fingerprint: columns                                            | 471 2aab759e3f4d57e5f32f989ad391e226                   | 471 2aab759e3f4d57e5f32f989ad391e226     | OK
+ P8 schema fingerprint: constraints                                        | 223 eef3b339a4bf86736af710df17c65bde                   | 223 eef3b339a4bf86736af710df17c65bde     | OK
+ P8 schema fingerprint: enums                                              | 24 f6f1e269e2f015c81168f715f6e6259d                    | 24 f6f1e269e2f015c81168f715f6e6259d      | OK
+ P8 schema fingerprint: functions                                          | 1 7cce1c487c3e49ceb112827e93009548                     | 1 7cce1c487c3e49ceb112827e93009548       | OK
+ P8 schema fingerprint: indexes                                            | 134 c38bc6912a5d0fbfcb650a2101f0f5cc                   | 134 c38bc6912a5d0fbfcb650a2101f0f5cc     | OK
+ P8 schema fingerprint: triggers                                           | 3 1c4cd7d3907f420d85f38c47f54691fc                     | 3 1c4cd7d3907f420d85f38c47f54691fc       | OK
+ P9 open connections: neondb_owner (active)                                | 1                                                      | (for timing only)                        | INFO
+ SUMMARY: rows marked STOP                                                 | 0                                                      | 0                                        | OK: ready for the next approval step
+(30 rows)
+
+exit 0
+## after the release candidate migrations (P6, P7, P8 should say STOP)
+                                   check                                   |                         found                          |                 expected                 |             result              
+---------------------------------------------------------------------------+--------------------------------------------------------+------------------------------------------+---------------------------------
+ P1 PostgreSQL version                                                     | 17.12                                                  | 16 or 17                                 | OK
+ P1 login used by the editor                                               | neondb_owner                                           | (the owner, normally neondb_owner)       | INFO
+ P1 login is a superuser                                                   | false                                                  | false                                    | OK
+ P1 database                                                               | learners_cra5e3_dashboard_test                         | (the Learners database, normally neondb) | INFO
+ P2 owner of app schema / its tables                                       | neondb_owner / neondb_owner (34 tables)                | one owner, 34 tables                     | OK
+ P2 owner of curriculum schema / its tables                                | neondb_owner / neondb_owner (25 tables)                | one owner, 22 tables                     | STOP
+ P2 both schemas present                                                   | 2                                                      | 2                                        | OK
+ P3 role neondb_owner                                                      | can log in, createrole, createdb                       | (a login you recognise)                  | INFO
+ P3 role postgres                                                          | can log in, SUPERUSER, createrole, createdb, bypassrls | (a login you recognise)                  | INFO
+ P4 group learners_app exists                                              | false                                                  | false                                    | OK
+ P4 group learners_cra6_reviewer exists                                    | false                                                  | false                                    | OK
+ P4 group learners_founder exists                                          | false                                                  | false                                    | OK
+ P4 group learners_numeric_reviewer exists                                 | false                                                  | false                                    | OK
+ P4 group learners_reviewer exists                                         | false                                                  | false                                    | OK
+ P5 curriculum versions (total / active / active "2026 ATP" / active 2027) | 1 / 1 / 1 / 0                                          | 1 / 1 / 1 / 0                            | OK
+ P5 version 2026 ATP                                                       | active                                                 | ("2026 ATP" active)                      | INFO
+ P6 release candidate column registryId present                            | true                                                   | false                                    | STOP
+ P6 release candidate table learning_skills present                        | true                                                   | false                                    | STOP
+ P6 release candidate table objective_numeric_scopes present               | true                                                   | false                                    | STOP
+ P7 migrations applied / failed or rolled back                             | 37 / 0                                                 | 35 / 0                                   | STOP
+ P7 last migration                                                         | 20270601090100_curriculum_activation_guard             | 20270513090000_buddies_ten               | STOP
+ P7 migration history fingerprint                                          | 0cb2be597083381683e619d56d52d97e                       | 400230784ffd002969a1ff6767c1d8c2         | STOP
+ P8 schema fingerprint: columns                                            | 520 424174666901eafa98c695651d996203                   | 471 2aab759e3f4d57e5f32f989ad391e226     | STOP
+ P8 schema fingerprint: constraints                                        | 262 b32a220e0472f0f142efc5f285df029c                   | 223 eef3b339a4bf86736af710df17c65bde     | STOP
+ P8 schema fingerprint: enums                                              | 29 1f381b0bd837207a2ddd98682339b694                    | 24 f6f1e269e2f015c81168f715f6e6259d      | STOP
+ P8 schema fingerprint: functions                                          | 10 f185c92806d4df5f98cf2f45f26597ff                    | 1 7cce1c487c3e49ceb112827e93009548       | STOP
+ P8 schema fingerprint: indexes                                            | 149 a80bb7052f7ac0d5907a057ef531830c                   | 134 c38bc6912a5d0fbfcb650a2101f0f5cc     | STOP
+ P8 schema fingerprint: triggers                                           | 11 ad35114b922642ee5c01fb40c861df23                    | 3 1c4cd7d3907f420d85f38c47f54691fc       | STOP
+ P9 open connections: neondb_owner (active)                                | 1                                                      | (for timing only)                        | INFO
+ SUMMARY: rows marked STOP                                                 | 13                                                     | 0                                        | STOP: send this table to Claude
+(30 rows)
+
+exit 0

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   dueAfter,
   makeMission,
+  swapChoice,
   RULES,
   topicState,
   type MissionInput,
@@ -386,5 +387,33 @@ describe("time and pace", () => {
   it("keeps words as they are (an Afrikaans child sees Afrikaans topic names)", () => {
     const af = { id: "t", subjectCode: "MATH", title: "Heelgetalle: deling" };
     expect(makeMission(input({ inClass: [af] })).steps[0].topic.title).toBe("Heelgetalle: deling");
+  });
+});
+
+describe("school holidays and 'in class now' in every subject (CRA5E.3 follow-up)", () => {
+  // During holidays the school calendar offers nothing new (nextNew is empty). A parent may still
+  // mark a topic in class for every subject; the adventure must still have steps and swaps.
+  const subjects = ["AFRFAL", "ENGHL", "LS", "MATH", "NST", "SSG", "SSH"];
+  const holiday = input({ inClass: subjects.map((s) => ref(`class-${s}`, s)), nextNew: [] });
+
+  it("a new child with a class topic in all seven subjects gets a mission with steps", () => {
+    const m = makeMission(holiday);
+    expect(m.steps.length).toBeGreaterThan(0);
+    expect(m.steps.length).toBeLessThanOrEqual(RULES.maxSteps);
+    expect(m.steps.every((s) => s.kind === "in_class")).toBe(true);
+    expect(new Set(m.steps.map((s) => s.topic.id)).size).toBe(m.steps.length);
+  });
+
+  it("the class topics left over are offered by 'Something else'", () => {
+    const m = makeMission(holiday);
+    const swap = swapChoice(holiday, m.steps[0], new Set(m.steps.map((s) => s.topic.id)));
+    expect(swap?.kind).toBe("in_class");
+    expect(m.steps.map((s) => s.topic.id)).not.toContain(swap?.topic.id);
+  });
+
+  it("revision that is due comes before class topics, and nothing new is invented", () => {
+    const m = makeMission({ ...holiday, topics: [fact("old-fractions", "learning", 6)] });
+    expect(m.steps[0]).toMatchObject({ kind: "remember", topic: { id: "old-fractions" } });
+    expect(m.steps.some((s) => s.kind === "new")).toBe(false);
   });
 });
