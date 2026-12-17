@@ -44,6 +44,14 @@ describe("Vercel ignored build step", () => {
     expect(config.ignoreCommand).toBe("node scripts/build/vercel-ignore.mjs");
   });
 
+  it("never builds or deploys the isolated CRA branch or the WUI unified candidate", () => {
+    const config = JSON.parse(readFileSync("vercel.json", "utf8"));
+    for (const b of ["learners-cra5a-academic-calendar", "wraggies-unified-candidate"]) {
+      expect(isNeverBuiltBranch(b)).toBe(true);
+      expect(config.git.deploymentEnabled[b]).toBe(false);
+    }
+  });
+
   it("builds when only the database approval changes (so an approval takes effect)", () => {
     expect(shouldBuild(["deploy/database-approval.json"])).toBe(true);
   });

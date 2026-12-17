@@ -1,0 +1,102 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+/**
+ * WUI2 guard (founder, 17 December 2026): the isolated branches must never reach the hosted
+ * database or any secret through GitHub Actions. A workflow that uses a secret may run on push or
+ * pull request only for branches it names explicitly, and never for the isolated branches. The
+ * always-on CI workflow must use no secrets and only its own throwaway database.
+ */
+const ISOLATED = ["wraggies-unified-candidate", "learners-cra5a-academic-calendar"];
+const DIR = ".github/workflows";
+
+function workflows() {
+  return readdirSync(DIR)
+    .filter((f) => f.endsWith(".yml") || f.endsWith(".yaml"))
+    .map((f) => ({ file: f, text: readFileSync(`${DIR}/${f}`, "utf8") }));
+}
+
+/** The lines of the top-level `on:` block, comments removed. */
+function onBlock(text: string): string[] {
+  const lines = text.split("\n").map((l) => l.replace(/\s+#.*$/, "").replace(/^\s*#.*$/, ""));
+  const start = lines.findIndex((l) => /^(on|"on"|'on'):/.test(l));
+  if (start < 0) return [];
+  const out = [lines[start]];
+  for (const l of lines.slice(start + 1)) {
+    if (/^\S/.test(l)) break;
+    out.push(l);
+  }
+  return out;
+}
+
+/** Each trigger with the text of its settings, e.g. push -> "branches: [integration]". */
+function triggers(text: string): Map<string, string> {
+  const block = onBlock(text);
+  const map = new Map<string, string>();
+  const inline = block[0].replace(/^[^:]+:\s*/, "").trim();
+  if (inline) {
+    for (const t of inline.replace(/[[\]]/g, "").split(",")) map.set(t.trim(), "");
+    return map;
+  }
+  let current = "";
+  for (const l of block.slice(1)) {
+    const m = /^ {2}([a-z_]+):\s*(.*)$/.exec(l);
+    if (m) {
+      current = m[1];
+      map.set(current, m[2]);
+    } else if (current && l.trim()) {
+      map.set(current, `${map.get(current)}\n${l}`);
+    }
+  }
+  return map;
+}
+
+/** The branch names a trigger lists (inline `[a, b]` or one `- a` per line). */
+function branchesOf(settings: string): string[] {
+  const lines = settings.split("\n");
+  const i = lines.findIndex((l) => /^\s*branches:/.test(l));
+  if (i < 0) return [];
+  const inline = lines[i].replace(/^\s*branches:\s*/, "").trim();
+  const items = inline
+    ? inline.replace(/[[\]]/g, "").split(",")
+    : lines
+        .slice(i + 1)
+        .filter((l, k, all) => all.slice(0, k + 1).every((x) => /^\s*-\s/.test(x)))
+        .map((l) => l.replace(/^\s*-\s*/, ""));
+  return items.map((b) => b.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+}
+
+describe("GitHub workflows cannot reach secrets or the hosted database from isolated branches", () => {
+  it("parses at least the known workflows", () => {
+    const names = workflows().map((w) => w.file);
+    expect(names).toContain("ci.yml");
+    for (const w of workflows()) expect(triggers(w.text).size).toBeGreaterThan(0);
+  });
+
+  it("no workflow uses pull_request_target", () => {
+    for (const w of workflows()) expect(triggers(w.text).has("pull_request_target")).toBe(false);
+  });
+
+  it("a workflow that uses secrets runs on push or pull request only for named branches, never an isolated one", () => {
+    for (const w of workflows()) {
+      if (!/secrets\./.test(w.text)) continue;
+      for (const [name, settings] of triggers(w.text)) {
+        if (name !== "push" && name !== "pull_request") continue;
+        const branches = branchesOf(settings);
+        expect(branches.length, `${w.file}: ${name} must name its branches`).toBeGreaterThan(0);
+        for (const b of branches) {
+          expect(b, `${w.file}: ${name} must not use wildcards`).not.toMatch(/[*?!]/);
+          expect(ISOLATED, `${w.file}: ${name}`).not.toContain(b);
+        }
+      }
+    }
+  });
+
+  it("the always-on CI workflow uses no secrets and only a local database", () => {
+    const ci = readFileSync(`${DIR}/ci.yml`, "utf8");
+    expect(ci).not.toMatch(/secrets\./);
+    const urls = ci.match(/postgres(ql)?:\/\/[^\s"']+/g) ?? [];
+    expect(urls.length).toBeGreaterThan(0);
+    for (const u of urls) expect(new URL(u).hostname).toBe("localhost");
+  });
+});

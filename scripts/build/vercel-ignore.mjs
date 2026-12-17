@@ -22,9 +22,15 @@ export function isBuildIrrelevant(file) {
 /**
  * Branches the website is never built from (founder, 12 December 2026). The native phone app's
  * branch is built by its own workflows; a website build from it used to import its older
- * question files into the shared database.
+ * question files into the shared database. The CRA work branch and the WUI unified candidate
+ * are isolated work in progress (founder, WUI2, 17 December 2026): never built or deployed.
+ * vercel.json switches their deployments off as well.
  */
-export const NEVER_BUILD_BRANCHES = ["learners-mobile-development"];
+export const NEVER_BUILD_BRANCHES = [
+  "learners-mobile-development",
+  "learners-cra5a-academic-calendar",
+  "wraggies-unified-candidate",
+];
 
 export function isNeverBuiltBranch(branch) {
   return NEVER_BUILD_BRANCHES.includes(branch ?? "");
