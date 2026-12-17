@@ -5,11 +5,28 @@ The mobile Practice Centre offers a chalkboard beside the learner’s chosen mas
 ## Try a question
 
 1. Open Mathematics in the Practice Centre and start an assisted round. For a question about two bottles holding 29 ℓ each, tap **Highlight / Merk**, then tap **2** and **29** in the question. Each occurrence can be marked separately. Tap again to remove a mark. The bin beside Highlight clears learner marks.
-2. Tap the board. Type `2 × 29`, start a new line and enter `= 58`. The working appears in white chalk. The keypad includes fractions via `/` and a decimal point in English or comma in Afrikaans. **ABC** opens the phone keyboard for notes. **123** restores the keypad.
+2. Tap **each**. The board arranges the marked items as `2 × 29`. Tap the board, start a new line and enter `= 58` yourself. The working appears in white chalk. The keypad includes fractions via `/` and a decimal point in English or comma in Afrikaans. **ABC** opens the phone keyboard for notes. **123** restores the keypad.
 3. Use Erase, Undo or Clear board to edit. **Done / Klaar** returns to the question with the working still on the board. Choose or type an answer separately and tap **Check answer**. The board never calculates, fills in or submits an answer.
 4. When available, try **Show me how / Wys my hoe**. A worked example has its own board. Return via **My turn** to see the original question with guided clues. A released hint or guided retry can also trigger clues. The usual limits on help still apply.
 
 Yellow shows the learner’s marks. Mint shading and an underline show guided clues. A learner’s yellow mark keeps the underline if both apply. Clearing personal marks leaves the guidance visible.
+
+## From highlights to chalk
+
+Only personal highlights write on the board. Hint underlines are visual guidance. The expression uses the order and wording of the prompt, regardless of tap order. Try highlighting both numbers first and the operation last.
+
+| Question or phrase                          | Selected words and numbers | Chalk  |
+| ------------------------------------------- | -------------------------- | ------ |
+| 3 friends share 2 sandwiches equally.       | 3, 2, equally              | 2 ÷ 3  |
+| 3 maats deel 2 toebroodjies gelykop.        | gelykop, 3, 2              | 2 ÷ 3  |
+| 12 sweets shared equally between 3 children | 12, shared, 3              | 12 ÷ 3 |
+| Put together 2 and 3                        | 3, 2, put, together        | 2 + 3  |
+| Subtract 3 from 7                           | 3, 7, subtract             | 7 − 3  |
+| 3 is equal to three                         | 3, equal, three            | 3 = 3  |
+
+`mobile/chalkExpression.cjs` recognises selected English and Afrikaans patterns, including number words from zero to twelve. It reads the prompt locally without consulting answer choices. Unrecognised words stay highlighted. Multiple distinct operations or more than two marked quantities leave the numbers for the learner to arrange. These rules have limited vocabulary and can misinterpret unfamiliar contexts. Review examples with a teacher before release.
+
+Clearing highlights removes the generated expression and keeps personal notes. Editing the generated text directly converts it to personal working. Undo restores the previous marks and board together. At the character limit, existing notes take priority. The mascot sits behind a clipping edge aligned with the wooden ledge in both board views.
 
 ## How guidance works
 

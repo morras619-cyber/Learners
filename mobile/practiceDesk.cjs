@@ -1,3 +1,4 @@
+const { chalkExpression } = require("./chalkExpression.cjs");
 // Token indices are local to this prompt. Keep punctuation and spacing verbatim,
 // including decimal commas and the narrow spaces used in South African numbers.
 function tokens(prompt) {
@@ -43,14 +44,40 @@ function clues(parts, hint, maths) {
   return result;
 }
 
+// Keep the generated line separate from handwritten working. Directly editing
+// that line turns it into ordinary working so later taps cannot overwrite it.
 function move(state, next) {
+  const { history, ...previous } = state;
   if (next === null) {
-    if (!state.history.length) return state;
-    return { value: state.history.at(-1), history: state.history.slice(0, -1) };
+    if (!history.length) return state;
+    return { ...history.at(-1), history: history.slice(0, -1) };
   }
-  const value = next.slice(0, 360);
-  if (value === state.value) return state;
-  return { value, history: [...state.history.slice(-49), state.value] };
+  let updated;
+  if (typeof next === "string") {
+    const value = next.slice(0, 360);
+    if (value === state.value) return state;
+    updated = { ...previous, value };
+    if (state.auto && !value.startsWith(state.auto)) updated.auto = "";
+    if (!value && state.marks) updated.marks = [];
+  } else {
+    const { index, prompt, maths } = next;
+    const marks =
+      index === null
+        ? []
+        : state.marks.includes(index)
+          ? state.marks.filter((i) => i !== index)
+          : [...state.marks, index];
+    const auto = maths ? chalkExpression(tokens(prompt), marks) : "";
+    const notes = state.value.slice(state.auto.length);
+    const value = state.auto
+      ? auto
+        ? auto + notes
+        : notes.replace(/^\n/, "")
+      : [auto, notes].filter(Boolean).join("\n");
+    // Never truncate existing work to fit a newly marked quantity.
+    updated = value.length > 360 ? { ...previous, marks } : { value, auto, marks };
+  }
+  return { ...updated, history: [...history.slice(-49), previous] };
 }
 // Older mobile practice responses omit activity. The server must still give
 // explicit permission. Reject unknown assessment types even if misconfigured.

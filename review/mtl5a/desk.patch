@@ -45,7 +45,7 @@
 +          const key=JSON.stringify([id,text,i]);
 +          return part.trim() ? <Text key={key}
 +            onPress={highlight && !disabled ? () => toggle(key) : undefined}
-+            style={[role === "clue" && s.guided, role === "focus" && {textDecorationLine:"underline",textDecorationColor:"#AD6400",fontWeight:"bold"},marks.includes(key) && s.yellow]}>{part}</Text> : part;
++            style={[role === "clue" && s.guided,role==="hold" && {backgroundColor:"#EFEAFF",textDecorationLine:"underline",textDecorationStyle:"dashed",textDecorationColor:"#70529A"}, role === "focus" && {textDecorationLine:"underline",textDecorationColor:"#AD6400",fontWeight:"bold"},marks.includes(key) && s.yellow]}>{part}</Text> : part;
 +        });
 +      })}
 +    </Text>

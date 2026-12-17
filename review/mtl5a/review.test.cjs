@@ -2,134 +2,199 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { screenFor } = require("./contract.cjs");
-const { order, frame, advance } = require("./synthetic.cjs");
-
-for (const locale of ["en", "af"]) {
-  const get = (step) => frame(step, locale);
-  test(locale + " • every frame is renderable and retries cannot double-move", () => {
-    for (const step of order) {
-      assert.ok(screenFor(get(step)), step);
-      const next = advance(step, step);
-      assert.equal(advance(next, step), next);
-    }
-  });
-  test(locale + " • sealed prediction, explanatory guidance and neutral independent entry", () => {
-    const prediction = get("predict"),
-      independent = get("alone");
-    assert.equal(screenFor(prediction), "prediction");
-    assert.equal(
-      prediction.prompt[0].text,
-      locale === "en" ? "How many sixths fit into one third?" : "Hoeveel sesdes pas in een derde?",
-    );
-    assert.equal(get("guided").elicitation, "scaffolded");
-    assert.ok(get("guided").attention.length);
-    assert.equal(screenFor(independent), "independent");
-    assert.equal(independent.input, "fraction");
-    for (const x of [prediction, independent]) {
-      for (const key of [
-        "why",
-        "objects",
-        "attention",
-        "accessibilityLabel",
-        "math",
-        "answer",
-        "action",
-        "hint",
-        "nextFrame",
-      ])
-        assert.equal(screenFor({ ...x, [key]: "leak" }), null, key);
-    }
-    assert.equal(screenFor({ ...prediction, chalkPolicy: "literal" }), null);
-    assert.equal(
-      screenFor({ ...prediction, prompt: [{ ...prediction.prompt[0], description: "leak" }] }),
-      null,
-    );
-    assert.equal(screenFor({ ...independent, lessonId: "leak" }), null);
-  });
-  test(locale + " • stable inventory, two removals, two physical inverse moves", () => {
-    const journey = ["cut1", "cut2", "compare", "return1", "return2", "checked"].map(get);
-    const positions = (f) =>
-      Object.fromEntries(
-        f.objects.flatMap((o) => o.slots.map((piece, i) => [o.id + ".part." + i, piece])),
-      );
-    for (const [i, f] of journey.entries()) {
-      const map = positions(f);
-      assert.deepEqual(Object.values(map).filter(Boolean).sort(), ["a", "b", "c", "d", "e"]);
-      assert.equal(f.objects[1].slots.filter(Boolean).length, [0, 1, 2, 2, 1, 0][i]);
-      if (f.action.kind === "moveOne") {
-        const { from, to, pieceId } = f.action;
-        assert.equal(map[from], pieceId);
-        assert.equal(map[to], null);
-        map[to] = pieceId;
-        map[from] = null;
-        assert.deepEqual(map, positions(journey[i + 1]));
+const { build, source, library } = require("./project.cjs");
+const { screenFor, members, checkMove, checkSplit } = require("./contract.cjs");
+const { advance } = require("./synthetic.cjs");
+const data = build(),
+  allWalks = library();
+const get = (name, lang = "en") =>
+  structuredClone(
+    data[lang].coach.find(
+      (f) => f.frameRef === "view" + source.frames.findIndex((x) => x.id === name),
+    ),
+  );
+for (const lang of ["en", "af"]) {
+  test(lang + " • authored walks cover all states and both independent tasks", () => {
+    const all = new Set();
+    for (const frames of Object.values(allWalks).flatMap((w) => Object.values(w[lang]))) {
+      for (const [index, f] of frames.entries()) {
+        assert.ok(screenFor(f), f.frameRef);
+        assert.equal(advance(frames, index, f.frameRef), index + 1);
+        assert.equal(advance(frames, index + 1, f.frameRef), index + 1);
+        if (f.lessonId === source.lessonId) all.add(f.frameRef);
       }
     }
-    assert.deepEqual(positions(journey[0]), positions(journey.at(-1)));
+    assert.equal(all.size, 21);
+    for (const route of Object.values(data[lang])) {
+      assert.deepEqual(
+        route.slice(-2).map((f) => f.mode),
+        ["independent", "independent"],
+      );
+      assert.notEqual(route.at(-1).taskRef, route.at(-2).taskRef);
+    }
+  });
+  test(lang + " • stock returns to its exact original slots with the same pieces", () => {
+    const start = get("remove-0", lang);
+    assert.deepEqual(start.objects, get("restored", lang).objects);
+    const after = get("remove-1", lang);
+    assert.equal(after.objects.find((o) => o.id === "tray").slots[0], start.action.pieceId);
+    const inventory = get("restore-0", lang);
+    assert.equal(inventory.action.pieceId, get("remove-1", lang).action.pieceId);
+    assert.equal(get("restore-1", lang).action.pieceId, start.action.pieceId);
+    after.objects[2].slots[0] = "other";
+    assert.ok(screenFor(after));
+    assert.equal(checkMove(start, after), false);
+  });
+  test(lang + " • sealed, visual, scaffolded and independent shapes are disjoint", () => {
+    const blind = allWalks.words[lang].direct[0],
+      visual = get("predict", lang),
+      guided = get("guided-answer", lang),
+      solo = data[lang].direct.at(-1);
+    assert.equal(screenFor(blind), "prediction");
+    assert.equal(screenFor(visual), "visual-prediction");
+    assert.equal(guided.elicitation, "scaffolded");
+    assert.equal(screenFor(solo), "independent");
+    assert.equal(solo.input, "fraction");
+    for (const f of [blind, solo])
+      for (const field of [
+        "attention",
+        "math",
+        "action",
+        "objects",
+        "look",
+        "answer",
+        "accessibilityLabel",
+        "nextFrame",
+      ])
+        assert.equal(screenFor({ ...f, [field]: "leak" }), null, field);
+    assert.equal(screenFor({ ...visual, attention: guided.attention }), null);
+    assert.equal(screenFor({ ...visual, math: [{ id: "eq", symbol: "=" }] }), null);
+    assert.equal(screenFor({ ...visual, chalkPolicy: "literal" }), null);
   });
 }
-test("unknown targets, duplicate occupants, version drift and impossible moves are rejected", () => {
-  for (const mutate of [
-    (f) => f.attention[0].targets.push("6"),
-    (f) => f.attention[0].targets.push("first.d"),
-    (f) => (f.objects[1].slots[1] = "a"),
-    (f) => (f.action.to = "remaining.part.0"),
-    (f) => (f.action.pieceId = "x"),
-    (f) => (f.interfaceVersion = "1.0.0-rc.1"),
-    (f) => (f.objects[0].parts = 7),
+test("component-level targeting preserves repeated factors and signs", () => {
+  const f = get("renamed"),
+    m = f.math.find((x) => x.id === "scaled");
+  assert.deepEqual(
+    members(m, "n").map((c) => c.value),
+    ["1", "×", "2"],
+  );
+  assert.deepEqual(
+    members(m, "d").map((c) => c.value),
+    ["3", "×", "2"],
+  );
+  assert.deepEqual(f.attention[0].targets.sort(), [
+    "scaled.d.factor",
+    "scaled.d.operator",
+    "scaled.n.factor",
+    "scaled.n.operator",
+  ]);
+  f.attention[0].targets = ["scaled.d.factor"];
+  assert.ok(screenFor(f));
+  f.attention[0].targets.push("scaled.d");
+  assert.equal(screenFor(f), null);
+});
+test("reject malformed nested values without throwing", () => {
+  for (const [key, mutate] of [
+    ["predict", (f) => (f.action.choices[0].correct = true)],
+    ["predict", (f) => (f.action.choices[0] = null)],
+    ["predict", (f) => (f.action.choices[0].id = f.action.choices[1].id)],
+    ["predict", (f) => (f.look = {})],
+    ["predict", (f) => (f.prompt[0].description = "leak")],
+    ["predict", (f) => (f.objects[0].slots[1] = {})],
+    ["remove-0", (f) => (f.objects[2].slots[0] = f.action.pieceId)],
+    ["remove-0", (f) => (f.action.pieceId = "swapped")],
+    ["remove-0", (f) => (f.action.to = "reference.part.3")],
+    ["remove-0", (f) => (f.objects[0].parts = Infinity)],
+    ["renamed", (f) => (f.math[2].components[0] = null)],
+    ["renamed", (f) => (f.math[2].components[0].value = "8")],
+    ["renamed", (f) => (f.math[2].components[2].id = "unrelated")],
+    ["renamed", (f) => (f.attention[0].targets = ["2"])],
+    ["renamed", (f) => (f.attention[0].why = {})],
+    ["renamed", (f) => (f.interfaceVersion = "unsupported")],
+    ["split", (f) => (f.action.factor = -1)],
+    ["split", (f) => (f.action.object = "unknown")],
+    ["split", (f) => (f.math[0].d = "0")],
+    ["split", (f) => (f.action.nextFrame = "leak")],
   ]) {
-    const f = frame("cut1", "en");
+    const f = get(key);
     mutate(f);
-    assert.equal(screenFor(f), null);
+    assert.equal(screenFor(f), null, String(mutate));
   }
 });
-test("same semantic slots across languages and separately addressable repeated sixes", () => {
-  for (const step of order) {
-    const [en, af] = ["en", "af"].map((locale) => frame(step, locale));
-    for (const f of [en, af]) assert.equal(f.taskRef, en.taskRef);
-    assert.deepEqual(
-      en.attention?.map((x) => x.targets),
-      af.attention?.map((x) => x.targets),
+test("pizza lineage and comparison stock are distinct", () => {
+  const frames = structuredClone(allWalks.pizza.en.coach);
+  const i = frames.findIndex((f) => f.action?.kind === "split");
+  assert.ok(checkSplit(frames[i], frames[i + 1]));
+  frames[i].action.lineage[0].childIds[0] = "extra";
+  assert.equal(screenFor(frames[i]), null);
+  const j = frames.findIndex((f) => f.comparisonObjects?.[0]?.id === "halfComparison");
+  assert.ok(j > 0);
+  assert.deepEqual(frames[j - 1].objects, frames[j].objects);
+  assert.deepEqual(frames[j].objects, frames[j + 2].objects);
+  frames[j].comparisonObjects[0].slots[0] = "half.0";
+  assert.equal(screenFor(frames[j]), null);
+});
+test("stories suppress cues until release and preserve authored phrase IDs", () => {
+  for (const lang of ["en", "af"]) {
+    const [blind, explain] = allWalks.words[lang].direct;
+    assert.equal(screenFor(blind), "prediction");
+    assert.ok(!blind.math && !blind.attention && !blind.look);
+    assert.ok(
+      explain.attention.some(
+        (g) => g.targets.includes("actionPhrase") && g.targets.includes("operator"),
+      ),
+    );
+    assert.ok(explain.attention.some((g) => g.role === "hold" && g.targets.includes("unit1")));
+  }
+});
+test("no grading, private transitions, manifests or storage reach display frames", () => {
+  assert.doesNotMatch(
+    JSON.stringify(allWalks),
+    /"(correct|answer|onOther|onCorrect|nextFrame|taskKey|canonicalQuestionId|historicalTasks|releaseAllowed)":/,
+  );
+  for (const file of [
+    "TeachingScene.js",
+    "Sectors.js",
+    "index.js",
+    "contract.cjs",
+    "synthetic.cjs",
+  ]) {
+    const s = readFileSync(join(__dirname, file), "utf8");
+    assert.doesNotMatch(
+      s,
+      /require\(["']\.\/project|fetch\(|SecureStore|AsyncStorage|markLessonTask|supportPriorities/,
     );
   }
-  const check = frame("checked", "en");
-  check.attention = [{ role: "hold", targets: ["removed.d"], why: "Keep this six." }];
-  assert.equal(screenFor(check), "assisted");
-  assert.deepEqual(
-    check.math.filter((x) => x.d === "6").map((x) => x.id),
-    ["left", "removed", "original"],
-  );
 });
-test("renderer never imports fixture selection or learning services", () => {
-  const ui = readFileSync(join(__dirname, "TeachingScene.js"), "utf8");
-  assert.doesNotMatch(
-    ui,
-    /synthetic|FR-006|chalkExpression|fetch\(|SecureStore|AsyncStorage|markLessonTask|supportPriorities/,
-  );
-});
-test("published rc.2 removal example matches the running fixture", () => {
+
+test("published removal example matches the authored projection", () => {
   const doc = readFileSync(
     join(__dirname, "../../docs/mobile/integration/26-mtl-practice-desk-interface.md"),
     "utf8",
   );
-  assert.deepEqual(JSON.parse(doc.split("```json")[1].split("```")[0]), frame("cut1", "en"));
+  assert.deepEqual(JSON.parse(doc.split("```json")[1].split("```")[0]), get("remove-0"));
 });
-test("restore shows remaining plus pending before revealing the full reverse check", () => {
-  for (const [step, left, pending] of [
-    ["return1", "3", "2"],
-    ["return2", "4", "1"],
+
+test("movement and splits reject stale or unrelated snapshots", () => {
+  for (const [kind, check] of [
+    ["split", checkSplit],
+    ["moveOne", checkMove],
   ]) {
-    const f = frame(step, "en");
-    assert.deepEqual(
-      f.math.map((x) => x.symbol || x.n),
-      [left, "+", pending],
-    );
-    assert.equal(f.objects[0].slots.filter(Boolean).length, Number(left));
-    assert.equal(f.objects[1].slots.filter(Boolean).length, Number(pending));
+    const frames = data.en.coach;
+    const index = frames.findIndex((f) => f.action?.kind === kind);
+    const before = frames[index],
+      after = frames[index + 1];
+    assert.ok(check(before, after));
+    for (const change of [
+      { frameRef: before.frameRef },
+      { locale: "af" },
+      { lessonRevision: "other" },
+      { skillId: "other" },
+    ]) {
+      const changed = { ...after, ...change };
+      assert.ok(screenFor(changed));
+      assert.equal(check(before, changed), false);
+    }
   }
-  assert.deepEqual(
-    frame("checked", "en").math.map((x) => x.symbol || x.n),
-    ["3", "+", "2", "=", "5"],
-  );
 });

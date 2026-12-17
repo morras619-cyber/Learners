@@ -98,3 +98,63 @@ test("every Maths grade and term has templates supported by assisted practice", 
     }
   }
 });
+
+const { chalkExpression } = require("../chalkExpression.cjs");
+function expression(prompt, ...words) {
+  const parts = tokens(prompt);
+  const marks = words.map((word) => parts.indexOf(word));
+  assert.ok(marks.every((i) => i >= 0));
+  return chalkExpression(parts, marks);
+}
+test("sandwiches go before friends in every highlighting order", () => {
+  const prompt = "3 friends share 2 sandwiches equally. How much does each friend get?";
+  for (const first of ["3", "equally", "2"]) {
+    const rest = ["3", "equally", "2"].filter((word) => word !== first);
+    assert.equal(expression(prompt, first, ...rest), "2 ÷ 3");
+    assert.equal(expression(prompt, first, ...rest.reverse()), "2 ÷ 3");
+  }
+  assert.equal(expression(prompt, "3"), "3");
+  assert.equal(expression(prompt, "share", "equally", "2", "3"), "2 ÷ 3");
+  assert.equal(expression(prompt), "");
+  assert.equal(expression("3 maats deel 2 toebroodjies gelykop.", "gelykop", "3", "2"), "2 ÷ 3");
+  assert.equal(
+    expression("12 sweets shared equally between 3 children.", "3", "12", "equally"),
+    "12 ÷ 3",
+  );
+  assert.equal(
+    expression("12 appels word gelykop tussen 3 kinders gedeel.", "3", "12", "gelykop"),
+    "12 ÷ 3",
+  );
+});
+test("recognises selected phrases without inventing a solution", () => {
+  for (const [prompt, marks, expected] of [
+    ["Put together 2 and 3", "3 2 Put together", "2 + 3"],
+    ["Take away 2 from 8", "Take away 8 2", "8 − 2"],
+    ["Subtract 3 from 7", "3 7 Subtract", "7 − 3"],
+    ["2 bottles each hold 29 ℓ. How much altogether?", "29 2 altogether", "2 × 29"],
+    ["2 bottels hou elk 29 ℓ.", "elk 2 29", "2 × 29"],
+    ["3 is equal to three", "equal three 3", "3 = 3"],
+    ["drie is gelyk aan 3", "drie gelyk 3", "3 = 3"],
+    ["1/2 plus 0,25", "plus 1/2 0,25", "1/2 + 0,25"],
+    ["4 × 9", "9 4 ×", "4 × 9"],
+    ["3 equal parts", "3 equal", "3"],
+    ["3 plus 2 minus 1", "3 2 plus minus 1", "3   2   1"],
+    ["2 books and 3 pens", "2 3 books", "2   3"],
+  ])
+    assert.equal(expression(prompt, ...marks.split(" ")), expected, prompt);
+});
+test("highlight history, direct edits and personal notes stay local and undoable", () => {
+  const prompt = "29 plus 29";
+  const tap = (state, index) => move(state, { index, prompt, maths: true });
+  const start = { value: "", auto: "", marks: [], history: [] };
+  const notes = move(start, "my notes");
+  const both = tap(tap(notes, 4), 0);
+  const sum = tap(both, 2);
+  assert.equal(sum.value, "29 + 29\nmy notes");
+  assert.deepEqual(move(sum, null), both);
+  assert.equal(tap(sum, null).value, notes.value);
+  assert.equal(tap(sum, 0).value, "29 +\nmy notes");
+  assert.deepEqual(move(move(sum, ""), null), sum);
+  assert.equal(tap(move(sum, "I changed this"), null).value, "I changed this");
+  assert.equal(tap(move(start, "x".repeat(360)), 0).value, "x".repeat(360));
+});

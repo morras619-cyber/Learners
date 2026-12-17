@@ -69,7 +69,11 @@ function Scene({ buddy, value, open, t, width }) {
   return (
     <View style={[s.scene, { width: "100%", maxWidth: size }]}>
       <Image source={scene} resizeMode="stretch" style={s.art} accessible={false} />
-      {buddy && <BuddyPortrait buddy={buddy} style={s.buddy} />}
+      {buddy && (
+        <View pointerEvents="none" style={s.behindDesk}>
+          <BuddyPortrait buddy={buddy} style={s.buddy} />
+        </View>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("Open chalkboard", "Maak skryfbord oop")}
@@ -216,12 +220,11 @@ export default function PracticeDesk({
 }) {
   const t = (en, af) => (lang ? af : en);
   const { width } = useWindowDimensions();
-  const [state, write] = useReducer(move, { value: "", history: [] });
+  const [state, write] = useReducer(move, { value: "", history: [], auto: "", marks: [] });
   const [editing, edit] = useState(false);
   const [highlight, setHighlight] = useState(false);
-  const [marks, setMarks] = useState([]);
-  const toggle = (i) =>
-    setMarks((old) => (old.includes(i) ? old.filter((v) => v !== i) : [...old, i]));
+  const { marks } = state;
+  const toggle = (index) => write({ index, prompt, maths });
   const question = (
     <MarkedQuestion
       {...{ prompt, maths, hint, marks }}
@@ -257,7 +260,7 @@ export default function PracticeDesk({
           <Tool
             icon="trash-outline"
             label={t("Clear my highlights", "Verwyder my merke")}
-            onPress={() => setMarks([])}
+            onPress={() => toggle(null)}
           />
         )}
         <Tool
@@ -271,8 +274,8 @@ export default function PracticeDesk({
       {highlight && (
         <Text style={s.tip}>
           {t(
-            "Tap a word or number to mark it. Tap again to unmark.",
-            "Tik ’n woord of getal om dit te merk. Tik weer om die merk te verwyder.",
+            "Tap numbers and maths words. Tap again to unmark.",
+            "Tik getalle en wiskundewoorde. Tik weer om te ontmerk.",
           )}
         </Text>
       )}
@@ -290,7 +293,15 @@ export default function PracticeDesk({
 const s = StyleSheet.create({
   scene: { aspectRatio: 1.5, alignSelf: "center", overflow: "hidden" },
   art: { position: "absolute", width: "100%", height: "100%" },
-  buddy: { position: "absolute", bottom: "10.5%", left: "-3%", width: "38%", aspectRatio: 1 },
+  behindDesk: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: "11.3%",
+    overflow: "hidden",
+  },
+  buddy: { position: "absolute", bottom: "-6%", left: "-3%", width: "38%", aspectRatio: 1 },
   board: {
     position: "absolute",
     left: "34%",

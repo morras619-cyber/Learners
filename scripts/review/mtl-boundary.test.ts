@@ -34,4 +34,16 @@ describe("Master Teaching Library stays outside the app", () => {
     const lib = readFileSync("scripts/review/master-teaching-library.ts", "utf8");
     expect(lib).not.toMatch(/ei3-|first-day|prisma|@\/db|src\/questions/);
   });
+
+  it("the MTL review harness never uses the recovered auto-chalk parser (WUI5c)", () => {
+    // The parser's heuristics await teacher review. They must never run in MTL lessons,
+    // predictions or assessments; the desk that uses them is limited to practice rounds.
+    const harness = files("review").filter((f) => /\.(js|cjs|mjs|patch|sh)$/.test(f));
+    expect(harness.length).toBeGreaterThan(5);
+    const hits = harness.filter((f) => /chalkExpression/.test(readFileSync(f, "utf8")));
+    expect(hits).toEqual([]);
+    const desk = readFileSync("mobile/practiceDesk.cjs", "utf8");
+    expect(desk).toMatch(/const auto = maths \? chalkExpression/);
+    expect(desk).toMatch(/\["round", "quick", "puzzle"\]\.includes\(view\.activity\)/);
+  });
 });

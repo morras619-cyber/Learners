@@ -28,3 +28,11 @@ jobs:
         run: node --test docs/specs/master-teaching-library/mtl5b/*.test.cjs
       - name: Compiled library summary
         run: node docs/specs/master-teaching-library/mtl5b/consolidate.cjs --summary | tee -a "$GITHUB_STEP_SUMMARY"
+      # WUI5b: the three-pilot native review harness (review/mtl5a) reads its pinned MTL5B.1/.2
+      # drafts from one public commit. Fetch only that commit; nothing is built or deployed.
+      - name: Fetch the pinned MTL5B draft commit for the review harness
+        run: git -c protocol.version=2 fetch --no-tags --depth=1 "https://github.com/${{ github.repository }}.git" 9eb0e137d3109b63947287621632a351a4f18245
+      - name: Three-pilot review harness (13 tests) and authoring comparison
+        run: |
+          node --test review/mtl5a/review.test.cjs
+          node review/mtl5a/compare-authoring.cjs
