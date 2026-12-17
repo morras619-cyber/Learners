@@ -7,6 +7,17 @@
 <style>
 :root{color-scheme:light;--teal:#105b56;--cream:#fff7e6;--ink:#203c38;--gold:#ffb84d;--lav:#8b80e8}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.48 "Nunito Sans",system-ui,sans-serif}header{background:var(--teal);color:white;padding:14px 18px}header>div,main{max-width:680px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:25px;letter-spacing:-.04em}.tag{font-size:12px;display:block;letter-spacing:0;font-weight:600;color:#f9e5ae}.language{display:flex;gap:4px}button,input{font:inherit}button{cursor:pointer;min-height:48px;padding:10px 16px;font-weight:750;border:2px solid transparent;border-radius:14px;background:var(--teal);color:white;touch-action:manipulation}button:hover{filter:brightness(1.06)}button:focus-visible,input:focus-visible{outline:3px solid #7460d2;outline-offset:3px}.language button{font-size:14px;padding:5px 9px;min-height:40px;border:1px solid #cee1d9;background:transparent}.language button[aria-pressed=true]{background:var(--cream);color:var(--teal)}main{padding:18px 14px 26px}.stage{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}.progress{margin:8px 0 18px;height:9px;background:#dbe8df;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);transition:width .25s}.panel{background:#fffdf8;border:1px solid #e5d8ba;border-radius:23px;padding:18px;box-shadow:0 7px 0 #e8d9b8}h1{font-size:clamp(23px,5vw,32px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}h1:focus{outline:none}p{margin:8px 0 14px}figure{margin:12px 0 15px;background:#f5e6cc;border:1px solid #e7d2a8;border-radius:17px;padding:5px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:300px}figcaption{font-size:14px;text-align:center;padding:4px 7px;color:#354740}.buttons{display:grid;gap:9px;margin-top:14px}.buttons.two{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary{background:#fff;border-color:#acc7bd;color:var(--teal)}.equation{background:#eaf2e9;padding:12px 8px;border-radius:13px;font-size:clamp(20px,5.5vw,30px);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.feedback{min-height:0;padding:0;margin:0}.feedback:not(:empty){background:#fff0ce;border:1px solid #e2c177;border-radius:12px;padding:11px;margin:12px 0 0}.check{font-size:14px;letter-spacing:.02em;font-weight:850;color:#446960;text-transform:uppercase;margin-bottom:8px}.answer-label{display:block;font-weight:750;margin:12px 0 5px}input{width:100%;border:2px solid #809c92;border-radius:12px;min-height:52px;padding:8px 12px;background:white;color:var(--ink);font-size:22px}.footer{font-size:12px;color:#536962;margin-top:18px;text-align:center}.piece{animation:arrive .35s ease-out}.cut{stroke-dasharray:200;animation:draw .55s ease-out both}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:.25;transform:scale(.95);transform-box:fill-box;transform-origin:center}to{opacity:1;transform:scale(1)}}@media(max-width:350px){main{padding:12px 9px}.panel{padding:12px}.buttons.two{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* MTL2.1: guided attention. A visible outline and labels distinguish focus without colour alone. */
+.spotlight{margin:14px 0;padding:12px;border:1px solid #a9c4b7;border-radius:15px;background:#f0f6ed}
+.spotlight .focus-label{margin:0 0 9px;font-weight:900;color:#105b56;font-size:14px}
+.math-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 0 14px;font-size:clamp(23px,5.6vw,34px);line-height:1.12;font-weight:900}
+.frac{display:inline-grid;grid-template-rows:auto auto;justify-items:stretch;text-align:center;min-width:1.55em;vertical-align:middle}
+.frac>span{padding:3px 6px;min-height:1.32em}.frac>.top-num{border-bottom:2px solid currentColor}
+.focus-token{background:#ffdc88;color:#253a31;outline:2px solid #925316;outline-offset:-2px;border-radius:5px}
+.hold-token{background:#e2e5f7;color:#323957;outline:2px dashed #6963a5;outline-offset:-2px;border-radius:5px}
+.spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
+@media(max-width:350px){.math-row{gap:5px;font-size:22px}.spotlight{padding:9px}.frac>span{padding:3px 4px}}
 </style>
 </head>
 <body>
@@ -24,7 +35,7 @@ const text={
  predict:"If we cut the half into two equal pieces, will we have more pizza, less pizza, or exactly the same amount?",
  more:"More pizza",less:"Less pizza",same:"Same amount",predictWrong:"The cutter only changes the size and number of pieces. It does not add or remove pizza. Try again.",
  predictRight:"Exactly! We are changing the pieces, not the amount.",
- cutIntro:"Cut the half along the dotted line. The other quarter stays exactly as it was.",
+ cutIntro:"Tap the cutter to split the half along the dotted line. The other quarter stays exactly as it was.",
  cut:"Cut the half",cutDone:"Two quarters now cover exactly the same area as the original half. 1/2 = 2/4.",
  moveIntro:"All the pieces are quarters now. Move them to the empty pizza outline, one at a time.",
  move:"Move one quarter",moveDone:"Three quarter-sized pieces fit inside one whole pizza. One quarter of the outline is still empty.",
@@ -52,7 +63,7 @@ const text={
  predict:"As ons die helfte in twee gelyke stukke sny, sal ons meer pizza, minder pizza of presies dieselfde hoeveelheid hê?",
  more:"Meer pizza",less:"Minder pizza",same:"Dieselfde hoeveelheid",predictWrong:"Die snyer verander net die grootte en aantal stukke. Dit voeg nie pizza by of neem pizza weg nie. Probeer weer.",
  predictRight:"Presies! Ons verander die stukke, nie die hoeveelheid nie.",
- cutIntro:"Sny die helfte langs die stippellyn. Die ander kwart bly presies soos dit was.",
+ cutIntro:"Tik die snyer om die helfte langs die stippellyn te verdeel. Die ander kwart bly presies soos dit was.",
  cut:"Sny die helfte",cutDone:"Twee kwarte bedek nou presies dieselfde oppervlakte as die oorspronklike helfte. 1/2 = 2/4.",
  moveIntro:"Al die stukke is nou kwarte. Skuif hulle een vir een na die buitelyn van die leë pizza.",
  move:"Skuif een kwart",moveDone:"Drie kwartstukke pas binne een hele pizza. Een kwart van die buitelyn is nog leeg.",
@@ -73,9 +84,65 @@ const text={
  resultCorrect:"Reg",resultWrong:"Nie heeltemal nie",resultUnsure:"Nie seker nie",expected:"Een korrekte antwoord",your:"Jou antwoord",footer:"Interaktiewe konsep • FR-005 • Slegs vir hersiening • Geen leerderdata word gestoor nie",noMastery:"Dit is 'n kort onafhanklike toets, nie 'n bewys van bemeestering of onthou nie."
  }
 };
+// Focus is attached to semantic number roles rather than inferred from text or a colour alone.
+// The prompts are bilingual and explain the reason for acting on one number rather than another.
+const attention={
+ en:{
+ look:"Look",why:"Why",do:"Do",check:"Check",focus:"Numbers to focus on",hold:"Keep these pieces the same",
+ intro:["Look at the + sign and the bottom numbers, 2 and 4.","The plus sign means we are putting amounts together. Two equal pieces make a whole of halves; four equal pieces make a whole of quarters. The pieces have different sizes.","Don't add the top numbers yet. First make the pieces the same size."],
+ predict:["Look at the half, especially its bottom number 2.","If we split every half into two equal parts, a whole will have 2 × 2 = 4 pieces. We haven't added any pizza.","Think: does cutting change how much pizza there is?"],
+ cut:["Look at the 2 and the 4 at the bottom.","Four is twice two. To make quarters, split each half into two. The other fraction already has quarters, so leave it alone.","Use 2 × 2 = 4 for the bottom number. We must also use 1 × 2 = 2 for the top number: our one half becomes two quarters."],
+ cutDone:["Look at 1 × 2 and 2 × 2.","We split each original piece in two. Both counts double, but the amount stays the same. The second fraction was already in quarters.","Read the new fraction: 2/4 is the same amount as 1/2."],
+ join:["Look at the top numbers, 2 and 1, and the plus sign.","Both bottom numbers are 4 now, so every piece has the same size. The top numbers tell us how many of those pieces to join.","Move two quarters from the first pizza and one from the second. Keep the pieces quarter-sized."],
+ denom:["Look at the bottom numbers, both 4.","The denominator tells us how many equal pieces would fill one whole pizza. Moving pieces doesn't change their size.","Count the four equal positions in the whole. Then count the three filled positions."],
+ solved:["Look at the top numbers: 2 + 1 = 3.","We are adding the number of quarter-sized pieces, not making the whole into more pieces. Four quarters still make one whole.","Write 3 on top and keep 4 at the bottom: 3/4."],
+ sense:["Look at the plus sign and the two amounts.","We started with 1/2 and added a positive amount. The answer must be bigger than 1/2.","Compare 2/6 with 1/2. Does the old answer make sense?"],
+ checked:["Look at 3/4 compared with 1/2.","Three quarters is bigger than two quarters (one half), exactly what we expect when adding more.","Keep this useful check for your next addition problem."],
+ guided:["Look at the bottom numbers 2 and 8.","Eight is four times two. Split each half into four equal pieces. The eighth-sized piece is already the right size.","Multiply the top and bottom of 1/2 by 4. Leave 1/8 alone."],
+ guidedCount:["Look at the top numbers 4 and 1.","Now all the pieces are eighths. We count pieces of the same size, so the bottom number stays 8.","Add 4 + 1. How many eighths do we have?"],
+ guidedDone:["Look at 5 eighths.","We joined four eighths and one eighth. Eight eighths still make the whole.","Five goes on top, eight stays at the bottom. Now you can try on your own."]
+ },
+ af:{
+ look:"Kyk",why:"Hoekom",do:"Doen",check:"Kontroleer",focus:"Getalle waarop ons fokus",hold:"Hou hierdie dele dieselfde",
+ intro:["Kyk na die plusteken en die onderste getalle, 2 en 4.","Die plusteken beteken ons voeg hoeveelhede saam. Twee gelyke dele vorm 'n geheel in helftes; vier gelyke dele vorm 'n geheel in kwarte. Die dele verskil in grootte.","Moenie die boonste getalle nou al bymekaar tel nie. Maak eers die dele ewe groot."],
+ predict:["Kyk na die helfte, veral die onderste getal 2.","As ons elke helfte in twee gelyke dele verdeel, sal 'n geheel 2 × 2 = 4 dele hê. Ons het geen pizza bygevoeg nie.","Dink: verander die hoeveelheid pizza wanneer ons dit sny?"],
+ cut:["Kyk na die 2 en 4 onderaan.","Vier is twee maal twee. Om kwarte te kry, verdeel ons elke helfte in twee. Die ander breuk bestaan reeds uit kwarte; los dit net so.","Gebruik 2 × 2 = 4 vir die onderste getal. Ons moet ook 1 × 2 = 2 vir die boonste getal gebruik: ons een helfte word twee kwarte."],
+ cutDone:["Kyk na 1 × 2 en 2 × 2.","Ons het elke oorspronklike deel in twee verdeel. Albei tellings verdubbel, maar die hoeveelheid bly dieselfde. Die tweede breuk was reeds in kwarte.","Lees die nuwe breuk: 2/4 is dieselfde hoeveelheid as 1/2."],
+ join:["Kyk na die boonste getalle, 2 en 1, en die plusteken.","Albei onderste getalle is nou 4, dus is al die dele ewe groot. Die boonste getalle sê hoeveel van daardie dele ons saamvoeg.","Skuif twee kwarte van die eerste pizza en een van die tweede. Hou die stukke kwartgrootte."],
+ denom:["Kyk na die onderste getalle, albei 4.","Die noemer sê hoeveel gelyke dele een hele pizza sal vul. Wanneer ons dele skuif, verander hulle grootte nie.","Tel die vier gelyke plekke in die geheel. Tel dan die drie gevulde plekke."],
+ solved:["Kyk na die boonste getalle: 2 + 1 = 3.","Ons tel die aantal kwartstukke bymekaar, nie die dele waarin die geheel verdeel is nie. Vier kwarte vorm steeds een geheel.","Skryf 3 bo en hou 4 onder: 3/4."],
+ sense:["Kyk na die plusteken en die twee hoeveelhede.","Ons het met 1/2 begin en 'n positiewe hoeveelheid bygevoeg. Die antwoord moet groter as 1/2 wees.","Vergelyk 2/6 met 1/2. Maak die ou antwoord sin?"],
+ checked:["Vergelyk 3/4 met 1/2.","Drie kwarte is meer as twee kwarte (een helfte), presies wat ons verwag wanneer ons meer byvoeg.","Onthou hierdie nuttige kontrole vir jou volgende optelsom."],
+ guided:["Kyk na die onderste getalle 2 en 8.","Agt is vier maal twee. Verdeel elke helfte in vier gelyke dele. Die agtste is reeds die regte grootte.","Vermenigvuldig die teller en noemer van 1/2 met 4. Los 1/8 net so."],
+ guidedCount:["Kyk na die boonste getalle 4 en 1.","Nou is al die dele agtstes. Ons tel ewe groot dele, dus bly die onderste getal 8.","Tel 4 + 1 bymekaar. Hoeveel agtstes het ons?"],
+ guidedDone:["Kyk na 5 agtstes.","Ons het vier agtstes en een agtste saamgevoeg. Agt agtstes maak steeds die geheel.","Vyf gaan bo en agt bly onder. Nou kan jy alleen probeer."]
+ }
+};
 let lang="en",step=0,cut=false,moved=0,predicted=false,denom=false,sense=false,guidedCut=false,guidedRight=false,answers=[],feedback="",entry="";
 const panel=document.getElementById("panel"),t=()=>text[lang],esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const btn=(id,label,secondary=false)=>'<button type="button" data-testid="'+id+'" class="'+(secondary?'secondary':'')+'">'+esc(label)+'</button>';
+// All markup is generated from fixed authored tokens, not learner input.
+const f=(key,n,d,nRole="",dRole="")=>'<span class="frac" aria-label="'+esc(n+' / '+d)+'"><span class="top-num '+nRole+'" data-number="'+key+'-numerator">'+esc(n)+'</span><span class="'+dRole+'" data-number="'+key+'-denominator">'+esc(d)+'</span></span>';
+const sym=(key,s,role="")=>'<span data-number="'+key+'" class="'+role+'">'+esc(s)+'</span>';
+const hi="focus-token",stay="hold-token";
+function attentionPanel(){
+ const a=attention[lang];let key="",math="";
+ const plus=(role="")=>sym("operator","+",role);
+ if(step===0){key="intro";math=f("first","1","2","",hi)+plus(hi)+f("second","1","4","",hi);}
+ if(step===1){key="predict";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,stay);}
+ if(step===2&&!cut){key="cut";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,hi);}
+ if(step===2&&cut){key="cutDone";math=f("first","1 × 2","2 × 2",hi,hi)+sym("equals","=")+f("renamed","2","4",hi,hi)+plus()+f("second","1","4",stay,stay);}
+ if(step===3){key="join";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay);}
+ if(step===4&&!denom){key="denom";math=f("first","2","4","",hi)+plus()+f("second","1","4","",hi);}
+ if(step===4&&denom){key="solved";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay)+sym("equals","=")+f("result","3","4",hi,stay);}
+ if(step===5){key=sense?"checked":"sense";math=f("first","1","2",hi,hi)+sym("comparison",sense?"<":"?",hi)+f("result",sense?"3":"2",sense?"4":"6",hi,hi);}
+ if(step===6&&!guidedCut){key="guided";math=f("first","1","2","",hi)+plus()+f("second","1","8",stay,hi);}
+ if(step===6&&guidedCut&&!guidedRight){key="guidedCount";math=f("first","4","8",hi,stay)+plus(hi)+f("second","1","8",hi,stay);}
+ if(step===6&&guidedRight){key="guidedDone";math=f("first","4","8",hi,stay)+plus(hi)+f("second","1","8",hi,stay)+sym("equals","=")+f("result","5","8",hi,stay);}
+ if(!key)return "";
+ const prompts=a[key],labels=[a.look,a.why,step===5?a.check:a.do];
+ return '<aside class="spotlight" data-testid="spotlight" data-focus-stage="'+key+'" aria-label="'+esc(a.focus)+'"><p class="focus-label">'+esc(a.focus)+'</p><div class="math-row">'+math+'</div><dl>'+prompts.map((p,i)=>'<div><dt>'+esc(labels[i])+': </dt><dd>'+esc(p)+'</dd></div>').join("")+'</dl></aside>';
+}
 const eq=s=>'<div class="equation">'+esc(s)+'</div>';
 const wrap=(s,caption)=>'<figure><svg viewBox="0 0 340 190" role="img" aria-label="'+esc(caption)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg><figcaption>'+esc(caption)+'</figcaption></figure>';
 function sector(cx,cy,r,start,end){const a=start*Math.PI/180,b=end*Math.PI/180;return "M "+cx+" "+cy+" L "+(cx+r*Math.cos(a))+" "+(cy+r*Math.sin(a))+" A "+r+" "+r+" 0 "+(end-start>180?1:0)+" 1 "+(cx+r*Math.cos(b))+" "+(cy+r*Math.sin(b))+" Z";}
@@ -110,9 +177,9 @@ function render(focus){const l=t();document.documentElement.lang=lang;document.q
  controls=denom?eq("2/4 + 1/4 = 3/4")+btn("next",l.next):btn("denom-3","3",true)+btn("denom-4","4",true)+btn("denom-6","6",true);}
  if(step===5){body="<p>"+esc(l.sense)+"</p>"+wrap(bars([{d:2,n:1},{d:6,n:2}]),l.halfCaption);controls=sense?btn("next",l.next):btn("bigger",lang==="en"?"Bigger":"Groter",true)+btn("smaller",lang==="en"?"Smaller":"Kleiner",true);}
  if(step===6){body="<p>"+esc(guidedCut?l.guidedReady:l.guidedIntro)+"</p>"+eq("1/2 + 1/8 = ?")+wrap(bars([{d:guidedCut?8:2,n:guidedCut?4:1},{d:8,n:1}]),(guidedCut?l.guidedCaption:(lang==="en"?"Equal-length strips: one half and one eighth.":"Ewe lang stroke: een helfte en een agtste.")));controls=guidedRight?eq("4/8 + 1/8 = 5/8")+btn("next",l.next):!guidedCut?btn("guided-cut",l.guidedCut):btn("guided-4","4/8",true)+btn("guided-5","5/8",true)+btn("guided-6","6/8",true);}
- if(step===7||step===8){body="<p>"+esc(l.independentIntro)+"</p>"+eq(questions[step-7].q)+'<label class="answer-label" for="response">'+esc(l.answerLabel)+'</label><input id="response" data-testid="response" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="1/4" value="'+esc(entry)+'">';controls=btn("submit",l.submit)+btn("unsure",l.notSure,true);}
+ if(step===7||step===8){body="<p>"+esc(l.independentIntro)+"</p>"+eq(questions[step-7].q)+'<label class="answer-label" for="response">'+esc(l.answerLabel)+'</label><input id="response" data-testid="response" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="" value="'+esc(entry)+'">';controls=btn("submit",l.submit)+btn("unsure",l.notSure,true);}
  if(step===9){const good=answers.filter(a=>a.outcome==="correct").length;body='<div class="equation" data-testid="score">'+good+' / 2</div><p>'+esc(good===2?l.resultGood:l.resultMore)+'</p>'+answers.map((a,i)=>'<p><strong>'+esc(questions[i].q)+'</strong><br>'+esc(l.your)+': '+esc(a.raw??l.resultUnsure)+' — '+esc(a.outcome==="correct"?l.resultCorrect:a.outcome==="incorrect"?l.resultWrong:l.resultUnsure)+'<br>'+esc(l.expected)+': '+esc(questions[i].answer)+'</p>').join("")+'<p>'+esc(l.noMastery)+'</p>';controls=btn("restart",good===2?l.restart:l.review);}
- panel.innerHTML='<div class="check">'+esc(l.phase[step])+'</div><h1 id="heading" tabindex="-1">'+esc(l.title[step])+'</h1>'+body+'<div class="feedback" role="status" aria-live="polite">'+esc(feedback)+'</div><div class="buttons">'+controls+'</div>';
+ panel.innerHTML='<div class="check">'+esc(l.phase[step])+'</div><h1 id="heading" tabindex="-1">'+esc(l.title[step])+'</h1>'+attentionPanel()+body+'<div class="feedback" role="status" aria-live="polite">'+esc(feedback)+'</div><div class="buttons">'+controls+'</div>';
  if(step===7||step===8){const inp=document.getElementById("response");inp.addEventListener("input",e=>{entry=e.target.value;});inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit(false);}});}
  if(focus==="response")document.getElementById("response").focus();else document.getElementById("heading").focus();
 }
