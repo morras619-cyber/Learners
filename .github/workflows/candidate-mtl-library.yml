@@ -36,3 +36,8 @@ jobs:
         run: |
           node --test review/mtl5a/review.test.cjs
           node review/mtl5a/compare-authoring.cjs
+      # WUI5d: the eleven-lesson TeachingScene harness (review/teaching). Validates all 188
+      # frames and 22 independent tasks in English and Afrikaans, route coverage, model
+      # transitions, neutral answer entry and the six-format layout. Nothing is built or deployed.
+      - name: Eleven-lesson teaching scene checks
+        run: node --test review/teaching/*.test.cjs

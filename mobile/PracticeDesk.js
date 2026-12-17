@@ -41,20 +41,28 @@ function Tool({ icon, label, onPress, active, disabled, caption = false }) {
   );
 }
 
-function MarkedQuestion({ prompt, hint, maths, marks = [], toggle }) {
+function MarkedQuestion({ prompt, hint, maths, marks = [], toggle, roles }) {
   const parts = tokens(prompt);
-  const focus = clues(parts, hint, maths);
+  // Authored roles (teaching scenes) replace keyword clues: never guess emphasis twice.
+  const focus = roles ? new Set() : clues(parts, hint, maths);
   return (
     <Text style={s.prompt} accessibilityRole="header">
       {parts.map((part, i) => {
         if (!part.trim()) return part;
         const marked = marks.includes(i);
+        const role = roles?.[i];
         return (
           <Text
             key={i}
             suppressHighlighting
             onPress={toggle ? () => toggle(i) : undefined}
-            style={[focus.has(i) && s.guided, marked && s.yellow]}
+            style={[
+              focus.has(i) && s.guided,
+              role === "clue" && s.guided,
+              role === "focus" && s.focusWord,
+              role === "hold" && s.holdWord,
+              marked && s.yellow,
+            ]}
           >
             {part}
           </Text>
@@ -62,6 +70,25 @@ function MarkedQuestion({ prompt, hint, maths, marks = [], toggle }) {
       })}
     </Text>
   );
+}
+
+// Authored prompt rows become one question; each token keeps its row's attention role.
+function rowRoles(rows, attention = []) {
+  const text = rows.map((r) => r.text).join("\n");
+  const roleOf = (id) => attention.find((g) => g.targets.includes(id))?.role;
+  const ranges = [];
+  let at = 0;
+  for (const r of rows) {
+    ranges.push({ start: at, end: at + r.text.length, role: roleOf(r.id) });
+    at += r.text.length + 1;
+  }
+  const roles = [];
+  let offset = 0;
+  for (const part of tokens(text)) {
+    roles.push(ranges.find((g) => offset >= g.start && offset < g.end)?.role);
+    offset += part.length;
+  }
+  return { text, roles };
 }
 
 function Scene({ buddy, value, open, t, width }) {
@@ -208,33 +235,46 @@ function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
 }
 
 // Mounted per question, never persisted or included in the answer payload.
+// Optional props (WUI5d TeachingScene): `width` sizes the scene to its column instead of the
+// window, `bleed` is the parent's horizontal padding, `rows` and `attention` give authored
+// prompt rows with highlight roles, and `autoChalk={false}` keeps learner highlighting while
+// copying nothing to the chalkboard. Defaults keep existing practice screens unchanged.
 export default function PracticeDesk({
   buddy,
   lang,
-  prompt,
+  prompt: text,
   maths,
   hint,
   topic,
   compact,
   disabled,
+  width: column,
+  bleed = 18,
+  rows,
+  attention,
+  autoChalk = true,
 }) {
   const t = (en, af) => (lang ? af : en);
-  const { width } = useWindowDimensions();
+  const { width: windowWidth } = useWindowDimensions();
+  const width = column ?? windowWidth;
+  const authored = rows ? rowRoles(rows, attention) : null;
+  const prompt = authored ? authored.text : text;
   const [state, write] = useReducer(move, { value: "", history: [], auto: "", marks: [] });
   const [editing, edit] = useState(false);
   const [highlight, setHighlight] = useState(false);
   const { marks } = state;
-  const toggle = (index) => write({ index, prompt, maths });
+  const toggle = (index) => write({ index, prompt, maths: maths && autoChalk });
   const question = (
     <MarkedQuestion
       {...{ prompt, maths, hint, marks }}
+      roles={authored?.roles}
       toggle={highlight && !disabled ? toggle : undefined}
     />
   );
   return (
     <View>
       {!compact && (
-        <View style={{ marginHorizontal: -18 }}>
+        <View style={{ marginHorizontal: -bleed }}>
           <Scene
             width={width}
             buddy={buddy}
@@ -336,6 +376,13 @@ const s = StyleSheet.create({
   active: { backgroundColor: "#ffed97" },
   prompt: { fontFamily: "NunitoSans_700Bold", fontSize: 21, lineHeight: 27, color: ink },
   yellow: { backgroundColor: "#ffe777" },
+  focusWord: { textDecorationLine: "underline", textDecorationColor: "#AD6400" },
+  holdWord: {
+    backgroundColor: "#EFEAFF",
+    textDecorationLine: "underline",
+    textDecorationStyle: "dashed",
+    textDecorationColor: "#70529A",
+  },
   guided: {
     backgroundColor: "#b5eee0",
     textDecorationLine: "underline",

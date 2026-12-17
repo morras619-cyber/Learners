@@ -1,0 +1,174 @@
+/* global window */
+// Review app for the WUI5d TeachingScene: eleven lessons, two scripted routes, English and
+// Afrikaans. A reviewer picks a storyboard; any response moves it on. Nothing is marked,
+// stored or sent anywhere. Never part of the learner app.
+import React, { useEffect, useState } from "react";
+import { View, ScrollView, Text, Pressable, StyleSheet, Platform } from "react-native";
+import { registerRootComponent } from "expo";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import {
+  useFonts,
+  NunitoSans_400Regular,
+  NunitoSans_700Bold,
+} from "@expo-google-fonts/nunito-sans";
+import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
+import { buddies } from "./mascotAssets";
+import TeachingScene from "./TeachingScene";
+const walks = require("./walks.json");
+
+const query = () => {
+  if (Platform.OS !== "web" || typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  return {
+    lesson: q.get("lesson"),
+    route: q.get("route") === "coach" ? "coach" : "direct",
+    locale: q.get("locale") === "af" ? "af" : "en",
+    index: Number(q.get("i") ?? 0) || 0,
+  };
+};
+
+export function Review() {
+  const start = query();
+  const [locale, setLocale] = useState(start.locale ?? "en");
+  const [pick, setPick] = useState(start.lesson ? { key: start.lesson, route: start.route } : null);
+  const [index, setIndex] = useState(start.index ?? 0);
+  const [animal, setAnimal] = useState("lion");
+  const t = (en, af) => (locale === "en" ? en : af);
+  const lesson = walks.lessons.find((l) => l.key === pick?.key);
+  const frames = lesson?.[locale][pick.route];
+  const current = frames?.[Math.min(index, frames.length - 1)];
+  const names = Object.keys(buddies);
+
+  // Lets the screenshot sweep step through frames without reloading the page.
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof window === "undefined") return;
+    window.__review = {
+      set: (next) => {
+        setLocale(next.locale);
+        setPick({ key: next.lesson, route: next.route });
+        setIndex(next.index);
+      },
+      count: (key, route, loc) => walks.lessons.find((l) => l.key === key)?.[loc][route].length ?? 0,
+      lessons: walks.lessons.map((l) => l.key),
+    };
+  }, []);
+
+  const tool = (label, fn, id) => (
+    <Pressable testID={id} accessibilityRole="button" onPress={fn} style={s.tool}>
+      <Text style={s.toolText}>{label}</Text>
+    </Pressable>
+  );
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
+        <View style={s.bar}>
+          <Text style={s.title} numberOfLines={1}>
+            {current
+              ? `${lesson.key} · ${pick.route === "coach" ? t("coaching", "leiding") : t("direct", "direk")} · ${index + 1}/${frames.length}`
+              : t("Teaching scene review", "Hersien die onderrigtoneel")}
+          </Text>
+          {current && tool("‹", () => setIndex(Math.max(0, index - 1)), "prev")}
+          {current && tool("›", () => setIndex(Math.min(frames.length - 1, index + 1)), "next")}
+          {current &&
+            tool(t("Mascot", "Maatjie"), () =>
+              setAnimal(names[(names.indexOf(animal) + 1) % names.length]),
+            )}
+          {tool(locale === "en" ? "AF" : "EN", () => setLocale(locale === "en" ? "af" : "en"), "locale")}
+          {current && tool(t("Menu", "Kieslys"), () => setPick(null), "menu")}
+        </View>
+        {!current ? (
+          <ScrollView contentContainerStyle={s.menu}>
+            <Text style={s.heading}>{t("Eleven teaching solutions", "Elf onderrigoplossings")}</Text>
+            <Text style={s.note}>
+              {t(
+                "Review only. Choose a scripted route. Any response moves the route on. Nothing is marked or saved. Draft lessons: not teacher-reviewed.",
+                "Slegs vir hersiening. Kies ’n voorafbepaalde roete. Enige antwoord gaan voort. Niks word gemerk of gestoor nie. Konseplesse: nog nie deur onderwysers hersien nie.",
+              )}
+            </Text>
+            <View style={s.grid}>
+              {walks.lessons.map((l) => (
+                <View key={l.key} style={s.lessonCard}>
+                  <Text style={s.lessonName}>{l.key}</Text>
+                  <View style={{ flexDirection: "row", gap: 8 }}>
+                    {["direct", "coach"].map((route) => (
+                      <Pressable
+                        key={route}
+                        testID={`open-${l.key}-${route}`}
+                        accessibilityRole="button"
+                        style={s.open}
+                        onPress={() => {
+                          setIndex(0);
+                          setPick({ key: l.key, route });
+                        }}
+                      >
+                        <Text style={s.openText}>
+                          {route === "coach" ? t("Coaching", "Leiding") : t("Direct", "Direk")}
+                        </Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </ScrollView>
+        ) : (
+          <TeachingScene
+            frame={current}
+            buddy={buddies[animal]}
+            onAction={() => setIndex((old) => Math.min(frames.length - 1, old + 1))}
+          />
+        )}
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
+
+function App() {
+  const [loaded, error] = useFonts({
+    NunitoSans_400Regular,
+    NunitoSans_700Bold,
+    Fredoka_600SemiBold,
+    Fredoka_700Bold,
+    PatrickHand: require("./assets/practice-desk/PatrickHand.ttf"),
+  });
+  return loaded || error ? <Review /> : null;
+}
+
+const s = StyleSheet.create({
+  bar: {
+    backgroundColor: "#075353",
+    paddingHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 52,
+  },
+  title: { flex: 1, fontFamily: "Fredoka_600SemiBold", fontSize: 17, color: "#FFF5DA" },
+  tool: { minHeight: 48, minWidth: 48, justifyContent: "center", alignItems: "center", paddingHorizontal: 8 },
+  toolText: { color: "white", fontFamily: "NunitoSans_700Bold", fontSize: 16 },
+  menu: { padding: 20, gap: 14, maxWidth: 1200, width: "100%", alignSelf: "center" },
+  heading: { color: "#075353", fontFamily: "Fredoka_600SemiBold", fontSize: 26 },
+  note: { color: "#062C29", fontFamily: "NunitoSans_400Regular", fontSize: 16 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  lessonCard: {
+    flexGrow: 1,
+    minWidth: 220,
+    padding: 14,
+    gap: 10,
+    borderRadius: 20,
+    backgroundColor: "#FFFDF7",
+    borderWidth: 1,
+    borderColor: "#E7DABF",
+  },
+  lessonName: { fontFamily: "Fredoka_600SemiBold", fontSize: 20, color: "#062C29" },
+  open: {
+    flex: 1,
+    minHeight: 48,
+    borderRadius: 14,
+    backgroundColor: "#FFCB57",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  openText: { fontFamily: "Fredoka_600SemiBold", fontSize: 17, color: "#062C29" },
+});
+
+registerRootComponent(App);
