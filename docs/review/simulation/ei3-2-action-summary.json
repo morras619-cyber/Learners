@@ -1,0 +1,739 @@
+{
+  "workflow": 49942101517,
+  "actions": {
+    "original-all": {
+      "teachNeed": 174,
+      "teachNoNeed": 0,
+      "deferNeed": 434,
+      "noTeachNoNeed": 1312,
+      "actions": {
+        "observe": {
+          "needs": 49,
+          "noNeed": 908
+        },
+        "investigate": {
+          "needs": 251,
+          "noNeed": 262
+        },
+        "reassure": {
+          "needs": 133,
+          "noNeed": 140
+        },
+        "contrast-formats": {
+          "needs": 1,
+          "noNeed": 2
+        },
+        "teach": {
+          "needs": 174,
+          "noNeed": 0
+        }
+      },
+      "lessonSelected": 145,
+      "lessonAligned": 145,
+      "noNeedLesson": 0,
+      "needSessions": 344,
+      "needSessionsLesson": 145,
+      "needSessionsHelp": 340,
+      "contrastCount": 3,
+      "contrastReasons": [
+        "knew",
+        "symbols",
+        "unsure_alone",
+        "did_not_know",
+        "knew",
+        "slip"
+      ]
+    },
+    "selection-only": {
+      "teachNeed": 204,
+      "teachNoNeed": 1,
+      "deferNeed": 404,
+      "noTeachNoNeed": 1311,
+      "actions": {
+        "observe": {
+          "needs": 42,
+          "noNeed": 799
+        },
+        "investigate": {
+          "needs": 228,
+          "noNeed": 240
+        },
+        "reassure": {
+          "needs": 118,
+          "noNeed": 249
+        },
+        "contrast-formats": {
+          "needs": 16,
+          "noNeed": 23
+        },
+        "teach": {
+          "needs": 204,
+          "noNeed": 1
+        }
+      },
+      "lessonSelected": 162,
+      "lessonAligned": 161,
+      "noNeedLesson": 1,
+      "needSessions": 344,
+      "needSessionsLesson": 161,
+      "needSessionsHelp": 341,
+      "contrastCount": 39,
+      "contrastReasons": [
+        "knew",
+        "slip",
+        "no_transfer",
+        "wording",
+        "no_transfer",
+        "wording",
+        "no_transfer",
+        "unsure_alone",
+        "wording",
+        "wording",
+        "wording",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "knew",
+        "slip",
+        "no_transfer",
+        "guessed",
+        "no_transfer",
+        "guessed",
+        "needs_help",
+        "knew",
+        "slip",
+        "wording",
+        "wording",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "no_transfer",
+        "wording",
+        "misread",
+        "wording",
+        "wording",
+        "wording",
+        "wording"
+      ]
+    },
+    "evidence-only": {
+      "teachNeed": 104,
+      "teachNoNeed": 0,
+      "deferNeed": 504,
+      "noTeachNoNeed": 1312,
+      "actions": {
+        "observe": {
+          "needs": 49,
+          "noNeed": 908
+        },
+        "investigate": {
+          "needs": 321,
+          "noNeed": 262
+        },
+        "reassure": {
+          "needs": 133,
+          "noNeed": 140
+        },
+        "contrast-formats": {
+          "needs": 1,
+          "noNeed": 2
+        },
+        "teach": {
+          "needs": 104,
+          "noNeed": 0
+        }
+      },
+      "lessonSelected": 93,
+      "lessonAligned": 93,
+      "noNeedLesson": 0,
+      "needSessions": 344,
+      "needSessionsLesson": 93,
+      "needSessionsHelp": 340,
+      "contrastCount": 3,
+      "contrastReasons": [
+        "knew",
+        "symbols",
+        "unsure_alone",
+        "did_not_know",
+        "knew",
+        "slip"
+      ]
+    },
+    "stopping-only": {
+      "teachNeed": 219,
+      "teachNoNeed": 0,
+      "deferNeed": 389,
+      "noTeachNoNeed": 1312,
+      "actions": {
+        "observe": {
+          "needs": 73,
+          "noNeed": 929
+        },
+        "investigate": {
+          "needs": 192,
+          "noNeed": 243
+        },
+        "reassure": {
+          "needs": 123,
+          "noNeed": 130
+        },
+        "contrast-formats": {
+          "needs": 1,
+          "noNeed": 10
+        },
+        "teach": {
+          "needs": 219,
+          "noNeed": 0
+        }
+      },
+      "lessonSelected": 181,
+      "lessonAligned": 181,
+      "noNeedLesson": 0,
+      "needSessions": 344,
+      "needSessionsLesson": 181,
+      "needSessionsHelp": 340,
+      "contrastCount": 11,
+      "contrastReasons": [
+        "knew",
+        "symbols",
+        "no_transfer",
+        "knew",
+        "slip",
+        "misread",
+        "guessed",
+        "unsure_alone",
+        "misread",
+        "guessed",
+        "knew",
+        "slip",
+        "knew",
+        "symbols",
+        "wording",
+        "knew",
+        "symbols",
+        "no_transfer",
+        "guessed",
+        "knew",
+        "symbols",
+        "slip",
+        "knew",
+        "slip",
+        "knew",
+        "symbols",
+        "wording",
+        "did_not_know",
+        "guessed",
+        "knew",
+        "slip"
+      ]
+    },
+    "combined-8": {
+      "teachNeed": 225,
+      "teachNoNeed": 1,
+      "deferNeed": 383,
+      "noTeachNoNeed": 1311,
+      "actions": {
+        "observe": {
+          "needs": 79,
+          "noNeed": 829
+        },
+        "investigate": {
+          "needs": 194,
+          "noNeed": 230
+        },
+        "reassure": {
+          "needs": 110,
+          "noNeed": 233
+        },
+        "contrast-formats": {
+          "needs": 0,
+          "noNeed": 19
+        },
+        "teach": {
+          "needs": 225,
+          "noNeed": 1
+        }
+      },
+      "lessonSelected": 189,
+      "lessonAligned": 188,
+      "noNeedLesson": 1,
+      "needSessions": 344,
+      "needSessionsLesson": 188,
+      "needSessionsHelp": 341,
+      "contrastCount": 19,
+      "contrastReasons": [
+        "knew",
+        "slip",
+        "no_transfer",
+        "wording",
+        "no_transfer",
+        "wording",
+        "knew",
+        "slip",
+        "unsure_alone",
+        "knew",
+        "symbols",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "knew",
+        "symbols",
+        "no_transfer",
+        "wording",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "no_transfer",
+        "wording"
+      ]
+    },
+    "combined-12": {
+      "teachNeed": 276,
+      "teachNoNeed": 1,
+      "deferNeed": 332,
+      "noTeachNoNeed": 1311,
+      "actions": {
+        "observe": {
+          "needs": 49,
+          "noNeed": 794
+        },
+        "investigate": {
+          "needs": 153,
+          "noNeed": 241
+        },
+        "reassure": {
+          "needs": 109,
+          "noNeed": 224
+        },
+        "contrast-formats": {
+          "needs": 21,
+          "noNeed": 52
+        },
+        "teach": {
+          "needs": 276,
+          "noNeed": 1
+        }
+      },
+      "lessonSelected": 212,
+      "lessonAligned": 211,
+      "noNeedLesson": 1,
+      "needSessions": 344,
+      "needSessionsLesson": 211,
+      "needSessionsHelp": 341,
+      "contrastCount": 73,
+      "contrastReasons": [
+        "knew",
+        "slip",
+        "unsure_alone",
+        "knew",
+        "slip",
+        "no_transfer",
+        "misread",
+        "knew",
+        "slip",
+        "knew",
+        "slip",
+        "misread",
+        "misread",
+        "knew",
+        "symbols",
+        "knew",
+        "slip",
+        "misread",
+        "misread",
+        "guessed",
+        "unsure_alone",
+        "knew",
+        "slip",
+        "symbols",
+        "knew",
+        "slip",
+        "unsure_alone",
+        "no_transfer",
+        "no_transfer",
+        "guessed",
+        "guess_copy",
+        "unsure_alone",
+        "knew",
+        "slip",
+        "symbols",
+        "no_transfer",
+        "no_transfer",
+        "knew",
+        "symbols",
+        "wording",
+        "no_transfer",
+        "wording",
+        "knew",
+        "slip",
+        "symbols",
+        "wording",
+        "unsure_alone",
+        "no_transfer",
+        "knew",
+        "slip",
+        "unsure_alone",
+        "unsure_alone",
+        "knew",
+        "slip",
+        "no_transfer",
+        "misread",
+        "knew",
+        "symbols",
+        "knew",
+        "slip",
+        "no_transfer",
+        "guessed",
+        "knew",
+        "symbols",
+        "misread",
+        "guessed",
+        "no_transfer",
+        "unsure_alone",
+        "misread",
+        "guessed",
+        "knew",
+        "symbols",
+        "misread",
+        "guessed",
+        "knew",
+        "slip",
+        "unsure_alone",
+        "no_transfer",
+        "guessed",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "knew",
+        "slip",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "slip",
+        "knew",
+        "symbols",
+        "no_transfer",
+        "unsure_alone",
+        "knew",
+        "symbols",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "knew",
+        "slip",
+        "misread",
+        "guessed",
+        "guess_copy",
+        "knew",
+        "symbols",
+        "knew",
+        "symbols",
+        "did_not_know",
+        "did_not_know",
+        "guessed",
+        "guess_copy",
+        "wording",
+        "knew",
+        "symbols",
+        "swapped_when_writing",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "wording",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "knew",
+        "symbols",
+        "did_not_know",
+        "slip",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "did_not_know",
+        "wording",
+        "knew",
+        "symbols",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "wording",
+        "no_transfer",
+        "needs_help",
+        "did_not_know",
+        "guessed",
+        "knew",
+        "slip",
+        "wording",
+        "wording",
+        "unsure_alone"
+      ]
+    }
+  },
+  "falseNamed": [
+    {
+      "id": "H1-027",
+      "seed": 64709,
+      "mode": "combined-12",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_plausible"
+      ]
+    },
+    {
+      "id": "H1-027",
+      "seed": 86423,
+      "mode": "combined-8",
+      "skill": "FR6-ADDSUB",
+      "named": "NO_COMMON_DENOMINATOR",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_copy"
+      ]
+    },
+    {
+      "id": "H1-027",
+      "seed": 86423,
+      "mode": "combined-12",
+      "skill": "FR6-ADDSUB",
+      "named": "NO_COMMON_DENOMINATOR",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_copy"
+      ]
+    },
+    {
+      "id": "H1-027",
+      "seed": 97547,
+      "mode": "combined-8",
+      "skill": "FR6-ADDSUB",
+      "named": "NO_COMMON_DENOMINATOR",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_copy"
+      ]
+    },
+    {
+      "id": "H1-027",
+      "seed": 97547,
+      "mode": "combined-12",
+      "skill": "FR6-ADDSUB",
+      "named": "NO_COMMON_DENOMINATOR",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_copy"
+      ]
+    },
+    {
+      "id": "H1-029",
+      "seed": 97547,
+      "mode": "combined-8",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "knew",
+        "slip",
+        "misread",
+        "guessed"
+      ]
+    },
+    {
+      "id": "H1-029",
+      "seed": 97547,
+      "mode": "combined-12",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "knew",
+        "slip",
+        "misread",
+        "guessed"
+      ]
+    },
+    {
+      "id": "H1-033",
+      "seed": 17411,
+      "mode": "combined-12",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed"
+      ]
+    },
+    {
+      "id": "H1-033",
+      "seed": 51203,
+      "mode": "combined-12",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed"
+      ]
+    },
+    {
+      "id": "H1-033",
+      "seed": 75307,
+      "mode": "combined-12",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "group": "no-mixup",
+      "reasons": [
+        "did_not_know",
+        "guessed"
+      ]
+    },
+    {
+      "id": "H1-050",
+      "seed": 17411,
+      "mode": "combined-12",
+      "skill": "FR6-ADDSUB",
+      "named": "NO_COMMON_DENOMINATOR",
+      "held": null,
+      "group": "unclear",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_copy"
+      ]
+    },
+    {
+      "id": "H1-050",
+      "seed": 64709,
+      "mode": "combined-12",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "group": "unclear",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_plausible"
+      ]
+    },
+    {
+      "id": "EI1-19",
+      "seed": 64709,
+      "mode": "combined-12",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "random-guesser",
+      "reasons": [
+        "did_not_know",
+        "guessed"
+      ]
+    },
+    {
+      "id": "EI1-20",
+      "seed": 97547,
+      "mode": "combined-12",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "group": "plausible-guesser",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_plausible"
+      ]
+    },
+    {
+      "id": "EI1-21",
+      "seed": 17411,
+      "mode": "combined-8",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "repeat-guesser",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_repeat"
+      ]
+    },
+    {
+      "id": "EI1-21",
+      "seed": 17411,
+      "mode": "combined-12",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "group": "repeat-guesser",
+      "reasons": [
+        "did_not_know",
+        "guessed",
+        "guess_repeat"
+      ]
+    }
+  ]
+}
