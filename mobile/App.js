@@ -167,39 +167,45 @@ function Learner() {
   if (page === "sample-practice")
     return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={() => P("learn")} />;
   return (
-    <SafeAreaView edges={["top", "left", "right"]} style={s.safe}>
+    <SafeAreaView edges={page === "home" ? [] : ["top", "left", "right"]} style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.teal} />
-      <View style={s.header}>
-        <BrandWordmark />
-        <Pressable accessibilityRole="button" onPress={() => L(1 - lang)} style={s.language}>
-          <Text style={s.white}>{lang ? "AF" : "EN"} ⇄</Text>
-        </Pressable>
-      </View>
+      {page !== "home" && (
+        <View style={s.header}>
+          <BrandWordmark />
+          <Pressable accessibilityRole="button" onPress={() => L(1 - lang)} style={s.language}>
+            <Text style={s.white}>{lang ? "AF" : "EN"} ⇄</Text>
+          </Pressable>
+        </View>
+      )}
       <ImageBackground
         source={
-          page === "learn"
-            ? require("./assets/practice-centre/polish/landscape.webp")
-            : undefined
+          page === "learn" ? require("./assets/practice-centre/polish/landscape.webp") : undefined
         }
-        style={{ flex: 1, backgroundColor: page === "home" ? C.teal : C.cream }}
+        style={{ flex: 1, backgroundColor: C.cream }}
         resizeMode="cover"
       >
         <PageBody key={page} {...pageBodyProps}>
-          <Text
-            style={[
-              s.preview,
-              (page === "home" || page === "learn") && {
-                backgroundColor: C.teal,
-                color: "white",
-                paddingHorizontal: 12,
-                paddingVertical: 4,
-              },
-            ]}
-          >
-            {t("DEVELOPMENT PREVIEW • sample learner", "ONTWIKKELINGSVOORSKOU • voorbeeldleerder")}
-          </Text>
+          {page !== "home" && (
+            <Text
+              style={[
+                s.preview,
+                page === "learn" && {
+                  backgroundColor: C.teal,
+                  color: "white",
+                  paddingHorizontal: 12,
+                  paddingVertical: 4,
+                },
+              ]}
+            >
+              {t(
+                "DEVELOPMENT PREVIEW • sample learner",
+                "ONTWIKKELINGSVOORSKOU • voorbeeldleerder",
+              )}
+            </Text>
+          )}
           {page === "home" ? (
             <AdventureHome
+              tools={{ action: () => L(1 - lang) }}
               lang={lang}
               grade={grade}
               name="Thabo"
@@ -351,52 +357,46 @@ function Learner() {
             </>
           ) : null}
         </PageBody>
-        <View
-          style={[
-            s.nav,
-            {
-              paddingBottom: Math.max(5, insets.bottom),
-              width: "100%",
-              maxWidth: 1100,
-              alignSelf: "center",
-            },
-            page === "home" && {
-              width: undefined,
-              alignSelf: "stretch",
-              margin: 8,
-              marginBottom: Math.max(24, insets.bottom),
-              paddingBottom: 5,
-              borderRadius: 24,
-            },
-          ]}
-        >
-          {nav.map((n) => (
-            <Pressable
-              key={n[0]}
-              accessibilityRole="tab"
-              accessibilityState={{
-                selected: page === n[0] || (n[0] === "learn" && page === "sample-practice"),
-              }}
-              onPress={() => open(n[0])}
-              style={[s.navItem, { minWidth: 0 }, page === n[0] && s.active]}
-            >
-              <Ionicons
-                name={
-                  {
-                    home: "home-outline",
-                    learn: "book-outline",
-                    homework: "camera-outline",
-                    world: "game-controller-outline",
-                    space: "star-outline",
-                  }[n[0]]
-                }
-                size={23}
-                color={C.teal}
-              />
-              <Text style={s.navText}>{n[lang ? 3 : 2]}</Text>
-            </Pressable>
-          ))}
-        </View>
+        {page !== "home" && (
+          <View
+            style={[
+              s.nav,
+              {
+                paddingBottom: Math.max(5, insets.bottom),
+                width: "100%",
+                maxWidth: 1100,
+                alignSelf: "center",
+              },
+            ]}
+          >
+            {nav.map((n) => (
+              <Pressable
+                key={n[0]}
+                accessibilityRole="tab"
+                accessibilityState={{
+                  selected: page === n[0] || (n[0] === "learn" && page === "sample-practice"),
+                }}
+                onPress={() => open(n[0])}
+                style={[s.navItem, { minWidth: 0 }, page === n[0] && s.active]}
+              >
+                <Ionicons
+                  name={
+                    {
+                      home: "home-outline",
+                      learn: "book-outline",
+                      homework: "camera-outline",
+                      world: "game-controller-outline",
+                      space: "star-outline",
+                    }[n[0]]
+                  }
+                  size={23}
+                  color={C.teal}
+                />
+                <Text style={s.navText}>{n[lang ? 3 : 2]}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
       </ImageBackground>
     </SafeAreaView>
   );

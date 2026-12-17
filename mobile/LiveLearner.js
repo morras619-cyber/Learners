@@ -44,36 +44,30 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   if (page === "pizza-preview" && PizzaShopPreview)
     return <PizzaShopPreview onClose={() => setPage("world")} />;
   return (
-    <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
-      {!practice && (
-        <View style={[s.header, page === "home" && { justifyContent: "space-between" }]}>
-          {page === "home" ? <View style={{ width: "42%", height: 56 }}><BrandWordmark /></View> : <BrandWordmark />}
-          {page !== "home" && (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("Home", "Tuis")}
-              onPress={() => setPage("home")}
-              style={s.homeButton}
-            >
-              <Ionicons name="home-outline" size={23} color="#FFF7E6" />
-            </Pressable>
-          )}
-          {page === "home" ? (
-            <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout}
-              style={({ pressed }) => [s.exit, (pressed || busy) && { opacity: 0.65 }]}>
-              <Ionicons name="log-out-outline" size={21} color="white" />
-              <Text style={s.exitText}>{t("Sign out", "Meld af")}</Text>
-            </Pressable>
-          ) : (
-            <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
-              <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
-              <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
-            </GoldButton>
-          )}
+    <SafeAreaView
+      edges={page === "home" ? [] : undefined}
+      style={[s.safe, practice && s.practiceSafe]}
+    >
+      {!practice && page !== "home" && (
+        <View style={s.header}>
+          <BrandWordmark />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Home", "Tuis")}
+            onPress={() => setPage("home")}
+            style={s.homeButton}
+          >
+            <Ionicons name="home-outline" size={23} color="#FFF7E6" />
+          </Pressable>
+          <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
+            <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
+            <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
+          </GoldButton>
         </View>
       )}
       {page === "home" ? (
         <AdventureHome
+          tools={{ action: onLogout, busy }}
           live
           lang={lang}
           grade={profile.gradeNumber}
@@ -149,9 +143,6 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   );
 }
 const s = StyleSheet.create({
-  exit: { flexShrink: 1, flexDirection: "row", gap: 6, alignItems: "center", minHeight: 48, borderRadius: 20,
-    paddingHorizontal: 14, borderWidth: 1, borderColor: "#46978B", backgroundColor: "#096963", borderBottomWidth: 3, borderBottomColor: "#003D3C" },
-  exitText: { flexShrink: 1, color: "white", fontFamily: DISPLAY_SEMIBOLD, fontSize: 17 },
   practiceSafe: { backgroundColor: "#FFF7E6" },
   viewport: { flex: 1 },
   practiceContent: { flexGrow: 1 },
