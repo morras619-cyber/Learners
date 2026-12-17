@@ -16,6 +16,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import BuddyPortrait from "./BuddyPortrait";
+import { buddies } from "./mascotAssets";
+const { deskBottomPercent, slimBottom } = require("./mascotGrounding.cjs");
 import { WRAGGIES } from "./brandTheme";
 
 const { tokens, clues, move } = require("./practiceDesk.cjs");
@@ -92,6 +94,11 @@ function rowRoles(rows, attention = []) {
   return { text, roles };
 }
 
+// STB1: each mascot is lowered by its own measured transparent margin, so all ten stand behind
+// the ledge at the same depth (mascotGrounding.cjs).
+const buddyName = (buddy) => Object.keys(buddies).find((key) => buddies[key] === buddy);
+const SLIM_BUDDY = 72;
+
 function Scene({ buddy, value, open, t, width }) {
   const size = Math.min(width, 550);
   return (
@@ -99,7 +106,10 @@ function Scene({ buddy, value, open, t, width }) {
       <Image source={scene} resizeMode="stretch" style={s.art} accessible={false} />
       {buddy && (
         <View pointerEvents="none" style={s.behindDesk}>
-          <BuddyPortrait buddy={buddy} style={s.buddy} />
+          <BuddyPortrait
+            buddy={buddy}
+            style={[s.buddy, { bottom: deskBottomPercent(buddyName(buddy)) }]}
+          />
         </View>
       )}
       <Pressable
@@ -127,7 +137,14 @@ function Scene({ buddy, value, open, t, width }) {
 function SlimScene({ buddy, value, open, t }) {
   return (
     <View style={s.slim}>
-      {buddy && <BuddyPortrait buddy={buddy} style={s.slimBuddy} />}
+      {buddy && (
+        <View pointerEvents="none" style={s.slimSeat}>
+          <BuddyPortrait
+            buddy={buddy}
+            style={[s.slimBuddy, { bottom: slimBottom(buddyName(buddy), SLIM_BUDDY) }]}
+          />
+        </View>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("Open chalkboard", "Maak skryfbord oop")}
@@ -382,11 +399,15 @@ const s = StyleSheet.create({
     padding: 8,
     minHeight: 84,
     borderRadius: 18,
+    overflow: "hidden",
     backgroundColor: "#A86B35",
     borderBottomWidth: 5,
     borderBottomColor: "#6E4220",
   },
-  slimBuddy: { width: 64, height: 64 },
+  // The seat spans the strip's full inner height and clips at the darker front edge, so the
+  // mascot sits behind the ledge instead of floating inside the strip.
+  slimSeat: { width: SLIM_BUDDY, alignSelf: "stretch", marginVertical: -8, overflow: "hidden" },
+  slimBuddy: { position: "absolute", left: 0, width: SLIM_BUDDY, height: SLIM_BUDDY },
   slimBoard: {
     flex: 1,
     minHeight: 64,
@@ -410,7 +431,7 @@ const s = StyleSheet.create({
     bottom: "11.3%",
     overflow: "hidden",
   },
-  buddy: { position: "absolute", bottom: "-6%", left: "-3%", width: "38%", aspectRatio: 1 },
+  buddy: { position: "absolute", left: "-3%", width: "38%", aspectRatio: 1 },
   board: {
     position: "absolute",
     left: "34%",

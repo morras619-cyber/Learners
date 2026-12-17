@@ -11,7 +11,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
 dest=$(mktemp -d "${TMPDIR:-/tmp}/wraggies-teaching.XXXXXXXX")
 cd "$root/mobile"
-cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs PageScene.js pageLayout.cjs chalkExpression.cjs \
+cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs mascotGrounding.cjs PageScene.js pageLayout.cjs chalkExpression.cjs \
   BuddyPortrait.js LearningMotion.js mascotAssets.js brandTheme.js "$dest/"
 cp -r --parents assets/practice-desk assets/mascots/optimised "$dest/"
 mkdir -p "$dest/assets/workshop"
