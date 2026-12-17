@@ -304,3 +304,37 @@ learn first, Stage 24), `misconceptions`,
 `diagnostic_items` (since Stage 24c with `use`: practice, or kept for re-checks), `skill_lessons` (since Stage 24 with a first and a second explanation); since Stage 24e `diagnostic_skills.workOnNext` and `tryTogether`, the parent texts per skill): skills, common mix-ups, question settings and lessons, with
 no information about any child. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.
+
+### Proposed curriculum verification fields (CRA5E.3 release candidate, not yet in the live database)
+
+Stage files in `docs/specs/cra5e1/proposed-*.sql`; since CRA5E.3 also in `prisma/schema.prisma` and
+the release-candidate migrations `prisma/migrations/20270601090000_curriculum_verification` and
+`20270601090100_curriculum_activation_guard` on the CRA branch only. None of it exists in any shared
+database until the founder approves execution. None of it is personal
+data: no child, parent or named person is stored. Reviewers are recorded by **role**
+(`cra6-reviewer`, `numeric-reviewer`, `founder`), never by name or user ID (founder decision D4).
+
+| Table and field                            | Purpose                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `curriculum_versions.registryId`           | Links a database version row to its record in `src/curriculum/version-registry-data.ts`.                                                                                                                                                                                                              |
+| `curriculum_versions.academicYear`         | The school year the version is for.                                                                                                                                                                                                                                                                   |
+| `curriculum_versions.lifecycleStatus`      | draft, in_review, approved or retired. Only an approved version (or the grandfathered legacy row) can be activated.                                                                                                                                                                                   |
+| `curriculum_versions.isGrandfathered`      | True only for the live 2026 row, so it keeps working without passing the new gates.                                                                                                                                                                                                                   |
+| `curriculum_versions.recordHash`           | SHA-256 of the registry record's frozen fields, to detect drift.                                                                                                                                                                                                                                      |
+| `curriculum_versions.approvedAt`           | When the version was approved. Required before activation.                                                                                                                                                                                                                                            |
+| `objective_numeric_scopes` (all fields)    | Which numbers and operations an objective may use in a term, with the source document, page, evidence file, date and reviewer role. Never deleted; a rejected row keeps its reason.                                                                                                                   |
+| `learning_skills` (all fields)             | A permanent learning skill, independent of any curriculum version: key, subject, title, description, status, successor, approval date, approver role and review evidence file.                                                                                                                        |
+| `learning_skill_equivalences` (all fields) | A reviewed link from one objective or check-up skill, in its own version, to a learning skill: relation (same_skill, narrower, broader, overlaps), verification state, source, page, evidence file, date and reviewer role. A link makes evidence eligible; it never transfers mastery automatically. |
+
+| `learning_skills.approvedByLogin` | Set by the database, never by the caller: the database login that approved the skill (`session_user`). Proves the approval came from an authenticated cra6-reviewer or founder login, not just a typed role name. |
+| `objective_numeric_scopes.reviewedByLogin` | Set by the database: the login that verified or rejected the scope. |
+| `learning_skill_equivalences.reviewedByLogin` | Set by the database: the login that verified or rejected the link. |
+
+The three login columns hold a database login name. Logins are to be named by role and number
+(for example `learners_founder_login`, `learners_cra6_reviewer_1`), never after a person, so no
+named person is stored (founder decision D4). If a login were ever named after a person, that name
+would be adult staff personal data and this entry must say so.
+
+Database roles `learners_app`, `learners_reviewer` and the identity groups `learners_founder`,
+`learners_cra6_reviewer`, `learners_numeric_reviewer` (`proposed-roles.sql`) are access controls,
+not stored data.

@@ -16,6 +16,10 @@ export const DOCS_READ_BY_TESTS = [
   "docs/sources/",
   "docs/standards/",
   "docs/specs/master-teaching-library/",
+  // WUI4: CRA registry, release-candidate proposal and learner-schema guard records.
+  "docs/specs/cra5e1/",
+  "docs/specs/cra5c1-source-reconciliation.md",
+  "docs/recovery/",
 ];
 
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;

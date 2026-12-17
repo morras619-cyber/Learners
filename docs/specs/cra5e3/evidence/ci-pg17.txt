@@ -1,0 +1,62 @@
+# Complete CI suite, CRA5E.3, 17 December 2026, local PostgreSQL 17.12 (port 55433), CI-like settings
+# (APP_ENV=test, owner login as in .github/workflows/ci.yml, Mailpit for e-mail, Playwright Chromium).
+# Compact extract; full logs kept out of the repository.
+
+## Run 1: npm run ci (format:check, lint, typecheck, test, build, test:e2e)
+PostgreSQL server: 17.12
+start 2026-12-17T02:30:18Z
+format:check passed; lint passed; typecheck passed (each step ran before test)
+ Test Files  144 passed (144)
+      Tests  4311 passed (4311)
+   Duration  2417.40s (tests 99%, import 1%)
+✓ Compiled successfully in 10.7s
+✓ Generating static pages using 3 workers (67/67) in 889ms
+end 2026-12-17T03:13:59Z
+npm run ci exit=1
+test:e2e: 64 failed, 3 passed - every failure 'browserType.launch: Executable doesn't exist'
+(this container's preinstalled Chromium build differs from the project's Playwright; the config's
+PW_CHROMIUM_PATH setting is the documented fix). Not a test or application failure.
+
+## Run 2: test:e2e with PW_CHROMIUM_PATH=/opt/pw-browsers/chromium, same database
+64 passed, 3 failed:
+- 2 admin log-in tests: 'Better Auth: invalid tag' - the demo admin's two-step secret had been stored
+  under the AUTH_SECRET of run 1 and this run used a new random one (local runner error; CI uses one fixed
+  secret). Passed in run 3 with one fixed secret.
+- e2e/daily-missions.spec.ts: no 'Today's adventure' card. Cause: since CRA5A (commit ce5de57, school
+  calendar) a new child is offered nothing new during school holidays, and 17 December is a holiday; the
+  test assumed a school day. Test fixed (the parent first marks an 'in class now' topic for every
+  subject, so the adventure has steps on any date). No application change.
+  Correction (follow-up): a draft note that 'every subject' hid the card was a test race in my own
+  check (subjects counted before the form appeared, so nothing was chosen). Not an application fault.
+
+## Run 3: test:e2e on a freshly migrated learners_test, one fixed AUTH_SECRET, fixed missions test
+fresh learners_test, migrations: 37
+start 2026-12-17T03:29:17Z
+  67 passed (5.1m)
+end 2026-12-17T03:34:26Z
+npm run test:e2e exit=0
+
+## After the test fix: format:check, lint, typecheck (whole project) all exit 0
+
+## Follow-up run (17 December 2026, after the founder's review): npm run ci, fresh learners_test
+Includes the A2 build files, the learner-schema review guard, 3 new planner tests and the final
+daily-missions test (every subject chosen).
+PostgreSQL server: 17.12
+start 2026-12-17T10:09:07Z
+format:check, lint, typecheck: passed
+ Test Files  146 passed (146)
+      Tests  4324 passed (4324)
+build: compiled successfully, 67/67 pages
+  ✓ e2e/daily-missions.spec.ts › a child follows Today's adventure; the parent turns missions off
+  67 passed (5.2m)
+end 2026-12-17T10:37:12Z
+npm run ci exit=0
+
+## Second follow-up run, 17 December 2026 (PostgreSQL 18 follow-up: preflight NOT NULL fix, CRA6 fraction pilot, A2 rehearsal, readiness test fix)
+npm run ci on local PostgreSQL 17.12, fresh learners_test, same settings as .github/workflows/ci.yml
+format:check, lint, typecheck: passed
+      Tests  4331 passed (4331)   (147 files; 7 more than the previous run: the CRA6 pilot tests)
+build: compiled successfully
+  67 passed (4.8m)   (Playwright e2e)
+start 2026-12-17T11:22:25Z  end 2026-12-17T11:49:41Z
+npm run ci exit=0

@@ -1,0 +1,53 @@
+# docs/specs/cra5e3/run-db-suite.sh owner, PostgreSQL 17.12 (local), CRA5E.3, 17 December 2026
+# Per-file pass counts, then vitest's summary. Full verbose log kept out of the repository (1,300+ lines).
+migrations applied (release candidate included): 37
+PostgreSQL server: 17.12
+src/authorization.db.test.ts 25 passed
+src/curriculum/import.db.test.ts 12 passed
+src/curriculum/names.db.test.ts 12 passed
+src/curriculum/review.db.test.ts 16 passed
+src/curriculum/topic-maps.db.test.ts 548 passed
+src/dashboard/dashboard.db.test.ts 9 passed
+src/db/content-version.db.test.ts 3 passed
+src/db/demo-calendar.db.test.ts 2 passed
+src/db/import-lock.db.test.ts 5 passed
+src/db/schema.db.test.ts 18 passed
+src/db/seed-activation.db.test.ts 3 passed
+src/db/test-family.db.test.ts 10 passed
+src/diagnosis/acceptance.db.test.ts 10 passed
+src/diagnosis/checkup-help.db.test.ts 11 passed
+src/diagnosis/checkup.db.test.ts 36 passed
+src/exams/blueprints.db.test.ts 3 passed
+src/exams/practice-test.db.test.ts 14 passed
+src/exams/ready.db.test.ts 12 passed
+src/exams/written-answers.db.test.ts 12 passed
+src/learning/engine/sitting.db.test.ts 21 passed
+src/learning/engine/store-version.db.test.ts 1 passed
+src/learning/engine/store.db.test.ts 32 passed
+src/learning/fractions-brain.db.test.ts 12 passed
+src/lib/auth.db.test.ts 26 passed
+src/lib/calendar.db.test.ts 14 passed
+src/lib/child-data.db.test.ts 6 passed
+src/lib/class-topics.db.test.ts 6 passed
+src/lib/learners.db.test.ts 23 passed
+src/lib/mobile-curriculum.db.test.ts 6 passed
+src/lib/mobile-p1.db.test.ts 19 passed
+src/lib/mobile-p2.db.test.ts 9 passed
+src/lib/mobile-practice.db.test.ts 12 passed
+src/lib/outfits.db.test.ts 4 passed
+src/lib/phone-link.db.test.ts 21 passed
+src/lib/rate-limit.db.test.ts 5 passed
+src/lib/study.db.test.ts 9 passed
+src/missions/mission.db.test.ts 26 passed
+src/notifications/notify.db.test.ts 13 passed
+src/practice/activities.db.test.ts 16 passed
+src/practice/exists-queries.db.test.ts 2 passed
+src/practice/help.db.test.ts 18 passed
+src/practice/session.db.test.ts 25 passed
+src/questions/preflight.db.test.ts 13 passed
+src/questions/questions.db.test.ts 227 passed
+src/questions/superseded.db.test.ts 7 passed
+failed: 0
+ Test Files  45 passed (45)
+      Tests  1334 passed (1334)
+   Duration  2588.82s (tests 99%, import 1%)

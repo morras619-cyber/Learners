@@ -56,7 +56,7 @@ describe("CI scope: only documentation and graphics nothing tests read are light
   it("every docs/ or design/ path that app code or tests read is classed full", () => {
     // App code (src/) and every test file. Report scripts that only WRITE into docs/ are not
     // included; comment lines are skipped. Fixture lists of example paths are excluded by name.
-    const fixtures = ["ci-scope.test.ts", "vercel-ignore.test.ts"];
+    const fixtures = ["ci-scope.test.ts", "vercel-ignore.test.ts", "evidence-path.test.ts"];
     const sources = [
       ...files("src").filter((f) => /\.(ts|tsx|mjs|cjs|js)$/.test(f)),
       ...files("scripts").filter((f) => /\.test\.(ts|mjs|cjs)$/.test(f)),

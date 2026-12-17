@@ -1,0 +1,123 @@
+# CRA5E.3.2 PROPOSAL ONLY. Not in .github/workflows, so GitHub never runs it.
+# Moving it there is a separate founder decision (docs/specs/cra5e3-execution-safety.md, section 2).
+#
+# Purpose: run schema changes against the shared database WITHOUT the owner credential ever being
+# given to Vercel (and so never to the running website). The owner credential lives only in the
+# GitHub environment "database-migration", whose secrets are released to a job only after the
+# founder approves that run in GitHub (environment "Required reviewers"; free on public
+# repositories). Started by hand only (workflow_dispatch), from integration (preview) or main
+# (production), never from a pull request or a fork.
+#
+# Order inside one run: read-only preflight -> founder approval -> migrate -> roles -> verify.
+# The backfill and the website credential switch are separate runs / steps with their own approval.
+name: Database migration (proposal)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "preview (integration branch) or production (main branch)"
+        required: true
+        type: choice
+        options: [preview, production]
+      recovery_point:
+        description: "Neon recovery branch name and time, created by the founder just before this run"
+        required: true
+        type: string
+      confirm_commit:
+        description: "Full commit SHA being migrated (must equal the commit this run checked out)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-writes # one database change at a time, shared with every other writer
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    # Read-only checks with the existing read-only login (environment "preflight", unchanged).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preflight
+    steps:
+      - name: Only from the branch that belongs to the target
+        # Inputs reach the script as environment variables, never pasted into it (no injection).
+        env:
+          TARGET: ${{ inputs.target }}
+          CONFIRM: ${{ inputs.confirm_commit }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          case "$TARGET:$REF" in
+            preview:integration|production:main) ;;
+            *) echo "refused: $TARGET may only be migrated from its own branch"; exit 1 ;;
+          esac
+          test "$CONFIRM" = "$SHA" || { echo "refused: commit mismatch"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Founder database approval file names this target
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          node -e 'const a = require("./deploy/database-approval.json"); const t = process.env.TARGET;
+            if (!a.approved[t]) { console.error("refused: no approval for " + t); process.exit(1); }'
+      - name: Hosted read-only preflight (PostgreSQL 17 client in a container)
+        env:
+          PREFLIGHT_DATABASE_URL: ${{ secrets.PREFLIGHT_DATABASE_URL }}
+        run: |
+          docker run --rm -e PREFLIGHT_DATABASE_URL -v "$PWD/docs/specs/cra5e3:/w:ro" postgres:17-alpine \
+            sh -c 'psql "$PREFLIGHT_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f /w/hosted-preflight.sql' | tee preflight.txt
+          # Stop on any difference from the expected pre-release-candidate state.
+          for expected in 2aab759e3f4d57e5f32f989ad391e226 eef3b339a4bf86736af710df17c65bde \
+                          f6f1e269e2f015c81168f715f6e6259d 7cce1c487c3e49ceb112827e93009548 \
+                          c38bc6912a5d0fbfcb650a2101f0f5cc 1c4cd7d3907f420d85f38c47f54691fc; do
+            grep -q "$expected" preflight.txt || { echo "refused: schema fingerprint differs ($expected)"; exit 1; }
+          done
+          grep -Eq '^ +1 \| +1 \| +1 \| +0$' preflight.txt || { echo "refused: curriculum versions not as expected"; exit 1; }
+
+  migrate:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The ONLY place the owner credential exists. Required reviewer: the founder.
+    environment: database-migration
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Record the recovery point given by the founder
+        env:
+          RECOVERY_POINT: ${{ inputs.recovery_point }}
+        run: |
+          printf 'Recovery point: %s\n' "$RECOVERY_POINT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply migrations (the two release-candidate migrations)
+        env:
+          DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
+        run: npx prisma migrate deploy
+      - name: Database roles (idempotent; refuses roles with special powers)
+        env:
+          OWNER_DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
+        run: |
+          docker run --rm -e OWNER_DATABASE_URL -v "$PWD/docs/specs/cra5e1:/w:ro" postgres:17-alpine \
+            sh -c 'psql "$OWNER_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f /w/proposed-roles.sql'
+      - name: Verify the result (read-only, expected post-release-candidate fingerprint)
+        env:
+          OWNER_DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
+        run: |
+          docker run --rm -e OWNER_DATABASE_URL -v "$PWD/docs/specs/cra5e3:/w:ro" postgres:17-alpine \
+            sh -c 'psql "$OWNER_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f /w/hosted-preflight.sql' | tee after.txt
+          for expected in 424174666901eafa98c695651d996203 b32a220e0472f0f142efc5f285df029c \
+                          1f381b0bd837207a2ddd98682339b694 f185c92806d4df5f98cf2f45f26597ff \
+                          a80bb7052f7ac0d5907a057ef531830c ad35114b922642ee5c01fb40c861df23; do
+            grep -q "$expected" after.txt || { echo "STOP: post-migration fingerprint differs ($expected). Founder decides: rollback scripts (R1)."; exit 1; }
+          done

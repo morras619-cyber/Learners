@@ -1,0 +1,7 @@
+{
+  "note": "Founder principle 7 (17 December 2026): a change to learner data structures (the app schema) triggers a review of recovery and data-preservation procedures. Checked by src/db/learner-schema-review.test.ts. Update blocks/digest/reviewedOn only together with a new review below.",
+  "blocks": 51,
+  "digest": "7f3c9426e06dc3414c52859c2454edb6d1f5f7ab25d6c5eabf95e613bebd2048",
+  "reviewedOn": "2026-12-17",
+  "review": "Baseline: the app schema as of the CRA5E.3 release candidate (37 migrations). Recovery reviewed in CRA5E.3.4: full backup and restore rehearsed on PostgreSQL 17 with made-up data (docs/specs/cra5e3-execution-safety.md section 4, evidence/recovery-pg17.txt); the release candidate changes no app (learner) table; export/delete and docs/data-inventory.md unchanged by it."
+}

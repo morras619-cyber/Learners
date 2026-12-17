@@ -1,0 +1,55 @@
+== 1. Existing database, built by the older code (37802ac)
+NOTICE:  database "learners_a2_rehearsal_test" does not exist, skipping
+server: 18.7
+migrations: 35; questions: 23408; topics: 1498; objectives: 7276
+learner/parent rows recorded: 480 lines
+migrations this checkout adds: 20270601090000_curriculum_verification 20270601090100_curriculum_activation_guard 
+== 2. Vercel build on integration, BUILD_DATABASE_CHANGES=workflow, database not ready yet
+  | Build: Vercel environment preview, branch integration, database host vm, database learners_a2_rehearsal_test.
+  | Database connections: same database endpoint and name in DATABASE_URL and DATABASE_URL_UNPOOLED: yes; DATABASE_URL_UNPOOLED is a direct (unpooled) address: yes.
+  | Database changes: made only by the approved GitHub workflow, never by this build.
+  | Stopped, and nothing is deployed: the database is not ready for this commit.
+  |   - 2 migration(s) not applied yet (first: 20270601090000_curriculum_verification, last: 20270601090100_curriculum_activation_guard)
+  |   - content version in the database is 9cddf4946b7b, this commit needs 389fd937efe8
+  | Run the "Database changes" workflow in GitHub for preview (founder approval), then redeploy. See docs/specs/cra5e3/a2-database-changes.md.
+PASS  build stopped before deploying (exit 1)
+PASS  website was not built
+PASS  the stop names the missing migration (20270601090000_curriculum_verification)
+PASS  database unchanged (whole-database checksum)
+== 3. The same build with a typo in the setting
+  | Stopped, and nothing is deployed: BUILD_DATABASE_CHANGES is "worklfow"; only "build" or "workflow" are allowed.
+PASS  typo refused (exit 1)
+PASS  database unchanged
+== 4. Workflow 'checks' job: the approval file
+  | Content version (preview): 389fd937efe81c0cf751c67a43602719362d96a7fff17783da60cef5faf0b9ab
+  | Refused, nothing changed: no preview content version is approved yet (deploy/database-approval.json).
+PASS  refused without approval
+PASS  passes with a temporary approval naming this content version
+PASS  production still refused
+PASS  database unchanged
+== 5. Workflow 'apply' job (preview), steps as in database-changes.yml
+PASS  migrate deploy
+  | Applying migration `20270601090000_curriculum_verification`
+  | Applying migration `20270601090100_curriculum_activation_guard`
+  | Question preflight passed: 22347 questions, 0 new, 0 draft wording updates.
+  | Curriculum seeded.
+  | Demo family and demo admin ready (made-up data).
+PASS  content import
+PASS  made-up preview test family
+  | Database ready for this commit (preview).
+PASS  read-only ready check says ready
+PASS  still exactly one active curriculum version
+migrations now: 37; questions: 23408
+== 6. Learner data
+rows before: 480, missing or changed: 0, new: 10
+PASS  every learner/parent row from before is still there, unchanged
+PASS  no delete recorded
+== 7. The same Vercel build now that the database is ready
+  | Database changes: made only by the approved GitHub workflow, never by this build.
+  | Database ready for this commit (read-only check, preview).
+PASS  build checked, read-only, and built the website (exit 0)
+PASS  the build changed nothing in the database
+database learners_a2_rehearsal_test kept (KEEP_DB=1)
+PASS  approval file restored
+
+ALL A2 REHEARSAL CHECKS PASSED
