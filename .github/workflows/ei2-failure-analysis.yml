@@ -1,0 +1,41 @@
+name: EI2 frozen diagnostic failure analysis
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: ["scripts/review/ei2-failure-analysis.ts", ".github/workflows/ei2-failure-analysis.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Confirm frozen source and benchmark
+        run: git diff --exit-code ad930efeb934447de52bf8a67fa6775057417f12 HEAD -- src data package.json package-lock.json tsconfig.json scripts/review/ei1-baseline.ts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49933779986
+          name: ei1-frozen-baseline
+          path: artifacts/ei1
+      - run: npm ci
+      - name: Replay and reconcile original responses
+        run: npx tsx scripts/review/ei2-failure-analysis.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei2-failure-analysis
+          path: artifacts/ei2/
+      - name: Record failure analysis
+        run: |
+          echo 'Frozen baseline retrospective analysis (synthetic learners only)' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat artifacts/ei2/summary.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
