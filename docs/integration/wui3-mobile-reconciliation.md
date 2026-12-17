@@ -53,3 +53,33 @@ and `.github/workflows/mobile-preview.yml`, whose push trigger is now `wraggies-
 uses the Expo token, so it never runs on the candidate). `data/questions` is still identical to
 integration. Mobile tests: 259 of 266 pass. The 7 failures are the same as after step 1 (4 need
 `mobile/node_modules`, 3 are the snapshot refresh above). No new failures.
+
+## Assets (WUI1 audit section 4)
+
+Compared with integration, the candidate adds 175 files under `mobile/assets` and `design/` and
+removes none. 10 files keep their names but have new content:
+`mobile/assets/mascots/optimised/{elephant,fox,giraffe,lion,owl,panda,penguin,rabbit,rhino,zebra}-neutral.webp`.
+V3 replaced them on purpose (commit 54f4d99, "full-resolution forward-facing companions with
+blinking and breathing on Home"). Integration's versions stay in git history. The new files are
+about 3 times larger (lion: 157 KB to 516 KB; about 3.4 MB more in the app bundle for all 10).
+That is a one-off app download, not data used on every screen. It is flagged for the mobile-data
+concern, not changed. The web mascot (`Buddy.tsx`) is untouched. Rewards stay XP-only and
+cosmetic.
+
+## BMR7 content compatibility on the candidate
+
+The BMR7 checks compare integration's question bank with the mobile branch's copy. On the
+candidate there is only one copy, so they were run with the candidate as both sides:
+
+- `check-content.test.cjs` (drift guard): 6 of 6 pass.
+- `check-content.cjs` (divergence ledger): every listed exception is reported as "resolved
+  historical pair; remove stale exception after review". This is the intended result of
+  unification: the mobile and backend copies are now the same file. Retiring the ledger is a
+  mobile-owner step.
+- `rg2/verify-freeze.cjs` and the mobile `npm test`: fail only on the Afrikaans FAL Grade 7
+  passages listed under step 1 (snapshot refresh).
+
+The BMR7 workflow itself runs only on `integration` and `learners-mobile-development`, so it
+does not run on the candidate. Before the candidate goes to integration (WUI6), the mobile
+owner refreshes the 7 snapshots and the RG2 freeze for integration's text, and retires the
+ledger. Until then this is an open item, not a pass.
