@@ -68,3 +68,4 @@ All 15 approved polish assets extracted from founder-uploaded ZIP; archive CRC, 
 ## Universal design standard — 17 December 2026
 
 The permanent cross-platform standard (issue #4) is `docs/standards/wraggies-universal-design-standard.md`. Every screen, including this approved home and all staged screens above, must support phone, tablet and web in portrait and landscape. Read it before any graphical work.
+The approved responsive Home revision (`../docs/design/home/README.md`) supersedes the framed Cape layout. All graphics reviews cover mobile, tablet and website together.

@@ -35,3 +35,4 @@ Before any graphical or screen work, read `docs/standards/wraggies-universal-des
 desktop and ultrawide, in English and Afrikaans, with one shared design system, shared artwork and
 equivalent learning and functionality on native and web. Do not build portrait-only screens. Changes to
 the standard need founder approval.
+The approved responsive Home designs and checks are recorded in `docs/design/home/README.md`.
