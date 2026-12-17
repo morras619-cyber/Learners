@@ -1,0 +1,32 @@
+name: EI3 experimental diagnostic comparison
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: ["src/learning/first-day/ei3-experimental.ts","src/learning/first-day/ei3-experimental.test.ts","scripts/review/ei3-compare.ts",".github/workflows/ei3-candidate.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Protect baseline, question content and independent learner models
+        run: |
+          git diff --exit-code ad930efeb934447de52bf8a67fa6775057417f12 HEAD -- data src/simulation src/diagnosis src/learning/first-day/diagnostic.ts src/learning/first-day/teaching-core.ts src/learning/first-day/parent-report.ts scripts/review/ei1-baseline.ts
+      - run: npm ci
+      - name: Test candidate and original first-day engine
+        run: npx vitest run --project unit src/learning/first-day
+      - name: Compare on fixed development population
+        run: npx tsx scripts/review/ei3-compare.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-experimental-comparison
+          path: artifacts/ei3/
+      - run: cat artifacts/ei3/summary.txt >> "$GITHUB_STEP_SUMMARY"
