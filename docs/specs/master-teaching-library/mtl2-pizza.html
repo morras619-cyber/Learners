@@ -16,7 +16,7 @@
 .frac>span{padding:3px 6px;min-height:1.32em}.frac>.top-num{border-bottom:2px solid currentColor}
 .focus-token{background:#ffdc88;color:#253a31;outline:2px solid #925316;outline-offset:-2px;border-radius:5px}
 .hold-token{background:#e2e5f7;color:#323957;outline:2px dashed #6963a5;outline-offset:-2px;border-radius:5px}
-svg [data-filled="true"]{paint-order:fill stroke} .spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
+svg [data-filled="true"]{paint-order:fill stroke} svg [data-focus-piece="true"]{stroke:#105b56;stroke-width:4;stroke-dasharray:5 2} .spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
 @media(max-width:350px){.math-row{gap:5px;font-size:22px}.spotlight{padding:9px}.frac>span{padding:3px 4px}}
 </style>
 </head>
@@ -93,7 +93,8 @@ const attention={
  predict:["Look at the half, especially its bottom number 2.","If we split every half into two equal parts, a whole will have 2 × 2 = 4 pieces. We haven't added any pizza.","Think: does cutting change how much pizza there is?"],
  cut:["Look at the 2 and the 4 at the bottom.","Four is twice two. To make quarters, split each half into two. The other fraction already has quarters, so leave it alone.","Use 2 × 2 = 4 for the bottom number. We must also use 1 × 2 = 2 for the top number: our one half becomes two quarters."],
  cutDone:["Look at 1 × 2 and 2 × 2.","We split each original piece in two. Both counts double, but the amount stays the same. The second fraction was already in quarters.","Read the new fraction: 2/4 is the same amount as 1/2."],
- join:["Look at the top numbers, 2 and 1, and the plus sign.","Both bottom numbers are 4 now, so every piece has the same size. The top numbers tell us how many of those pieces to join.","Move two quarters from the first pizza and one from the second. Keep the pieces quarter-sized."],
+ join:["Look at the top numbers, 2 and 1, and the plus sign.","Both bottom numbers are 4 now, so every piece has the same size. The top numbers tell us how many of those pieces to join.","Move the outlined quarter next. Take two from the first pizza and one from the second. Keep the pieces quarter-sized."],
+ joined:["Look at the three quarters we joined.","The top numbers 2 and 1 count pieces of the same size. We have moved all three without changing the total amount.","Two plus one makes three. Next, let’s check the size of those pieces."],
  denom:["Look at the bottom numbers, both 4.","The denominator tells us how many equal pieces would fill one whole pizza. Moving pieces doesn't change their size.","Count the four equal positions in the whole. Then count the three filled positions."],
  solved:["Look at the top numbers: 2 + 1 = 3.","We are adding the number of quarter-sized pieces, not making the whole into more pieces. Four quarters still make one whole.","Write 3 on top and keep 4 at the bottom: 3/4."],
  sense:["Look at the plus sign and the two amounts.","We started with 1/2 and added a positive amount. The answer must be bigger than 1/2.","Compare 2/6 with 1/2. Does the old answer make sense?"],
@@ -108,7 +109,8 @@ const attention={
  predict:["Kyk na die helfte, veral die onderste getal 2.","As ons elke helfte in twee gelyke dele verdeel, sal 'n geheel 2 × 2 = 4 dele hê. Ons het geen pizza bygevoeg nie.","Dink: verander die hoeveelheid pizza wanneer ons dit sny?"],
  cut:["Kyk na die 2 en 4 onderaan.","Vier is twee maal twee. Om kwarte te kry, verdeel ons elke helfte in twee. Die ander breuk bestaan reeds uit kwarte; los dit net so.","Gebruik 2 × 2 = 4 vir die onderste getal. Ons moet ook 1 × 2 = 2 vir die boonste getal gebruik: ons een helfte word twee kwarte."],
  cutDone:["Kyk na 1 × 2 en 2 × 2.","Ons het elke oorspronklike deel in twee verdeel. Albei tellings verdubbel, maar die hoeveelheid bly dieselfde. Die tweede breuk was reeds in kwarte.","Lees die nuwe breuk: 2/4 is dieselfde hoeveelheid as 1/2."],
- join:["Kyk na die boonste getalle, 2 en 1, en die plusteken.","Albei onderste getalle is nou 4, dus is al die dele ewe groot. Die boonste getalle sê hoeveel van daardie dele ons saamvoeg.","Skuif twee kwarte van die eerste pizza en een van die tweede. Hou die stukke kwartgrootte."],
+ join:["Kyk na die boonste getalle, 2 en 1, en die plusteken.","Albei onderste getalle is nou 4, dus is al die dele ewe groot. Die boonste getalle sê hoeveel van daardie dele ons saamvoeg.","Skuif die kwart met die gemerkte buitelyn volgende. Neem twee van die eerste pizza en een van die tweede. Hou die stukke kwartgrootte."],
+ joined:["Kyk na die drie kwarte wat ons saamgevoeg het.","Die boonste getalle 2 en 1 tel ewe groot dele. Ons het al drie geskuif sonder om die totale hoeveelheid te verander.","Twee plus een maak drie. Kom ons kyk nou na die grootte van daardie dele."],
  denom:["Kyk na die onderste getalle, albei 4.","Die noemer sê hoeveel gelyke dele een hele pizza sal vul. Wanneer ons dele skuif, verander hulle grootte nie.","Tel die vier gelyke plekke in die geheel. Tel dan die drie gevulde plekke."],
  solved:["Kyk na die boonste getalle: 2 + 1 = 3.","Ons tel die aantal kwartstukke bymekaar, nie die dele waarin die geheel verdeel is nie. Vier kwarte vorm steeds een geheel.","Skryf 3 bo en hou 4 onder: 3/4."],
  sense:["Kyk na die plusteken en die twee hoeveelhede.","Ons het met 1/2 begin en 'n positiewe hoeveelheid bygevoeg. Die antwoord moet groter as 1/2 wees.","Vergelyk 2/6 met 1/2. Maak die ou antwoord sin?"],
@@ -132,7 +134,7 @@ function attentionPanel(){
  if(step===1){key="predict";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,stay);}
  if(step===2&&!cut){key="cut";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,hi);}
  if(step===2&&cut){key="cutDone";math=f("first","1","2",hi,hi)+sym("equals","=")+f("scaled","1 × 2","2 × 2",hi,hi)+sym("equals2","=")+f("renamed","2","4",hi,hi);}
- if(step===3){key="join";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay);}
+ if(step===3){key=moved===3?"joined":"join";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay);}
  if(step===4&&!denom){key="denom";math=f("first","2","4","",hi)+plus()+f("second","1","4","",hi);}
  if(step===4&&denom){key="solved";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay)+sym("equals","=")+f("result","3","4",hi,stay);}
  if(step===5){key=sense?"checked":"sense";math=f("first","1","2",hi,hi)+sym("comparison",sense?"<":"?",hi)+f("result",sense?"3":"2",sense?"4":"6",hi,hi);}
@@ -146,8 +148,8 @@ function attentionPanel(){
 const eq=s=>'<div class="equation">'+esc(s)+'</div>';
 const wrap=(s,caption)=>'<figure><svg viewBox="0 0 340 190" role="img" aria-label="'+esc(caption)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg><figcaption>'+esc(caption)+'</figcaption></figure>';
 function sector(cx,cy,r,start,end){const a=start*Math.PI/180,b=end*Math.PI/180;return "M "+cx+" "+cy+" L "+(cx+r*Math.cos(a))+" "+(cy+r*Math.sin(a))+" A "+r+" "+r+" 0 "+(end-start>180?1:0)+" 1 "+(cx+r*Math.cos(b))+" "+(cy+r*Math.sin(b))+" Z";}
-function pie(cx,cy,r,d,n,offset=0,animated=false){let s='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+2)+'" fill="#d6c6a8" stroke="#8e7451" stroke-width="1.3"/>';for(let i=0;i<d;i++){const a=-90+i*360/d,b=a+360/d,full=(i>=offset&&i<offset+n),mid=(a+b)/2*Math.PI/180;
- s+='<path class="'+(full&&animated?'piece':'')+'" data-sector="'+i+'" data-filled="'+full+'" d="'+sector(cx,cy,r,a,b)+'" fill="'+(full?'#ffc568':'#eee2cb')+'" stroke="'+(full?'#9c582b':'#a98c68')+'" stroke-width="2" '+(full?'':'stroke-dasharray="4 3"')+'/>';
+function pie(cx,cy,r,d,n,offset=0,animated=false,focusPiece=-1){let s='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+2)+'" fill="#d6c6a8" stroke="#8e7451" stroke-width="1.3"/>';for(let i=0;i<d;i++){const a=-90+i*360/d,b=a+360/d,full=(i>=offset&&i<offset+n),mid=(a+b)/2*Math.PI/180;
+ s+='<path class="'+(full&&animated?'piece':'')+'" data-sector="'+i+'" data-filled="'+full+'" data-focus-piece="'+(i===focusPiece&&full)+'" d="'+sector(cx,cy,r,a,b)+'" fill="'+(full?'#ffc568':'#eee2cb')+'" stroke="'+(full?'#9c582b':'#a98c68')+'" stroke-width="2" '+(full?'':'stroke-dasharray="4 3"')+'/>';
  if(full){s+='<path d="M '+(cx+(r-3)*Math.cos(a*Math.PI/180))+' '+(cy+(r-3)*Math.sin(a*Math.PI/180))+' A '+(r-3)+' '+(r-3)+' 0 '+(360/d>180?1:0)+' 1 '+(cx+(r-3)*Math.cos(b*Math.PI/180))+' '+(cy+(r-3)*Math.sin(b*Math.PI/180))+'" fill="none" stroke="#b56832" stroke-width="7"/>';
  for(const f of [.38,.7])s+='<circle cx="'+(cx+r*f*Math.cos(mid))+'" cy="'+(cy+r*f*Math.sin(mid))+'" r="'+Math.max(2,r*.085)+'" fill="#b34230" stroke="#913928" stroke-width=".8"/>';}
  }return s;}
@@ -156,7 +158,7 @@ function pizzas(cutNow){let d=cutNow?4:2,n=cutNow?2:1;let s=pie(86,80,61,d,n)+pi
  if(step===2&&!cutNow)s+='<line class="cut" x1="86" y1="80" x2="147" y2="80" stroke="#105b56" stroke-width="3" stroke-dasharray="5 4"/>';
  return wrap(s+label(86,158,n+"/"+d,20)+label(254,158,"1/4",20)+label(170,85,"+",24),cutNow?t().cutCaption:t().first+" 1/2 + "+t().second+" 1/4");}
 function moveScene(){const left=Math.max(0,2-moved),right=moved===3?0:1;
- let s=pie(52,85,43,4,left,Math.min(moved,2))+pie(155,85,43,4,right)+pie(288,85,43,4,moved,0,true);
+ let s=pie(52,85,43,4,left,Math.min(moved,2),false,moved<2?moved:-1)+pie(155,85,43,4,right,0,false,moved===2?0:-1)+pie(288,85,43,4,moved,0,true);
  s+=label(52,146,left+"/4",18)+label(155,146,right+"/4",18)+label(288,146,moved+"/4",18)+label(221,90,"→",24);return wrap(s,t().joinCaption+" "+left+"/4 + "+right+"/4 + "+moved+"/4 = 3/4");}
 function bars(values){let s="";values.forEach((b,i)=>{const x=30,y=29+i*75,w=280/b.d;
  for(let j=0;j<b.d;j++)s+='<rect x="'+(x+j*w)+'" y="'+y+'" width="'+w+'" height="35" fill="'+(j<b.n?'#105b56':'#fff9e9')+'" stroke="#3e5148" stroke-width="1.3"/>';
