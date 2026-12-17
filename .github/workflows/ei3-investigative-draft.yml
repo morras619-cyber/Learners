@@ -1,0 +1,27 @@
+name: EI3.3.3A investigative draft bank
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-investigative-draft.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen engine and question bank
+        run: git diff --exit-code a2276b858f46186655eed647adac2b4a7f77e1cf HEAD -- data src/simulation src/diagnosis src/i18n src/learning/first-day ':(exclude)src/learning/first-day/ei3-investigative-draft.test.ts' scripts/review/ei3-question-audit.ts scripts/review/ei-fresh-stress.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/export-ei3-investigative-draft.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-investigative-draft
+          path: artifacts/ei3-investigative-draft/
