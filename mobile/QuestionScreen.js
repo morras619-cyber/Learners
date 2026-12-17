@@ -14,7 +14,7 @@ import {
   Animated,
   Vibration,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import PageScene from "./PageScene";
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion, SplitLesson, AnswerCard, FeedbackBurst } from "./LearningMotion";
 const { items, transition, initial } = require("./questionPreview.cjs");
@@ -134,7 +134,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
   };
   const stacked = width < 360 || fontScale > 1.3;
   return (
-    <SafeAreaView style={s.safe}>
+    <PageScene source={require("./assets/adventure/academy.webp")}>
       <View style={s.header}>
         <Pressable
           accessibilityRole="button"
@@ -164,12 +164,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
           </View>
         </View>
       </View>
-      <ImageBackground
-        source={require("./assets/adventure/academy.webp")}
-        imageStyle={{ width: "100%", height: "100%" }}
-        style={{ flex: 1 }}
-        resizeMode="cover"
-      >
+      <View style={{ flex: 1 }}>
         <ScrollView
           ref={scroll}
           onScroll={(e) => {
@@ -294,7 +289,12 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                     maths
                     lang={lang}
                     buddy={buddy}
-                    prompt={t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan") + " " + item.base + "?"}
+                    prompt={
+                      t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan") +
+                      " " +
+                      item.base +
+                      "?"
+                    }
                     hint={!!request && !state.checked}
                   />
                   <Board>
@@ -409,8 +409,8 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
             />
           )}
         </View>
-      </ImageBackground>
-    </SafeAreaView>
+      </View>
+    </PageScene>
   );
 }
 function ActionButton({ label, icon, onPress, style, disabled = false }) {
@@ -461,7 +461,6 @@ const s = StyleSheet.create({
     padding: 8,
   },
   footer: { backgroundColor: C.cream, padding: 10, borderTopWidth: 1, borderColor: "#E5C28A" },
-  safe: { flex: 1, backgroundColor: C.teal },
   header: {
     flexDirection: "row",
     alignItems: "center",

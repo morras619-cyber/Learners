@@ -32,3 +32,38 @@ dialog[data-maths-first="1"]{width:min(94vw,440px);padding:20px;color:#105b56;ba
 
 /* Tie the mathematics to the real customer and order. */
 .mf-customer{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto}.mf-customer .kid{display:inline-block;width:54px;height:54px;flex-shrink:0;margin:0;animation:none;clip-path:inset(0 0 8% round 30%)}.mf-customer h2{font-size:clamp(20px,6vw,26px);margin:0;text-align:left}.mf-card .mf-context{font:700 16px/1.35 Nunito;margin:10px 0}.mf-card .mf-prompt{font:800 16px/1.3 Nunito;margin:9px 0}.mf-of{font-size:.58em;white-space:nowrap}.mf-choices .mf-choice small{display:block;font:700 12px Nunito;line-height:1.2;margin-top:5px}.mf-application{font:800 14px/1.2 Nunito;color:#227b4d;text-align:center;margin-top:8px}.mf-baking-result{display:flex;flex-direction:column;align-items:center}.mf-baking-result .mf-application{margin-top:3px;font-size:12px}.mf-baking-centre:has(.mf-baking-result:nth-of-type(4)) .mf-equation{font-size:clamp(23px,7vw,32px)}
+
+/* The WebView already excludes the native back bar and unsafe screen edges. */
+dialog[data-maths-first="1"] {
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (orientation: landscape) and (min-width: 440px) {
+  dialog[data-maths-first="1"] { width: min(96vw, 820px); padding: 10px 14px; }
+  .mf-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-items: center;
+  }
+  .mf-card > * { grid-column: 1; min-width: 0; }
+  .mf-card .mf-customer { margin: 3px auto; }
+  .mf-card .mf-customer .kid { width: 40px; height: 40px; }
+  .mf-card .mf-customer h2 { font-size: 20px; }
+  .mf-card p.mf-context, .mf-card p.mf-prompt { font-size: 15px; margin: 4px 0; }
+  .mf-card > .mf-equation { grid-area: 1 / 2 / 3; font-size: clamp(24px, 4vw, 34px); }
+  .mf-card .mf-choices, .mf-card .mf-application { grid-area: 3 / 2; margin: 4px 0; }
+  .mf-card .mf-choice { min-height: 48px; padding: 4px; font-size: 22px; }
+  .mf-card .mf-choice small { margin-top: 0; }
+  .mf-card .mf-status, .mf-card .mf-correct { grid-area: 4 / 2; margin: 0; }
+  .mf-card .mf-help-button, .mf-card .gold {
+    grid-area: 5 / 2;
+    margin: 2px auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+  .mf-card .mf-help { grid-column: 1 / -1; margin: 6px 0; }
+}

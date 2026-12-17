@@ -2,9 +2,10 @@ import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { ImageBackground, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import Mascot from "./Mascot";
-export default function AdventureHeader({ title, subtitle, buddy }) {
+export default function AdventureHeader({ title, subtitle, buddy, narrow = false }) {
   const { width, fontScale } = useWindowDimensions();
-  const { stacked, mascotHeight } = require("./responsive.cjs").layout(width, fontScale);
+  const { stacked: small, mascotHeight } = require("./responsive.cjs").layout(width, fontScale);
+  const stacked = narrow || small;
   return (
     <View style={[s.row, stacked && { flexDirection: "column" }]}>
       <View

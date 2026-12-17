@@ -2,6 +2,8 @@ import BuddyPicker from "./BuddyPicker";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
+import PageScene, { usePageLayout } from "./PageScene";
+import CentreIntro from "./CentreIntro";
 import { premium } from "./PremiumUI";
 // M22_LAYOUT
 import { Ionicons } from "@expo/vector-icons";
@@ -23,25 +25,15 @@ const AccountAccess =
     ? require("./DiaryPreviewLauncher").default
     : MobileAccess;
 const PizzaShopPreview =
-  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
-    ? require("./PizzaShopPreview").default
-    : null;
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" ? require("./PizzaShopPreview").default : null;
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { buddies } from "./mascotAssets";
 const { mascotId } = require("./previewProfile.cjs");
 const profileId = "demo-learner-1";
 const preferenceKey = "learners-preview:mascot:" + profileId;
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  ImageBackground,
-  StyleSheet,
-  StatusBar,
-  useWindowDimensions,
-} from "react-native";
-import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { View, Text, ScrollView, StyleSheet, StatusBar, useWindowDimensions } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 const { centres, questions } = require("./model.cjs");
 const C = {
   teal: WRAGGIES.teal,
@@ -104,12 +96,8 @@ function Learner() {
       setSaveError(true);
     }
   };
-  const { width, fontScale } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const responsive = require("./responsive.cjs").layout(
-    width - insets.left - insets.right,
-    fontScale,
-  );
+  const { width } = useWindowDimensions();
+  const layout = usePageLayout();
   const t = (a, b) => (lang ? b : a);
   const open = (p) => {
     P(p === "practice" ? "learn" : p);
@@ -126,9 +114,9 @@ function Learner() {
     </Pressable>
   );
   const card = (title, body) => (
-    <View style={s.card}>
+    <View style={[s.card, layout.short && { padding: 4, gap: 4 }]}>
       <Text style={s.h2}>{title}</Text>
-      <Text style={s.body}>{body}</Text>
+      <Text style={[s.body, layout.short && { lineHeight: 19 }]}>{body}</Text>
     </View>
   );
   const tile = (c) => (
@@ -153,56 +141,48 @@ function Learner() {
   ];
   if (access) return <AccountAccess onClose={() => setAccess(false)} />;
   const PageBody = page === "home" ? View : ScrollView;
-  const pageBodyProps = page === "home"
-    ? { style: { flex: 1 } }
-    : {
-        contentContainerStyle: [
-          s.content,
-          { width: "100%", maxWidth: 1100, alignSelf: "center" },
-          page === "learn" && { padding: responsive.padding, backgroundColor: "transparent" },
-        ],
-      };
+  const pageBodyProps =
+    page === "home"
+      ? { style: { flex: 1 } }
+      : {
+          contentContainerStyle: [
+            s.content,
+            { width: "100%", maxWidth: 1100, alignSelf: "center" },
+            {
+              padding: layout.padding,
+              paddingVertical: layout.short ? 4 : layout.padding,
+              gap: layout.short ? 8 : 14,
+              justifyContent: "center",
+            },
+          ],
+        };
   if (page === "pizza-preview" && PizzaShopPreview)
     return <PizzaShopPreview onClose={() => P("world")} />;
   if (page === "sample-practice")
     return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={() => P("learn")} />;
   return (
-    <SafeAreaView edges={page === "home" ? [] : ["top", "left", "right"]} style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor={C.teal} />
+    <PageScene
+      home={page === "home"}
+      source={
+        page === "learn"
+          ? require("./assets/practice-centre/polish/landscape.webp")
+          : require("./assets/adventure/landscape.webp")
+      }
+    >
+      <StatusBar barStyle="light-content" backgroundColor="transparent" />
       {page !== "home" && (
         <View style={s.header}>
           <BrandWordmark />
+          <Text numberOfLines={1} adjustsFontSizeToFit style={s.preview}>
+            {t("Sample learner", "Voorbeeldleerder")}
+          </Text>
           <Pressable accessibilityRole="button" onPress={() => L(1 - lang)} style={s.language}>
             <Text style={s.white}>{lang ? "AF" : "EN"} ⇄</Text>
           </Pressable>
         </View>
       )}
-      <ImageBackground
-        source={
-          page === "learn" ? require("./assets/practice-centre/polish/landscape.webp") : undefined
-        }
-        style={{ flex: 1, backgroundColor: C.cream }}
-        resizeMode="cover"
-      >
+      <View style={{ flex: 1 }}>
         <PageBody key={page} {...pageBodyProps}>
-          {page !== "home" && (
-            <Text
-              style={[
-                s.preview,
-                page === "learn" && {
-                  backgroundColor: C.teal,
-                  color: "white",
-                  paddingHorizontal: 12,
-                  paddingVertical: 4,
-                },
-              ]}
-            >
-              {t(
-                "DEVELOPMENT PREVIEW • sample learner",
-                "ONTWIKKELINGSVOORSKOU • voorbeeldleerder",
-              )}
-            </Text>
-          )}
           {page === "home" ? (
             <AdventureHome
               tools={{ action: () => L(1 - lang) }}
@@ -235,7 +215,7 @@ function Learner() {
                   {button(t("Try again", "Probeer weer"), () => open("sample-practice"))}
                 </>
               ) : (
-                <View style={s.card}>
+                <View style={[s.card, layout.short && { padding: 4, gap: 4 }]}>
                   <Text style={s.kicker}>
                     {q + 1} / {questions.length}
                   </Text>
@@ -283,12 +263,36 @@ function Learner() {
               onSample={() => open("sample-practice")}
             />
           ) : page === "space" ? (
-            <>
-              {button(t("Connect a learner account", "Koppel ’n leerderrekening"), () =>
-                setAccess(true),
+            <View style={{ gap: 12 }}>
+              {ready && (
+                <BuddyPicker
+                  savedId={saveError ? null : buddyId}
+                  initialId={buddyId}
+                  lang={lang}
+                  onChoose={chooseBuddy}
+                />
               )}
-              <Text style={s.h1}>{t("My space", "My ruimte")}</Text>
-              {ready && <BuddyPicker savedId={saveError ? null : buddyId} initialId={buddyId} lang={lang} onChoose={chooseBuddy} />}
+              <View
+                style={{
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                }}
+              >
+                <Text
+                  style={[
+                    s.h1,
+                    { backgroundColor: C.cream, paddingHorizontal: 12, borderRadius: 14 },
+                  ]}
+                >
+                  {t("My space", "My ruimte")}
+                </Text>
+                {button(t("Connect a learner account", "Koppel ’n leerderrekening"), () =>
+                  setAccess(true),
+                )}
+              </View>
               {saveError && (
                 <Text style={s.body}>
                   {t(
@@ -297,44 +301,34 @@ function Learner() {
                   )}
                 </Text>
               )}
-              {card(
-                t("Choose a preview grade", "Kies ’n voorbeeldgraad"),
-                t(
-                  "Changes the displayed grade only. The practice sample remains Grade 6.",
-                  "Verander net die vertoonde graad. Die oefenvoorbeeld bly Graad 6.",
-                ),
-              )}
-              <View style={s.grid}>
-                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                  <Pressable
-                    key={n}
-                    onPress={() => G(n)}
-                    style={[s.choice, { backgroundColor: n === grade ? C.yellow : "white" }]}
-                  >
-                    <Text style={s.h2}>{n}</Text>
-                  </Pressable>
-                ))}
+              <View style={{ gap: 10, backgroundColor: C.cream, borderRadius: 18, padding: 12 }}>
+                {card(
+                  t("Choose a preview grade", "Kies ’n voorbeeldgraad"),
+                  t(
+                    "Changes the displayed grade only. The practice sample remains Grade 6.",
+                    "Verander net die vertoonde graad. Die oefenvoorbeeld bly Graad 6.",
+                  ),
+                )}
+                <View style={s.grid}>
+                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                    <Pressable
+                      key={n}
+                      onPress={() => G(n)}
+                      style={[s.choice, { backgroundColor: n === grade ? C.yellow : "white" }]}
+                    >
+                      <Text style={s.h2}>{n}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                {tile(centres[5])}
               </View>
-              {tile(centres[5])}
-            </>
+            </View>
           ) : page === "calendar" ? (
-            <>
-              {card(t("My calendar", "My kalender"), t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie."))}
+            <CentreIntro calendar lang={lang}>
               {button(t("Back home", "Terug huis toe"), () => P("home"))}
-            </>
+            </CentreIntro>
           ) : selected ? (
-            <>
-              <Text style={s.h1}>{selected[lang ? 3 : 2]}</Text>
-              <View style={[s.card, { backgroundColor: selected[6] }]}>
-                <Text style={s.bigEmoji}>{selected[1]}</Text>
-                <Text style={s.h2}>{selected[lang ? 5 : 4]}</Text>
-                <Text style={s.body}>
-                  {t(
-                    "This centre is a preview. Its full functionality is not connected yet.",
-                    "Hierdie sentrum is ’n voorskou. Die volle funksies is nog nie gekoppel nie.",
-                  )}
-                </Text>
-              </View>
+            <CentreIntro centre={selected} lang={lang}>
               {page === "homework" &&
                 card(
                   t("Photo → Check text → Learn", "Foto → Kontroleer teks → Leer"),
@@ -346,15 +340,25 @@ function Learner() {
               {page === "world" &&
                 (PizzaShopPreview ? (
                   <>
-                    {card(t("Pizza Shop", "Pizzawinkel"), t("Development playtest only. Curriculum and rewards are not approved.", "Slegs ontwikkelingstoets. Kurrikulum en belonings is nie goedgekeur nie."))}
+                    {card(
+                      t("Pizza Shop", "Pizzawinkel"),
+                      t(
+                        "Development playtest only. Curriculum and rewards are not approved.",
+                        "Slegs ontwikkelingstoets. Kurrikulum en belonings is nie goedgekeur nie.",
+                      ),
+                    )}
                     {button(t("Play Pizza Shop", "Speel Pizzawinkel"), () => P("pizza-preview"))}
                   </>
-                ) : card(
-                  t("Pizza Shop", "Pizzawinkel"),
-                  t("Planned fraction adventure. Not playable yet.", "Beplande breukavontuur. Nog nie speelbaar nie."),
+                ) : (
+                  card(
+                    t("Pizza Shop", "Pizzawinkel"),
+                    t(
+                      "Planned fraction adventure. Not playable yet.",
+                      "Beplande breukavontuur. Nog nie speelbaar nie.",
+                    ),
+                  )
                 ))}
-              {button(t("Back home", "Terug huis toe"), () => P("home"))}
-            </>
+            </CentreIntro>
           ) : null}
         </PageBody>
         {page !== "home" && (
@@ -362,8 +366,8 @@ function Learner() {
             style={[
               s.nav,
               {
-                paddingBottom: Math.max(5, insets.bottom),
-                width: "100%",
+                marginBottom: 5,
+                width: layout.dock,
                 maxWidth: 1100,
                 alignSelf: "center",
               },
@@ -377,7 +381,11 @@ function Learner() {
                   selected: page === n[0] || (n[0] === "learn" && page === "sample-practice"),
                 }}
                 onPress={() => open(n[0])}
-                style={[s.navItem, { minWidth: 0 }, page === n[0] && s.active]}
+                style={[
+                  s.navItem,
+                  { minWidth: 0, minHeight: layout.short ? 44 : 56 },
+                  page === n[0] && s.active,
+                ]}
               >
                 <Ionicons
                   name={
@@ -389,7 +397,7 @@ function Learner() {
                       space: "star-outline",
                     }[n[0]]
                   }
-                  size={23}
+                  size={layout.short ? 19 : 23}
                   color={C.teal}
                 />
                 <Text style={s.navText}>{n[lang ? 3 : 2]}</Text>
@@ -397,25 +405,34 @@ function Learner() {
             ))}
           </View>
         )}
-      </ImageBackground>
-    </SafeAreaView>
+      </View>
+    </PageScene>
   );
 }
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: C.teal },
   header: {
-    ...premium.header,
-    backgroundColor: C.teal,
+    width: "100%",
+    maxWidth: 1100,
+    alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 18,
-    paddingVertical: 8,
+    paddingVertical: 2,
     gap: 10,
   },
   language: { ...premium.goldButton },
   white: { color: WRAGGIES.ink, fontFamily: DISPLAY_SEMIBOLD },
-  content: { padding: 18, gap: 16, backgroundColor: C.cream, flexGrow: 1 },
-  preview: { fontSize: 10, color: C.muted, fontFamily: "NunitoSans_700Bold", letterSpacing: 0.6 },
+  content: { padding: 18, gap: 16, flexGrow: 1 },
+  preview: {
+    flexShrink: 1,
+    borderRadius: 12,
+    padding: 5,
+    backgroundColor: "#064341ed",
+    fontSize: 11,
+    color: "white",
+    fontFamily: "NunitoSans_700Bold",
+    letterSpacing: 0.6,
+  },
   welcome: { flexDirection: "row", alignItems: "center" },
   buddy: { width: 115, height: 132, resizeMode: "contain" },
   kicker: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: C.muted, letterSpacing: 1 },
@@ -444,12 +461,11 @@ const s = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 10 },
   tile: { borderRadius: 20, padding: 14, minHeight: 140, gap: 7 },
   emoji: { fontSize: 28 },
-  bigEmoji: { fontSize: 64, textAlign: "center" },
   tileTitle: { fontSize: 17, fontFamily: DISPLAY_SEMIBOLD, color: C.ink },
   small: { fontSize: 13, lineHeight: 18, color: C.muted },
   card: { backgroundColor: "white", borderRadius: 20, padding: 18, gap: 12 },
   choice: { backgroundColor: "#F2F4EF", padding: 16, borderRadius: 14, minHeight: 48 },
-  nav: { flexDirection: "row", backgroundColor: "white", padding: 5, gap: 2 },
+  nav: { flexDirection: "row", backgroundColor: C.cream, borderRadius: 20, padding: 3, gap: 2 },
   navItem: {
     flex: 1,
     alignItems: "center",

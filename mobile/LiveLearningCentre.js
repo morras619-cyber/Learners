@@ -1,13 +1,9 @@
+import { usePageLayout } from "./PageScene";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ActivityIndicator,
-} from "react-native";
+import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeSubjectGrid from "./PracticeSubjectGrid";
 import PracticeCentreHeading from "./PracticeCentreHeading";
@@ -38,6 +34,7 @@ export default function LiveLearningCentre({
 }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
+  const layout = usePageLayout();
   const [subject, S] = useState(null),
     [term, T] = useState(null),
     [topic, Q] = useState(null),
@@ -238,190 +235,213 @@ export default function LiveLearningCentre({
         onExpired={onExpired}
       />
     );
+  const { split } = layout;
   return (
-    <View style={s.root}>
-      {subject && button(t("Back", "Terug"), back)}
-      {!subject ? (
-        <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
-      ) : (
-        <AdventureHeader
-          title={data?.topic?.title || data?.subject?.name || t("Learning Centre", "Leersentrum")}
-          subtitle={
-            t("Grade", "Graad") +
-            " " +
-            profile.gradeNumber +
-            (term ? " · " + t("Term", "Kwartaal") + " " + term : "")
-          }
-          buddy={buddy}
-        />
-      )}
-      {error ? (
-        <View style={s.panel}>
-          <Text accessibilityRole="alert" style={s.body}>
-            {t("Could not load the curriculum.", "Kon nie die kurrikulum laai nie.")}
-          </Text>
-          {button(t("Try again", "Probeer weer"), () => {
-            E(null);
-            R((x) => x + 1);
-          })}
-        </View>
-      ) : !data ? (
-        <ActivityIndicator color={WRAGGIES.teal} accessibilityLabel={t("Loading", "Laai")} />
-      ) : (
-        <>
-          {data.showsDraft && (
-            <View style={s.notice}>
-              <Text style={s.body}>
-                {t(
-                  "Prototype - content not yet teacher-reviewed",
-                  "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
-                )}
-              </Text>
-            </View>
-          )}
-          {!subject ? (
-            <>
-              <PracticeSubjectGrid subjects={subjects} art={art} lang={lang} onOpen={(x) => S(x.code)} />
-              <OpenPractice
-                api={api}
-                token={token}
-                lang={lang}
-                onOpen={openSession}
-                onExpired={onExpired}
-              />
-            </>
-          ) : topic ? (
-            <View style={s.panel}>
-              <Text style={s.label}>{t("What you will learn", "Wat jy sal leer")}</Text>
-              {(data.objectives || []).map((o) => (
-                <View key={o.id}>
-                  <Text accessibilityLanguage={o.afrikaans ? "af-ZA" : "en-ZA"} style={s.body}>
-                    {o.text}
-                  </Text>
-                  {o.shownInEnglish && lang === 1 && <Text style={s.body}>English</Text>}
-                </View>
-              ))}
-              {!data.objectives?.length && (
+    <View
+      style={[
+        s.root,
+        split && { flexDirection: "row", alignItems: subject ? "flex-start" : "center" },
+      ]}
+    >
+      <View style={{ width: split ? layout.board : "100%", gap: 6 }}>
+        {subject && button(t("Back", "Terug"), back)}
+        {!subject ? (
+          <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
+        ) : (
+          <AdventureHeader
+            narrow={split}
+            title={data?.topic?.title || data?.subject?.name || t("Learning Centre", "Leersentrum")}
+            subtitle={
+              t("Grade", "Graad") +
+              " " +
+              profile.gradeNumber +
+              (term ? " · " + t("Term", "Kwartaal") + " " + term : "")
+            }
+            buddy={buddy}
+          />
+        )}
+      </View>
+      <View style={split ? { flex: 1, minWidth: 0, gap: 8 } : s.root}>
+        {error ? (
+          <View style={s.panel}>
+            <Text accessibilityRole="alert" style={s.body}>
+              {t("Could not load the curriculum.", "Kon nie die kurrikulum laai nie.")}
+            </Text>
+            {button(t("Try again", "Probeer weer"), () => {
+              E(null);
+              R((x) => x + 1);
+            })}
+          </View>
+        ) : !data ? (
+          <ActivityIndicator color={WRAGGIES.teal} accessibilityLabel={t("Loading", "Laai")} />
+        ) : (
+          <>
+            {data.showsDraft && (
+              <View style={s.notice}>
                 <Text style={s.body}>
-                  {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
+                  {t(
+                    "Prototype - content not yet teacher-reviewed",
+                    "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+                  )}
                 </Text>
-              )}
-              {currentDiagnostic && (
-                <View style={s.diagnostic}>
-                  <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
+              </View>
+            )}
+            {!subject ? (
+              <>
+                <PracticeSubjectGrid
+                  subjects={subjects}
+                  art={art}
+                  lang={lang}
+                  onOpen={(x) => S(x.code)}
+                />
+                <OpenPractice
+                  api={api}
+                  token={token}
+                  lang={lang}
+                  onOpen={openSession}
+                  onExpired={onExpired}
+                />
+              </>
+            ) : topic ? (
+              <View style={s.panel}>
+                <Text style={s.label}>{t("What you will learn", "Wat jy sal leer")}</Text>
+                {(data.objectives || []).map((o) => (
+                  <View key={o.id}>
+                    <Text accessibilityLanguage={o.afrikaans ? "af-ZA" : "en-ZA"} style={s.body}>
+                      {o.text}
+                    </Text>
+                    {o.shownInEnglish && lang === 1 && <Text style={s.body}>English</Text>}
+                  </View>
+                ))}
+                {!data.objectives?.length && (
                   <Text style={s.body}>
-                    {t(
-                      "Try a few questions on your own. It helps us choose what to learn next.",
-                      "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
-                    )}
+                    {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
                   </Text>
-                  {currentDiagnostic.checkup.doneToday ? (
+                )}
+                {currentDiagnostic && (
+                  <View style={s.diagnostic}>
+                    <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
                     <Text style={s.body}>
                       {t(
-                        "Done for today. Come back tomorrow.",
-                        "Klaar vir vandag. Kom môre terug.",
+                        "Try a few questions on your own. It helps us choose what to learn next.",
+                        "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
                       )}
                     </Text>
-                  ) : (
-                    <Pressable
-                      accessibilityRole="button"
-                      disabled={starting}
-                      onPress={startDiagnostic}
-                      style={s.button}
-                    >
-                      <Text style={s.label}>
-                        {currentDiagnostic.checkup.unfinished
-                          ? t("Carry on check-up", "Gaan voort met kontrole")
-                          : t("Start check-up", "Begin kontrole")}
-                      </Text>
-                    </Pressable>
-                  )}
-                  {currentDiagnostic.steps.length > 0 && (
-                    <View style={s.diagnostic}>
-                      <Text style={s.label}>{t("Next steps", "Volgende stappe")}</Text>
-                      {currentDiagnostic.steps.map((skill) => (
-                        <View key={skill.skillId}>
-                          <Text style={s.body}>{skill.name}</Text>
-                          {!!skill.whyText && <Text style={s.body}>{skill.whyText}</Text>}
-                        </View>
-                      ))}
+                    {currentDiagnostic.checkup.doneToday ? (
                       <Text style={s.body}>
                         {t(
-                          "Personalised lesson activities are not connected yet.",
-                          "Persoonlike lesaktiwiteite is nog nie gekoppel nie.",
+                          "Done for today. Come back tomorrow.",
+                          "Klaar vir vandag. Kom môre terug.",
                         )}
                       </Text>
-                    </View>
-                  )}
-                  {!!currentDiagnostic.journeys?.length && (
-                    <Text style={s.body}>
-                      {t(
-                        "Your teaching journey is available on the website. Mobile journeys are coming later.",
-                        "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
-                      )}
+                    ) : (
+                      <Pressable
+                        accessibilityRole="button"
+                        disabled={starting}
+                        onPress={startDiagnostic}
+                        style={s.button}
+                      >
+                        <Text style={s.label}>
+                          {currentDiagnostic.checkup.unfinished
+                            ? t("Carry on check-up", "Gaan voort met kontrole")
+                            : t("Start check-up", "Begin kontrole")}
+                        </Text>
+                      </Pressable>
+                    )}
+                    {currentDiagnostic.steps.length > 0 && (
+                      <View style={s.diagnostic}>
+                        <Text style={s.label}>{t("Next steps", "Volgende stappe")}</Text>
+                        {currentDiagnostic.steps.map((skill) => (
+                          <View key={skill.skillId}>
+                            <Text style={s.body}>{skill.name}</Text>
+                            {!!skill.whyText && <Text style={s.body}>{skill.whyText}</Text>}
+                          </View>
+                        ))}
+                        <Text style={s.body}>
+                          {t(
+                            "Personalised lesson activities are not connected yet.",
+                            "Persoonlike lesaktiwiteite is nog nie gekoppel nie.",
+                          )}
+                        </Text>
+                      </View>
+                    )}
+                    {!!currentDiagnostic.journeys?.length && (
+                      <Text style={s.body}>
+                        {t(
+                          "Your teaching journey is available on the website. Mobile journeys are coming later.",
+                          "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
+                        )}
+                      </Text>
+                    )}
+                  </View>
+                )}
+                {currentDiagnosticError && (
+                  <View style={s.diagnostic}>
+                    <Text accessibilityRole="alert" style={s.body}>
+                      {t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}
                     </Text>
-                  )}
-                </View>
-              )}
-              {currentDiagnosticError && (
-                <View style={s.diagnostic}>
+                    {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
+                  </View>
+                )}
+                {data.activities?.practice && (
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={starting}
+                    onPress={start}
+                    style={s.button}
+                  >
+                    <Text style={s.label}>
+                      {starting
+                        ? t("Opening…", "Maak oop…")
+                        : t("Start practice", "Begin oefening")}
+                    </Text>
+                  </Pressable>
+                )}
+                {startError && (
                   <Text accessibilityRole="alert" style={s.body}>
-                    {t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}
+                    {t(
+                      "Could not open the round. Try again or return to your subjects to carry on.",
+                      "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.",
+                    )}
                   </Text>
-                  {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
-                </View>
-              )}
-              {data.activities?.practice && (
-                <Pressable
-                  accessibilityRole="button"
-                  disabled={starting}
-                  onPress={start}
-                  style={s.button}
-                >
-                  <Text style={s.label}>
-                    {starting ? t("Opening…", "Maak oop…") : t("Start practice", "Begin oefening")}
-                  </Text>
-                </Pressable>
-              )}
-              {startError && (
-                <Text accessibilityRole="alert" style={s.body}>
+                )}
+                <Text style={s.body}>
                   {t(
-                    "Could not open the round. Try again or return to your subjects to carry on.",
-                    "Kon nie die rondte oopmaak nie. Probeer weer of keer terug na jou vakke om voort te gaan.",
+                    "Interactive lessons are not connected yet.",
+                    "Interaktiewe lesse is nog nie gekoppel nie.",
                   )}
                 </Text>
-              )}
-              <Text style={s.body}>
-                {t(
-                  "Interactive lessons are not connected yet.",
-                  "Interaktiewe lesse is nog nie gekoppel nie.",
-                )}
-              </Text>
-            </View>
-          ) : term ? (
-            <View style={s.panel}>
-              <Text style={s.label}>{t("Topics", "Onderwerpe")}</Text>
-              {(data.terms?.find((x) => x.number === term)?.topics || []).map((x) => (
-                <React.Fragment key={x.id}>
-                  {row(
-                    x.title +
-                      (x.inClass ? " · " + t("In class", "In die klas") : "") +
-                      (x.star ? " ★" : ""),
-                    () => Q(x.id),
-                  )}
-                </React.Fragment>
-              ))}
-            </View>
-          ) : null}
-        </>
-      )}
+              </View>
+            ) : term ? (
+              <View style={s.panel}>
+                <Text style={s.label}>{t("Topics", "Onderwerpe")}</Text>
+                {(data.terms?.find((x) => x.number === term)?.topics || []).map((x) => (
+                  <React.Fragment key={x.id}>
+                    {row(
+                      x.title +
+                        (x.inClass ? " · " + t("In class", "In die klas") : "") +
+                        (x.star ? " ★" : ""),
+                      () => Q(x.id),
+                    )}
+                  </React.Fragment>
+                ))}
+              </View>
+            ) : null}
+          </>
+        )}
+      </View>
     </View>
   );
 }
 const s = StyleSheet.create({
   root: { gap: 12 },
   diagnostic: { gap: 10, padding: 12, borderRadius: 14, backgroundColor: "#E7F1ED" },
-  subjectHeading: { fontFamily: DISPLAY_BOLD, fontSize: 19, color: WRAGGIES.ink, textAlign: "center" },
+  subjectHeading: {
+    fontFamily: DISPLAY_BOLD,
+    fontSize: 19,
+    color: WRAGGIES.ink,
+    textAlign: "center",
+  },
   label: {
     fontSize: 16,
     fontFamily: DISPLAY_SEMIBOLD,

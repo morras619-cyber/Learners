@@ -92,7 +92,7 @@ export function Horizon({
 }: Props) {
   const stage = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(0);
   const [size, resize] = useState<[number, number]>();
   useEffect(() => {
     const el = stage.current!;
@@ -129,7 +129,7 @@ export function Horizon({
       <button
         type="button"
         onClick={() => {
-          setNotice(labels[index]);
+          setNotice(index);
           dialog.current?.showModal();
         }}
       >
@@ -341,8 +341,9 @@ export function Horizon({
               {t("My space", "My ruimte")}
             </a>
           </nav>
-          <dialog className={css.notice} ref={dialog}>
-            <h2>{notice}</h2>
+          <dialog className={css.notice} ref={dialog} aria-labelledby="centre-name">
+            <Image alt="" src={icons[notice]} width={164} />
+            <h2 id="centre-name">{labels[notice]}</h2>
             <p>{t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
             <form method="dialog">
               <button>{t("Close", "Sluit")}</button>

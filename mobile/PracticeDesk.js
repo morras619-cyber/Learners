@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import React, { useReducer, useRef, useState } from "react";
 import {
   Image,
@@ -103,6 +104,7 @@ function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
   const value = state.value;
   const erase = () => write(Array.from(value).slice(0, -1).join(""));
   const undo = () => write(null);
+  const split = usePageLayout().split && numbers;
   const short = height < 700 || width > height;
   return (
     <Modal animationType="none" visible onRequestClose={close}>
@@ -127,45 +129,53 @@ function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
             <View style={{ flex: 1 }} />
             <Tool label={t("Done", "Klaar")} onPress={close} />
           </View>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.editor}>
-            {numbers && !short && value.length < 23 && value.split("\n").length <= 2 ? (
-              <Scene
-                width={width}
-                buddy={buddy}
-                value={value}
-                t={t}
-                open={() => setNumbers(false)}
-              />
-            ) : (
-              <View style={s.slate}>
-                {numbers ? (
-                  <ScrollView
-                    nestedScrollEnabled
-                    ref={pad}
-                    onContentSizeChange={() => pad.current?.scrollToEnd({ animated: false })}
-                  >
-                    <Text style={s.chalk}>{value || t("Your working", "Jou uitwerking")}</Text>
-                  </ScrollView>
-                ) : (
-                  <TextInput
-                    multiline
-                    autoFocus
-                    value={value}
-                    onChangeText={write}
-                    maxLength={360}
-                    autoCorrect={false}
-                    spellCheck={false}
-                    autoCapitalize="none"
-                    accessibilityLabel={t("Your working", "Jou uitwerking")}
-                    style={[s.chalk, { flex: 1 }]}
-                    selectionColor="#ffda7b"
-                  />
-                )}
-              </View>
-            )}
-            <View style={{ padding: 14 }}>{prompt}</View>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[
+              s.editor,
+              split && { maxWidth: 1050, flexDirection: "row", alignItems: "flex-start" },
+            ]}
+          >
+            <View style={split && { flex: 1, minWidth: 0 }}>
+              {numbers && !short && value.length < 23 && value.split("\n").length <= 2 ? (
+                <Scene
+                  width={width}
+                  buddy={buddy}
+                  value={value}
+                  t={t}
+                  open={() => setNumbers(false)}
+                />
+              ) : (
+                <View style={s.slate}>
+                  {numbers ? (
+                    <ScrollView
+                      nestedScrollEnabled
+                      ref={pad}
+                      onContentSizeChange={() => pad.current?.scrollToEnd({ animated: false })}
+                    >
+                      <Text style={s.chalk}>{value || t("Your working", "Jou uitwerking")}</Text>
+                    </ScrollView>
+                  ) : (
+                    <TextInput
+                      multiline
+                      autoFocus
+                      value={value}
+                      onChangeText={write}
+                      maxLength={360}
+                      autoCorrect={false}
+                      spellCheck={false}
+                      autoCapitalize="none"
+                      accessibilityLabel={t("Your working", "Jou uitwerking")}
+                      style={[s.chalk, { flex: 1 }]}
+                      selectionColor="#ffda7b"
+                    />
+                  )}
+                </View>
+              )}
+              <View style={{ padding: 14 }}>{prompt}</View>
+            </View>
             {numbers && (
-              <View style={s.pad}>
+              <View style={[s.pad, split && { flex: 1, marginTop: 0 }]}>
                 <View style={s.row}>
                   <Tool label="/" onPress={() => write(value + "/")} />
                   <Tool
@@ -216,6 +226,8 @@ export default function PracticeDesk({
 }) {
   const t = (en, af) => (lang ? af : en);
   const { width } = useWindowDimensions();
+  const layout = usePageLayout();
+  const split = layout.split && !compact;
   const [state, write] = useReducer(move, { value: "", history: [] });
   const [editing, edit] = useState(false);
   const [highlight, setHighlight] = useState(false);
@@ -229,11 +241,11 @@ export default function PracticeDesk({
     />
   );
   return (
-    <View>
+    <View style={split && { flexDirection: "row", gap: 14, alignItems: "center" }}>
       {!compact && (
-        <View style={{ marginHorizontal: -18 }}>
+        <View style={split ? { width: "43%" } : { marginHorizontal: -18 }}>
           <Scene
-            width={width}
+            width={split ? Math.min(1100, layout.usable) * 0.43 : width}
             buddy={buddy}
             value={state.value}
             t={t}
@@ -241,42 +253,44 @@ export default function PracticeDesk({
           />
         </View>
       )}
-      <View style={s.bar}>
-        {compact ? (
-          <Tool
-            icon="create-outline"
-            label={t("Chalkboard", "Skryfbord")}
-            caption
-            onPress={() => edit(true)}
-          />
-        ) : (
-          <Text style={s.topic}>{topic}</Text>
-        )}
-        <View style={{ flex: 1 }} />
-        {!!marks.length && (
-          <Tool
-            icon="trash-outline"
-            label={t("Clear my highlights", "Verwyder my merke")}
-            onPress={() => setMarks([])}
-          />
-        )}
-        <Tool
-          icon="pencil-outline"
-          label={t("Highlight", "Merk")}
-          caption
-          active={highlight}
-          onPress={() => setHighlight(!highlight)}
-        />
-      </View>
-      {highlight && (
-        <Text style={s.tip}>
-          {t(
-            "Tap a word or number to mark it. Tap again to unmark.",
-            "Tik ’n woord of getal om dit te merk. Tik weer om die merk te verwyder.",
+      <View style={split && { flex: 1, minWidth: 0 }}>
+        <View style={s.bar}>
+          {compact ? (
+            <Tool
+              icon="create-outline"
+              label={t("Chalkboard", "Skryfbord")}
+              caption
+              onPress={() => edit(true)}
+            />
+          ) : (
+            <Text style={s.topic}>{topic}</Text>
           )}
-        </Text>
-      )}
-      {question}
+          <View style={{ flex: 1 }} />
+          {!!marks.length && (
+            <Tool
+              icon="trash-outline"
+              label={t("Clear my highlights", "Verwyder my merke")}
+              onPress={() => setMarks([])}
+            />
+          )}
+          <Tool
+            icon="pencil-outline"
+            label={t("Highlight", "Merk")}
+            caption
+            active={highlight}
+            onPress={() => setHighlight(!highlight)}
+          />
+        </View>
+        {highlight && (
+          <Text style={s.tip}>
+            {t(
+              "Tap a word or number to mark it. Tap again to unmark.",
+              "Tik ’n woord of getal om dit te merk. Tik weer om die merk te verwyder.",
+            )}
+          </Text>
+        )}
+        {question}
+      </View>
       {editing && (
         <Editor
           {...{ state, write, maths, t, buddy, lang }}

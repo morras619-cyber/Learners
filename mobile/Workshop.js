@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import React, { useReducer, useState } from "react";
 import {
   ImageBackground,
@@ -119,11 +120,13 @@ function Workshop({ lang, buddy, close }) {
       ? t("Split the other half", "Halveer die ander helfte")
       : t("Split both halves", "Halveer albei helftes");
   }
+  const layout = usePageLayout();
+  const split = layout.split && !picking && !hidden;
   const language = af ? "EN" : "AF";
   return (
     <Modal visible onRequestClose={back}>
       <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1, backgroundColor: WRAGGIES.teal }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
           <View style={s.header}>
             <Control label={t("Back", "Terug")} onPress={back}>
               <Text style={s.light}>←</Text>
@@ -138,7 +141,11 @@ function Workshop({ lang, buddy, close }) {
           <ScrollView
             key={String(picking)}
             style={{ backgroundColor: "#fff7e6" }}
-            contentContainerStyle={s.page}
+            contentContainerStyle={[
+              s.page,
+              layout.split && picking && { maxWidth: 940 },
+              split && { maxWidth: 1100, flexDirection: "row", alignItems: "flex-start" },
+            ]}
           >
             {picking ? (
               <>
@@ -157,7 +164,7 @@ function Workshop({ lang, buddy, close }) {
             ) : (
               <>
                 {!hidden && (
-                  <>
+                  <View style={split && { width: "42%" }}>
                     <ImageBackground
                       source={scene}
                       style={s.scene}
@@ -190,9 +197,9 @@ function Workshop({ lang, buddy, close }) {
                         onPress={() => pause(!paused)}
                       />
                     </View>
-                  </>
+                  </View>
                 )}
-                <View style={s.content}>
+                <View style={[s.content, split && { flex: 1, minWidth: 0 }]}>
                   <Text style={s.place}>
                     {work
                       ? t("02 / 02   •   YOUR TURN", "02 / 02   •   JOU BEURT")
@@ -311,7 +318,13 @@ const s = StyleSheet.create({
   },
   light: { color: "white", fontFamily: DISPLAY_SEMIBOLD, fontSize: 19 },
   caption: { color: WRAGGIES.softGold, fontFamily: bold, fontSize: 15 },
-  header: { ...row, paddingHorizontal: 10, borderBottomWidth: 3, borderColor: "#043938" },
+  header: {
+    backgroundColor: WRAGGIES.teal,
+    ...row,
+    paddingHorizontal: 10,
+    borderBottomWidth: 3,
+    borderColor: "#043938",
+  },
   page: { width: "100%", maxWidth: 520, alignSelf: "center", paddingBottom: 18 },
   scene: { width: "100%", aspectRatio: 1.5, backgroundColor: "#dbc893" },
   nav: { ...row, paddingHorizontal: 12, backgroundColor: "#fce6b9", flexWrap: "wrap" },

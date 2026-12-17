@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import React, { useState } from "react";
 import { Image, Text, View, StyleSheet, useWindowDimensions } from "react-native";
 import { PopPressable as Pressable } from "./PopPressable";
@@ -8,7 +9,7 @@ import SubjectCarousel from "./SubjectCarousel";
 const { captionParts, subjectTiles, gridGeometry } = require("./practiceSubjectGrid.cjs");
 const artworkReady = Object.values(icons).every(isRealArtwork);
 
-function SubjectTile({ tile, size, iconWidth, onPress }) {
+function SubjectTile({ tile, size, iconWidth, compact, onPress }) {
   const [failed, setFailed] = useState(false);
   const { title, detail } = captionParts(tile.label);
   const source = icons[tile.art];
@@ -32,9 +33,13 @@ function SubjectTile({ tile, size, iconWidth, onPress }) {
           />
         </View>
       )}
-      <View style={s.caption}>
-        <Text style={[s.tileText, { fontSize: title.length > 14 ? 15 : 17 }]}>{title}</Text>
-        {detail !== "" && <Text style={s.detail}>{detail}</Text>}
+      <View
+        style={[s.caption, compact && { minHeight: 44, paddingHorizontal: 3, paddingVertical: 3 }]}
+      >
+        <Text style={[s.tileText, { fontSize: compact ? 14 : title.length > 14 ? 15 : 17 }]}>
+          {title}
+        </Text>
+        {detail !== "" && <Text style={[s.detail, compact && { fontSize: 12 }]}>{detail}</Text>}
       </View>
     </Pressable>
   );
@@ -43,6 +48,8 @@ function SubjectTile({ tile, size, iconWidth, onPress }) {
 export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
   const [groupId, setGroupId] = useState(null);
   const [panelWidth, setPanelWidth] = useState(0);
+  const { short, split, compact: narrow } = usePageLayout();
+  const compact = short && split;
   const { fontScale } = useWindowDimensions();
   const t = (en, af) => (lang ? af : en);
   const all = subjectTiles(subjects, lang);
@@ -62,15 +69,21 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
         )}
       </>
     );
-  const { size, gap, padding, iconWidth } = gridGeometry(panelWidth || 1, fontScale);
+  const { size, gap, padding, iconWidth } = gridGeometry(panelWidth || 1, fontScale, compact);
   return (
-    <View onLayout={(e) => setPanelWidth(e.nativeEvent.layout.width)} style={s.panel}>
+    <View
+      onLayout={(e) => setPanelWidth(e.nativeEvent.layout.width)}
+      style={[s.panel, (compact || narrow) && { gap: 6, paddingTop: 0, paddingBottom: 4 }]}
+    >
       {active && (
         <Pressable accessibilityRole="button" onPress={() => setGroupId(null)} style={s.back}>
           <Text style={s.backText}>{t("‹ All subjects", "‹ Alle vakke")}</Text>
         </Pressable>
       )}
-      <Text accessibilityRole="header" style={s.title}>
+      <Text
+        accessibilityRole="header"
+        style={[s.title, compact && { fontSize: 17, paddingVertical: 2 }]}
+      >
         {active?.label || t("Choose your subject", "Kies jou vak")}
       </Text>
       {panelWidth > 0 && (
@@ -85,10 +98,11 @@ export default function PracticeSubjectGrid({ subjects, art, lang, onOpen }) {
         >
           {tiles.map((tile) => (
             <SubjectTile
+              compact={compact}
               key={tile.id}
               tile={tile}
               size={size}
-              iconWidth={iconWidth}
+              iconWidth={compact && size < 135 ? 49 : narrow ? Math.min(iconWidth, 92) : iconWidth}
               onPress={() => (tile.children ? setGroupId(tile.id) : onOpen(tile.item))}
             />
           ))}

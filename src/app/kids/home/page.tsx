@@ -322,7 +322,7 @@ async function ChildHome() {
           {subjects.length === 0 ? (
             <p className="rounded-2xl bg-amber-100 p-4 text-xl">{t.nothingForGrade}</p>
           ) : (
-            <ul className="grid w-full grid-cols-2 gap-3">
+            <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
               {subjects.map((s) => (
                 <li key={s.id} className="flex">
                   <Link
