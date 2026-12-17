@@ -2,7 +2,7 @@ name: MTL2 interactive pizza cutter
 on:
   push:
     branches: [wraggies-first-day-diagnostic]
-    paths: [".github/workflows/mtl2-pizza.yml"]
+    paths: [".github/workflows/mtl2-pizza.yml", "docs/specs/master-teaching-library/mtl2-pizza.html", "scripts/review/check-mtl2-pizza.ts"]
 permissions:
   contents: read
 jobs:
