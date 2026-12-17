@@ -25,7 +25,7 @@ test("practice centre retains actual curriculum, warning and unfinished sessions
   assert.match(live, /Prototype - content not yet teacher-reviewed/);
   assert.match(live, /onOpen=\{\(x\) => S\(x.code\)\}/);
   assert.match(read("LearningCentre.js"), /<PracticeCentreHeading lang=\{lang\} grade=\{grade\}/);
-  assert.match(read("OpenPractice.js"), /onOpen\(round.sessionId\)/);
+  assert.match(read("OpenPractice.js"), /onOpen\(round\.sessionId, round\.topic\.subject\?\.code\)/);
   assert.match(read("OpenPractice.js"), /round.index\}\/\{round.total/);
 });
 test("subject art and gold action face preserve single press target and swipe navigation", () => {

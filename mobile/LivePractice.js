@@ -9,7 +9,7 @@ import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
-const { allowsPracticeTools } = require("./practiceDesk.cjs");
+const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
 const { answerFor, supported } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
@@ -117,6 +117,7 @@ export function Question({
   showsDraft,
   topic,
   exampleSeen,
+  mathsDesk = false,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -124,7 +125,7 @@ export function Question({
   const [pairs, setPairs] = useState({});
   const [hint, setHint] = useState(!!previouslyHinted && !noHints && !help);
   const assisted = noHints === false;
-  const desk = assisted && !reading;
+  const desk = assisted && mathsDesk && !reading;
   const tap = question.tap;
   const focus = help?.step === "again" ? help.hint || true : hint ? tap?.hint : exampleSeen;
   const format = tap?.format;
@@ -158,10 +159,10 @@ export function Question({
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
       )}
-      {assisted ? (
+      {assisted && mathsDesk ? (
         <PracticeDesk
           prompt={question.prompt} lang={lang} buddy={buddy} topic={topic}
-          maths={question.type !== "tap"} compact={!!reading} disabled={busy}
+          maths compact={!!reading} disabled={busy}
           hint={focus}
         />
       ) : <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>}
@@ -284,7 +285,7 @@ export function Question({
         ) : (
           <Button
             label={t("Hint", "Wenk")}
-            variant="guide"
+            variant={desk ? "guide" : "link"}
             disabled={busy || hint}
             onPress={async () => {
               if (await onHint()) setHint(true);
@@ -299,7 +300,7 @@ export function Question({
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button
           label={t("Show me how", "Wys my hoe")}
-          variant="guide"
+          variant={desk ? "guide" : "link"}
           disabled={busy}
           onPress={onExample}
         />
@@ -360,6 +361,7 @@ export default function LivePractice({
   api,
   token,
   sessionId,
+  entrySubject,
   lang,
   buddy,
   onClose,
@@ -397,7 +399,7 @@ export default function LivePractice({
         hinted.current = new Set([...hinted.current, ...indices]);
         setVisibleHints([...hinted.current]);
         // The server decides when a new topic needs an introductory example.
-        if (data.startWithTutor && allowsPracticeTools(data) && !data.help && !data.completed) {
+        if (data.startWithTutor && allowsPracticeHelp(data) && !data.help && !data.completed) {
           try {
             const intro = await api.examplePractice(token, sessionId);
             if (intro.version !== 1 || !Array.isArray(intro.steps) || !intro.steps.length)
@@ -414,7 +416,7 @@ export default function LivePractice({
           }
         }
         if (!live) return;
-        setView({ ...data, noHints: !allowsPracticeTools(data) });
+        setView({ ...data, noHints: !allowsPracticeHelp(data) });
         setReady(true);
       })
       .catch((e) => {
@@ -509,7 +511,8 @@ export default function LivePractice({
   // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
   // the inner passage/question scrolls, not the entire page and its progress/footer.
   const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
-  const deskShown = ready && view.noHints === false && !reading && !example &&
+  const mathsDesk = allowsPracticeTools(view, entrySubject);
+  const deskShown = ready && mathsDesk && !reading && !example &&
     (!feedback || !!feedback.help) && (!view.completed || !!view.help) && !!question;
   const rememberHint = async () => {
     if (inFlight.current || !ready || view.noHints !== false || view.help) return false;
@@ -630,9 +633,17 @@ export default function LivePractice({
           {view.noHints === false && !example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && (
             <View style={s.teaching}>
-              <PracticeDesk key={example.prompt} buddy={buddy} lang={lang}
-                topic={t("Worked example", "Uitgewerkte voorbeeld")}
-                prompt={example.prompt} maths hint />
+              {mathsDesk ? (
+                <PracticeDesk key={example.prompt} buddy={buddy} lang={lang}
+                  topic={t("Worked example", "Uitgewerkte voorbeeld")}
+                  prompt={example.prompt} maths hint />
+              ) : (
+                <>
+                  <BuddyPortrait buddy={buddy} style={s.mascot} />
+                  <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
+                  <Text style={s.heading}>{example.prompt}</Text>
+                </>
+              )}
 
               <View style={s.card}>
                 <Text style={s.body}>
@@ -684,6 +695,7 @@ export default function LivePractice({
               help={view.help}
               noHints={view.noHints !== false}
               topic={view.topic?.title || t("Practice", "Oefening")}
+              mathsDesk={mathsDesk}
               exampleSeen={exampleSeen}
               busy={busy}
               lang={lang}

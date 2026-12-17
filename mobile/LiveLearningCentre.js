@@ -42,7 +42,8 @@ export default function LiveLearningCentre({
     [term, T] = useState(null),
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
-  const [sessionId, setSessionId] = useState(null);
+  const [session, setSession] = useState(null);
+  const sessionId = session?.id;
   const [checkupId, setCheckupId] = useState(null);
   useEffect(() => {
     onRootChange?.(!subject && !sessionId && !checkupId);
@@ -59,8 +60,8 @@ export default function LiveLearningCentre({
     diagnosticError?.token === token &&
     diagnosticError?.retry === retry;
 
-  const openSession = (id) => {
-    setSessionId(id);
+  const openSession = (id, code = subject) => {
+    setSession({ id, subjectCode: code });
     onPracticeChange?.(true);
   };
   const [starting, setStarting] = useState(false);
@@ -208,11 +209,12 @@ export default function LiveLearningCentre({
         api={api}
         token={token}
         sessionId={sessionId}
+        entrySubject={session.subjectCode}
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}
         onClose={() => {
-          setSessionId(null);
+          setSession(null);
           onPracticeChange?.(false);
           R((n) => n + 1);
         }}

@@ -54,11 +54,18 @@ function move(state, next) {
 }
 // Older mobile practice responses omit activity. The server must still give
 // explicit permission. Reject unknown assessment types even if misconfigured.
-function allowsPracticeTools(view) {
+function allowsPracticeHelp(view) {
   return (
     view?.noHints === false &&
     (view.activity === undefined || ["round", "quick", "puzzle"].includes(view.activity)) &&
     (view.kind === undefined || view.kind === "practice")
   );
 }
-module.exports = { tokens, clues, move, allowsPracticeTools };
+// A resumed round can come directly from Carry on. Use its subject code even
+// when there is no selected subject. Conflicting metadata never enables the desk.
+function allowsPracticeTools(view, entrySubject) {
+  if (!allowsPracticeHelp(view)) return false;
+  const codes = [view.topic?.subject?.code, entrySubject].filter((code) => code != null);
+  return codes.length > 0 && codes.every((code) => code === "MATH");
+}
+module.exports = { tokens, clues, move, allowsPracticeHelp, allowsPracticeTools };
