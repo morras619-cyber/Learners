@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import React, { useState } from "react";
 import {
   View,
@@ -20,13 +21,15 @@ export function buddyName(id, lang) {
 export default function BuddyPicker({ initialId, lang, onChoose, savedId }) {
   const [id, setId] = useState(initialId);
   const { width } = useWindowDimensions();
-  const size = Math.max(48, Math.min(76, Math.floor((width - 100) / 5)));
+  const { split, short, usable } = usePageLayout();
+  const panel = split ? Math.min(900, usable - 40) * 0.62 : usable;
+  const size = Math.max(48, Math.min(short ? 54 : 76, Math.floor((panel - 80) / 5)));
   const name = buddyName(id, lang);
   return (
-    <View style={s.card}>
+    <View style={[s.card, split && { maxWidth: 900, flexDirection: "row" }]}>
       <ImageBackground
         source={require("./assets/adventure/landscape.webp")}
-        style={s.scene}
+        style={[s.scene, split && { width: "38%", paddingBottom: 0, justifyContent: "center" }]}
         imageStyle={{ width: "100%", height: "100%" }}
       >
         <WoodenSign hanging style={{ width: "84%", maxWidth: 305, alignSelf: "center" }}>
@@ -37,11 +40,11 @@ export default function BuddyPicker({ initialId, lang, onChoose, savedId }) {
         <Image
           accessible={false}
           source={buddies[id]}
-          style={{ width: "90%", height: Math.min(290, width * 0.66) }}
+          style={{ width: "90%", height: split ? (short ? 96 : 190) : Math.min(290, width * 0.66) }}
           resizeMode="contain"
         />
       </ImageBackground>
-      <View style={s.sheet}>
+      <View style={[s.sheet, split && { flex: 1, marginTop: 0, paddingVertical: 6, gap: 6 }]}>
         <Text accessibilityLiveRegion="polite" style={s.name}>
           {name}
         </Text>

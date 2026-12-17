@@ -1,16 +1,10 @@
+import { usePageLayout } from "./PageScene";
 import WorkshopEntry from "./Workshop";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useState } from "react";
-import {
-  Image,
-  ImageBackground,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
-} from "react-native";
+import { Image, ImageBackground, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Mascot from "./Mascot";
 const { subjectArtKey } = require("./subjectCarousel.cjs");
@@ -51,6 +45,8 @@ export default function SubjectOverview({
   onExpired,
 }) {
   const { width, fontScale } = useWindowDimensions();
+  const { split, short, usable } = usePageLayout();
+  const paired = split && usable >= 680;
   const stacked = width < 330 || fontScale > 1.3;
   const t = (en, af) => (lang ? af : en);
   const [rounds, setRounds] = useState(null);
@@ -76,121 +72,125 @@ export default function SubjectOverview({
   );
   const key = subjectArtKey(subjectCode);
   return (
-    <View style={s.root}>
-      <Pressable accessibilityRole="button" onPress={onBack} style={s.back}>
-        <Ionicons name="arrow-back" size={24} color={WRAGGIES.teal} />
-        <Text style={s.backText}>{t("Back", "Terug")}</Text>
-      </Pressable>
-      <View style={[s.hero, stacked && s.stacked]}>
-        <View pointerEvents="none" style={s.heroShape} />
-        <View style={[s.mascotStage, stacked && s.mascotStacked]}>
-          <Mascot source={buddy} style={s.mascot} />
-        </View>
-        <View style={[s.heroCopy, stacked && s.copyStacked]}>
-          <ImageBackground
-            source={require("./assets/subject-sign.webp")}
-            resizeMode="stretch"
-            imageStyle={s.signImage}
-            style={s.frame}
-          >
-            <View style={s.sign}>
-              <Text accessibilityRole="header" style={s.title}>
-                {subject?.name || t("Learning Centre", "Leersentrum")}
-              </Text>
-            </View>
-          </ImageBackground>
-          <Text style={s.grade}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-          <Text style={s.intro}>
-            {key === "math"
-              ? t(
-                  "Build strong maths skills step by step.",
-                  "Bou sterk wiskundevaardighede stap vir stap.",
-                )
-              : t("Discover and learn step by step.", "Ontdek en leer stap vir stap.")}
-          </Text>
-          {worlds[key] && (
-            <Image
-              accessible={false}
-              source={worlds[key]}
-              resizeMode="contain"
-              style={s.subjectArt}
-            />
-          )}
-        </View>
-      </View>
-      {showsDraft && (
-        <View style={s.notice}>
-          <Ionicons name="information-circle-outline" size={22} color="#986018" />
-          <Text style={s.noticeText}>
-            {t(
-              "Prototype - content not yet teacher-reviewed",
-              "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
-            )}
-          </Text>
-        </View>
-      )}
-      {grade === 6 && subjectCode === "MATH" && showsDraft === true && (
-        <WorkshopEntry lang={lang} buddy={buddy} />
-      )}
-      <Text accessibilityRole="header" style={s.section}>
-        {t("Explore your curriculum", "Verken jou kurrikulum")}
-      </Text>
-      <View style={s.grid}>
-        {terms.map((term) => {
-          const art = termArt(term.number);
-          const illustration = key === "math" ? mathTerms[term.number] : null;
-          return (
-            <Pressable
-              key={term.number}
-              accessibilityRole="button"
-              onPress={() => onTerm(term.number)}
-              style={({ pressed }) => [s.card, stacked && s.cardWide, pressed && s.pressed]}
-            >
-              <View style={[s.artOval, { backgroundColor: art.tint }]}>
-                {illustration ? (
-                  <Image
-                    accessible={false}
-                    source={illustration}
-                    resizeMode="contain"
-                    style={s.termIllustration}
-                  />
-                ) : (
-                  <View style={[s.iconTile, { backgroundColor: art.color }]}>
-                    <Ionicons name={art.icon} size={39} color="#FFFFFF" />
-                  </View>
-                )}
-              </View>
-              <View style={[s.cardWave, { backgroundColor: art.tint }]} />
-              <View style={s.cardFooter}>
-                <Text style={s.term}>
-                  {t("Term", "Kwartaal")} {term.number}
-                </Text>
-                <View style={s.chevron}>
-                  <Ionicons name="chevron-forward" size={21} color={WRAGGIES.teal} />
-                </View>
-              </View>
-            </Pressable>
-          );
-        })}
-      </View>
-      {!terms.length && (
-        <Text style={s.intro}>{t("No terms available.", "Geen kwartale beskikbaar nie.")}</Text>
-      )}
-      {resume && (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => onOpen(resume.sessionId)}
-          style={({ pressed }) => [s.continue, pressed && s.pressed]}
-        >
-          <Ionicons name="play" size={22} color={WRAGGIES.teal} />
-          <View style={s.continueCopy}>
-            <Text style={s.continueText}>{t("Continue learning", "Leer verder")}</Text>
-            <Text style={s.continueDetail}>{resume.topic.title}</Text>
-          </View>
+    <View style={[s.root, paired && { flexDirection: "row", alignItems: "flex-start" }]}>
+      <View style={paired && { width: "44%", gap: 6 }}>
+        <Pressable accessibilityRole="button" onPress={onBack} style={s.back}>
+          <Ionicons name="arrow-back" size={24} color={WRAGGIES.teal} />
+          <Text style={s.backText}>{t("Back", "Terug")}</Text>
         </Pressable>
-      )}
+        <View style={[s.hero, stacked && s.stacked]}>
+          <View pointerEvents="none" style={s.heroShape} />
+          <View style={[s.mascotStage, stacked && s.mascotStacked]}>
+            <Mascot source={buddy} style={s.mascot} />
+          </View>
+          <View style={[s.heroCopy, stacked && s.copyStacked]}>
+            <ImageBackground
+              source={require("./assets/subject-sign.webp")}
+              resizeMode="stretch"
+              imageStyle={s.signImage}
+              style={s.frame}
+            >
+              <View style={s.sign}>
+                <Text accessibilityRole="header" style={s.title}>
+                  {subject?.name || t("Learning Centre", "Leersentrum")}
+                </Text>
+              </View>
+            </ImageBackground>
+            <Text style={s.grade}>
+              {t("Grade", "Graad")} {grade}
+            </Text>
+            <Text style={s.intro}>
+              {key === "math"
+                ? t(
+                    "Build strong maths skills step by step.",
+                    "Bou sterk wiskundevaardighede stap vir stap.",
+                  )
+                : t("Discover and learn step by step.", "Ontdek en leer stap vir stap.")}
+            </Text>
+            {worlds[key] && (
+              <Image
+                accessible={false}
+                source={worlds[key]}
+                resizeMode="contain"
+                style={[s.subjectArt, short && { height: 64 }]}
+              />
+            )}
+          </View>
+        </View>
+        {showsDraft && (
+          <View style={s.notice}>
+            <Ionicons name="information-circle-outline" size={22} color="#986018" />
+            <Text style={s.noticeText}>
+              {t(
+                "Prototype - content not yet teacher-reviewed",
+                "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+              )}
+            </Text>
+          </View>
+        )}
+        {grade === 6 && subjectCode === "MATH" && showsDraft === true && (
+          <WorkshopEntry lang={lang} buddy={buddy} />
+        )}
+      </View>
+      <View style={paired && { flex: 1, minWidth: 0, gap: 10 }}>
+        <Text accessibilityRole="header" style={s.section}>
+          {t("Explore your curriculum", "Verken jou kurrikulum")}
+        </Text>
+        <View style={s.grid}>
+          {terms.map((term) => {
+            const art = termArt(term.number);
+            const illustration = key === "math" ? mathTerms[term.number] : null;
+            return (
+              <Pressable
+                key={term.number}
+                accessibilityRole="button"
+                onPress={() => onTerm(term.number)}
+                style={({ pressed }) => [s.card, stacked && s.cardWide, pressed && s.pressed]}
+              >
+                <View style={[s.artOval, { backgroundColor: art.tint }]}>
+                  {illustration ? (
+                    <Image
+                      accessible={false}
+                      source={illustration}
+                      resizeMode="contain"
+                      style={s.termIllustration}
+                    />
+                  ) : (
+                    <View style={[s.iconTile, { backgroundColor: art.color }]}>
+                      <Ionicons name={art.icon} size={39} color="#FFFFFF" />
+                    </View>
+                  )}
+                </View>
+                <View style={[s.cardWave, { backgroundColor: art.tint }]} />
+                <View style={s.cardFooter}>
+                  <Text style={s.term}>
+                    {t("Term", "Kwartaal")} {term.number}
+                  </Text>
+                  <View style={s.chevron}>
+                    <Ionicons name="chevron-forward" size={21} color={WRAGGIES.teal} />
+                  </View>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+        {!terms.length && (
+          <Text style={s.intro}>{t("No terms available.", "Geen kwartale beskikbaar nie.")}</Text>
+        )}
+        {resume && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onOpen(resume.sessionId)}
+            style={({ pressed }) => [s.continue, pressed && s.pressed]}
+          >
+            <Ionicons name="play" size={22} color={WRAGGIES.teal} />
+            <View style={s.continueCopy}>
+              <Text style={s.continueText}>{t("Continue learning", "Leer verder")}</Text>
+              <Text style={s.continueDetail}>{resume.topic.title}</Text>
+            </View>
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 }

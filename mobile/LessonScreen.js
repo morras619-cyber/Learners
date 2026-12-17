@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import { Board, BoardLabel, Strip, PrimaryAction } from "./FractionsUI";
 import { WRAGGIES } from "./brandTheme";
 import BuddyPortrait from "./BuddyPortrait";
@@ -17,6 +18,8 @@ export default function LessonScreen({ lang, buddy, onClose }) {
     [index, I] = useState(0),
     [done, D] = useState(false);
   const { width, fontScale } = useWindowDimensions();
+  const { split, usable } = usePageLayout();
+  const paired = split && usable >= 700;
   const t = (en, af) => (lang ? af : en);
   const lesson = getLesson(lang, method),
     step = lesson.steps[index];
@@ -34,42 +37,49 @@ export default function LessonScreen({ lang, buddy, onClose }) {
       </Pressable>
     );
   return (
-    <View style={s.root}>
-      <View style={s.board}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("Back to topic", "Terug na onderwerp")}
-          onPress={onClose}
-          style={s.back}
-        >
-          <Text style={s.heading}>←</Text>
-        </Pressable>
-        <View style={{ flex: 1 }}>
-          <Text style={s.white}>{t("Grade 6 • Mathematics", "Graad 6 • Wiskunde")}</Text>
-          <Text style={s.heading}>{t("Fractions", "Breuke")}</Text>
+    <View
+      style={[
+        s.root,
+        paired && { maxWidth: 1050, flexDirection: "row", alignItems: "flex-start", gap: 10 },
+      ]}
+    >
+      <View style={paired && { width: "43%", borderRadius: 20, overflow: "hidden" }}>
+        <View style={s.board}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Back to topic", "Terug na onderwerp")}
+            onPress={onClose}
+            style={s.back}
+          >
+            <Text style={s.heading}>←</Text>
+          </Pressable>
+          <View style={{ flex: 1 }}>
+            <Text style={s.white}>{t("Grade 6 • Mathematics", "Graad 6 • Wiskunde")}</Text>
+            <Text style={s.heading}>{t("Fractions", "Breuke")}</Text>
+          </View>
+          {!done && (
+            <Text style={s.white}>
+              {t("Step", "Stap")} {index + 1} / {lesson.steps.length}
+            </Text>
+          )}
         </View>
-        {!done && (
-          <Text style={s.white}>
-            {t("Step", "Stap")} {index + 1} / {lesson.steps.length}
+        <ImageBackground
+          source={require("./assets/adventure/academy.webp")}
+          imageStyle={{ width: "100%", height: "100%" }}
+          style={s.scene}
+        >
+          <BuddyPortrait
+            buddy={buddy}
+            excited={done}
+            gesture={done ? "happy" : undefined}
+            style={{ width: 102, height: 114 }}
+          />
+          <Text accessibilityRole="header" style={[s.bubble, s.label]}>
+            {t("Fractions that are the same amount", "Breuke wat ewe veel is")}
           </Text>
-        )}
+        </ImageBackground>
       </View>
-      <ImageBackground
-        source={require("./assets/adventure/academy.webp")}
-        imageStyle={{ width: "100%", height: "100%" }}
-        style={s.scene}
-      >
-        <BuddyPortrait
-          buddy={buddy}
-          excited={done}
-          gesture={done ? "happy" : undefined}
-          style={{ width: 102, height: 114 }}
-        />
-        <Text accessibilityRole="header" style={[s.bubble, s.label]}>
-          {t("Fractions that are the same amount", "Breuke wat ewe veel is")}
-        </Text>
-      </ImageBackground>
-      <View style={s.panel}>
+      <View style={[s.panel, paired && { flex: 1, minWidth: 0, marginTop: 0 }]}>
         <Text style={s.small}>
           {t(
             "Lesson preview • no progress is recorded",

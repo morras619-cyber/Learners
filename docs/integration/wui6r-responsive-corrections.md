@@ -53,3 +53,49 @@ Fredoka 600/700 is now served by our own server for the whole web app (`src/app/
 
 - `home-<lang>-<format>.jpg`: first screen before and after, six formats, English and Afrikaans.
 - `home-full-<lang>-<phone-portrait|desktop>.jpg`: the whole page before and after, showing the removed duplicates.
+
+## Astra ebcebf2 reconciliation (before WUI6R.2)
+
+Founder instruction, 17 December 2026: Astra's graphical designs stay the visual foundation of
+Wraggies. Astra's commit `ebcebf2` (responsive Practice Centre, subjects, lessons, Homework
+Helper, Learners World, My Space, mascot selection, Practice Desk, keypad, Pizza Shop landscape
+and shared website layouts) was brought into the candidate with a three-way cherry-pick against
+Astra's own parent, so Astra's changes apply line by line instead of replacing whole files.
+
+- **Applied as Astra wrote them (34 files):** `PageScene.js`, `pageLayout.cjs`, `CentreIntro.js`,
+  App, LiveLearner, the Learning Centre and subject screens, LessonScreen, QuestionScreen,
+  Workshop, BuddyPicker, MobileAccess, Pizza Shop, `KidsPage` with its CSS module, the web centre
+  dialog in `Horizon.tsx`, the three-column subject grid on `/kids/home`, Astra's tests and
+  screenshots. Claude's WUI6R.1 Home corrections are untouched (Astra's web changes are the
+  dialog and subject grid only).
+- **`mobile/PracticeDesk.js` (merged by hand):** Astra's wide arrangement (desk scene left at
+  43%, question right; chalkboard beside the keypad) is combined with the candidate's desk:
+  slim desk, column width and bleed, authored highlight rows, highlight state in the reducer,
+  "clear my highlights" and the current tip wording. The wide arrangement is used only on
+  ordinary practice screens: the TeachingScene column and the slim desk keep their own layout,
+  and TeachingScene still passes `autoChalk={false}` (no automatic operation inference).
+- **`mobile/wraggies-dashboard-baseline.json`:** only the Cape Home pins for `App.js` and
+  `LiveLearner.js` move to the merged files. The earlier main-menu manifest is unchanged.
+- **Review harness:** `review/teaching/prepare.sh` now also copies `PageScene.js` and
+  `pageLayout.cjs`, which PracticeDesk imports. No answer keys, library or compiler are bundled;
+  the MTL isolation guard is unchanged.
+- **Formatting:** Prettier reflowed Astra's `docs/design/home/README.md` table spacing; no words
+  changed.
+
+### Visual regression against Astra's approved screens
+
+[`wui6r-astra/astra-vs-candidate.webp`](wui6r-astra/astra-vs-candidate.webp): Astra's approved
+capture on the left, the candidate after reconciliation on the right, same sizes (390×766,
+744×372, 1024×760 sample learner; 844×390 Afrikaans website dialog). The sample learner screens
+were captured with the same React Native Web approach Astra describes (a temporary copy with a
+web-only `Image.resolveAssetSource` shim; nothing added to the app). Pixel difference: 0.2% to
+1.9%, from anti-aliasing and the moving scenery. The website dialog matches Astra's; the Home
+around it shows the approved WUI6R.1 corrections (single sign-out, larger labels). Made-up data
+only. Not physical-device acceptance.
+
+### Open points for the founder
+
+- The sample (preview) app's old "DEVELOPMENT PREVIEW • sample learner" line is now Astra's
+  "Sample learner" badge, with "Preview • sample content only" on the Practice Centre. Kept as
+  Astra designed it; say if the stronger wording should return.
+- The uncommitted WUI6R.2 layout experiment is kept in a local git stash and not applied.

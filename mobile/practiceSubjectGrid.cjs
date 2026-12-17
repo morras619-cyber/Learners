@@ -43,13 +43,13 @@ function captionParts(label) {
   const detail = lines.join(" ").replace(/ (Taal|Language)$/, "\u00a0$1");
   return { title, detail };
 }
-function gridGeometry(width,fontScale) {
-  const gap = 14;
-  const columns = fontScale > 1.25 || width < 322 ? 1 : width >= 550 ? 3 : 2;
+function gridGeometry(width,fontScale,compact=false) {
+  const gap = compact ? 6 : 14;
+  const columns = compact && fontScale <= 1.2 && width >= 360 ? (width >= 560 ? 4 : 3) : fontScale > 1.25 || width < 322 ? 1 : width >= 550 ? 3 : 2;
   const available = Math.max(1, Math.floor((width - (columns - 1) * gap) / columns));
   const size = Math.min(available, columns === 1 ? 314 : 180);
   const padding = Math.floor((width - size * columns - (columns - 1) * gap) / 2);
-  const iconWidth = Math.min(112, Math.round(size * 0.67));
+  const iconWidth = Math.min(compact ? 70 : 112, Math.round(size * 0.67));
   return { padding, gap, columns, size, iconWidth };
 }
 module.exports = { captionParts, centres, tileFor, subjectTiles, gridGeometry };

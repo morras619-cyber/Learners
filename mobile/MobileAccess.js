@@ -3,16 +3,8 @@ import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton } from "./PremiumUI";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  ScrollView,
-  Image,
-  ImageBackground,
-  StyleSheet,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TextInput, ScrollView, Image, StyleSheet } from "react-native";
+import PageScene from "./PageScene";
 import * as SecureStore from "expo-secure-store";
 import LiveLearner from "./LiveLearner";
 import { BrandHero } from "./BrandLogo";
@@ -58,7 +50,16 @@ export default function MobileAccess({
     try {
       await fn(api);
     } catch (e) {
-      if (active.current) E(e.message === "network_error" || e.message === "timeout" || e.message === "invalid_response" || e.message === "unexpected_redirect" || e.message === "request_failed" ? connectionDiagnostic(e) : e.message);
+      if (active.current)
+        E(
+          e.message === "network_error" ||
+            e.message === "timeout" ||
+            e.message === "invalid_response" ||
+            e.message === "unexpected_redirect" ||
+            e.message === "request_failed"
+            ? connectionDiagnostic(e)
+            : e.message,
+        );
     } finally {
       running.current = false;
       if (active.current) B(false);
@@ -200,15 +201,14 @@ export default function MobileAccess({
     );
   }
   return (
-    <SafeAreaView style={s.safe}>
-      <ImageBackground source={require("./assets/adventure/landscape.webp")} style={{ flex: 1 }}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
-          <View style={s.top}>
-            <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
-          </View>
-          <View style={s.accountGroup}>
-            <BrandHero />
-            <View style={s.card}>
+    <PageScene source={require("./assets/adventure/landscape.webp")}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+        <View style={s.top}>
+          <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
+        </View>
+        <View style={s.accountGroup}>
+          <BrandHero />
+          <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
             {!api ? (
               <Text style={s.body}>
@@ -282,7 +282,7 @@ export default function MobileAccess({
                 />
                 <ActionButton
                   variant="teal"
-                label={t("Back", "Terug")}
+                  label={t("Back", "Terug")}
                   onPress={() => {
                     P("");
                     S("children");
@@ -300,7 +300,12 @@ export default function MobileAccess({
                         "Verkeerde PIN. Oorblywende pogings: ",
                       ) + error.split(":")[1]
                     : null) ||
-                  (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" && /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(error) ? error : null) ||
+                  (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" &&
+                  /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(
+                    error,
+                  )
+                    ? error
+                    : null) ||
                   t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
               </Text>
             )}
@@ -318,11 +323,10 @@ export default function MobileAccess({
                 "Slegs voorskou. Die toestelkoppeling word veilig gestoor; jou PIN word nie gestoor nie.",
               )}
             </Text>
-            </View>
           </View>
-        </ScrollView>
-      </ImageBackground>
-    </SafeAreaView>
+        </View>
+      </ScrollView>
+    </PageScene>
   );
 }
 function ActionButton({ label, onPress, disabled, variant = "gold" }) {
@@ -333,7 +337,6 @@ function ActionButton({ label, onPress, disabled, variant = "gold" }) {
   );
 }
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: WRAGGIES.teal },
   content: { flexGrow: 1, padding: 18, width: "100%", maxWidth: 680, alignSelf: "center" },
   accountGroup: { flexGrow: 1, justifyContent: "center", gap: 0, paddingVertical: 8 },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
@@ -350,7 +353,14 @@ const s = StyleSheet.create({
     fontSize: 20,
     color: WRAGGIES.ink,
   },
-  button: { backgroundColor: WRAGGIES.gold, borderColor: WRAGGIES.teal, borderWidth: 1, padding: 14, borderRadius: 14, alignItems: "center" },
+  button: {
+    backgroundColor: WRAGGIES.gold,
+    borderColor: WRAGGIES.teal,
+    borderWidth: 1,
+    padding: 14,
+    borderRadius: 14,
+    alignItems: "center",
+  },
   label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: DISPLAY_SEMIBOLD },
   child: {
     flexDirection: "row",

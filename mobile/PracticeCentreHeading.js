@@ -1,3 +1,4 @@
+import { usePageLayout } from "./PageScene";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { Image, View, Text, StyleSheet, useWindowDimensions } from "react-native";
@@ -9,7 +10,7 @@ export default function PracticeCentreHeading({ lang, grade }) {
   const { width, fontScale } = useWindowDimensions();
   const t = (en, af) => (lang ? af : en);
   const [failed, setFailed] = React.useState(false);
-  const boardWidth = Math.min(340, Math.max(160, width - 48));
+  const boardWidth = usePageLayout().board;
   const boardHeight = Math.round(boardWidth / RATIO);
   const source = Image.resolveAssetSource(artwork);
   const ready = !failed && source?.width > 1 && fontScale <= 1.25 && width >= 320;

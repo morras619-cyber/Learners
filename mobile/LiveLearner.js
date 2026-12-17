@@ -1,27 +1,19 @@
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
-import { GoldButton, premium } from "./PremiumUI";
+import { GoldButton } from "./PremiumUI";
 import React, { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  Image,
-  ImageBackground,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import PageScene from "./PageScene";
+import CentreIntro from "./CentreIntro";
 import AdventureHome from "./AdventureHome";
 import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
 const PizzaShopPreview =
-  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
-    ? require("./PizzaShopPreview").default
-    : null;
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" ? require("./PizzaShopPreview").default : null;
 
 export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
   const [page, setPage] = useState("home");
@@ -44,9 +36,17 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   if (page === "pizza-preview" && PizzaShopPreview)
     return <PizzaShopPreview onClose={() => setPage("world")} />;
   return (
-    <SafeAreaView
-      edges={page === "home" ? [] : undefined}
-      style={[s.safe, practice && s.practiceSafe]}
+    <PageScene
+      home={page === "home"}
+      source={
+        practice
+          ? undefined
+          : page === "learn"
+            ? showLandscape
+              ? landscape
+              : require("./assets/adventure/academy.webp")
+            : require("./assets/adventure/landscape.webp")
+      }
     >
       {!practice && page !== "home" && (
         <View style={s.header}>
@@ -57,7 +57,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             onPress={() => setPage("home")}
             style={s.homeButton}
           >
-            <Ionicons name="home-outline" size={23} color="#FFF7E6" />
+            <Ionicons name="home-outline" size={23} color={WRAGGIES.teal} />
           </Pressable>
           <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
             <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
@@ -77,16 +77,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
           open={open}
         />
       ) : (
-        <ImageBackground
-          source={
-            page === "learn"
-              ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
-              : require("./assets/adventure/landscape.webp")
-          }
-          style={s.background}
-          imageStyle={practice ? { opacity: 0 } : undefined}
-          resizeMode="cover"
-        >
+        <View style={s.viewport}>
           <ScrollView
             key={page}
             ref={scrollRef}
@@ -94,11 +85,20 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             style={s.viewport}
             bounces={!practice}
             nestedScrollEnabled
-            contentContainerStyle={[s.content, practice && s.practiceContent]}
+            contentContainerStyle={[
+              s.content,
+              page !== "learn" && { flexGrow: 1, justifyContent: "center" },
+              practice && s.practiceContent,
+            ]}
             keyboardShouldPersistTaps="handled"
           >
             <View
-              style={[s.panel, page === "learn" && s.learningPanel, showLandscape && s.landscapePanel, practice && s.practicePanel]}
+              style={[
+                s.panel,
+                page === "learn" && s.learningPanel,
+                (showLandscape || page !== "learn") && s.landscapePanel,
+                practice && s.practicePanel,
+              ]}
             >
               {page === "learn" ? (
                 <LiveLearningCentre
@@ -112,57 +112,93 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                   viewportHeight={viewportHeight}
                 />
               ) : page === "world" && PizzaShopPreview ? (
-                <>
-                  <Text style={s.worldTitle}>{selected?.[lang ? 3 : 2] || t("Learner’s World", "Leerderwêreld")}</Text>
+                <CentreIntro live centre={selected} lang={lang}>
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={t("Play Pizza Shop", "Speel Pizzawinkel")}
                     onPress={() => setPage("pizza-preview")}
                     style={s.gameCard}
                   >
-                    <Image source={require("./assets/adventure/pizza.webp")} resizeMode="cover" style={s.gameImage} />
+                    <Image
+                      source={require("./assets/adventure/pizza.webp")}
+                      resizeMode="cover"
+                      style={s.gameImage}
+                    />
                     <View style={s.gameDetails}>
                       <Text style={s.gameTitle}>{t("Pizza Shop", "Pizzawinkel")}</Text>
-                      <Text style={s.body}>{t("Make pizzas and complete orders!", "Maak pizzas en voltooi bestellings!")}</Text>
+                      <Text style={s.body}>
+                        {t(
+                          "Make pizzas and complete orders!",
+                          "Maak pizzas en voltooi bestellings!",
+                        )}
+                      </Text>
                       <Text style={s.gameAction}>{t("Play now  ›", "Speel nou  ›")}</Text>
                     </View>
                   </Pressable>
-                  <Text style={s.playtestNote}>{t("Development playtest · Game stars do not count toward learner progress or rewards.", "Ontwikkelingstoets · Spelsterre tel nie vir leerdervordering of belonings nie.")}</Text>
-                </>
+                  <Text style={s.playtestNote}>
+                    {t(
+                      "Development playtest · Game stars do not count toward learner progress or rewards.",
+                      "Ontwikkelingstoets · Spelsterre tel nie vir leerdervordering of belonings nie.",
+                    )}
+                  </Text>
+                </CentreIntro>
               ) : (
-                <>
-                  <Text style={s.label}>{page === "calendar" ? t("My calendar", "My kalender") : selected?.[lang ? 3 : 2]}</Text>
-                  <Text style={s.body}>{page === "calendar" ? t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.") : t("Not connected yet.", "Nog nie gekoppel nie.")}</Text>
-                </>
+                <CentreIntro live calendar={page === "calendar"} centre={selected} lang={lang} />
               )}
             </View>
           </ScrollView>
-        </ImageBackground>
+        </View>
       )}
-    </SafeAreaView>
+    </PageScene>
   );
 }
 const s = StyleSheet.create({
-  practiceSafe: { backgroundColor: "#FFF7E6" },
   viewport: { flex: 1 },
   practiceContent: { flexGrow: 1 },
   practicePanel: { flex: 1, padding: 0 },
-  safe: { flex: 1, backgroundColor: WRAGGIES.teal },
-  header: { ...premium.header, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 6 },
-  background: { flex: 1, backgroundColor: "#FFF7E6" },
+  header: {
+    width: "100%",
+    maxWidth: 1100,
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
   content: { width: "100%", maxWidth: 1100, alignSelf: "center" },
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
   learningPanel: { paddingTop: 0 },
   landscapePanel: { backgroundColor: "transparent", paddingBottom: 18 },
-  homeButton: { minWidth: 44, minHeight: 48, alignItems: "center", justifyContent: "center" },
+  homeButton: {
+    backgroundColor: "#fff7e6",
+    borderRadius: 16,
+    minWidth: 44,
+    minHeight: 48,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   button: { flexDirection: "row", gap: 4, paddingHorizontal: 9 },
   label: { fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink, textAlign: "center" },
   body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 16 },
-  worldTitle: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 26, color: WRAGGIES.teal, textAlign: "center", marginVertical: 6 },
-  gameCard: { backgroundColor: "#FFF7E6", borderWidth: 2, borderColor: WRAGGIES.gold, borderRadius: 20, padding: 12, gap: 12, flexDirection: "row", alignItems: "center" },
+  gameCard: {
+    backgroundColor: "#FFF7E6",
+    borderWidth: 2,
+    borderColor: WRAGGIES.gold,
+    borderRadius: 20,
+    padding: 12,
+    gap: 12,
+    flexDirection: "row",
+    alignItems: "center",
+  },
   gameImage: { width: 96, height: 96, borderRadius: 14 },
   gameDetails: { flex: 1, gap: 4 },
   gameTitle: { fontFamily: DISPLAY_SEMIBOLD, fontSize: 22, color: WRAGGIES.teal },
   gameAction: { fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.teal, fontSize: 16 },
-  playtestNote: { fontFamily: "NunitoSans_400Regular", fontSize: 12, color: WRAGGIES.ink, textAlign: "center" },
+  playtestNote: {
+    fontFamily: "NunitoSans_400Regular",
+    fontSize: 12,
+    color: WRAGGIES.ink,
+    textAlign: "center",
+  },
 });
