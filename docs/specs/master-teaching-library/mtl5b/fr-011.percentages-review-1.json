@@ -260,6 +260,40 @@
             "en": "Percent means out of one hundred. One square is one of the hundred equal parts, or one percent.",
             "af": "Persent beteken uit honderd. Een blokkie is een van die honderd gelyke dele, of een persent."
           }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44"
+          ],
+          "why": {
+            "en": "These 25 cells form a five-by-five square: one quarter of the hundred equal cells.",
+            "af": "Hierdie 25 blokkies vorm 'n vyf-by-vyf-vierkant: een kwart van die honderd gelyke blokkies."
+          }
         }
       ],
       "action": {
@@ -1330,6 +1364,16 @@
           "why": {
             "en": "Four groups of R10 make R40. One group is a quarter, so 25% of R40 is R10.",
             "af": "Vier groepe van R10 maak R40. Een groep is 'n kwart, dus is 25% van R40 R10."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "money.group.0"
+          ],
+          "why": {
+            "en": "One selected group contains one ten-rand token, not twenty-five rand.",
+            "af": "Een gekose groep bevat een tienrandteken, nie vyf-en-twintig rand nie."
           }
         }
       ],
