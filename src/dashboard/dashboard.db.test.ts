@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedDemoPractice } from "@/db/demo-practice";
 import { seedCurriculum, seedDemoFamily } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { ChildNotFoundError, createChild } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
@@ -64,7 +64,7 @@ async function play(
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   const topics = await db.topic.findMany({ select: { id: true, code: true } });
   topicIds = Object.fromEntries(topics.map((t) => [t.code, t.id]));
 });

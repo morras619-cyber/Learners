@@ -1,0 +1,86 @@
+BEGIN
+SET
+SET
+== P1 server, session and safety
+            server_version             | major |  login   | is_superuser | read_only_transaction |            database            
+---------------------------------------+-------+----------+--------------+-----------------------+--------------------------------
+ 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) |    16 | postgres | t            | on                    | learners_cra5e3_preflight_test
+(1 row)
+
+== P2 ownership of the two schemas and their tables (one row per owner)
+   schema   | schema_owner | table_owner | tables 
+------------+--------------+-------------+--------
+ app        | postgres     | postgres    |     34
+ curriculum | postgres     | postgres    |     25
+(2 rows)
+
+== P3 roles: every learners_* role, the owner, and every login (names and powers only)
+          rolname          | login | superuser | createrole | createdb | bypassrls | inherit |     member_of     
+---------------------------+-------+-----------+------------+----------+-----------+---------+-------------------
+ learners_app              | f     | f         | f          | f        | f         | f       | 
+ learners_cra6_reviewer    | f     | f         | f          | f        | f         | t       | learners_reviewer
+ learners_founder          | f     | f         | f          | f        | f         | t       | learners_reviewer
+ learners_numeric_reviewer | f     | f         | f          | f        | f         | t       | learners_reviewer
+ learners_preflight        | t     | f         | f          | f        | f         | f       | 
+ learners_reviewer         | f     | f         | f          | f        | f         | f       | 
+ learners_web_cra5e3_test  | t     | f         | f          | f        | f         | t       | learners_app
+ postgres                  | t     | t         | t          | t        | t         | t       | 
+(8 rows)
+
+== P4 groups the release candidate expects NOT to exist yet (proposed-roles.sql creates them)
+      proposed_group       | already_exists 
+---------------------------+----------------
+ learners_app              | t
+ learners_reviewer         | t
+ learners_founder          | t
+ learners_cra6_reviewer    | t
+ learners_numeric_reviewer | t
+(5 rows)
+
+== P5 curriculum versions (expected: exactly one active, "2026 ATP"; nothing 2027 active)
+                  id                  |   name   | isActive |       createdAt        
+--------------------------------------+----------+----------+------------------------
+ 977beff2-584f-4f01-9163-5702babbae05 | 2026 ATP | t        | 2026-12-17 01:19:34.92
+(1 row)
+
+ versions | active | active_2026_atp | active_2027 
+----------+--------+-----------------+-------------
+        1 |      1 |               1 |           0
+(1 row)
+
+== P6 release candidate not yet applied (all must be false / 0)
+ has_registry_id | has_learning_skills | has_numeric_scopes 
+-----------------+---------------------+--------------------
+ t               | t                   | t
+(1 row)
+
+== P7 migration history (expected: 35 applied, none failed or rolled back)
+ applied | failed_or_rolled_back 
+---------+-----------------------
+      37 |                     0
+(1 row)
+
+               last_migration               | release_candidate_rows |          history_digest          
+--------------------------------------------+------------------------+----------------------------------
+ 20270601090100_curriculum_activation_guard |                      2 | 0cb2be597083381683e619d56d52d97e
+(1 row)
+
+== P8 schema fingerprint of app and curriculum (catalog only; compare with the expected file)
+    part     | items |              digest              
+-------------+-------+----------------------------------
+ columns     |   520 | 424174666901eafa98c695651d996203
+ constraints |   262 | b32a220e0472f0f142efc5f285df029c
+ enums       |    29 | 1f381b0bd837207a2ddd98682339b694
+ functions   |    10 | f185c92806d4df5f98cf2f45f26597ff
+ indexes     |   149 | a80bb7052f7ac0d5907a057ef531830c
+ triggers    |    11 | ad35114b922642ee5c01fb40c861df23
+(6 rows)
+
+== P9 open activity right now (for timing the window; no query text is shown)
+  login   | state  | connections 
+----------+--------+-------------
+ postgres | active |           1
+(1 row)
+
+ROLLBACK
+== done: read-only transaction rolled back; nothing was changed

@@ -4,6 +4,9 @@
 BEGIN;
 DO $$
 BEGIN
+  IF to_regprocedure('"curriculum"."reviewer_role_held"(text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'refused: reviewer authentication still exists. Run rollback-reviewer-authentication.sql first.';
+  END IF;
   IF to_regclass('"curriculum"."learning_skill_equivalences"') IS NOT NULL
      AND EXISTS (SELECT 1 FROM "curriculum"."learning_skill_equivalences") THEN
     RAISE EXCEPTION 'refused: equivalence links exist. Export them and obtain a separate decision first.';

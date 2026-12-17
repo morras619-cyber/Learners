@@ -1,0 +1,76 @@
+BEGIN
+SET
+SET
+== P1 server, session and safety
+ server_version | major |       login        | is_superuser | read_only_transaction |            database            
+----------------+-------+--------------------+--------------+-----------------------+--------------------------------
+ 17.12          |    17 | learners_preflight | f            | on                    | learners_cra5e3_preflight_test
+(1 row)
+
+== P2 ownership of the two schemas and their tables (one row per owner)
+   schema   | schema_owner | table_owner | tables 
+------------+--------------+-------------+--------
+ app        | postgres     | postgres    |     34
+ curriculum | postgres     | postgres    |     22
+(2 rows)
+
+== P3 roles: every learners_* role, the owner, and every login (names and powers only)
+      rolname       | login | superuser | createrole | createdb | bypassrls | inherit | member_of 
+--------------------+-------+-----------+------------+----------+-----------+---------+-----------
+ learners_preflight | t     | f         | f          | f        | f         | f       | 
+ postgres           | t     | t         | t          | t        | t         | t       | 
+(2 rows)
+
+== P4 groups the release candidate expects NOT to exist yet (proposed-roles.sql creates them)
+      proposed_group       | already_exists 
+---------------------------+----------------
+ learners_app              | f
+ learners_reviewer         | f
+ learners_founder          | f
+ learners_cra6_reviewer    | f
+ learners_numeric_reviewer | f
+(5 rows)
+
+== P5 curriculum versions (expected: exactly one active, "2026 ATP"; nothing 2027 active)
+                  id                  |   name   | isActive |       createdAt        
+--------------------------------------+----------+----------+------------------------
+ 6fff8622-d377-460a-a637-5b93c5eb03f4 | 2026 ATP | t        | 2026-12-17 01:18:37.46
+(1 row)
+
+ versions | active | active_2026_atp | active_2027 
+----------+--------+-----------------+-------------
+        1 |      1 |               1 |           0
+(1 row)
+
+== P6 release candidate not yet applied (all must be false / 0)
+ has_registry_id | has_learning_skills | has_numeric_scopes 
+-----------------+---------------------+--------------------
+ f               | f                   | f
+(1 row)
+
+== P7 migration history (expected: 35 applied, none failed or rolled back)
+ applied | failed_or_rolled_back 
+---------+-----------------------
+      35 |                     0
+(1 row)
+
+(migration names not readable by this login: the count above and P6/P8 are the checks)
+== P8 schema fingerprint of app and curriculum (catalog only; compare with the expected file)
+    part     | items |              digest              
+-------------+-------+----------------------------------
+ columns     |   471 | 2aab759e3f4d57e5f32f989ad391e226
+ constraints |   223 | eef3b339a4bf86736af710df17c65bde
+ enums       |    24 | f6f1e269e2f015c81168f715f6e6259d
+ functions   |     1 | 7cce1c487c3e49ceb112827e93009548
+ indexes     |   134 | c38bc6912a5d0fbfcb650a2101f0f5cc
+ triggers    |     3 | 1c4cd7d3907f420d85f38c47f54691fc
+(6 rows)
+
+== P9 open activity right now (for timing the window; no query text is shown)
+       login        | state  | connections 
+--------------------+--------+-------------
+ learners_preflight | active |           1
+(1 row)
+
+ROLLBACK
+== done: read-only transaction rolled back; nothing was changed

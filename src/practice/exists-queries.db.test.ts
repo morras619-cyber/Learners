@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { hasPracticeQuestions, questionsForTopics, topicsWithPracticeQuestions } from "./session";
@@ -14,7 +14,7 @@ const db = testDb();
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 afterAll(() => db.$disconnect());
 

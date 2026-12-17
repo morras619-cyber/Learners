@@ -2,7 +2,7 @@ import { copyFileSync } from "node:fs";
 import { join } from "node:path";
 import ExcelJS from "exceljs";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { ImportConflictError, importTopicMap } from "./import";
 import { readTopicMap, TopicMapError } from "./topic-map";
 import { DEMO_CHILDREN, seedCurriculum, seedDemoFamily } from "@/db/seed";
@@ -10,6 +10,8 @@ import { tmpdir } from "node:os";
 
 const FILE = "data/curriculum/grade4_maths_2026_atp_topic_map.xlsx";
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 
 beforeEach(() => resetDb(db));
 afterAll(() => db.$disconnect());
@@ -26,7 +28,7 @@ async function editedCopy(sheet: string, row: number, col: number, value: string
 
 describe("Grade 4 topic map import", () => {
   it("loads every row as draft, keeping ATP page numbers", async () => {
-    const summary = await importTopicMap(db, await readTopicMap(FILE));
+    const summary = await importTopicMap(fixtures, await readTopicMap(FILE));
     expect(summary.created).toEqual({
       topics: 25,
       objectives: 77,
@@ -49,7 +51,7 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("stores objective wording exactly as it is in the spreadsheet", async () => {
-    const { version } = await importTopicMap(db, await readTopicMap(FILE));
+    const { version } = await importTopicMap(fixtures, await readTopicMap(FILE));
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.readFile(FILE);
     const ws = wb.getWorksheet("Objectives")!;
@@ -68,7 +70,7 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("records CAPS cross-references and which terms CAPS uses", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
+    await importTopicMap(fixtures, await readTopicMap(FILE));
     const time = await db.topic.findFirstOrThrow({
       where: { title: "TIME" },
       include: { references: true, term: true },
@@ -82,7 +84,7 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("records the founder's decisions on the flags", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
+    await importTopicMap(fixtures, await readTopicMap(FILE));
     expect(await db.curriculumFlag.count({ where: { decision: { not: null } } })).toBe(10);
     const viewing = await db.curriculumFlag.findFirstOrThrow({
       where: { issue: { startsWith: "Viewing objects" } },
@@ -93,8 +95,8 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("can be run again without creating duplicates", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
-    const again = await importTopicMap(db, await readTopicMap(FILE));
+    await importTopicMap(fixtures, await readTopicMap(FILE));
+    const again = await importTopicMap(fixtures, await readTopicMap(FILE));
     expect(again.created).toEqual({
       topics: 0,
       objectives: 0,
@@ -106,24 +108,24 @@ describe("Grade 4 topic map import", () => {
   });
 
   it("never changes a reviewed item's status when re-imported", async () => {
-    await importTopicMap(db, await readTopicMap(FILE));
+    await importTopicMap(fixtures, await readTopicMap(FILE));
     const one = await db.objective.findFirstOrThrow();
-    await db.objective.update({ where: { id: one.id }, data: { status: "approved" } });
-    await importTopicMap(db, await readTopicMap(FILE));
+    await fixtures.objective.update({ where: { id: one.id }, data: { status: "approved" } });
+    await importTopicMap(fixtures, await readTopicMap(FILE));
     expect((await db.objective.findUniqueOrThrow({ where: { id: one.id } })).status).toBe(
       "approved",
     );
   });
 
   it("refuses to change wording, and changes nothing at all when it refuses", async () => {
-    const { version } = await importTopicMap(db, await readTopicMap(FILE));
+    const { version } = await importTopicMap(fixtures, await readTopicMap(FILE));
     const original = await db.objective.findFirstOrThrow({
       where: { code: "G4-T1-01-01", topic: { curriculumVersion: { name: version } } },
     });
     const changed = await editedCopy("Objectives", 2, 6, "Count forwards in 2s (REWORDED)");
     const topicsBefore = await db.topic.count();
 
-    await expect(importTopicMap(db, await readTopicMap(changed))).rejects.toBeInstanceOf(
+    await expect(importTopicMap(fixtures, await readTopicMap(changed))).rejects.toBeInstanceOf(
       ImportConflictError,
     );
     expect((await db.objective.findUniqueOrThrow({ where: { id: original.id } })).text).toBe(
@@ -155,7 +157,7 @@ describe("seed", () => {
   it(
     "activates the 2026 ATP and creates the made-up demo family once",
     async () => {
-      await seedCurriculum(db);
+      await seedCurriculum(adminDb());
       await seedDemoFamily(db, { isProduction: false });
       await seedDemoFamily(db, { isProduction: false });
       expect(
@@ -176,7 +178,7 @@ describe("seed", () => {
   it(
     "adds demo children that an older demo family is missing (Anri, in Afrikaans)",
     async () => {
-      await seedCurriculum(db);
+      await seedCurriculum(adminDb());
       await seedDemoFamily(db, { isProduction: false });
       await db.learnerProfile.deleteMany({ where: { nickname: "Anri" } });
       await seedDemoFamily(db, { isProduction: false });

@@ -10,7 +10,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { changeContentStatus, NotAuthorizedError } from "@/curriculum/status";
 import { childProgress, familyOverview, weeklySummary } from "@/dashboard/dashboard";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import {
   EventNotFoundError,
   childCalendar,
@@ -132,7 +132,7 @@ async function snapshot() {
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 });
 beforeEach(async () => {
   await db.user.deleteMany();

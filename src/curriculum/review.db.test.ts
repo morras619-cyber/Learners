@@ -4,13 +4,15 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum, seedDemoAdmin } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { setAdmin } from "@/lib/admins";
 import { getConfig } from "@/lib/config";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
 import { changeContentStatus, InvalidTransitionError, NotAuthorizedError } from "./status";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const G4 = { gradeNumber: 4, allowDraftContent: false };
 const G4_DRAFTS = { gradeNumber: 4, allowDraftContent: true };
 
@@ -29,15 +31,17 @@ const multiplication = () =>
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 });
 beforeEach(async () => {
   // Put every item back to draft between tests (the curriculum itself stays loaded).
-  await db.topic.updateMany({ data: { status: "draft", reviewedById: null, reviewedAt: null } });
-  await db.objective.updateMany({
+  await fixtures.topic.updateMany({
     data: { status: "draft", reviewedById: null, reviewedAt: null },
   });
-  await db.curriculumVersion.updateMany({ data: { isActive: true } });
+  await fixtures.objective.updateMany({
+    data: { status: "draft", reviewedById: null, reviewedAt: null },
+  });
+  await fixtures.curriculumVersion.updateMany({ data: { isActive: true } });
   await db.session.deleteMany();
   await db.account.deleteMany();
   await db.consentRecord.deleteMany();
@@ -120,7 +124,7 @@ describe("what learners see", () => {
   });
 
   it("only the active curriculum version is shown", async () => {
-    await db.curriculumVersion.updateMany({ data: { isActive: false } });
+    await fixtures.curriculumVersion.updateMany({ data: { isActive: false } });
     expect((await subjectsForGrade(db, G4_DRAFTS)).subjects).toEqual([]);
   });
 });
@@ -150,7 +154,7 @@ describe("changing content status", () => {
     const q = await db.question.findFirstOrThrow({
       where: { objectiveId: { in: t.objectives.map((o) => o.id) }, templateKey: "multiply" },
     });
-    await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
+    await fixtures.question.update({ where: { id: q.id }, data: { status: "draft" } });
     const start = new Date();
     await expect(
       changeContentStatus(db, adminId, { type: "question", id: q.id, to: "approved" }),
@@ -168,7 +172,7 @@ describe("changing content status", () => {
       { code: "multiply", from: "draft", to: "in_review" },
       { code: "multiply", from: "in_review", to: "approved" },
     ]);
-    await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
+    await fixtures.question.update({ where: { id: q.id }, data: { status: "draft" } });
   });
 
   it("an admin without two-step login set up cannot change status", async () => {
@@ -203,7 +207,7 @@ describe("changing content status", () => {
   it("re-importing the topic map never undoes an approval", async () => {
     const t = await multiplication();
     await approve("topic", t.id);
-    await seedCurriculum(db);
+    await seedCurriculum(adminDb());
     expect((await db.topic.findUniqueOrThrow({ where: { id: t.id } })).status).toBe("approved");
   });
 });

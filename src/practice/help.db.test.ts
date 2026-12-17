@@ -9,7 +9,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import type { ContentStatus } from "@/generated/prisma/client";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "./numbers";
 import {
   practiceView,
@@ -24,6 +24,8 @@ import {
 } from "./session";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const DRAFTS = { allowDraftContent: true };
 let multiplicationId = "";
 let nstTopicIds: string[] = [];
@@ -102,7 +104,7 @@ async function evidence(childId: string, sessionId: string) {
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db); // imports data/questions too
+  await seedCurriculum(adminDb()); // imports data/questions too
   multiplicationId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
@@ -379,7 +381,7 @@ describe("tap questions (every other subject)", () => {
   const retired: { id: string; status: ContentStatus }[] = [];
   async function restoreRetired() {
     for (const o of retired.splice(0)) {
-      await db.question.update({ where: { id: o.id }, data: { status: o.status } });
+      await fixtures.question.update({ where: { id: o.id }, data: { status: o.status } });
     }
   }
 
@@ -431,7 +433,7 @@ describe("tap questions (every other subject)", () => {
           });
           for (const o of others) {
             retired.push(o);
-            await db.question.update({ where: { id: o.id }, data: { status: "retired" } });
+            await fixtures.question.update({ where: { id: o.id }, data: { status: "retired" } });
           }
         }
         const answer = await scriptedAnswer(db, id, 0, false);

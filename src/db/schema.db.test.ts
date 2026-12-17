@@ -2,37 +2,39 @@
  * Checks that the database itself enforces our rules, even if app code has a bug.
  */
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { resetDb, testDb } from "./test-helpers";
+import { adminDb, resetDb, testDb } from "./test-helpers";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 
 async function makeCurriculum(code = "T-01") {
-  const version = await db.curriculumVersion.upsert({
+  const version = await fixtures.curriculumVersion.upsert({
     where: { name: "Test version" },
     update: {},
     create: { name: "Test version" },
   });
-  const doc = await db.sourceDocument.upsert({
+  const doc = await fixtures.sourceDocument.upsert({
     where: { title_versionLabel: { title: "Test doc", versionLabel: "v1" } },
     update: {},
     create: { title: "Test doc", versionLabel: "v1", year: 2026 },
   });
-  const subject = await db.subject.upsert({
+  const subject = await fixtures.subject.upsert({
     where: { code: "MATH" },
     update: {},
     create: { code: "MATH", name: "Mathematics" },
   });
-  const grade = await db.grade.upsert({
+  const grade = await fixtures.grade.upsert({
     where: { number: 4 },
     update: {},
     create: { number: 4, name: "Grade 4" },
   });
-  const term = await db.term.upsert({
+  const term = await fixtures.term.upsert({
     where: { curriculumVersionId_number: { curriculumVersionId: version.id, number: 1 } },
     update: {},
     create: { curriculumVersionId: version.id, number: 1 },
   });
-  const topic = await db.topic.create({
+  const topic = await fixtures.topic.create({
     data: {
       curriculumVersionId: version.id,
       subjectId: subject.id,
@@ -48,7 +50,7 @@ async function makeCurriculum(code = "T-01") {
       sourcePages: "1",
     },
   });
-  const objective = await db.objective.create({
+  const objective = await fixtures.objective.create({
     data: {
       curriculumVersionId: version.id,
       topicId: topic.id,
@@ -85,15 +87,17 @@ describe("curriculum rules", () => {
   });
 
   it("only allows grades 1-7", async () => {
-    await expect(db.grade.create({ data: { number: 0, name: "x" } })).rejects.toThrow();
-    await expect(db.grade.create({ data: { number: 8, name: "x" } })).rejects.toThrow();
-    await expect(db.grade.create({ data: { number: 7, name: "Grade 7" } })).resolves.toBeTruthy();
+    await expect(fixtures.grade.create({ data: { number: 0, name: "x" } })).rejects.toThrow();
+    await expect(fixtures.grade.create({ data: { number: 8, name: "x" } })).rejects.toThrow();
+    await expect(
+      fixtures.grade.create({ data: { number: 7, name: "Grade 7" } }),
+    ).resolves.toBeTruthy();
   });
 
   it("only allows terms 1-4", async () => {
     const { version } = await makeCurriculum();
     await expect(
-      db.term.create({ data: { curriculumVersionId: version.id, number: 5 } }),
+      fixtures.term.create({ data: { curriculumVersionId: version.id, number: 5 } }),
     ).rejects.toThrow();
   });
 
@@ -107,17 +111,17 @@ describe("curriculum rules", () => {
       sourceDocumentId: doc.id,
     };
     await expect(
-      db.objective.create({ data: { ...base, code: "X1", text: "ok", sourcePage: 0 } }),
+      fixtures.objective.create({ data: { ...base, code: "X1", text: "ok", sourcePage: 0 } }),
     ).rejects.toThrow();
     await expect(
-      db.objective.create({ data: { ...base, code: "X2", text: "   ", sourcePage: 1 } }),
+      fixtures.objective.create({ data: { ...base, code: "X2", text: "   ", sourcePage: 1 } }),
     ).rejects.toThrow();
   });
 
   it("does not allow the same objective code twice in one version", async () => {
     const { version, topic, doc, objective } = await makeCurriculum();
     await expect(
-      db.objective.create({
+      fixtures.objective.create({
         data: {
           curriculumVersionId: version.id,
           topicId: topic.id,
@@ -135,31 +139,54 @@ describe("curriculum rules", () => {
   it("does not allow an objective to be its own prerequisite", async () => {
     const { objective } = await makeCurriculum();
     await expect(
-      db.objectivePrerequisite.create({
+      fixtures.objectivePrerequisite.create({
         data: { objectiveId: objective.id, requiresObjectiveId: objective.id },
       }),
     ).rejects.toThrow();
   });
 
   it("allows only one active curriculum version", async () => {
-    await db.curriculumVersion.create({ data: { name: "A", isActive: true } });
+    // Both are approved, so the activation guard allows them; the second is refused by the
+    // one-active-version rule.
+    const approved = { lifecycleStatus: "approved" as const, approvedAt: new Date() };
+    await fixtures.curriculumVersion.create({ data: { name: "A", isActive: true, ...approved } });
     await expect(
-      db.curriculumVersion.create({ data: { name: "B", isActive: true } }),
-    ).rejects.toThrow();
+      fixtures.curriculumVersion.create({ data: { name: "B", isActive: true, ...approved } }),
+    ).rejects.toThrow(/curriculum_versions_one_active|Unique constraint/);
     await expect(
-      db.curriculumVersion.create({ data: { name: "C", isActive: false } }),
+      fixtures.curriculumVersion.create({ data: { name: "C", isActive: false } }),
     ).resolves.toBeTruthy();
+  });
+
+  it("a curriculum version that is not approved cannot be made active (activation guard)", async () => {
+    await expect(
+      fixtures.curriculumVersion.create({ data: { name: "Draft", isActive: true } }),
+    ).rejects.toThrow(/cannot be activated: it is not approved/);
+    const v = await fixtures.curriculumVersion.create({ data: { name: "Draft" } });
+    await expect(
+      fixtures.curriculumVersion.update({ where: { id: v.id }, data: { isActive: true } }),
+    ).rejects.toThrow(/cannot be activated: it is not approved/);
+    await expect(
+      fixtures.curriculumVersion.update({ where: { id: v.id }, data: { isGrandfathered: true } }),
+    ).rejects.toThrow(/only the legacy 2026 record can be grandfathered/);
+    expect((await db.curriculumVersion.findUniqueOrThrow({ where: { id: v.id } })).isActive).toBe(
+      false,
+    );
   });
 
   it("template questions need a template key; authored ones need a prompt and answer", async () => {
     const { objective } = await makeCurriculum();
     const base = { objectiveId: objective.id, type: "numeric" as const };
-    await expect(db.question.create({ data: { ...base, source: "template" } })).rejects.toThrow();
     await expect(
-      db.question.create({ data: { ...base, source: "authored", prompt: "2+2?" } }),
+      fixtures.question.create({ data: { ...base, source: "template" } }),
     ).rejects.toThrow();
     await expect(
-      db.question.create({ data: { ...base, source: "template", templateKey: "add-4-digit" } }),
+      fixtures.question.create({ data: { ...base, source: "authored", prompt: "2+2?" } }),
+    ).rejects.toThrow();
+    await expect(
+      fixtures.question.create({
+        data: { ...base, source: "template", templateKey: "add-4-digit" },
+      }),
     ).resolves.toBeTruthy();
   });
 
@@ -180,7 +207,7 @@ describe("curriculum rules", () => {
         isCorrect: true,
       },
     });
-    await expect(db.objective.delete({ where: { id: objective.id } })).rejects.toThrow();
+    await expect(fixtures.objective.delete({ where: { id: objective.id } })).rejects.toThrow();
   });
 });
 

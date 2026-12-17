@@ -4,7 +4,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { DIAGNOSTIC_FILES, seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
 import {
@@ -36,6 +36,8 @@ import { GENERATORS, isGeneratorKey } from "./generators";
 import { isRetiredForm } from "./retired-forms";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const DRAFTS = { allowDraftContent: true };
 const T0_ = new Date("2026-11-02T13:00:00Z");
 /** Fixed time and random numbers, so every run asks the same questions. */
@@ -114,7 +116,7 @@ async function checkup(childId: string, at: Date, how: (it: Item, i: number) => 
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   fractionsId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },
@@ -141,14 +143,14 @@ describe("check-up content", () => {
     });
     expect(equiv.objectives.map((o) => o.objective.code)).toEqual(["G6-T2-05-07"]);
     const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
-    expect(await importDiagnostics(db, file)).toEqual({ created: 0, updated: [] });
+    expect(await importDiagnostics(fixtures, file)).toEqual({ created: 0, updated: [] });
   });
 
   it("refuses an import that would change stored content", async () => {
     const file = readDiagnosticFile(DIAGNOSTIC_FILES[0]);
     const changed = structuredClone(file);
     changed.items[0].params = { denominators: [2, 3], sameTopUpTo: 1 };
-    await expect(importDiagnostics(db, changed)).rejects.toThrow(/Import refused/);
+    await expect(importDiagnostics(fixtures, changed)).rejects.toThrow(/Import refused/);
   });
 
   // Founder, 10 December 2026: development and preview databases take in changed drafts.
@@ -159,7 +161,7 @@ describe("check-up content", () => {
     changed.lessons[0].steps = [{ text: "A changed draft step." }, ...changed.lessons[0].steps];
     changed.misconceptions[0].doTogether = "A changed draft idea to try together.";
     try {
-      const r = await importDiagnostics(db, changed, { updateDrafts: true });
+      const r = await importDiagnostics(fixtures, changed, { updateDrafts: true });
       expect(r.created).toBe(0);
       expect(r.updated).toHaveLength(3);
       const l = changed.lessons[0];
@@ -169,12 +171,14 @@ describe("check-up content", () => {
       expect((lesson.steps as { text: string }[])[0].text).toBe("A changed draft step.");
       expect(lesson.status).toBe("draft");
       // Loading the same file again changes nothing more.
-      expect((await importDiagnostics(db, changed, { updateDrafts: true })).updated).toEqual([]);
+      expect((await importDiagnostics(fixtures, changed, { updateDrafts: true })).updated).toEqual(
+        [],
+      );
     } finally {
       // Put the real content back for the other tests.
-      await importDiagnostics(db, file, { updateDrafts: true });
+      await importDiagnostics(fixtures, file, { updateDrafts: true });
     }
-    expect(await importDiagnostics(db, file)).toEqual({ created: 0, updated: [] });
+    expect(await importDiagnostics(fixtures, file)).toEqual({ created: 0, updated: [] });
   });
 
   it("even with updateDrafts, reviewed (non-draft) content is never changed by an import", async () => {
@@ -182,16 +186,16 @@ describe("check-up content", () => {
     const l = file.lessons[0];
     const where = { skillId: skillIds[l.skill], language: l.language, explanation: l.explanation };
     const lesson = await db.skillLesson.findFirstOrThrow({ where });
-    await db.skillLesson.update({ where: { id: lesson.id }, data: { status: "approved" } });
+    await fixtures.skillLesson.update({ where: { id: lesson.id }, data: { status: "approved" } });
     try {
       const changed = structuredClone(file);
       changed.lessons[0].steps = [{ text: "Not allowed." }, ...changed.lessons[0].steps];
-      await expect(importDiagnostics(db, changed, { updateDrafts: true })).rejects.toThrow(
+      await expect(importDiagnostics(fixtures, changed, { updateDrafts: true })).rejects.toThrow(
         /Import refused: lesson/,
       );
       expect((await db.skillLesson.findFirstOrThrow({ where })).steps).toEqual(lesson.steps);
     } finally {
-      await db.skillLesson.update({ where: { id: lesson.id }, data: { status: "draft" } });
+      await fixtures.skillLesson.update({ where: { id: lesson.id }, data: { status: "draft" } });
     }
   });
 
@@ -207,24 +211,24 @@ describe("check-up content", () => {
       },
     });
     changed.questions[0] = { ...q, basis: `${q.basis} (changed in a test)` };
-    await expect(importQuestionTemplates(db, changed)).rejects.toThrow(/Import refused/);
+    await expect(importQuestionTemplates(fixtures, changed)).rejects.toThrow(/Import refused/);
     try {
-      const r = await importQuestionTemplates(db, changed, { updateDrafts: true });
+      const r = await importQuestionTemplates(fixtures, changed, { updateDrafts: true });
       expect(r).toEqual({ created: 0, updated: [`${q.objectiveCode} ${q.templateKey}`] });
       const after = await db.question.findUniqueOrThrow({ where: { id: before.id } });
       expect((after.params as { basis: string }).basis).toMatch(/changed in a test/);
       expect(after.status).toBe("draft");
-      await db.question.update({ where: { id: before.id }, data: { status: "approved" } });
-      await expect(importQuestionTemplates(db, file, { updateDrafts: true })).rejects.toThrow(
+      await fixtures.question.update({ where: { id: before.id }, data: { status: "approved" } });
+      await expect(importQuestionTemplates(fixtures, file, { updateDrafts: true })).rejects.toThrow(
         /Import refused/,
       );
     } finally {
-      await db.question.update({
+      await fixtures.question.update({
         where: { id: before.id },
         data: { status: before.status, params: before.params as Prisma.InputJsonValue },
       });
     }
-    expect(await importQuestionTemplates(db, file)).toEqual({ created: 0, updated: [] });
+    expect(await importQuestionTemplates(fixtures, file)).toEqual({ created: 0, updated: [] });
   });
 
   it("refuses files with unknown generators, bad settings or undescribed misconceptions", () => {

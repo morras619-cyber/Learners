@@ -12,12 +12,14 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { questionsForTopics } from "@/practice/session";
 import type { QuestionDef, QuestionFile } from "./formats";
 import { importQuestionFile, QuestionImportError, readQuestionFile } from "./import";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const FILE = "data/questions/nst/grade5.json";
 const ORIGINALS = (
   JSON.parse(readFileSync("src/questions/fixtures/nst-g5-superseded-originals.json", "utf8")) as {
@@ -46,7 +48,7 @@ const supersededLog = () => db.auditLog.count({ where: { action: "content.questi
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 afterAll(() => db.$disconnect());
 
@@ -60,8 +62,8 @@ describe("superseded questions", () => {
 
   it("a database holding the originals keeps them and their answers, retires them, adds the corrections", async () => {
     // Rebuild the hosted database's situation: the originals stored, the corrections not yet.
-    await db.question.deleteMany({ where: { authoredKey: { in: NEW } } });
-    await importQuestionFile(db, before());
+    await fixtures.question.deleteMany({ where: { authoredKey: { in: NEW } } });
+    await importQuestionFile(fixtures, before());
     const originals = await rows(OLD);
     expect(originals.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
 
@@ -97,10 +99,10 @@ describe("superseded questions", () => {
       ),
       superseded: [],
     };
-    await expect(importQuestionFile(db, unfixed)).rejects.toThrow(/differ from the stored/);
+    await expect(importQuestionFile(fixtures, unfixed)).rejects.toThrow(/differ from the stored/);
 
     // The fix.
-    const result = await importQuestionFile(db, current());
+    const result = await importQuestionFile(fixtures, current());
     expect(result).toEqual({ created: 4, reworded: 0, retired: 4 });
 
     const after = await rows(OLD);
@@ -148,12 +150,12 @@ describe("superseded questions", () => {
 
   it("importing again changes nothing", async () => {
     const logBefore = await supersededLog();
-    expect(await importQuestionFile(db, current())).toEqual({
+    expect(await importQuestionFile(fixtures, current())).toEqual({
       created: 0,
       reworded: 0,
       retired: 0,
     });
-    expect(await importQuestionFile(db, current())).toEqual({
+    expect(await importQuestionFile(fixtures, current())).toEqual({
       created: 0,
       reworded: 0,
       retired: 0,
@@ -164,14 +166,17 @@ describe("superseded questions", () => {
 
   it("never retires a reviewed question; the refused import changes nothing", async () => {
     // Bring the originals back to how the hosted database has them, one reviewed by a teacher.
-    await db.question.updateMany({
+    await fixtures.question.updateMany({
       where: { authoredKey: { in: OLD } },
       data: { status: "draft" },
     });
-    await db.question.updateMany({ where: { authoredKey: OLD[3] }, data: { status: "in_review" } });
+    await fixtures.question.updateMany({
+      where: { authoredKey: OLD[3] },
+      data: { status: "in_review" },
+    });
     const logBefore = await supersededLog();
-    await expect(importQuestionFile(db, current())).rejects.toThrow(QuestionImportError);
-    await expect(importQuestionFile(db, current())).rejects.toThrow(/has been reviewed/);
+    await expect(importQuestionFile(fixtures, current())).rejects.toThrow(QuestionImportError);
+    await expect(importQuestionFile(fixtures, current())).rejects.toThrow(/has been reviewed/);
     const still = await rows(OLD);
     expect(still.filter((r) => r.status === "draft").length).toBe(3);
     expect(still.find((r) => r.authoredKey === OLD[3])!.status).toBe("in_review");
@@ -184,7 +189,9 @@ describe("superseded questions", () => {
       ...grade6,
       superseded: [{ id: OLD[0], by: grade6.questions[0].id, why: "test" }],
     };
-    await expect(importQuestionFile(db, crafted)).rejects.toThrow(/not a NST Grade 6 question/);
+    await expect(importQuestionFile(fixtures, crafted)).rejects.toThrow(
+      /not a NST Grade 6 question/,
+    );
     expect((await rows([OLD[0]]))[0].status).toBe("draft");
   });
 });
@@ -227,8 +234,8 @@ describe("superseded Grade 6 questions (corrected misconception labels)", () => 
   });
 
   it("retires the stored originals, keeps their answers and old labels, adds the corrections", async () => {
-    await db.question.deleteMany({ where: { authoredKey: { in: [...G6_OLD, ...G6_NEW] } } });
-    await importQuestionFile(db, g6Before());
+    await fixtures.question.deleteMany({ where: { authoredKey: { in: [...G6_OLD, ...G6_NEW] } } });
+    await importQuestionFile(fixtures, g6Before());
     const originals = await rows(G6_OLD);
     expect(originals.map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
 
@@ -258,7 +265,11 @@ describe("superseded Grade 6 questions (corrected misconception labels)", () => 
     });
     const logBefore = await supersededLog();
 
-    expect(await importQuestionFile(db, g6Now())).toEqual({ created: 4, reworded: 0, retired: 4 });
+    expect(await importQuestionFile(fixtures, g6Now())).toEqual({
+      created: 4,
+      reworded: 0,
+      retired: 4,
+    });
 
     const after = await rows(G6_OLD);
     expect(after.map((r) => r.status)).toEqual(["retired", "retired", "retired", "retired"]);
@@ -280,7 +291,11 @@ describe("superseded Grade 6 questions (corrected misconception labels)", () => 
     expect(await supersededLog()).toBe(logBefore + 4);
 
     // And again: nothing more changes.
-    expect(await importQuestionFile(db, g6Now())).toEqual({ created: 0, reworded: 0, retired: 0 });
+    expect(await importQuestionFile(fixtures, g6Now())).toEqual({
+      created: 0,
+      reworded: 0,
+      retired: 0,
+    });
 
     // The made-up learner goes again (its session and answers go with it).
     await db.learnerProfile.delete({ where: { id: child.id } });

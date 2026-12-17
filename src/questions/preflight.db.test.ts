@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import type { QuestionFile } from "./formats";
 import {
   coarseLine,
@@ -18,6 +18,8 @@ import {
 } from "./preflight";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const FILE = "data/questions/nst/grade6.json";
 const dir = mkdtempSync(join(tmpdir(), "preflight-"));
 
@@ -40,7 +42,7 @@ const tapOnly = (path: string) => ({ tap: [path], written: [] });
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 afterAll(() => db.$disconnect());
 
@@ -95,7 +97,7 @@ describe("question preflight", () => {
 
   it("refuses a wording change on a reviewed question", async () => {
     const id = (JSON.parse(readFileSync(FILE, "utf8")) as QuestionFile).questions[1].id;
-    await db.question.update({ where: { authoredKey: id }, data: { status: "in_review" } });
+    await fixtures.question.update({ where: { authoredKey: id }, data: { status: "in_review" } });
     try {
       const path = variant("reviewed", (f) => {
         f.questions[1].en!.prompt = `${f.questions[1].en!.prompt}!`;
@@ -103,7 +105,7 @@ describe("question preflight", () => {
       const r = await preflightQuestions(db, tapOnly(path));
       expect(r.problems.map((p) => p.kind)).toEqual(["wording changed on a reviewed question"]);
     } finally {
-      await db.question.update({ where: { authoredKey: id }, data: { status: "draft" } });
+      await fixtures.question.update({ where: { authoredKey: id }, data: { status: "draft" } });
     }
   });
 
@@ -111,7 +113,9 @@ describe("question preflight", () => {
     const who = await loginIdentity(db);
     expect(who.user).toBeTruthy();
     expect(who.canWrite.length).toBeGreaterThan(0);
-    expect((await migrationHistory(db)).applied).toBeGreaterThan(30);
+    // The migration list is read by the preflight script (its read-only login has that grant),
+    // never by the website, so the website role need not see it: read it as the owner here.
+    expect((await migrationHistory(fixtures)).applied).toBeGreaterThan(30);
   });
 
   it("checks classroom-only objectives, subject and grade like the importer", async () => {
@@ -199,13 +203,19 @@ describe("question preflight", () => {
       f.questions = f.questions.map((q) => (q.id === target.id ? { ...q, id: `${q.id}v9` } : q));
       f.superseded = [...f.superseded, { id: target.id, by: `${target.id}v9`, why: "test" }];
     });
-    await db.question.update({ where: { authoredKey: target.id }, data: { status: "in_review" } });
+    await fixtures.question.update({
+      where: { authoredKey: target.id },
+      data: { status: "in_review" },
+    });
     try {
       const r = await preflightQuestions(db, tapOnly(path));
       const kinds = r.problems.map((p) => `${p.id}: ${p.kind}`);
       expect(kinds).toEqual([`${target.id}: superseded: reviewed question`]);
     } finally {
-      await db.question.update({ where: { authoredKey: target.id }, data: { status: "draft" } });
+      await fixtures.question.update({
+        where: { authoredKey: target.id },
+        data: { status: "draft" },
+      });
     }
   });
 

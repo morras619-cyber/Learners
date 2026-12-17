@@ -305,10 +305,12 @@ learn first, Stage 24), `misconceptions`,
 no information about any child. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.
 
-### Proposed curriculum verification fields (CRA5E.2, not yet in the live database)
+### Proposed curriculum verification fields (CRA5E.3 release candidate, not yet in the live database)
 
-Prepared in `docs/specs/cra5e1/proposed-*.sql` and `docs/specs/cra5e2/proposed-schema.prisma`; none
-of it exists in any shared database until the founder approves execution. None of it is personal
+Stage files in `docs/specs/cra5e1/proposed-*.sql`; since CRA5E.3 also in `prisma/schema.prisma` and
+the release-candidate migrations `prisma/migrations/20270601090000_curriculum_verification` and
+`20270601090100_curriculum_activation_guard` on the CRA branch only. None of it exists in any shared
+database until the founder approves execution. None of it is personal
 data: no child, parent or named person is stored. Reviewers are recorded by **role**
 (`cra6-reviewer`, `numeric-reviewer`, `founder`), never by name or user ID (founder decision D4).
 
@@ -324,5 +326,15 @@ data: no child, parent or named person is stored. Reviewers are recorded by **ro
 | `learning_skills` (all fields)             | A permanent learning skill, independent of any curriculum version: key, subject, title, description, status, successor, approval date, approver role and review evidence file.                                                                                                                        |
 | `learning_skill_equivalences` (all fields) | A reviewed link from one objective or check-up skill, in its own version, to a learning skill: relation (same_skill, narrower, broader, overlaps), verification state, source, page, evidence file, date and reviewer role. A link makes evidence eligible; it never transfers mastery automatically. |
 
-Database roles `learners_app` and `learners_reviewer` (`proposed-roles.sql`) are access controls,
+| `learning_skills.approvedByLogin` | Set by the database, never by the caller: the database login that approved the skill (`session_user`). Proves the approval came from an authenticated cra6-reviewer or founder login, not just a typed role name. |
+| `objective_numeric_scopes.reviewedByLogin` | Set by the database: the login that verified or rejected the scope. |
+| `learning_skill_equivalences.reviewedByLogin` | Set by the database: the login that verified or rejected the link. |
+
+The three login columns hold a database login name. Logins are to be named by role and number
+(for example `learners_founder_login`, `learners_cra6_reviewer_1`), never after a person, so no
+named person is stored (founder decision D4). If a login were ever named after a person, that name
+would be adult staff personal data and this entry must say so.
+
+Database roles `learners_app`, `learners_reviewer` and the identity groups `learners_founder`,
+`learners_cra6_reviewer`, `learners_numeric_reviewer` (`proposed-roles.sql`) are access controls,
 not stored data.

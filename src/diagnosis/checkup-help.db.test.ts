@@ -7,7 +7,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "@/practice/numbers";
 import {
   dxView,
@@ -66,7 +66,7 @@ async function wrongFirst(childId: string, sessionId: string, i: number) {
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   fractionsId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },

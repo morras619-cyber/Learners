@@ -31,7 +31,7 @@ import { POST as answerRoute } from "@/app/api/mobile/v1/practice/[sessionId]/an
 import { POST as helpRoute } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
 import { POST as exampleRoute } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { childProgress, familyOverview } from "@/dashboard/dashboard";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
@@ -47,7 +47,7 @@ let made = 0;
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db); // imports data/questions too
+  await seedCurriculum(adminDb()); // imports data/questions too
   multiplicationId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },

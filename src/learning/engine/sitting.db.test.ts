@@ -8,7 +8,7 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
@@ -160,7 +160,7 @@ async function wholeJourney(learner: Learner, skillId: string, answer: Answerer,
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 });
 beforeEach(async () => {
   process.env.ALLOW_DRAFT_CONTENT = "true";

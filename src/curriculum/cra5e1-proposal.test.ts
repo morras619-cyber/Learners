@@ -178,3 +178,94 @@ describe("CRA5E.2 activation guard and database roles", () => {
     }
   });
 });
+
+describe("CRA5E.3 release candidate migrations are exact copies of the tested stage files", () => {
+  const psqlOnly = /^(\\set |BEGIN;$|COMMIT;$)/;
+  const stage = (names: string[]) =>
+    names
+      .map((name) =>
+        read(name)
+          .split("\n")
+          .filter((line) => !psqlOnly.test(line))
+          .join("\n"),
+      )
+      .join("\n");
+  const migration = (folder: string) => {
+    const text = readFileSync(
+      join(process.cwd(), "prisma", "migrations", folder, "migration.sql"),
+      "utf8",
+    );
+    return {
+      header: text.slice(0, text.indexOf("\n\n")),
+      body: text.slice(text.indexOf("\n\n") + 2),
+    };
+  };
+
+  it.each([
+    [
+      "20270601090000_curriculum_verification",
+      [
+        "proposed-migration.sql",
+        "proposed-skill-identity.sql",
+        "proposed-reviewer-authentication.sql",
+      ],
+    ],
+    ["20270601090100_curriculum_activation_guard", ["proposed-activation-guard.sql"]],
+  ])("%s", (folder, names) => {
+    const { header, body } = migration(folder);
+    expect(header).toContain("Not applied to any shared database");
+    expect(body).toBe(stage(names));
+    expect(body).not.toMatch(/^\s*(BEGIN|COMMIT);/im);
+  });
+});
+
+describe("CRA5E.3 reviewer approval is enforced by authenticated database roles", () => {
+  const sql = code(read("proposed-reviewer-authentication.sql"));
+
+  it("maps each reviewer role to its own database group", () => {
+    for (const [role, group] of [
+      ["founder", "learners_founder"],
+      ["cra6-reviewer", "learners_cra6_reviewer"],
+      ["numeric-reviewer", "learners_numeric_reviewer"],
+    ]) {
+      expect(sql).toContain(`WHEN '${role}' THEN '${group}'`);
+    }
+    expect(sql).toContain("pg_has_role(current_user, g, 'MEMBER')");
+  });
+
+  it("records the database login, never a name the caller typed", () => {
+    expect(sql).toContain(`NEW."approvedByLogin" := session_user`);
+    expect(sql).toContain(`NEW."reviewedByLogin" := session_user`);
+  });
+
+  it("only cra6-reviewer and founder may approve or deprecate a skill meaning (founder decision 2)", () => {
+    expect(sql).toContain("approving as % needs the authenticated % database role");
+    expect(sql).toContain(
+      "deprecating a learning skill needs the authenticated cra6-reviewer or founder database role",
+    );
+    expect(inList(code(read("proposed-skill-identity.sql")), "approvedBy")).toEqual([
+      "cra6-reviewer",
+      "founder",
+    ]);
+  });
+
+  it("rollbacks refuse in the safe order", () => {
+    expect(read("rollback-reviewer-authentication.sql")).toContain("Export them");
+    expect(read("rollback-skill-identity.sql")).toContain(
+      "Run rollback-reviewer-authentication.sql first",
+    );
+  });
+
+  it("the role file creates the identity groups without login, password or special powers", () => {
+    const roles = code(read("proposed-roles.sql"));
+    for (const group of [
+      "learners_founder",
+      "learners_cra6_reviewer",
+      "learners_numeric_reviewer",
+    ]) {
+      expect(roles).toContain(`'${group}'`);
+    }
+    expect(roles).not.toMatch(/PASSWORD/i);
+    expect(roles).toContain("refused: role % exists with powers a group role must not have");
+  });
+});

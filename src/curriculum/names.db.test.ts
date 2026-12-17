@@ -2,7 +2,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import ExcelJS from "exceljs";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { NAME_FILES, seedCurriculum } from "@/db/seed";
 import { readTranscriptions } from "../../scripts/curriculum/build-afrikaans-names";
 import { OBJECTIVES, TOPICS } from "../../scripts/curriculum/g4-maths-caps-afrikaans.transcription";
@@ -13,10 +13,12 @@ import { TopicMapError } from "./topic-map";
 
 const FILE = "data/curriculum/grade4_maths_afrikaans_names.xlsx";
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 
 beforeEach(async () => {
   await resetDb(db);
-  await seedCurriculum(db); // loads the English topic map, then the Afrikaans names
+  await seedCurriculum(adminDb()); // loads the English topic map, then the Afrikaans names
 });
 afterAll(() => db.$disconnect());
 
@@ -78,15 +80,19 @@ describe("Afrikaans curriculum names", () => {
   });
 
   it("importing again changes nothing", async () => {
-    const summary = await importNames(db, await readNamesFile(FILE));
+    const summary = await importNames(fixtures, await readNamesFile(FILE));
     expect(summary.created).toEqual({ subjects: 0, topics: 0, objectives: 0 });
     expect(summary.unchanged.objectives).toBe(OBJECTIVES.filter((o) => o.af).length);
   });
 
   it("refuses to change existing Afrikaans wording (and writes nothing)", async () => {
-    await db.objectiveTranslation.deleteMany({ where: { objective: { code: "G4-T1-01-03" } } });
+    await fixtures.objectiveTranslation.deleteMany({
+      where: { objective: { code: "G4-T1-01-03" } },
+    });
     const edited = await editedCopy("Objectives", "G4-T1-01-01", 4, "Tel aan en terug.");
-    await expect(importNames(db, await readNamesFile(edited))).rejects.toThrow(ImportConflictError);
+    await expect(importNames(fixtures, await readNamesFile(edited))).rejects.toThrow(
+      ImportConflictError,
+    );
     // The missing row was not added either: all or nothing.
     expect(
       await db.objectiveTranslation.count({ where: { objective: { code: "G4-T1-01-03" } } }),
@@ -94,9 +100,9 @@ describe("Afrikaans curriculum names", () => {
   });
 
   it("refuses a row whose English does not match the database (wrong row)", async () => {
-    await db.objectiveTranslation.deleteMany();
+    await fixtures.objectiveTranslation.deleteMany();
     const edited = await editedCopy("Objectives", "G4-T1-01-01", 2, "Count in 7s");
-    await expect(importNames(db, await readNamesFile(edited))).rejects.toThrow(/G4-T1-01-01/);
+    await expect(importNames(fixtures, await readNamesFile(edited))).rejects.toThrow(/G4-T1-01-01/);
     expect(await db.objectiveTranslation.count()).toBe(0);
   });
 
@@ -108,7 +114,7 @@ describe("Afrikaans curriculum names", () => {
   it("the database only accepts known languages", async () => {
     const t = await db.topicTranslation.findFirstOrThrow();
     await expect(
-      db.topicTranslation.update({ where: { id: t.id }, data: { language: "xx" } }),
+      fixtures.topicTranslation.update({ where: { id: t.id }, data: { language: "xx" } }),
     ).rejects.toThrow();
   });
 });
@@ -174,13 +180,13 @@ describe("what an Afrikaans child sees", () => {
     const t = await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
     });
-    await db.topic.update({ where: { id: t.id }, data: { status: "approved" } });
+    await fixtures.topic.update({ where: { id: t.id }, data: { status: "approved" } });
     const live = { ...G4_AF, allowDraftContent: false };
     let topic = await topicForLearner(db, t.id, live);
     expect(topic!.title).toBe("WHOLE NUMBERS: MULTIPLICATION");
     expect(topic!.showsDraft).toBe(false);
 
-    await db.topicTranslation.update({
+    await fixtures.topicTranslation.update({
       where: { topicId_language: { topicId: t.id, language: "af" } },
       data: { status: "approved" },
     });
@@ -193,8 +199,8 @@ describe("what an Afrikaans child sees", () => {
     const t = await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
     });
-    await db.topic.update({ where: { id: t.id }, data: { status: "approved" } });
-    await db.objective.updateMany({ where: { topicId: t.id }, data: { status: "approved" } });
+    await fixtures.topic.update({ where: { id: t.id }, data: { status: "approved" } });
+    await fixtures.objective.updateMany({ where: { topicId: t.id }, data: { status: "approved" } });
     const topic = await topicForLearner(db, t.id, G4_AF); // drafts on
     expect(topic!.title).toBe("Heelgetalle: Vermenigvuldiging");
     expect(topic!.showsDraft).toBe(true);

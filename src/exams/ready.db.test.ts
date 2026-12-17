@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { createEvent } from "@/lib/calendar";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
@@ -27,7 +27,7 @@ const opts = { allowDraftContent: true, now: NOW };
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 beforeEach(async () => {
   await db.user.deleteMany();

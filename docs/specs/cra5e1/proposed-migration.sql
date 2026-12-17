@@ -1,5 +1,6 @@
 -- CRA5E.2 PROPOSED MIGRATION (revision 3; CRA5E.1B revision 2 plus pre-execution corrections). NOT EXECUTED ON ANY SHARED DATABASE.
--- NOT PLACED IN prisma/migrations. Stage 1 of 2 (D5): this file only adds structure.
+-- CRA5E.3: copied unchanged into the release candidate prisma/migrations/20270601090000_curriculum_verification
+-- (guard test: src/curriculum/cra5e1-proposal.test.ts). Stage 1 of 2 (D5): this file only adds structure.
 -- The backfill is a separate file with its own approval (proposed-backfill.sql).
 --
 -- Additive only: new enum types, new nullable or defaulted columns, new tables, new indexes,

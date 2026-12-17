@@ -3,6 +3,12 @@
 # Refuses any host other than localhost/127.0.0.1 and any database name not ending in _test.
 # Rebuilds each test database from the real prisma/migrations, then runs the SQL checks.
 # Usage (from docs/specs/cra5e1):  PGPORT=55432 PGUSER=postgres tests/run-isolated.sh
+# PGBIN=<dir> uses client tools (psql, pg_dump, pg_restore) from that directory; they must match
+# the server's major version for the dump and restore steps.
+#
+# The baseline is every migration in prisma/migrations OLDER than the CRA5E.3 release candidate
+# (RC_FIRST); the candidate's stages are applied from the files in docs/specs/cra5e1, which the
+# guard test src/curriculum/cra5e1-proposal.test.ts proves identical to the candidate migrations.
 #
 # Databases:
 #   A  migration, skill identity, roles (tests 20, 40, 50) and rollback refusals
@@ -11,6 +17,8 @@
 #   D  restore rehearsal: the pre-migration dump restored into an empty database
 #   C  round trip of every stage and its rollback, compared with the baseline schema
 set -uo pipefail
+RC_FIRST="20270601090000"
+if [ -n "${PGBIN:-}" ]; then export PATH="$PGBIN:$PATH"; fi
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"          # docs/specs/cra5e1
 REPO="$(cd "$HERE/../../.." && pwd)"              # repository root
@@ -31,6 +39,7 @@ db_fresh() {
   local db="$1"; guard_name "$db"
   dropdb --if-exists "$db" && createdb "$db" || { echo "cannot create $db"; exit 2; }
   for f in $(ls "$REPO"/prisma/migrations/*/migration.sql | sort); do
+    [[ "$(basename "$(dirname "$f")")" < "$RC_FIRST" ]] || continue
     psql -q -v ON_ERROR_STOP=1 -d "$db" -f "$f" >/dev/null 2>&1 || { echo "migration failed: $f"; exit 2; }
   done
 }
@@ -60,13 +69,15 @@ run_counted() { # run_counted label DB FILE: must succeed; reports how many chec
 }
 
 # --- Clean up roles left by an interrupted earlier run (roles are cluster-wide) -------------
-roles_left=$(sql postgres "select count(*) from pg_roles where rolname in ('learners_app','learners_reviewer')")
+LEARNER_GROUPS="learners_founder learners_cra6_reviewer learners_numeric_reviewer learners_app learners_reviewer"
+roles_left=$(sql postgres "select count(*) from pg_roles where rolname like 'learners\_%' and rolname <> 'learners'")
 if [ "$roles_left" != "0" ]; then
-  for db in $(sql postgres "select datname from pg_database where datname like 'learners\_cra5e1%\_test' or datname like 'learners\_cra5e2\_restore%\_test'"); do
-    psql -X -q -d "$db" -c "DROP OWNED BY learners_app, learners_reviewer" >/dev/null 2>&1 || true
+  for db in $(sql postgres "select datname from pg_database where datname like 'learners\_cra5e%\_test'"); do
+    for r in learners_web_cra5e3_test t70_plain t70_numeric t70_cra6 t70_founder $LEARNER_GROUPS; do
+      psql -X -q -d "$db" -c "DROP OWNED BY $r" >/dev/null 2>&1 || true
+    done
   done
-  sql postgres "DROP ROLE IF EXISTS learners_app" >/dev/null
-  sql postgres "DROP ROLE IF EXISTS learners_reviewer" >/dev/null
+  for r in learners_web_cra5e3_test t70_plain t70_numeric t70_cra6 t70_founder $LEARNER_GROUPS; do sql postgres "DROP ROLE IF EXISTS $r" >/dev/null; done
 fi
 cd "$HERE" || exit 2
 
@@ -78,15 +89,19 @@ expect_ok "helpers load on the pre-migration schema" run "$A" tests/00-helpers.s
 expect_ok "fixtures load" run "$A" tests/10-fixtures.sql
 expect_ok "proposed migration applies" run "$A" proposed-migration.sql
 expect_ok "proposed skill identity applies" run "$A" proposed-skill-identity.sql
+expect_ok "proposed reviewer authentication applies" run "$A" proposed-reviewer-authentication.sql
+expect_ok "proposed roles apply" run "$A" proposed-roles.sql
 run_counted "migration tests (20)" "$A" tests/20-migration.sql
 run_counted "skill identity tests (40)" "$A" tests/40-skill-identity.sql
-expect_ok "proposed roles apply" run "$A" proposed-roles.sql
 run_counted "role tests (50)" "$A" tests/50-roles.sql
+run_counted "reviewer authentication tests (70)" "$A" tests/70-reviewer-auth.sql
 expect_refused "rollback-schema refuses while scope rows exist" "numeric scope rows exist" run "$A" rollback-schema.sql
-expect_refused "rollback-skill-identity refuses while skills or links exist" "exist" run "$A" rollback-skill-identity.sql
-expect_ok "rollback-roles removes both groups" run "$A" rollback-roles.sql
-left=$(sql postgres "select count(*) from pg_roles where rolname in ('learners_app','learners_reviewer')")
-[ "$left" = "0" ] && pass "no learners_app or learners_reviewer role remains" || fail "roles remain: $left"
+expect_refused "rollback-skill-identity refuses while reviewer authentication exists" "rollback-reviewer-authentication.sql first" run "$A" rollback-skill-identity.sql
+expect_refused "rollback-reviewer-authentication refuses while decisions are recorded" "Export them" run "$A" rollback-reviewer-authentication.sql
+sql "$A" "REVOKE ALL ON SCHEMA harness FROM learners_app, learners_reviewer" >/dev/null
+expect_ok "rollback-roles removes all five groups" run "$A" rollback-roles.sql
+left=$(sql postgres "select count(*) from pg_roles where rolname in ('learners_app','learners_reviewer','learners_founder','learners_cra6_reviewer','learners_numeric_reviewer')")
+[ "$left" = "0" ] && pass "no learners_* group role remains" || fail "roles remain: $left"
 
 # --- Database B: backfill, activation guard, recovery ---------------------------------------
 B=learners_cra5e1_backfill_test
@@ -153,17 +168,19 @@ db_fresh "$C"
 dump() { pg_dump --schema-only -n curriculum -n app -d "$C" | grep -v '^\\restrict\|^\\unrestrict'; }
 dump > "$WORK/baseline.sql" && [ -s "$WORK/baseline.sql" ] ||
   fail "baseline pg_dump failed or empty (pg_dump must match the server's major version)"
-expect_ok "round trip: helpers, fixtures, migration, skill identity" bash -c "
+expect_ok "round trip: helpers, fixtures, migration, skill identity, reviewer authentication" bash -c "
   psql -X -q -v ON_ERROR_STOP=1 -d $C -f tests/00-helpers.sql >/dev/null &&
   psql -X -q -v ON_ERROR_STOP=1 -d $C -f tests/10-fixtures.sql >/dev/null &&
   psql -X -q -v ON_ERROR_STOP=1 -d $C -f proposed-migration.sql >/dev/null &&
-  psql -X -q -v ON_ERROR_STOP=1 -d $C -f proposed-skill-identity.sql >/dev/null"
+  psql -X -q -v ON_ERROR_STOP=1 -d $C -f proposed-skill-identity.sql >/dev/null &&
+  psql -X -q -v ON_ERROR_STOP=1 -d $C -f proposed-reviewer-authentication.sql >/dev/null"
 expect_ok "round trip: backfill" run "$C" proposed-backfill.sql -v legacy_hash=$H -v expected_versions=2
 expect_ok "round trip: activation guard" run "$C" proposed-activation-guard.sql
 expect_ok "round trip: roles" run "$C" proposed-roles.sql
 expect_ok "round trip: roles rollback" run "$C" rollback-roles.sql
 expect_ok "round trip: activation guard rollback" run "$C" rollback-activation-guard.sql
 expect_ok "round trip: data rollback" run "$C" rollback-data.sql -v legacy_hash=$H -v expected_versions=2
+expect_ok "round trip: reviewer authentication rollback" run "$C" rollback-reviewer-authentication.sql
 expect_ok "round trip: skill identity rollback (no skills)" run "$C" rollback-skill-identity.sql
 expect_ok "round trip: schema rollback" run "$C" rollback-schema.sql
 dump > "$WORK/after.sql" && [ -s "$WORK/after.sql" ] ||

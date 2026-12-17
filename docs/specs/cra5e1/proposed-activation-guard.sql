@@ -1,8 +1,9 @@
 -- CRA5E.2 PROPOSED ACTIVATION GUARD. NOT EXECUTED ON ANY SHARED DATABASE.
--- Stage A3: applied only AFTER proposed-backfill.sql has marked the legacy 2026 row grandfathered,
--- and in the same release as the seed change that creates a fresh legacy row as grandfathered
--- (docs/specs/cra5e2-execution-readiness.md, section 4). Applying it earlier would refuse the
--- existing seed's activation of "2026 ATP" on a fresh database.
+-- CRA5E.3: copied (without the psql lines) into the release candidate
+-- prisma/migrations/20270601090100_curriculum_activation_guard, in the same release as the seed
+-- change (src/db/seed.ts) that activates a fresh "2026 ATP" only as the grandfathered legacy record.
+-- It may run before the backfill: it fires only when a version turns active, never on the live
+-- row that is already active, and it allows the backfill's one-time grandfathering of that row.
 --
 -- Rule: a version can become active only if it is approved (with approvedAt) or grandfathered.
 -- It fires only when isActive turns on (INSERT with isActive, or UPDATE false -> true), so the

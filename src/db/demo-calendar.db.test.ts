@@ -8,7 +8,7 @@ import { familyCalendar } from "@/lib/calendar";
 import { studyPlanForParent } from "@/lib/study";
 import { seedDemoCalendar } from "./demo-calendar";
 import { DEMO_PARENT_EMAIL, seedCurriculum, seedDemoFamily } from "./seed";
-import { resetDb, testDb } from "./test-helpers";
+import { adminDb, resetDb, testDb } from "./test-helpers";
 
 const db = testDb();
 /** Monday 1 March 2027, 12:00 in South Africa. */
@@ -16,7 +16,7 @@ const NOW = new Date("2027-03-01T10:00:00Z");
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 afterAll(() => db.$disconnect());
 

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seedCurriculum, TOPIC_MAPS } from "@/db/seed";
 import { MAPS as FOUNDATION } from "../../scripts/curriculum/build-g1-g3-topic-maps";
 import { MAPS as LATER } from "../../scripts/curriculum/build-g5-g7-topic-maps";
@@ -30,7 +30,7 @@ const LANGUAGE_CODES = ["AFRFAL", "AFRHL", "ENGFAL", "ENGHL"];
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 });
 afterAll(() => db.$disconnect());
 

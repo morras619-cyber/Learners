@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { deleteChild, exportChildData } from "@/lib/child-data";
 import { ChildNotFoundError } from "@/lib/learners";
 import { lessonFor, startSkillSession, type Learner } from "./checkup";
@@ -21,7 +21,7 @@ let skillIds: Record<string, string> = {};
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   topicId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G6-T2-05", curriculumVersion: { isActive: true } },

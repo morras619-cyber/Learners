@@ -39,7 +39,7 @@ import { GET as testViewRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
 import { POST as testAnswerRoute } from "@/app/api/mobile/v1/tests/[testId]/answer/route";
 import { GET as testResultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer } from "@/exams/practice-test";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { giveAccountConsent } from "@/lib/consent";
@@ -54,7 +54,7 @@ let made = 0;
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db); // imports data/questions too
+  await seedCurriculum(adminDb()); // imports data/questions too
 }, 600_000);
 afterAll(() => db.$disconnect());
 

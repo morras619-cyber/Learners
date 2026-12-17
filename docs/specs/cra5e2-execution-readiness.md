@@ -5,6 +5,11 @@ recovery branch was created, no backfill run, no curriculum activated, nothing d
 and no mobile branch touched. Every database result below comes from local, throwaway `*_test`
 databases.
 
+> **CRA5E.3 note.** `docs/specs/cra5e2/proposed-schema.prisma` and `docs/specs/cra5e2/run-db-compat.sh`
+> were superseded and removed in CRA5E.3: the schema is now in `prisma/schema.prisma` (release
+> candidate, CRA branch only) and the suite runner is `docs/specs/cra5e3/run-db-suite.sh`. See
+> `docs/specs/cra5e3-execution-safety.md`.
+
 Founder decisions recorded in this stage (16 December 2026):
 
 1. **Wraggies Learning Navigator**: documented as a vision only

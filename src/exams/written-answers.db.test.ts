@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { createEvent } from "@/lib/calendar";
 import { deleteChild, exportChildData } from "@/lib/child-data";
 import { giveAccountConsent } from "@/lib/consent";
@@ -34,12 +34,14 @@ import {
 } from "./practice-test";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const NOW = new Date("2027-03-01T10:00:00Z");
 const opts = { allowDraftContent: true, now: NOW };
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 beforeEach(async () => {
   await db.user.deleteMany();
@@ -157,7 +159,7 @@ describe("building a test with written answers", () => {
       orderBy: { sortOrder: "asc" },
     });
     const sample = await db.question.findFirstOrThrow({ where: { type: "type_word" } });
-    await db.question.create({
+    await fixtures.question.create({
       data: {
         objectiveId: objective.id,
         type: "type_word",
@@ -178,7 +180,7 @@ describe("building a test with written answers", () => {
       const id = await startPracticeTest(db, child, event.id, opts);
       if (id) expect((await planItems(id)).some((i) => i.written)).toBe(false);
     } finally {
-      await db.question.delete({ where: { authoredKey: "TEST-G3-W1" } });
+      await fixtures.question.delete({ where: { authoredKey: "TEST-G3-W1" } });
     }
   });
 
@@ -442,12 +444,15 @@ describe("importing written questions", () => {
   };
 
   it("loads the file again without changes, and corrects a draft's wording", async () => {
-    expect(await importWrittenFile(db, readWrittenFile(path))).toEqual({ created: 0, updated: 0 });
+    expect(await importWrittenFile(fixtures, readWrittenFile(path))).toEqual({
+      created: 0,
+      updated: 0,
+    });
     const reworded = fileWith((q) => {
       (q.en as { prompt: string }).prompt += " (reworded)";
     });
-    expect(await importWrittenFile(db, reworded)).toEqual({ created: 0, updated: 1 });
-    await importWrittenFile(db, readWrittenFile(path)); // back as it was
+    expect(await importWrittenFile(fixtures, reworded)).toEqual({ created: 0, updated: 1 });
+    await importWrittenFile(fixtures, readWrittenFile(path)); // back as it was
   });
 
   it("never changes a draft's marks, or a reviewed question", async () => {
@@ -459,16 +464,22 @@ describe("importing written questions", () => {
         (q.en as { points: string[] }).points.push("Another point");
         (q.af as { points: string[] }).points.push("Nog 'n punt");
       });
-      await expect(importWrittenFile(db, remarked)).rejects.toThrow(QuestionImportError);
+      await expect(importWrittenFile(fixtures, remarked)).rejects.toThrow(QuestionImportError);
     }
-    await db.question.update({ where: { authoredKey: first.id }, data: { status: "in_review" } });
+    await fixtures.question.update({
+      where: { authoredKey: first.id },
+      data: { status: "in_review" },
+    });
     try {
       const reworded = fileWith((q) => {
         (q.en as { prompt: string }).prompt += " (reworded)";
       });
-      await expect(importWrittenFile(db, reworded)).rejects.toThrow(QuestionImportError);
+      await expect(importWrittenFile(fixtures, reworded)).rejects.toThrow(QuestionImportError);
     } finally {
-      await db.question.update({ where: { authoredKey: first.id }, data: { status: "draft" } });
+      await fixtures.question.update({
+        where: { authoredKey: first.id },
+        data: { status: "draft" },
+      });
     }
   });
 });

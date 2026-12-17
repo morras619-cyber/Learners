@@ -87,6 +87,23 @@ test("a child follows Today's adventure; the parent turns missions off", async (
   await expect(page.getByText(/Study times saved/)).toBeVisible();
   await page.goto("/account");
   const childHref = await page.getByRole("link", { name: /Ama/ }).first().getAttribute("href");
+  // In class now, chosen by the parent, so Today's adventure has steps on any date. During
+  // school holidays a new child is correctly offered nothing new (CRA5A school calendar), and
+  // with no history there would be nothing to revise either.
+  await page.goto(childHref!);
+  await page.getByRole("link", { name: "Choose what Ama is doing in class" }).click();
+  // Four subjects, so the adventure has more choices than steps and "Something else" can swap.
+  for (const subject of [
+    "Mathematics",
+    "Natural Sciences and Technology",
+    "Social Sciences (History)",
+    "Social Sciences (Geography)",
+  ]) {
+    await page.getByLabel(subject, { exact: true }).selectOption({ index: 2 });
+  }
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved.")).toBeVisible();
+  await page.goto("/account");
 
   // The child's home: Today's adventure
   await page.getByRole("button", { name: "Set up this device for my children" }).click();

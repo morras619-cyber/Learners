@@ -29,13 +29,15 @@ import { GET as subjectRoute } from "@/app/api/mobile/v1/subjects/[code]/route";
 import { GET as topicRoute } from "@/app/api/mobile/v1/topics/[topicId]/route";
 import { ART_FORMS, type ArtForm } from "@/curriculum/art-forms";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 import { mobileSubject, mobileSubjects, mobileTopic } from "./mobile-curriculum";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 state.db = db;
 
 type Row = {
@@ -54,13 +56,13 @@ const approvedIds = new Set<string>();
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   for (let grade = 1; grade <= 7; grade++) {
     const t = await db.topic.findFirst({
       where: { grade: { number: grade }, kind: "topic", subject: { code: "MATH" } },
       orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
     });
-    await db.topic.update({ where: { id: t!.id }, data: { status: "approved" } });
+    await fixtures.topic.update({ where: { id: t!.id }, data: { status: "approved" } });
     approvedIds.add(t!.id);
   }
   const all = await db.topic.findMany({

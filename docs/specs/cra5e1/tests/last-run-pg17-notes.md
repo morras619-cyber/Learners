@@ -1,15 +1,20 @@
-# Notes on `last-run-pg17.txt` (PostgreSQL 17.12, 16 December 2026)
+# Notes on `last-run-pg17.txt` (PostgreSQL 17.12)
 
-- Server: PostgreSQL 17.12 (local throwaway instance, port 55433). Client tools: version 16
-  (`psql`, `pg_dump`, `pg_restore`), the only ones available.
-- All SQL checks passed: tests 20 (41), 40 (29), 50 (29), 60 (8), plus backfill, rollbacks and
-  roles.
-- The runner exited with 4 failures. All of them come from `pg_dump` 16 refusing to dump a 17
-  server ("server version mismatch"): database B's restore-point dump, then database D's restore,
-  digest and active-version checks, which depend on that dump.
-- Database C's `pg_dump` comparison reported "identical" only because both dumps were empty. It
-  was repeated as a catalog comparison (columns, constraints, indexes, triggers, functions, enum
-  types, default privileges, access lists): identical apart from the access lists of tables and the
-  `app` and `curriculum` schemas, which changed from empty (default: owner only) to an explicit
-  owner-only entry. Effective access is the same, and no grant to any `learners_*` role remains.
-- Outstanding: the restore rehearsal on 17 needs version 17 client tools.
+## CRA5E.3 (17 December 2026): complete, all checks passed
+
+- Server: PostgreSQL 17.12 (local throwaway instance, port 55433). Client tools: `psql`,
+  `pg_dump` and `pg_restore` 17.12 (PostgreSQL 17.12 client packages from conda-forge, unpacked
+  into a scratch folder, nothing installed system-wide; used through `PGBIN=<dir>`).
+- `last-run-pg17.txt` now holds the full CRA5E.3 run: 54 checks, **ALL ISOLATED CHECKS PASSED**,
+  including the reviewer-authentication tests (70), the restore-point dump, the restore rehearsal
+  (database D: data digests of every protected table, pre-migration schema, exactly one active
+  version) and the round-trip schema-and-grants comparison (database C), now a real `pg_dump` 17
+  comparison.
+- The CRA5E.2 outstanding item (restore rehearsal on 17 needs version 17 client tools) is closed.
+
+## CRA5E.2 (16 December 2026), superseded
+
+- Client tools were version 16 only. All SQL checks passed, but `pg_dump` 16 refused to dump the 17
+  server ("server version mismatch"), so the restore-point dump, the restore rehearsal and the
+  round-trip dump comparison could not run. The round trip was checked by a catalog comparison
+  instead (identical apart from explicit owner-only access lists; same effective access).

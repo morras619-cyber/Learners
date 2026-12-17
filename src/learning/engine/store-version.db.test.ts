@@ -5,18 +5,20 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
 import { journeyStartCheck } from "./store";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const MIX_UP = "ADDS_TOPS_AND_BOTTOMS";
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   process.env.TEACHING_ENGINE = "true";
   resetConfigForTests();
 });
@@ -32,10 +34,10 @@ describe("skill lookups stay in the active curriculum version (CRA5E.2)", () => 
       where: { code: "FR6-ADDSUB", curriculumVersion: { isActive: true } },
     });
     // A second, inactive version holding a skill with the same code, created later.
-    const other = await db.curriculumVersion.create({
+    const other = await fixtures.curriculumVersion.create({
       data: { name: "2027 CRA5E2 TEST", isActive: false },
     });
-    const twin = await db.diagnosticSkill.create({
+    const twin = await fixtures.diagnosticSkill.create({
       data: {
         curriculumVersionId: other.id,
         code: active.code,
@@ -82,7 +84,7 @@ describe("skill lookups stay in the active curriculum version (CRA5E.2)", () => 
 
     // Clean up so other files see one version only (the database is reset per file anyway).
     await db.skillJourney.deleteMany({ where: { id: journey.id } });
-    await db.diagnosticSkill.delete({ where: { id: twin.id } });
-    await db.curriculumVersion.delete({ where: { id: other.id } });
+    await fixtures.diagnosticSkill.delete({ where: { id: twin.id } });
+    await fixtures.curriculumVersion.delete({ where: { id: other.id } });
   });
 });

@@ -16,11 +16,35 @@
 --   3. learners_reviewer = verification tooling (CRA6). Reads the curriculum; may INSERT and
 --      UPDATE numeric scopes, learning skills and equivalence links. The guard triggers still
 --      decide which updates are allowed. No DELETE, no TRUNCATE, not an owner.
+--      Holding learners_reviewer alone lets a login PROPOSE records, never approve or verify them.
+--   4. Reviewer identity groups (CRA5E.3, founder decision 17 December 2026), each a member of
+--      learners_reviewer: learners_founder, learners_cra6_reviewer, learners_numeric_reviewer.
+--      The approval triggers (proposed-reviewer-authentication.sql) accept "approvedBy = founder"
+--      only from a member of learners_founder, and so on. Skill meanings: founder or cra6-reviewer
+--      only. A real reviewer login is a member of exactly one identity group.
 \set ON_ERROR_STOP on
 BEGIN;
 
-CREATE ROLE learners_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
-CREATE ROLE learners_reviewer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+-- Created only if missing (safe to repeat); an existing role with powers it must not have is refused.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+      ('learners_app', NULL::text, false), ('learners_reviewer', NULL, false),
+      ('learners_founder', 'learners_reviewer', true), ('learners_cra6_reviewer', 'learners_reviewer', true),
+      ('learners_numeric_reviewer', 'learners_reviewer', true)) AS g(name, parent, inherits)
+  LOOP
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r.name) THEN
+      -- Identity groups INHERIT, so their members receive learners_reviewer's table rights.
+      EXECUTE format('CREATE ROLE %I NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE %s NOREPLICATION NOBYPASSRLS',
+                     r.name, CASE WHEN r.inherits THEN 'INHERIT' ELSE 'NOINHERIT' END);
+      IF r.parent IS NOT NULL THEN EXECUTE format('GRANT %I TO %I', r.parent, r.name); END IF;
+    ELSIF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r.name
+                  AND (rolsuper OR rolcanlogin OR rolcreaterole OR rolcreatedb OR rolbypassrls OR rolreplication)) THEN
+      RAISE EXCEPTION 'refused: role % exists with powers a group role must not have', r.name;
+    END IF;
+  END LOOP;
+END $$;
 
 -- Nobody but the owner creates objects in these schemas.
 REVOKE CREATE ON SCHEMA app, curriculum FROM PUBLIC;
@@ -50,6 +74,8 @@ COMMIT;
 -- At execution (not here): create logins that are members of exactly one group, e.g.
 --   CREATE ROLE learners_web LOGIN PASSWORD '<from the secret store>' IN ROLE learners_app;
 --   ALTER ROLE learners_web SET statement_timeout = '30s';
+--   CREATE ROLE learners_founder_login LOGIN PASSWORD '<from the secret store>' IN ROLE learners_founder;
+-- (docs/specs/cra5e3-execution-safety.md, "Credential isolation").
 -- and give the website learners_web, keeping the owner credential for builds and migrations only.
 -- NOINHERIT on the groups does not stop members inheriting from them; members are created
 -- with the default INHERIT so the group's grants apply.

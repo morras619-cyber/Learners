@@ -46,10 +46,20 @@ model CurriculumVersion {
   isActive    Boolean  @default(false) // the version learners currently see
   createdAt   DateTime @default(now())
 
+  // CRA5E.3: registry link and lifecycle. Activation rules are in an SQL trigger.
+  registryId      String?             @unique // CurriculumVersionRecord.id
+  academicYear    Int?
+  lifecycleStatus CurriculumLifecycle @default(draft)
+  isGrandfathered Boolean             @default(false) // only the legacy 2026 row
+  recordHash      String? // SHA-256 of the registry record's frozen fields
+  approvedAt      DateTime?
+
   terms            Term[]
   topics           Topic[]
   flags            CurriculumFlag[]
   diagnosticSkills DiagnosticSkill[]
+  numericScopes    ObjectiveNumericScope[]
+  skillLinks       LearningSkillEquivalence[]
 
   @@map("curriculum_versions")
   @@schema("curriculum")
@@ -71,6 +81,8 @@ model SourceDocument {
   subjectNames    SubjectTranslation[]
   topicNames      TopicTranslation[]
   objectiveNames  ObjectiveTranslation[]
+  numericScopes   ObjectiveNumericScope[]
+  skillLinks      LearningSkillEquivalence[]
 
   @@unique([title, versionLabel])
   @@map("source_documents")
@@ -210,8 +222,11 @@ model Objective {
   names           ObjectiveTranslation[]
   skillLinks      DiagnosticSkillObjective[]
   diagnosticItems DiagnosticItem[]
+  numericScopes   ObjectiveNumericScope[]
+  learningSkills  LearningSkillEquivalence[]
 
   @@unique([curriculumVersionId, code])
+  @@unique([id, curriculumVersionId], map: "objectives_id_curriculumVersionId_key") // composite FK target
   @@index([topicId, sortOrder])
   @@index([status])
   @@map("objectives")
@@ -439,19 +454,21 @@ model DiagnosticSkill {
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
 
-  objectives DiagnosticSkillObjective[]
-  earlier    DiagnosticSkillEarlier[]   @relation("LaterSkill")
-  later      DiagnosticSkillEarlier[]   @relation("EarlierSkill")
-  learnAfter DiagnosticSkillOrder[]     @relation("LearnSkill")
-  learnFirst DiagnosticSkillOrder[]     @relation("FirstSkill")
-  items      DiagnosticItem[]
-  lessons    SkillLesson[]
-  sessions   PracticeSession[]
-  attempts   Attempt[]
-  stickers   Sticker[]
-  journeys   SkillJourney[]
+  objectives     DiagnosticSkillObjective[]
+  earlier        DiagnosticSkillEarlier[]   @relation("LaterSkill")
+  later          DiagnosticSkillEarlier[]   @relation("EarlierSkill")
+  learnAfter     DiagnosticSkillOrder[]     @relation("LearnSkill")
+  learnFirst     DiagnosticSkillOrder[]     @relation("FirstSkill")
+  items          DiagnosticItem[]
+  lessons        SkillLesson[]
+  sessions       PracticeSession[]
+  attempts       Attempt[]
+  stickers       Sticker[]
+  journeys       SkillJourney[]
+  learningSkills LearningSkillEquivalence[]
 
   @@unique([curriculumVersionId, code])
+  @@unique([id, curriculumVersionId], map: "diagnostic_skills_id_curriculumVersionId_key") // composite FK target
   @@index([topicId])
   @@map("diagnostic_skills")
   @@schema("curriculum")
@@ -1525,4 +1542,137 @@ enum NotificationKind {
   child_adventure
 
   @@schema("app")
+}
+
+// ===== CRA5E.3 release candidate: curriculum verification (migrations 20270601090000 and
+// 20270601090100). Rules Prisma cannot express (CHECKs, partial and expression unique indexes,
+// triggers, the type comment) live in the migration SQL. =====
+
+enum CurriculumLifecycle {
+  draft
+  in_review
+  approved
+  retired
+
+  @@schema("curriculum")
+}
+
+enum NumericVerification {
+  unverified
+  verified
+  rejected
+
+  @@schema("curriculum")
+}
+
+/// Which numbers an objective may use, per term (CRA6 numeric verification). Never deleted;
+/// a verified row is frozen (SQL trigger). One live row per objective, skill, operation and term
+/// (partial unique index in SQL).
+model ObjectiveNumericScope {
+  id                  String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  objectiveId         String              @db.Uuid
+  curriculumVersionId String              @db.Uuid
+  numericSkill        String // whole_numbers | fractions | decimals | percentages | money | notation (CHECK)
+  operation           String
+  termNumber          Int // 1-4 (CHECK)
+  verification        NumericVerification @default(unverified)
+  sourceDocumentId    String?             @db.Uuid
+  sourcePage          Int?
+  evidence            String? // complete docs/ or data/ file path (CHECK)
+  verifiedAt          DateTime?
+  verifiedBy          String? // a reviewer ROLE, never a name (CHECK)
+  rejectionReason     String?
+  reviewedByLogin     String? // set by the database: the login that verified or rejected (trigger)
+  createdAt           DateTime            @default(now())
+
+  objective         Objective         @relation(fields: [objectiveId, curriculumVersionId], references: [id, curriculumVersionId], onDelete: Restrict, onUpdate: Restrict, map: "objective_numeric_scopes_objective_version_fkey")
+  curriculumVersion CurriculumVersion @relation(fields: [curriculumVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "objective_numeric_scopes_version_fkey")
+  sourceDocument    SourceDocument?   @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "objective_numeric_scopes_source_fkey")
+
+  @@index([curriculumVersionId, numericSkill], map: "objective_numeric_scopes_version_skill_idx")
+  @@map("objective_numeric_scopes")
+  @@schema("curriculum")
+}
+
+enum LearningSkillStatus {
+  proposed
+  active
+  deprecated
+
+  @@schema("curriculum")
+}
+
+/// Read as: <curriculum row> IS <relation> <learning skill>. same_skill = evidence eligibility,
+/// never automatic mastery transfer; narrower = partial evidence; broader = needs more specific
+/// evidence; overlaps = no mastery inferred. (Full text: COMMENT ON TYPE in the SQL.)
+enum EquivalenceRelation {
+  same_skill
+  narrower
+  broader
+  overlaps
+
+  @@schema("curriculum")
+}
+
+enum EquivalenceVerification {
+  proposed
+  verified
+  rejected
+
+  @@schema("curriculum")
+}
+
+/// A permanent learning skill, independent of any curriculum version. Approved by a curriculum
+/// reviewer role with evidence; once approved its meaning is frozen (SQL trigger).
+model LearningSkill {
+  id              String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  skillKey        String              @unique(map: "learning_skills_key_unique") // "maths.fractions.compare"
+  subjectCode     String
+  title           String
+  description     String
+  status          LearningSkillStatus @default(proposed)
+  successorId     String?             @db.Uuid
+  approvedAt      DateTime?
+  approvedBy      String? // cra6-reviewer | founder (CHECK; the login must hold that role)
+  reviewEvidence  String?
+  approvedByLogin String? // set by the database: the login that approved (trigger)
+  createdAt       DateTime            @default(now())
+
+  successor    LearningSkill?             @relation("SkillSuccessor", fields: [successorId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "learning_skills_successor_fkey")
+  predecessors LearningSkill[]            @relation("SkillSuccessor")
+  links        LearningSkillEquivalence[]
+
+  @@map("learning_skills")
+  @@schema("curriculum")
+}
+
+/// A link from one curriculum row (an objective or a diagnostic skill, in its own version) to a
+/// learning skill. Never deleted; same subject only; verified links need an approved skill (SQL).
+model LearningSkillEquivalence {
+  id                  String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  learningSkillId     String                  @db.Uuid
+  sourceKind          String // objective | diagnostic_skill (CHECK)
+  objectiveId         String?                 @db.Uuid
+  diagnosticSkillId   String?                 @db.Uuid
+  curriculumVersionId String                  @db.Uuid
+  relation            EquivalenceRelation
+  verification        EquivalenceVerification @default(proposed)
+  sourceDocumentId    String?                 @db.Uuid
+  sourcePage          Int?
+  evidence            String?
+  verifiedAt          DateTime?
+  verifiedBy          String?
+  rejectionReason     String?
+  reviewedByLogin     String? // set by the database: the login that verified or rejected (trigger)
+  createdAt           DateTime                @default(now())
+
+  learningSkill     LearningSkill     @relation(fields: [learningSkillId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "learning_skill_equivalences_skill_fkey")
+  objective         Objective?        @relation(fields: [objectiveId, curriculumVersionId], references: [id, curriculumVersionId], onDelete: Restrict, onUpdate: Restrict, map: "learning_skill_equivalences_objective_fkey")
+  diagnosticSkill   DiagnosticSkill?  @relation(fields: [diagnosticSkillId, curriculumVersionId], references: [id, curriculumVersionId], onDelete: Restrict, onUpdate: Restrict, map: "learning_skill_equivalences_diagnostic_fkey")
+  curriculumVersion CurriculumVersion @relation(fields: [curriculumVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "learning_skill_equivalences_version_fkey")
+  sourceDocument    SourceDocument?   @relation(fields: [sourceDocumentId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "learning_skill_equivalences_source_fkey")
+
+  @@index([learningSkillId], map: "learning_skill_equivalences_skill_idx")
+  @@map("learning_skill_equivalences")
+  @@schema("curriculum")
 }

@@ -58,19 +58,21 @@ import { POST as journeyLesson } from "@/app/api/mobile/v1/journeys/[sessionId]/
 import { scriptedDxAnswer } from "@/diagnosis/checkup";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
 import { parentLearningInsights } from "@/lib/mobile-parent-insights";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 state.db = db;
 let made = 0;
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 }, 600_000);
 beforeEach(() => {
   state.allowDraft = true;
@@ -442,13 +444,13 @@ describe("phone check-ups", () => {
       where: { skillId: skill.id, explanation: 2 },
       select: { id: true, status: true },
     });
-    await db.skillLesson.updateMany({
+    await fixtures.skillLesson.updateMany({
       where: { id: { in: second.map((l) => l.id) } },
       data: { status: "retired" },
     });
     onTestFinished(async () => {
       for (const l of second)
-        await db.skillLesson.update({ where: { id: l.id }, data: { status: l.status } });
+        await fixtures.skillLesson.update({ where: { id: l.id }, data: { status: l.status } });
     });
     const way2 = await (await lessonRoute(get(kid.token, `${URL_}?way=2`), kp(skill.id))).json();
     expect(way2).toMatchObject({ explanation: 1, hasOtherWay: false });

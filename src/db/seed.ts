@@ -10,6 +10,8 @@ import type { Prisma } from "@/generated/prisma/client";
 import { importTopicMap } from "@/curriculum/import";
 import { importNames, readNamesFile } from "@/curriculum/names";
 import { readTopicMap } from "@/curriculum/topic-map";
+import { CURRICULUM_VERSION_REGISTRY } from "@/curriculum/version-registry-data";
+import { versionRecordHash } from "@/curriculum/version-record-hash";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
 import { importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
 import { importQuestionFile, readQuestionFile } from "@/questions/import";
@@ -210,10 +212,37 @@ export async function seedCurriculum(
   if (!anyActive) {
     await db.curriculumVersion.update({
       where: { name: ACTIVE_VERSION },
-      data: { isActive: true },
+      data: { isActive: true, ...legacyActivationFacts(ACTIVE_VERSION) },
     });
   }
   return { updated };
+}
+
+/** The registry record of the legacy "2026 ATP" database row (CRA5B/CRA5E). */
+export const LEGACY_REGISTRY_ID = "legacy-2026-atp-db";
+
+/**
+ * A curriculum version may only become active if it is approved or is the grandfathered legacy
+ * record (activation guard, prisma/migrations/20270601090100_curriculum_activation_guard). On a
+ * brand-new database the seed activates "2026 ATP" with the same facts the backfill gives the
+ * existing hosted row (docs/specs/cra5e1/proposed-backfill.sql), so both end up identical.
+ * The seed only does this when NO version is active, i.e. on a fresh database; it never changes
+ * an existing active row. Any other version name is refused here: it must be approved first.
+ */
+export function legacyActivationFacts(dbName: string) {
+  const record = CURRICULUM_VERSION_REGISTRY.find((r) => r.dbName === dbName);
+  if (!record || record.id !== LEGACY_REGISTRY_ID) {
+    throw new Error(
+      `Refusing to activate curriculum version "${dbName}": only an approved version or the legacy 2026 record can be activated.`,
+    );
+  }
+  return {
+    registryId: record.id,
+    academicYear: record.academicYear,
+    lifecycleStatus: record.status,
+    isGrandfathered: true,
+    recordHash: versionRecordHash(record),
+  };
 }
 
 export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: boolean }) {

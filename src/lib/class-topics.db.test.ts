@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { exportChildData } from "./child-data";
 import {
   classTopicChoices,
@@ -21,7 +21,7 @@ const db = testDb();
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
 });
 beforeEach(async () => {
   await db.user.deleteMany();

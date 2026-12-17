@@ -46,7 +46,13 @@ RESET ROLE;
 -- ===== learners_reviewer: verification tooling =====
 SET ROLE learners_reviewer;
 SELECT harness.expect_ok($s$INSERT INTO curriculum.objective_numeric_scopes (id, "objectiveId", "curriculumVersionId", "numericSkill", operation, "termNumber") VALUES ('00000000-0000-4000-8004-000000000010', '00000000-0000-4000-8000-000000000042', '00000000-0000-4000-8000-000000000010', 'decimals', 'comparing', 3)$s$);
+-- Holding learners_reviewer alone is not enough to verify (CRA5E.3): it needs the identity group.
+SELECT harness.expect_fail($s$UPDATE curriculum.objective_numeric_scopes SET verification = 'verified', "sourceDocumentId" = '00000000-0000-4000-8000-000000000003', "sourcePage" = 5, evidence = 'docs/specs/cra5e1/tests/fixture-evidence.md', "verifiedAt" = now(), "verifiedBy" = 'numeric-reviewer' WHERE id = '00000000-0000-4000-8004-000000000010'$s$, 'needs the authenticated learners_numeric_reviewer database role');
+RESET ROLE;
+SET ROLE learners_numeric_reviewer;
 SELECT harness.expect_ok($s$UPDATE curriculum.objective_numeric_scopes SET verification = 'verified', "sourceDocumentId" = '00000000-0000-4000-8000-000000000003', "sourcePage" = 5, evidence = 'docs/specs/cra5e1/tests/fixture-evidence.md', "verifiedAt" = now(), "verifiedBy" = 'numeric-reviewer' WHERE id = '00000000-0000-4000-8004-000000000010'$s$);
+RESET ROLE;
+SET ROLE learners_reviewer;
 -- The guards still apply to the reviewer.
 SELECT harness.expect_fail($s$UPDATE curriculum.objective_numeric_scopes SET "sourcePage" = 6 WHERE id = '00000000-0000-4000-8004-000000000010'$s$, 'can only be rejected');
 SELECT harness.expect_fail($s$DELETE FROM curriculum.objective_numeric_scopes WHERE id = '00000000-0000-4000-8004-000000000010'$s$, 'permission denied');

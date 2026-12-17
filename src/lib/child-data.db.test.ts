@@ -3,7 +3,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, startPractice, submitAnswer, submitHelp } from "@/practice/session";
 import { ConfirmationMismatchError, deleteChild, exportChildData } from "./child-data";
@@ -61,7 +61,7 @@ const childRows = async (childId: string) => ({
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   multiplicationId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },

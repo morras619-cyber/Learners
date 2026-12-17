@@ -3,7 +3,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "./numbers";
 import {
   practiceView,
@@ -18,6 +18,8 @@ import {
 import { XP_DAILY_CAP, XP_SESSION_COMPLETED } from "./xp";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const DRAFTS = { allowDraftContent: true };
 
 let multiplicationId = "";
@@ -91,7 +93,7 @@ async function playSession(
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db);
+  await seedCurriculum(adminDb());
   multiplicationId = (
     await db.topic.findFirstOrThrow({
       where: { code: "G4-T1-05", curriculumVersion: { isActive: true } },
@@ -106,16 +108,16 @@ beforeAll(async () => {
   // The level and mastery tests need a topic where every answer lands on one objective:
   // retire every other Grade 4 fractions question in this test database (retired questions
   // are never practised; re-running the import leaves their status alone).
-  await db.question.updateMany({
+  await fixtures.question.updateMany({
     where: { objective: { topic: { code: "G4-T3-02" } }, templateKey: { not: "add-fractions" } },
     data: { status: "retired" },
   });
 });
 beforeEach(async () => {
   await db.learnerProfile.deleteMany(); // cascades to sessions, attempts, mastery, XP
-  await db.topic.updateMany({ data: { status: "draft" } });
-  await db.objective.updateMany({ data: { status: "draft" } });
-  await db.question.updateMany({
+  await fixtures.topic.updateMany({ data: { status: "draft" } });
+  await fixtures.objective.updateMany({ data: { status: "draft" } });
+  await fixtures.question.updateMany({
     where: { status: { not: "retired" } },
     data: { status: "draft" },
   });
@@ -194,10 +196,10 @@ describe("starting practice", () => {
     const q = await db.question.findFirstOrThrow({
       where: { objective: { topicId: multiplicationId } },
     });
-    await db.question.update({ where: { id: q.id }, data: { status: "approved" } });
-    await db.objective.update({ where: { id: q.objectiveId }, data: { status: "approved" } });
+    await fixtures.question.update({ where: { id: q.id }, data: { status: "approved" } });
+    await fixtures.objective.update({ where: { id: q.objectiveId }, data: { status: "approved" } });
     expect(await startPractice(db, learner, multiplicationId, off)).toBeNull(); // topic still draft
-    await db.topic.update({ where: { id: multiplicationId }, data: { status: "approved" } });
+    await fixtures.topic.update({ where: { id: multiplicationId }, data: { status: "approved" } });
 
     const id = await startPractice(db, learner, multiplicationId, off);
     const items = (await plan(id!)) as unknown as { questionId: string }[];
@@ -586,17 +588,17 @@ describe("finishing, mastery and XP", () => {
 describe("loading question templates", () => {
   it("can be run again without changing anything", async () => {
     const before = await db.question.count();
-    await seedCurriculum(db);
+    await seedCurriculum(adminDb());
     expect(await db.question.count()).toBe(before);
   });
 
   it("refuses to overwrite settings that were changed, instead of silently replacing them", async () => {
     const q = await db.question.findFirstOrThrow({ where: { templateKey: "multiply" } });
-    await db.question.update({
+    await fixtures.question.update({
       where: { id: q.id },
       data: { params: { ...(q.params as object), max: 1 } },
     });
-    await expect(seedCurriculum(db)).rejects.toThrow(/settings differ/);
-    await db.question.update({ where: { id: q.id }, data: { params: q.params as object } });
+    await expect(seedCurriculum(adminDb())).rejects.toThrow(/settings differ/);
+    await fixtures.question.update({ where: { id: q.id }, data: { params: q.params as object } });
   });
 });

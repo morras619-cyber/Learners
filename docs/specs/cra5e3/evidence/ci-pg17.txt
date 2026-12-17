@@ -1,0 +1,37 @@
+# Complete CI suite, CRA5E.3, 17 December 2026, local PostgreSQL 17.12 (port 55433), CI-like settings
+# (APP_ENV=test, owner login as in .github/workflows/ci.yml, Mailpit for e-mail, Playwright Chromium).
+# Compact extract; full logs kept out of the repository.
+
+## Run 1: npm run ci (format:check, lint, typecheck, test, build, test:e2e)
+PostgreSQL server: 17.12
+start 2026-12-17T02:30:18Z
+format:check passed; lint passed; typecheck passed (each step ran before test)
+ Test Files  144 passed (144)
+      Tests  4311 passed (4311)
+   Duration  2417.40s (tests 99%, import 1%)
+✓ Compiled successfully in 10.7s
+✓ Generating static pages using 3 workers (67/67) in 889ms
+end 2026-12-17T03:13:59Z
+npm run ci exit=1
+test:e2e: 64 failed, 3 passed - every failure 'browserType.launch: Executable doesn't exist'
+(this container's preinstalled Chromium build differs from the project's Playwright; the config's
+PW_CHROMIUM_PATH setting is the documented fix). Not a test or application failure.
+
+## Run 2: test:e2e with PW_CHROMIUM_PATH=/opt/pw-browsers/chromium, same database
+64 passed, 3 failed:
+- 2 admin log-in tests: 'Better Auth: invalid tag' - the demo admin's two-step secret had been stored
+  under the AUTH_SECRET of run 1 and this run used a new random one (local runner error; CI uses one fixed
+  secret). Passed in run 3 with one fixed secret.
+- e2e/daily-missions.spec.ts: no 'Today's adventure' card. Cause: since CRA5A (commit ce5de57, school
+  calendar) a new child is offered nothing new during school holidays, and 17 December is a holiday; the
+  test assumed a school day. Test fixed (the parent first marks four 'in class now' topics, so the
+  adventure has steps on any date). No application change.
+
+## Run 3: test:e2e on a freshly migrated learners_test, one fixed AUTH_SECRET, fixed missions test
+fresh learners_test, migrations: 37
+start 2026-12-17T03:29:17Z
+  67 passed (5.1m)
+end 2026-12-17T03:34:26Z
+npm run test:e2e exit=0
+
+## After the test fix: format:check, lint, typecheck (whole project) all exit 0

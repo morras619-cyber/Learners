@@ -4,7 +4,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
-import { resetDb, testDb } from "@/db/test-helpers";
+import { adminDb, resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "@/practice/numbers";
 import {
   practiceView,
@@ -25,6 +25,8 @@ import {
 import { WRITTEN_DB_TYPES } from "./written";
 
 const db = testDb();
+// Curriculum is read-only to the website role: fixtures and imports go through the privileged test connection.
+const fixtures = adminDb();
 const DRAFTS = { allowDraftContent: true };
 const NST = "data/questions/nst/grade6.json";
 let photosynthesisId = "";
@@ -68,7 +70,7 @@ async function sessionUpTo(
 
 beforeAll(async () => {
   await resetDb(db);
-  await seedCurriculum(db); // imports data/questions too
+  await seedCurriculum(adminDb()); // imports data/questions too
   photosynthesisId = (
     await db.topic.findFirstOrThrow({
       where: { code: "NST-G6-T1-01", curriculumVersion: { isActive: true } },
@@ -114,42 +116,53 @@ describe("importing question files", () => {
       mixUpText: { PLANTS_FEED_FROM_SOIL: { en: expect.any(String), af: expect.any(String) } },
     });
     // Importing again changes nothing.
-    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 0, retired: 0 });
+    expect(await importQuestionFile(fixtures, file())).toEqual({
+      created: 0,
+      reworded: 0,
+      retired: 0,
+    });
   });
 
   it("keeps the status of a stored question (a reviewer's decision stays)", async () => {
-    await db.question.update({
+    await fixtures.question.update({
       where: { authoredKey: "NST-G6-T1-01-01-Q1" },
       data: { status: "approved" },
     });
-    await importQuestionFile(db, file());
+    await importQuestionFile(fixtures, file());
     const q = await db.question.findUniqueOrThrow({ where: { authoredKey: "NST-G6-T1-01-01-Q1" } });
     expect(q.status).toBe("approved");
-    await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
+    await fixtures.question.update({ where: { id: q.id }, data: { status: "draft" } });
   });
 
   it("corrects the wording of a draft question, keeping how it is marked", async () => {
     const f = file();
     const q0 = f.questions[0];
     f.questions[0] = { ...q0, af: { ...q0.af, prompt: `${q0.af.prompt} (reworded)` } };
-    expect(await importQuestionFile(db, f)).toEqual({ created: 0, reworded: 1, retired: 0 });
+    expect(await importQuestionFile(fixtures, f)).toEqual({ created: 0, reworded: 1, retired: 0 });
     const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: q0.id } });
     expect(stored.content).toMatchObject({ af: { prompt: `${q0.af.prompt} (reworded)` } });
     expect(stored.status).toBe("draft");
     // Back to the file's wording.
-    expect(await importQuestionFile(db, file())).toEqual({ created: 0, reworded: 1, retired: 0 });
+    expect(await importQuestionFile(fixtures, file())).toEqual({
+      created: 0,
+      reworded: 1,
+      retired: 0,
+    });
   });
 
   it("never rewords a reviewed question, and never changes how a question is marked", async () => {
     const q0 = file().questions[0];
-    await db.question.update({ where: { authoredKey: q0.id }, data: { status: "in_review" } });
+    await fixtures.question.update({
+      where: { authoredKey: q0.id },
+      data: { status: "in_review" },
+    });
     const f = file();
     f.questions[0] = { ...q0, en: { ...q0.en, prompt: "Reworded?" } };
-    await expect(importQuestionFile(db, f)).rejects.toThrow(/never changed by an import/);
-    await db.question.update({ where: { authoredKey: q0.id }, data: { status: "draft" } });
+    await expect(importQuestionFile(fixtures, f)).rejects.toThrow(/never changed by an import/);
+    await fixtures.question.update({ where: { authoredKey: q0.id }, data: { status: "draft" } });
     const g = file();
     g.questions[0] = { ...q0, answer: q0.answer === "b" ? "a" : "b" };
-    await expect(importQuestionFile(db, g)).rejects.toThrow(QuestionImportError);
+    await expect(importQuestionFile(fixtures, g)).rejects.toThrow(QuestionImportError);
     const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: q0.id } });
     expect(stored.content).toMatchObject({ answer: q0.answer, en: { prompt: q0.en.prompt } });
   });
@@ -164,7 +177,7 @@ describe("importing question files", () => {
     ] as const) {
       // One question only, so no replacement ("superseded") entries from the real file.
       const f = parseQuestionFile({ ...file(), questions: [{ ...q, objective }], superseded: [] });
-      await expect(importQuestionFile(db, f)).rejects.toThrow(problem);
+      await expect(importQuestionFile(fixtures, f)).rejects.toThrow(problem);
     }
     expect(await db.question.count()).toBe(before);
   });
