@@ -10,11 +10,15 @@ const auditDir = "docs/mobile/reading-genre-audit/rg2";
 const subjects = ["afrfal", "engfal", "enghl", "afrhl"];
 const frozenRecords = subjects.flatMap((s) => read(auditDir + "/" + s + ".json").records);
 // WUI3R: passages added to the authoritative bank after the RG2C freeze. Registered (fingerprints
-// checked below) but pending independent genre review and outside every presentation rollout.
+// checked below) and outside every presentation rollout. R0 (17 December 2026): ChatGPT accepted
+// every genre and subtype; they stay off the new layouts until a separate visual review.
 const additions = read(auditDir + "/integration-additions.json").records;
 for (const r of additions) {
-  assert.equal(r.verification, "integration_reconciled_pending_review", r.passageId);
-  assert.equal(r.review, "genre_classified_pending_independent_review", r.passageId);
+  assert.equal(r.verification, "targeted_genre_reviewed", r.passageId);
+  assert.equal(r.review, "genre_reviewed_not_runtime_approved", r.passageId);
+  assert.equal(r.independentGenreReview?.decision, "genre_and_subtype_accepted", r.passageId);
+  assert.equal(r.runtimeEligible, false, r.passageId);
+  assert.equal(r.visualReview, "not_started", r.passageId);
   assert.equal(r.illustration, null, r.passageId);
 }
 const records = [...frozenRecords, ...additions];
@@ -93,7 +97,7 @@ for (const a of art) {
 assert.equal(art.length, 31);
 console.log("RG2A integrity verified:", {
   passages: records.length,
-  pendingIndependentReview: additions.length,
+  genreReviewedNotRuntimeApproved: additions.length,
   questionIds: qids.size,
   artwork: art.length,
 });

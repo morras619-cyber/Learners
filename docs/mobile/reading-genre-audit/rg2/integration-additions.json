@@ -1,5 +1,5 @@
 {
-  "version": "RG2-additions-v1",
+  "version": "RG2-additions-v2",
   "batch": "WUI3R-integration-reconciliation",
   "scope": "Passages present in integration's authoritative bank but absent from the RG2C freeze. Registered so the integrity check covers every passage. Not part of any genre rollout: they keep the existing reading renderer.",
   "records": [
@@ -12,7 +12,7 @@
       "title": "Die stalletjie",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T1-02-01-Q6", "AFRFAL-G7-T1-02-01-Q7", "AFRFAL-G7-T1-02-01-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -32,12 +32,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "f80c70a671ef50a28eb2652355067f9a5cb1be956f6313f83a7381ebf7219b87",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "328c08959ffc627a6690fba9dd2d09c038b81dcd2391203b5ac1deb30eeb755a"
+      "questionSetSha256": "328c08959ffc627a6690fba9dd2d09c038b81dcd2391203b5ac1deb30eeb755a",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-BAL-AF",
@@ -48,7 +55,7 @@
       "title": "Die nuwe bal",
       "genre": "story",
       "subtype": "short_narrative",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T1-02-04-Q7", "AFRFAL-G7-T1-02-04-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -64,12 +71,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "fc31aeb06d4f07906b0e3dc8dcc52806da1618e5b5c8e2a4cf57a9a51b17f04c",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "18c86298e7f9f847727edb48d57defb2484f6c21f44052d081386e56b36d7f0a"
+      "questionSetSha256": "18c86298e7f9f847727edb48d57defb2484f6c21f44052d081386e56b36d7f0a",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-BERIG-AF",
@@ -80,7 +94,7 @@
       "title": "Fietse vir almal",
       "genre": "newspaper",
       "subtype": null,
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T1-02-05-Q6", "AFRFAL-G7-T1-02-05-Q7", "AFRFAL-G7-T1-02-05-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -100,12 +114,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "a7913320df0a8df976cb3d015af525763bc8e219d55a71c1762d6e2e39c0f13d",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "d6db269ec27c4c5cccff254d356e92b3327de36d3737924147ff9fa29c9cd717"
+      "questionSetSha256": "d6db269ec27c4c5cccff254d356e92b3327de36d3737924147ff9fa29c9cd717",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-NUUS-AF",
@@ -116,7 +137,7 @@
       "title": "TV-nuusbulletin: Nuus om sewe",
       "genre": "broadcast",
       "subtype": "television_news_script",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T2-02-01-Q6", "AFRFAL-G7-T2-02-01-Q7"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -132,12 +153,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "2b88d1d1f4f53da87f9356b141f16b66577737b8b34f071f7131709a1dc7e08d",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "eb17db4dc0d82f5f5641a6de16770c6f4fa5cd6b017a192b91dfbaa618922c47"
+      "questionSetSha256": "eb17db4dc0d82f5f5641a6de16770c6f4fa5cd6b017a192b91dfbaa618922c47",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-SPOTPRENT-AF",
@@ -148,7 +176,7 @@
       "title": "Spotprent: Spitsuur",
       "genre": "cartoon",
       "subtype": null,
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T2-02-03-Q6", "AFRFAL-G7-T2-02-03-Q7", "AFRFAL-G7-T2-02-03-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -168,12 +196,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "dd3c8d121f738d98f2352177fda9f27a22509930d6d4159731b400ba1089c7e6",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "18e208bc2df8665496b43fce8551d36a30077de586e38e27b1556316d0fa079a"
+      "questionSetSha256": "18e208bc2df8665496b43fce8551d36a30077de586e38e27b1556316d0fa079a",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-AANLYN-AF",
@@ -184,7 +219,7 @@
       "title": "Aanlyn vorm: Aansoek om 'n biblioteekkaart",
       "genre": "form",
       "subtype": "online_application_form",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T2-02-04-Q7", "AFRFAL-G7-T2-02-04-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -200,12 +235,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "57e5c89b4bf60eeb825432c66175a7f0d55b53f895d3c6506e7cb71495ebee0b",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "3b700294a7d4e36545f927ed30327f70f599ffeaf3ea9aacfb650545c710f261"
+      "questionSetSha256": "3b700294a7d4e36545f927ed30327f70f599ffeaf3ea9aacfb650545c710f261",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-GEDIG-AF",
@@ -216,7 +258,7 @@
       "title": "Middagstorm",
       "genre": "poetry",
       "subtype": null,
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T3-02-01-Q7", "AFRFAL-G7-T3-02-01-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -232,12 +274,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "de59a61dfa395e755db986b48b67be6983bed4e13562fe550dcc75bb3d23b64b",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "115712c757a86fbbba92d525ea8763e397a77df45d9ff61464000d1f81d19ad9"
+      "questionSetSha256": "115712c757a86fbbba92d525ea8763e397a77df45d9ff61464000d1f81d19ad9",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-JAKKALS-AF",
@@ -248,7 +297,7 @@
       "title": "Die rooijakkals: feite en fabels",
       "genre": "information",
       "subtype": "contextual_cultural_exposition",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T3-02-02-Q6", "AFRFAL-G7-T3-02-02-Q7", "AFRFAL-G7-T3-02-02-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -268,12 +317,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "d2c485897c32f2a0e165a9838dd1bc879a63bfdf6a43f0bc8742465f15f557bf",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "b6ef0bca7bd01451ea32b43cca6230c9c005a6f9bd53018b219d20f50c31e2a4"
+      "questionSetSha256": "b6ef0bca7bd01451ea32b43cca6230c9c005a6f9bd53018b219d20f50c31e2a4",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-RUBRIEK-AF",
@@ -284,7 +340,7 @@
       "title": "Rubriek: Skryf 'n volksverhaal",
       "genre": "rubric",
       "subtype": null,
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T3-02-03-Q6", "AFRFAL-G7-T3-02-03-Q7", "AFRFAL-G7-T3-02-03-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -304,12 +360,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "48ce422cc9bb2a102e25491b1264315e446cd73088abaebb34b72a917e9137de",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "8d1f09f55ac4a942057e2cdb59061503561a0ef50e51c0969014174e076bd159"
+      "questionSetSha256": "8d1f09f55ac4a942057e2cdb59061503561a0ef50e51c0969014174e076bd159",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-TWIETS-AF",
@@ -320,7 +383,7 @@
       "title": "Twiets oor die skoonmaakdag",
       "genre": "social_media",
       "subtype": "posts_with_notice_and_reply",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T3-02-05-Q7", "AFRFAL-G7-T3-02-05-Q8"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -336,12 +399,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "6b2e9d80ec80f585b434b26cb88ea975ae87680f4d716a13844a4bb0d06bb92d",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "0a378af5f070856a7f42ef269c207d8bdd9bf89af9f900255cc11ce930c226a4"
+      "questionSetSha256": "0a378af5f070856a7f42ef269c207d8bdd9bf89af9f900255cc11ce930c226a4",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-STROOIBILJET-AF",
@@ -352,7 +422,7 @@
       "title": "Strooibiljet: Koekverkoping",
       "genre": "notice",
       "subtype": "event_flyer",
-      "review": "genre_classified_pending_independent_review",
+      "review": "genre_reviewed_not_runtime_approved",
       "questionIds": ["AFRFAL-G7-T4-02-03-Q6", "AFRFAL-G7-T4-02-03-Q7"],
       "writtenQuestionIds": [],
       "questionSources": [
@@ -368,12 +438,19 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "85005906928f07c8d6341655c964f0089093feee44fad93920ba53e6429abbcc",
-      "verification": "integration_reconciled_pending_review",
+      "verification": "targeted_genre_reviewed",
       "runtimeEligible": false,
       "semanticDecision": "Classified by Claude from integration's full passage text and linked questions during WUI3R; independent (ChatGPT) genre review still required before any presentation rollout.",
       "semanticReviewBatch": "WUI3R-integration-reconciliation",
       "visualReview": "not_started",
-      "questionSetSha256": "1f4e4c127952ac12bf5f48d612950ae42a3f55eef1f239e4b7bb3a9f1614dcb7"
+      "questionSetSha256": "1f4e4c127952ac12bf5f48d612950ae42a3f55eef1f239e4b7bb3a9f1614dcb7",
+      "independentGenreReview": {
+        "reviewer": "ChatGPT (independent educational QA)",
+        "recordedBy": "Claude, on the founder's instruction",
+        "date": "2026-12-17",
+        "decision": "genre_and_subtype_accepted",
+        "note": "The founder's message reported 28 associated questions; the bank links 27 questions to these 11 passages (no written questions). Count difference recorded for ChatGPT to confirm; it does not change any classification."
+      }
     }
   ]
 }
