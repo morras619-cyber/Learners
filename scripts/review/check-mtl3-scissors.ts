@@ -40,14 +40,14 @@ async function main(){
    await focus("goal",["operator","first-numerator"]);await geometry(page,{remaining:[6,5],reference:[3,1]},0);await audit("goal");
    await click("next");await focus("compare",["first-denominator","second-denominator"]);await click("next");await focus("predict",["factor","second-denominator"]);
    await click("predict-3");assert(await page.getByTestId("next").count()===0,"wrong prediction advanced");await click("predict-2");await click("next");
-   await focus("cutting",["second-denominator"],["first-numerator","first-denominator"]);await click("split");
+   await focus("cutting",["second-denominator"],["first-numerator","first-denominator"]);assert(await page.locator("[data-cut-guide=true]").count()===3,"third partition guides missing");await click("split");assert(await page.locator("[data-cut-guide=true]").count()===0,"guide remains after cut");
    await focus("renamed",["scaled-numerator","scaled-denominator","converted-numerator","converted-denominator"]);await geometry(page,{remaining:[6,5],reference:[6,2]},0);await audit("rename");
    await click("next");await focus("removing",["first-numerator","second-numerator","operator"],["first-denominator","second-denominator"]);
    await geometry(page,{remaining:[6,5],reference:[6,2],removed:[6,0]},1);await click("remove");
    await geometry(page,{remaining:[6,4],reference:[6,2],removed:[6,1]},1);await audit("remove-one");await click("remove");
    await geometry(page,{remaining:[6,3],reference:[6,2],removed:[6,2]},0);await focus("removed",["result-numerator"],["result-denominator"]);await audit("remove-two");
    await click("next");await click("bigger");assert(await page.getByTestId("next").count()===0,"wrong sense check advanced");await click("smaller");await focus("checked",["reverse","result-numerator","removed-numerator"]);await click("next");
-   await focus("guidedStart",["first-denominator","second-denominator"]);await click("guided-split");await focus("guidedRemove",["first-numerator","second-numerator"],["first-denominator","second-denominator"]);
+   await focus("guidedStart",["first-denominator","second-denominator"]);assert(await page.locator("[data-cut-guide=true]").count()===2,"half partition guides missing");await click("guided-split");await focus("guidedRemove",["first-numerator","second-numerator"],["first-denominator","second-denominator"]);
    await geometry(page,{remaining:[4,3],reference:[4,2],removed:[4,0]},1);await click("guided-remove");await click("guided-remove");
    await geometry(page,{remaining:[4,1],reference:[4,2],removed:[4,2]},0);await click("guided-2");assert(await page.getByTestId("next").count()===0,"wrong guided answer advanced");await click("guided-1");await focus("guidedDone",["result-numerator"],["result-denominator"]);await audit("guided");
    await click("next");assert(await page.getByTestId("spotlight").count()===0&&await page.locator("svg").count()===0,"teaching clues in independent check");await audit("independent");
