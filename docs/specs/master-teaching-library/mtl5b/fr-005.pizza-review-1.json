@@ -1424,7 +1424,56 @@
           "d": "6"
         }
       ],
-      "objects": [],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
       "attention": [
         {
           "role": "focus",
@@ -1500,7 +1549,8 @@
             "af": "Twee sesdes"
           }
         }
-      ]
+      ],
+      "presentation": "comparison-only"
     },
     {
       "id": "sense-coach",
@@ -1539,7 +1589,56 @@
           "d": "6"
         }
       ],
-      "objects": [],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
       "attention": [],
       "action": {
         "id": "continue",
@@ -1583,7 +1682,8 @@
             "af": "Twee sesdes"
           }
         }
-      ]
+      ],
+      "presentation": "comparison-only"
     },
     {
       "id": "checked",
