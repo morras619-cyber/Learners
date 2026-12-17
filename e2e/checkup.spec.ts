@@ -93,7 +93,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
 
   // Another child cannot open Zola's check-up.
   await page.goto("/kids/home");
-  await page.getByRole("button", { name: "Log out" }).click();
+  await page.getByRole("button", { name: "Log out" }).first().click();
   await childLogsIn(page, "Musa", "1470");
   await page.goto(sessionUrl);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();

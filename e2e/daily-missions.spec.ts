@@ -95,7 +95,7 @@ test("a child follows Today's adventure; the parent turns missions off", async (
   for (const d of "1357") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home$/);
   await expect(visible(page, "Today's adventure").first()).toBeVisible();
-  await visible(page, "Let's go").click();
+  await visible(page, "Let's go").first().click();
   await expect(page).toHaveURL(/\/kids\/mission$/);
   await expect(visible(page, "Here's your adventure for today!")).toBeVisible();
   await expect(visible(page, /^\d+ steps? · about \d+ minutes/).first()).toBeVisible();
@@ -153,7 +153,7 @@ test("a child follows Today's adventure; the parent turns missions off", async (
   await check(page, "end of adventure");
   await bigTargets(page, "end of adventure");
   await page.goto("/kids/home");
-  await expect(visible(page, "Adventure done!")).toBeVisible();
+  await expect(visible(page, "Adventure done!").first()).toBeVisible();
 
   // The parent: today's steps with reasons, the last 14 days, and the switch
   await logIn(page, email);
@@ -178,7 +178,7 @@ test("a child follows Today's adventure; the parent turns missions off", async (
     for (const d of "1357") await page.getByRole("button", { name: d, exact: true }).click();
   }
   await expect(page).toHaveURL(/\/kids\/home$/);
-  await expect(visible(page, /Hi Ama/)).toBeVisible();
+  await expect(visible(page, /Hi Ama/).first()).toBeVisible();
   await expect(visible(page, "Today's adventure")).toHaveCount(0);
   await page.goto("/kids/mission");
   await expect(page).toHaveURL(/\/kids\/home$/);

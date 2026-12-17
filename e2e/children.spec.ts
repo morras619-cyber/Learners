@@ -51,7 +51,7 @@ test("add a child, set up the device, child logs in with PIN, lockout and PIN re
   await expect(page.getByText("Not quite. Try again.")).toBeVisible();
   await typePin(page, "2580");
   await expect(page).toHaveURL(/\/kids\/home$/);
-  await expect(page.getByText("Grade 3")).toBeVisible();
+  await expect(page.getByText("Grade 3").first()).toBeVisible();
 
   // The child cannot reach the parent's account
   await page.goto("/account");
@@ -59,7 +59,7 @@ test("add a child, set up the device, child logs in with PIN, lockout and PIN re
 
   // Child logs out; back to the picker
   await page.goto("/kids/home");
-  await page.getByRole("button", { name: "Log out" }).click();
+  await page.getByRole("button", { name: "Log out" }).first().click();
   await expect(page).toHaveURL(/\/kids$/);
 
   // 5 wrong PINs lock the profile, even for the right PIN
