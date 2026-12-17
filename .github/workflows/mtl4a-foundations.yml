@@ -1,0 +1,29 @@
+name: MTL4A foundational fractions
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/mtl4a-foundations.yml", "docs/specs/master-teaching-library/mtl4a-foundations.html", "scripts/review/check-mtl4a-foundations.ts"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preserve existing engine, bank and previous lessons
+        run: git diff --exit-code 32156f0fc557e142ffa3afea01b4f01e3e57c354 HEAD -- src data mobile scripts/review/master-teaching-library.ts docs/specs/master-teaching-library/fractions.json docs/specs/master-teaching-library/mtl2-pizza.html docs/specs/master-teaching-library/mtl3-scissors.html scripts/review/check-mtl2-pizza.ts scripts/review/check-mtl3-scissors.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx scripts/review/check-mtl4a-foundations.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mtl4a-foundations
+          path: artifacts/mtl4a-foundations/
