@@ -467,7 +467,16 @@
         "label": {
           "en": "Use the pizza cutter",
           "af": "Gebruik die pizzasnyer"
-        }
+        },
+        "lineage": [
+          {
+            "parentId": "half",
+            "childIds": [
+              "half.0",
+              "half.1"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1457,7 +1466,41 @@
         "correct": "bigger",
         "onCorrect": "checked",
         "onOther": "sense-coach"
-      }
+      },
+      "comparisonObjects": [
+        {
+          "id": "halfComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "illustration-half",
+            null
+          ],
+          "label": {
+            "en": "One half",
+            "af": "Een helfte"
+          }
+        },
+        {
+          "id": "wrongComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 6,
+          "slots": [
+            "illustration-sixth-1",
+            "illustration-sixth-2",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Two sixths",
+            "af": "Twee sesdes"
+          }
+        }
+      ]
     },
     {
       "id": "sense-coach",
@@ -1506,7 +1549,41 @@
           "af": "Gaan voort"
         },
         "to": "checked"
-      }
+      },
+      "comparisonObjects": [
+        {
+          "id": "halfComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "illustration-half",
+            null
+          ],
+          "label": {
+            "en": "One half",
+            "af": "Een helfte"
+          }
+        },
+        {
+          "id": "wrongComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 6,
+          "slots": [
+            "illustration-sixth-1",
+            "illustration-sixth-2",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Two sixths",
+            "af": "Twee sesdes"
+          }
+        }
+      ]
     },
     {
       "id": "checked",
@@ -1733,7 +1810,18 @@
         "label": {
           "en": "Use the pizza cutter",
           "af": "Gebruik die pizzasnyer"
-        }
+        },
+        "lineage": [
+          {
+            "parentId": "half",
+            "childIds": [
+              "half.0",
+              "half.1",
+              "half.2",
+              "half.3"
+            ]
+          }
+        ]
       }
     },
     {
