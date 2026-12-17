@@ -85,6 +85,6 @@ describe("is the database ready for this commit", () => {
     const list = expectedMigrations();
     expect(list.length).toBeGreaterThanOrEqual(35);
     expect([...list].sort()).toEqual(list);
-    expect(list).toContain("20270601090100_curriculum_activation_guard");
+    expect(list[0]).toBe("20261203162620_init");
   });
 });

@@ -51,6 +51,20 @@ names that migration; exit code 1 in both. Unit tests, typecheck, lint and forma
 The workflow cannot be run from here (GitHub starts a hand-run workflow only from the default
 branch), so it is **not yet tested on GitHub**.
 
+Full local rehearsal (17 December 2026, PostgreSQL 18.7, the version Neon reports):
+`run-a2-rehearsal.sh`. It plays the whole sequence: a Vercel-style build that stops, a typo,
+the approval check, the workflow's apply steps, the learner-data comparison, and the build again.
+It passed:
+
+- for integration plus only A2's files (nothing pending: the build passes at once, the apply job
+  changes nothing);
+- for this branch with the release candidate (the build stops, the apply job adds the two
+  migrations, the build then passes and builds the website).
+
+No learner or parent row changed in either run. How to test it on hosted services without risk
+to the restored deployment: `a2-safe-testing-review.md`. Keeping the preview deployment from
+being deleted: `preview-backend-retention.md`.
+
 ## The workflow, in plain words
 
 You start it by hand in GitHub (Actions → Database changes → Run workflow) and fill in three boxes:
@@ -92,6 +106,9 @@ environment is not touched.
 
 ## Honest limits and open points
 
+- **Merge A2 on its own, without the release candidate.** A2's files apply cleanly onto
+  integration (verified). A generic workflow run would otherwise also apply the release
+  candidate's migrations without its A3 to A5 steps (`a2-safe-testing-review.md`, rehearsal B).
 - **Not tested on GitHub.** First real use should be a preview run with no pending migrations (it
   then only re-imports nothing and checks), to prove the secrets and approval flow.
 - The ready check reads `public._prisma_migrations`. Once the website uses its own restricted login

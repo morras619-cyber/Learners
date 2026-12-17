@@ -184,6 +184,31 @@ consent, export and account deletion (`src/lib/child-data`, `src/authorization`)
 
 ## 4. CRA5E.3.4 Recovery verification
 
+### 4.0 PostgreSQL 18 (Neon reports 18; added 17 December 2026): verified locally
+
+The hosted Neon project reports PostgreSQL 18, so the PG16 and PG17 rehearsals were repeated on a
+local PostgreSQL 18.7 server. It ran with PG18.7 client tools, with no changes to the release
+candidate.
+
+| Check                                                                           | Result on PG18.7                                   | Evidence                                       |
+| ------------------------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------- |
+| Read-only preflight (psql): owner, read-only login, after the release candidate | fingerprints identical to PG16 and PG17            | `cra5e3/evidence/preflight-pg18-*.txt`         |
+| A1 dashboard preflight                                                          | 0 STOP before, 13 STOP after the release candidate | `cra5e3/evidence/preflight-dashboard-pg18.txt` |
+| Existing-database upgrade                                                       | ALL UPGRADE CHECKS PASSED                          | `cra5e3/evidence/upgrade-path-pg18.txt`        |
+| Backup and restore rehearsal (PG18 `pg_dump`/`pg_restore`)                      | ALL RECOVERY CHECKS PASSED                         | `cra5e3/evidence/recovery-pg18.txt`            |
+| Full database suite as the restricted login (`learners_app`)                    | 45 files, **1334 of 1334 passed**                  | `cra5e3/evidence/db-suite-restricted-pg18.txt` |
+| A2 end-to-end rehearsal (both directions)                                       | ALL A2 REHEARSAL CHECKS PASSED                     | `cra5e3/evidence/a2-rehearsal-*-pg18.txt`      |
+
+**One difference found and fixed.** PostgreSQL 18 lists each NOT NULL rule as its own constraint
+(`pg_constraint.contype = 'n'`); 16 and 17 do not. The preflight's constraints fingerprint would
+therefore have said STOP on Neon, although nothing was wrong.
+
+- Fix: both preflight queries now leave those rows out. They are still covered by the columns
+  fingerprint (`attnotnull`).
+- The expected digests are unchanged on 16 and 17, and PG18 now matches them, so
+  `proposed-workflows/database-migration.yml` needs no change.
+- No migration in the release candidate depends on the difference.
+
 ### 4.1 PostgreSQL 17 backup and restore rehearsal: verified
 
 With PostgreSQL 17.12 client tools (`pg_dump`, `pg_restore`, `psql`; conda-forge packages unpacked

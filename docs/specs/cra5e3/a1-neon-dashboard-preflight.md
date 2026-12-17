@@ -17,9 +17,20 @@ answers with a table of about 30 rows (more if Neon has more logins). Each row s
   Then nothing goes ahead until Claude has explained the difference.
 
 The question is the file `docs/specs/cra5e3/hosted-preflight-dashboard.sql` on the branch
-`learners-cra5a-academic-calendar`. It was rehearsed on local copies of the database (PostgreSQL 16
-and 17): 0 STOP on a copy like today's Neon database, 13 STOP on a copy where the release candidate
-had already been applied (`evidence/preflight-dashboard-pg16.txt` and `-pg17.txt`).
+`learners-cra5a-academic-calendar`. It was rehearsed on local copies of the database (PostgreSQL 16,
+17 and 18; the hosted Neon project reports 18): 0 STOP on a copy like today's Neon database, 13 STOP
+on a copy where the release candidate had already been applied (`evidence/preflight-dashboard-pg16.txt`,
+`-pg17.txt` and `-pg18.txt`).
+
+PostgreSQL 18 note (17 December 2026): PostgreSQL 18 lists every "must not be empty" (NOT NULL) rule
+as a separate constraint, which 16 and 17 do not. Without a change, the constraints fingerprint would
+have said STOP on Neon although nothing was wrong. The question now leaves those rules out of the
+constraints fingerprint; they are still checked in the columns fingerprint. The expected values did
+not change, and all three versions now give identical fingerprints.
+
+The question does not count questions, topics or objectives. The figures ChatGPT read from Neon
+(23,416 questions, 1,498 topics, 7,276 objectives) are a useful sanity check, but the preflight
+judges the database by its structure and migration history, not by row counts.
 
 Neon changes its screens from time to time. If a button below has a slightly different name, look
 for the nearest match. Nothing you can click in the SQL Editor while following these steps changes
@@ -85,7 +96,7 @@ What the rows mean, in short (full list: `hosted-preflight-expected.md`):
 
 | Rows | Checks                                                                                            |
 | ---- | ------------------------------------------------------------------------------------------------- |
-| P1   | PostgreSQL version 16 or 17; the login is not a superuser (INFO: which login, which database)     |
+| P1   | PostgreSQL version 16, 17 or 18; the login is not a superuser (INFO: which login, which database) |
 | P2   | one owner for all tables; 34 `app` and 22 `curriculum` tables                                     |
 | P3   | (INFO) the logins that exist, so you can confirm you recognise each one                           |
 | P4   | none of the five planned new groups exists yet                                                    |

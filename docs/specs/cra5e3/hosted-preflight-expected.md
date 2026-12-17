@@ -9,14 +9,16 @@ OK / STOP / INFO rows).
 `learners_preflight` may already read. It never reads learner or parent data.
 
 The expected values below come from a local database built exactly as the code on integration/main
-builds it today (35 migrations, then the seed), on PostgreSQL 16.15 and 17.12. Evidence:
-`evidence/preflight-pg16-*.txt`, `evidence/preflight-pg17-*.txt`
-(`run-preflight-rehearsal.sh`). The schema fingerprint was identical on 16 and 17, and identical for
-the read-only login and the owner.
+builds it today (35 migrations, then the seed), on PostgreSQL 16.15, 17.12 and 18.7. Evidence:
+`evidence/preflight-pg16-*.txt`, `evidence/preflight-pg17-*.txt`, `evidence/preflight-pg18-*.txt`
+(`run-preflight-rehearsal.sh`). The schema fingerprint was identical on 16, 17 and 18, and identical
+for the read-only login and the owner. PostgreSQL 18 records each NOT NULL rule as a constraint
+(`contype = 'n'`); the constraints fingerprint leaves those out (they are in the columns fingerprint
+as `attnotnull`), so the digests below are the same on every version.
 
 | Check | Expected (go)                                                                                                                                                                          | Stop (no-go) if                                                                                                     |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| P1    | `major` 16 or 17 (both rehearsed); `is_superuser` f; `read_only_transaction` on                                                                                                        | major is not 16 or 17; the run was not read-only                                                                    |
+| P1    | `major` 16, 17 or 18 (all rehearsed); `is_superuser` f; `read_only_transaction` on                                                                                                     | major is not 16, 17 or 18; the run was not read-only                                                                |
 | P2    | one owner for both schemas and all their tables (on Neon, normally `neondb_owner`); 34 `app` and 22 `curriculum` tables                                                                | more than one owner (a migration run as the owner could fail on tables it does not own); other table counts (drift) |
 | P3    | the owner login, `learners_preflight`, any other logins the founder recognises; no `learners_*` group                                                                                  | an unknown login, or an unexpected login with superuser, createrole or bypassrls                                    |
 | P4    | all five proposed groups `already_exists = f`                                                                                                                                          | any exists: `proposed-roles.sql` refuses a group with special powers; check by hand first                           |

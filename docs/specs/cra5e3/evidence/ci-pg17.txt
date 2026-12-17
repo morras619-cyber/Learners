@@ -51,3 +51,12 @@ build: compiled successfully, 67/67 pages
   67 passed (5.2m)
 end 2026-12-17T10:37:12Z
 npm run ci exit=0
+
+## Second follow-up run, 17 December 2026 (PostgreSQL 18 follow-up: preflight NOT NULL fix, CRA6 fraction pilot, A2 rehearsal, readiness test fix)
+npm run ci on local PostgreSQL 17.12, fresh learners_test, same settings as .github/workflows/ci.yml
+format:check, lint, typecheck: passed
+      Tests  4331 passed (4331)   (147 files; 7 more than the previous run: the CRA6 pilot tests)
+build: compiled successfully
+  67 passed (4.8m)   (Playwright e2e)
+start 2026-12-17T11:22:25Z  end 2026-12-17T11:49:41Z
+npm run ci exit=0

@@ -2,7 +2,7 @@
 ## before the release candidate (database built by the code on integration/main today)
                                    check                                   |                         found                          |                 expected                 |                result                
 ---------------------------------------------------------------------------+--------------------------------------------------------+------------------------------------------+--------------------------------------
- P1 PostgreSQL version                                                     | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)                  | 16 or 17                                 | OK
+ P1 PostgreSQL version                                                     | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)                  | 16, 17 or 18                             | OK
  P1 login used by the editor                                               | neondb_owner                                           | (the owner, normally neondb_owner)       | INFO
  P1 login is a superuser                                                   | false                                                  | false                                    | OK
  P1 database                                                               | learners_cra5e3_dashboard_test                         | (the Learners database, normally neondb) | INFO
@@ -38,7 +38,7 @@ exit 0
 ## after the release candidate migrations (P6, P7, P8 should say STOP)
                                    check                                   |                         found                          |                 expected                 |             result              
 ---------------------------------------------------------------------------+--------------------------------------------------------+------------------------------------------+---------------------------------
- P1 PostgreSQL version                                                     | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)                  | 16 or 17                                 | OK
+ P1 PostgreSQL version                                                     | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)                  | 16, 17 or 18                             | OK
  P1 login used by the editor                                               | neondb_owner                                           | (the owner, normally neondb_owner)       | INFO
  P1 login is a superuser                                                   | false                                                  | false                                    | OK
  P1 database                                                               | learners_cra5e3_dashboard_test                         | (the Learners database, normally neondb) | INFO

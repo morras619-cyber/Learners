@@ -4,7 +4,30 @@ Written 17 December 2026 on the CRA branch (`learners-cra5a-academic-calendar`).
 (`wraggies-first-day-diagnostic`, last commit `a344870`) was **read only, never changed**. The two
 workstreams stay separate until the Educational Systems Integration milestone. This document lists
 what already fits, what could collide, and what to decide at that milestone. Nothing here is built
-except the principle 7 guard (section 7).
+except the principle 7 guard (section 7) and the CRA6 fraction pilot data (section 2).
+
+## Founder decisions (17 December 2026, after this review)
+
+The founder approved the overall direction and these principles. They replace the "to decide"
+wording below wherever the two differ.
+
+- **Shared identity:** permanent learning-skill keys are the shared curriculum identity (I1,
+  approved).
+- **MTL IDs:** every permanent MTL difficulty ID (`FR-001` ...) is preserved, never renamed or
+  reused.
+- **First pilot:** CRA6 mappings for the existing fraction skills are prepared as the first
+  compatibility pilot (I2). Status: prepared as data and tests, nothing written to any database.
+  See `docs/specs/cra6-fractions-pilot.md`.
+- **One evidence system:** no separate MTL evidence, mastery or learner-progress system (section 3
+  rules confirmed).
+- **Targeted teaching during a pending memory check:** immediate targeted teaching is allowed
+  while a learner has a pending 7- or 21-day memory check (I4, decided).
+- **Assisted teaching is separate from independent evidence:** assisted teaching never counts as
+  "can do it alone" or memory evidence (I4, decided).
+- **Who builds what:** ChatGPT is converting the teaching prototypes into structured, versioned,
+  bilingual instructions (MTL5B). Astra builds the reusable native TeachingScene presentation
+  layer. CRA provides the identity and mapping layer they attach to. The workstreams stay separate
+  until integration.
 
 ## What each side holds today (facts)
 
@@ -45,7 +68,8 @@ belongs to a grade or term.
   or splits that diagnostic skill would silently detach MTL's lessons and a child's recurring-error
   history.
 
-Proposal for the integration milestone (to decide then, not now):
+Approved by the founder on 17 December 2026 (points 1 to 3); point 4 is built for the fraction
+pilot (`src/curriculum/learning-skills-pilot.test.ts`) and repeats at integration:
 
 1. The **learning skill key** is the one identity both systems store against. MTL's difficulty IDs
    (`FR-001`...) stay MTL's own and never change.
@@ -102,8 +126,19 @@ Checked in the engine (`src/learning/engine/policy.ts`, `sitting-rules.ts`):
   in that window, the journey does not reteach it. Today that is acceptable because the topic stays
   open for normal practice, but at integration a **recurring MTL difficulty must be able to start
   targeted teaching at once**, without waiting for the memory check, and without counting that
-  teaching as memory evidence. To decide at integration: whether such teaching reopens the journey
-  or runs beside it. No change now.
+  teaching as memory evidence. **Founder decision (17 December 2026): allowed, and assisted
+  teaching stays separate from independent evidence.** How to build it, for the integration
+  milestone:
+  - the targeted teaching runs beside the journey, as teaching only. The journey's step, its
+    memory-check dates and its "can do it alone" record do not move.
+  - its answers are recorded as attempts with help (as they are today), so they can never count as
+    independent or memory evidence;
+  - the 7- and 21-day check still happens on its date. What a missed or failed check leads to
+    is unchanged (the engine's existing rules).
+  - tests: a pending check never blocks targeted teaching; teaching answers never change the check
+    date or the evidence level.
+    Not built on this branch (the engine is shared with the live journey code, so the change belongs
+    to the integration stage).
 - MTL already says `waitingDaysRequired: 0` for targeted support. Consistent.
 
 ### 7. Learner database changes trigger a recovery review (built now)
@@ -129,11 +164,11 @@ client may carry its own copy of the teaching logic or marking.
 
 ## Open items for the Educational Systems Integration milestone
 
-| #   | Item                                                                                                    | Owner              |
-| --- | ------------------------------------------------------------------------------------------------------- | ------------------ |
-| I1  | Agree the learning skill key as the shared identity; MTL resolves diagnostic codes through equivalences | founder decision   |
-| I2  | Populate `learning_skill_equivalences` for the fraction skills MTL uses (needs CRA6)                    | CRA6 (not started) |
-| I3  | Decide where a recurring difficulty is stored, if at all (existing engine tables only)                  | founder decision   |
-| I4  | Decide how targeted teaching works between "can do it alone" and the memory check                       | founder decision   |
-| I5  | Holiday mission "Looking back" step and MTL's place first in the order                                  | founder approval   |
-| I6  | Integration tests: MTL skills resolve; 18 patterns covered; no calendar gate on support                 | at integration     |
+| #   | Item                                                                                                    | Owner            |
+| --- | ------------------------------------------------------------------------------------------------------- | ---------------- |
+| I1  | Agree the learning skill key as the shared identity; MTL resolves diagnostic codes through equivalences | approved 17 Dec  |
+| I2  | Populate `learning_skill_equivalences` for the fraction skills MTL uses (needs CRA6)                    | prepared (pilot) |
+| I3  | Decide where a recurring difficulty is stored, if at all (existing engine tables only)                  | founder decision |
+| I4  | Decide how targeted teaching works between "can do it alone" and the memory check                       | decided 17 Dec   |
+| I5  | Holiday mission "Looking back" step and MTL's place first in the order                                  | approved 17 Dec  |
+| I6  | Integration tests: MTL skills resolve; 18 patterns covered; no calendar gate on support                 | at integration   |

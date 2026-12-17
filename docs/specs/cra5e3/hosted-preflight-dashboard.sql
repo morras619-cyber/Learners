@@ -32,7 +32,9 @@ cons AS (
   SELECT n.nspname || '.' || c.relname || '.' || k.conname || ':' || pg_catalog.pg_get_constraintdef(k.oid) AS item
   FROM pg_catalog.pg_constraint k JOIN pg_catalog.pg_class c ON c.oid = k.conrelid
   JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-  WHERE n.nspname IN ('app', 'curriculum')
+  -- NOT NULL rules are left out: PostgreSQL 18 lists each as a constraint ('n'), 16 and 17 do
+  -- not. They are already in the columns fingerprint (attnotnull), so all versions agree.
+  WHERE n.nspname IN ('app', 'curriculum') AND k.contype <> 'n'
 ),
 idx AS (
   SELECT schemaname || '.' || indexname || ':' || indexdef AS item FROM pg_catalog.pg_indexes
@@ -95,8 +97,8 @@ migrations AS (
 ),
 checks(ord, check_name, found, expected, result) AS (
   -- P1 server and login
-  SELECT 101, 'P1 PostgreSQL version', current_setting('server_version'), '16 or 17',
-         CASE WHEN current_setting('server_version_num')::int / 10000 IN (16, 17) THEN 'OK' ELSE 'STOP' END
+  SELECT 101, 'P1 PostgreSQL version', current_setting('server_version'), '16, 17 or 18',
+         CASE WHEN current_setting('server_version_num')::int / 10000 IN (16, 17, 18) THEN 'OK' ELSE 'STOP' END
   UNION ALL SELECT 102, 'P1 login used by the editor', current_user::text, '(the owner, normally neondb_owner)', 'INFO'
   UNION ALL SELECT 103, 'P1 login is a superuser',
          (SELECT rolsuper::text FROM pg_catalog.pg_roles WHERE rolname = current_user), 'false',

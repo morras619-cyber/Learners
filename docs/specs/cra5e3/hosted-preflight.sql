@@ -94,7 +94,9 @@ WITH cols AS (
   SELECT n.nspname || '.' || c.relname || '.' || k.conname || ':' || pg_catalog.pg_get_constraintdef(k.oid) AS item
   FROM pg_catalog.pg_constraint k JOIN pg_catalog.pg_class c ON c.oid = k.conrelid
   JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-  WHERE n.nspname IN ('app', 'curriculum')
+  -- NOT NULL rules are left out: PostgreSQL 18 lists each as a constraint ('n'), 16 and 17 do
+  -- not. They are already in the columns fingerprint (attnotnull), so all versions agree.
+  WHERE n.nspname IN ('app', 'curriculum') AND k.contype <> 'n'
 ), idx AS (
   SELECT schemaname || '.' || indexname || ':' || indexdef AS item FROM pg_catalog.pg_indexes
   WHERE schemaname IN ('app', 'curriculum')

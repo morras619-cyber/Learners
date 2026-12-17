@@ -32,9 +32,9 @@ SET
 (5 rows)
 
 == P5 curriculum versions (expected: exactly one active, "2026 ATP"; nothing 2027 active)
-                  id                  |   name   | isActive |       createdAt        
---------------------------------------+----------+----------+------------------------
- 6fff8622-d377-460a-a637-5b93c5eb03f4 | 2026 ATP | t        | 2026-12-17 01:18:37.46
+                  id                  |   name   | isActive |        createdAt        
+--------------------------------------+----------+----------+-------------------------
+ 5e931975-d5e2-426e-9a97-529db31bebad | 2026 ATP | t        | 2026-12-17 10:52:18.636
 (1 row)
 
  versions | active | active_2026_atp | active_2027 
