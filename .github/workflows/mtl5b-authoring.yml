@@ -25,5 +25,11 @@ jobs:
         run: |
           test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-005.pizza-review-1.json)" = a73070581a84cc988b3a0bb8bef1f676dee5c1b1
           test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-010.word-problems-review-1.json)" = 69a75054db2acc12696e9d2259bc5ec4903722df
-      - name: Validate all three authoring manifests
-        run: node --test docs/specs/master-teaching-library/mtl5b/authoring.test.cjs docs/specs/master-teaching-library/mtl5b/pilot-expansion.test.cjs
+      - name: Verify pinned foundation revisions
+        run: |
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-001.numerator-denominator-review-1.json)" = 4e3d4addb9126a42830d97c0e3e8634d63214520
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-002.equal-parts-review-1.json)" = d6c2c385f4a7ae1d95f4732b1908bfc570e0cda0
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-003.compare-review-1.json)" = 595d8b879c6752ac30263200c6851aedc61f5354
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-004.equivalence-review-1.json)" = 03129e256eb2300d37b1417afea5fc38363ccc03
+      - name: Validate all seven authoring manifests
+        run: node --test docs/specs/master-teaching-library/mtl5b/*.test.cjs
