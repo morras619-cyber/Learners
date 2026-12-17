@@ -1,8 +1,8 @@
 # Native Mathematics teaching compatibility plan
 
-**MTL5A review • 17 December 2026 • [Teaching interface 1.0.0-rc.2](26-mtl-practice-desk-interface.md)**
+**MTL5A review • Provisional three-pilot review • [Teaching interface 1.0.0-rc.2](26-mtl-practice-desk-interface.md)**
 
-The first review deliverable is one native Scissors scene driven by synthetic frames in English and Afrikaans. The [isolated prototype, screenshots and run instructions](../../../review/mtl5a/README.md) are available for joint review. The production app does not import the prototype.
+One native scene renders three draft lessons in English and Afrikaans through a synthetic review driver. The [isolated prototype, screenshots and run instructions](../../../review/mtl5a/README.md) are available for joint review. The production app does not import the prototype.
 
 ## 1. Ownership after architectural review
 
@@ -11,46 +11,17 @@ The first review deliverable is one native Scissors scene driven by synthetic fr
 - **Mobile owners** build one controlled `TeachingScene` in an isolated review harness. Its only inputs are the currently released frame and device preferences. Emit an action intent or exit. The fixture driver advances a scripted display sequence without evaluating answers. No network requests, stored learner state, analytics, new API or database dependency.
 - **MTL5A reviewers** compare both language journeys and the negative cases below. Record the contract version, source commit, approvals and gaps before any real evidence connection. The review harness must stay outside production navigation and exports.
 
-## 2. FR-006 Scissors first
+## 2. FR-006 Scissors · 21 frames
 
-Use [the bilingual Scissors reference](https://github.com/morras619-cyber/Learners/blob/a34487047104b7dad6b98b94140790c840ee94b0/docs/specs/master-teaching-library/mtl3-scissors.html) and the English frame in the specification. Preserve the Wraggies wooden chalkboard, ledge-aligned animated companion, private chalk, mathematical keypad, highlighter and undo controls. Keep the model and personal notes on separate surfaces. Reduced motion must communicate the same before and after states.
+Inspect the original operands on the visually guided prediction. Split the reference, then inspect the separate operators and factors above and below the fraction bar. Move `remainingP4` from slot 4 to tray slot 0, then `remainingP3` from slot 3 to tray slot 1. Restore them in reverse order. The stock, holes and individual IDs must match the original snapshot. FR-006 supplies occupancy, so the projector creates review identities once and carries them between states. Confirm permanent authoring conventions before replacing this adapter.
 
-### Scripted review sequence
+## 3. FR-005 Pizza Cutter · 23 frames
 
-Run both languages from the [same fixture driver](../../../review/mtl5a/synthetic.cjs). Text is draft review copy. No real content publication is implied. The English first cut in the specification is checked against the live synthetic frame in the contract tests.
+Check the unrevealed prediction and partition the same whole. Every filled parent maps to its authored children and empty positions divide too. Move one sector at a time, holding the unit size. Check that comparison circles leave the backing pizza inventory unchanged. Review the clockwise sector orientation and equal-whole interpretation with MTL authors.
 
-| Stage       | Review action                                     | Required result                                                                                                                                                                         |
-| ----------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Look        | Compare the two strips                            | The metre stays the same width. The two denominators are individually addressable.                                                                                                      |
-| Prediction  | Ask how many sixths fit in a third                | The question and neutral entry are visible without factors, highlighted models, solutions or suggestive descriptions. Any entered value releases the explanation in this demonstration. |
-| Why         | Explain how cutting changes the number of parts   | Only now explain the factor. Split the reference into sixths. The inventory stays fixed.                                                                                                |
-| Do          | Remove one piece at a time                        | Focus the upper 5, the minus sign and upper 2. Hold both denominators. Move the outlined piece from the strip to the tray.                                                              |
-| Check       | Compare lengths and physically reverse both moves | Show the reverse result only after both original positions are restored. This extends the browser reference.                                                                            |
-| Guided      | Work on 3/4 − 1/2                                 | Explaining how to rename the half before input is allowed. The response is assisted.                                                                                                    |
-| Independent | Enter a fraction for 7/8 − 1/4                    | Plain prompt, digits, fraction bar and erase. No previous notes, choices, cues or feedback.                                                                                             |
+## 4. FR-010 Word Problems · 23 frames
 
-### Piece identity trace
-
-Letters are synthetic IDs. A dash is an empty slot. The two-dot piece is d and the one-dot piece is e. IDs are stable even as their positions change.
-
-| Frame   | Six ribbon slots | Six tray slots | Next action                       |
-| ------- | ---------------- | -------------- | --------------------------------- |
-| cut1    | a b c d e –      | – – – – – –    | Move e from ribbon 4 to tray 0    |
-| cut2    | a b c d – –      | e – – – – –    | Move d from ribbon 3 to tray 1    |
-| compare | a b c – – –      | e d – – – –    | Compare the remaining length      |
-| return1 | a b c – – –      | e d – – – –    | Restore d from tray 1 to ribbon 3 |
-| return2 | a b c d – –      | e – – – – –    | Restore e from tray 0 to ribbon 4 |
-| checked | a b c d e –      | – – – – – –    | Release 3/6 + 2/6 = 5/6           |
-
-For each movement verify five distinct pieces, a compatible empty destination and unchanged positions everywhere else. The measuring guide is outside this inventory. A second action for an old frame must have no effect.
-
-## 3. Then FR-005 Pizza Cutter
-
-Reuse the same frame vocabulary and add equal-sized circular sectors. Predict whether cutting half a pizza changes its amount. Keep the other quarter fixed while splitting. Move the three quarters one at a time. Hold each printed 4 during addition. Compare whole size, sector area and spoken labels before and after cutting. Repeat with eighths. Pass when the same renderer handles prediction, movement and Check without branching on a difficulty ID.
-
-## 4. Then FR-010 Word Problems
-
-Use the ribbon story about cutting 1/4 metre off 3/4 metre, then the contrasting joining story. Give the requested quantity, action phrase, units and amounts distinct semantic IDs in both locales. During prediction, selecting “cut off” or its translation may mark the text but must never insert a minus sign. After the learner acts, release the authored operation and model together. Verify this again for pouring liquid from a jug.
+Select an operation before any teaching cue. Then inspect the exact phrase targeted in each language, including the reason. Follow the ribbon removal, ribbon joining and measured liquid examples. Check the quarter-litre removal against the starting quantity and the receiving vessel. Confirm the graduated diagram and language with educators. No keyword inference runs in the scene.
 
 ## 5. Required review cases
 
@@ -68,13 +39,8 @@ Use the ribbon story about cutting 1/4 metre off 3/4 metre, then the contrasting
 
 ## Review evidence and remaining gates
 
-The isolated project exported locally for iOS and Android. Browser simulation exercised the English and Afrikaans journeys, including restoration and the neutral keypad. These checks do not establish native device behaviour. Physical phones, screen readers, reduced motion on devices, qualified educator and Afrikaans review, and learner usability remain open. No backend testing or release is implied. See the authoring update below for the status of task identity reconciliation. No canonical manifest was created here.
+[Source snapshot at 9eb0e13](https://github.com/morras619-cyber/Learners/tree/9eb0e137d3109b63947287621632a351a4f18245/docs/specs/master-teaching-library/mtl5b) contains scissors-review-2, pizza-review-1 and word-problems-review-1. All retain `releaseAllowed: false`. The local projector follows the authored transitions twice per locale, taking the direct path or the coaching path throughout. Their union covers 67 authored frames plus six independent prompts per language. Mixed response paths and scoring are outside this simulation. Synthetic task and frame references are local to a walk and have no evidence meaning.
 
-## MTL5B.1 alignment found during review
+The [review harness](../../../review/mtl5a/README.md) checks the displayed maths, localised text, attention, choices and occupancy against the source. Structural tests exercise malformed fields, release boundaries, movement, restoration, lineage and separate independent entry. Browser simulations exercised English coaching at 390 × 844 and Afrikaans direct at 320 × 844. The Android and iOS bundles exported locally. Sector and liquid changes redraw immediately. Ribbon movement uses persistent keyed pieces.
 
-[The pinned authoring draft](https://github.com/morras619-cyber/Learners/tree/4173e3917469ead69bd05d74c6a46aa302487e99/docs/specs/master-teaching-library/mtl5b) contains 21 authored frames. The prototype uses a condensed 12-state synthetic journey, including a neutral independent screen. Its examples exercise rendering and movement only. No answer-dependent branches or authoring JSON are shipped. The [maintainer comparison](../../../review/mtl5a/compare-authoring.cjs) checks five overlapping states in both locales.
-
-- Map authored `questionKind: prediction` to an unrevealed prediction. The prototype uses a standalone neutral question instead of carrying the comparison model into this state. Map an authored guided question to scaffolded entry only when released as guided work.
-- The authoring source specifies occupied indices. The synthetic review assigns stable piece IDs and overlays. For eventual delivery the MTL owner must provide or validate those identities across transitions. The native tray omits the measuring reference during removal and restoration. Whole size and stock stay unchanged.
-- During restoration the live equation changes from 3/6 + 2/6 to 4/6 + 1/6. Once complete the board shows the original reverse check. A movement destination is a slot. An authored branch destination is private routing and cannot be sent as a slot.
-- The MTL workstream selected 9/10 − 2/5 for the second independent question and retained 1/4 + 3/8 as historical. Respect these distinct candidate identities. Canonical certification, FR-003 reconciliation and full authoring coverage remain with that workstream.
+Keep rc.2 provisional until the three pilots have joint review. Confirm explicit prediction release types, piece IDs, aliases for object kinds, visual and spoken accuracy, permanent skill mappings and canonical boundaries. Device, accessibility, educator and learner acceptance remain open. The other eight lessons still need compatibility work. A future trusted service must deliver only the current authorised frame. Never reuse the local walkthrough bundle for delivery.

@@ -4,7 +4,8 @@ import { Ionicons } from "@expo/vector-icons";
 import PracticeDesk from "./PracticeDesk";
 import { WRAGGIES as c } from "./brandTheme";
 import { useLearningMotion } from "./LearningMotion";
-const { screenFor } = require("./contract.cjs");
+import Sectors from "./Sectors";
+const { screenFor, members } = require("./contract.cjs");
 
 function Button({ label, onPress, disabled, icon }) {
   return (
@@ -69,6 +70,15 @@ function Equation({ frame, t }) {
       </Text>
     );
   }
+  function row(m, key) {
+    const components = members(m, key);
+    if (!components.length) return token(m.id + "." + key, m[key]);
+    return (
+      <View style={[s.factors, s[role(frame, m.id + "." + key)]]}>
+        {components.map((c) => token(c.id, c.value))}
+      </View>
+    );
+  }
   return (
     <View style={s.equation}>
       {frame.math.map((m) =>
@@ -76,9 +86,9 @@ function Equation({ frame, t }) {
           token(m.id, m.symbol)
         ) : (
           <View key={m.id} style={s.fraction}>
-            {token(m.id + ".n", m.n)}
+            {row(m, "n")}
             <View style={s.line} />
-            {token(m.id + ".d", m.d)}
+            {row(m, "d")}
           </View>
         ),
       )}
@@ -132,7 +142,11 @@ function Model({ frame, t, next }) {
                   <Piece
                     key={id}
                     id={id}
-                    decoration={o.patterns?.[id]}
+                    decoration={
+                      o.id === "reference"
+                        ? ""
+                        : ["●", "◆", "▲", "■", "✦", "★"][id.charCodeAt(id.length - 1) % 6]
+                    }
                     width={width / o.parts}
                     x={(width * i) / o.parts + 2}
                     y={row * 56 + 4}
@@ -168,6 +182,7 @@ function Model({ frame, t, next }) {
 }
 function Teaching({ frame, buddy, t, next, kind }) {
   const prediction = kind === "prediction";
+  const visual = kind === "visual-prediction";
   const title = {
     look: t("Look", "Kyk"),
     why: t("Why", "Hoekom"),
@@ -180,48 +195,64 @@ function Teaching({ frame, buddy, t, next, kind }) {
       <PracticeDesk
         key={frame.taskRef}
         maths
-        topic={prediction ? t("Predict", "Voorspel") : title}
+        topic={prediction || visual ? t("Predict", "Voorspel") : title}
         buddy={buddy}
         lang={frame.locale === "af" ? 1 : 0}
         prompt={frame.prompt}
         attention={groups}
       />
-      {prediction ? (
-        <Entry frame={frame} label={t("See what happens", "Kyk wat gebeur")} onNext={next} />
-      ) : (
-        <>
-          <View style={s.card}>
-            <Equation frame={frame} t={t} />
+      {!prediction && (
+        <View style={s.card}>
+          <Text style={s.copy}>{frame.look}</Text>
+          {frame.math.length > 0 && <Equation frame={frame} t={t} />}
+          {["sectors", "liquid"].includes(frame.objects[0]?.kind) ? (
+            <Sectors {...{ frame, t, next }} />
+          ) : (
             <Model frame={frame} next={next} t={t} />
-            {groups.map((g) => (
-              <View key={g.targets[0]} style={s.reason}>
-                <Text style={[s.tag, s[g.role]]}>
-                  {g.role === "hold"
-                    ? t("Keep", "Behou")
-                    : g.role === "clue"
-                      ? t("Clue", "Leidraad")
-                      : t("Look", "Kyk")}
-                </Text>
-                <Text style={[s.copy, { flex: 1 }]}>{g.why}</Text>
+          )}
+          {groups.map((g) => (
+            <View key={g.targets[0]} style={s.reason}>
+              <Text style={[s.tag, s[g.role]]}>
+                {g.role === "hold"
+                  ? t("Keep", "Behou")
+                  : g.role === "clue"
+                    ? t("Clue", "Leidraad")
+                    : t("Look", "Kyk")}
+              </Text>
+              <Text style={[s.copy, { flex: 1 }]}>{g.why}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+      {frame.input === "integer" ? (
+        <Entry frame={frame} label={t("Continue", "Gaan voort")} onNext={next} />
+      ) : frame.input === "choice" ? (
+        <View style={s.gap}>
+          <Text style={s.copy}>{frame.action.label}</Text>
+          <View style={s.choiceRow}>
+            {frame.action.choices.map((c) => (
+              <View key={c.id} style={{ minWidth: 72, flexGrow: 1 }}>
+                <Button label={c.label} onPress={next} />
               </View>
             ))}
           </View>
-          {frame.input === "fraction" ? (
-            <Entry frame={frame} label={frame.action.label} onNext={next} />
-          ) : (
-            <Button
-              label={frame.action.label}
-              icon={
-                frame.action.kind === "moveOne"
-                  ? frame.moment === "check"
-                    ? "return-up-back"
+        </View>
+      ) : (
+        <Button
+          label={frame.action.label}
+          icon={
+            frame.action.kind === "moveOne"
+              ? frame.moment === "check"
+                ? "return-up-back"
+                : frame.objects[0]?.kind === "liquid"
+                  ? "water"
+                  : frame.objects[0]?.kind === "sectors"
+                    ? "pizza"
                     : "cut"
-                  : null
-              }
-              onPress={next}
-            />
-          )}
-        </>
+              : null
+          }
+          onPress={next}
+        />
       )}
     </>
   );
@@ -236,9 +267,9 @@ export default function TeachingScene({ frame, buddy, onAction }) {
   return (
     <ScrollView ref={scroll} contentContainerStyle={s.page}>
       {kind === "independent" ? (
-        <View style={s.gap}>
+        <View key={frame.taskRef} style={s.gap}>
           <Text style={s.answer}>{frame.prompt}</Text>
-          <Entry frame={frame} label={t("End review", "Eindig hersiening")} onNext={next} />
+          <Entry frame={frame} label={t("Continue", "Gaan voort")} onNext={next} />
         </View>
       ) : (
         <Teaching key={frame.taskRef} {...{ frame, buddy, t, next, kind }} />
@@ -304,6 +335,8 @@ const s = StyleSheet.create({
     gap: 8,
     flexWrap: "wrap",
   },
+  factors: { flexDirection: "row", borderWidth: 1, borderColor: "transparent", borderRadius: 8 },
+  choiceRow: { flexDirection: "row", gap: 6, flexWrap: "wrap" },
   fraction: { gap: 2, alignItems: "center" },
   line: { height: 2, backgroundColor: c.ink, width: "100%" },
   token: {

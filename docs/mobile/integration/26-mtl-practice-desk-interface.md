@@ -1,10 +1,10 @@
 # Master Teaching Library × Mathematics Practice Desk
 
-**MTL5A review · Interface 1.0.0-rc.2 · 17 December 2026**
+**MTL5A review · Interface 1.0.0-rc.2 · Provisional three-pilot extension**
 
 **Approved architecture.** The Master Teaching Library (MTL) authors each teaching step. The shared backend authorises and sequences it. A reusable native `TeachingScene` in the Mathematics Practice Desk presents it. The four highlight behaviours below are approved. The MTL5A architectural review is complete. This release candidate and its [isolated native prototype](../../../review/mtl5a/README.md) await joint acceptance. The interface is not frozen. No live endpoint, learner access or rollout.
 
-[Implementation plan and bilingual FR-006 review fixture](27-mtl-native-compatibility-plan.md)
+[Three-pilot implementation and review plan](27-mtl-native-compatibility-plan.md)
 
 ## What the learner would experience
 
@@ -17,7 +17,7 @@ In The Scissors, the learner has already renamed one third as two sixths. The bo
 | Do / Doen          | Tap the scissors or the equivalent labelled button. Move one piece to the tray. Outline the fourth slot next.                      | The reference strip is a measuring guide. It never adds ribbon to the original amount. |
 | Check / Kontroleer | Only after removal, compare the remaining amount with the start. Restore the removed pieces to check the original length.          | The learner verifies the result with the model, then connects it to the reverse sum.   |
 
-The sequence can span several screens. A prediction must come before its reveal. A Check inside teaching is still assisted. Independent tasks belong to a separate, unassisted flow. The review app demonstrates one neutral input screen.
+The sequence can span several screens. A prediction must come before its reveal. A Check inside teaching is still assisted. Independent tasks belong to a separate, unassisted flow. The review app demonstrates two neutral input tasks per pilot.
 
 ## Sources and compatibility findings
 
@@ -63,14 +63,15 @@ Preserve `PracticeDesk.js`, the existing mascot, keypad, handwriting font, highl
 
 Deny assistance before resolving a lesson. For an eligible MTL task the current released frame is the sole source of teaching cues. Never call the ordinary `clues()` or `chalkExpression.cjs` heuristics in these states, even when attention is empty. MTL v1 uses `chalkPolicy: "manual"`. Personal taps only mark text. The learner may write their own notes without changing the teaching model.
 
-| Delivery               | Permitted                                                                                                                                               | Forbidden                                                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Teaching / instruction | Authored Look, Why, Do or Check with current semantic focus, hold and object state                                                                      | Later steps or unreleased results                                                                                                                  |
-| Teaching / prediction  | Only neutral question runs and the required response format plus non-rendered routing fields. Empty private working and personal marking are available. | Explanations, suggested marks, models, examples, operator insertion, answer-shaped placeholders, accessible hints, hidden text and future feedback |
-| Guided / scaffolded    | A released explanation may explicitly show the calculation before input. Record assistance upstream even for a correct response.                        | Treating this as a prediction or independent evidence                                                                                              |
-| Independent            | Plain prompt and essential neutral input. For a fraction, provide digits, fraction bar, erase and a response control.                                   | Teaching scene, highlights, notes, previous answers, contextual symbols, worked model, hinting or coached mascot                                   |
+| Delivery                         | Permitted                                                                                                                        | Forbidden                                                                                                        |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Teaching / instruction           | Authored Look, Why, Do or Check with current semantic focus, hold and object state                                               | Later steps or unreleased results                                                                                |
+| Teaching / unrevealed prediction | Neutral question runs, manual personal marks and neutral response controls including authored choices                            | Model, Look, automatic marks, working, hints, feedback and extra accessibility descriptions                      |
+| Teaching / visual prediction     | Released comparison model, original operands, neutral observation prompt and choices                                             | Teaching outlines, solution, expanded factors, equality, explanation and automatic chalk                         |
+| Guided / scaffolded              | A released explanation may explicitly show the calculation before input. Record assistance upstream even for a correct response. | Treating this as a prediction or independent evidence                                                            |
+| Independent                      | Plain prompt and essential neutral input. For a fraction, provide digits, fraction bar, erase and a response control.            | Teaching scene, highlights, notes, previous answers, contextual symbols, worked model, hinting or coached mascot |
 
-`elicitation` is the discriminant within assisted frames. Reject mixed or unknown forms before rendering. A prediction receives no attention array, arbitrary labels or explanatory metadata, even for screen readers. Spoken output derives from the neutral prompt and fixed input labels. Require bilingual human review for leakage inside wording and accessible equivalents. A later instruction frame may reveal the reasoning only after a response or explicit exit into assistance. In the prototype any nonempty entry advances without judgement. A Check after guided work is still assisted.
+`elicitation` distinguishes `prediction`, `visual-prediction`, `scaffolded` and `instruction`. Reject mixed or unknown shapes. Omit look, math, objects and attention entirely for unrevealed predictions. Visual predictions require a model and empty attention. Both kinds are assisted. Screen readers use the same released content. Human reviewers must check wording, labels, model occupancy and choices for leakage in each language. Structural validation alone cannot establish that the answer is hidden. Publish the release type explicitly upstream. The offline adapter infers the distinction from the presence of objects only for the three pinned drafts.
 
 ## Versioned identities
 
@@ -82,9 +83,9 @@ Use separate identifiers even where the same text appears twice. The following b
 | `struggleId`                    | `FR-006`                               | Permanent MTL learning-difficulty ID. Never recycle it or present it as a diagnosis.                                                                                                                                                                                           |
 | `skillId`                       | `FR6-ADDSUB`                           | Curriculum skill scoped to this task. Verify membership in the registry. FR-005 and FR-006 can both support this skill. No grade or term activation follows from the ID.                                                                                                       |
 | `lessonId` and `lessonRevision` | `LESSON-FR-006-A`, `scissors-review-2` | Stable teaching path plus immutable revision. A copy, translation, sequence or target change creates a new revision. Pin existing sessions.                                                                                                                                    |
-| `stepId` and `frameRef`         | `removing`, `cut1`                     | Address a teaching step by lesson, revision and step ID. Each authorised state within the step gets its own frame reference.                                                                                                                                                   |
+| `stepId` and `frameRef`         | `removing`, `view7`                    | Address a teaching step by lesson, revision and step ID. Each authorised state within the step gets its own frame reference.                                                                                                                                                   |
 | `canonicalQuestionId`           | `fixture.ribbon.5of6-minus-1of3`       | Trusted manifest only. MTL5A must agree the binding to existing `taskKey`. Same mathematical task across languages, choice order, replay, rendering and cosmetic revisions. Different operands, mathematical demand or response requirements each require a distinct identity. |
-| `taskRef`                       | `demo-ribbon`                          | Opaque delivery reference bound to a session, question and attempt by the backend. Refreshing it never creates fresh evidence.                                                                                                                                                 |
+| `taskRef`                       | `task0`                                | Opaque delivery reference bound to a session, question and attempt by the backend. Refreshing it never creates fresh evidence.                                                                                                                                                 |
 | `requestId`                     | `example-1`                            | One intended action, reused on transport retry only. Never a question or learner ID.                                                                                                                                                                                           |
 
 The trusted manifest resolves the registry version, skill, difficulty, lesson revision and canonical question before issuing a frame. No client-built hashes, text matching, or array positions. A question may support several difficulties. A lesson may contain many questions. Neither relation establishes that a learner has a difficulty. Unresolved or conflicting identity blocks delivery and evidence.
@@ -112,27 +113,24 @@ The following English instruction is the actual first removal frame from the syn
   "schema": "mtl.frame/1",
   "interfaceVersion": "1.0.0-rc.2",
   "locale": "en",
-  "frameRef": "cut1",
-  "taskRef": "demo-ribbon",
+  "mode": "teaching",
+  "taskRef": "task0",
+  "frameRef": "view7",
   "subject": "MATH",
   "struggleId": "FR-006",
   "skillId": "FR6-ADDSUB",
   "lessonId": "LESSON-FR-006-A",
   "lessonRevision": "scissors-review-2",
-  "mode": "teaching",
   "stepId": "removing",
-  "chalkPolicy": "manual",
-  "elicitation": "instruction",
-  "input": "none",
   "moment": "do",
+  "elicitation": "instruction",
+  "chalkPolicy": "manual",
+  "input": "none",
+  "look": "Look at the 5, the minus sign and the 2 on top.",
   "prompt": [
     {
-      "id": "removePiece",
-      "text": "Cut off one piece"
-    },
-    {
-      "id": "count",
-      "text": " · 1 of 2"
+      "id": "instruction",
+      "text": "Tap the scissors to remove the outlined sixth. We need to remove two in total."
     }
   ],
   "math": [
@@ -154,60 +152,60 @@ The following English instruction is the actual first removal frame from the syn
   "objects": [
     {
       "id": "remaining",
-      "label": "Ribbon",
       "whole": "metre",
-      "kind": "bar",
       "parts": 6,
-      "slots": ["a", "b", "c", "d", "e", null],
-      "patterns": {
-        "e": "●",
-        "d": "●●"
-      }
+      "kind": "bar",
+      "slots": ["remainingP0", "remainingP1", "remainingP2", "remainingP3", "remainingP4", null],
+      "label": "Ribbon"
+    },
+    {
+      "id": "reference",
+      "whole": "metre",
+      "parts": 6,
+      "kind": "bar",
+      "slots": ["referenceP0s0", "referenceP0s1", null, null, null, null],
+      "label": "Guide"
     },
     {
       "id": "tray",
-      "label": "Removed",
       "whole": "metre",
-      "kind": "bar",
       "parts": 6,
+      "kind": "bar",
       "slots": [null, null, null, null, null, null],
-      "patterns": {
-        "e": "●",
-        "d": "●●"
-      }
+      "label": "Tray"
     }
   ],
   "attention": [
     {
       "role": "focus",
       "targets": ["first.n", "operator", "second.n"],
-      "why": "Start with five sixths and remove two."
+      "why": "Five tells us how many sixths we have; two tells us how many to remove."
     },
     {
       "role": "hold",
       "targets": ["first.d", "second.d"],
-      "why": "Keep both sixes. The pieces are still sixths."
+      "why": "Both fractions use sixths. The size of the pieces stays the same."
     },
     {
       "role": "focus",
-      "targets": ["removePiece", "remaining.part.4"],
-      "why": "Move this sixth to the tray."
+      "targets": ["remaining.part.4"],
+      "why": "This is the next sixth to remove."
     }
   ],
   "action": {
-    "id": "moveOne",
     "kind": "moveOne",
+    "id": "remove",
     "label": "Cut off one piece",
-    "pieceId": "e",
     "from": "remaining.part.4",
-    "to": "tray.part.0"
+    "to": "tray.part.0",
+    "pieceId": "remainingP4"
   }
 }
 ```
 
 ### Object identity and location
 
-Each object owns a stable ID and named coordinate space. For a bar, `slots[i]` is an immutable piece ID or null for empty space. A position such as `remaining.part.4` names a place. The piece `e` moves between places. Assign its pattern to the piece, never its position. Derive counts from occupancy. A reference strip uses separate IDs and never contributes to stock.
+Each object owns a stable ID and named coordinate space. For a bar, `slots[i]` is an immutable piece ID or null for empty space. A position such as `remaining.part.4` names a place. The piece `remainingP4` moves between places. Assign its pattern to the piece, never its position. Derive counts from occupancy. A reference strip uses separate IDs and never contributes to stock.
 
 Each move names `pieceId`, `from` and `to`. Validate the source occupant, empty destination and compatible geometry. Reconcile each snapshot by ID, retaining all other pieces and conserving length. Splits require an authored parent-to-children mapping when tracking subdivided stock. Restoring must move the exact pieces home before the reverse sum is released.
 
@@ -217,12 +215,14 @@ Each move names `pieceId`, `from` and `to`. Validate the source occupant, empty 
 | Number line  | Axis ID, exact endpoints, interval scale and labelled point IDs with rational coordinates. Equivalent points may coincide. |
 | Regrouping   | Unit values, group IDs, membership, stable token IDs, exchange lineage and conservation of total value                     |
 
-Only bars are implemented here. New kinds require versioned validation and renderer support before acceptance.
+The review profile supports `bar`, `sectors` and `liquid`. The adapter maps authored `sector` to `sectors`. For FR-006 only, derive initial identities from occupied positions, carry them through movement and derive child identities at a split. The newer drafts provide slots and lineage explicitly. A comparison-only pizza frame displays two separate `comparisonObjects` and retains unchanged inventory in `objects`. Never use comparison pieces for a move. Other geometry still requires versioned support.
+
+For an expanded fraction each ordered component has an ID and a printed value. Address `scaled.n.operator` and `scaled.n.factor` separately from `scaled.d.operator` and `scaled.d.factor`. A target for the entire row conflicts with any simultaneous target inside that row. Repeated glyphs have no targeting significance. Validate exact nested shapes, allowed symbols, component order, slot lengths, unique piece identities, action fields and resolvable attention references before render. Validate movement and split lineage against the next snapshot.
 
 - **Identity.** Use the registry's permanent `id` as `struggleId`. Pin the registry version, lesson revision, translations, task set and interaction definitions together in a backend manifest. Each new published revision is immutable. `taskRef` and `frameRef` are opaque, session-bound references in delivery. Different states of `removing` have distinct frame references. Translations and reordered choices share the same backend mathematical task identity.
-- **Targets.** Prompt runs have stable semantic IDs independent of language and order. For example, `removePiece` addresses “Cut off one piece” or “Sny een deel af”. Never search by substring or reuse English offsets. Address numerator and denominator separately even though today's personal tokenizer treats `5/6` as one token. Assign separate IDs to factors, signs, repeated digits, units and blanks. Index physical parts from zero within the named object. The author supplies descriptions in each language.
+- **Targets.** Prompt runs have stable semantic IDs independent of language and order. For example, `instruction` addresses the localised instruction run on the removal frame. Never search by substring or reuse English offsets. Address numerator and denominator separately even though today's personal tokenizer treats `5/6` as one token. Assign separate IDs to factors, signs, repeated digits, units and blanks. Index physical parts from zero within the named object. The author supplies descriptions in each language.
 - **Vocabulary.** Assisted modes are teaching and guided. Independent is a separate closed shape. Moments are look, why, do and check. Assisted Do uses the ordered prompt runs. A check frame supplies a verification prompt and action. Attention roles are clue, focus and hold, each with nonempty targets and reason. For predictions omit unreleased explanations and targets entirely. Define closed object kinds for bars, unequal partitions, sectors, counters, groups, number lines and hundred grids. Define action kinds for continuing, choosing, predicting, splitting, moving one, grouping, restoring and entering a response. Extend the schema before supporting any other interaction.
-- **Action round trip.** Submit only the session-bound task and frame references, action ID, unique request ID and permitted response if needed. For example, `{"taskRef":"demo-ribbon","frameRef":"cut1","actionId":"moveOne","requestId":"example-1"}`. The backend verifies ownership, permission, current state and choice, deduplicates retries and returns the next authorised frame. After one move show 4 remaining, 1 in the tray and focus `remaining.part.3`. After two show 3 remaining and 2 in the tray. Only then release the result and reverse check. Disable repeat taps while pending. On timeout retry the same request or refresh authoritative state. Never advance by local guess.
+- **Action round trip.** Submit only the session-bound task and frame references, action ID, unique request ID and permitted response if needed. For example, `{"taskRef":"task0","frameRef":"view7","actionId":"remove","requestId":"example-1"}`. The backend verifies ownership, permission, current state and choice, deduplicates retries and returns the next authorised frame. After one move show 4 remaining, 1 in the tray and focus `remaining.part.3`. After two show 3 remaining and 2 in the tray. Only then release the result and reverse check. Disable repeat taps while pending. On timeout retry the same request or refresh authoritative state. Never advance by local guess.
 - **Validation.** Reject unknown versions, missing translations, duplicate or dangling IDs, contradictory roles, illegal moves, invalid partitions and unreleased content. Validate both locales against the same targets, action semantics and mathematical invariants before publication. On invalid input discard the frame and offer retry or exit. Never substitute keyword coaching.
 
 ## Availability throughout the year
@@ -231,7 +231,7 @@ Once an approved lesson is available, a learner may request teaching immediately
 
 ## Review driver and future service
 
-The driver is a separate test entry with static synthetic frames, never an implementation of the future backend. It accepts a frame reference only. It cannot receive answers, create observations, mark responses or store state beyond the session. The renderer has no import of the driver. The action round trip above applies only to a future authorised service. Never use a review script as a fallback when a service request fails.
+The driver is a separate test entry with static synthetic frames, never an implementation of the future backend. It accepts a scripted walk, position and current frame reference. The review bundle contains future display frames and must never be used for secure delivery. It cannot receive answers, create observations, mark responses or store state beyond the session. The renderer has no import of the driver. The action round trip above applies only to a future authorised service. Never use a review script as a fallback when a service request fails.
 
 ## Independent work and shared evidence
 

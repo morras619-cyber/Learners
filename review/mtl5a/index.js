@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
 import { registerRootComponent } from "expo";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -10,11 +10,26 @@ import {
 import { Fredoka_600SemiBold } from "@expo-google-fonts/fredoka";
 import { buddies } from "./mascotAssets";
 import TeachingScene from "./TeachingScene";
-const { frame, advance } = require("./synthetic.cjs");
+const { advance } = require("./synthetic.cjs");
+const walks = require("./walks.json");
 export function Review() {
   const [locale, setLocale] = useState("en"),
-    [step, setStep] = useState("look"),
+    [scenario, choose] = useState(null),
+    [index, setIndex] = useState(0),
     [animal, setAnimal] = useState("rhino");
+  const t = (en, af) => (locale === "en" ? en : af);
+  const [pilot, route] = scenario?.split(":") || [];
+  const frames = walks[pilot]?.[locale][route];
+  const current = frames?.[index];
+  const options = {};
+  for (const [name, title] of Object.entries({
+    scissors: t("Scissors", "Skêr"),
+    pizza: t("Pizza Cutter", "Pizzasnyer"),
+    words: t("Word Problems", "Woordsomme"),
+  })) {
+    options[name + ":direct"] = title + t(" · direct", " · direk");
+    options[name + ":coach"] = title + t(" · coaching", " · leiding");
+  }
   const list = Object.keys(buddies);
   const pick = (label, fn) => (
     <Pressable accessibilityRole="button" onPress={fn} style={s.tool}>
@@ -25,19 +40,49 @@ export function Review() {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1, backgroundColor: "#FFFAF1" }}>
         <View style={s.bar}>
-          <Text style={s.title}>{locale === "en" ? "Scissors · Demo" : "Skêr · Demo"}</Text>
-          {step !== "alone" &&
+          <Text style={s.title}>{t("Review", "Hersiening")}</Text>
+          {current &&
+            current.mode !== "independent" &&
             pick(locale === "en" ? "Mascot" : "Maatjie", () =>
               setAnimal(list[(list.indexOf(animal) + 1) % list.length]),
             )}
           {pick(locale === "en" ? "AF" : "EN", () => setLocale(locale === "en" ? "af" : "en"))}
-          {pick(locale === "en" ? "Restart" : "Herbegin", () => setStep("look"))}
+          {pick(t("Menu", "Kieslys"), () => choose(null))}
         </View>
-        <TeachingScene
-          frame={frame(step, locale)}
-          buddy={buddies[animal]}
-          onAction={(ref) => setStep((old) => advance(old, ref))}
-        />
+        {!current ? (
+          <ScrollView contentContainerStyle={{ padding: 22, gap: 14 }}>
+            <Text style={{ color: "#075353", fontFamily: "Fredoka_600SemiBold", fontSize: 25 }}>
+              {t("Teaching scene review", "Hersien die onderrigtoneel")}
+            </Text>
+            <Text style={{ fontSize: 17, color: "#075353" }}>
+              {t(
+                "Choose a scripted path. Any response advances the selected path. Nothing is graded or saved.",
+                "Kies ’n voorafbepaalde roete. Enige antwoord gaan voort op dié roete. Niks word gemerk of gestoor nie.",
+              )}
+            </Text>
+            {Object.entries(options).map(([id, title]) => (
+              <View key={id} style={{ backgroundColor: "#075353", borderRadius: 16 }}>
+                {pick(title, () => {
+                  setIndex(0);
+                  choose(id);
+                })}
+              </View>
+            ))}
+          </ScrollView>
+        ) : (
+          <>
+            {current.mode !== "independent" && (
+              <Text style={{ textAlign: "center", color: "#075353", padding: 4 }}>
+                {options[scenario] + " · " + (index + 1) + "/" + frames.length}
+              </Text>
+            )}
+            <TeachingScene
+              frame={current}
+              buddy={buddies[animal]}
+              onAction={(ref) => setIndex((old) => advance(frames, old, ref))}
+            />
+          </>
+        )}
       </SafeAreaView>
     </SafeAreaProvider>
   );
