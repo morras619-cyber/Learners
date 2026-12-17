@@ -1,0 +1,22 @@
+name: MTL1 master teaching library
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/master-teaching-library.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify previous engine and curriculum unchanged
+        run: git diff --exit-code 18010aaad5731a2055c277bce23abc4e31848126 HEAD -- data src ':(exclude)src/learning/first-day/master-teaching-library.test.ts' scripts/review/ei3-corrected-cycle.ts scripts/review/ei3-teaching-policy.ts scripts/review/ei3-teaching-cycle.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
