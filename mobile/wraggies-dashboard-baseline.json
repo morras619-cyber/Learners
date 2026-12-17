@@ -62,5 +62,17 @@
     "mobile/mascotAssets.js": "51e969a953e933e9fdaa960ca7a4a4b20399474e",
     "mobile/premiumGeometry.cjs": "ad7600e1c956cd290bd0761c2ddce041f9923c80",
     "mobile/responsive.cjs": "0038361802fb11f21ac192f6dba9b2af73d3f630"
+  },
+  "capeHome": {
+    "branch": "wraggies-v3-mobile",
+    "status": "Approved Cape Home design direction. Initial implementation snapshot pending device review.",
+    "files": {
+      "mobile/AdventureHome.js": "95ff0dbba78b4b731b8b4c0774c2e31f45fd980f",
+      "mobile/CapeHome.js": "23ca23ac7ce7366628ce62ebabde564cd9a34ed6",
+      "mobile/capeLayout.cjs": "8464f0a7201aac21a3ecf77cc9d71a3d84e2bb12",
+      "mobile/assets/cape/balcony.webp": "e35b6e52bbc5abd0b2d16c7372edf2c43f12a8e0",
+      "mobile/assets/cape/deck.webp": "23baf3f5d968bc68597d8e70a12e09e54fc36a43",
+      "mobile/assets/cape/rhino.webp": "cbd13f80f1bbdb7253d5377e7a8200cc3f9ecdc3"
+    }
   }
 }

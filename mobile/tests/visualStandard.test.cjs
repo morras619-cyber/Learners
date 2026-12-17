@@ -4,21 +4,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const read = (name) => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
-test("approved dashboard source, core geometry and rendered art stay unchanged during PC1", () => {
+test("Cape Home source and artwork, core geometry and earlier premium art stay pinned", () => {
   const baseline = JSON.parse(read("wraggies-dashboard-baseline.json"));
-  for (const [file, expected] of Object.entries(baseline.files)) {
-    // Shared modules are historical references, not permanently frozen APIs.
-    if (!/^mobile\/(AdventureHome\.js|premiumGeometry\.cjs|brandTheme\.js|assets\/premium\/)/.test(file)) continue;
-    let bytes = fs.readFileSync(path.join(__dirname, "..", file.slice(7)));
-    if (file === "mobile/AdventureHome.js") {
-      // Only the approved display typography and preview press feedback import may differ.
-      // Reverse just the font tokens and import; every other byte must still match.
-      bytes = Buffer.from(bytes.toString("utf8")
-        .replace('import { PopPressable as Pressable } from "./PopPressable";\n', "")
-        .replace("  Image,\n  StyleSheet,", "  Image,\n  Pressable,\n  StyleSheet,")
-        .replace('import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";\n', "")
-        .replace(/fontFamily: DISPLAY_(?:BOLD|SEMIBOLD)/g, 'fontFamily: "NunitoSans_800ExtraBold"'));
-    }
+  // Keep the previous branch's manifest intact. The new Home has a separate snapshot.
+  const files = { ...baseline.files, ...baseline.capeHome.files };
+  for (const [file, expected] of Object.entries(files)) {
+    if (!Object.hasOwn(baseline.capeHome.files, file) &&
+        !/^mobile\/(premiumGeometry\.cjs|brandTheme\.js|assets\/premium\/)/.test(file)) continue;
+    const bytes = fs.readFileSync(path.join(__dirname, "..", file.slice(7)));
     const actual = crypto.createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
     assert.equal(actual, expected, file + " — update only after explicit home approval");
   }

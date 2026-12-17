@@ -1,3 +1,4 @@
+import CapeHome from "./CapeHome";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
@@ -22,6 +23,7 @@ const art = {
   club: require("./assets/adventure/club.webp"),
 };
 import AsyncStorage from "@react-native-async-storage/async-storage";
+const { capeLayout } = require("./capeLayout.cjs");
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
@@ -102,8 +104,72 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   const { width, fontScale } = useWindowDimensions();
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
+  const start = () => {
+    A(mission);
+    B(null);
+    setSaveError(false);
+  };
+  const challenge = active && (
+    <View style={s.calendar}>
+      <Mascot
+        source={mascotExpression(
+          buddy,
+          answer !== null && answer === active[5] ? "excited" : "neutral",
+        )}
+        style={{ width: 80, height: 90, alignSelf: "center" }}
+      />
+      <Text style={s.label}>{active[lang ? 3 : 2]}</Text>
+      {active[4].map((v, i) => (
+        <Pressable
+          key={i}
+          disabled={answer !== null}
+          onPress={() => B(i)}
+          style={[
+            s.start,
+            {
+              backgroundColor:
+                answer === null
+                  ? "#E4F1E8"
+                  : i === active[5]
+                    ? "#B9E5B9"
+                    : answer === i
+                      ? "#F5C4B5"
+                      : "#E4F1E8",
+            },
+          ]}
+        >
+          <Text style={s.startText}>
+            {lang && active[8] === "world" ? ["Vaste stof", "Vloeistof", "Gas"][i] : v}
+          </Text>
+        </Pressable>
+      ))}
+      {answer !== null && <Text style={s.note}>{active[lang ? 7 : 6]}</Text>}
+      {saveError && (
+        <Text accessibilityRole="alert" style={s.note}>
+          {t("Could not save. Please try again.", "Kon nie stoor nie. Probeer weer.")}
+        </Text>
+      )}
+      {answer !== null && (
+        <GoldButton disabled={saving} onPress={finish}>
+          <Text style={s.startText}>{t("Finish mission", "Voltooi missie")}</Text>
+        </GoldButton>
+      )}
+      <GoldButton variant="teal" onPress={() => A(null)}>
+        <Text style={[s.startText, { color: "#FFF7E6" }]}>{t("Close challenge", "Sluit uitdaging")}</Text>
+      </GoldButton>
+    </View>
+  );
   return (
-    <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }}>
+    <AdventureDashboard
+      {...{ lang, grade, name, buddy, centres, open }}
+      sample={{
+        challenge,
+        disabled: completed === null || saving,
+        label: completed ? t("Review mission", "Hersien missie") : t("Start mission", "Begin missie"),
+        status: mission[lang ? 1 : 0] + " · " + (completed ? t("Completed", "Voltooi") : t("~1 min", "~1 min")),
+        start,
+      }}
+    >
       <MissionPanel style={s.mission}>
         <View style={s.ribbon}>
           <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
@@ -140,11 +206,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
         </View>
         <GoldButton
           disabled={completed === null || saving}
-          onPress={() => {
-            A(mission);
-            B(null);
-            setSaveError(false);
-          }}
+          onPress={start}
           style={s.start}
         >
           <Text style={s.startText}>
@@ -153,60 +215,27 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
           </Text>
         </GoldButton>
       </MissionPanel>
-      {active && (
-        <View style={s.calendar}>
-          <Mascot
-            source={mascotExpression(
-              buddy,
-              answer !== null && answer === active[5] ? "excited" : "neutral",
-            )}
-            style={{ width: 80, height: 90, alignSelf: "center" }}
-          />
-          <Text style={s.label}>{active[lang ? 3 : 2]}</Text>
-          {active[4].map((v, i) => (
-            <Pressable
-              key={i}
-              disabled={answer !== null}
-              onPress={() => B(i)}
-              style={[
-                s.start,
-                {
-                  backgroundColor:
-                    answer === null
-                      ? "#E4F1E8"
-                      : i === active[5]
-                        ? "#B9E5B9"
-                        : answer === i
-                          ? "#F5C4B5"
-                          : "#E4F1E8",
-                },
-              ]}
-            >
-              <Text style={s.startText}>
-                {lang && active[8] === "world" ? ["Vaste stof", "Vloeistof", "Gas"][i] : v}
-              </Text>
-            </Pressable>
-          ))}
-          {answer !== null && <Text style={s.note}>{active[lang ? 7 : 6]}</Text>}
-          {saveError && (
-            <Text accessibilityRole="alert" style={s.note}>
-              {t("Could not save. Please try again.", "Kon nie stoor nie. Probeer weer.")}
-            </Text>
-          )}
-          {answer !== null && (
-            <GoldButton disabled={saving} onPress={finish}>
-              <Text style={s.startText}>{t("Finish mission", "Voltooi missie")}</Text>
-            </GoldButton>
-          )}
-          <GoldButton variant="teal" onPress={() => A(null)}>
-            <Text style={[s.startText, { color: "#FFF7E6" }]}>{t("Close challenge", "Sluit uitdaging")}</Text>
-          </GoldButton>
-        </View>
-      )}
+      {challenge}
     </AdventureDashboard>
   );
 }
-function AdventureDashboard({ lang, grade, name, buddy, centres, open, children }) {
+function AdventureDashboard({ lang, grade, name, buddy, centres, open, children, sample }) {
+  const { width, fontScale } = useWindowDimensions();
+  const [failed, setFailed] = useState(false);
+  const [available, setAvailable] = useState(width);
+  const layout = capeLayout(available, fontScale, centres);
+  // Use the flowing dashboard when the fixed illustrations cannot fit the content.
+  return (
+    <View onLayout={e => setAvailable(e.nativeEvent.layout.width)} style={{ width: "100%" }}>
+      {layout && !failed && name?.length <= 13 && buddy ? (
+        <CapeHome {...{ layout, lang, grade, name, buddy, open, sample }} onError={() => setFailed(true)} />
+      ) : (
+        <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+      )}
+    </View>
+  );
+}
+function FlowingDashboard({ lang, grade, name, buddy, centres, open, children }) {
   const { width, fontScale } = useWindowDimensions();
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
