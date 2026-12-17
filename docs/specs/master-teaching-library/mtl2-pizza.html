@@ -16,7 +16,7 @@
 .frac>span{padding:3px 6px;min-height:1.32em}.frac>.top-num{border-bottom:2px solid currentColor}
 .focus-token{background:#ffdc88;color:#253a31;outline:2px solid #925316;outline-offset:-2px;border-radius:5px}
 .hold-token{background:#e2e5f7;color:#323957;outline:2px dashed #6963a5;outline-offset:-2px;border-radius:5px}
-.spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
+svg [data-filled="true"]{paint-order:fill stroke} .spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
 @media(max-width:350px){.math-row{gap:5px;font-size:22px}.spotlight{padding:9px}.frac>span{padding:3px 4px}}
 </style>
 </head>
@@ -89,7 +89,7 @@ const text={
 const attention={
  en:{
  look:"Look",why:"Why",do:"Do",check:"Check",focus:"Numbers to focus on",hold:"Keep these pieces the same",
- intro:["Look at the + sign and the bottom numbers, 2 and 4.","The plus sign means we are putting amounts together. Two equal pieces make a whole of halves; four equal pieces make a whole of quarters. The pieces have different sizes.","Don't add the top numbers yet. First make the pieces the same size."],
+ intro:["Look at the + sign and the bottom numbers, 2 and 4.","The plus sign means we are putting amounts together. Two halves make a whole; four quarters make a whole. The pieces have different sizes.","Don't add the top numbers yet. First make the pieces the same size."],
  predict:["Look at the half, especially its bottom number 2.","If we split every half into two equal parts, a whole will have 2 × 2 = 4 pieces. We haven't added any pizza.","Think: does cutting change how much pizza there is?"],
  cut:["Look at the 2 and the 4 at the bottom.","Four is twice two. To make quarters, split each half into two. The other fraction already has quarters, so leave it alone.","Use 2 × 2 = 4 for the bottom number. We must also use 1 × 2 = 2 for the top number: our one half becomes two quarters."],
  cutDone:["Look at 1 × 2 and 2 × 2.","We split each original piece in two. Both counts double, but the amount stays the same. The second fraction was already in quarters.","Read the new fraction: 2/4 is the same amount as 1/2."],
@@ -104,7 +104,7 @@ const attention={
  },
  af:{
  look:"Kyk",why:"Hoekom",do:"Doen",check:"Kontroleer",focus:"Getalle waarop ons fokus",hold:"Hou hierdie dele dieselfde",
- intro:["Kyk na die plusteken en die onderste getalle, 2 en 4.","Die plusteken beteken ons voeg hoeveelhede saam. Twee gelyke dele vorm 'n geheel in helftes; vier gelyke dele vorm 'n geheel in kwarte. Die dele verskil in grootte.","Moenie die boonste getalle nou al bymekaar tel nie. Maak eers die dele ewe groot."],
+ intro:["Kyk na die plusteken en die onderste getalle, 2 en 4.","Die plusteken beteken ons voeg hoeveelhede saam. Twee helftes maak 'n geheel; vier kwarte maak 'n geheel. Die dele verskil in grootte.","Moenie die boonste getalle nou al bymekaar tel nie. Maak eers die dele ewe groot."],
  predict:["Kyk na die helfte, veral die onderste getal 2.","As ons elke helfte in twee gelyke dele verdeel, sal 'n geheel 2 × 2 = 4 dele hê. Ons het geen pizza bygevoeg nie.","Dink: verander die hoeveelheid pizza wanneer ons dit sny?"],
  cut:["Kyk na die 2 en 4 onderaan.","Vier is twee maal twee. Om kwarte te kry, verdeel ons elke helfte in twee. Die ander breuk bestaan reeds uit kwarte; los dit net so.","Gebruik 2 × 2 = 4 vir die onderste getal. Ons moet ook 1 × 2 = 2 vir die boonste getal gebruik: ons een helfte word twee kwarte."],
  cutDone:["Kyk na 1 × 2 en 2 × 2.","Ons het elke oorspronklike deel in twee verdeel. Albei tellings verdubbel, maar die hoeveelheid bly dieselfde. Die tweede breuk was reeds in kwarte.","Lees die nuwe breuk: 2/4 is dieselfde hoeveelheid as 1/2."],
@@ -131,7 +131,7 @@ function attentionPanel(){
  if(step===0){key="intro";math=f("first","1","2","",hi)+plus(hi)+f("second","1","4","",hi);}
  if(step===1){key="predict";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,stay);}
  if(step===2&&!cut){key="cut";math=f("first","1","2","",hi)+plus()+f("second","1","4",stay,hi);}
- if(step===2&&cut){key="cutDone";math=f("first","1 × 2","2 × 2",hi,hi)+sym("equals","=")+f("renamed","2","4",hi,hi)+plus()+f("second","1","4",stay,stay);}
+ if(step===2&&cut){key="cutDone";math=f("first","1","2",hi,hi)+sym("equals","=")+f("scaled","1 × 2","2 × 2",hi,hi)+sym("equals2","=")+f("renamed","2","4",hi,hi);}
  if(step===3){key="join";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay);}
  if(step===4&&!denom){key="denom";math=f("first","2","4","",hi)+plus()+f("second","1","4","",hi);}
  if(step===4&&denom){key="solved";math=f("first","2","4",hi,stay)+plus(hi)+f("second","1","4",hi,stay)+sym("equals","=")+f("result","3","4",hi,stay);}
@@ -157,7 +157,7 @@ function pizzas(cutNow){let d=cutNow?4:2,n=cutNow?2:1;let s=pie(86,80,61,d,n)+pi
  return wrap(s+label(86,158,n+"/"+d,20)+label(254,158,"1/4",20)+label(170,85,"+",24),cutNow?t().cutCaption:t().first+" 1/2 + "+t().second+" 1/4");}
 function moveScene(){const left=Math.max(0,2-moved),right=moved===3?0:1;
  let s=pie(52,85,43,4,left,Math.min(moved,2))+pie(155,85,43,4,right)+pie(288,85,43,4,moved,0,true);
- s+=label(52,146,left+"/4",18)+label(155,146,right+"/4",18)+label(288,146,moved+"/4",18)+label(221,90,"→",24);return wrap(s,t().joinCaption+" "+left+"/4 + "+right+"/4 → "+moved+"/4");}
+ s+=label(52,146,left+"/4",18)+label(155,146,right+"/4",18)+label(288,146,moved+"/4",18)+label(221,90,"→",24);return wrap(s,t().joinCaption+" "+left+"/4 + "+right+"/4 + "+moved+"/4 = 3/4");}
 function bars(values){let s="";values.forEach((b,i)=>{const x=30,y=29+i*75,w=280/b.d;
  for(let j=0;j<b.d;j++)s+='<rect x="'+(x+j*w)+'" y="'+y+'" width="'+w+'" height="35" fill="'+(j<b.n?'#105b56':'#fff9e9')+'" stroke="#3e5148" stroke-width="1.3"/>';
  s+=label(170,y+54,b.n+"/"+b.d,18);});return s;}
