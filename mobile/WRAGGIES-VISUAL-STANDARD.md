@@ -64,3 +64,7 @@ Founder approved the separate alpine valley landscape and dynamic 3D progress ba
 ### PC1-D asset installation complete
 
 All 15 approved polish assets extracted from founder-uploaded ZIP; archive CRC, WebP dimensions, and transparency of all 14 overlay assets verified. Original archive retained. Practice Centre landscape and session progress artwork now installed; device visual approval pending.
+
+## Responsive home revision
+
+The [universal responsive standard](../docs/design/home/README.md) supersedes the framed Cape layout. All future graphics reviews cover mobile, tablet and website together.

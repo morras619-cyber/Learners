@@ -27,3 +27,7 @@ The charter supplements existing educational standards, project status and found
 Flag any conflict. Approval of the charter is not approval of individual features, content,
 expenses, experimental activation, merges or deployment. Follow the charter's evidence,
 release gates and Definition of Done, and record any outstanding limitations.
+
+## Cross-format graphics
+
+For every graphical update follow [the universal responsive standard](docs/design/home/README.md) across phones, tablets and web, including both orientations.
