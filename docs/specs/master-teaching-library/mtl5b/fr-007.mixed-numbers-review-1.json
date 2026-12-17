@@ -1,0 +1,2839 @@
+{
+  "schema": "mtl.authoring/0.4",
+  "interfaceTarget": "rc.2 provisional; group, line, mixed and grid models require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4b-advanced.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-007",
+  "skillId": "FR6-MIXED",
+  "lessonId": "LESSON-FR-007-A",
+  "lessonRevision": "mixed-numbers-review-1",
+  "entryFrame": "build",
+  "tasks": [
+    {
+      "id": "fr6.mixed.model.2-1-4.minus.3-4",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Two wholes and one quarter; remove three quarters.",
+        "af": "Twee gehele en een kwart; neem drie kwarte weg."
+      }
+    },
+    {
+      "id": "fr6.mixed.model.3-1-4.minus.2-4",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Three wholes and one quarter; remove two quarters.",
+        "af": "Drie gehele en een kwart; neem twee kwarte weg."
+      }
+    },
+    {
+      "id": "fr6.mixed.subtract.2-1-5.3-5",
+      "role": "independent",
+      "demand": "mixed-arithmetic",
+      "facts": {
+        "operation": "subtract",
+        "operands": [
+          "2 1/5",
+          "3/5"
+        ]
+      },
+      "prompt": {
+        "en": "2 1/5 − 3/5 = ? Enter a mixed number (e.g. 2 1/3) or an equivalent fraction.",
+        "af": "2 1/5 − 3/5 = ? Tik 'n gemengde getal (bv. 2 1/3) of 'n ekwivalente breuk."
+      },
+      "answer": "1 3/5",
+      "responseFormat": "mixed-or-equivalent-fraction"
+    },
+    {
+      "id": "fr6.mixed.add.1-3-4.1-2-4",
+      "role": "independent",
+      "demand": "mixed-arithmetic",
+      "facts": {
+        "operation": "add",
+        "operands": [
+          "1 3/4",
+          "1 2/4"
+        ]
+      },
+      "prompt": {
+        "en": "1 3/4 + 1 2/4 = ? Enter a mixed number or equivalent fraction.",
+        "af": "1 3/4 + 1 2/4 = ? Tik 'n gemengde getal of ekwivalente breuk."
+      },
+      "answer": "3 1/4",
+      "responseFormat": "mixed-or-equivalent-fraction"
+    }
+  ],
+  "independentTasks": [
+    "fr6.mixed.subtract.2-1-5.3-5",
+    "fr6.mixed.add.1-3-4.1-2-4"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "build",
+      "stepId": "build",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the big 2 and the little 1/4.",
+        "af": "Kyk na die groot 2 en die klein 1/4."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which amount do these bars show?",
+            "af": "Watter hoeveelheid wys hierdie stroke?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.exchange"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2 1/4",
+            "label": {
+              "en": "2 1/4",
+              "af": "2 1/4"
+            }
+          },
+          {
+            "id": "1/4",
+            "label": {
+              "en": "1/4",
+              "af": "1/4"
+            }
+          },
+          {
+            "id": "2/4",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          }
+        ],
+        "correct": "2 1/4",
+        "onCorrect": "need",
+        "onOther": "build-coach"
+      }
+    },
+    {
+      "id": "build-coach",
+      "stepId": "build",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count the two complete bars as well as the extra quarter.",
+            "af": "Tel die twee hele stroke sowel as die ekstra kwart."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.exchange"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "The 2 counts complete bars. The fraction counts another piece. Together they make two wholes and one quarter.",
+            "af": "Die 2 tel hele stroke. Die breuk tel nog 'n deel. Saam is dit twee gehele en een kwart."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "need"
+      }
+    },
+    {
+      "id": "need",
+      "stepId": "need",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the minus sign and the 3 on top of 3/4.",
+        "af": "Kyk na die minusteken en die 3 bo in 3/4."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Cut one complete bar into four equal quarters.",
+            "af": "Verdeel een hele strook in vier gelyke kwarte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.exchange"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.0"
+          ],
+          "why": {
+            "en": "We need to remove three quarter-sized pieces. There is only one loose quarter, so we must exchange a whole for more quarters.",
+            "af": "Ons moet drie kwartdele wegneem. Daar is net een los kwart, dus moet ons 'n geheel vir nog kwarte ruil."
+          }
+        }
+      ],
+      "action": {
+        "kind": "split",
+        "object": "exchange",
+        "factor": 4,
+        "lineage": [
+          {
+            "parentId": "w.exchange",
+            "childIds": [
+              "w.exchange.0",
+              "w.exchange.1",
+              "w.exchange.2",
+              "w.exchange.3"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Exchange one whole",
+          "af": "Ruil een geheel"
+        },
+        "to": "rename"
+      }
+    },
+    {
+      "id": "rename",
+      "stepId": "rename",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count the four new quarters and the original loose quarter.",
+        "af": "Tel die vier nuwe kwarte en die oorspronklike los kwart."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "How many loose quarters do we have now?",
+            "af": "Hoeveel los kwarte het ons nou?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "4 + 1",
+          "d": "4",
+          "components": [
+            {
+              "id": "math1.n.part.0",
+              "value": "4"
+            },
+            {
+              "id": "math1.n.part.1",
+              "value": "+"
+            },
+            {
+              "id": "math1.n.part.2",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            "w.exchange.1",
+            "w.exchange.2",
+            "w.exchange.3"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n.part.0",
+            "math1.n.part.1",
+            "math1.n.part.2"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          },
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          }
+        ],
+        "correct": "5",
+        "onCorrect": "remove",
+        "onOther": "rename-coach"
+      }
+    },
+    {
+      "id": "rename-coach",
+      "stepId": "rename",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Four quarters from the exchanged whole plus the original quarter makes five.",
+            "af": "Vier kwarte van die geruilde geheel plus die oorspronklike kwart maak vyf."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "4 + 1",
+          "d": "4",
+          "components": [
+            {
+              "id": "math1.n.part.0",
+              "value": "4"
+            },
+            {
+              "id": "math1.n.part.1",
+              "value": "+"
+            },
+            {
+              "id": "math1.n.part.2",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            "w.exchange.1",
+            "w.exchange.2",
+            "w.exchange.3"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n.part.0",
+            "math1.n.part.1",
+            "math1.n.part.2"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "One whole is four quarters. We have one whole left, plus five loose quarters. We did not gain or lose anything.",
+            "af": "Een geheel is vier kwarte. Ons het een geheel oor, plus vyf los kwarte. Ons het niks bygekry of verloor nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "remove"
+      }
+    },
+    {
+      "id": "remove",
+      "stepId": "remove",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 5 − 3. Keep the whole and the size of the pieces unchanged.",
+        "af": "Kyk na 5 − 3. Hou die geheel en die grootte van die dele dieselfde."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Remove the outlined quarter, one piece at a time.",
+            "af": "Neem die gemerkte kwart weg, een deel op 'n slag."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            "w.exchange.1",
+            "w.exchange.2",
+            "w.exchange.3"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.3"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        }
+      ],
+      "action": {
+        "kind": "moveOne",
+        "pieceId": "w.exchange.3",
+        "from": "exchange.part.3",
+        "to": "tray.part.0",
+        "id": "act",
+        "label": {
+          "en": "Remove one quarter",
+          "af": "Neem een kwart weg"
+        },
+        "nextFrame": "remove-1"
+      }
+    },
+    {
+      "id": "remove-1",
+      "stepId": "remove",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 5 − 3. Keep the whole and the size of the pieces unchanged.",
+        "af": "Kyk na 5 − 3. Hou die geheel en die grootte van die dele dieselfde."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Remove the outlined quarter, one piece at a time.",
+            "af": "Neem die gemerkte kwart weg, een deel op 'n slag."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            "w.exchange.1",
+            "w.exchange.2",
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.3",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.2"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        }
+      ],
+      "action": {
+        "kind": "moveOne",
+        "pieceId": "w.exchange.2",
+        "from": "exchange.part.2",
+        "to": "tray.part.1",
+        "id": "act",
+        "label": {
+          "en": "Remove one quarter",
+          "af": "Neem een kwart weg"
+        },
+        "nextFrame": "remove-2"
+      }
+    },
+    {
+      "id": "remove-2",
+      "stepId": "remove",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 5 − 3. Keep the whole and the size of the pieces unchanged.",
+        "af": "Kyk na 5 − 3. Hou die geheel en die grootte van die dele dieselfde."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Remove the outlined quarter, one piece at a time.",
+            "af": "Neem die gemerkte kwart weg, een deel op 'n slag."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            "w.exchange.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.3",
+            "w.exchange.2",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.1"
+          ],
+          "why": {
+            "en": "All five loose pieces are quarters. Removing three leaves two quarters, without touching the whole bar.",
+            "af": "Al vyf los dele is kwarte. As ons drie wegneem, bly twee kwarte oor sonder om aan die hele strook te raak."
+          }
+        }
+      ],
+      "action": {
+        "kind": "moveOne",
+        "pieceId": "w.exchange.1",
+        "from": "exchange.part.1",
+        "to": "tray.part.2",
+        "id": "act",
+        "label": {
+          "en": "Remove one quarter",
+          "af": "Neem een kwart weg"
+        },
+        "nextFrame": "check"
+      }
+    },
+    {
+      "id": "check",
+      "stepId": "check",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at one whole and the two remaining quarters.",
+        "af": "Kyk na een geheel en die twee oorblywende kwarte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the answer that includes the whole.",
+            "af": "Kies die antwoord wat die geheel insluit."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.3",
+            "w.exchange.2",
+            "w.exchange.1",
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1 2/4",
+            "label": {
+              "en": "1 2/4",
+              "af": "1 2/4"
+            }
+          },
+          {
+            "id": "2/4",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          },
+          {
+            "id": "2 2/4",
+            "label": {
+              "en": "2 2/4",
+              "af": "2 2/4"
+            }
+          }
+        ],
+        "correct": "1 2/4",
+        "onCorrect": "check-new-example",
+        "onOther": "check-coach"
+      }
+    },
+    {
+      "id": "check-coach",
+      "stepId": "check",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "One complete bar is still there. Include it with the two quarters.",
+            "af": "Een hele strook is steeds daar. Sluit dit saam met die twee kwarte in."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.3",
+            "w.exchange.2",
+            "w.exchange.1",
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "Five minus three is two. The whole remains and four quarters still make a whole. The answer is smaller than the original amount.",
+            "af": "Vyf minus drie is twee. Die geheel bly oor en vier kwarte vorm steeds een geheel. Die antwoord is kleiner as die oorspronklike hoeveelheid."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check-new-example"
+      }
+    },
+    {
+      "id": "check-new-example",
+      "stepId": "check",
+      "task": "fr6.mixed.model.2-1-4.minus.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at one whole and the two remaining quarters.",
+        "af": "Kyk na een geheel en die twee oorblywende kwarte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example.",
+            "af": "Kom ons gebruik 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        },
+        {
+          "id": "math1",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "w.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.0",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "w.exchange.3",
+            "w.exchange.2",
+            "w.exchange.1",
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided-exchange"
+      }
+    },
+    {
+      "id": "guided-exchange",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 1/4 − 2/4. One loose quarter is not enough.",
+        "af": "Kyk na 3 1/4 − 2/4. Een los kwart is nie genoeg nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Exchange one of the three whole bars for four quarters.",
+            "af": "Ruil een van die drie hele stroke vir vier kwarte."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.exchange"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.0"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "split",
+        "object": "exchange",
+        "factor": 4,
+        "lineage": [
+          {
+            "parentId": "g.exchange",
+            "childIds": [
+              "g.exchange.0",
+              "g.exchange.1",
+              "g.exchange.2",
+              "g.exchange.3"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided-remove-0"
+      }
+    },
+    {
+      "id": "guided-remove-0",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 1/4 − 2/4. One loose quarter is not enough.",
+        "af": "Kyk na 3 1/4 − 2/4. Een los kwart is nie genoeg nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Remove one quarter. Keep the complete bars untouched.",
+            "af": "Neem een kwart weg. Hou die hele stroke onveranderd."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.0",
+            "g.exchange.1",
+            "g.exchange.2",
+            "g.exchange.3"
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.3"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "moveOne",
+        "pieceId": "g.exchange.3",
+        "from": "exchange.part.3",
+        "to": "tray.part.0",
+        "id": "act",
+        "label": {
+          "en": "Remove one quarter",
+          "af": "Neem een kwart weg"
+        },
+        "nextFrame": "guided-remove-1"
+      }
+    },
+    {
+      "id": "guided-remove-1",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 1/4 − 2/4. One loose quarter is not enough.",
+        "af": "Kyk na 3 1/4 − 2/4. Een los kwart is nie genoeg nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Remove one quarter. Keep the complete bars untouched.",
+            "af": "Neem een kwart weg. Hou die hele stroke onveranderd."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.0",
+            "g.exchange.1",
+            "g.exchange.2",
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.3",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "exchange.part.2"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "moveOne",
+        "pieceId": "g.exchange.2",
+        "from": "exchange.part.2",
+        "to": "tray.part.1",
+        "id": "act",
+        "label": {
+          "en": "Remove one quarter",
+          "af": "Neem een kwart weg"
+        },
+        "nextFrame": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Two whole bars and three quarters remain. Count the pieces left, not those in the tray.",
+        "af": "Twee hele stroke en drie kwarte bly oor. Tel die dele wat oorbly, nie dié in die bakkie nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "What remains when 5 − 2 = 3?",
+            "af": "Wat bly oor wanneer 5 − 2 = 3?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.0",
+            "g.exchange.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.3",
+            "g.exchange.2",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2 3/4",
+            "label": {
+              "en": "2 3/4",
+              "af": "2 3/4"
+            }
+          },
+          {
+            "id": "3/4",
+            "label": {
+              "en": "3/4",
+              "af": "3/4"
+            }
+          },
+          {
+            "id": "3 3/4",
+            "label": {
+              "en": "3 3/4",
+              "af": "3 3/4"
+            }
+          }
+        ],
+        "correct": "2 3/4",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Two whole bars and three quarters remain. Count the pieces left, not those in the tray.",
+        "af": "Twee hele stroke en drie kwarte bly oor. Tel die dele wat oorbly, nie dié in die bakkie nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two wholes remain, and five quarters minus two quarters leaves three quarters.",
+            "af": "Twee gehele bly oor, en vyf kwarte minus twee kwarte laat drie kwarte oor."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.0",
+            "g.exchange.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.3",
+            "g.exchange.2",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.mixed.model.3-1-4.minus.2-4",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions independently, or leave the lesson.",
+            "af": "Probeer twee ander vrae onafhanklik, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "2"
+        },
+        {
+          "id": "math1",
+          "n": "5",
+          "d": "4"
+        },
+        {
+          "id": "math2",
+          "symbol": "−"
+        },
+        {
+          "id": "math3",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "bar",
+          "id": "whole0",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.0"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "whole1",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "g.whole.1"
+          ],
+          "label": {
+            "en": "Keep one whole",
+            "af": "Hou een geheel"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "exchange",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.0",
+            "g.exchange.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Exchange bar",
+            "af": "Ruilstrook"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "loose",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.loose",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Original quarter",
+            "af": "Oorspronklike kwart"
+          }
+        },
+        {
+          "kind": "bar",
+          "id": "tray",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "g.exchange.3",
+            "g.exchange.2",
+            null,
+            null
+          ],
+          "label": {
+            "en": "Removed quarters",
+            "af": "Weggeneemde kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math3.n"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math3.d"
+          ],
+          "why": {
+            "en": "Exchange one of the three wholes for four quarters. That leaves two wholes and five loose quarters. Take two quarters away.",
+            "af": "Ruil een van die drie gehele vir vier kwarte. Dan bly twee gehele en vyf los kwarte oor. Neem twee kwarte weg."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

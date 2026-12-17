@@ -1,0 +1,3020 @@
+{
+  "schema": "mtl.authoring/0.2",
+  "interfaceTarget": "1.0.0-rc.2 provisional; choice prediction and sector primitives pending agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl2-pizza.html"
+  },
+  "struggleId": "FR-005",
+  "skillId": "FR6-ADDSUB",
+  "lessonId": "LESSON-FR-005-A",
+  "lessonRevision": "pizza-review-1",
+  "entryFrame": "intro",
+  "tasks": [
+    {
+      "id": "fr6.pizza.add.1-2.1-4",
+      "role": "worked",
+      "operation": "add",
+      "operands": [
+        "1/2",
+        "1/4"
+      ],
+      "answer": "3/4",
+      "demand": "combine-identical-pizzas",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "Half a pizza and a quarter of an identical pizza. How much altogether?",
+        "af": "'n Halwe pizza en 'n kwart van 'n ewe groot pizza. Hoeveel altesaam?"
+      }
+    },
+    {
+      "id": "fr6.pizza.add.1-2.1-8",
+      "role": "guided",
+      "operation": "add",
+      "operands": [
+        "1/2",
+        "1/8"
+      ],
+      "answer": "5/8",
+      "demand": "combine-identical-pizzas",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "Half a pizza and one eighth of an identical pizza. How much altogether?",
+        "af": "'n Halwe pizza en een agtste van 'n ewe groot pizza. Hoeveel altesaam?"
+      }
+    },
+    {
+      "id": "fr6.symbolic.add.1-3.1-6",
+      "role": "independent",
+      "operation": "add",
+      "operands": [
+        "1/3",
+        "1/6"
+      ],
+      "answer": "1/2",
+      "demand": "calculate-fraction",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "1/3 + 1/6 = ?",
+        "af": "1/3 + 1/6 = ?"
+      }
+    },
+    {
+      "id": "fr6.symbolic.add.2-5.1-5",
+      "role": "independent",
+      "operation": "add",
+      "operands": [
+        "2/5",
+        "1/5"
+      ],
+      "answer": "3/5",
+      "demand": "calculate-fraction",
+      "responseFormat": "fraction-equivalent",
+      "prompt": {
+        "en": "2/5 + 1/5 = ?",
+        "af": "2/5 + 1/5 = ?"
+      }
+    }
+  ],
+  "independentTasks": [
+    "fr6.symbolic.add.1-3.1-6",
+    "fr6.symbolic.add.2-5.1-5"
+  ],
+  "frames": [
+    {
+      "id": "intro",
+      "stepId": "intro",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "look",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the two different-sized pieces.",
+        "af": "Kyk na die twee stukke wat verskil in grootte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Half a pizza and a quarter of an identical pizza. How much altogether?",
+            "af": "'n Halwe pizza en 'n kwart van 'n ewe groot pizza. Hoeveel altesaam?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "half",
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "Both pizzas have the same whole size, but a half and a quarter are different-sized pieces.",
+            "af": "Albei pizzas is ewe groot, maar 'n helfte en 'n kwart verskil in grootte."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "predict"
+      }
+    },
+    {
+      "id": "predict",
+      "stepId": "predict",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "look",
+      "questionKind": "prediction",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Think first.",
+        "af": "Dink eers."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "If you cut the half pizza into two equal pieces, will there be more pizza, less pizza or the same amount?",
+            "af": "As jy die halwe pizza in twee gelyke stukke sny, sal daar meer pizza, minder pizza of dieselfde hoeveelheid wees?"
+          }
+        }
+      ],
+      "math": [],
+      "objects": [],
+      "attention": [],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "more",
+            "label": {
+              "en": "More",
+              "af": "Meer"
+            }
+          },
+          {
+            "id": "less",
+            "label": {
+              "en": "Less",
+              "af": "Minder"
+            }
+          },
+          {
+            "id": "same",
+            "label": {
+              "en": "The same",
+              "af": "Dieselfde"
+            }
+          }
+        ],
+        "correct": "same",
+        "onCorrect": "cut",
+        "onOther": "predict-coach"
+      }
+    },
+    {
+      "id": "predict-coach",
+      "stepId": "predict-coach",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's check by cutting.",
+        "af": "Kom ons kontroleer deur te sny."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Cutting changes the size and number of pieces. Watch whether the covered area changes.",
+            "af": "Sny verander die grootte en aantal stukke. Kyk of die bedekte oppervlakte verander."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "half",
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "cut"
+      }
+    },
+    {
+      "id": "cut",
+      "stepId": "cut",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the larger piece and the smaller piece.",
+        "af": "Kyk na die groter en die kleiner stuk."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split each half into 2 equal pieces. Leave the other pizza as it is.",
+            "af": "Verdeel elke helfte in 2 gelyke stukke. Los die ander pizza net soos dit is."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "half",
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.d",
+            "firstPizza.part.0"
+          ],
+          "why": {
+            "en": "We need pieces the same size before adding their counts.",
+            "af": "Ons het stukke van dieselfde grootte nodig voordat ons hulle aantalle bymekaar tel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "second.n",
+            "second.d",
+            "secondPizza.part.0"
+          ],
+          "why": {
+            "en": "The other piece already has the right size.",
+            "af": "Die ander stuk is reeds die regte grootte."
+          }
+        }
+      ],
+      "action": {
+        "id": "split",
+        "kind": "split",
+        "object": "firstPizza",
+        "factor": 2,
+        "to": "renamed",
+        "label": {
+          "en": "Use the pizza cutter",
+          "af": "Gebruik die pizzasnyer"
+        },
+        "lineage": [
+          {
+            "parentId": "half",
+            "childIds": [
+              "half.0",
+              "half.1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "renamed",
+      "stepId": "renamed",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the two multiplication factors.",
+        "af": "Kyk na die twee vermenigvuldigingsfaktore."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Both counts double because each half was divided into two. The amount of pizza stays the same.",
+            "af": "Albei aantalle verdubbel omdat elke helfte in twee verdeel is. Die hoeveelheid pizza bly dieselfde."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "old",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "equals1",
+          "symbol": "="
+        },
+        {
+          "id": "scaled",
+          "n": "1 × 2",
+          "d": "2 × 2",
+          "components": [
+            {
+              "id": "scaled.n.original",
+              "value": "1"
+            },
+            {
+              "id": "scaled.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "scaled.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "scaled.d.original",
+              "value": "2"
+            },
+            {
+              "id": "scaled.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "scaled.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "equals2",
+          "symbol": "="
+        },
+        {
+          "id": "converted",
+          "n": "2",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "scaled.n.factor",
+            "scaled.d.factor",
+            "scaled.n.operator",
+            "scaled.d.operator"
+          ],
+          "why": {
+            "en": "Splitting every half doubles both the chosen count and the whole count.",
+            "af": "Deur elke helfte te verdeel, verdubbel die gekose aantal én die aantal dele in die geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "move-0"
+      }
+    },
+    {
+      "id": "move-0",
+      "stepId": "move-0",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.0"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 4 equal parts.",
+            "af": "Die geheel is steeds in 4 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.0",
+        "from": "firstPizza.part.0",
+        "to": "plate.part.0",
+        "nextFrame": "move-1",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "move-1",
+      "stepId": "move-1",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            "half.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.1"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 4 equal parts.",
+            "af": "Die geheel is steeds in 4 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.1",
+        "from": "firstPizza.part.1",
+        "to": "plate.part.1",
+        "nextFrame": "move-2",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "move-2",
+      "stepId": "move-2",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "secondPizza.part.0"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 4 equal parts.",
+            "af": "Die geheel is steeds in 4 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "extra",
+        "from": "secondPizza.part.0",
+        "to": "plate.part.2",
+        "nextFrame": "denominator",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "denominator",
+      "stepId": "denominator",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the whole outline, including its empty position.",
+        "af": "Kyk na die hele buitelyn, ook die leë plek."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Three quarters fill three positions. How many of these equal pieces make one whole pizza?",
+            "af": "Drie kwarte vul drie plekke. Hoeveel van hierdie gelyke stukke vorm een hele pizza?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "result.d"
+          ],
+          "why": {
+            "en": "The denominator counts equal positions in the whole, not the pieces we collected.",
+            "af": "Die noemer tel gelyke plekke in die geheel, nie die stukke wat ons versamel het nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "three",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "four",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          },
+          {
+            "id": "six",
+            "label": {
+              "en": "6",
+              "af": "6"
+            }
+          }
+        ],
+        "correct": "four",
+        "onCorrect": "answer",
+        "onOther": "denominator-coach"
+      }
+    },
+    {
+      "id": "denominator-coach",
+      "stepId": "denominator-coach",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count all four positions.",
+        "af": "Tel al vier plekke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Three are filled and one is empty. Four quarters make a whole, so the denominator is four.",
+            "af": "Drie is vol en een is leeg. Vier kwarte vorm 'n geheel, dus is die noemer vier."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "answer"
+      }
+    },
+    {
+      "id": "answer",
+      "stepId": "answer",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 2 + 1 on top.",
+        "af": "Kyk na 2 + 1 boaan."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two quarters plus one quarter gives three quarters. The denominator stays four because each piece is still a quarter.",
+            "af": "Twee kwarte plus een kwart gee drie kwarte. Die noemer bly vier omdat elke stuk steeds 'n kwart is."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "result.n"
+          ],
+          "why": {
+            "en": "Add counts, not the sizes of the pieces.",
+            "af": "Tel die aantalle bymekaar, nie die groottes van die stukke nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d",
+            "result.d"
+          ],
+          "why": {
+            "en": "Four equal quarters make one whole.",
+            "af": "Vier gelyke kwarte vorm 'n geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "sense"
+      }
+    },
+    {
+      "id": "sense",
+      "stepId": "sense",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare a half with the proposed answer 2/6.",
+        "af": "Vergelyk 'n helfte met die voorgestelde antwoord 2/6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "We added a positive amount to a half. Should the result be bigger or smaller than a half?",
+            "af": "Ons het 'n positiewe hoeveelheid by 'n helfte getel. Moet die antwoord groter of kleiner as 'n helfte wees?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "half",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "compare",
+          "symbol": "?"
+        },
+        {
+          "id": "wrong",
+          "n": "2",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "half.n",
+            "half.d",
+            "wrong.n",
+            "wrong.d"
+          ],
+          "why": {
+            "en": "Check whether the proposed answer is reasonable.",
+            "af": "Kontroleer of die voorgestelde antwoord sin maak."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "bigger",
+            "label": {
+              "en": "Bigger",
+              "af": "Groter"
+            }
+          },
+          {
+            "id": "smaller",
+            "label": {
+              "en": "Smaller",
+              "af": "Kleiner"
+            }
+          }
+        ],
+        "correct": "bigger",
+        "onCorrect": "checked",
+        "onOther": "sense-coach"
+      },
+      "comparisonObjects": [
+        {
+          "id": "halfComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "illustration-half",
+            null
+          ],
+          "label": {
+            "en": "One half",
+            "af": "Een helfte"
+          }
+        },
+        {
+          "id": "wrongComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 6,
+          "slots": [
+            "illustration-sixth-1",
+            "illustration-sixth-2",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Two sixths",
+            "af": "Twee sesdes"
+          }
+        }
+      ],
+      "presentation": "comparison-only"
+    },
+    {
+      "id": "sense-coach",
+      "stepId": "sense-coach",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Two sixths is less than half.",
+        "af": "Twee sesdes is minder as 'n helfte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Adding pizza cannot leave us with less than we started with. Compare three sixths with two sixths.",
+            "af": "As ons pizza byvoeg, kan ons nie minder hê as waarmee ons begin het nie. Vergelyk drie sesdes met twee sesdes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "half",
+          "n": "3",
+          "d": "6"
+        },
+        {
+          "id": "compare",
+          "symbol": ">"
+        },
+        {
+          "id": "wrong",
+          "n": "2",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "checked"
+      },
+      "comparisonObjects": [
+        {
+          "id": "halfComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "illustration-half",
+            null
+          ],
+          "label": {
+            "en": "One half",
+            "af": "Een helfte"
+          }
+        },
+        {
+          "id": "wrongComparison",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 6,
+          "slots": [
+            "illustration-sixth-1",
+            "illustration-sixth-2",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Two sixths",
+            "af": "Twee sesdes"
+          }
+        }
+      ],
+      "presentation": "comparison-only"
+    },
+    {
+      "id": "checked",
+      "stepId": "checked",
+      "task": "fr6.pizza.add.1-2.1-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Three quarters is bigger than a half.",
+        "af": "Drie kwarte is groter as 'n helfte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Our answer makes sense. We combined equal-sized pieces and kept their size unchanged.",
+            "af": "Ons antwoord maak sin. Ons het ewe groot stukke saamgevoeg en hulle grootte onveranderd gehou."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "result",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "compare",
+          "symbol": ">"
+        },
+        {
+          "id": "half",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 4,
+          "slots": [
+            "half.0",
+            "half.1",
+            "extra",
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "guided-cut"
+      }
+    },
+    {
+      "id": "guided-cut",
+      "stepId": "guided-cut",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the larger piece and the smaller piece.",
+        "af": "Kyk na die groter en die kleiner stuk."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split each half into 4 equal pieces. Leave the other pizza as it is.",
+            "af": "Verdeel elke helfte in 4 gelyke stukke. Los die ander pizza net soos dit is."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 2,
+          "slots": [
+            "half",
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.d",
+            "firstPizza.part.0"
+          ],
+          "why": {
+            "en": "We need pieces the same size before adding their counts.",
+            "af": "Ons het stukke van dieselfde grootte nodig voordat ons hulle aantalle bymekaar tel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "second.n",
+            "second.d",
+            "secondPizza.part.0"
+          ],
+          "why": {
+            "en": "The other piece already has the right size.",
+            "af": "Die ander stuk is reeds die regte grootte."
+          }
+        }
+      ],
+      "action": {
+        "id": "split",
+        "kind": "split",
+        "object": "firstPizza",
+        "factor": 4,
+        "to": "guided-move-0",
+        "label": {
+          "en": "Use the pizza cutter",
+          "af": "Gebruik die pizzasnyer"
+        },
+        "lineage": [
+          {
+            "parentId": "half",
+            "childIds": [
+              "half.0",
+              "half.1",
+              "half.2",
+              "half.3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "guided-move-0",
+      "stepId": "guided-move-0",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            "half.3",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.0"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 8 equal parts.",
+            "af": "Die geheel is steeds in 8 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.0",
+        "from": "firstPizza.part.0",
+        "to": "plate.part.0",
+        "nextFrame": "guided-move-1",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "guided-move-1",
+      "stepId": "guided-move-1",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            "half.1",
+            "half.2",
+            "half.3",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.1"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 8 equal parts.",
+            "af": "Die geheel is steeds in 8 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.1",
+        "from": "firstPizza.part.1",
+        "to": "plate.part.1",
+        "nextFrame": "guided-move-2",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "guided-move-2",
+      "stepId": "guided-move-2",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            "half.2",
+            "half.3",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.2"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 8 equal parts.",
+            "af": "Die geheel is steeds in 8 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.2",
+        "from": "firstPizza.part.2",
+        "to": "plate.part.2",
+        "nextFrame": "guided-move-3",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "guided-move-3",
+      "stepId": "guided-move-3",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            "half.3",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "firstPizza.part.3"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 8 equal parts.",
+            "af": "Die geheel is steeds in 8 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "half.3",
+        "from": "firstPizza.part.3",
+        "to": "plate.part.3",
+        "nextFrame": "guided-move-4",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "guided-move-4",
+      "stepId": "guided-move-4",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count only equal-sized pieces.",
+        "af": "Tel slegs ewe groot stukke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the outlined piece to the empty position on the pizza outline.",
+            "af": "Skuif die gemerkte stuk na die leë plek op die pizzabuitelyn."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "extra",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            "half.3",
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "first.n",
+            "operator",
+            "second.n",
+            "secondPizza.part.0"
+          ],
+          "why": {
+            "en": "Add the counts of pieces of the same size.",
+            "af": "Tel die aantalle van ewe groot stukke bymekaar."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "first.d",
+            "second.d"
+          ],
+          "why": {
+            "en": "The whole is still divided into 8 equal parts.",
+            "af": "Die geheel is steeds in 8 gelyke dele verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "move",
+        "kind": "moveOne",
+        "pieceId": "extra",
+        "from": "secondPizza.part.0",
+        "to": "plate.part.4",
+        "nextFrame": "guided-answer",
+        "label": {
+          "en": "Move one piece",
+          "af": "Skuif een stuk"
+        }
+      }
+    },
+    {
+      "id": "guided-answer",
+      "stepId": "guided-answer",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count the eighths on the outline.",
+        "af": "Tel die agtstes op die buitelyn."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Four eighths plus one eighth. How many eighths do we have altogether?",
+            "af": "Vier agtstes plus een agtste. Hoeveel agtstes het ons altesaam?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            "half.3",
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "result.n"
+          ],
+          "why": {
+            "en": "Count the filled positions.",
+            "af": "Tel die gevulde plekke."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "result.d"
+          ],
+          "why": {
+            "en": "The pieces are eighths.",
+            "af": "Die stukke is agtstes."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "five",
+            "label": {
+              "en": "5/8",
+              "af": "5/8"
+            }
+          },
+          {
+            "id": "two",
+            "label": {
+              "en": "2/8",
+              "af": "2/8"
+            }
+          },
+          {
+            "id": "six",
+            "label": {
+              "en": "5/16",
+              "af": "5/16"
+            }
+          }
+        ],
+        "correct": "five",
+        "onCorrect": "guided-done",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided-coach",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count four and then one more.",
+        "af": "Tel vier en dan nog een."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Five eighths are filled. The size of every piece stays an eighth.",
+            "af": "Vyf agtstes is gevul. Die grootte van elke stuk bly 'n agtste."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "5",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            "half.3",
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "continue",
+        "kind": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "guided-done"
+      }
+    },
+    {
+      "id": "guided-done",
+      "stepId": "guided-done",
+      "task": "fr6.pizza.add.1-2.1-8",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Five eighths altogether.",
+        "af": "Vyf agtstes altesaam."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Now try different questions without help, or exit the lesson.",
+            "af": "Probeer nou ander vrae sonder hulp, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "first",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "operator",
+          "symbol": "+"
+        },
+        {
+          "id": "second",
+          "n": "1",
+          "d": "8"
+        },
+        {
+          "id": "equals",
+          "symbol": "="
+        },
+        {
+          "id": "result",
+          "n": "5",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "firstPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "First pizza",
+            "af": "Eerste pizza"
+          }
+        },
+        {
+          "id": "secondPizza",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "Second pizza",
+            "af": "Tweede pizza"
+          }
+        },
+        {
+          "id": "plate",
+          "kind": "sector",
+          "whole": "identical-pizza",
+          "parts": 8,
+          "slots": [
+            "half.0",
+            "half.1",
+            "half.2",
+            "half.3",
+            "extra",
+            null,
+            null,
+            null
+          ],
+          "label": {
+            "en": "One whole pizza outline",
+            "af": "Buitelyn van een hele pizza"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "id": "finish",
+        "kind": "finishTeaching",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

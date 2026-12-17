@@ -1,0 +1,2536 @@
+{
+  "schema": "mtl.authoring/0.4",
+  "interfaceTarget": "rc.2 provisional; group, line, mixed and grid models require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4b-advanced.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-011",
+  "skillId": "FR6-PERCENT",
+  "lessonId": "LESSON-FR-011-A",
+  "lessonRevision": "percentages-review-1",
+  "entryFrame": "whole",
+  "tasks": [
+    {
+      "id": "fr6.percent.model.1-4.of.100",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Shade one quarter of a hundred-square grid.",
+        "af": "Kleur een kwart van 'n honderdblokrooster in."
+      }
+    },
+    {
+      "id": "fr6.percent.money.25.of.40",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Find twenty-five percent of forty rand.",
+        "af": "Bereken vyf-en-twintig persent van veertig rand."
+      }
+    },
+    {
+      "id": "fr6.percent.model.25.of.60",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Find twenty-five percent of sixty.",
+        "af": "Bereken vyf-en-twintig persent van sestig."
+      }
+    },
+    {
+      "id": "fr6.percent.50.of.30",
+      "role": "independent",
+      "demand": "percentage-of-quantity",
+      "facts": {
+        "percent": 50,
+        "whole": 30
+      },
+      "prompt": {
+        "en": "50% of 30 = ?",
+        "af": "50% van 30 = ?"
+      },
+      "answer": "15",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.percent.20.of.40",
+      "role": "independent",
+      "demand": "percentage-of-quantity",
+      "facts": {
+        "percent": 20,
+        "whole": 40
+      },
+      "prompt": {
+        "en": "20% of 40 = ?",
+        "af": "20% van 40 = ?"
+      },
+      "answer": "8",
+      "responseFormat": "fraction-equivalent"
+    }
+  ],
+  "independentTasks": [
+    "fr6.percent.50.of.30",
+    "fr6.percent.20.of.40"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "whole",
+      "stepId": "whole",
+      "task": "fr6.percent.model.1-4.of.100",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the whole grid: ten rows of ten squares.",
+        "af": "Kyk na die hele rooster: tien rye van tien blokkies."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Shade one quarter of the grid.",
+            "af": "Kleur een kwart van die rooster in."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "100"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "symbol": "1%"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "hundredGrid",
+          "id": "grid",
+          "rows": 10,
+          "columns": 10,
+          "cells": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.5",
+            "grid.cell.6",
+            "grid.cell.7",
+            "grid.cell.8",
+            "grid.cell.9",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.15",
+            "grid.cell.16",
+            "grid.cell.17",
+            "grid.cell.18",
+            "grid.cell.19",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.25",
+            "grid.cell.26",
+            "grid.cell.27",
+            "grid.cell.28",
+            "grid.cell.29",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.35",
+            "grid.cell.36",
+            "grid.cell.37",
+            "grid.cell.38",
+            "grid.cell.39",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44",
+            "grid.cell.45",
+            "grid.cell.46",
+            "grid.cell.47",
+            "grid.cell.48",
+            "grid.cell.49",
+            "grid.cell.50",
+            "grid.cell.51",
+            "grid.cell.52",
+            "grid.cell.53",
+            "grid.cell.54",
+            "grid.cell.55",
+            "grid.cell.56",
+            "grid.cell.57",
+            "grid.cell.58",
+            "grid.cell.59",
+            "grid.cell.60",
+            "grid.cell.61",
+            "grid.cell.62",
+            "grid.cell.63",
+            "grid.cell.64",
+            "grid.cell.65",
+            "grid.cell.66",
+            "grid.cell.67",
+            "grid.cell.68",
+            "grid.cell.69",
+            "grid.cell.70",
+            "grid.cell.71",
+            "grid.cell.72",
+            "grid.cell.73",
+            "grid.cell.74",
+            "grid.cell.75",
+            "grid.cell.76",
+            "grid.cell.77",
+            "grid.cell.78",
+            "grid.cell.79",
+            "grid.cell.80",
+            "grid.cell.81",
+            "grid.cell.82",
+            "grid.cell.83",
+            "grid.cell.84",
+            "grid.cell.85",
+            "grid.cell.86",
+            "grid.cell.87",
+            "grid.cell.88",
+            "grid.cell.89",
+            "grid.cell.90",
+            "grid.cell.91",
+            "grid.cell.92",
+            "grid.cell.93",
+            "grid.cell.94",
+            "grid.cell.95",
+            "grid.cell.96",
+            "grid.cell.97",
+            "grid.cell.98",
+            "grid.cell.99"
+          ],
+          "selectedIds": [],
+          "label": {
+            "en": "100 equal squares",
+            "af": "100 gelyke blokkies"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Percent means out of one hundred. One square is one of the hundred equal parts, or one percent.",
+            "af": "Persent beteken uit honderd. Een blokkie is een van die honderd gelyke dele, of een persent."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Percent means out of one hundred. One square is one of the hundred equal parts, or one percent.",
+            "af": "Persent beteken uit honderd. Een blokkie is een van die honderd gelyke dele, of een persent."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Percent means out of one hundred. One square is one of the hundred equal parts, or one percent.",
+            "af": "Persent beteken uit honderd. Een blokkie is een van die honderd gelyke dele, of een persent."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44"
+          ],
+          "why": {
+            "en": "These 25 cells form a five-by-five square: one quarter of the hundred equal cells.",
+            "af": "Hierdie 25 blokkies vorm 'n vyf-by-vyf-vierkant: een kwart van die honderd gelyke blokkies."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectCells",
+        "object": "grid",
+        "ids": [
+          "grid.cell.0",
+          "grid.cell.1",
+          "grid.cell.2",
+          "grid.cell.3",
+          "grid.cell.4",
+          "grid.cell.10",
+          "grid.cell.11",
+          "grid.cell.12",
+          "grid.cell.13",
+          "grid.cell.14",
+          "grid.cell.20",
+          "grid.cell.21",
+          "grid.cell.22",
+          "grid.cell.23",
+          "grid.cell.24",
+          "grid.cell.30",
+          "grid.cell.31",
+          "grid.cell.32",
+          "grid.cell.33",
+          "grid.cell.34",
+          "grid.cell.40",
+          "grid.cell.41",
+          "grid.cell.42",
+          "grid.cell.43",
+          "grid.cell.44"
+        ],
+        "id": "act",
+        "label": {
+          "en": "Shade one quarter",
+          "af": "Kleur een kwart in"
+        },
+        "to": "count"
+      }
+    },
+    {
+      "id": "count",
+      "stepId": "count",
+      "task": "fr6.percent.model.1-4.of.100",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the shaded quarter: twenty-five squares.",
+        "af": "Kyk na die ingekleurde kwart: vyf-en-twintig blokkies."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which percentage represents the shaded amount?",
+            "af": "Watter persentasie verteenwoordig die ingekleurde hoeveelheid?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "25",
+          "d": "100"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?%"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "hundredGrid",
+          "id": "grid",
+          "rows": 10,
+          "columns": 10,
+          "cells": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.5",
+            "grid.cell.6",
+            "grid.cell.7",
+            "grid.cell.8",
+            "grid.cell.9",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.15",
+            "grid.cell.16",
+            "grid.cell.17",
+            "grid.cell.18",
+            "grid.cell.19",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.25",
+            "grid.cell.26",
+            "grid.cell.27",
+            "grid.cell.28",
+            "grid.cell.29",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.35",
+            "grid.cell.36",
+            "grid.cell.37",
+            "grid.cell.38",
+            "grid.cell.39",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44",
+            "grid.cell.45",
+            "grid.cell.46",
+            "grid.cell.47",
+            "grid.cell.48",
+            "grid.cell.49",
+            "grid.cell.50",
+            "grid.cell.51",
+            "grid.cell.52",
+            "grid.cell.53",
+            "grid.cell.54",
+            "grid.cell.55",
+            "grid.cell.56",
+            "grid.cell.57",
+            "grid.cell.58",
+            "grid.cell.59",
+            "grid.cell.60",
+            "grid.cell.61",
+            "grid.cell.62",
+            "grid.cell.63",
+            "grid.cell.64",
+            "grid.cell.65",
+            "grid.cell.66",
+            "grid.cell.67",
+            "grid.cell.68",
+            "grid.cell.69",
+            "grid.cell.70",
+            "grid.cell.71",
+            "grid.cell.72",
+            "grid.cell.73",
+            "grid.cell.74",
+            "grid.cell.75",
+            "grid.cell.76",
+            "grid.cell.77",
+            "grid.cell.78",
+            "grid.cell.79",
+            "grid.cell.80",
+            "grid.cell.81",
+            "grid.cell.82",
+            "grid.cell.83",
+            "grid.cell.84",
+            "grid.cell.85",
+            "grid.cell.86",
+            "grid.cell.87",
+            "grid.cell.88",
+            "grid.cell.89",
+            "grid.cell.90",
+            "grid.cell.91",
+            "grid.cell.92",
+            "grid.cell.93",
+            "grid.cell.94",
+            "grid.cell.95",
+            "grid.cell.96",
+            "grid.cell.97",
+            "grid.cell.98",
+            "grid.cell.99"
+          ],
+          "selectedIds": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44"
+          ],
+          "label": {
+            "en": "100 equal squares",
+            "af": "100 gelyke blokkies"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "4%",
+            "label": {
+              "en": "4%",
+              "af": "4%"
+            }
+          },
+          {
+            "id": "25%",
+            "label": {
+              "en": "25%",
+              "af": "25%"
+            }
+          },
+          {
+            "id": "75%",
+            "label": {
+              "en": "75%",
+              "af": "75%"
+            }
+          }
+        ],
+        "correct": "25%",
+        "onCorrect": "count-new-example",
+        "onOther": "count-coach"
+      }
+    },
+    {
+      "id": "count-coach",
+      "stepId": "count",
+      "task": "fr6.percent.model.1-4.of.100",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count 25 shaded squares out of 100. That is 25%.",
+            "af": "Tel 25 ingekleurde blokkies uit 100. Dit is 25%."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "25",
+          "d": "100"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?%"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "hundredGrid",
+          "id": "grid",
+          "rows": 10,
+          "columns": 10,
+          "cells": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.5",
+            "grid.cell.6",
+            "grid.cell.7",
+            "grid.cell.8",
+            "grid.cell.9",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.15",
+            "grid.cell.16",
+            "grid.cell.17",
+            "grid.cell.18",
+            "grid.cell.19",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.25",
+            "grid.cell.26",
+            "grid.cell.27",
+            "grid.cell.28",
+            "grid.cell.29",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.35",
+            "grid.cell.36",
+            "grid.cell.37",
+            "grid.cell.38",
+            "grid.cell.39",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44",
+            "grid.cell.45",
+            "grid.cell.46",
+            "grid.cell.47",
+            "grid.cell.48",
+            "grid.cell.49",
+            "grid.cell.50",
+            "grid.cell.51",
+            "grid.cell.52",
+            "grid.cell.53",
+            "grid.cell.54",
+            "grid.cell.55",
+            "grid.cell.56",
+            "grid.cell.57",
+            "grid.cell.58",
+            "grid.cell.59",
+            "grid.cell.60",
+            "grid.cell.61",
+            "grid.cell.62",
+            "grid.cell.63",
+            "grid.cell.64",
+            "grid.cell.65",
+            "grid.cell.66",
+            "grid.cell.67",
+            "grid.cell.68",
+            "grid.cell.69",
+            "grid.cell.70",
+            "grid.cell.71",
+            "grid.cell.72",
+            "grid.cell.73",
+            "grid.cell.74",
+            "grid.cell.75",
+            "grid.cell.76",
+            "grid.cell.77",
+            "grid.cell.78",
+            "grid.cell.79",
+            "grid.cell.80",
+            "grid.cell.81",
+            "grid.cell.82",
+            "grid.cell.83",
+            "grid.cell.84",
+            "grid.cell.85",
+            "grid.cell.86",
+            "grid.cell.87",
+            "grid.cell.88",
+            "grid.cell.89",
+            "grid.cell.90",
+            "grid.cell.91",
+            "grid.cell.92",
+            "grid.cell.93",
+            "grid.cell.94",
+            "grid.cell.95",
+            "grid.cell.96",
+            "grid.cell.97",
+            "grid.cell.98",
+            "grid.cell.99"
+          ],
+          "selectedIds": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44"
+          ],
+          "label": {
+            "en": "100 equal squares",
+            "af": "100 gelyke blokkies"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4"
+          ],
+          "why": {
+            "en": "One quarter of 100 is 25 because 100 divided by four is 25. The bottom number of 25/100 is already 100, so its numerator gives the percent.",
+            "af": "Een kwart van 100 is 25 omdat 100 gedeel deur vier 25 is. Die noemer van 25/100 is reeds 100, dus gee die teller die persentasie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "count-new-example"
+      }
+    },
+    {
+      "id": "count-new-example",
+      "stepId": "count",
+      "task": "fr6.percent.model.1-4.of.100",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the shaded quarter: twenty-five squares.",
+        "af": "Kyk na die ingekleurde kwart: vyf-en-twintig blokkies."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example.",
+            "af": "Kom ons gebruik 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "25",
+          "d": "100"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?%"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "hundredGrid",
+          "id": "grid",
+          "rows": 10,
+          "columns": 10,
+          "cells": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.5",
+            "grid.cell.6",
+            "grid.cell.7",
+            "grid.cell.8",
+            "grid.cell.9",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.15",
+            "grid.cell.16",
+            "grid.cell.17",
+            "grid.cell.18",
+            "grid.cell.19",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.25",
+            "grid.cell.26",
+            "grid.cell.27",
+            "grid.cell.28",
+            "grid.cell.29",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.35",
+            "grid.cell.36",
+            "grid.cell.37",
+            "grid.cell.38",
+            "grid.cell.39",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44",
+            "grid.cell.45",
+            "grid.cell.46",
+            "grid.cell.47",
+            "grid.cell.48",
+            "grid.cell.49",
+            "grid.cell.50",
+            "grid.cell.51",
+            "grid.cell.52",
+            "grid.cell.53",
+            "grid.cell.54",
+            "grid.cell.55",
+            "grid.cell.56",
+            "grid.cell.57",
+            "grid.cell.58",
+            "grid.cell.59",
+            "grid.cell.60",
+            "grid.cell.61",
+            "grid.cell.62",
+            "grid.cell.63",
+            "grid.cell.64",
+            "grid.cell.65",
+            "grid.cell.66",
+            "grid.cell.67",
+            "grid.cell.68",
+            "grid.cell.69",
+            "grid.cell.70",
+            "grid.cell.71",
+            "grid.cell.72",
+            "grid.cell.73",
+            "grid.cell.74",
+            "grid.cell.75",
+            "grid.cell.76",
+            "grid.cell.77",
+            "grid.cell.78",
+            "grid.cell.79",
+            "grid.cell.80",
+            "grid.cell.81",
+            "grid.cell.82",
+            "grid.cell.83",
+            "grid.cell.84",
+            "grid.cell.85",
+            "grid.cell.86",
+            "grid.cell.87",
+            "grid.cell.88",
+            "grid.cell.89",
+            "grid.cell.90",
+            "grid.cell.91",
+            "grid.cell.92",
+            "grid.cell.93",
+            "grid.cell.94",
+            "grid.cell.95",
+            "grid.cell.96",
+            "grid.cell.97",
+            "grid.cell.98",
+            "grid.cell.99"
+          ],
+          "selectedIds": [
+            "grid.cell.0",
+            "grid.cell.1",
+            "grid.cell.2",
+            "grid.cell.3",
+            "grid.cell.4",
+            "grid.cell.10",
+            "grid.cell.11",
+            "grid.cell.12",
+            "grid.cell.13",
+            "grid.cell.14",
+            "grid.cell.20",
+            "grid.cell.21",
+            "grid.cell.22",
+            "grid.cell.23",
+            "grid.cell.24",
+            "grid.cell.30",
+            "grid.cell.31",
+            "grid.cell.32",
+            "grid.cell.33",
+            "grid.cell.34",
+            "grid.cell.40",
+            "grid.cell.41",
+            "grid.cell.42",
+            "grid.cell.43",
+            "grid.cell.44"
+          ],
+          "label": {
+            "en": "100 equal squares",
+            "af": "100 gelyke blokkies"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "money"
+      }
+    },
+    {
+      "id": "money",
+      "stepId": "money",
+      "task": "fr6.percent.money.25.of.40",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at R40, the whole amount, and 25% (one quarter).",
+        "af": "Kyk na R40, die hele hoeveelheid, en 25% (een kwart)."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Share R40 into four equal groups of money.",
+            "af": "Verdeel R40 in vier gelyke geldgroepe."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "R40"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "money",
+          "unit": "ZAR",
+          "unitValue": 10,
+          "groups": [
+            {
+              "id": "money.group.0",
+              "members": [
+                "money.token.0",
+                "money.token.1",
+                "money.token.2",
+                "money.token.3"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Four ten-rand tokens",
+            "af": "Vier tienrandtekens"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "The percentage describes a share of the whole. It does not mean R25. A quarter means divide the whole into four equal groups.",
+            "af": "Die persentasie beskryf 'n deel van die geheel. Dit beteken nie R25 nie. 'n Kwart beteken verdeel die geheel in vier gelyke groepe."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "The percentage describes a share of the whole. It does not mean R25. A quarter means divide the whole into four equal groups.",
+            "af": "Die persentasie beskryf 'n deel van die geheel. Dit beteken nie R25 nie. 'n Kwart beteken verdeel die geheel in vier gelyke groepe."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "The percentage describes a share of the whole. It does not mean R25. A quarter means divide the whole into four equal groups.",
+            "af": "Die persentasie beskryf 'n deel van die geheel. Dit beteken nie R25 nie. 'n Kwart beteken verdeel die geheel in vier gelyke groepe."
+          }
+        }
+      ],
+      "action": {
+        "kind": "regroup",
+        "object": "money",
+        "groups": [
+          {
+            "id": "money.group.0",
+            "members": [
+              "money.token.0"
+            ]
+          },
+          {
+            "id": "money.group.1",
+            "members": [
+              "money.token.1"
+            ]
+          },
+          {
+            "id": "money.group.2",
+            "members": [
+              "money.token.2"
+            ]
+          },
+          {
+            "id": "money.group.3",
+            "members": [
+              "money.token.3"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Share the money",
+          "af": "Deel die geld"
+        },
+        "to": "select"
+      }
+    },
+    {
+      "id": "select",
+      "stepId": "select",
+      "task": "fr6.percent.money.25.of.40",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the numerator 1 in 1/4.",
+        "af": "Kyk na die teller 1 in 1/4."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one group.",
+            "af": "Kies een groep."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× R40",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "R40"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "money",
+          "unit": "ZAR",
+          "unitValue": 10,
+          "groups": [
+            {
+              "id": "money.group.0",
+              "members": [
+                "money.token.0"
+              ]
+            },
+            {
+              "id": "money.group.1",
+              "members": [
+                "money.token.1"
+              ]
+            },
+            {
+              "id": "money.group.2",
+              "members": [
+                "money.token.2"
+              ]
+            },
+            {
+              "id": "money.group.3",
+              "members": [
+                "money.token.3"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Four ten-rand tokens",
+            "af": "Vier tienrandtekens"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Twenty-five percent is a quarter. We need one of the four groups. Each group contains R10.",
+            "af": "Vyf-en-twintig persent is 'n kwart. Ons het een van die vier groepe nodig. Elke groep bevat R10."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Twenty-five percent is a quarter. We need one of the four groups. Each group contains R10.",
+            "af": "Vyf-en-twintig persent is 'n kwart. Ons het een van die vier groepe nodig. Elke groep bevat R10."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "money.group.0"
+          ],
+          "why": {
+            "en": "Twenty-five percent is a quarter. We need one of the four groups. Each group contains R10.",
+            "af": "Vyf-en-twintig persent is 'n kwart. Ons het een van die vier groepe nodig. Elke groep bevat R10."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "money",
+        "groupId": "money.group.0",
+        "id": "act",
+        "label": {
+          "en": "Select one group",
+          "af": "Kies een groep"
+        },
+        "to": "check"
+      }
+    },
+    {
+      "id": "check",
+      "stepId": "check",
+      "task": "fr6.percent.money.25.of.40",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the selected R10, not at the digits 25.",
+        "af": "Kyk na die gekose R10, nie na die syfers 25 nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which answer makes sense for a quarter of R40?",
+            "af": "Watter antwoord maak sin vir 'n kwart van R40?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "25%"
+        },
+        {
+          "id": "math1",
+          "symbol": "× R40 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "R40"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "R?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "money",
+          "unit": "ZAR",
+          "unitValue": 10,
+          "groups": [
+            {
+              "id": "money.group.0",
+              "members": [
+                "money.token.0"
+              ]
+            },
+            {
+              "id": "money.group.1",
+              "members": [
+                "money.token.1"
+              ]
+            },
+            {
+              "id": "money.group.2",
+              "members": [
+                "money.token.2"
+              ]
+            },
+            {
+              "id": "money.group.3",
+              "members": [
+                "money.token.3"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "money.group.0"
+          ],
+          "label": {
+            "en": "Four ten-rand tokens",
+            "af": "Vier tienrandtekens"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Four groups of R10 make R40. One group is a quarter, so 25% of R40 is R10.",
+            "af": "Vier groepe van R10 maak R40. Een groep is 'n kwart, dus is 25% van R40 R10."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "money.group.0"
+          ],
+          "why": {
+            "en": "One selected group contains one ten-rand token, not twenty-five rand.",
+            "af": "Een gekose groep bevat een tienrandteken, nie vyf-en-twintig rand nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "R25",
+            "label": {
+              "en": "R25",
+              "af": "R25"
+            }
+          },
+          {
+            "id": "R10",
+            "label": {
+              "en": "R10",
+              "af": "R10"
+            }
+          },
+          {
+            "id": "R40",
+            "label": {
+              "en": "R40",
+              "af": "R40"
+            }
+          }
+        ],
+        "correct": "R10",
+        "onCorrect": "check-new-example",
+        "onOther": "check-coach"
+      }
+    },
+    {
+      "id": "check-coach",
+      "stepId": "check",
+      "task": "fr6.percent.money.25.of.40",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "R25 would not be one of four equal groups of R40. Each group is R10.",
+            "af": "R25 sou nie een van vier gelyke groepe van R40 wees nie. Elke groep is R10."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "25%"
+        },
+        {
+          "id": "math1",
+          "symbol": "× R40 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "R40"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "R?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "money",
+          "unit": "ZAR",
+          "unitValue": 10,
+          "groups": [
+            {
+              "id": "money.group.0",
+              "members": [
+                "money.token.0"
+              ]
+            },
+            {
+              "id": "money.group.1",
+              "members": [
+                "money.token.1"
+              ]
+            },
+            {
+              "id": "money.group.2",
+              "members": [
+                "money.token.2"
+              ]
+            },
+            {
+              "id": "money.group.3",
+              "members": [
+                "money.token.3"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "money.group.0"
+          ],
+          "label": {
+            "en": "Four ten-rand tokens",
+            "af": "Vier tienrandtekens"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Four groups of R10 make R40. One group is a quarter, so 25% of R40 is R10.",
+            "af": "Vier groepe van R10 maak R40. Een groep is 'n kwart, dus is 25% van R40 R10."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check-new-example"
+      }
+    },
+    {
+      "id": "check-new-example",
+      "stepId": "check",
+      "task": "fr6.percent.money.25.of.40",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the selected R10, not at the digits 25.",
+        "af": "Kyk na die gekose R10, nie na die syfers 25 nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example.",
+            "af": "Kom ons gebruik 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "25%"
+        },
+        {
+          "id": "math1",
+          "symbol": "× R40 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "R40"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "R?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "money",
+          "unit": "ZAR",
+          "unitValue": 10,
+          "groups": [
+            {
+              "id": "money.group.0",
+              "members": [
+                "money.token.0"
+              ]
+            },
+            {
+              "id": "money.group.1",
+              "members": [
+                "money.token.1"
+              ]
+            },
+            {
+              "id": "money.group.2",
+              "members": [
+                "money.token.2"
+              ]
+            },
+            {
+              "id": "money.group.3",
+              "members": [
+                "money.token.3"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "money.group.0"
+          ],
+          "label": {
+            "en": "Four ten-rand tokens",
+            "af": "Vier tienrandtekens"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided-share"
+      }
+    },
+    {
+      "id": "guided-share",
+      "stepId": "guided",
+      "task": "fr6.percent.model.25.of.60",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 60 ÷ 4 because 25% equals one quarter.",
+        "af": "Kyk na 60 ÷ 4 omdat 25% gelyk is aan een kwart."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Share sixty counters into four equal groups.",
+            "af": "Deel sestig tellers in vier gelyke groepe."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17",
+                "guidedCounters.token.18",
+                "guidedCounters.token.19",
+                "guidedCounters.token.20",
+                "guidedCounters.token.21",
+                "guidedCounters.token.22",
+                "guidedCounters.token.23",
+                "guidedCounters.token.24",
+                "guidedCounters.token.25",
+                "guidedCounters.token.26",
+                "guidedCounters.token.27",
+                "guidedCounters.token.28",
+                "guidedCounters.token.29",
+                "guidedCounters.token.30",
+                "guidedCounters.token.31",
+                "guidedCounters.token.32",
+                "guidedCounters.token.33",
+                "guidedCounters.token.34",
+                "guidedCounters.token.35",
+                "guidedCounters.token.36",
+                "guidedCounters.token.37",
+                "guidedCounters.token.38",
+                "guidedCounters.token.39",
+                "guidedCounters.token.40",
+                "guidedCounters.token.41",
+                "guidedCounters.token.42",
+                "guidedCounters.token.43",
+                "guidedCounters.token.44",
+                "guidedCounters.token.45",
+                "guidedCounters.token.46",
+                "guidedCounters.token.47",
+                "guidedCounters.token.48",
+                "guidedCounters.token.49",
+                "guidedCounters.token.50",
+                "guidedCounters.token.51",
+                "guidedCounters.token.52",
+                "guidedCounters.token.53",
+                "guidedCounters.token.54",
+                "guidedCounters.token.55",
+                "guidedCounters.token.56",
+                "guidedCounters.token.57",
+                "guidedCounters.token.58",
+                "guidedCounters.token.59"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Sixty counters",
+            "af": "Sestig tellers"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "regroup",
+        "object": "guidedCounters",
+        "groups": [
+          {
+            "id": "guidedCounters.group.0",
+            "members": [
+              "guidedCounters.token.0",
+              "guidedCounters.token.1",
+              "guidedCounters.token.2",
+              "guidedCounters.token.3",
+              "guidedCounters.token.4",
+              "guidedCounters.token.5",
+              "guidedCounters.token.6",
+              "guidedCounters.token.7",
+              "guidedCounters.token.8",
+              "guidedCounters.token.9",
+              "guidedCounters.token.10",
+              "guidedCounters.token.11",
+              "guidedCounters.token.12",
+              "guidedCounters.token.13",
+              "guidedCounters.token.14"
+            ]
+          },
+          {
+            "id": "guidedCounters.group.1",
+            "members": [
+              "guidedCounters.token.15",
+              "guidedCounters.token.16",
+              "guidedCounters.token.17",
+              "guidedCounters.token.18",
+              "guidedCounters.token.19",
+              "guidedCounters.token.20",
+              "guidedCounters.token.21",
+              "guidedCounters.token.22",
+              "guidedCounters.token.23",
+              "guidedCounters.token.24",
+              "guidedCounters.token.25",
+              "guidedCounters.token.26",
+              "guidedCounters.token.27",
+              "guidedCounters.token.28",
+              "guidedCounters.token.29"
+            ]
+          },
+          {
+            "id": "guidedCounters.group.2",
+            "members": [
+              "guidedCounters.token.30",
+              "guidedCounters.token.31",
+              "guidedCounters.token.32",
+              "guidedCounters.token.33",
+              "guidedCounters.token.34",
+              "guidedCounters.token.35",
+              "guidedCounters.token.36",
+              "guidedCounters.token.37",
+              "guidedCounters.token.38",
+              "guidedCounters.token.39",
+              "guidedCounters.token.40",
+              "guidedCounters.token.41",
+              "guidedCounters.token.42",
+              "guidedCounters.token.43",
+              "guidedCounters.token.44"
+            ]
+          },
+          {
+            "id": "guidedCounters.group.3",
+            "members": [
+              "guidedCounters.token.45",
+              "guidedCounters.token.46",
+              "guidedCounters.token.47",
+              "guidedCounters.token.48",
+              "guidedCounters.token.49",
+              "guidedCounters.token.50",
+              "guidedCounters.token.51",
+              "guidedCounters.token.52",
+              "guidedCounters.token.53",
+              "guidedCounters.token.54",
+              "guidedCounters.token.55",
+              "guidedCounters.token.56",
+              "guidedCounters.token.57",
+              "guidedCounters.token.58",
+              "guidedCounters.token.59"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided-select"
+      }
+    },
+    {
+      "id": "guided-select",
+      "stepId": "guided",
+      "task": "fr6.percent.model.25.of.60",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 60 ÷ 4 because 25% equals one quarter.",
+        "af": "Kyk na 60 ÷ 4 omdat 25% gelyk is aan een kwart."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose one of the four groups.",
+            "af": "Kies een van die vier groepe."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17",
+                "guidedCounters.token.18",
+                "guidedCounters.token.19",
+                "guidedCounters.token.20",
+                "guidedCounters.token.21",
+                "guidedCounters.token.22",
+                "guidedCounters.token.23",
+                "guidedCounters.token.24",
+                "guidedCounters.token.25",
+                "guidedCounters.token.26",
+                "guidedCounters.token.27",
+                "guidedCounters.token.28",
+                "guidedCounters.token.29"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.30",
+                "guidedCounters.token.31",
+                "guidedCounters.token.32",
+                "guidedCounters.token.33",
+                "guidedCounters.token.34",
+                "guidedCounters.token.35",
+                "guidedCounters.token.36",
+                "guidedCounters.token.37",
+                "guidedCounters.token.38",
+                "guidedCounters.token.39",
+                "guidedCounters.token.40",
+                "guidedCounters.token.41",
+                "guidedCounters.token.42",
+                "guidedCounters.token.43",
+                "guidedCounters.token.44"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.3",
+              "members": [
+                "guidedCounters.token.45",
+                "guidedCounters.token.46",
+                "guidedCounters.token.47",
+                "guidedCounters.token.48",
+                "guidedCounters.token.49",
+                "guidedCounters.token.50",
+                "guidedCounters.token.51",
+                "guidedCounters.token.52",
+                "guidedCounters.token.53",
+                "guidedCounters.token.54",
+                "guidedCounters.token.55",
+                "guidedCounters.token.56",
+                "guidedCounters.token.57",
+                "guidedCounters.token.58",
+                "guidedCounters.token.59"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Sixty counters",
+            "af": "Sestig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "guidedCounters.group.0"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "guidedCounters",
+        "groupId": "guidedCounters.group.0",
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.percent.model.25.of.60",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 60 ÷ 4 because 25% equals one quarter.",
+        "af": "Kyk na 60 ÷ 4 omdat 25% gelyk is aan een kwart."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "What is 25% of sixty?",
+            "af": "Wat is 25% van sestig?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "60"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17",
+                "guidedCounters.token.18",
+                "guidedCounters.token.19",
+                "guidedCounters.token.20",
+                "guidedCounters.token.21",
+                "guidedCounters.token.22",
+                "guidedCounters.token.23",
+                "guidedCounters.token.24",
+                "guidedCounters.token.25",
+                "guidedCounters.token.26",
+                "guidedCounters.token.27",
+                "guidedCounters.token.28",
+                "guidedCounters.token.29"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.30",
+                "guidedCounters.token.31",
+                "guidedCounters.token.32",
+                "guidedCounters.token.33",
+                "guidedCounters.token.34",
+                "guidedCounters.token.35",
+                "guidedCounters.token.36",
+                "guidedCounters.token.37",
+                "guidedCounters.token.38",
+                "guidedCounters.token.39",
+                "guidedCounters.token.40",
+                "guidedCounters.token.41",
+                "guidedCounters.token.42",
+                "guidedCounters.token.43",
+                "guidedCounters.token.44"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.3",
+              "members": [
+                "guidedCounters.token.45",
+                "guidedCounters.token.46",
+                "guidedCounters.token.47",
+                "guidedCounters.token.48",
+                "guidedCounters.token.49",
+                "guidedCounters.token.50",
+                "guidedCounters.token.51",
+                "guidedCounters.token.52",
+                "guidedCounters.token.53",
+                "guidedCounters.token.54",
+                "guidedCounters.token.55",
+                "guidedCounters.token.56",
+                "guidedCounters.token.57",
+                "guidedCounters.token.58",
+                "guidedCounters.token.59"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0"
+          ],
+          "label": {
+            "en": "Sixty counters",
+            "af": "Sestig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "15",
+            "label": {
+              "en": "15",
+              "af": "15"
+            }
+          },
+          {
+            "id": "25",
+            "label": {
+              "en": "25",
+              "af": "25"
+            }
+          },
+          {
+            "id": "60",
+            "label": {
+              "en": "60",
+              "af": "60"
+            }
+          }
+        ],
+        "correct": "15",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.percent.model.25.of.60",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Sixty shared equally into four groups gives fifteen per group.",
+            "af": "Sestig gelykop verdeel in vier groepe gee vyftien per groep."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "60"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17",
+                "guidedCounters.token.18",
+                "guidedCounters.token.19",
+                "guidedCounters.token.20",
+                "guidedCounters.token.21",
+                "guidedCounters.token.22",
+                "guidedCounters.token.23",
+                "guidedCounters.token.24",
+                "guidedCounters.token.25",
+                "guidedCounters.token.26",
+                "guidedCounters.token.27",
+                "guidedCounters.token.28",
+                "guidedCounters.token.29"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.30",
+                "guidedCounters.token.31",
+                "guidedCounters.token.32",
+                "guidedCounters.token.33",
+                "guidedCounters.token.34",
+                "guidedCounters.token.35",
+                "guidedCounters.token.36",
+                "guidedCounters.token.37",
+                "guidedCounters.token.38",
+                "guidedCounters.token.39",
+                "guidedCounters.token.40",
+                "guidedCounters.token.41",
+                "guidedCounters.token.42",
+                "guidedCounters.token.43",
+                "guidedCounters.token.44"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.3",
+              "members": [
+                "guidedCounters.token.45",
+                "guidedCounters.token.46",
+                "guidedCounters.token.47",
+                "guidedCounters.token.48",
+                "guidedCounters.token.49",
+                "guidedCounters.token.50",
+                "guidedCounters.token.51",
+                "guidedCounters.token.52",
+                "guidedCounters.token.53",
+                "guidedCounters.token.54",
+                "guidedCounters.token.55",
+                "guidedCounters.token.56",
+                "guidedCounters.token.57",
+                "guidedCounters.token.58",
+                "guidedCounters.token.59"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0"
+          ],
+          "label": {
+            "en": "Sixty counters",
+            "af": "Sestig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.percent.model.25.of.60",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions independently, or leave the lesson.",
+            "af": "Probeer twee ander vrae onafhanklik, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "60"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17",
+                "guidedCounters.token.18",
+                "guidedCounters.token.19",
+                "guidedCounters.token.20",
+                "guidedCounters.token.21",
+                "guidedCounters.token.22",
+                "guidedCounters.token.23",
+                "guidedCounters.token.24",
+                "guidedCounters.token.25",
+                "guidedCounters.token.26",
+                "guidedCounters.token.27",
+                "guidedCounters.token.28",
+                "guidedCounters.token.29"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.30",
+                "guidedCounters.token.31",
+                "guidedCounters.token.32",
+                "guidedCounters.token.33",
+                "guidedCounters.token.34",
+                "guidedCounters.token.35",
+                "guidedCounters.token.36",
+                "guidedCounters.token.37",
+                "guidedCounters.token.38",
+                "guidedCounters.token.39",
+                "guidedCounters.token.40",
+                "guidedCounters.token.41",
+                "guidedCounters.token.42",
+                "guidedCounters.token.43",
+                "guidedCounters.token.44"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.3",
+              "members": [
+                "guidedCounters.token.45",
+                "guidedCounters.token.46",
+                "guidedCounters.token.47",
+                "guidedCounters.token.48",
+                "guidedCounters.token.49",
+                "guidedCounters.token.50",
+                "guidedCounters.token.51",
+                "guidedCounters.token.52",
+                "guidedCounters.token.53",
+                "guidedCounters.token.54",
+                "guidedCounters.token.55",
+                "guidedCounters.token.56",
+                "guidedCounters.token.57",
+                "guidedCounters.token.58",
+                "guidedCounters.token.59"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0"
+          ],
+          "label": {
+            "en": "Sixty counters",
+            "af": "Sestig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We split sixty into four equal groups and choose one group. Each group has fifteen.",
+            "af": "Ons verdeel sestig in vier gelyke groepe en kies een groep. Elke groep het vyftien."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2100 @@
+{
+  "schema": "mtl.authoring/0.3",
+  "interfaceTarget": "rc.2 provisional; partition selection, unequal geometry and counters require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4a-foundations.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-004",
+  "skillId": "FR6-EQUIV",
+  "lessonId": "LESSON-FR-004-A",
+  "lessonRevision": "equivalence-review-1",
+  "entryFrame": "half",
+  "tasks": [
+    {
+      "id": "fr6.equiv.model.1-2.2-4.4-8",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Split all parts without changing the selected length.",
+        "af": "Verdeel al die dele sonder om die gekose lengte te verander."
+      }
+    },
+    {
+      "id": "fr6.equiv.contrast.1-2.2-3.2-4",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare adding one to both numbers with splitting both parts.",
+        "af": "Vergelyk een by albei getalle tel met die verdeling van albei dele."
+      }
+    },
+    {
+      "id": "fr6.equiv.model.2-3.4-6",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Rename two thirds as sixths.",
+        "af": "Skryf twee derdes as sesdes."
+      }
+    },
+    {
+      "id": "fr6.equiv.missing-n.3-4.8",
+      "role": "independent",
+      "demand": "equivalent-numerator",
+      "facts": {
+        "numerator": 3,
+        "denominator": 4,
+        "targetDenominator": 8
+      },
+      "prompt": {
+        "en": "3/4 = ?/8. Enter the missing top number.",
+        "af": "3/4 = ?/8. Tik die ontbrekende teller."
+      },
+      "answer": "6",
+      "responseFormat": "integer"
+    },
+    {
+      "id": "fr6.equiv.missing-n.1-3.9",
+      "role": "independent",
+      "demand": "equivalent-numerator",
+      "facts": {
+        "numerator": 1,
+        "denominator": 3,
+        "targetDenominator": 9
+      },
+      "prompt": {
+        "en": "1/3 = ?/9. Enter the missing top number.",
+        "af": "1/3 = ?/9. Tik die ontbrekende teller."
+      },
+      "answer": "3",
+      "responseFormat": "integer"
+    }
+  ],
+  "independentTasks": [
+    "fr6.equiv.missing-n.3-4.8",
+    "fr6.equiv.missing-n.1-3.9"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "half",
+      "stepId": "half",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at one half of this strip. The shaded length is fixed.",
+        "af": "Kyk na een helfte van hierdie strook. Die ingekleurde lengte bly vas."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split both halves, even the unshaded one, into two equal pieces each.",
+            "af": "Verdeel albei helftes, ook die ongekleurde een, elk in twee gelyke dele."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "paper.0",
+            "paper.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "We can change the number of equal pieces without changing the amount, as long as we split every piece equally.",
+            "af": "Ons kan die aantal gelyke dele verander sonder om die hoeveelheid te verander, solank ons elke deel eweredig verdeel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "We can change the number of equal pieces without changing the amount, as long as we split every piece equally.",
+            "af": "Ons kan die aantal gelyke dele verander sonder om die hoeveelheid te verander, solank ons elke deel eweredig verdeel."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Split both halves",
+          "af": "Verdeel albei helftes"
+        },
+        "kind": "splitAll",
+        "splits": [
+          {
+            "object": "paper",
+            "factor": 2,
+            "lineage": [
+              {
+                "parentId": "paper.0",
+                "childIds": [
+                  "paper.0.0",
+                  "paper.0.1"
+                ]
+              },
+              {
+                "parentId": "paper.1",
+                "childIds": [
+                  "paper.1.0",
+                  "paper.1.1"
+                ]
+              }
+            ]
+          }
+        ],
+        "to": "counts"
+      }
+    },
+    {
+      "id": "counts",
+      "stepId": "counts",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the same shaded length. Count the shaded pieces and all the pieces.",
+        "af": "Kyk na dieselfde ingekleurde lengte. Tel die ingekleurde dele en al die dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the new name for the same amount.",
+            "af": "Kies die nuwe naam vir dieselfde hoeveelheid."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "1 × 2",
+          "d": "2 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "1"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "paper.0.0",
+            "paper.0.1",
+            "paper.1.0",
+            "paper.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "paper.part.0",
+            "paper.part.1",
+            "reference.part.0"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2/3",
+            "label": {
+              "en": "2/3",
+              "af": "2/3"
+            }
+          },
+          {
+            "id": "1/4",
+            "label": {
+              "en": "1/4",
+              "af": "1/4"
+            }
+          },
+          {
+            "id": "2/4",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          }
+        ],
+        "correct": "2/4",
+        "onCorrect": "split-again",
+        "onOther": "counts-coach"
+      }
+    },
+    {
+      "id": "counts-coach",
+      "stepId": "counts",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Both counts doubled. Two shaded parts out of four equal parts cover exactly half.",
+            "af": "Albei tellings het verdubbel. Twee ingekleurde dele uit vier gelyke dele bedek presies 'n helfte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "1 × 2",
+          "d": "2 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "1"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "paper.0.0",
+            "paper.0.1",
+            "paper.1.0",
+            "paper.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "paper.part.0",
+            "paper.part.1",
+            "reference.part.0"
+          ],
+          "why": {
+            "en": "Every old piece became two new pieces. One shaded piece became two; two total pieces became four.",
+            "af": "Elke ou deel het twee nuwe dele geword. Een ingekleurde deel het twee geword; twee dele altesaam het vier geword."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "split-again"
+      }
+    },
+    {
+      "id": "split-again",
+      "stepId": "split-again",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 2/4. We will split each quarter into two smaller pieces.",
+        "af": "Kyk na 2/4. Ons gaan elke kwart in twee kleiner dele verdeel."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split all four quarters.",
+            "af": "Verdeel al vier kwarte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "2 × 2",
+          "d": "4 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "4"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "paper.0.0",
+            "paper.0.1",
+            "paper.1.0",
+            "paper.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "The four quarters will become eight eighths. The two shaded quarters will become four shaded eighths. No shaded length is lost or added.",
+            "af": "Die vier kwarte word agt agtstes. Die twee ingekleurde kwarte word vier ingekleurde agtstes. Geen ingekleurde lengte word verloor of bygevoeg nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "The four quarters will become eight eighths. The two shaded quarters will become four shaded eighths. No shaded length is lost or added.",
+            "af": "Die vier kwarte word agt agtstes. Die twee ingekleurde kwarte word vier ingekleurde agtstes. Geen ingekleurde lengte word verloor of bygevoeg nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Split the quarters",
+          "af": "Verdeel die kwarte"
+        },
+        "kind": "splitAll",
+        "splits": [
+          {
+            "object": "paper",
+            "factor": 2,
+            "lineage": [
+              {
+                "parentId": "paper.0.0",
+                "childIds": [
+                  "paper.0.0.0",
+                  "paper.0.0.1"
+                ]
+              },
+              {
+                "parentId": "paper.0.1",
+                "childIds": [
+                  "paper.0.1.0",
+                  "paper.0.1.1"
+                ]
+              },
+              {
+                "parentId": "paper.1.0",
+                "childIds": [
+                  "paper.1.0.0",
+                  "paper.1.0.1"
+                ]
+              },
+              {
+                "parentId": "paper.1.1",
+                "childIds": [
+                  "paper.1.1.0",
+                  "paper.1.1.1"
+                ]
+              }
+            ]
+          }
+        ],
+        "to": "same"
+      }
+    },
+    {
+      "id": "same",
+      "stepId": "same",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the four shaded eighths. Compare the shaded length with one half.",
+        "af": "Kyk na die vier ingekleurde agtstes. Vergelyk die ingekleurde lengte met een helfte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Complete 2/4 = ?/8.",
+            "af": "Voltooi 2/4 = ?/8."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "paper.0.0.0",
+            "paper.0.0.1",
+            "paper.0.1.0",
+            "paper.0.1.1",
+            "paper.1.0.0",
+            "paper.1.0.1",
+            "paper.1.1.0",
+            "paper.1.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "paper.part.0",
+            "paper.part.1",
+            "paper.part.2",
+            "paper.part.3",
+            "reference.part.0"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2",
+            "label": {
+              "en": "2",
+              "af": "2"
+            }
+          },
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          },
+          {
+            "id": "6",
+            "label": {
+              "en": "6",
+              "af": "6"
+            }
+          }
+        ],
+        "correct": "4",
+        "onCorrect": "same-new-example",
+        "onOther": "same-coach"
+      }
+    },
+    {
+      "id": "same-coach",
+      "stepId": "same",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count the four shaded eighths. Two quarters is four eighths.",
+            "af": "Tel die vier ingekleurde agtstes. Twee kwarte is vier agtstes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "paper.0.0.0",
+            "paper.0.0.1",
+            "paper.0.1.0",
+            "paper.0.1.1",
+            "paper.1.0.0",
+            "paper.1.0.1",
+            "paper.1.1.0",
+            "paper.1.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "paper.part.0",
+            "paper.part.1",
+            "paper.part.2",
+            "paper.part.3",
+            "reference.part.0"
+          ],
+          "why": {
+            "en": "The number of pieces changed, but the amount did not. The two fractions describe the same point on the strip.",
+            "af": "Die aantal dele het verander, maar die hoeveelheid nie. Die twee breuke beskryf dieselfde punt op die strook."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "same-new-example"
+      }
+    },
+    {
+      "id": "same-new-example",
+      "stepId": "same",
+      "task": "fr6.equiv.model.1-2.2-4.4-8",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the four shaded eighths. Compare the shaded length with one half.",
+        "af": "Kyk na die vier ingekleurde agtstes. Vergelyk die ingekleurde lengte met een helfte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "paper",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "paper.0.0.0",
+            "paper.0.0.1",
+            "paper.0.1.0",
+            "paper.0.1.1",
+            "paper.1.0.0",
+            "paper.1.0.1",
+            "paper.1.1.0",
+            "paper.1.1.1"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        },
+        {
+          "id": "reference",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "reference.0",
+            "reference.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "contrast"
+      }
+    },
+    {
+      "id": "contrast",
+      "stepId": "contrast",
+      "task": "fr6.equiv.contrast.1-2.2-3.2-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare 1/2 with 2/3, on equal whole strips.",
+        "af": "Vergelyk 1/2 met 2/3 op ewe lang hele stroke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which equals one half?",
+            "af": "Watter is gelyk aan een helfte?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "halfComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halfComparison.0",
+            "halfComparison.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "thirdComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirdComparison.0",
+            "thirdComparison.1",
+            "thirdComparison.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        },
+        {
+          "id": "quarterComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarterComparison.0",
+            "quarterComparison.1",
+            "quarterComparison.2",
+            "quarterComparison.3"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Two quarters",
+            "af": "Twee kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Adding one to each number did not split every piece into the same number of smaller pieces. The shaded amount changed. Equivalent fractions must keep the amount the same.",
+            "af": "Om een by elke getal te tel, het nie elke deel in dieselfde aantal kleiner dele verdeel nie. Die ingekleurde hoeveelheid het verander. Ekwivalente breuke moet die hoeveelheid dieselfde hou."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Adding one to each number did not split every piece into the same number of smaller pieces. The shaded amount changed. Equivalent fractions must keep the amount the same.",
+            "af": "Om een by elke getal te tel, het nie elke deel in dieselfde aantal kleiner dele verdeel nie. Die ingekleurde hoeveelheid het verander. Ekwivalente breuke moet die hoeveelheid dieselfde hou."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2/3",
+            "label": {
+              "en": "2/3",
+              "af": "2/3"
+            }
+          },
+          {
+            "id": "2/4",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          }
+        ],
+        "correct": "2/4",
+        "onCorrect": "contrast-new-example",
+        "onOther": "contrast-coach"
+      }
+    },
+    {
+      "id": "contrast-coach",
+      "stepId": "contrast",
+      "task": "fr6.equiv.contrast.1-2.2-3.2-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two thirds covers more than half. Two quarters covers exactly half.",
+            "af": "Twee derdes bedek meer as 'n helfte. Twee kwarte bedek presies 'n helfte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "halfComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halfComparison.0",
+            "halfComparison.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "thirdComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirdComparison.0",
+            "thirdComparison.1",
+            "thirdComparison.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        },
+        {
+          "id": "quarterComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarterComparison.0",
+            "quarterComparison.1",
+            "quarterComparison.2",
+            "quarterComparison.3"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Two quarters",
+            "af": "Twee kwarte"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Adding one to each number did not split every piece into the same number of smaller pieces. The shaded amount changed. Equivalent fractions must keep the amount the same.",
+            "af": "Om een by elke getal te tel, het nie elke deel in dieselfde aantal kleiner dele verdeel nie. Die ingekleurde hoeveelheid het verander. Ekwivalente breuke moet die hoeveelheid dieselfde hou."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Adding one to each number did not split every piece into the same number of smaller pieces. The shaded amount changed. Equivalent fractions must keep the amount the same.",
+            "af": "Om een by elke getal te tel, het nie elke deel in dieselfde aantal kleiner dele verdeel nie. Die ingekleurde hoeveelheid het verander. Ekwivalente breuke moet die hoeveelheid dieselfde hou."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "contrast-new-example"
+      }
+    },
+    {
+      "id": "contrast-new-example",
+      "stepId": "contrast",
+      "task": "fr6.equiv.contrast.1-2.2-3.2-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare 1/2 with 2/3, on equal whole strips.",
+        "af": "Vergelyk 1/2 met 2/3 op ewe lang hele stroke."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "halfComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halfComparison.0",
+            "halfComparison.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "thirdComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirdComparison.0",
+            "thirdComparison.1",
+            "thirdComparison.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        },
+        {
+          "id": "quarterComparison",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarterComparison.0",
+            "quarterComparison.1",
+            "quarterComparison.2",
+            "quarterComparison.3"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Two quarters",
+            "af": "Twee kwarte"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.equiv.model.2-3.4-6",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the denominator 3 and the target denominator 6.",
+        "af": "Kyk na die noemer 3 en die teikennoemer 6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the new numerator.",
+            "af": "Kies die nuwe teller."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "2 × 2",
+          "d": "3 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "3"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "thirds.part.1",
+            "sixths.part.0",
+            "sixths.part.1",
+            "sixths.part.2",
+            "sixths.part.3"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2",
+            "label": {
+              "en": "2",
+              "af": "2"
+            }
+          },
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          }
+        ],
+        "correct": "4",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.equiv.model.2-3.4-6",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two times two is four. Both counts must scale by the same factor.",
+            "af": "Twee maal twee is vier. Albei tellings moet met dieselfde faktor verander."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "2 × 2",
+          "d": "3 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "3"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "thirds.part.1",
+            "sixths.part.0",
+            "sixths.part.1",
+            "sixths.part.2",
+            "sixths.part.3"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.equiv.model.2-3.4-6",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions on your own, or leave the lesson. There will be no teaching cues in the independent questions.",
+            "af": "Probeer twee ander vrae op jou eie, of verlaat die les. Daar sal geen onderrigleidrade in die onafhanklike vrae wees nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "2 × 2",
+          "d": "3 × 2",
+          "components": [
+            {
+              "id": "math2.n.original",
+              "value": "2"
+            },
+            {
+              "id": "math2.n.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.factor",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.original",
+              "value": "3"
+            },
+            {
+              "id": "math2.d.operator",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.factor",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.original",
+            "math2.n.operator",
+            "math2.n.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.original",
+            "math2.d.operator",
+            "math2.d.factor"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "thirds.part.1",
+            "sixths.part.0",
+            "sixths.part.1",
+            "sixths.part.2",
+            "sixths.part.3"
+          ],
+          "why": {
+            "en": "Six is twice three. Split every third into two. Then the two shaded thirds become four sixths.",
+            "af": "Ses is twee maal drie. Verdeel elke derde in twee. Dan word die twee ingekleurde derdes vier sesdes."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

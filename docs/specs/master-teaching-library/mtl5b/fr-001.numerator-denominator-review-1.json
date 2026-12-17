@@ -1,0 +1,1171 @@
+{
+  "schema": "mtl.authoring/0.3",
+  "interfaceTarget": "rc.2 provisional; partition selection, unequal geometry and counters require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4a-foundations.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-001",
+  "skillId": "FR6-COMPARE",
+  "lessonId": "LESSON-FR-001-A",
+  "lessonRevision": "numerator-denominator-review-1",
+  "entryFrame": "whole",
+  "tasks": [
+    {
+      "id": "fr6.parts.chocolate.3-4",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Three selected pieces of a four-part chocolate bar.",
+        "af": "Drie gekose dele van 'n sjokoladestafie met vier dele."
+      }
+    },
+    {
+      "id": "fr6.parts.shade.2-5",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Two selected parts out of five.",
+        "af": "Twee gekose dele uit vyf."
+      }
+    },
+    {
+      "id": "fr6.parts.describe.3-8",
+      "role": "independent",
+      "demand": "part-of-whole",
+      "facts": {
+        "selected": 3,
+        "total": 8
+      },
+      "prompt": {
+        "en": "What fraction of a whole is three of eight equal parts?",
+        "af": "Watter breuk van 'n geheel is drie van agt gelyke dele?"
+      },
+      "answer": "3/8",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.parts.describe.4-6",
+      "role": "independent",
+      "demand": "part-of-whole",
+      "facts": {
+        "selected": 4,
+        "total": 6
+      },
+      "prompt": {
+        "en": "What fraction of a whole is four of six equal parts?",
+        "af": "Watter breuk van 'n geheel is vier van ses gelyke dele?"
+      },
+      "answer": "4/6",
+      "responseFormat": "fraction-equivalent"
+    }
+  ],
+  "independentTasks": [
+    "fr6.parts.describe.3-8",
+    "fr6.parts.describe.4-6"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "whole",
+      "stepId": "whole",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the entire chocolate bar.",
+        "af": "Kyk na die hele sjokoladestafie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Divide the bar into four equally sized pieces.",
+            "af": "Verdeel die stafie in vier ewe groot dele."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "chocolate.0"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "A fraction describes an amount relative to a whole. All of this bar is present; none is selected yet.",
+            "af": "'n Breuk beskryf 'n hoeveelheid in verhouding tot 'n geheel. Die hele stafie is daar; niks is nog gekies nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Cut into four",
+          "af": "Verdeel in vier"
+        },
+        "kind": "splitAll",
+        "splits": [
+          {
+            "object": "chocolate",
+            "factor": 4,
+            "lineage": [
+              {
+                "parentId": "chocolate.0",
+                "childIds": [
+                  "chocolate.0.0",
+                  "chocolate.0.1",
+                  "chocolate.0.2",
+                  "chocolate.0.3"
+                ]
+              }
+            ]
+          }
+        ],
+        "to": "denominator"
+      }
+    },
+    {
+      "id": "denominator",
+      "stepId": "denominator",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count all the equal pieces, including the ones we haven't chosen.",
+        "af": "Tel al die gelyke dele, ook dié wat ons nog nie gekies het nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the bottom number.",
+            "af": "Kies die onderste getal."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The denominator counts how many equal parts make one whole. It tells us what size unit we are using.",
+            "af": "Die noemer tel hoeveel gelyke dele een geheel vorm. Dit sê watter grootte deel ons gebruik."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          },
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          }
+        ],
+        "correct": "4",
+        "onCorrect": "select",
+        "onOther": "denominator-coach"
+      }
+    },
+    {
+      "id": "denominator-coach",
+      "stepId": "denominator",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count every equal position in the whole, not just the coloured parts. There are four.",
+            "af": "Tel elke gelyke plek in die geheel, nie net die ingekleurde dele nie. Daar is vier."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The denominator counts how many equal parts make one whole. It tells us what size unit we are using.",
+            "af": "Die noemer tel hoeveel gelyke dele een geheel vorm. Dit sê watter grootte deel ons gebruik."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "select"
+      }
+    },
+    {
+      "id": "select",
+      "stepId": "select",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Keep the four at the bottom. Look at the parts we will take.",
+        "af": "Hou die vier onder. Kyk na die dele wat ons gaan neem."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select three of the four equal pieces.",
+            "af": "Kies drie van die vier gelyke dele."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Choosing pieces changes how many we have, but it does not change their size.",
+            "af": "Wanneer ons dele kies, verander die aantal wat ons het, maar nie hulle grootte nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Choosing pieces changes how many we have, but it does not change their size.",
+            "af": "Wanneer ons dele kies, verander die aantal wat ons het, maar nie hulle grootte nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Shade three pieces",
+          "af": "Kleur drie dele in"
+        },
+        "kind": "selectParts",
+        "object": "chocolate",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "to": "numerator"
+      }
+    },
+    {
+      "id": "numerator",
+      "stepId": "numerator",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the three shaded pieces. Keep 4 below the line.",
+        "af": "Kyk na die drie ingekleurde dele. Hou 4 onder die streep."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which number belongs on top?",
+            "af": "Watter getal hoort bo?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "chocolate.part.0",
+            "chocolate.part.1",
+            "chocolate.part.2"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1",
+            "label": {
+              "en": "1",
+              "af": "1"
+            }
+          },
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          }
+        ],
+        "correct": "3",
+        "onCorrect": "check",
+        "onOther": "numerator-coach"
+      }
+    },
+    {
+      "id": "numerator-coach",
+      "stepId": "numerator",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count only the three shaded parts for the top number. The four belongs below.",
+            "af": "Tel net die drie ingekleurde dele vir die boonste getal. Die vier hoort onder."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "chocolate.part.0",
+            "chocolate.part.1",
+            "chocolate.part.2"
+          ],
+          "why": {
+            "en": "The numerator counts how many quarter-sized pieces we have. The denominator still tells the size of those pieces.",
+            "af": "Die teller tel hoeveel kwartdele ons het. Die noemer sê steeds hoe groot daardie dele is."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check"
+      }
+    },
+    {
+      "id": "check",
+      "stepId": "check",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3/4: three chosen quarters out of four equal parts.",
+        "af": "Kyk na 3/4: drie gekose kwarte uit vier gelyke dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the fraction that matches the shaded amount.",
+            "af": "Kies die breuk wat by die ingekleurde hoeveelheid pas."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "If we swap the numbers, 4/3 means four thirds, which is more than one whole. Our bar has less than one whole shaded.",
+            "af": "As ons die getalle omruil, beteken 4/3 vier derdes, meer as een geheel. Minder as een geheel is ingekleur."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "If we swap the numbers, 4/3 means four thirds, which is more than one whole. Our bar has less than one whole shaded.",
+            "af": "As ons die getalle omruil, beteken 4/3 vier derdes, meer as een geheel. Minder as een geheel is ingekleur."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "4/3",
+            "label": {
+              "en": "4/3",
+              "af": "4/3"
+            }
+          },
+          {
+            "id": "3/4",
+            "label": {
+              "en": "3/4",
+              "af": "3/4"
+            }
+          }
+        ],
+        "correct": "3/4",
+        "onCorrect": "check-new-example",
+        "onOther": "check-coach"
+      }
+    },
+    {
+      "id": "check-coach",
+      "stepId": "check",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Three pieces are shaded, and four equal pieces make the whole. That is 3/4.",
+            "af": "Drie dele is ingekleur, en vier gelyke dele vorm die geheel. Dit is 3/4."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "If we swap the numbers, 4/3 means four thirds, which is more than one whole. Our bar has less than one whole shaded.",
+            "af": "As ons die getalle omruil, beteken 4/3 vier derdes, meer as een geheel. Minder as een geheel is ingekleur."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "If we swap the numbers, 4/3 means four thirds, which is more than one whole. Our bar has less than one whole shaded.",
+            "af": "As ons die getalle omruil, beteken 4/3 vier derdes, meer as een geheel. Minder as een geheel is ingekleur."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check-new-example"
+      }
+    },
+    {
+      "id": "check-new-example",
+      "stepId": "check",
+      "task": "fr6.parts.chocolate.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3/4: three chosen quarters out of four equal parts.",
+        "af": "Kyk na 3/4: drie gekose kwarte uit vier gelyke dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "id": "chocolate",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "chocolate.0.0",
+            "chocolate.0.1",
+            "chocolate.0.2",
+            "chocolate.0.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.parts.shade.2-5",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Count all five equal parts, then count the two shaded parts.",
+        "af": "Tel al vyf gelyke dele en dan die twee ingekleurde dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Write the amount as a fraction by choosing the matching pair of numbers.",
+            "af": "Kies die twee getalle wat die hoeveelheid as 'n breuk wys."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "5"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedBar",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "guidedBar.0",
+            "guidedBar.1",
+            "guidedBar.2",
+            "guidedBar.3",
+            "guidedBar.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedBar.part.0",
+            "guidedBar.part.1"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "5/2",
+            "label": {
+              "en": "5/2",
+              "af": "5/2"
+            }
+          },
+          {
+            "id": "2/5",
+            "label": {
+              "en": "2/5",
+              "af": "2/5"
+            }
+          },
+          {
+            "id": "2/3",
+            "label": {
+              "en": "2/3",
+              "af": "2/3"
+            }
+          }
+        ],
+        "correct": "2/5",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.parts.shade.2-5",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two shaded parts go above the line and five equal parts below.",
+            "af": "Twee ingekleurde dele gaan bo die streep en vyf gelyke dele onder."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "5"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedBar",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "guidedBar.0",
+            "guidedBar.1",
+            "guidedBar.2",
+            "guidedBar.3",
+            "guidedBar.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedBar.part.0",
+            "guidedBar.part.1"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.parts.shade.2-5",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions on your own, or leave the lesson. There will be no teaching cues in the independent questions.",
+            "af": "Probeer twee ander vrae op jou eie, of verlaat die les. Daar sal geen onderrigleidrade in die onafhanklike vrae wees nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "5"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedBar",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "guidedBar.0",
+            "guidedBar.1",
+            "guidedBar.2",
+            "guidedBar.3",
+            "guidedBar.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Selected part of the whole",
+            "af": "Gekose deel van die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedBar.part.0",
+            "guidedBar.part.1"
+          ],
+          "why": {
+            "en": "The whole has five equal parts; the amount we have is two of them.",
+            "af": "Die geheel het vyf gelyke dele; ons het twee daarvan."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

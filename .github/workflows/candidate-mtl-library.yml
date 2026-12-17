@@ -1,0 +1,30 @@
+# WUI5 (founder, 17 December 2026): Master Teaching Library authoring checks on the candidate.
+# Read-only checkout, no database, no secrets, no deployment.
+name: Candidate Master Teaching Library
+on:
+  push:
+    branches: [wraggies-unified-candidate]
+  pull_request:
+    branches: [integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-mtl-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  authoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # The unified compiler checks every source manifest's Git blob fingerprint itself.
+      - name: All eleven authoring manifests, unified compiler and cross-version checks
+        run: node --test docs/specs/master-teaching-library/mtl5b/*.test.cjs
+      - name: Compiled library summary
+        run: node docs/specs/master-teaching-library/mtl5b/consolidate.cjs --summary | tee -a "$GITHUB_STEP_SUMMARY"
