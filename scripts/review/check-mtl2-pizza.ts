@@ -38,7 +38,7 @@ async function main(){
   if(width===320)await page.screenshot({path:out+"/cut-"+language+".png",fullPage:true});
   await click("next");await focus("join",["first-numerator","second-numerator","operator"],["first-denominator","second-denominator"]);
   for(let i=0;i<3;i++){
-   const radii=await page.locator("svg > circle").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("r")));
+   const radii=await page.locator('svg [data-whole="true"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute("r")));
    invariant(radii.length===3&&new Set(radii).size===1,"source and destination whole sizes differ");
    invariant(await page.locator('svg [data-filled="true"]').count()===3,"quarter conservation during move");
    invariant(await page.locator('svg [data-focus-piece="true"]').count()===1,"next quarter not uniquely highlighted");
