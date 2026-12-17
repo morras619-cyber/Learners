@@ -1,3 +1,4 @@
+import PracticeDesk from "./PracticeDesk";
 import { Board, BoardLabel, Strip, PrimaryAction } from "./FractionsUI";
 import { WRAGGIES } from "./brandTheme";
 import BuddyPortrait from "./BuddyPortrait";
@@ -287,10 +288,15 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                 </>
               ) : (
                 <>
-                  <Text accessibilityRole="header" style={s.question}>
-                    {t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan")}{" "}
-                    {item.base}?
-                  </Text>
+                  <PracticeDesk
+                    key={state.index}
+                    compact
+                    maths
+                    lang={lang}
+                    buddy={buddy}
+                    prompt={t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan") + " " + item.base + "?"}
+                    hint={!!request && !state.checked}
+                  />
                   <Board>
                     <Strip parts={item.parts} filled={item.filled} purple />
                     <BoardLabel>{item.base}</BoardLabel>

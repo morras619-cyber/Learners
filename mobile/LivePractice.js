@@ -1,3 +1,4 @@
+import PracticeDesk from "./PracticeDesk";
 import { WRAGGIES } from "./brandTheme";
 import BuddyPortrait from "./BuddyPortrait";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
+const { allowsPracticeTools } = require("./practiceDesk.cjs");
 const { answerFor, supported } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
@@ -21,6 +23,15 @@ function Button({
   variant = "option",
   horizontal = false,
 }) {
+  if (variant === "guide") {
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={label}
+        disabled={disabled} onPress={onPress} style={[s.guide,disabled && s.disabled]}>
+        <Ionicons name="bulb-outline" size={24} color={WRAGGIES.teal} />
+        <Text style={s.guideLabel}>{label}</Text>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
@@ -44,7 +55,7 @@ function Button({
 }
 // A reading question's answer card: a neutral circle (one answer), box (several) or the
 // position chosen (ordering). Selection never shows whether the answer is right.
-function Choice({ label, onPress, disabled, selected, mark, position }) {
+function Choice({ soft, label, onPress, disabled, selected, mark, position }) {
   return (
     <Pressable
       accessibilityRole={mark === "radio" ? "radio" : "checkbox"}
@@ -52,7 +63,7 @@ function Choice({ label, onPress, disabled, selected, mark, position }) {
       accessibilityState={{ disabled: !!disabled, checked: selected, selected }}
       disabled={disabled}
       onPress={onPress}
-      style={[s.choice, selected && s.choiceSelected, disabled && s.disabled]}
+      style={[s.choice, selected && s.choiceSelected, soft && s.softChoice, disabled && s.disabled]}
     >
       <View
         style={[
@@ -65,7 +76,7 @@ function Choice({ label, onPress, disabled, selected, mark, position }) {
         {selected && mark === "box" && <Ionicons name="checkmark" size={18} color="white" />}
         {selected && mark === "number" && <Text style={s.position}>{position}</Text>}
       </View>
-      <Text style={s.choiceText}>{label}</Text>
+      <Text style={[s.choiceText, soft && s.softLabel]}>{label}</Text>
     </Pressable>
   );
 }
@@ -91,7 +102,7 @@ function Explanation({ value }) {
 export function Question({
   question,
   help,
-  noHints,
+  noHints = true,
   busy,
   lang,
   onAnswer,
@@ -104,13 +115,18 @@ export function Question({
   readingMemory,
   buddy,
   showsDraft,
+  topic,
+  exampleSeen,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
   const [pairs, setPairs] = useState({});
   const [hint, setHint] = useState(!!previouslyHinted && !noHints && !help);
+  const assisted = noHints === false;
+  const desk = assisted && !reading;
   const tap = question.tap;
+  const focus = help?.step === "again" ? help.hint || true : hint ? tap?.hint : exampleSeen;
   const format = tap?.format;
   const multi = ["choose_all", "order", "build_word"].includes(format);
   const options =
@@ -135,14 +151,20 @@ export function Question({
   const choiceMark =
     format === "choose_all" ? "box" : ["order", "build_word"].includes(format) ? "number" : "radio";
   const body = (
-    <View style={[s.question, reading ? s.readingQuestion : hidden && { display: "none" }]}>
+    <View style={[s.question, desk && s.desk, reading ? s.readingQuestion : hidden && { display: "none" }]}>
       {!reading && !!tap?.passage && (
         <>
           <Text style={s.label}>{tap.passage.title}</Text>
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
       )}
-      <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>
+      {assisted ? (
+        <PracticeDesk
+          prompt={question.prompt} lang={lang} buddy={buddy} topic={topic}
+          maths={question.type !== "tap"} compact={!!reading} disabled={busy}
+          hint={focus}
+        />
+      ) : <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>}
       {tap?.picture && (
         <Text accessible accessibilityLabel={tap.picture.word} style={s.picture}>
           {tap.picture.emoji}
@@ -151,7 +173,7 @@ export function Question({
       {question.visual && (
         <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
       )}
-      {help?.step === "again" && !!help.hint && (
+      {assisted && help?.step === "again" && !!help.hint && (
         <View style={reading ? s.hintPanel : undefined}>
           <Text style={s.body}>{help.hint}</Text>
         </View>
@@ -201,10 +223,11 @@ export function Question({
                 .join(" · ")}
             </Text>
           )}
-          <View style={options.every((o) => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
+          <View style={desk ? undefined : options.every((o) => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
             {options.map((option) =>
-              reading && !option.emoji ? (
+              (reading || desk) && !option.emoji ? (
                 <Choice
+                  soft={desk}
                   key={option.key}
                   label={option.text}
                   mark={choiceMark}
@@ -261,7 +284,7 @@ export function Question({
         ) : (
           <Button
             label={t("Hint", "Wenk")}
-            variant="link"
+            variant="guide"
             disabled={busy || hint}
             onPress={async () => {
               if (await onHint()) setHint(true);
@@ -276,12 +299,24 @@ export function Question({
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button
           label={t("Show me how", "Wys my hoe")}
-          variant="link"
+          variant="guide"
           disabled={busy}
           onPress={onExample}
         />
       )}
-      {!reading && (
+      {desk ? (
+        <Pressable
+          accessibilityRole="button"
+          disabled={busy || encoded === null}
+          accessibilityState={{ disabled: busy || encoded === null }}
+          onPress={() => onAnswer(encoded, hint)}
+          style={({pressed}) => [s.check, (busy || encoded === null) && s.inactive, pressed && {opacity:0.8}]}
+        >
+          <Text style={[s.label,{color: busy || encoded === null ? WRAGGIES.teal : "white"}]}>
+            {t("Check answer","Kontroleer antwoord")}
+          </Text>
+        </Pressable>
+      ) : !reading && (
         <Button
           label={t("Check answer", "Kontroleer antwoord")}
           variant="primary"
@@ -289,7 +324,12 @@ export function Question({
           onPress={() => onAnswer(encoded, hint)}
         />
       )}
-      {help && (
+      {desk && showsDraft && (
+        <Text style={s.notice}>
+          {t("Prototype - content not yet teacher-reviewed","Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}
+        </Text>
+      )}
+      {assisted && help && (
         <Button
           label={t("Show me the answer", "Wys my die antwoord")}
           variant="link"
@@ -332,6 +372,7 @@ export default function LivePractice({
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [example, setExample] = useState(null);
+  const [exampleSeen, setExampleSeen] = useState(false);
   const [exampleStep, setExampleStep] = useState(0);
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
@@ -356,7 +397,7 @@ export default function LivePractice({
         hinted.current = new Set([...hinted.current, ...indices]);
         setVisibleHints([...hinted.current]);
         // The server decides when a new topic needs an introductory example.
-        if (data.startWithTutor && !data.noHints && !data.help && !data.completed) {
+        if (data.startWithTutor && allowsPracticeTools(data) && !data.help && !data.completed) {
           try {
             const intro = await api.examplePractice(token, sessionId);
             if (intro.version !== 1 || !Array.isArray(intro.steps) || !intro.steps.length)
@@ -364,6 +405,7 @@ export default function LivePractice({
             if (live) {
               setExampleStep(0);
               setExample(intro);
+              setExampleSeen(true);
             }
           } catch (e) {
             // Some templates cannot produce a distinct example. The server explicitly
@@ -372,7 +414,7 @@ export default function LivePractice({
           }
         }
         if (!live) return;
-        setView(data);
+        setView({ ...data, noHints: !allowsPracticeTools(data) });
         setReady(true);
       })
       .catch((e) => {
@@ -389,6 +431,7 @@ export default function LivePractice({
     setReady(false);
     setError("");
     setFeedback(null);
+    setExampleSeen(false);
     setExample(null);
     setRevision((n) => n + 1);
     setReload((n) => n + 1);
@@ -426,6 +469,7 @@ export default function LivePractice({
       setExample(null);
       setFeedback(result);
       if (result.help) {
+        setExampleSeen(false);
         setView((old) => ({ ...old, help: result.help }));
         setRevision((n) => n + 1);
       }
@@ -437,6 +481,7 @@ export default function LivePractice({
         throw Error("invalid_response");
       setExampleStep(0);
       setExample(data);
+      setExampleSeen(true);
     });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
   const reading = question
@@ -464,8 +509,10 @@ export default function LivePractice({
   // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
   // the inner passage/question scrolls, not the entire page and its progress/footer.
   const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
+  const deskShown = ready && view.noHints === false && !reading && !example &&
+    (!feedback || !!feedback.help) && (!view.completed || !!view.help) && !!question;
   const rememberHint = async () => {
-    if (inFlight.current || !ready || view.noHints || view.help) return false;
+    if (inFlight.current || !ready || view.noHints !== false || view.help) return false;
     inFlight.current = true;
     setBusy(true);
     try {
@@ -487,6 +534,7 @@ export default function LivePractice({
     <View
       style={[
         s.root,
+        deskShown && s.deskRoot,
         readingShown && s.readingRoot,
         readingHeight && { flex: 0, height: readingHeight },
       ]}
@@ -495,6 +543,7 @@ export default function LivePractice({
         style={[
           s.progressHeader,
           readingShown && s.readingHeader,
+          deskShown && s.deskHeader,
           illustrated && s.illustratedHeader,
         ]}
       >
@@ -505,10 +554,10 @@ export default function LivePractice({
           onPress={onClose}
           style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
         >
-          <Ionicons name="close" size={27} color={WRAGGIES.teal} />
+          <Ionicons name="close" size={27} color={deskShown ? "white" : WRAGGIES.teal} />
         </Pressable>
         <View
-          style={[s.track, readingShown && s.readingTrack, illustrated && s.illustratedTrack]}
+          style={[s.track, (readingShown || deskShown) && s.readingTrack, illustrated && s.illustratedTrack]}
           accessibilityRole="progressbar"
           accessibilityValue={{
             min: 0,
@@ -521,7 +570,7 @@ export default function LivePractice({
           <View
             style={[
               s.fill,
-              readingShown && s.readingFill,
+              (readingShown || deskShown) && s.readingFill,
               illustrated && s.illustratedFill,
               {
                 width:
@@ -538,15 +587,15 @@ export default function LivePractice({
           />
         </View>
         <Text
-          style={[s.counter, readingShown && s.readingCounter, illustrated && s.illustratedCounter]}
+          style={[s.counter, (readingShown || deskShown) && s.readingCounter, illustrated && s.illustratedCounter]}
         >
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
-      {!readingShown && (
+      {!readingShown && !deskShown && (
         <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
       )}
-      {view?.showsDraft && !readingShown && (
+      {view?.showsDraft && !readingShown && !deskShown && (
         <Text style={s.notice}>
           {t(
             "Prototype - content not yet teacher-reviewed",
@@ -578,12 +627,13 @@ export default function LivePractice({
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          {!example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
+          {view.noHints === false && !example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && (
             <View style={s.teaching}>
-              <BuddyPortrait buddy={buddy} style={s.mascot} />
-              <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
-              <Text style={s.heading}>{example.prompt}</Text>
+              <PracticeDesk key={example.prompt} buddy={buddy} lang={lang}
+                topic={t("Worked example", "Uitgewerkte voorbeeld")}
+                prompt={example.prompt} maths hint />
+
               <View style={s.card}>
                 <Text style={s.body}>
                   {typeof example.steps[exampleStep] === "string"
@@ -632,7 +682,9 @@ export default function LivePractice({
               key={revision}
               question={question}
               help={view.help}
-              noHints={view.noHints}
+              noHints={view.noHints !== false}
+              topic={view.topic?.title || t("Practice", "Oefening")}
+              exampleSeen={exampleSeen}
               busy={busy}
               lang={lang}
               hidden={!!example}
@@ -653,6 +705,15 @@ export default function LivePractice({
   );
 }
 const s = StyleSheet.create({
+  guide:{minHeight:48,flexDirection:"row",alignItems:"center",gap:8},
+  guideLabel:{color:WRAGGIES.teal,fontSize:18,fontFamily:"NunitoSans_700Bold"},
+  deskRoot: {padding:0, gap:0, backgroundColor:"#fffaf2",flex:0,flexGrow:1},
+  deskHeader:{paddingHorizontal:12, backgroundColor:WRAGGIES.teal,minHeight:50},
+  desk:{paddingHorizontal:18,paddingTop:0, paddingBottom:12,gap:8,flex:0,flexGrow:1},
+  softChoice:{borderWidth:0,borderBottomWidth:1,borderRadius:0,borderBottomColor:"#dedbd2",backgroundColor:"transparent",paddingHorizontal:6,minHeight:54},
+  softLabel:{fontFamily:"NunitoSans_700Bold",fontSize:20,lineHeight:26},
+  check:{minHeight:52,backgroundColor:WRAGGIES.teal,borderRadius:15,justifyContent:"center",padding:10},
+  inactive:{backgroundColor:"#c4e1da"},
   root: { flex: 1, gap: 12, padding: 16 },
   progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },

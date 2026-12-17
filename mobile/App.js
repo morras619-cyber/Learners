@@ -52,6 +52,7 @@ const C = {
 };
 export default function App() {
   const [loaded, error] = useFonts({
+    PatrickHand: require("./assets/practice-desk/PatrickHand.ttf"),
     NunitoSans_400Regular,
     NunitoSans_700Bold,
     NunitoSans_800ExtraBold,
