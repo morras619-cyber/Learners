@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// No external fonts or scripts anywhere in the app. The one font, Nunito Sans (the founder's
+// No external fonts or scripts anywhere in the app. The base font, Nunito Sans (the founder's
 // brand choice, Stage 24), is stored in the project and served by our own server (SIL Open
 // Font License, src/app/fonts/OFL.txt): about 31 KB, once per device. Nothing is loaded from
 // third parties.

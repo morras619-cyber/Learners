@@ -1,3 +1,5 @@
+import HorizonHome from "./HorizonHome";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import CapeHome from "./CapeHome";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
@@ -38,15 +40,16 @@ export default function AdventureHome({
   buddy,
   centres,
   open,
+  tools,
   live = false,
 }) {
   return live ? (
-    <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }} />
+    <AdventureDashboard {...{ lang, grade, name, buddy, centres, tools, open }} />
   ) : (
-    <SampleAdventureHome {...{ lang, grade, name, profileId, buddy, centres, open }} />
+    <SampleAdventureHome {...{ lang, grade, name, profileId, buddy, centres, tools, open }} />
   );
 }
-function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, open }) {
+function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, tools, open }) {
   const [date, SD] = useState(() => dayKey()),
     [active, A] = useState(null),
     [answer, B] = useState(null),
@@ -160,7 +163,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   );
   return (
     <AdventureDashboard
-      {...{ lang, grade, name, buddy, centres, open }}
+      {...{ lang, grade, name, buddy, centres, tools, open }}
       sample={{
         challenge,
         disabled: completed === null || saving,
@@ -218,30 +221,68 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
     </AdventureDashboard>
   );
 }
-function AdventureDashboard({ lang, grade, name, buddy, centres, open, children, sample }) {
+function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, children, sample }) {
   const { fontScale } = useWindowDimensions();
   const [failed, setFailed] = useState(false);
   const [bounds, setBounds] = useState(null);
-  // Only the activity itself can scroll. Home owns exactly the space left by
-  // the safe area, header and (in the sample app) navigation and preview banner.
+  const insets = useSafeAreaInsets();
+  // The scene owns the whole viewport. Only controls need safe-area offsets.
   if (sample?.challenge) {
-    return <ScrollView bounces={false} contentContainerStyle={{ padding: 12 }}>{sample.challenge}</ScrollView>;
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
+        <ScrollView bounces={false} contentContainerStyle={{ padding: 12 }}>
+          {sample.challenge}
+        </ScrollView>
+      </SafeAreaView>
+    );
   }
   const layout = bounds && capeLayout(bounds.width, fontScale, centres, bounds.height);
   return (
     <View
-      style={{ flex: 1, width: "100%", backgroundColor: WRAGGIES.teal, justifyContent: "center" }}
+      style={{ flex: 1, width: "100%", backgroundColor: "#FFF7E6", justifyContent: "center" }}
       onLayout={({ nativeEvent: { layout: frame } }) => setBounds(frame)}
     >
-      {bounds && (layout && (layout.compact || failed || !buddy) ? (
-        <CompactHome {...{ bounds, lang, grade, name, buddy, centres, open, sample }} />
-      ) : layout ? (
-        <CapeHome {...{ layout, lang, grade, name, buddy, open, sample }} onError={() => setFailed(true)} />
+      {bounds &&
+      tools &&
+      !failed &&
+      buddy &&
+      fontScale <= 1.3 &&
+      bounds.width - insets.left - insets.right >= 300 &&
+      bounds.height - insets.top - insets.bottom >= (bounds.width >= 480 ? 285 : 470) &&
+      centres.length === 6 ? (
+        <HorizonHome
+          {...{ bounds, insets, lang, grade, name, buddy, open, centres, sample, tools, art }}
+          onError={() => setFailed(true)}
+        />
+      ) : bounds && tools ? (
+        <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
+          <ScrollView bounces={false} contentContainerStyle={{ padding: 16, gap: 12 }}>
+            <GoldButton onPress={tools.action} disabled={tools.busy}>
+              <Text>{sample ? (lang ? "AF ⇄" : "EN ⇄") : lang ? "Meld af" : "Sign out"}</Text>
+            </GoldButton>
+            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+            {sample && (
+              <GoldButton onPress={() => open("space")}>
+                <Text>{lang ? "My ruimte" : "My space"}</Text>
+              </GoldButton>
+            )}
+          </ScrollView>
+        </SafeAreaView>
       ) : (
-        <ScrollView bounces={false} overScrollMode="never">
-          <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
-        </ScrollView>
-      ))}
+        bounds &&
+        (layout && (layout.compact || failed || !buddy) ? (
+          <CompactHome {...{ bounds, lang, grade, name, buddy, centres, open, sample }} />
+        ) : layout ? (
+          <CapeHome
+            {...{ layout, lang, grade, name, buddy, open, sample }}
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <ScrollView bounces={false} overScrollMode="never">
+            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+          </ScrollView>
+        ))
+      )}
     </View>
   );
 }
