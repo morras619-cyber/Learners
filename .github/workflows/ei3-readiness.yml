@@ -1,0 +1,27 @@
+name: EI3.3.4C educational readiness audit
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-readiness.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify predecessor frozen
+        run: git diff --exit-code 8103b0e4bec7f29342ac2da46e1c86aa9854094e HEAD -- data src scripts/review/ei3-teaching-cycle.ts scripts/review/ei3-teaching-policy.ts scripts/review/ei3-investigative-draft.ts scripts/review/ei3-evidence-registry.ts scripts/review/ei3-investigative-marking.ts scripts/review/ei-fresh-stress.ts docs/specs/ei3-investigative-draft docs/specs/ei3-evidence-registry
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/ei3-cycle-readiness.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-readiness
+          path: artifacts/ei3-readiness/
