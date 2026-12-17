@@ -289,11 +289,9 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
     setTimeout(next, motion ? 650 : 120);
   };
   const targets = new Set(kind === "assisted" && physical && !after ? actionTargets(frame.action) : []);
-  const [first, second, third] = box.columns;
-  const visualColumn = box.columns.find((col) => col.role === "visual" || col.role === "all");
-  const sideColumn = box.columns.at(-1);
+  const [first, lesson] = [box.columns[0], box.columns.at(-1)];
   const lang = locale === "af" ? 1 : 0;
-  const landscapePhone = box.format === "phone-landscape";
+  const compactDesk = box.desk === "compact";
   const title =
     kind === "independent"
       ? t("On your own", "Op jou eie")
@@ -306,10 +304,11 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
             check: t("Check", "Kontroleer"),
           }[frame.moment];
 
-  const deskWidth = box.arrangement === "triple" ? first.width : box.arrangement === "split" ? sideColumn.width : first.width;
+  // WUI6: the desk is the question. Narrow portrait screens get the slim strip, phone
+  // landscape the chalkboard button; everything else keeps the full scene.
   const desk = (
     <View>
-      {landscapePhone && buddy && (
+      {compactDesk && buddy && (
         <View style={s.compactBuddy}>
           <BuddyPortrait buddy={buddy} style={{ width: 56, height: 56 }} />
           <Text style={s.title}>{title}</Text>
@@ -319,12 +318,13 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
         key={key}
         maths
         autoChalk={false}
-        compact={landscapePhone}
+        compact={compactDesk}
+        slim={box.desk === "slim"}
         buddy={buddy}
         lang={lang}
         topic={title}
-        width={deskWidth}
-        bleed={box.arrangement === "stack" && box.format === "phone-portrait" ? box.pad : 0}
+        width={first.width}
+        bleed={0}
         {...(kind === "independent"
           ? { prompt: frame.prompt }
           : { rows: frame.prompt, attention: frame.attention ?? [] })}
@@ -337,12 +337,14 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
   let action;
   if (kind === "independent") {
     action = (
-      <Keypad key={key} input={frame.input} locale={locale} keySize={box.key} onDone={next} t={t} />
+      <View style={{ width: Math.min(box.card.side, 480), alignSelf: "center" }}>
+        <Keypad key={key} input={frame.input} locale={locale} keySize={box.key} onDone={next} t={t} />
+      </View>
     );
   } else {
     if (kind !== "neutral-prediction")
       visual = (
-        <View style={s.card} testID="visual">
+        <View style={s.gap} testID="visual">
           <Text style={[s.copy, { fontSize: typeSize.body }]}>{frame.look}</Text>
           <MathRow math={frame.math} roles={roles} size={typeSize.math} t={t} />
           {frame.models.length > 0 && (
@@ -351,7 +353,7 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
               roles={roles}
               targets={targets}
               onAct={act}
-              width={visualColumn.width - 26}
+              width={box.card.visual}
               height={box.modelHeight}
               t={t}
               motion={motion}
@@ -367,7 +369,15 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
           <View style={s.choiceRow}>
             {a.choices.map((choice) => (
               <View key={choice.id} style={{ minWidth: 88, flexGrow: 1 }}>
-                <Button testID={"choice-" + choice.id} label={choice.label} size={box.touch} onPress={next} />
+                <Pressable
+                  testID={"choice-" + choice.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={choice.label}
+                  onPress={next}
+                  style={({ pressed }) => [s.answerCard, { minHeight: Math.max(box.touch, 64) }, pressed && s.chosen]}
+                >
+                  <Text style={s.buttonText}>{choice.label}</Text>
+                </Pressable>
               </View>
             ))}
           </View>
@@ -378,36 +388,40 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
   }
   const reasons = kind === "assisted" ? <Reasons attention={frame.attention} t={t} /> : null;
 
-  let body;
-  if (box.arrangement === "stack")
-    body = (
+  // One lesson card keeps the model, the reasons and the action together. On wide lesson
+  // columns the model sits beside the reasons and action, divided by a soft rule.
+  const side = (reasons || action) && (
+    <View style={{ gap: 12 }}>
+      {reasons}
+      {action}
+    </View>
+  );
+  const card = (
+    <View testID="lesson" style={s.card}>
+      {visual && box.card.row ? (
+        <View style={s.cardRow}>
+          <View style={{ width: box.card.visual }}>{visual}</View>
+          <View style={s.divider} />
+          <View style={{ flex: 1, justifyContent: "center" }}>{side}</View>
+        </View>
+      ) : (
+        <View style={{ gap: 14 }}>
+          {visual}
+          {side}
+        </View>
+      )}
+    </View>
+  );
+  const body =
+    box.arrangement === "stack" ? (
       <View style={{ width: first.width, gap: 12 }}>
         {desk}
-        {visual}
-        {reasons}
-        {action}
+        {card}
       </View>
-    );
-  else if (box.arrangement === "split")
-    body = (
-      <View style={[s.columns, { gap: box.gutter }]}>
-        <View style={{ width: first.width, gap: 12 }}>{visual ?? desk}</View>
-        <View style={{ width: second.width, gap: 12 }}>
-          {visual && desk}
-          {action}
-          {reasons}
-        </View>
-      </View>
-    );
-  else
-    body = (
+    ) : (
       <View style={[s.columns, { gap: box.gutter }]}>
         <View style={{ width: first.width, gap: 12 }}>{desk}</View>
-        <View style={{ width: second.width, gap: 12 }}>
-          {visual}
-          {reasons}
-        </View>
-        <View style={{ width: third.width, gap: 12 }}>{action}</View>
+        <View style={{ width: lesson.width, gap: 12 }}>{card}</View>
       </View>
     );
   return (
@@ -430,29 +444,32 @@ const s = StyleSheet.create({
   title: { fontFamily: "Fredoka_600SemiBold", fontSize: 20, color: c.teal },
   compactBuddy: { flexDirection: "row", alignItems: "center", gap: 8 },
   card: {
-    borderRadius: 22,
-    padding: 13,
-    backgroundColor: "#FFFDF7",
-    gap: 10,
-    borderColor: "#E7DABF",
+    borderRadius: 24,
+    padding: 12,
+    backgroundColor: "#FFFDF5",
+    borderColor: "rgba(7,83,83,0.22)",
     borderWidth: 1,
     borderBottomWidth: 4,
     borderBottomColor: "#D7B88A",
+    boxShadow: "0px 4px 10px rgba(124,93,52,0.14)",
   },
   copy: { fontSize: 17, color: c.ink, fontFamily: "NunitoSans_400Regular", lineHeight: 25 },
   button: {
     padding: 11,
     backgroundColor: "#FFCB57",
     borderRadius: 18,
-    borderBottomWidth: 4,
-    borderColor: "#C48425",
+    borderWidth: 2,
+    borderColor: "#E0A63E",
+    borderBottomWidth: 5,
+    borderBottomColor: "#C48425",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     flexDirection: "row",
+    boxShadow: "0px 3px 6px rgba(124,93,52,0.18)",
   },
   quiet: { backgroundColor: "#FDE2B6" },
-  buttonText: { fontFamily: "Fredoka_600SemiBold", color: c.ink, fontSize: 19, textAlign: "center" },
+  buttonText: { fontFamily: "Fredoka_600SemiBold", color: c.teal, fontSize: 19, textAlign: "center" },
   choiceRow: { flexDirection: "row", gap: 8, flexWrap: "wrap" },
   equation: {
     flexDirection: "row",
@@ -502,37 +519,63 @@ const s = StyleSheet.create({
   entry: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 14 },
   fractionEntry: { alignItems: "center", gap: 4 },
   box: {
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 2,
-    borderColor: "#D8C39A",
-    backgroundColor: "white",
+    borderColor: "rgba(7,83,83,0.38)",
+    borderBottomWidth: 4,
+    borderBottomColor: "#D7B88A",
+    backgroundColor: "#FFFDF5",
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 8,
+    boxShadow: "0px 2px 5px rgba(124,93,52,0.12)",
   },
-  boxActive: { borderColor: "#CA8100", borderWidth: 3, backgroundColor: "#FFF1C1" },
-  boxText: { fontFamily: "Fredoka_600SemiBold", fontSize: 28, color: c.ink },
+  boxActive: { borderColor: c.teal, borderWidth: 3, borderBottomWidth: 5, backgroundColor: "#E1F4ED" },
+  boxText: { fontFamily: "Fredoka_600SemiBold", fontSize: 28, color: c.teal },
   hint: { textAlign: "center", color: c.teal, fontFamily: "NunitoSans_400Regular", fontSize: 15 },
   keyRow: { flexDirection: "row", gap: 8 },
   key: {
     flex: 1,
-    backgroundColor: "white",
-    borderRadius: 14,
-    borderBottomWidth: 3,
-    borderColor: "#D9DAD5",
+    backgroundColor: "#FFFDF5",
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: "rgba(7,83,83,0.28)",
+    borderBottomWidth: 4,
+    borderBottomColor: "#D7B88A",
     justifyContent: "center",
     alignItems: "center",
+    boxShadow: "0px 2px 5px rgba(124,93,52,0.14)",
   },
-  keyText: { fontFamily: "Fredoka_600SemiBold", fontSize: 24, color: c.ink },
-  pressed: { backgroundColor: c.softGold },
+  keyText: { fontFamily: "Fredoka_600SemiBold", fontSize: 24, color: c.teal },
+  pressed: { backgroundColor: c.softGold, borderBottomWidth: 2, transform: [{ translateY: 2 }] },
   yesNo: {
     flex: 1,
     borderRadius: 18,
-    backgroundColor: "white",
+    backgroundColor: "#FFFDF5",
     borderWidth: 2,
-    borderColor: "#D8C39A",
+    borderColor: "rgba(7,83,83,0.38)",
+    borderBottomWidth: 5,
+    borderBottomColor: "#D7B88A",
     alignItems: "center",
     justifyContent: "center",
+    boxShadow: "0px 3px 6px rgba(124,93,52,0.14)",
   },
-  chosen: { backgroundColor: "#FDE2B6", borderColor: "#C48425", borderWidth: 3 },
+  chosen: { backgroundColor: "#E1F4ED", borderColor: c.teal, borderWidth: 3, borderBottomWidth: 5 },
+  // Answer cards follow the Pizza Shop benchmark (mobile/QuestionScreen.js): cream card,
+  // soft teal outline, caramel edge and a warm shadow.
+  answerCard: {
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    backgroundColor: "#FFFDF5",
+    borderWidth: 2,
+    borderColor: "rgba(7,83,83,0.38)",
+    borderBottomWidth: 5,
+    borderBottomColor: "#D7B88A",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0px 3px 6px rgba(124,93,52,0.14)",
+  },
+  cardRow: { flexDirection: "row", alignItems: "stretch", gap: 12 },
+  divider: { width: 2, borderRadius: 1, backgroundColor: "rgba(7,83,83,0.14)" },
 });

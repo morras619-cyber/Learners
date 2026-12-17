@@ -1,6 +1,6 @@
-# Teaching scene review · WUI5d · all eleven teaching solutions
+# Teaching scene review · WUI5d + WUI6 refinements · all eleven teaching solutions
 
-[Integration record](../../docs/integration/wui5d-teaching-scene.md) · [Universal design standard](../../docs/standards/wraggies-universal-design-standard.md)
+[Integration record](../../docs/integration/wui5d-teaching-scene.md) · [WUI6 visual refinements](../../docs/integration/wui6-responsive-audit.md#5-teachingscene-visual-refinements-for-chatgpt-design-review) · [Universal design standard](../../docs/standards/wraggies-universal-design-standard.md)
 
 This isolated Expo entry renders all eleven MTL5B.5 teaching solutions (188 authored frames and 22 independent tasks) in English and Afrikaans, on phone, tablet and website, in portrait and landscape. Reviewers choose **direct** or **coaching** before starting; any response moves the chosen storyboard on. No marking, sign-in, learner evidence, progress, analytics or service connection. The lessons are drafts and not teacher-reviewed. The offline bundle contains scripted future screens: keep it out of learner builds.
 

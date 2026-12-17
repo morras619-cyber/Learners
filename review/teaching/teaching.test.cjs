@@ -217,6 +217,12 @@ test("layouts fit all six principal formats and the extra sizes", () => {
     if (size.width > size.height && size.width >= 560) assert.notEqual(l.arrangement, "stack");
     // Large screens use the space instead of leaving wide blank side rails.
     if (size.width >= 1280) assert.ok(l.content / l.width >= 0.75, name + " rails");
+    // The picture, its reasons and the action share one lesson card that fits its column.
+    const lesson = l.columns.at(-1).width - 26;
+    assert.ok(l.card.row ? l.card.visual + l.card.side + l.gutter === lesson : l.card.visual === lesson, name + " card");
+    if (l.card.row) assert.ok(l.card.side >= 280 && l.card.visual >= 480, name + " card parts");
+    // A slim desk on narrow portrait screens keeps the maths near the top.
+    if (size.width < 600 && size.height > size.width) assert.equal(l.desk, "slim", name);
   }
-  assert.deepEqual([...seen].sort(), ["split", "stack", "triple"]);
+  assert.deepEqual([...seen].sort(), ["split", "stack", "wide"]);
 });

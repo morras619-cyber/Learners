@@ -121,6 +121,28 @@ function Scene({ buddy, value, open, t, width }) {
   );
 }
 
+// WUI6: the same desk as a slim wooden strip for narrow portrait screens (opt-in `slim`), so
+// the question and its maths stay near the top. Same mascot, same chalkboard, same editor.
+function SlimScene({ buddy, value, open, t }) {
+  return (
+    <View style={s.slim}>
+      {buddy && <BuddyPortrait buddy={buddy} style={s.slimBuddy} />}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("Open chalkboard", "Maak skryfbord oop")}
+        accessibilityValue={{ text: value }}
+        style={({ pressed }) => [s.slimBoard, pressed && { opacity: 0.85 }]}
+        onPress={open}
+      >
+        {!value && <Ionicons name="pencil-outline" size={20} color="#fffdf4" />}
+        <Text numberOfLines={2} adjustsFontSizeToFit style={[s.chalk, { fontSize: value ? 24 : 20, flexShrink: 1 }]}>
+          {value || t("Tap to work it out", "Tik om dit uit te werk")}
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
+
 const keys = [
   ["7", "8", "9", "÷"],
   ["4", "5", "6", "×"],
@@ -238,7 +260,8 @@ function Editor({ state, write, close, maths, t, prompt, buddy, lang }) {
 // Optional props (WUI5d TeachingScene): `width` sizes the scene to its column instead of the
 // window, `bleed` is the parent's horizontal padding, `rows` and `attention` give authored
 // prompt rows with highlight roles, and `autoChalk={false}` keeps learner highlighting while
-// copying nothing to the chalkboard. Defaults keep existing practice screens unchanged.
+// copying nothing to the chalkboard. `slim` (WUI6) shows the desk as a short strip on narrow
+// portrait screens. Defaults keep existing practice screens unchanged.
 export default function PracticeDesk({
   buddy,
   lang,
@@ -253,6 +276,7 @@ export default function PracticeDesk({
   rows,
   attention,
   autoChalk = true,
+  slim = false,
 }) {
   const t = (en, af) => (lang ? af : en);
   const { width: windowWidth } = useWindowDimensions();
@@ -273,7 +297,10 @@ export default function PracticeDesk({
   );
   return (
     <View>
-      {!compact && (
+      {!compact && slim && (
+        <SlimScene buddy={buddy} value={state.value} t={t} open={() => !disabled && edit(true)} />
+      )}
+      {!compact && !slim && (
         <View style={{ marginHorizontal: -bleed }}>
           <Scene
             width={width}
@@ -331,6 +358,31 @@ export default function PracticeDesk({
   );
 }
 const s = StyleSheet.create({
+  slim: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    padding: 8,
+    minHeight: 84,
+    borderRadius: 18,
+    backgroundColor: "#A86B35",
+    borderBottomWidth: 5,
+    borderBottomColor: "#6E4220",
+  },
+  slimBuddy: { width: 64, height: 64 },
+  slimBoard: {
+    flex: 1,
+    minHeight: 64,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: "#1F4A3B",
+    borderWidth: 4,
+    borderColor: "#D7A25E",
+  },
   scene: { aspectRatio: 1.5, alignSelf: "center", overflow: "hidden" },
   art: { position: "absolute", width: "100%", height: "100%" },
   behindDesk: {
