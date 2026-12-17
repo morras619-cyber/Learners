@@ -143,6 +143,16 @@
             "en": "Fractions have positions on a number line. Equal distances represent equal amounts.",
             "af": "Breuke het posisies op 'n getallelyn. Gelyke afstande verteenwoordig gelyke hoeveelhede."
           }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line"
+          ],
+          "why": {
+            "en": "Keep zero and one fixed while changing the subdivisions or labels.",
+            "af": "Hou nul en een vas terwyl die onderverdelings of byskrifte verander."
+          }
         }
       ],
       "action": {
@@ -233,6 +243,16 @@
           "why": {
             "en": "Two equal intervals go from zero to one. The numerator one means we move one interval from zero.",
             "af": "Twee gelyke intervalle gaan van nul tot een. Die teller een beteken ons beweeg een interval vanaf nul."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line.mark.mid"
+          ],
+          "why": {
+            "en": "Compare positions from zero along the same line, not just the digits.",
+            "af": "Vergelyk posisies vanaf nul op dieselfde lyn, nie net die syfers nie."
           }
         }
       ],
@@ -388,7 +408,18 @@
           }
         }
       ],
-      "attention": [],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "line"
+          ],
+          "why": {
+            "en": "Keep zero and one fixed while changing the subdivisions or labels.",
+            "af": "Hou nul en een vas terwyl die onderverdelings of byskrifte verander."
+          }
+        }
+      ],
       "action": {
         "kind": "refineLine",
         "object": "line",
@@ -464,7 +495,18 @@
           }
         }
       ],
-      "attention": [],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "line"
+          ],
+          "why": {
+            "en": "Keep zero and one fixed while changing the subdivisions or labels.",
+            "af": "Hou nul en een vas terwyl die onderverdelings of byskrifte verander."
+          }
+        }
+      ],
       "action": {
         "kind": "refineLine",
         "object": "line",
@@ -620,6 +662,16 @@
           "why": {
             "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
             "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line.mark.threequarters"
+          ],
+          "why": {
+            "en": "Compare positions from zero along the same line, not just the digits.",
+            "af": "Vergelyk posisies vanaf nul op dieselfde lyn, nie net die syfers nie."
           }
         }
       ],
@@ -862,7 +914,18 @@
           }
         }
       ],
-      "attention": [],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "line"
+          ],
+          "why": {
+            "en": "Keep zero and one fixed while changing the subdivisions or labels.",
+            "af": "Hou nul en een vas terwyl die onderverdelings of byskrifte verander."
+          }
+        }
+      ],
       "action": {
         "kind": "refineLine",
         "object": "line",
@@ -998,6 +1061,17 @@
           "why": {
             "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
             "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line.mark.fiveeighths",
+            "line.mark.threequarters"
+          ],
+          "why": {
+            "en": "Compare positions from zero along the same line, not just the digits.",
+            "af": "Vergelyk posisies vanaf nul op dieselfde lyn, nie net die syfers nie."
           }
         }
       ],
@@ -1206,7 +1280,18 @@
           }
         }
       ],
-      "attention": [],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "line"
+          ],
+          "why": {
+            "en": "Keep zero and one fixed while changing the subdivisions or labels.",
+            "af": "Hou nul en een vas terwyl die onderverdelings of byskrifte verander."
+          }
+        }
+      ],
       "action": {
         "kind": "refineLine",
         "object": "line",
@@ -1363,6 +1448,18 @@
           "why": {
             "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
             "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line.mark.quarter",
+            "line.mark.mid",
+            "line.mark.threequarters"
+          ],
+          "why": {
+            "en": "Compare positions from zero along the same line, not just the digits.",
+            "af": "Vergelyk posisies vanaf nul op dieselfde lyn, nie net die syfers nie."
           }
         }
       ],
@@ -1741,6 +1838,17 @@
           "why": {
             "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
             "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "line.mark.twothirds",
+            "line.mark.threeSixths"
+          ],
+          "why": {
+            "en": "Compare positions from zero along the same line, not just the digits.",
+            "af": "Vergelyk posisies vanaf nul op dieselfde lyn, nie net die syfers nie."
           }
         }
       ],
