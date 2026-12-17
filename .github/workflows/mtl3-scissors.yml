@@ -1,0 +1,29 @@
+name: MTL3 interactive scissors
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/mtl3-scissors.yml", "docs/specs/master-teaching-library/mtl3-scissors.html", "scripts/review/check-mtl3-scissors.ts"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preserve prior engine, content and Pizza Cutter
+        run: git diff --exit-code d1d40402f41de1b213b5768f81ff4c7f8749e6ed HEAD -- src data mobile scripts/review/master-teaching-library.ts docs/specs/master-teaching-library/fractions.json docs/specs/master-teaching-library/mtl2-pizza.html scripts/review/check-mtl2-pizza.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx scripts/review/check-mtl3-scissors.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mtl3-scissors
+          path: artifacts/mtl3-scissors/
