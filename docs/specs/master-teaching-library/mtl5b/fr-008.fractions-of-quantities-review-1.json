@@ -349,6 +349,16 @@
             "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
             "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
           }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0"
+          ],
+          "why": {
+            "en": "Count the members in one of the four equal groups.",
+            "af": "Tel die lede van een van die vier gelyke groepe."
+          }
         }
       ],
       "action": {
@@ -1086,6 +1096,18 @@
             "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
             "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
           }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
+          }
         }
       ],
       "action": {
@@ -1385,6 +1407,18 @@
           "why": {
             "en": "Three quarters of a positive amount is less than the whole, but greater than one quarter. Fifteen plus five gives twenty again.",
             "af": "Drie kwarte van 'n positiewe hoeveelheid is minder as die geheel, maar meer as een kwart. Vyftien plus vyf gee weer twintig."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
           }
         }
       ],
@@ -2101,6 +2135,17 @@
           "why": {
             "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
             "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedCounters.group.0",
+            "guidedCounters.group.1"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
           }
         }
       ],
