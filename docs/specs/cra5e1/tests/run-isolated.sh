@@ -151,7 +151,8 @@ db_fresh "$C"
 # Only curriculum and app are compared (grants included); the harness schema is a test
 # artefact. pg_dump prints a random \restrict key, which is filtered out.
 dump() { pg_dump --schema-only -n curriculum -n app -d "$C" | grep -v '^\\restrict\|^\\unrestrict'; }
-dump > "$WORK/baseline.sql"
+dump > "$WORK/baseline.sql" && [ -s "$WORK/baseline.sql" ] ||
+  fail "baseline pg_dump failed or empty (pg_dump must match the server's major version)"
 expect_ok "round trip: helpers, fixtures, migration, skill identity" bash -c "
   psql -X -q -v ON_ERROR_STOP=1 -d $C -f tests/00-helpers.sql >/dev/null &&
   psql -X -q -v ON_ERROR_STOP=1 -d $C -f tests/10-fixtures.sql >/dev/null &&
@@ -165,8 +166,11 @@ expect_ok "round trip: activation guard rollback" run "$C" rollback-activation-g
 expect_ok "round trip: data rollback" run "$C" rollback-data.sql -v legacy_hash=$H -v expected_versions=2
 expect_ok "round trip: skill identity rollback (no skills)" run "$C" rollback-skill-identity.sql
 expect_ok "round trip: schema rollback" run "$C" rollback-schema.sql
-dump > "$WORK/after.sql"
-if diff -q "$WORK/baseline.sql" "$WORK/after.sql" >/dev/null; then
+dump > "$WORK/after.sql" && [ -s "$WORK/after.sql" ] ||
+  fail "after pg_dump failed or empty (pg_dump must match the server's major version)"
+if [ ! -s "$WORK/baseline.sql" ] || [ ! -s "$WORK/after.sql" ]; then
+  fail "round-trip comparison not possible without both dumps"
+elif diff -q "$WORK/baseline.sql" "$WORK/after.sql" >/dev/null; then
   pass "schema and grants after round trip are identical to the baseline (pg_dump diff empty)"
 else
   fail "schema differs from baseline: $(diff "$WORK/baseline.sql" "$WORK/after.sql" | head -8)"

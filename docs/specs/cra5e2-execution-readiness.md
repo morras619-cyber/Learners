@@ -30,6 +30,27 @@ passed**, including 107 individual SQL checks.
 | D        | **Restore rehearsal**: a full `pg_dump` taken before the migration restores into an empty database with identical data digests, the pre-migration schema and exactly one active version.                                                                                                                               |
 | C        | Round trip of every stage and its rollback (migration, skill identity, backfill, activation guard, roles): the `pg_dump` of schema and grants is identical to the baseline.                                                                                                                                            |
 
+### 1.1b PostgreSQL 17.12 (local, same scripts)
+
+Run after the founder's one-time approval of the binary setup step. Result in
+`tests/last-run-pg17.txt`.
+
+- **Every SQL check passes on 17.12**: test 20 (41), test 40 (29), test 50 (29), test 60 (8);
+  backfill refusals and re-run; data, guard, schema and role rollbacks; digests after recovery.
+- **4 runner steps fail, all for one tooling reason**: the only local client tools are version 16,
+  and `pg_dump` 16 refuses to dump a 17 server. The failing steps are database B's restore-point
+  dump and the three database D restore checks that depend on it. Database C's `pg_dump`
+  comparison also cannot run (it compared two empty outputs), so it was replaced on 17 with a
+  catalog comparison.
+- **Catalog round trip on 17** (every stage applied, then every rollback): columns, constraints,
+  indexes, triggers, functions, enum types and default privileges are identical to the baseline,
+  and no grant to any `learners_*` role remains. The only difference is how "owner-only access"
+  is written: before, the access list was empty (meaning the default, owner only); after the role
+  rollback it lists the owner explicitly. Who can do what is the same.
+- **App database suite on 17 with the migration and skill identity applied**: 44 files, 1,330 of
+  1,330 tests passed (`docs/specs/cra5e2/run-db-compat.sh migrated`, local server only).
+- Not verified on 17: the restore rehearsal itself (needs `pg_dump`/`pg_restore` 17).
+
 ### 1.2 Activation protection
 
 - **Layer 1 (privileges)**: the everyday app role has no write access to `curriculum_versions`
@@ -142,10 +163,10 @@ throwaway test values CI uses (a fresh random secret each run). Each run takes a
 
 ## 2. Outstanding requirements (not verified, or needing a decision)
 
-1. **PostgreSQL 17.** Not yet run. The local PostgreSQL 17 binaries are downloaded but need one
-   setup step that was refused by the automatic permission check; it waits for your approval.
-   Until then, everything is verified on PostgreSQL 16.15 only. The SQL uses nothing that
-   changed between 16 and 17, but that is a judgement, not a test.
+1. **PostgreSQL 17 restore rehearsal.** All SQL checks pass on 17.12 (section 1.1b), but the
+   backup-and-restore rehearsal needs version 17 client tools, which are not available here. On
+   execution day the Neon recovery branch is the real restore point; if a `pg_dump` copy is also
+   wanted, it must be taken with client tools that match Neon's server version.
 2. **Neon's PostgreSQL version and roles** must be read (read-only) at execution. Neon's
    `neondb_owner` is not a superuser; the tests assume the owner owns every table, which must be
    confirmed on the hosted database.
