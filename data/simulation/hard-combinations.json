@@ -1,0 +1,97 @@
+{
+  "note": "Deliberately difficult learner combinations for the S1 simulation (founder, 9 December 2026). Each is made up. Settings not given are 'mid' (dimensions) or off (behaviours). Grade 6 unless given.",
+  "learners": [
+    {
+      "id": "H01-knows-but-weak-reader-careless",
+      "note": "Strong conceptual understanding, weak reading, careless: wrong answers here are NOT missing maths.",
+      "dims": { "conceptual": "high", "procedural": "high", "reading": "low" },
+      "careless": true
+    },
+    {
+      "id": "H02-memoriser-fluent-reader",
+      "note": "Memorises answers, fluent procedures and reading, low transfer: can look strong without understanding.",
+      "dims": { "conceptual": "low", "procedural": "high", "transfer": "low", "reading": "high" },
+      "memoriser": true
+    },
+    {
+      "id": "H03-confident-guesser-with-gaps",
+      "note": "Never taps 'not sure': guesses on everything it does not know.",
+      "dims": { "conceptual": "low", "procedural": "low" },
+      "guesser": true
+    },
+    {
+      "id": "H04-other-forms-weak-writing",
+      "note": "Understands, but writes right answers in unusual valid forms (6/8, 5/4) and writes less clearly.",
+      "dims": { "conceptual": "high", "procedural": "high", "writtenExpression": "low" },
+      "altForms": true
+    },
+    {
+      "id": "H05-belief-with-slips-and-guesses",
+      "note": "Holds the tops-and-bottoms belief, slips often and guesses: the belief must not hide in the noise, nor the noise be called a belief.",
+      "dims": { "procedural": "low" },
+      "beliefs": ["ADDS_TOPS_AND_BOTTOMS"],
+      "careless": true,
+      "guesser": true
+    },
+    {
+      "id": "H06-understands-low-independence",
+      "note": "Understands, but taps 'not sure' often when working alone.",
+      "dims": { "conceptual": "high", "procedural": "high", "independence": "low" }
+    },
+    {
+      "id": "H07-forgets-after-5-days",
+      "note": "Understands while practising but forgets after 5 days without practice.",
+      "dims": { "conceptual": "high", "procedural": "high", "transfer": "high" },
+      "forgetsAfterDays": 5
+    },
+    {
+      "id": "H08-weak-vocabulary-only",
+      "note": "Everything mid or high except subject words.",
+      "dims": { "conceptual": "high", "procedural": "high", "vocabulary": "low" }
+    },
+    {
+      "id": "H09-low-working-memory",
+      "note": "Understands, but stops after the first step of two-step questions.",
+      "dims": { "conceptual": "high", "procedural": "high", "workingMemory": "low" }
+    },
+    {
+      "id": "H10-grade7-with-grade6-gaps",
+      "note": "A Grade 7 learner never taught percentages or mixed numbers.",
+      "grade": 7,
+      "notTaught": ["FR6-PERCENT", "FR6-MIXED"]
+    },
+    {
+      "id": "H11-grade5-high-abstract",
+      "note": "A Grade 5 learner with high abstract reasoning and understanding, on Grade 6 work.",
+      "grade": 5,
+      "dims": { "abstract": "high", "conceptual": "high", "procedural": "high" }
+    },
+    {
+      "id": "H12a-twin-weak-reader",
+      "note": "Twin A: knows the maths, weak reader. Compare with H12b.",
+      "dims": { "conceptual": "high", "procedural": "high", "reading": "low", "transfer": "high" }
+    },
+    {
+      "id": "H12b-twin-low-transfer",
+      "note": "Twin B: knows the maths, strong reader, cannot use it in new contexts. Compare with H12a.",
+      "dims": { "conceptual": "high", "procedural": "high", "reading": "high", "transfer": "low" }
+    },
+    {
+      "id": "H13-capable-all-round",
+      "note": "A capable learner (control): understands, reads well, works alone.",
+      "dims": {
+        "conceptual": "high",
+        "procedural": "high",
+        "transfer": "high",
+        "reading": "high",
+        "independence": "high"
+      }
+    },
+    {
+      "id": "H14-belief-learns-from-help",
+      "note": "Holds the 'of multiplies by the bottom' belief and drops it after help.",
+      "beliefs": ["OF_MULTIPLIES_BY_BOTTOM"],
+      "learnsFromHelp": true
+    }
+  ]
+}

@@ -1,0 +1,6789 @@
+{
+  "version": "2026-12 (Stage 31a, draft)",
+  "status": "draft",
+  "about": "How school tests and examinations are put together, per subject and grade: total marks, time, sections and their marks, and where each number comes from. Built from the ATP formal assessment tasks, the CAPS/KABV assessment sections and the DBE's ANA papers (style only). No question is copied from any paper. Draft until a teacher reviews it.",
+  "blueprints": [
+    {
+      "id": "ENGHL-G4-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 4",
+          "topicCodes": ["ENGHL-G4-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G4-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 4",
+          "pages": "p. 11",
+          "note": "Task 5 (June controlled test) is in the ATP but missing from our database import."
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G4-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 4",
+          "topicCodes": ["ENGHL-G4-T4-06"],
+          "pages": "p. 21"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 5",
+          "topicCodes": ["ENGHL-G5-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G5-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 5",
+          "topicCodes": ["ENGHL-G5-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G5-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 5",
+          "topicCodes": ["ENGHL-G5-T4-06"],
+          "pages": "p. 21"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G6-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 6",
+          "topicCodes": ["ENGHL-G6-T1-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G6-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 6",
+          "topicCodes": ["ENGHL-G6-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G6-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English Home Language: Grade 6",
+          "topicCodes": ["ENGHL-G6-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G7-JUNE",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023-2024 Annual Teaching Plans: English Home Language: Grade 7",
+          "topicCodes": ["ENGHL-G7-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 7,
+      "language": "en",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGHL-G7-YEAR-END",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination, Paper 2: response to texts",
+        "af": "Eindeksamen, vraestel 2: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023-2024 Annual Teaching Plans: English Home Language: Grade 7",
+          "topicCodes": ["ENGHL-G7-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGHL"],
+      "grade": 7,
+      "language": "en",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G4-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 4",
+          "topicCodes": ["ENGFAL-G4-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G4-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 4",
+          "pages": "p. 11",
+          "note": "Task 5 (June controlled test) is in the ATP but missing from our database import."
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G4-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 4",
+          "topicCodes": ["ENGFAL-G4-T4-06"],
+          "pages": "p. 21"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 4,
+      "language": "en",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 5",
+          "topicCodes": ["ENGFAL-G5-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G5-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 5",
+          "topicCodes": ["ENGFAL-G5-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G5-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 5",
+          "topicCodes": ["ENGFAL-G5-T4-06"],
+          "pages": "p. 21"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 5,
+      "language": "en",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G6-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 6",
+          "topicCodes": ["ENGFAL-G6-T1-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G6-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 6",
+          "topicCodes": ["ENGFAL-G6-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G6-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: English First Additional Language: Grade 6",
+          "topicCodes": ["ENGFAL-G6-T4-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 6,
+      "language": "en",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G7-JUNE",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023-2024 Annual Teaching Plans: English First Additional Language: Grade 7",
+          "topicCodes": ["ENGFAL-G7-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 7,
+      "language": "en",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "ENGFAL-G7-YEAR-END",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination, Paper 2: response to texts",
+        "af": "Eindeksamen, vraestel 2: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023-2024 Annual Teaching Plans: English First Additional Language: Grade 7",
+          "topicCodes": ["ENGFAL-G7-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["ENGFAL"],
+      "grade": 7,
+      "language": "en",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 4",
+          "topicCodes": ["AFRHL-G4-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G4-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 4",
+          "topicCodes": ["AFRHL-G4-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G4-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 4",
+          "topicCodes": ["AFRHL-G4-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 5",
+          "topicCodes": ["AFRHL-G5-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G5-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 5",
+          "topicCodes": ["AFRHL-G5-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G5-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 5",
+          "topicCodes": ["AFRHL-G5-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G6-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 6",
+          "topicCodes": ["AFRHL-G6-T1-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G6-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 6",
+          "topicCodes": ["AFRHL-G6-T2-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G6-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 6",
+          "topicCodes": ["AFRHL-G6-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G7-JUNE",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 7",
+          "topicCodes": ["AFRHL-G7-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 7,
+      "language": "af",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRHL-G7-YEAR-END",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination, Paper 2: response to texts",
+        "af": "Eindeksamen, vraestel 2: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Huistaal: Graad 7",
+          "topicCodes": ["AFRHL-G7-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRHL"],
+      "grade": 7,
+      "language": "af",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 4",
+          "topicCodes": ["AFRFAL-G4-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G4-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 4",
+          "topicCodes": ["AFRFAL-G4-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G4-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 4",
+          "topicCodes": ["AFRFAL-G4-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 4,
+      "language": "af",
+      "minutes": {
+        "value": 70,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Gr 5",
+          "topicCodes": ["AFRFAL-G5-T1-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G5-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Gr 5",
+          "topicCodes": ["AFRFAL-G5-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G5-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 15,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 10,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/2024 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Gr 5",
+          "topicCodes": ["AFRFAL-G5-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 5,
+      "language": "af",
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T1-RESPONSE",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Response to texts (Term 1 task)",
+        "af": "Respons op tekste (kwartaal 1-taak)"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 6",
+          "topicCodes": ["AFRFAL-G6-T1-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G6-JUNE",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 6",
+          "topicCodes": ["AFRFAL-G6-T2-06"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G6-YEAR-END",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test: response to texts",
+        "af": "Einde-van-die-jaar-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 5,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 15,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 6",
+          "topicCodes": ["AFRFAL-G6-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 6,
+      "language": "af",
+      "minutes": {
+        "value": 65,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G7-JUNE",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test: response to texts",
+        "af": "Junie-kontroletoets: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 7",
+          "topicCodes": ["AFRFAL-G7-T2-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 7,
+      "language": "af",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "AFRFAL-G7-YEAR-END",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination, Paper 2: response to texts",
+        "af": "Eindeksamen, vraestel 2: respons op tekste"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "literary",
+          "title": {
+            "en": "Literary or non-literary text",
+            "af": "Literêre of nie-literêre teks"
+          },
+          "marks": 20,
+          "pool": "reading",
+          "markedBy": "app"
+        },
+        {
+          "key": "visual",
+          "title": {
+            "en": "Visual text",
+            "af": "Visuele teks"
+          },
+          "marks": 10,
+          "pool": "visual",
+          "markedBy": "app"
+        },
+        {
+          "key": "summary",
+          "title": {
+            "en": "Summary",
+            "af": "Opsomming"
+          },
+          "marks": 10,
+          "pool": "summary",
+          "markedBy": "paper"
+        },
+        {
+          "key": "language",
+          "title": {
+            "en": "Language structures and conventions",
+            "af": "Taalstrukture en -konvensies"
+          },
+          "marks": 20,
+          "pool": "language",
+          "markedBy": "app"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Jaarlikse Onderrigplan: Afrikaans Eerste Addisionele Taal: Graad 7",
+          "topicCodes": ["AFRFAL-G7-T4-07"]
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 language papers and memos (DBE)"
+        }
+      ],
+      "subjects": ["AFRFAL"],
+      "grade": 7,
+      "language": "af",
+      "minutes": {
+        "value": 90,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no time. Suggested from the ANA papers, which allowed about 1.3 to 1.8 minutes per mark (Grade 4: 50 marks in 90 minutes; Grade 7: 80 marks in 2 hours)."
+      }
+    },
+    {
+      "id": "MATH-G4-TEST",
+      "subjects": ["MATH"],
+      "grade": 4,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 30,
+      "minutes": {
+        "value": 55,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no marks or time for term tests. Scaled down from the ANA papers (50 marks in 90 minutes)."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 15,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 3,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 5,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 4,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 3,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4",
+          "topicCodes": ["G4-T1-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G4-EXAM",
+      "subjects": ["MATH"],
+      "grade": 4,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2, 4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "Examination",
+        "af": "Eksamen"
+      },
+      "totalMarks": 50,
+      "minutes": {
+        "value": 90,
+        "basis": "past_paper",
+        "note": "The ANA 2013, 2014 and 2015 Grade 4 papers: 50 marks in 90 minutes."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 25,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 5,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 8,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 7,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 5,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 294 (Table 4.1: an examination in Term 2 and an end-of-year examination)"
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 4 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G5-TEST",
+      "subjects": ["MATH"],
+      "grade": 5,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 30,
+      "minutes": {
+        "value": 45,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no marks or time for term tests. Scaled down from the ANA papers (60 marks in 90 minutes)."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 15,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 3,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 5,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 4,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 3,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plans: English Mathematics: Grade 5",
+          "topicCodes": ["G5-T1-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G5-EXAM",
+      "subjects": ["MATH"],
+      "grade": 5,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2, 4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "Examination",
+        "af": "Eksamen"
+      },
+      "totalMarks": 60,
+      "minutes": {
+        "value": 90,
+        "basis": "past_paper",
+        "note": "The ANA 2013, 2014 and 2015 Grade 5 papers: 60 marks in 90 minutes."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 30,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 6,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 9,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 9,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 6,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 294 (Table 4.1: an examination in Term 2 and an end-of-year examination)"
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 5 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G6-TEST",
+      "subjects": ["MATH"],
+      "grade": 6,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 2, 3, 4],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 40,
+      "minutes": {
+        "value": 50,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no marks or time for term tests. Scaled down from the ANA papers (75 marks in 90 minutes)."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 20,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 4,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 6,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 6,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 4,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 6",
+          "topicCodes": ["G6-T1-07", "G6-T2-08", "G6-T3-08", "G6-T4-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G6-EXAM",
+      "subjects": ["MATH"],
+      "grade": 6,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2, 4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "Examination",
+        "af": "Eksamen"
+      },
+      "totalMarks": 75,
+      "minutes": {
+        "value": 90,
+        "basis": "past_paper",
+        "note": "The ANA 2013, 2014 and 2015 Grade 6 papers: 75 marks in 90 minutes."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 38,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 50
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 8,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 11,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 11,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 15
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 7,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 294 (Table 4.1: an examination in Term 2 and an end-of-year examination)"
+        },
+        {
+          "kind": "caps",
+          "document": "Curriculum and Assessment Policy Statement (CAPS) Mathematics Intermediate Phase Grades 4-6 (DBE, 2011)",
+          "pages": "p. 12 (weighting of content areas); p. 296 (cognitive levels)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2013, 2014 and 2015 Grade 6 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G7-TEST",
+      "subjects": ["MATH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 2, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 50,
+      "minutes": {
+        "value": 60,
+        "basis": "app_suggestion",
+        "note": "The ATP sets no marks or time for term tests. Scaled down from the ANA papers (100 marks in 120 minutes)."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 15,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 30
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 13,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 25
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 12,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 25
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 5,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 5,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 7",
+          "topicCodes": ["G7-T1-06", "G7-T2-07", "G7-T3-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Wiskunde, Senior fase, Graad 7-9",
+          "pages": "p. 12 (gewig van die inhoudsareas); p. 164 (kognitiewe vlakke)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-G7-EXAM",
+      "subjects": ["MATH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "Examination",
+        "af": "Eksamen"
+      },
+      "totalMarks": 100,
+      "minutes": {
+        "value": 120,
+        "basis": "past_paper",
+        "note": "The ANA 2015 Grade 7 papers: 100 marks in 120 minutes."
+      },
+      "sections": [
+        {
+          "key": "numbers",
+          "title": {
+            "en": "Numbers, operations and relationships",
+            "af": "Getalle, bewerkings en verwantskappe"
+          },
+          "marks": 30,
+          "pool": "maths_numbers",
+          "markedBy": "app",
+          "weightPercent": 30
+        },
+        {
+          "key": "patterns",
+          "title": {
+            "en": "Patterns, functions and algebra",
+            "af": "Patrone, funksies en algebra"
+          },
+          "marks": 25,
+          "pool": "maths_patterns",
+          "markedBy": "app",
+          "weightPercent": 25
+        },
+        {
+          "key": "space_shape",
+          "title": {
+            "en": "Space and shape (geometry)",
+            "af": "Ruimte en vorm (meetkunde)"
+          },
+          "marks": 25,
+          "pool": "maths_space_shape",
+          "markedBy": "app",
+          "weightPercent": 25
+        },
+        {
+          "key": "measurement",
+          "title": {
+            "en": "Measurement",
+            "af": "Meting"
+          },
+          "marks": 10,
+          "pool": "maths_measurement",
+          "markedBy": "app",
+          "weightPercent": 10
+        },
+        {
+          "key": "data",
+          "title": {
+            "en": "Data handling",
+            "af": "Datahantering"
+          },
+          "marks": 10,
+          "pool": "maths_data",
+          "markedBy": "app",
+          "weightPercent": 10
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Knowledge",
+            "af": "Kennis"
+          },
+          "percent": 25
+        },
+        {
+          "label": {
+            "en": "Routine procedures",
+            "af": "Roetineprosedures"
+          },
+          "percent": 45
+        },
+        {
+          "label": {
+            "en": "Complex procedures",
+            "af": "Komplekse prosedures"
+          },
+          "percent": 20
+        },
+        {
+          "label": {
+            "en": "Problem solving",
+            "af": "Probleemoplossing"
+          },
+          "percent": 10
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 7",
+          "topicCodes": ["G7-T4-05"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Wiskunde, Senior fase, Graad 7-9",
+          "pages": "p. 12 (gewig van die inhoudsareas); p. 164 (kognitiewe vlakke)"
+        },
+        {
+          "kind": "past_paper",
+          "document": "ANA 2015 Grade 7 Mathematics papers and memos (DBE)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G4-TEST",
+      "subjects": ["NST"],
+      "grade": 4,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 15,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 15,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 4",
+          "topicCodes": ["NST-G4-T1-07", "NST-G4-T3-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 70 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G4-JUNE",
+      "subjects": ["NST"],
+      "grade": 4,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June examination or test",
+        "af": "Junie-eksamen of -toets"
+      },
+      "totalMarks": 40,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 40,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 4",
+          "topicCodes": ["NST-G4-T2-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 70 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G4-YEAR-END",
+      "subjects": ["NST"],
+      "grade": 4,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 40,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 40,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 4",
+          "topicCodes": ["NST-G4-T4-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 70 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G5-TEST",
+      "subjects": ["NST"],
+      "grade": 5,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 15,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 15,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 5",
+          "topicCodes": ["NST-G5-T1-07", "NST-G5-T3-05"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 71 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G5-JUNE",
+      "subjects": ["NST"],
+      "grade": 5,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June examination or test",
+        "af": "Junie-eksamen of -toets"
+      },
+      "totalMarks": 45,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 45,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 5",
+          "topicCodes": ["NST-G5-T2-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 71 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G5-YEAR-END",
+      "subjects": ["NST"],
+      "grade": 5,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 45,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 45,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 5",
+          "topicCodes": ["NST-G5-T4-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 71 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G6-TEST",
+      "subjects": ["NST"],
+      "grade": 6,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 20,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 20,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 6",
+          "topicCodes": ["NST-G6-T1-06", "NST-G6-T3-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 72 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G6-JUNE",
+      "subjects": ["NST"],
+      "grade": 6,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June examination or test",
+        "af": "Junie-eksamen of -toets"
+      },
+      "totalMarks": 50,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 50,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 6",
+          "topicCodes": ["NST-G6-T2-08"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 72 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NST-G6-YEAR-END",
+      "subjects": ["NST"],
+      "grade": 6,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 50,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 50,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences and Technology: Grade 6",
+          "topicCodes": ["NST-G6-T4-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe en Tegnologie, Intermediêre fase, Graad 4-6",
+          "pages": "p. 72 (4.5.3 minimum puntetoekenning)"
+        }
+      ]
+    },
+    {
+      "id": "NS-G7-TEST",
+      "subjects": ["NS"],
+      "grade": 7,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 2, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences: Grade 7",
+          "topicCodes": ["NS-G7-T1-06", "NS-G7-T2-06", "NS-G7-T3-07"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe, Senior fase, Graad 7-9",
+          "pages": "p. 96 (voorbeeld gebaseer op minimum voorgeskrewe punte)"
+        }
+      ]
+    },
+    {
+      "id": "NS-G7-JUNE",
+      "subjects": ["NS"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June examination",
+        "af": "Junie-eksamen"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 60,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences: Grade 7",
+          "topicCodes": ["NS-G7-T2-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe, Senior fase, Graad 7-9",
+          "pages": "p. 96 (voorbeeld gebaseer op minimum voorgeskrewe punte)"
+        }
+      ]
+    },
+    {
+      "id": "NS-G7-YEAR-END",
+      "subjects": ["NS"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 60,
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 60,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2026 Annual Teaching Plan: Natural Sciences: Grade 7",
+          "topicCodes": ["NS-G7-T4-04"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Natuurwetenskappe, Senior fase, Graad 7-9",
+          "pages": "p. 96 (voorbeeld gebaseer op minimum voorgeskrewe punte)"
+        }
+      ]
+    },
+    {
+      "id": "SSG-G4-TEST",
+      "subjects": ["SSG"],
+      "grade": 4,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 2, 3, 4],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 25,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 4",
+          "topicCodes": ["SSG-G4-T1-03", "SSG-G4-T2-03", "SSG-G4-T3-03", "SSG-G4-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G5-TEST",
+      "subjects": ["SSG"],
+      "grade": 5,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 5",
+          "topicCodes": ["SSG-G5-T1-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G5-JUNE",
+      "subjects": ["SSG"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 10,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 20,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 5",
+          "topicCodes": ["SSG-G5-T2-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G5-YEAR-END",
+      "subjects": ["SSG"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 10,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 20,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 5",
+          "topicCodes": ["SSG-G5-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ],
+      "note": "The ATP row says 'Term 1: 10 marks, Term 2: 20 marks' for this Term 4 test; read here as the earlier and the current term (flagged)."
+    },
+    {
+      "id": "SSG-G6-TEST",
+      "subjects": ["SSG"],
+      "grade": 6,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 40,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 6",
+          "topicCodes": ["SSG-G6-T1-03", "SSG-G6-T3-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G6-JUNE",
+      "subjects": ["SSG"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 25,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 6",
+          "topicCodes": ["SSG-G6-T2-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G6-YEAR-END",
+      "subjects": ["SSG"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 25,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 6",
+          "topicCodes": ["SSG-G6-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSG-G7-TEST",
+      "subjects": ["SSG"],
+      "grade": 7,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 50,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 7",
+          "topicCodes": ["SSG-G7-T3-03"]
+        }
+      ]
+    },
+    {
+      "id": "SSG-G7-JUNE",
+      "subjects": ["SSG"],
+      "grade": 7,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 35,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 7",
+          "topicCodes": ["SSG-G7-T2-03"]
+        }
+      ]
+    },
+    {
+      "id": "SSG-G7-YEAR-END",
+      "subjects": ["SSG"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 35,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (Geography): Grade 7",
+          "topicCodes": ["SSG-G7-T4-03"]
+        }
+      ]
+    },
+    {
+      "id": "SSH-G4-TEST",
+      "subjects": ["SSH"],
+      "grade": 4,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [2, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 25,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 4",
+          "topicCodes": ["SSH-G4-T2-03", "SSH-G4-T3-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G4-YEAR-END",
+      "subjects": ["SSH"],
+      "grade": 4,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 25,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 4",
+          "topicCodes": ["SSH-G4-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G5-TEST",
+      "subjects": ["SSH"],
+      "grade": 5,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 5",
+          "topicCodes": ["SSH-G5-T1-03", "SSH-G5-T3-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ],
+      "note": "The Term 1 row gives no mark total; 30 is the Term 3 figure."
+    },
+    {
+      "id": "SSH-G5-JUNE",
+      "subjects": ["SSH"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 10,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 20,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 5",
+          "topicCodes": ["SSH-G5-T2-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G5-YEAR-END",
+      "subjects": ["SSH"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 10,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 20,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 5",
+          "topicCodes": ["SSH-G5-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G6-TEST",
+      "subjects": ["SSH"],
+      "grade": 6,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 40,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 6",
+          "topicCodes": ["SSH-G6-T1-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G6-JUNE",
+      "subjects": ["SSH"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 25,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 6",
+          "topicCodes": ["SSH-G6-T2-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G6-YEAR-END",
+      "subjects": ["SSH"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 40,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 25,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 6",
+          "topicCodes": ["SSH-G6-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Sosiale Wetenskappe, Intermediêre fase, Graad 4-6",
+          "pages": "p. 48 (kognitiewe vlakke)"
+        }
+      ],
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and recall",
+            "af": "Lae orde: kennis en herroeping"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 50
+        },
+        {
+          "label": {
+            "en": "Higher order: analysis, evaluation and synthesis",
+            "af": "Hoë orde: analise, evaluering en sintese"
+          },
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "SSH-G7-TEST",
+      "subjects": ["SSH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "test",
+      "writtenInTerms": [1, 3],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Term test",
+        "af": "Kwartaaltoets"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "questions",
+          "title": {
+            "en": "Source-based and short questions",
+            "af": "Brongebaseerde en kort vrae"
+          },
+          "marks": 50,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        },
+        {
+          "en": "Essay writing",
+          "af": "Opstelskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 7",
+          "topicCodes": ["SSH-G7-T1-03", "SSH-G7-T3-03"]
+        }
+      ],
+      "note": "Essay writing is in the Term 3 test only."
+    },
+    {
+      "id": "SSH-G7-JUNE",
+      "subjects": ["SSH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 35,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 7",
+          "topicCodes": ["SSH-G7-T2-03"]
+        }
+      ],
+      "note": "No essay writing in the June controlled test (ATP)."
+    },
+    {
+      "id": "SSH-G7-YEAR-END",
+      "subjects": ["SSH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 50,
+      "sections": [
+        {
+          "key": "earlier",
+          "title": {
+            "en": "Content from the earlier term",
+            "af": "Inhoud van die vorige kwartaal"
+          },
+          "marks": 15,
+          "pool": "earlier_term",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "current",
+          "title": {
+            "en": "Content from this term",
+            "af": "Inhoud van hierdie kwartaal"
+          },
+          "marks": 35,
+          "pool": "current_term",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "onPaper": [
+        {
+          "en": "Paragraph writing",
+          "af": "Paragraafskryf"
+        },
+        {
+          "en": "Essay writing",
+          "af": "Opstelskryf"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Social Sciences (History): Grade 7",
+          "topicCodes": ["SSH-G7-T4-03"]
+        }
+      ]
+    },
+    {
+      "id": "LS-G4-JUNE",
+      "subjects": ["LS"],
+      "grade": 4,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 4",
+          "topicCodes": ["LS-G4-T2-03"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "LS-G4-YEAR-END",
+      "subjects": ["LS"],
+      "grade": 4,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 4",
+          "topicCodes": ["LS-G4-T4-03"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "LS-G5-JUNE",
+      "subjects": ["LS"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 5",
+          "topicCodes": ["LS-G5-T2-02"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "LS-G5-YEAR-END",
+      "subjects": ["LS"],
+      "grade": 5,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 5",
+          "topicCodes": ["LS-G5-T4-02"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "LS-G6-JUNE",
+      "subjects": ["LS"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June controlled test",
+        "af": "Junie-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 6",
+          "topicCodes": ["LS-G6-T2-03"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "LS-G6-YEAR-END",
+      "subjects": ["LS"],
+      "grade": 6,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "Term 3 and Term 4 topics",
+        "af": "Kwartaal 3 en 4 se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year controlled test",
+        "af": "Einde-van-die-jaar-kontroletoets"
+      },
+      "totalMarks": 30,
+      "sections": [
+        {
+          "key": "psw",
+          "title": {
+            "en": "Personal and social well-being",
+            "af": "Persoonlike en sosiale welstand"
+          },
+          "marks": 30,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Skills: Grade 6",
+          "topicCodes": ["LS-G6-T4-02"]
+        }
+      ],
+      "note": "Physical Education and Creative Arts are assessed practically and are not part of the written test."
+    },
+    {
+      "id": "EMS-G7-TEST",
+      "subjects": ["EMS"],
+      "grade": 7,
+      "language": "both",
+      "kind": "controlled_test",
+      "writtenInTerms": [1, 2],
+      "covers": {
+        "en": "This term's topics",
+        "af": "Hierdie kwartaal se onderwerpe"
+      },
+      "title": {
+        "en": "Controlled test",
+        "af": "Kontroletoets"
+      },
+      "totalMarks": 75,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "a",
+          "title": {
+            "en": "Section A: short questions on all topics",
+            "af": "Afdeling A: kort vrae oor al die onderwerpe"
+          },
+          "marks": 20,
+          "pool": "topics",
+          "markedBy": "app"
+        },
+        {
+          "key": "b",
+          "title": {
+            "en": "Section B: the economy",
+            "af": "Afdeling B: die ekonomie"
+          },
+          "marks": 15,
+          "pool": "ems_economy",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "c",
+          "title": {
+            "en": "Section C: financial literacy",
+            "af": "Afdeling C: finansiële geletterdheid"
+          },
+          "marks": 25,
+          "pool": "ems_financial_literacy",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "d",
+          "title": {
+            "en": "Section D: entrepreneurship",
+            "af": "Afdeling D: entrepreneurskap"
+          },
+          "marks": 15,
+          "pool": "ems_entrepreneurship",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and memory",
+            "af": "Laer orde: kennis en geheue"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 40
+        },
+        {
+          "label": {
+            "en": "Higher order: analyse, evaluate and create",
+            "af": "Hoër orde: analiseer, evalueer en skep"
+          },
+          "percent": 30
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Economic and Management Sciences: Grade 7",
+          "topicCodes": ["EMS-G7-T1-07", "EMS-G7-T2-06"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9",
+          "pages": "pp. 24-26 (toetse 60 minute; graad 7-jaareindeksamen 150 punte; kognitiewe vlakke)"
+        }
+      ],
+      "note": "The KABV recommends that tests follow the year-end examination's layout; it sets no test total. 75 marks (half the examination) is the app's suggestion."
+    },
+    {
+      "id": "EMS-G7-YEAR-END",
+      "subjects": ["EMS"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 150,
+      "sections": [
+        {
+          "key": "a",
+          "title": {
+            "en": "Section A: short questions on all topics",
+            "af": "Afdeling A: kort vrae oor al die onderwerpe"
+          },
+          "marks": 40,
+          "pool": "topics",
+          "markedBy": "app"
+        },
+        {
+          "key": "b",
+          "title": {
+            "en": "Section B: the economy",
+            "af": "Afdeling B: die ekonomie"
+          },
+          "marks": 30,
+          "pool": "ems_economy",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "c",
+          "title": {
+            "en": "Section C: financial literacy",
+            "af": "Afdeling C: finansiële geletterdheid"
+          },
+          "marks": 50,
+          "pool": "ems_financial_literacy",
+          "markedBy": "mixed"
+        },
+        {
+          "key": "d",
+          "title": {
+            "en": "Section D: entrepreneurship",
+            "af": "Afdeling D: entrepreneurskap"
+          },
+          "marks": 30,
+          "pool": "ems_entrepreneurship",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "cognitiveLevels": [
+        {
+          "label": {
+            "en": "Lower order: knowledge and memory",
+            "af": "Laer orde: kennis en geheue"
+          },
+          "percent": 30
+        },
+        {
+          "label": {
+            "en": "Middle order: understanding and application",
+            "af": "Middelorde: begrip en toepassing"
+          },
+          "percent": 40
+        },
+        {
+          "label": {
+            "en": "Higher order: analyse, evaluate and create",
+            "af": "Hoër orde: analiseer, evalueer en skep"
+          },
+          "percent": 30
+        }
+      ],
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Economic and Management Sciences: Grade 7",
+          "topicCodes": ["EMS-G7-T4-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Ekonomiese en bestuurswetenskappe, Senior fase, Graad 7-9",
+          "pages": "pp. 24-26 (toetse 60 minute; graad 7-jaareindeksamen 150 punte; kognitiewe vlakke)"
+        }
+      ],
+      "note": "Section A uses four of: multiple choice, fill in the missing word, true or false, match columns, underline the correct word (2 marks each)."
+    },
+    {
+      "id": "TECH-G7-YEAR-END",
+      "subjects": ["TECH"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 60,
+      "minutes": {
+        "value": 60,
+        "basis": "official"
+      },
+      "sections": [
+        {
+          "key": "topics",
+          "title": {
+            "en": "Questions on the topics",
+            "af": "Vrae oor die onderwerpe"
+          },
+          "marks": 60,
+          "pool": "topics",
+          "markedBy": "mixed"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Technology: Grade 7",
+          "topicCodes": ["TECH-G7-T4-09"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Tegnologie, Senior fase, Graad 7-9",
+          "pages": "p. 47 (4.4.1 toetse; 4.4.3 eksamens)"
+        }
+      ],
+      "note": "Term tests (Terms 1-3, 45 minutes) have no prescribed marks; the app uses this layout scaled to the topics chosen."
+    },
+    {
+      "id": "LO-G7-JUNE",
+      "subjects": ["LO"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [2],
+      "covers": {
+        "en": "Term 1 and Term 2 topics",
+        "af": "Kwartaal 1 en 2 se onderwerpe"
+      },
+      "title": {
+        "en": "June examination",
+        "af": "Junie-eksamen"
+      },
+      "totalMarks": 70,
+      "minutes": {
+        "value": 60,
+        "basis": "official",
+        "note": "At least 60 minutes."
+      },
+      "sections": [
+        {
+          "key": "a",
+          "title": {
+            "en": "Section A: short questions",
+            "af": "Afdeling A: kort vrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "app"
+        },
+        {
+          "key": "b",
+          "title": {
+            "en": "Section B: scenario and source questions",
+            "af": "Afdeling B: scenario- en bronvrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "paper"
+        },
+        {
+          "key": "c",
+          "title": {
+            "en": "Section C: two of three longer questions",
+            "af": "Afdeling C: twee van drie langer vrae"
+          },
+          "marks": 20,
+          "pool": "topics",
+          "markedBy": "paper"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Orientation: Grade 7",
+          "topicCodes": ["LO-G7-T2-03"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Lewensoriëntering, Senior fase, Graad 7-9",
+          "pages": "p. 28 (4.4.3 eksamens: uitleg van eksamen)"
+        }
+      ]
+    },
+    {
+      "id": "LO-G7-YEAR-END",
+      "subjects": ["LO"],
+      "grade": 7,
+      "language": "both",
+      "kind": "exam",
+      "writtenInTerms": [4],
+      "covers": {
+        "en": "The whole year's topics",
+        "af": "Die hele jaar se onderwerpe"
+      },
+      "title": {
+        "en": "End-of-year examination",
+        "af": "Eindeksamen"
+      },
+      "totalMarks": 70,
+      "minutes": {
+        "value": 60,
+        "basis": "official",
+        "note": "At least 60 minutes."
+      },
+      "sections": [
+        {
+          "key": "a",
+          "title": {
+            "en": "Section A: short questions",
+            "af": "Afdeling A: kort vrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "app"
+        },
+        {
+          "key": "b",
+          "title": {
+            "en": "Section B: scenario and source questions",
+            "af": "Afdeling B: scenario- en bronvrae"
+          },
+          "marks": 25,
+          "pool": "topics",
+          "markedBy": "paper"
+        },
+        {
+          "key": "c",
+          "title": {
+            "en": "Section C: two of three longer questions",
+            "af": "Afdeling C: twee van drie langer vrae"
+          },
+          "marks": 20,
+          "pool": "topics",
+          "markedBy": "paper"
+        }
+      ],
+      "scaleToTopics": true,
+      "sources": [
+        {
+          "kind": "atp",
+          "document": "2023/24 Annual Teaching Plans: Life Orientation: Grade 7",
+          "topicCodes": ["LO-G7-T4-04"]
+        },
+        {
+          "kind": "caps",
+          "document": "Kurrikulum- en assesseringsbeleidsverklaring (KABV): Lewensoriëntering, Senior fase, Graad 7-9",
+          "pages": "p. 28 (4.4.3 eksamens: uitleg van eksamen)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "subject": "SSG",
+  "grade": 6,
+  "note": "Stage 46: written answers for practice tests only (Grades 4-7). Drafted by Claude from the ATP objectives; not yet reviewed by a teacher. Model answers and marking points follow the style of the DBE memos; no question is copied from a paper.",
+  "questions": [
+    {
+      "id": "SSG-G6-T1-01-02-W1",
+      "objective": "SSG-G6-T1-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which part of an atlas helps you find the page number of a place quickly?",
+        "model": "the index",
+        "points": ["The index (or the contents page)"],
+        "accept": [
+          "the index",
+          "index",
+          "the contents page",
+          "contents page",
+          "the contents",
+          "contents",
+          "the gazetteer",
+          "gazetteer"
+        ]
+      },
+      "af": {
+        "prompt": "Watter deel van 'n atlas help jou om die bladsynommer van 'n plek vinnig te kry?",
+        "model": "die indeks",
+        "points": ["Die indeks (of die inhoudsopgawe)"],
+        "accept": [
+          "die indeks",
+          "indeks",
+          "die inhoudsopgawe",
+          "inhoudsopgawe",
+          "die inhoud",
+          "inhoud"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T1-01-03-W1",
+      "objective": "SSG-G6-T1-01-03",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "Which line of latitude is 0° and divides the Earth into the northern and southern hemispheres?",
+        "model": "equator",
+        "points": ["Writes “equator”"],
+        "accept": ["equator"]
+      },
+      "af": {
+        "prompt": "Watter breedtelyn is 0° en verdeel die Aarde in die noordelike en suidelike halfrond?",
+        "model": "ewenaar",
+        "points": ["Skryf “ewenaar”"],
+        "accept": ["ewenaar"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T1-01-03-W2",
+      "objective": "SSG-G6-T1-01-03",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the name of the line of longitude at 0°?",
+        "model": "the Prime Meridian",
+        "points": ["The Prime (Greenwich) Meridian"],
+        "accept": [
+          "the Prime Meridian",
+          "Prime Meridian",
+          "the Greenwich Meridian",
+          "Greenwich Meridian",
+          "Greenwich",
+          "the prime meridian (Greenwich)",
+          "Greenwich line"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die naam van die lengtelyn by 0°?",
+        "model": "die Nulmeridiaan",
+        "points": ["Die Nulmeridiaan (Greenwich-meridiaan)"],
+        "accept": [
+          "die Nulmeridiaan",
+          "Nulmeridiaan",
+          "die Greenwich-meridiaan",
+          "Greenwich-meridiaan",
+          "Greenwich meridiaan",
+          "Greenwich",
+          "die hoofmeridiaan",
+          "hoofmeridiaan"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T1-01-04-W1",
+      "objective": "SSG-G6-T1-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "In which two hemispheres is South Africa? Explain how you know.",
+        "model": "South Africa is in the southern hemisphere, because it is south of the equator, and in the eastern hemisphere, because it is east of the Prime (Greenwich) Meridian.",
+        "points": [
+          "Southern hemisphere, because it is south of the equator",
+          "Eastern hemisphere, because it is east of the Prime Meridian"
+        ]
+      },
+      "af": {
+        "prompt": "In watter twee halfronde is Suid-Afrika? Verduidelik hoe jy weet.",
+        "model": "Suid-Afrika is in die suidelike halfrond, omdat dit suid van die ewenaar is, en in die oostelike halfrond, omdat dit oos van die Nulmeridiaan (Greenwich) is.",
+        "points": [
+          "Suidelike halfrond, omdat dit suid van die ewenaar is",
+          "Oostelike halfrond, omdat dit oos van die Nulmeridiaan is"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-05-W1",
+      "objective": "SSG-G6-T1-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between lines of latitude and lines of longitude?",
+        "model": "Lines of latitude run from east to west and measure how far north or south of the equator a place is. Lines of longitude run from the North Pole to the South Pole and measure how far east or west of the Prime Meridian a place is.",
+        "points": [
+          "Latitude: runs east-west / measures north or south of the equator",
+          "Longitude: runs pole to pole / measures east or west of the Prime Meridian"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen breedtelyne en lengtelyne?",
+        "model": "Breedtelyne loop van oos na wes en meet hoe ver noord of suid van die ewenaar 'n plek is. Lengtelyne loop van die Noordpool na die Suidpool en meet hoe ver oos of wes van die Nulmeridiaan 'n plek is.",
+        "points": [
+          "Breedte: loop oos-wes / meet noord of suid van die ewenaar",
+          "Lengte: loop van pool tot pool / meet oos of wes van die Nulmeridiaan"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-06-W1",
+      "objective": "SSG-G6-T1-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between a small-scale map and a large-scale map?",
+        "model": "A small-scale map shows a big area (like the world) with little detail. A large-scale map shows a small area (like a town or street) with a lot of detail.",
+        "points": [
+          "Small-scale: a big area with little detail",
+          "Large-scale: a small area with a lot of detail"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen 'n kleinskaalse kaart en 'n grootskaalse kaart?",
+        "model": "'n Kleinskaalse kaart wys 'n groot gebied (soos die wêreld) met min besonderhede. 'n Grootskaalse kaart wys 'n klein gebied (soos 'n dorp of straat) met baie besonderhede.",
+        "points": [
+          "Kleinskaal: 'n groot gebied met min besonderhede",
+          "Grootskaal: 'n klein gebied met baie besonderhede"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T1-01-07-W1",
+      "objective": "SSG-G6-T1-01-07",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one kind of scale used on maps.",
+        "model": "a line scale",
+        "points": ["Any one: line scale, word scale, ratio (number) scale"],
+        "accept": [
+          "a line scale",
+          "line scale",
+          "a word scale",
+          "word scale",
+          "a ratio scale",
+          "ratio scale",
+          "a number scale",
+          "number scale",
+          "a linear scale",
+          "linear scale",
+          "a bar scale",
+          "bar scale"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een soort skaal wat op kaarte gebruik word.",
+        "model": "'n lynskaal",
+        "points": ["Enige een: lynskaal, woordskaal, verhouding- (getal)skaal"],
+        "accept": [
+          "'n lynskaal",
+          "lynskaal",
+          "'n woordskaal",
+          "woordskaal",
+          "'n verhoudingskaal",
+          "verhoudingskaal",
+          "'n getalskaal",
+          "getalskaal",
+          "'n lineêre skaal",
+          "lineêre skaal"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T1-01-08-W1",
+      "objective": "SSG-G6-T1-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Explain how you would use a line scale to measure the straight-line distance between two cities on a map.",
+        "model": "Measure the distance between the two cities on the map with a ruler (or a strip of paper). Then put the measurement on the line scale and read off the real distance in kilometres.",
+        "points": [
+          "Measure the distance between the cities on the map (ruler / paper strip)",
+          "Compare it with the line scale to find the real distance"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik hoe jy 'n lynskaal sou gebruik om die reguitlynafstand tussen twee stede op 'n kaart te meet.",
+        "model": "Meet die afstand tussen die twee stede op die kaart met 'n liniaal (of 'n strokie papier). Sit dan die meting op die lynskaal en lees die werklike afstand in kilometer af.",
+        "points": [
+          "Meet die afstand tussen die stede op die kaart (liniaal / papierstrokie)",
+          "Vergelyk dit met die lynskaal om die werklike afstand te kry"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-02-W1",
+      "objective": "SSG-G6-T2-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between exports and imports?",
+        "model": "Exports are goods that a country sells to other countries. Imports are goods that a country buys from other countries.",
+        "points": [
+          "Exports: goods sold to other countries",
+          "Imports: goods bought from other countries"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen uitvoere en invoere?",
+        "model": "Uitvoere is goedere wat 'n land aan ander lande verkoop. Invoere is goedere wat 'n land van ander lande koop.",
+        "points": [
+          "Uitvoere: goedere wat aan ander lande verkoop word",
+          "Invoere: goedere wat van ander lande gekoop word"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-02-W2",
+      "objective": "SSG-G6-T2-01-02",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one product that South Africa exports to other countries.",
+        "model": "gold",
+        "points": ["Any South African export, e.g. gold, platinum, coal, fruit, wine, cars"],
+        "accept": [
+          "gold",
+          "platinum",
+          "coal",
+          "diamonds",
+          "iron ore",
+          "fruit",
+          "oranges",
+          "citrus",
+          "wine",
+          "cars",
+          "motor cars",
+          "vehicles",
+          "maize",
+          "wool",
+          "chrome",
+          "manganese",
+          "grapes",
+          "apples"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een produk wat Suid-Afrika na ander lande uitvoer.",
+        "model": "goud",
+        "points": [
+          "Enige Suid-Afrikaanse uitvoer, bv. goud, platinum, steenkool, vrugte, wyn, motors"
+        ],
+        "accept": [
+          "goud",
+          "platinum",
+          "steenkool",
+          "diamante",
+          "ystererts",
+          "vrugte",
+          "lemoene",
+          "sitrus",
+          "wyn",
+          "motors",
+          "motorkarre",
+          "voertuie",
+          "mielies",
+          "wol",
+          "chroom",
+          "mangaan",
+          "druiwe",
+          "appels"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T2-01-03-W1",
+      "objective": "SSG-G6-T2-01-03",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Explain the difference between raw materials, manufactured goods and services. Give an example of each.",
+        "model": "Raw materials come straight from nature, e.g. gold or cocoa beans. Manufactured goods are made from raw materials in factories, e.g. jewellery or chocolate. Services are work done for people, e.g. a doctor or a bus driver.",
+        "points": [
+          "Raw material: from nature, with an example",
+          "Manufactured good: made from raw materials, with an example",
+          "Service: work done for people, with an example"
+        ]
+      },
+      "af": {
+        "prompt": "Verduidelik die verskil tussen grondstowwe, vervaardigde goedere en dienste. Gee 'n voorbeeld van elk.",
+        "model": "Grondstowwe kom direk uit die natuur, bv. goud of kakaobone. Vervaardigde goedere word in fabrieke van grondstowwe gemaak, bv. juweliersware of sjokolade. Dienste is werk wat vir mense gedoen word, bv. 'n dokter of 'n busbestuurder.",
+        "points": [
+          "Grondstof: uit die natuur, met 'n voorbeeld",
+          "Vervaardigde produk: van grondstowwe gemaak, met 'n voorbeeld",
+          "Diens: werk vir mense gedoen, met 'n voorbeeld"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-04-W1",
+      "objective": "SSG-G6-T2-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Why is a manufactured product usually worth more than the raw material it is made from?",
+        "model": "Work, skills, machines and energy are added to change the raw material into a product, and all of these cost money, so the product sells for more.",
+        "points": [
+          "Work/skills/machines/energy are added in making it",
+          "These costs make the product sell for more (value is added)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoekom is 'n vervaardigde produk gewoonlik meer werd as die grondstof waarvan dit gemaak is?",
+        "model": "Werk, vaardighede, masjiene en energie word bygevoeg om die grondstof in 'n produk te verander, en dit kos alles geld, so die produk verkoop vir meer.",
+        "points": [
+          "Werk/vaardighede/masjiene/energie word bygevoeg om dit te maak",
+          "Hierdie koste laat die produk vir meer verkoop (waarde word bygevoeg)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-05-W1",
+      "objective": "SSG-G6-T2-01-05",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Chocolate is made from the beans of which plant?",
+        "model": "cocoa",
+        "points": ["Cocoa (cacao)"],
+        "accept": [
+          "cocoa",
+          "cacao",
+          "the cocoa tree",
+          "cocoa tree",
+          "cocoa beans",
+          "cocoa plant",
+          "cacao tree",
+          "the cacao tree",
+          "cocoa bean"
+        ]
+      },
+      "af": {
+        "prompt": "Sjokolade word van die bone van watter plant gemaak?",
+        "model": "kakao",
+        "points": ["Kakao"],
+        "accept": [
+          "kakao",
+          "kakaoboom",
+          "die kakaoboom",
+          "kakaobone",
+          "kakaoplant",
+          "kakaoboontjies"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T2-01-05-W2",
+      "objective": "SSG-G6-T2-01-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Describe three steps in making chocolate from cocoa beans.",
+        "model": "Cocoa pods are picked and the beans are taken out and dried. The beans are sent to factories, where they are roasted and ground into cocoa. Sugar and milk are added, and the chocolate is shaped and packed.",
+        "points": [
+          "Cocoa pods are harvested and the beans fermented/dried",
+          "The beans are roasted and ground in a factory",
+          "Sugar/milk are added and the chocolate is made and packed"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf drie stappe om sjokolade van kakaobone te maak.",
+        "model": "Kakaopeule word gepluk en die bone word uitgehaal en gedroog. Die bone word na fabrieke gestuur, waar hulle gerooster en fyngemaal word tot kakao. Suiker en melk word bygevoeg, en die sjokolade word gevorm en verpak.",
+        "points": [
+          "Kakaopeule word geoes en die bone gefermenteer/gedroog",
+          "Die bone word in 'n fabriek gerooster en fyngemaal",
+          "Suiker/melk word bygevoeg en die sjokolade word gemaak en verpak"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-06-W1",
+      "objective": "SSG-G6-T2-01-06",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Gold is mined in South Africa. Give two reasons why it is valuable.",
+        "model": "Gold is rare and hard to mine (deep underground), and it is beautiful and does not rust, so it is used for jewellery, money and electronics.",
+        "points": [
+          "It is rare / hard and costly to mine",
+          "It is used for jewellery, money or electronics / does not rust"
+        ]
+      },
+      "af": {
+        "prompt": "Goud word in Suid-Afrika gemyn. Gee twee redes waarom dit waardevol is.",
+        "model": "Goud is skaars en moeilik om te myn (diep onder die grond), en dit is mooi en roes nie, so dit word gebruik vir juweliersware, geld en elektronika.",
+        "points": [
+          "Dit is skaars / moeilik en duur om te myn",
+          "Dit word gebruik vir juweliersware, geld of elektronika / roes nie"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-07-W1",
+      "objective": "SSG-G6-T2-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is unfair trade? Give one example of its human cost.",
+        "model": "Unfair trade is when workers or farmers are paid too little for their work or goods, while others make big profits. For example, children may be made to work on cocoa farms instead of going to school.",
+        "points": [
+          "Workers/farmers are paid too little while others profit",
+          "A human cost, e.g. child labour, poverty or unsafe work"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is onregverdige handel? Gee een voorbeeld van die menslike koste daarvan.",
+        "model": "Onregverdige handel is wanneer werkers of boere te min betaal word vir hul werk of goedere, terwyl ander groot wins maak. Byvoorbeeld, kinders moet dalk op kakaoplase werk in plaas daarvan om skool toe te gaan.",
+        "points": [
+          "Werkers/boere word te min betaal terwyl ander wins maak",
+          "'n Menslike koste, bv. kinderarbeid, armoede of onveilige werk"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T2-01-08-W1",
+      "objective": "SSG-G6-T2-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How does fair trade help farmers and workers?",
+        "model": "They are paid a fair price for their goods and a fair wage for their work. They also work in safe conditions, and some money goes to their community, for example for schools.",
+        "points": [
+          "A fair price / fair wage",
+          "Safe working conditions, no child labour, or money for the community"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe help billike handel boere en werkers?",
+        "model": "Hulle word 'n billike prys vir hul goedere en 'n billike loon vir hul werk betaal. Hulle werk ook in veilige toestande, en van die geld gaan na hul gemeenskap, byvoorbeeld vir skole.",
+        "points": [
+          "'n Billike prys / billike loon",
+          "Veilige werkstoestande, geen kinderarbeid nie, of geld vir die gemeenskap"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-02-W1",
+      "objective": "SSG-G6-T3-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between weather and climate?",
+        "model": "Weather is the condition of the air (temperature, rain, wind) on a particular day. Climate is the average weather of a place over a long time (many years).",
+        "points": [
+          "Weather: conditions on a particular day / for a short time",
+          "Climate: average weather over a long time (many years)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen weer en klimaat?",
+        "model": "Weer is die toestand van die lug (temperatuur, reën, wind) op 'n bepaalde dag. Klimaat is die gemiddelde weer van 'n plek oor 'n lang tyd (baie jare).",
+        "points": [
+          "Weer: toestande op 'n bepaalde dag / vir 'n kort tyd",
+          "Klimaat: gemiddelde weer oor 'n lang tyd (baie jare)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-04-W1",
+      "objective": "SSG-G6-T3-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Describe the climate of a tropical rainforest.",
+        "model": "It is hot all year round (about 27 °C) and it rains almost every day, with very high rainfall (more than 2 000 mm a year).",
+        "points": ["Hot all year round", "Very wet: rain almost every day / high rainfall"]
+      },
+      "af": {
+        "prompt": "Beskryf die klimaat van 'n tropiese reënwoud.",
+        "model": "Dit is die hele jaar warm (omtrent 27 °C) en dit reën byna elke dag, met baie hoë reënval (meer as 2 000 mm per jaar).",
+        "points": ["Die hele jaar warm", "Baie nat: reën byna elke dag / hoë reënval"]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-04-W2",
+      "objective": "SSG-G6-T3-01-04",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name the largest tropical rainforest in the world.",
+        "model": "the Amazon rainforest",
+        "points": ["The Amazon (rainforest)"],
+        "accept": [
+          "the Amazon rainforest",
+          "Amazon",
+          "the Amazon",
+          "Amazon rainforest",
+          "Amazon forest",
+          "the amazon jungle",
+          "Amazonia"
+        ]
+      },
+      "af": {
+        "prompt": "Noem die grootste tropiese reënwoud in die wêreld.",
+        "model": "die Amasone-reënwoud",
+        "points": ["Die Amasone(-reënwoud)"],
+        "accept": [
+          "die Amasone-reënwoud",
+          "Amasone",
+          "die Amasone",
+          "Amasonereënwoud",
+          "Amasone reënwoud",
+          "Amasone-woud",
+          "Amazon"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T3-01-05-W1",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "type_word",
+      "marks": 1,
+      "en": {
+        "prompt": "What is the cutting down of forests on a large scale called?",
+        "model": "deforestation",
+        "points": ["Writes “deforestation”"],
+        "accept": ["deforestation"]
+      },
+      "af": {
+        "prompt": "Wat word die grootskaalse afkap van woude genoem?",
+        "model": "ontbossing",
+        "points": ["Skryf “ontbossing”"],
+        "accept": ["ontbossing"]
+      },
+      "closed": true,
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T3-01-05-W2",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "written",
+      "marks": 3,
+      "en": {
+        "prompt": "Give one reason why rainforests are cut down and two consequences of deforestation.",
+        "model": "Trees are cut down for wood (timber) or to make space for farms. As a result, animals lose their homes (habitat) and the soil is washed away (erosion). (Also right: less oxygen, climate change, plants and animals die out.)",
+        "points": [
+          "A reason: timber, farming, mining, roads or towns",
+          "One consequence (e.g. animals lose habitats)",
+          "A second, different consequence (e.g. soil erosion, climate change)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee een rede waarom reënwoude afgekap word en twee gevolge van ontbossing.",
+        "model": "Bome word afgekap vir hout of om plek vir plase te maak. Gevolglik verloor diere hul tuistes (habitat) en die grond spoel weg (erosie). (Ook reg: minder suurstof, klimaatsverandering, plante en diere sterf uit.)",
+        "points": [
+          "'n Rede: hout, boerdery, mynbou, paaie of dorpe",
+          "Een gevolg (bv. diere verloor hul habitat)",
+          "'n Tweede, ander gevolg (bv. gronderosie, klimaatsverandering)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-06-W1",
+      "objective": "SSG-G6-T3-01-06",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Name one hot desert in Africa.",
+        "model": "the Sahara",
+        "points": ["Sahara, Kalahari or Namib"],
+        "accept": [
+          "the Sahara",
+          "Sahara",
+          "Sahara Desert",
+          "the Sahara desert",
+          "Kalahari",
+          "the Kalahari",
+          "Kalahari Desert",
+          "Namib",
+          "the Namib",
+          "Namib Desert"
+        ]
+      },
+      "af": {
+        "prompt": "Noem een warm woestyn in Afrika.",
+        "model": "die Sahara",
+        "points": ["Sahara, Kalahari of Namib"],
+        "accept": [
+          "die Sahara",
+          "Sahara",
+          "Saharawoestyn",
+          "Sahara-woestyn",
+          "Kalahari",
+          "die Kalahari",
+          "Kalahariwoestyn",
+          "Kalahari-woestyn",
+          "Namib",
+          "die Namib",
+          "Namibwoestyn",
+          "Namib-woestyn"
+        ]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T3-01-07-W1",
+      "objective": "SSG-G6-T3-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How are desert plants adapted to survive with very little water? Give two ways.",
+        "model": "They store water in thick stems or leaves (like a cactus), and they have long roots to find water deep underground. (Also right: spines or small leaves so less water is lost, a waxy coating.)",
+        "points": [
+          "One adaptation (e.g. store water in thick stems/leaves)",
+          "A second, different adaptation (e.g. long/spread-out roots, spines, waxy skin)"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe is woestynplante aangepas om met baie min water te oorleef? Gee twee maniere.",
+        "model": "Hulle stoor water in dik stamme of blare (soos 'n kaktus), en hulle het lang wortels om water diep onder die grond te vind. (Ook reg: dorings of klein blare sodat minder water verlore gaan, 'n wasagtige laag.)",
+        "points": [
+          "Een aanpassing (bv. stoor water in dik stamme/blare)",
+          "'n Tweede, ander aanpassing (bv. lang/uitgespreide wortels, dorings, wasagtige vel)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-08-W1",
+      "objective": "SSG-G6-T3-01-08",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Describe the climate of a coniferous forest, and one way the trees are adapted to it.",
+        "model": "Winters are long and very cold with snow, and summers are short and mild. The trees are cone-shaped with needle leaves, so that snow slides off.",
+        "points": [
+          "Long, very cold winters (snow) and short summers",
+          "An adaptation: cone shape / needle leaves / evergreen"
+        ]
+      },
+      "af": {
+        "prompt": "Beskryf die klimaat van 'n naaldwoud, en een manier hoe die bome daarby aangepas is.",
+        "model": "Winters is lank en baie koud met sneeu, en somers is kort en matig. Die bome is keëlvormig met naaldblare, sodat sneeu afgly.",
+        "points": [
+          "Lang, baie koue winters (sneeu) en kort somers",
+          "'n Aanpassing: keëlvorm / naaldblare / immergroen"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T3-01-05-W3",
+      "objective": "SSG-G6-T3-01-05",
+      "format": "on_paper",
+      "marks": 4,
+      "en": {
+        "prompt": "On paper, write a paragraph (6-8 lines) about the causes and effects of deforestation in tropical rainforests.",
+        "model": "Tropical rainforests are cut down for timber, to make farmland and for mining and roads. When the trees are gone, animals and plants lose their homes and some die out. The soil is washed away by the heavy rain, and less carbon dioxide is taken from the air, which adds to climate change.",
+        "points": [
+          "At least two causes of deforestation",
+          "At least two effects",
+          "Uses the facts correctly about rainforests",
+          "Written as a paragraph with linked sentences"
+        ]
+      },
+      "af": {
+        "prompt": "Skryf op papier 'n paragraaf (6-8 reëls) oor die oorsake en gevolge van ontbossing in tropiese reënwoude.",
+        "model": "Tropiese reënwoude word afgekap vir hout, om landbougrond te maak en vir mynbou en paaie. Wanneer die bome weg is, verloor diere en plante hul tuistes en sommige sterf uit. Die grond word deur die swaar reën weggespoel, en minder koolstofdioksied word uit die lug opgeneem, wat bydra tot klimaatsverandering.",
+        "points": [
+          "Minstens twee oorsake van ontbossing",
+          "Minstens twee gevolge",
+          "Gebruik die feite oor reënwoude korrek",
+          "Geskryf as 'n paragraaf met sinne wat aansluit"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-02-W1",
+      "objective": "SSG-G6-T4-01-02",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two natural reasons why people chose to build settlements where they did.",
+        "model": "Near a supply of fresh water (a river) and where the soil is fertile for farming. (Also right: a mild climate, flat land, a safe place to defend.)",
+        "points": [
+          "One natural reason (e.g. water nearby)",
+          "A second, different reason (e.g. fertile soil, mild climate, flat land)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee natuurlike redes waarom mense nedersettings gebou het waar hulle dit gedoen het.",
+        "model": "Naby 'n bron van vars water ('n rivier) en waar die grond vrugbaar is vir boerdery. (Ook reg: 'n matige klimaat, plat land, 'n veilige plek om te verdedig.)",
+        "points": [
+          "Een natuurlike rede (bv. water naby)",
+          "'n Tweede, ander rede (bv. vrugbare grond, matige klimaat, plat land)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-03-W1",
+      "objective": "SSG-G6-T4-01-03",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "How did laws in South Africa's past affect where people could live?",
+        "model": "Under apartheid, laws such as the Group Areas Act forced people of different races to live in separate areas. Many black people were moved away from towns and cities against their will.",
+        "points": [
+          "Laws (e.g. the Group Areas Act, apartheid) decided where people could live by race",
+          "People were forced to move / kept apart"
+        ]
+      },
+      "af": {
+        "prompt": "Hoe het wette in Suid-Afrika se verlede bepaal waar mense kon woon?",
+        "model": "Onder apartheid het wette soos die Groepsgebiedewet mense van verskillende rasse gedwing om in aparte gebiede te woon. Baie swart mense is teen hul wil van dorpe en stede weggeskuif.",
+        "points": [
+          "Wette (bv. die Groepsgebiedewet, apartheid) het volgens ras bepaal waar mense kon woon",
+          "Mense is gedwing om te trek / apart gehou"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-04-W1",
+      "objective": "SSG-G6-T4-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is the difference between a rural area and an urban area?",
+        "model": "A rural area is in the countryside, with few people and farms or open land. An urban area is a town or city, with many people, buildings and factories.",
+        "points": [
+          "Rural: countryside, few people, farming",
+          "Urban: town or city, many people and buildings"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is die verskil tussen 'n landelike gebied en 'n stedelike gebied?",
+        "model": "'n Landelike gebied is op die platteland, met min mense en plase of oop land. 'n Stedelike gebied is 'n dorp of stad, met baie mense, geboue en fabrieke.",
+        "points": [
+          "Landelik: platteland, min mense, boerdery",
+          "Stedelik: dorp of stad, baie mense en geboue"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-04-W2",
+      "objective": "SSG-G6-T4-01-04",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Give two reasons why people move from rural areas to towns and cities.",
+        "model": "To look for jobs and to get better services such as schools, clinics and hospitals.",
+        "points": [
+          "One reason (e.g. jobs)",
+          "A second, different reason (e.g. schools, health care, electricity, water)"
+        ]
+      },
+      "af": {
+        "prompt": "Gee twee redes waarom mense van landelike gebiede na dorpe en stede trek.",
+        "model": "Om werk te soek en om beter dienste soos skole, klinieke en hospitale te kry.",
+        "points": [
+          "Een rede (bv. werk)",
+          "'n Tweede, ander rede (bv. skole, gesondheidsorg, elektrisiteit, water)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-05-W1",
+      "objective": "SSG-G6-T4-01-05",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "What is population density? How do we work it out?",
+        "model": "Population density is how many people live in an area, on average. We divide the number of people by the area in square kilometres (people per km²).",
+        "points": [
+          "How crowded an area is / how many people live in an area",
+          "Number of people divided by the area (people per km²)"
+        ]
+      },
+      "af": {
+        "prompt": "Wat is bevolkingsdigtheid? Hoe bereken ons dit?",
+        "model": "Bevolkingsdigtheid is hoeveel mense gemiddeld in 'n gebied woon. Ons deel die aantal mense deur die oppervlakte in vierkante kilometer (mense per km²).",
+        "points": [
+          "Hoe druk 'n gebied is / hoeveel mense in 'n gebied woon",
+          "Aantal mense gedeel deur die oppervlakte (mense per km²)"
+        ]
+      }
+    },
+    {
+      "id": "SSG-G6-T4-01-06-W1",
+      "objective": "SSG-G6-T4-01-06",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which province has the most people in South Africa?",
+        "model": "Gauteng",
+        "points": ["Gauteng"],
+        "accept": ["Gauteng", "gauteng province"]
+      },
+      "af": {
+        "prompt": "Watter provinsie het die meeste mense in Suid-Afrika?",
+        "model": "Gauteng",
+        "points": ["Gauteng"],
+        "accept": ["Gauteng", "gauteng provinsie", "Gauteng-provinsie"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T4-01-06-W2",
+      "objective": "SSG-G6-T4-01-06",
+      "format": "type_short",
+      "marks": 1,
+      "en": {
+        "prompt": "Which province has the lowest population density in South Africa?",
+        "model": "the Northern Cape",
+        "points": ["The Northern Cape"],
+        "accept": ["the Northern Cape", "Northern Cape", "northern cape province", "N Cape"]
+      },
+      "af": {
+        "prompt": "Watter provinsie het die laagste bevolkingsdigtheid in Suid-Afrika?",
+        "model": "die Noord-Kaap",
+        "points": ["Die Noord-Kaap"],
+        "accept": ["die Noord-Kaap", "Noord-Kaap", "Noordkaap", "die Noordkaap", "Noord Kaap"]
+      },
+      "spellingCounts": false
+    },
+    {
+      "id": "SSG-G6-T4-01-07-W1",
+      "objective": "SSG-G6-T4-01-07",
+      "format": "written",
+      "marks": 2,
+      "en": {
+        "prompt": "Choose a major city in the world. Give two reasons why it grew where it is.",
+        "model": "Cairo grew on the Nile River, which gives fresh water and fertile land for farming, and the river was a route for trade. (Any major city with correct reasons is right.)",
+        "points": [
+          "Names a major city",
+          "Gives a correct reason for its location (e.g. river/water, harbour, trade routes, resources)"
+        ]
+      },
+      "af": {
+        "prompt": "Kies 'n groot stad in die wêreld. Gee twee redes waarom dit gegroei het waar dit is.",
+        "model": "Kaïro het langs die Nylrivier gegroei, wat vars water en vrugbare grond vir boerdery gee, en die rivier was 'n handelsroete. (Enige groot stad met korrekte redes is reg.)",
+        "points": [
+          "Noem 'n groot stad",
+          "Gee 'n korrekte rede vir die ligging (bv. rivier/water, hawe, handelsroetes, hulpbronne)"
+        ]
+      }
+    }
+  ]
+}

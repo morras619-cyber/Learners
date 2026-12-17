@@ -1,0 +1,86 @@
+"use server";
+
+/**
+ * The teaching journey's actions (I3). Every one checks the signed-in child (requireChild) and
+ * the TEACHING_ENGINE switch, which cannot be on in production; the sitting functions check
+ * again that the sitting belongs to this child.
+ */
+import { notFound, redirect } from "next/navigation";
+import { z } from "zod";
+import { getDb } from "@/db/client";
+import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
+import type { DxAnswerResult, DxHelpResult } from "@/diagnosis/checkup";
+import {
+  finishJourneyLesson,
+  startExtraPractice,
+  startSkillSitting,
+  submitJourneyAnswer,
+  submitJourneyHelp,
+} from "@/learning/engine/sitting";
+
+/** The child taps a skill's journey card: carry on, or start today's sitting. */
+export async function startJourneyAction(topicId: string, skillId: string) {
+  const { learner } = await requireChild();
+  if (!getConfig().teachingEngine) notFound();
+  const ids = z.object({ topicId: z.uuid(), skillId: z.uuid() }).safeParse({ topicId, skillId });
+  if (!ids.success) notFound();
+  const r = await startSkillSitting(getDb(), learner, ids.data.skillId);
+  if (!r.ok) redirect(`/kids/topics/${ids.data.topicId}`);
+  redirect(`/kids/journey/${r.sessionId}`);
+}
+
+/**
+ * "Practise more" (founder decision after the I3 report): an extra-practice sitting once today's
+ * journey sitting is done. Never evidence; the journey does not move on.
+ */
+export async function startExtraPracticeAction(topicId: string, skillId: string) {
+  const { learner } = await requireChild();
+  if (!getConfig().teachingEngine) notFound();
+  const ids = z.object({ topicId: z.uuid(), skillId: z.uuid() }).safeParse({ topicId, skillId });
+  if (!ids.success) notFound();
+  const r = await startExtraPractice(getDb(), learner, ids.data.skillId);
+  if (!r.ok) redirect(`/kids/topics/${ids.data.topicId}`);
+  redirect(`/kids/journey/${r.sessionId}`);
+}
+
+const AnswerInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(1000),
+  // Numbers, a fraction like "2 3/4", or a choice key: never free text (checked again when marked).
+  answer: z.string().max(50),
+  notSure: z.boolean().optional(),
+  hintShown: z.boolean().optional(),
+});
+
+export async function journeyAnswerAction(
+  input: z.infer<typeof AnswerInput>,
+): Promise<DxAnswerResult> {
+  const { learner } = await requireChild();
+  const parsed = AnswerInput.safeParse(input);
+  if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
+  return submitJourneyAnswer(getDb(), learner, parsed.data);
+}
+
+const HelpInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(1000),
+  step: z.enum(["again", "twin"]),
+  answer: z.string().max(50).optional(),
+  gaveUp: z.boolean().optional(),
+});
+
+export async function journeyHelpAction(input: z.infer<typeof HelpInput>): Promise<DxHelpResult> {
+  const { learner } = await requireChild();
+  const parsed = HelpInput.safeParse(input);
+  if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
+  return submitJourneyHelp(getDb(), learner, parsed.data);
+}
+
+/** The child read the sitting's lesson to the end. */
+export async function finishJourneyLessonAction(sessionId: string, explanation: number) {
+  const { learner } = await requireChild();
+  if (!getConfig().teachingEngine || !z.uuid().safeParse(sessionId).success) notFound();
+  await finishJourneyLesson(getDb(), learner, sessionId, Number(explanation));
+  redirect(`/kids/journey/${sessionId}`);
+}

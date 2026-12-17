@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Learners",
+    "slug": "learners",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "za.co.learners.mobile"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "plugins": ["expo-font", "expo-secure-store"],
+    "owner": "morras619s-team",
+    "extra": {
+      "eas": {
+        "projectId": "fb1ccc87-179d-4796-aa85-8ad85c687d3e"
+      }
+    }
+  }
+}

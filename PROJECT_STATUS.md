@@ -1,0 +1,224 @@
+# Project status and handover
+
+**Read this first** at the start of any session, after `CLAUDE.md` and
+`docs/learners-philosophy.md`. It records what exists, what is authoritative, what is
+experimental, and what is waiting for the founder. Last updated: 10 December 2026.
+
+## Standing rules (founder; do not break without explicit approval)
+
+- **Do not activate experimental functionality.** Nothing under "Experimental" below may change
+  what a child or a parent sees or what is stored about them.
+- **The live Learning Brain stays authoritative** (`src/learning/brain.ts`, the 80% rule in
+  `src/diagnosis/evidence.ts`). Do not change its rules or thresholds.
+- **No database or schema changes, no parent-facing diagnostic claims** without approval.
+- **Protected baselines stay untouched:** the frozen S1 simulation, the frozen DX system
+  (`npx tsx --tsconfig tsconfig.json scripts/review/dx-freeze.ts --check` must say "Frozen
+  system intact"), and the
+  sealed hidden test sets (`data/simulation/hidden/`, byte-exact; never reformat or edit).
+- **Behaviour locks:** `src/diagnosis/quality.lock.test.ts` and
+  `src/learning/next/outcomes.lock.test.ts`. An intended change to the question-quality check
+  or the improvement tracker needs a founder decision, then a deliberate snapshot update.
+- No external AI, APIs or API keys in the product or the simulations.
+- Commit only on the development branch; no merge, deploy or production change without approval.
+- The three known browser-test failures are not to be fixed in this milestone (founder).
+- **Deployment and database safety** (12 December 2026, `docs/deployment-safety.md`): no build
+  ever resets a database; a published question id's marking never changes (marking lock); a
+  correction gets a new id and a `superseded` entry; only `integration` and `main` may change
+  the shared preview database.
+
+## Current milestone
+
+Grade 6 fractions: diagnosis, teaching and learning brought together in one experience. The
+founder's aim: "prove that one experience genuinely helps a child overcome a mathematical
+difficulty" rather than expand diagnostic rules. All work so far is simulation only, with
+made-up learners.
+
+## What is authoritative (live in the app)
+
+| Component                                                     | Where                                               | Status                             |
+| ------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------- |
+| Learning Brain (activity, evidence, understanding, next step) | `src/learning/brain.ts`                             | Live, authoritative                |
+| Evidence rules and the 80% rule                               | `src/diagnosis/evidence.ts`                         | Live, authoritative                |
+| Question generators and mix-up predictions                    | `src/diagnosis/generators.ts`                       | Live                               |
+| Help, then try again (49a)                                    | `src/learning/independence.ts` and practice screens | Live                               |
+| Ideas I1–I8 with explanations A and B                         | `data/diagnostics/grade6_fractions_ideas.json`      | **Draft**, awaiting teacher review |
+
+## What is integrated but inactive (in the codebase, off for children and parents)
+
+| Component                                                                         | Where                                                       | State                                                                                                            |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question-quality assessment (8 criteria, practice vs diagnostic)                  | `src/diagnosis/quality.ts`                                  | Approved to keep; locked; not used by any screen. To become a mandatory gate for new diagnostic questions later. |
+| Improvement tracker (improvement, independent, retention as separate conclusions) | `src/learning/next/outcomes.ts`                             | Approved to keep, **experimental**; locked; tracks only mix-ups already established as likely                    |
+| Error-pattern reader                                                              | `src/learning/next/patterns.ts`                             | Inactive                                                                                                         |
+| Capability switches                                                               | `src/learning/next/capabilities.ts`                         | Unvalidated capabilities "off, no switch"                                                                        |
+| Shadow comparison (next engine vs live Brain)                                     | `src/learning/next/shadow.ts`, setting `NEXT_ENGINE_SHADOW` | On outside production since 10 Dec 2026 (Test view only); **refused in production**                              |
+
+A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
+`src/learning/next` or the simulation imports these.
+
+## What is experimental (simulation only, never used by the app)
+
+| Component                                                                                                                                      | Where                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| S1 and DX simulations (frozen)                                                                                                                 | `src/simulation/` (frozen manifest `data/simulation/frozen/`) |
+| T1 teachable learner (7 response types)                                                                                                        | `src/simulation/teach/learner.ts`                             |
+| T2 teaching engine (A, then B, fading practice, copying check, verify, later check, referral)                                                  | `src/simulation/teach/engine.ts`                              |
+| Not approved for the app: teaching decisions, automatic referrals, new diagnostic conclusions, mastery or retention claims from the new engine | —                                                             |
+
+## Tests
+
+- Run before saying any stage is done: `npm run ci` (format, lint, typecheck, unit, build, e2e).
+- Last checkpoint (10 December 2026): format, lint, typecheck, build pass; **2,023 unit tests
+  pass** (56 files); frozen system check passes (51 files).
+- **Not run** in the cloud container: database tests and browser (e2e) tests (no Postgres or
+  Docker there). Three browser-test failures are known and deliberately not fixed yet.
+
+## Simulation results (made-up learners; not evidence about real children)
+
+- **Question quality against every modelled mix-up** (`docs/review/simulation/phase3/q4-every-mixup.md`):
+  only 6 of 18 mix-ups can be modelled; clashes are rare; some wrong answers are not linked to
+  any mix-up (subtracting tops and bottoms; "no" on true claims).
+- **Teaching engine, one run on sealed hidden set teach-1**
+  (`docs/review/simulation/phase3/t2-teaching.md`, `t2-hidden-results.md`): truly understands a
+  week after teaching 68% (baseline 48%); explanation B, forgetting and never-improving learners
+  handled much better; wrong "can do it alone" 3 of 92. **Weakness:** refers too readily (30 of
+  78 referrals while the learner could do it alone); worse than daily practice for learners who
+  need a lot of guided practice (63% vs 96%).
+- **Teaching engine version 2 (more patient), one run on sealed hidden set teach-2**
+  (`t2-hidden-teach-2-results.md`): unneeded referrals down (30%), but wrong "can do it alone"
+  **up to 10 of 66 (15%)**, three times the 1-in-20 target, mostly slow learners. **Version 2 is
+  not acceptable as it stands**; see open question 105.
+- **Teaching engine version 3 (practise first, check separately, "not yet confirmed"),
+  investigation only, one run on sealed hidden set teach-3** (`t2-teaching.md` section 'Version 3',
+  `t2-hidden-teach-3-results.md`; code `src/simulation/teach/engine-v3.ts`, **not active**): wrong
+  "can do it alone" 1 of 78 (1%); guided-practice learners 96% a week later (version 2: 67%); no
+  gradual improver referred early; all 18 never-improving runs referred, all fitting. **Weak
+  points:** forgetting found for only 11 of 27 forgetters; a third of learners end "not yet
+  confirmed" at three weeks, most of whom could in fact do it alone. See open question 106.
+- **Teaching engine version 4 (teach-4 stage), investigation only, one run on sealed hidden set
+  teach-4** (`t2-teaching.md` section 'Version 4', `t4-hidden-teach-4-results.md`; code
+  `src/simulation/teach/engine-v4.ts`, **not active, not committed**): 0 of 184 wrong 'can do it
+  alone' decisions (every decision counted); every forgetter found (36 of 36); 'not yet
+  confirmed' down from 56 to 25; B credited correctly 17 of 18 (found for 17 of 24); 62 questions
+  per learner. Version 3 is preserved and locked. Comparison reconciled: earlier reports counted
+  final states, which undercounted version 2's (and once version 3's) wrong decisions. Open
+  questions 107-108.
+- **Hidden sets:** set-1 (diagnosis), teach-1, teach-2, teach-3 and teach-4 (teaching) have each been **run once and
+  are now used**. Judging any changed engine needs a **new** independently written hidden set. Do
+  not reread a used set to tune against it.
+
+## Decisions approved by the founder (10 December 2026)
+
+Keep the question-quality assessment; keep the improvement tracker experimentally; keep the new
+engine switched off; T1 and T2 (simulation only); budget a targeted teacher review (T3);
+independent behaviour-lock tests for the quality check and the tracker; commit and push this
+checkpoint to the development branch (no merge, no deployment, production behaviour unchanged).
+
+**Not approved:** production activation bars for the new engine; changes to the live Brain,
+database or parent reporting.
+
+## Decisions approved by the founder after the I3-0 review (10 December 2026)
+
+The shared teaching engine (rules v4.3, **not independently validated**) is connected to the
+database and, from stage I3, to the child screens for Grade 6 fractions, behind the
+`TEACHING_ENGINE` switch: on in development and private preview, **off in production**.
+
+1. Practice history stays skill-specific: practice in a journey on one skill is never shared with
+   journeys on another skill.
+2. After a second failed memory check while practising, the revision includes a lesson only when
+   the mix-up is still demonstrated; otherwise revision is practice with less help.
+3. Practice before a follow-up check counts as recent practice for that skill.
+4. Six mix-ups are temporarily blocked from teaching journeys (too few question forms or
+   questions): STOPS_AFTER_FIRST_STEP, ANSWERS_A_DIFFERENT_QUESTION, PART_TO_PART,
+   FRACTION_UPSIDE_DOWN, EQUIV_CHANGES_ONE_PART, MIXED_CONVERSION. They keep the existing practice
+   and stay on the roadmap for question-bank improvement (priority 3 below).
+
+I3 (child screens) approved; I4 (parent experience) waits for the founder's review of I3.
+
+**I3 follow-up (I3-6, 10 December 2026, uncommitted).** The founder's four decisions are built
+(extra practice that is never evidence, a home-screen journey card, reusing practice questions
+only after 28 days and never for checks, and positive lesson-check wording). Details: section 10
+of `docs/review/integration/i3-report.md`.
+
+**I3 built (10 December 2026, uncommitted, waiting for the founder's review).** A Grade 6 child
+whose check-ups rate a mix-up "likely" on a fractions skill sees one "Let's learn this together"
+card on the topic page instead of that skill's old steps. A sitting is a lesson, a few questions,
+help or a check, as the engine asks. There is one sitting per journey per day, so "come back
+tomorrow" is always true. A finished journey shows its honest result word. Skills without the
+engine and the six blocked mix-ups keep the existing experience. Home, "Today's session" and
+missions are unchanged. Parents see nothing new yet (I4). Code: `src/learning/engine/sitting.ts`
+and `sitting-rules.ts`, `src/app/kids/journey/`. Tests: `sitting.db.test.ts`,
+`sitting-rules.test.ts`, `e2e/teaching-journey.spec.ts`. Report: `docs/review/integration/i3-report.md`.
+
+## Founder decisions of 10 December 2026 (evening): diagnosis engine on for testing, I4 built
+
+"Switch the diagnosis engine on because I need to test it on the app. The app is not yet
+released. And yes also do I4."
+
+- **Next diagnosis engine: on in development, test and preview** (`NEXT_ENGINE_SHADOW` now
+  defaults to on outside production; the app still refuses to start with it on in production).
+  It runs on the same answers as the Learning Brain and shows its results only in a labelled
+  **"Test view: new diagnosis engine (not in the real app)"** box under each skill on the parent's
+  "What Learners knows" page. It changes no conclusion, no child screen and nothing stored. Only
+  that one file may call it (guard: `src/learning/next/shadow.test.ts`). The follow-up questions
+  (dx3) stay simulation-only: they need teacher-reviewed questions and a schema change.
+- **I4 built (draft wording, needs the founder's approval of every sentence).** Each teaching
+  journey appears on "What Learners knows" under its skill: what is being taught, where it is
+  (Learning, Practising, Checking, Waiting, Going over it, Finished), what happens next, practice
+  history, the dated conclusions with their evidence, and "Please help with this" only when the
+  engine suggested a parent or teacher. Wording: `src/learning/engine/parent-words.ts`; honesty
+  tests: `parent-words.test.ts`; browser test: `e2e/teaching-journey.spec.ts` (parent part).
+  The Brain's levels stay as they are next to the journey (the engine replacing them for journey
+  skills is a later decision).
+- **Bug fixed:** between midnight and 02:00 in South Africa a journey refused the child's answers
+  with a server error (the start date was compared in UTC). Fixed with `saDayStart`; test in
+  `store.db.test.ts`. The missions browser test now chooses every study day, so it no longer
+  depends on the weekday.
+- **Preview builds take in changed draft content (founder, 10 December 2026).** Every Vercel
+  preview build since 17:19 failed: the seed refused 39 changed draft maths settings and fraction
+  lessons already in the preview database. Now, outside production only, the seed passes
+  `updateDrafts` and the maths-settings and check-up importers update a changed row **that is
+  still draft** in place, listing each one in the build log. Production keeps the refusal, and
+  reviewed (non-draft) content is never changed by an import anywhere. Tested on a copy of the
+  stuck preview database (exactly the 39 rows updated; a second run changes nothing) and in
+  `src/diagnosis/checkup.db.test.ts`.
+- **Children's pages crashed on the preview (11 December 2026, fixed).** Test journeys started
+  under question pool g6-pool-2 could not continue after the pool became g6-pool-3 (a journey
+  keeps the pool it started with), and the child home page crashed on them. The children's
+  pages also show a server error's message on the preview (`src/components/PreviewError.tsx`),
+  never in production. **Founder decision (11 December 2026): option 2, built.** Every deploy's
+  seed (production too) closes an unfinished journey whose question pool or rules are out of date
+  (`closeOutdatedJourneys`): it is kept with `closedReason` "questions_changed", the parent sees
+  "Stopped early" and a plain note ("Nothing {name} did is lost"), no conclusion is claimed, and
+  the child starts afresh with the new questions on the same check-up evidence (no new check-up
+  needed). Nothing is removed. Finished journeys are history and are never changed. Tests:
+  `src/learning/engine/store.db.test.ts`, `src/learning/engine/parent-words.test.ts`.
+
+## Waiting for the founder
+
+See `docs/open-questions.md`, especially:
+
+- 180-186 and the approval list in `docs/deployment-safety.md`: deployment safety, the hosted
+  read-only preflight, the Grade 6 replacement and the evidence-integrity proposal;
+
+- 107: version 4: refer after 'forgotten twice', or plan spaced revision first;
+- 108: approve committing the teach-4 stage; recount teach-3 or leave it (106 answered by the
+  founder on 10 December 2026: Option 3, teach-4);
+- 100: keep or change the tracker's "latest 3 answers on 2 different days" rule;
+- 101: better check questions for six mix-ups;
+- 102: the T3 teacher review (`docs/review/t3-teacher-brief.md`), to be commissioned;
+- 103: may the hidden-set author agent write its one sealed file into the project;
+- 96–98: teacher questions from the question-quality work; 94: activation criteria per capability.
+
+## Next development priorities (once the founder decides)
+
+1. T3: a qualified Grade 6 teacher reviews the 16 explanations (correctness, CAPS, mix-up,
+   Grade 6 fit, whether B really teaches differently).
+2. Teaching engine versions 3 and 4 done as investigations (10 December 2026). The founder's
+   next step: prove the actual learning experience, including real learners in a properly
+   designed pilot (approval needed), rather than more engine versions.
+3. Better check questions for the six weakly checked mix-ups (draft, teacher-reviewed), and
+   enough questions and question forms to unblock the six mix-ups blocked from teaching journeys
+   (founder decision 4 above; plus the two percentage mix-ups, which need a Grade 6 story question).
+4. Only after that, and with approval: shadow mode, then a small consented pilot on South
+   African hosting (T4).

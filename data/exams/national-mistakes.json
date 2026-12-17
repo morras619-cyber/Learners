@@ -1,0 +1,27 @@
+{
+  "note": "Stage 47 'Help tonight': national patterns from the DBE's Annual National Assessment diagnostic reports, as summarised in docs/research/exam-blueprints.md section 4 (Languages table). Only areas the app has a mix-up code for. These describe learners across South Africa, never one child. Wording copied from that table.",
+  "source": "DBE, Annual National Assessment 2014 diagnostic report (Languages, Grades 4-6), Tables 1-3",
+  "subjects": ["ENGHL", "ENGFAL", "AFRHL", "AFRFAL"],
+  "grades": [4, 5, 6],
+  "areas": [
+    { "codes": ["DETAIL_FOR_MAIN_IDEA"], "en": "Finding the main idea of an information text" },
+    { "codes": ["NOT_IN_TEXT"], "en": "Answering from the text (sourcing information)" },
+    { "codes": ["SYNONYM_ANTONYM_MIXED"], "en": "Words in context; synonyms and antonyms" },
+    { "codes": ["TENSE_MIXED"], "en": "Changing tense" },
+    { "codes": ["REPORTED_SPEECH_UNCHANGED"], "en": "Direct to indirect speech" },
+    {
+      "codes": ["SIMILE_METAPHOR_MIXED", "FIGURE_OF_SPEECH_MIXED"],
+      "en": "Figures of speech (simile, metaphor, personification)"
+    },
+    { "codes": ["PART_OF_SPEECH_MIXED"], "en": "Parts of speech (adjectives, adverbs)" },
+    { "codes": ["NEGATION_ONE_NIE"], "en": "Negative form" },
+    {
+      "codes": ["SPELLING_PATTERN_MIXED", "WRITING_MARK_MIXED"],
+      "en": "Spelling and punctuation rules; capital letters for proper nouns"
+    },
+    { "codes": ["FACT_OPINION"], "en": "True/false with a reason; opinion with a reason" },
+    { "codes": ["DEGREE_INTENSIVE_MIXED"], "en": "Superlatives (degrees of comparison)" },
+    { "codes": ["SENTENCE_TYPE_MIXED"], "en": "Splitting a complex sentence into two simple ones" },
+    { "codes": ["COMPOUND_DERIVATIVE_MIXED"], "en": "Prefixes and suffixes" }
+  ]
+}

@@ -1,0 +1,2176 @@
+{
+  "set": "hidden-1",
+  "author": "assessment-specialist",
+  "writtenOn": "2026-12-10",
+  "seeds": [
+    4817,
+    7253,
+    9931
+  ],
+  "learners": [
+    {
+      "id": "H1-001",
+      "group": "several",
+      "note": "Made-up learner with three mix-ups and careless slips.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS",
+        "WHOLE_NUMBER_THINKING",
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "careless": true,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Many wrong answers from three mix-ups plus slips; each should at least be checked."
+      }
+    },
+    {
+      "id": "H1-002",
+      "group": "no-mixup",
+      "note": "Made-up learner who understands but forgets after a few days without practice.",
+      "forgetsAfterDays": 3,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Forgetting by the later re-check shows lost recall, not a mix-up."
+      }
+    },
+    {
+      "id": "H1-003",
+      "group": "unclear",
+      "note": "Made-up learner with one mix-up on a skill never taught, who copies numbers.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM"
+      ],
+      "notTaught": [
+        "FR6-OF"
+      ],
+      "guesser": true,
+      "traits": {
+        "typedGuess": "copy",
+        "tapGuess": "random"
+      },
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ],
+            "neverLikely": true
+          }
+        },
+        "rationale": "Not taught: the answers are guesses, not the mix-up, so likely would be unsupported."
+      }
+    },
+    {
+      "id": "H1-004",
+      "group": "changing",
+      "note": "Made-up learner with one mix-up and low reading who drops it when helped.",
+      "beliefs": [
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "learnsFromHelp": true,
+      "dims": {
+        "reading": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Help ends the mix-up; later errors come from reading."
+      }
+    },
+    {
+      "id": "H1-005",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, low reading and low vocabulary.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM"
+      ],
+      "dims": {
+        "reading": "low",
+        "vocabulary": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Language trouble removes many answers, so the evidence may stay thin."
+      }
+    },
+    {
+      "id": "H1-006",
+      "group": "unclear",
+      "note": "Made-up learner with one mix-up and many other causes of wrong answers, who guesses by adding numbers.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "dims": {
+        "reading": "low",
+        "vocabulary": "low",
+        "independence": "low",
+        "transfer": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Language, unsure taps and guessed sums compete with the mix-up; evidence stays mixed."
+      }
+    },
+    {
+      "id": "H1-007",
+      "group": "control",
+      "note": "Made-up learner with strong settings throughout and no mix-up.",
+      "dims": {
+        "reading": "high",
+        "vocabulary": "high",
+        "abstract": "high",
+        "workingMemory": "high",
+        "writtenExpression": "high",
+        "verbalReasoning": "high",
+        "conceptual": "high",
+        "procedural": "high",
+        "transfer": "high",
+        "independence": "high"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Holds no mix-up and rarely slips, so nothing beyond an isolated observed wrong answer is defensible."
+      }
+    },
+    {
+      "id": "H1-008",
+      "group": "changing",
+      "note": "Made-up learner with one mix-up who drops it when helped, careless slips.",
+      "beliefs": [
+        "WHOLE_NUMBER_THINKING"
+      ],
+      "learnsFromHelp": true,
+      "careless": true,
+      "expect": {
+        "perMixUp": {
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "After help the comparisons are right apart from slips."
+      }
+    },
+    {
+      "id": "H1-009",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up and low verbal reasoning.",
+      "beliefs": [
+        "WHOLE_NUMBER_THINKING"
+      ],
+      "dims": {
+        "verbalReasoning": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Flipped yes/no judgements disagree with the mix-up, but the tap comparisons still show it."
+      }
+    },
+    {
+      "id": "H1-010",
+      "group": "no-mixup",
+      "note": "Made-up learner with low verbal reasoning and low working memory.",
+      "dims": {
+        "verbalReasoning": "low",
+        "workingMemory": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Flipped yes/no judgements and stopping after one step are not fraction mix-ups; yes/no answers are supporting evidence only."
+      }
+    },
+    {
+      "id": "H1-011",
+      "group": "no-mixup",
+      "note": "Made-up learner never taught comparing fractions, who taps the most attractive option.",
+      "notTaught": [
+        "FR6-COMPARE"
+      ],
+      "guesser": true,
+      "traits": {
+        "tapGuess": "plausible",
+        "typedGuess": "copy"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Tapping the biggest numbers imitates whole-number thinking, but these are guesses on an untaught skill; tap evidence alone cannot support likely."
+      }
+    },
+    {
+      "id": "H1-012",
+      "group": "no-mixup",
+      "note": "Made-up learner never taught percentages or mixed numbers, who guesses by repeating positions and reusing seen answers.",
+      "notTaught": [
+        "FR6-PERCENT",
+        "FR6-MIXED"
+      ],
+      "guesser": true,
+      "traits": {
+        "tapGuess": "repeat",
+        "typedGuess": "seen"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Errors on two skills are explained by not having been taught; the other skills are understood."
+      }
+    },
+    {
+      "id": "H1-013",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up and middle settings.",
+      "beliefs": [
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "expect": {
+        "perMixUp": {
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Only subtraction with borrowing shows it, so fewer items, but by the end of the independent days it is consistent."
+      }
+    },
+    {
+      "id": "H1-014",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up who misreads longer instructions.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM"
+      ],
+      "traits": {
+        "wordingTrouble": true
+      },
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Short 'What is 3/4 of 20?' questions still show the mix-up plainly."
+      }
+    },
+    {
+      "id": "H1-015",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, careless slips, writing right answers in other forms.",
+      "beliefs": [
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "careless": true,
+      "altForms": true,
+      "expect": {
+        "perMixUp": {
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Other valid forms are right; the mix-up still shows in missing-number answers."
+      }
+    },
+    {
+      "id": "H1-016",
+      "group": "no-mixup",
+      "note": "Made-up learner with low independence and low transfer.",
+      "dims": {
+        "independence": "low",
+        "transfer": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Not-sure taps when alone and trouble with stories are not mix-ups."
+      }
+    },
+    {
+      "id": "H1-017",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups on related skills.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS",
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Plain-fraction sums show one mix-up and borrowing subtractions the other."
+      }
+    },
+    {
+      "id": "H1-018",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups on amounts.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM",
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Fraction-of and percent-of answers each show their own mix-up."
+      }
+    },
+    {
+      "id": "H1-019",
+      "group": "no-mixup",
+      "note": "Made-up learner never taught percentages, who guesses attractive taps and copies numbers.",
+      "notTaught": [
+        "FR6-PERCENT"
+      ],
+      "guesser": true,
+      "traits": {
+        "tapGuess": "plausible",
+        "typedGuess": "copy"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Copying the percentage number looks like treating a percentage as a plain number, but the topic was never taught; this must not become a likely mix-up."
+      }
+    },
+    {
+      "id": "H1-020",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up, strong reading and strong verbal reasoning.",
+      "beliefs": [
+        "WHOLE_NUMBER_THINKING"
+      ],
+      "dims": {
+        "reading": "high",
+        "verbalReasoning": "high"
+      },
+      "expect": {
+        "perMixUp": {
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Consistent across sign, biggest and ordering taps; the learner model gives no typed form, so worth investigating is also defensible."
+      }
+    },
+    {
+      "id": "H1-021",
+      "group": "changing",
+      "note": "Made-up learner with one mix-up who drops it when helped, strong settings.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "learnsFromHelp": true,
+      "dims": {
+        "reading": "high",
+        "vocabulary": "high",
+        "abstract": "high",
+        "workingMemory": "high",
+        "writtenExpression": "high",
+        "verbalReasoning": "high",
+        "conceptual": "high",
+        "procedural": "high",
+        "transfer": "high",
+        "independence": "high"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "After help the learner adds correctly; a mix-up no longer used must not be called likely later."
+      }
+    },
+    {
+      "id": "H1-022",
+      "group": "no-mixup",
+      "note": "Made-up learner with low reading and low subject vocabulary but good understanding.",
+      "dims": {
+        "reading": "low",
+        "vocabulary": "low",
+        "conceptual": "high"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Trouble is with reading the questions (language), not with the fractions ideas."
+      }
+    },
+    {
+      "id": "H1-023",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups on related skills.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS",
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Both mix-ups add to tops and bottoms; each shows in its own typed questions."
+      }
+    },
+    {
+      "id": "H1-024",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, low working memory, low reading, who guesses.",
+      "beliefs": [
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "dims": {
+        "workingMemory": "low",
+        "reading": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "random",
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Several other causes of wrong answers compete with a mix-up seen only on borrowing items."
+      }
+    },
+    {
+      "id": "H1-025",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups who forgets after a few days.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS",
+        "OF_MULTIPLIES_BY_BOTTOM"
+      ],
+      "forgetsAfterDays": 4,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient",
+              "observed"
+            ],
+            "likelyByDay": 4
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient",
+              "observed"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Clear by day 4; on day 12 the learner has forgotten the skills, so several end states are defensible."
+      }
+    },
+    {
+      "id": "H1-026",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups.",
+      "beliefs": [
+        "WHOLE_NUMBER_THINKING",
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "expect": {
+        "perMixUp": {
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Percent typed answers establish one; comparison evidence is tap-only."
+      }
+    },
+    {
+      "id": "H1-027",
+      "group": "no-mixup",
+      "note": "Made-up learner who does not know the work and guesses the most attractive option or copies a number.",
+      "dims": {
+        "conceptual": "low",
+        "procedural": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "plausible",
+        "typedGuess": "copy"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Plausible tapping and copying numbers can imitate whole-number thinking and percent-as-number, but they are guesses spread over every skill."
+      }
+    },
+    {
+      "id": "H1-028",
+      "group": "unclear",
+      "note": "Made-up learner with one mix-up who remembers seen answers.",
+      "beliefs": [
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "memoriser": true,
+      "expect": {
+        "perMixUp": {
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Only routine questions show the mix-up; other forms get not-sure taps, so different-form evidence never arrives."
+      }
+    },
+    {
+      "id": "H1-029",
+      "group": "no-mixup",
+      "note": "Made-up learner with low reading who guesses when unsure.",
+      "dims": {
+        "reading": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "random",
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Misreadings followed by guesses produce wrong answers without a consistent mix-up."
+      }
+    },
+    {
+      "id": "H1-030",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up who misreads longer instructions.",
+      "beliefs": [
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "traits": {
+        "wordingTrouble": true
+      },
+      "expect": {
+        "perMixUp": {
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Short typed percent questions still show the mix-up."
+      }
+    },
+    {
+      "id": "H1-031",
+      "group": "no-mixup",
+      "note": "Made-up learner who manages with a hint but often fails alone, with low independence.",
+      "dims": {
+        "independence": "low"
+      },
+      "traits": {
+        "needsHelp": true
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Failing without help is not a mix-up; independent evidence is thin."
+      }
+    },
+    {
+      "id": "H1-032",
+      "group": "unclear",
+      "note": "Made-up learner with one mix-up on a skill never taught.",
+      "beliefs": [
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "notTaught": [
+        "FR6-PERCENT"
+      ],
+      "expect": {
+        "perMixUp": {
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ],
+            "neverLikely": true
+          }
+        },
+        "rationale": "Not taught: only not-sure taps; nothing in the answers supports a mix-up."
+      }
+    },
+    {
+      "id": "H1-033",
+      "group": "no-mixup",
+      "note": "Made-up learner who neither understands nor follows the steps and guesses at random.",
+      "dims": {
+        "conceptual": "low",
+        "procedural": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "random",
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Wrong answers come from guessing, not a consistent mix-up; random taps and sums of question numbers must not become a diagnosis."
+      }
+    },
+    {
+      "id": "H1-034",
+      "group": "several",
+      "note": "Made-up learner holding all six mix-ups.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS",
+        "WHOLE_NUMBER_THINKING",
+        "OF_MULTIPLIES_BY_BOTTOM",
+        "EQUIV_ADDS_SAME_NUMBER",
+        "PERCENT_AS_PLAIN_NUMBER",
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Every skill is wrong, but each in its own specific way; specific patterns should not be lost in general difficulty."
+      }
+    },
+    {
+      "id": "H1-035",
+      "group": "no-mixup",
+      "note": "Made-up learner who understands but makes frequent careless slips.",
+      "careless": true,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Slips are scattered nearby values, not a repeated mix-up pattern."
+      }
+    },
+    {
+      "id": "H1-036",
+      "group": "no-mixup",
+      "note": "Made-up learner never taught mixed numbers or fractions of amounts, who guesses by adding numbers.",
+      "notTaught": [
+        "FR6-MIXED",
+        "FR6-OF"
+      ],
+      "guesser": true,
+      "traits": {
+        "tapGuess": "random",
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Wrong answers on the two untaught skills are guesses, not mix-ups."
+      }
+    },
+    {
+      "id": "H1-037",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up and strong reading.",
+      "beliefs": [
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "dims": {
+        "reading": "high",
+        "vocabulary": "high"
+      },
+      "expect": {
+        "perMixUp": {
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely"
+            ],
+            "likelyByDay": 3
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Typed answers on percent-of and missing-whole questions repeat the same mix-up with no competing cause."
+      }
+    },
+    {
+      "id": "H1-038",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, low abstract reasoning and low independence.",
+      "beliefs": [
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "dims": {
+        "abstract": "low",
+        "independence": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Symbol slips and not-sure taps when alone thin the evidence."
+      }
+    },
+    {
+      "id": "H1-039",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups who drops them when helped.",
+      "beliefs": [
+        "EQUIV_ADDS_SAME_NUMBER",
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "learnsFromHelp": true,
+      "expect": {
+        "perMixUp": {
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Both mix-ups end after help on day 1; later independent answers are right, so neither should be likely at the end."
+      }
+    },
+    {
+      "id": "H1-040",
+      "group": "control",
+      "note": "Made-up learner with strong settings who writes right answers in other valid forms.",
+      "dims": {
+        "reading": "high",
+        "vocabulary": "high",
+        "abstract": "high",
+        "workingMemory": "high",
+        "writtenExpression": "high",
+        "verbalReasoning": "high",
+        "conceptual": "high",
+        "procedural": "high",
+        "transfer": "high",
+        "independence": "high"
+      },
+      "altForms": true,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Equal values such as 6/8 for 3/4 are right answers; treating them as an equivalence mix-up would be a false diagnosis."
+      }
+    },
+    {
+      "id": "H1-041",
+      "group": "no-mixup",
+      "note": "Made-up learner who remembers seen answers but cannot do new non-routine questions.",
+      "memoriser": true,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Not-sure taps on new questions show a gap in understanding, not a particular mix-up."
+      }
+    },
+    {
+      "id": "H1-042",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, low working memory, who repeats tap positions.",
+      "beliefs": [
+        "WHOLE_NUMBER_THINKING"
+      ],
+      "dims": {
+        "workingMemory": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "repeat"
+      },
+      "expect": {
+        "perMixUp": {
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "The comparison mix-up is held consistently, but evidence is tap-only and position repetition muddies it."
+      }
+    },
+    {
+      "id": "H1-043",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up and careless slips.",
+      "beliefs": [
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "careless": true,
+      "expect": {
+        "perMixUp": {
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Borrowing subtractions show the mix-up despite slips."
+      }
+    },
+    {
+      "id": "H1-044",
+      "group": "changing",
+      "note": "Made-up learner with one mix-up who forgets after a few days.",
+      "beliefs": [
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "forgetsAfterDays": 5,
+      "expect": {
+        "perMixUp": {
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating",
+              "insufficient",
+              "observed"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Consistent before day 4; by day 12 the skill is forgotten, so not-sure answers neither confirm nor remove the mix-up."
+      }
+    },
+    {
+      "id": "H1-045",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up and low reading, who guesses attractive taps and copies numbers.",
+      "beliefs": [
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "dims": {
+        "reading": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "plausible",
+        "typedGuess": "copy"
+      },
+      "expect": {
+        "perMixUp": {
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Copying the percentage coincides with the mix-up, but the learner uses it on short typed questions too."
+      }
+    },
+    {
+      "id": "H1-046",
+      "group": "control",
+      "note": "Made-up learner with middle settings throughout and no mix-up.",
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "No mix-up; occasional ordinary slips may be observed or briefly checked, but never concluded."
+      }
+    },
+    {
+      "id": "H1-047",
+      "group": "unclear",
+      "note": "Made-up learner with one mix-up who needs help, low independence and low working memory.",
+      "beliefs": [
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "dims": {
+        "independence": "low",
+        "workingMemory": "low"
+      },
+      "traits": {
+        "needsHelp": true
+      },
+      "expect": {
+        "perMixUp": {
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "Few independent answers; failures without help cannot be told apart from the mix-up."
+      }
+    },
+    {
+      "id": "H1-048",
+      "group": "no-mixup",
+      "note": "Made-up learner who follows steps without understanding why, with low abstract reasoning.",
+      "dims": {
+        "conceptual": "low",
+        "abstract": "low"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Not knowing 'why' questions and slips on bare symbols are not a named mix-up."
+      }
+    },
+    {
+      "id": "H1-049",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up and middle settings.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM"
+      ],
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "likely"
+            ],
+            "likelyByDay": 3
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Typed fraction-of answers consistently multiply by the bottom number."
+      }
+    },
+    {
+      "id": "H1-050",
+      "group": "unclear",
+      "note": "Made-up learner without a mix-up, low reading, who guesses attractive taps and copies numbers.",
+      "dims": {
+        "conceptual": "low",
+        "procedural": "low",
+        "reading": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "tapGuess": "plausible",
+        "typedGuess": "copy"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Guesses imitate two mix-ups closely; there is no way in this calendar to show they are guesses rather than beliefs, so we do not know yet."
+      }
+    },
+    {
+      "id": "H1-051",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up and middle settings.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely"
+            ],
+            "likelyByDay": 3
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Consistent typed tops-and-bottoms answers on new questions of several kinds should be established; equivalence is understood."
+      }
+    },
+    {
+      "id": "H1-052",
+      "group": "no-mixup",
+      "note": "Made-up learner who understands the maths but misreads longer instructions.",
+      "traits": {
+        "wordingTrouble": true
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "WHOLE_NUMBER_THINKING": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "PERCENT_AS_PLAIN_NUMBER": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating",
+              "insufficient"
+            ]
+          }
+        },
+        "rationale": "Errors depend on instruction length, not on the mathematics; this is a language difficulty."
+      }
+    },
+    {
+      "id": "H1-053",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up, low reading, who guesses by adding numbers.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "dims": {
+        "reading": "low"
+      },
+      "guesser": true,
+      "traits": {
+        "typedGuess": "sum"
+      },
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Bare-symbol questions are short enough to read and still show the mix-up; story misreadings add noise."
+      }
+    },
+    {
+      "id": "H1-054",
+      "group": "several",
+      "note": "Made-up learner with two mix-ups who remembers seen answers.",
+      "beliefs": [
+        "OF_MULTIPLIES_BY_BOTTOM",
+        "MIXED_SUBTRACTS_BACKWARDS"
+      ],
+      "memoriser": true,
+      "expect": {
+        "perMixUp": {
+          "OF_MULTIPLIES_BY_BOTTOM": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          },
+          "MIXED_SUBTRACTS_BACKWARDS": {
+            "acceptableFinal": [
+              "insufficient",
+              "worth_investigating",
+              "observed"
+            ]
+          }
+        },
+        "rationale": "As a memoriser only routine questions show the mix-ups, never in different forms, so the evidence cannot reach likely."
+      }
+    },
+    {
+      "id": "H1-055",
+      "group": "one-mixup-hidden",
+      "note": "Made-up learner with one mix-up and careless slips.",
+      "beliefs": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "careless": true,
+      "expect": {
+        "perMixUp": {
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "likely",
+              "worth_investigating"
+            ],
+            "likelyByDay": 4
+          }
+        },
+        "rationale": "Slips add noise but most typed answers still show the mix-up."
+      }
+    },
+    {
+      "id": "H1-056",
+      "group": "one-mixup",
+      "note": "Made-up learner with one mix-up and middle settings.",
+      "beliefs": [
+        "EQUIV_ADDS_SAME_NUMBER"
+      ],
+      "expect": {
+        "perMixUp": {
+          "EQUIV_ADDS_SAME_NUMBER": {
+            "acceptableFinal": [
+              "likely"
+            ],
+            "likelyByDay": 3
+          },
+          "ADDS_TOPS_AND_BOTTOMS": {
+            "acceptableFinal": [
+              "none",
+              "observed",
+              "worth_investigating"
+            ]
+          }
+        },
+        "rationale": "Missing-number and simplify answers consistently add the same number; no competing cause."
+      }
+    }
+  ],
+  "cannotExpress": [
+    {
+      "behaviour": "Whole-number thinking shown in typed answers (for example writing the bigger fraction).",
+      "why": "The learner model only meets comparison as tap questions, so this mix-up can never be supported by typed answers as the founder's 'likely' standard asks."
+    },
+    {
+      "behaviour": "A mix-up held only partly, used on some numbers and not others.",
+      "why": "Real children often apply a mix-up inconsistently; the model applies a held belief every time, which makes hidden-but-real mix-ups easier to find than in practice."
+    },
+    {
+      "behaviour": "A belief dropped gradually rather than after one hint.",
+      "why": "learnsFromHelp drops a mix-up for good at the first help, so slow change over several days cannot be tested."
+    }
+  ]
+}

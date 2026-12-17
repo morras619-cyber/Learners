@@ -1,0 +1,186 @@
+# Visual direction (from the founder, Stage 24)
+
+The founder's reference images, to guide every screen from now on:
+
+- `founder-brand-sheet.jpg`: logo, tagline, mascot, colours, typeface, design principles.
+- `founder-mockup-lesson-screen.jpg`: how a lesson screen should look and feel.
+- `founder-example-home-and-screens.jpg` and `founder-example-question-screen.jpg`: the "premium"
+  standard to aim for (home, question, result screens).
+
+## Brand
+
+- **Name and tagline:** Learners. "Learn with confidence, one step at a time." "A CAPS-aligned
+  learning experience that helps learners build skills, track progress and stay motivated."
+- **Colours:**
+
+  | Colour      | Hex       | Suggested use                                  |
+  | ----------- | --------- | ---------------------------------------------- |
+  | Deep teal   | `#105B56` | Headings, logo, main buttons                   |
+  | Cream       | `#FFF7E6` | Page background                                |
+  | Warm yellow | `#FFB84D` | Highlights, progress, stars                    |
+  | Lavender    | `#8B80E8` | Second accent (e.g. one bar colour)            |
+  | Coral       | `#E98270` | Third accent, gentle "try again" (never harsh) |
+
+- **Typeface in the sheet:** Nunito Sans ("Clear. Friendly. Easy to read."). See decision 1
+  below.
+- **Mascot:** a round teal character with a leaf, a pencil and books; the mockup also shows an
+  owl as a helper. See decision 2 below.
+- **Design principles:** focused learning; motivating progress; safe and supportive; built for
+  Grades 4-6 (the app also serves Grades 1-3 and 7).
+
+## The lesson screen (mockup)
+
+1. A back button (top left) and a **progress bar** with "4 of 7" instead of plain text.
+2. The lesson title with the book icon.
+3. A **helper speech bubble** (mascot + one short sentence), soft coloured background.
+4. **Fractions written stacked** (3 above the line, 4 below), large, not "3/4". The current result
+   is shown in a badge.
+5. **Big rounded, slightly 3D bars** in the palette colours, with the label on the right.
+6. **Something to do:** "Tap a whole bar to split it into 4 quarters", with tap hints on the bar.
+7. A large rounded "Next" button at the bottom.
+
+## Decisions (founder, Stage 24; open questions 50-53)
+
+1. **Typeface:** Nunito Sans, stored in the project (`src/app/fonts/`, SIL Open Font License) and
+   served by our own server. No other website is contacted. About 31 KB on the first visit.
+2. **Mascot:** a placeholder drawn in code (`Mascot` in `src/components/kids/ui.tsx`) until the
+   founder has final artwork they own.
+3. **Tap-to-split bars:** later in Stage 24.
+4. **Screens:** all child screens now; parent screens later.
+
+## How it is built
+
+Shared pieces live in `src/components/kids/ui.tsx`: the cream background, the back button, the
+progress bar ("4 of 7"), the helper speech bubble, big rounded "3D" buttons and cards
+(`BTN_PRIMARY`, `BTN_DONE`, `BTN_QUIET`, `CHOICE`, `cardClass`), and `FractionText`, which
+writes fractions stacked (the text underneath is still "3/4" for screen readers and copying).
+Colours are Tailwind tokens in `src/app/globals.css` (`bg-brand-cream`, `text-brand-teal`, ...).
+
+## The premium pass (after the founder's examples)
+
+- **Own icon set** (`src/components/kids/icons.tsx`): every subject, step and control has a
+  drawn icon in one style. Emoji remain only where they are the content itself until we have
+  artwork: the animal avatars, the dress-up hats and the counting pictures in questions
+  (apples, balls).
+- **Teal for the main action**, green only for "Check answer". Soft, layered shadows instead of
+  thick borders. One corner size family (20-28px).
+- **Home:** logo, XP, the child's animal; greeting; XP card with the next dress-up item; one
+  big "Continue learning" card; subject tiles with icons.
+- **Questions:** teal top band (logo, subject, close), grade + one segment per question + XP,
+  the helper (check-up) or the child's animal (practice) "asking" the question in a speech
+  bubble, hint pill, big white answer keys, "Your answers are saved as you go".
+- **Every child screen** now uses this look: start, PIN, home, subject list, topic, lesson,
+  check-up and practice questions, "Show me how", the end card and dress-up. Screenshots:
+  `docs/screenshots/stage24-style-*.png`.
+- **Topic names** in ALL CAPITALS are shown in sentence case on child screens
+  (`displayTitle`), including capital words inside mixed names ("WHOLE NUMBERS: Division"
+  shows as "Whole numbers: Division"); the stored curriculum wording is unchanged.
+
+Not copied from the examples, on purpose (see open questions 54-55):
+
+- **"12 day streak":** project rule, no loss-based streaks.
+- **Bottom tab bar (Home, Learn, Goals, Progress):** the Goals and Progress screens do not exist
+  yet.
+- **A photo of a child as the avatar:** children only have animal avatars (privacy rule).
+- **Handwritten headline font:** a second font costs more data.
+
+## Moving pictures in "Show me how" (Stage 24, founder request)
+
+The founder asked for motion that shows exactly how an answer is worked out. First example
+(prototype, for approval before the rest): the equivalent-fractions question
+("3/4 = 6/□").
+
+- Step 1: the fraction as a bar, an empty bar below it, and the sum with a dashed "?" box.
+- Step 2: each part of the bar is cut into smaller parts, the coloured parts are counted
+  1, 2, 3... on the second bar, "× 2" appears on the top and the bottom, and the answer pops
+  into the box. "Watch again" replays it.
+- Built with plain SVG and CSS animation (`src/components/kids/anim/`): no video files, no
+  animation library, nothing extra to download. Every number comes from the question's
+  code-computed facts.
+- Phones set to "reduce motion" see the finished picture straight away.
+- A tutor step with no picture no longer shows an empty white box.
+- Video: `docs/screenshots/stage24-motion-equivalent.mp4`; mid-way:
+  `docs/screenshots/stage24-motion-equivalent-mid.png`; end state:
+  `docs/screenshots/stage24-motion-equivalent-end.png`.
+
+## Character artwork refresh (founder, 6 December 2026)
+
+The founder shared a mockup of the question screen (lion in a hoodie, "Measurement" label,
+question card, four big answer buttons) and a sheet of characters, expressions, frames, icons and
+scenery. Decisions:
+
+- **When:** a separate stage **after Stage 31** is finished; now Stage 36 in the learning-experience plan.
+- **Animals:** keep the **12 animals** children choose from today (lion, giraffe, elephant,
+  zebra, rhino, hippo, leopard, penguin, turtle, owl, butterfly, dolphin). The sheet has 7 of
+  them; rhino, leopard, owl, butterfly and dolphin still need drawing in the same style, and
+  its fox is not used.
+- **Use:** full-body characters (home, end card), expression faces for the buddy's moods,
+  frames, bubbles, subject tiles, round buttons, the star XP bar; scenery later and lightly.
+- **Not used (project rules):** hearts (lives), treasure chests, gift boxes, diamonds and crowns
+  (loot boxes or currency), the lightning "energy" bar; no hints in practice tests.
+- **Still open:** who made the artwork and whether it may be used in a paid app (open question
+  72); each character and face as a separate transparent file; a size budget per screen for
+  mobile data.
+- **Stage 37 (founder, 7 December 2026):** the artwork was made with ChatGPT. Until the lawyer
+  questions are answered, the app uses our own code drawings of all 12 animals in four moods
+  (`docs/screenshots/stage37-all-animals.png`). Real files can replace them one by one later
+  (`public/characters/`, at most 30 KB each, see-through background). The teal mascot is for the
+  logo and grown-up screens only; the crown hat stays because it is earned with XP.
+
+## The website is for testing; the goal is a phone app (founder, 6 December 2026)
+
+Learners runs as a website for now so everything is easy to test, but it will become a phone app
+(open question 73). Screens are designed phone-first and must work the same when packaged as an
+app: no hover-only actions, big touch targets, pictures sized for phone screens and mobile data.
+
+## The Learners lion is the mascot (founder, 11 December 2026)
+
+- **Picture:** `docs/design/mascot/lion-original.png`: a lion cub with round navy glasses, a blue
+  hoodie with a yellow open-book badge, a backpack and books, giving a thumbs up. **The founder owns
+  this picture outright** (stated 11 December 2026), so it is not held back by open question 72,
+  which still covers the earlier ChatGPT character sheet.
+- **Role:** the lion **replaces the teal code-drawn mascot** as the logo, on grown-up screens and as
+  the **guide in the helper speech bubble** on child screens. Children still choose their own buddy
+  from the 12 animals; the buddy lion is matched to him.
+- **Name:** none yet; docs call him "the Learners lion".
+- **Files:** web copies follow the real-art rule (see-through background, at most 30 KB each):
+  `public/mascot/lion-head-192.webp` (head and shoulders, thumbs-up removed, soft round edge; the
+  guide in speech bubbles, "Let's learn!" and the logo), `lion-full-256.webp` ("Who is learning?")
+  and `lion-full-384.webp` (parents' front page). Home-screen icons (`public/icon-192.png`,
+  `public/icon-512.png`, `src/app/apple-icon.png`) and `src/app/favicon.ico` show his head on a
+  cream circle on brand teal. Placement: `docs/design/mascot/placement-spec.md`.
+- **One lion per screen:** in "Let's learn!" the guide is the lion, so a child whose buddy is the
+  lion does not also see their small buddy there. The buddy lion's code drawing keeps its own look
+  (no glasses or hoodie) with a mane closer to the mascot's colour.
+- **Still open:** open question 131 (icon size, the welcome screen, parent-page colours) and more
+  expressions of the lion (thinking, cheering, a gentle "let's try another way"): spec section 4.
+
+## The ten buddies (founder, 11 December 2026)
+
+The founder shared ten finished characters (owl, lion, elephant, zebra, fox, rabbit, giraffe,
+penguin, panda, rhino) and decided: **"We only keep the 10 mascots I shared now."** This replaces
+the 12-animal list above.
+
+- **Choice:** children choose from these ten only (`src/lib/avatars.ts`). Hippo, leopard, turtle,
+  butterfly and dolphin are gone; a child who had one of them is moved to the lion (migration
+  `20270513090000_buddies_ten`), and the parent can pick another buddy.
+- **Pictures:** each buddy shows the founder's picture on every child screen and in the parent's
+  picker (`public/characters/<animal>-idle.webp`, 384 px tall, see-through, at most 30 KB). The
+  originals, lossless, are in `docs/design/mascot/buddies/`. The pictures are taller than wide
+  and are fitted inside the round frames without stretching.
+- **Faces (founder, same day):** a head-and-shoulders picture in two moods, normal and excited, for
+  all ten buddies (`<animal>-face-idle.webp`,
+  `<animal>-face-happy.webp`, 256 px, at most 30 KB; originals in `docs/design/mascot/buddies/faces/`).
+  The round buddy (beside questions, on the home and dress-up screens, missions and check-ups)
+  shows the face: normal while the child works, excited after a right answer or a cheer, and the
+  calm normal face after a mistake (never a sad face). It still moves for its mood. The whole body
+  stays on "Who is learning?", the PIN screen and the parent's picker.
+- **Choose your buddy (founder mock-up, 11 December 2026):** when a child profile is added or
+  edited, the ten buddies sit on a slider under a teal "Choose your buddy" band: swipe, use the
+  arrows or tap a buddy; the one in the middle is chosen (name pill with a tick, orange dot).
+  The lion starts in the middle. Each buddy is a real radio button, so the form works as before
+  (`src/app/account/children/BuddyPicker.tsx`).
+- **Code drawings:** kept only as a stand-in for the seven animals that had them, in case a picture
+  is ever missing.
+- **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat
+  positions may change); picture rights for the ten (open question 133).

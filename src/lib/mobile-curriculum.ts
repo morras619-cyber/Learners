@@ -1,0 +1,128 @@
+/**
+ * The native app's Learning Centre (Phase 4, founder priority 12 December 2026).
+ *
+ * Every function here makes exactly the service calls the website's child pages make, with the
+ * same learner options, and only reshapes the result as JSON:
+ * - subjects:      /kids/home               (subjectsForGrade)
+ * - subject page:  /kids/subjects/[code]    (topicsForSubject, classTopicIds, subjectOffers,
+ *                                            masteryStars)
+ * - topic page:    /kids/topics/[topicId]   (topicForLearner, hasPracticeQuestions,
+ *                                            topicContent, classTopicIds, topicOffers)
+ *
+ * So grade, Home Language and First Additional Language, Grade 7 Creative Arts choices, the
+ * active curriculum version, approval status and the child's language are decided once, on the
+ * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
+ */
+import type { Db } from "@/db/client";
+import {
+  learnerOptions,
+  subjectsForGrade,
+  topicForLearner,
+  topicsForSubject,
+} from "@/curriculum/browse";
+import { topicContent } from "@/diagnosis/checkup";
+import { classTopicIds } from "@/lib/class-topics";
+import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
+import { hasPracticeQuestions } from "@/practice/session";
+
+/** The signed-in child, exactly as findLearnerSession returns it for both apps. */
+export type MobileLearner = {
+  id: string;
+  gradeNumber: number;
+  language: string;
+  homeLanguage: string;
+  artForms: string[];
+};
+
+/** The subjects this child takes, in the child's language (the website's home page list). */
+export async function mobileSubjects(db: Db, learner: MobileLearner, allowDraftContent: boolean) {
+  const { subjects, showsDraft } = await subjectsForGrade(
+    db,
+    learnerOptions(learner, allowDraftContent),
+  );
+  return {
+    version: 1,
+    gradeNumber: learner.gradeNumber,
+    subjects: subjects.map((s) => ({ code: s.code, name: s.name })),
+    showsDraft,
+  };
+}
+
+/** One subject's terms and topics, with the in-class pin, offers and stars; null if not taken. */
+export async function mobileSubject(
+  db: Db,
+  learner: MobileLearner,
+  code: string,
+  allowDraftContent: boolean,
+) {
+  const data = await topicsForSubject(db, code, learnerOptions(learner, allowDraftContent));
+  if (!data) return null;
+  const marked = (await classTopicIds(db, learner.id)).get(data.subject.code) ?? null;
+  const allTopics = data.terms.flatMap((term) => term.topics);
+  const offers = await subjectOffers(db, learner, data.subject.code, { allowDraftContent });
+  const stars = await masteryStars(
+    db,
+    learner.id,
+    allTopics.map((t) => t.id),
+  );
+  return {
+    version: 1,
+    subject: { code: data.subject.code, name: data.subject.name },
+    inClassTopicId: allTopics.some((t) => t.id === marked) ? marked : null,
+    offers: { quick: offers.quick, memory: offers.memory },
+    terms: data.terms.map((term) => ({
+      number: term.number,
+      topics: term.topics.map((t) => ({
+        id: t.id,
+        title: t.title,
+        weeks: t.weeks,
+        inClass: t.id === marked,
+        star: stars.has(t.id),
+      })),
+    })),
+    showsDraft: data.showsDraft,
+  };
+}
+
+/** One topic: objectives and the activities available; null if this child may not see it. */
+export async function mobileTopic(
+  db: Db,
+  learner: MobileLearner,
+  topicId: string,
+  allowDraftContent: boolean,
+) {
+  const topic = await topicForLearner(db, topicId, learnerOptions(learner, allowDraftContent));
+  if (!topic) return null;
+  const canPractise = await hasPracticeQuestions(db, learner, topic.id, allowDraftContent);
+  const hasCheckup = !!(await topicContent(db, learner, topic.id, allowDraftContent));
+  const inClass = (await classTopicIds(db, learner.id)).get(topic.subject.code) === topic.id;
+  const offers = await topicOffers(db, learner, topic.id, { allowDraftContent });
+  return {
+    version: 1,
+    topic: {
+      id: topic.id,
+      title: topic.title,
+      subject: topic.subject,
+      term: topic.term.number,
+    },
+    objectives: topic.objectives.map((o) => ({
+      id: o.id,
+      concept: o.concept,
+      text: o.text,
+      /** No official wording in the child's language yet, so the English is shown. */
+      shownInEnglish: o.english,
+      /** The wording is Afrikaans (for the screen reader's language). */
+      afrikaans: o.afrikaans,
+    })),
+    activities: {
+      practice: canPractise,
+      checkup: hasCheckup,
+      mastery: offers.mastery,
+      masteryTriedToday: offers.masteryTriedToday,
+      puzzles: offers.puzzle,
+    },
+    star: offers.star,
+    inClass,
+    showsDraft: topic.showsDraft,
+  };
+}

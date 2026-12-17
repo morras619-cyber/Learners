@@ -1,0 +1,247 @@
+/**
+ * I4: what a parent reads about a child's teaching journey (founder, 10 December 2026: "do I4").
+ *
+ * Pure: it turns the stored journey (parentJourneys in store.ts) into plain sentences. DRAFT
+ * wording, for the founder's approval (integration map, section 5.4). Rules, checked by
+ * parent-words.test.ts for every conclusion the engine can reach:
+ *   - plain words, no percentages, no "forgot", "struggling", "mastered", "failed", "proven" or
+ *     "diagnosed";
+ *   - every claim comes from a stored conclusion (LearningDecision) and the answers it rests on;
+ *   - "we don't know yet" when the evidence is thin;
+ *   - the parent is asked to act only when the engine suggested it (parent_suggested).
+ */
+import type { LearningDecisionKind } from "@/generated/prisma/client";
+import { addDays, dateToDay, todayInSA } from "@/lib/calendar";
+
+export type ParentDecision = {
+  kind: LearningDecisionKind;
+  decidedOn: Date;
+  evidence: number[];
+  note: string;
+  laterCheck: number | null;
+  mixUpShown: boolean | null;
+  practiceSessions: number | null;
+};
+
+export type ParentJourneyInput = {
+  mixUp: string;
+  episode: number;
+  phase:
+    | "starting"
+    | "explaining"
+    | "practising"
+    | "checking"
+    | "waiting_for_later_check"
+    | "revising"
+    | "finished";
+  startedOn: Date;
+  nextDueOn: Date | null;
+  finished: boolean;
+  /** "questions_changed": closed unfinished because the questions or rules changed. */
+  closedReason?: string | null;
+  decisions: ParentDecision[];
+  answers: { day: number; correct: boolean; helped: boolean }[];
+  observations: { seenOn: Date }[];
+};
+
+export type ParentJourneyView = {
+  /** One line: where the journey is now. */
+  status: string;
+  /** A short label for the status. */
+  label:
+    | "Learning"
+    | "Practising"
+    | "Checking"
+    | "Waiting"
+    | "Going over it"
+    | "Finished"
+    | "Stopped early";
+  /** What happens next, in plain words. */
+  next: string;
+  /** Whether the parent is asked to help, and why (null: nothing for the parent to do). */
+  parentAsked: string | null;
+  /** "Practised on 4 days since 12 Mar; last on 18 Mar." */
+  practice: string;
+  timeline: { on: string; text: string }[];
+  /** This mix-up seen while working on something else: history only, never evidence. */
+  seenElsewhere: string[];
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "4 Mar" for a "YYYY-MM-DD" day (fixed format, the same on every machine). */
+const fmtYmd = (day: string) =>
+  `${Number(day.slice(8, 10))} ${MONTHS[Number(day.slice(5, 7)) - 1]}`;
+/** A stored @db.Date (midnight UTC of the South African day). */
+const fmtDay = (d: Date) => fmtYmd(dateToDay(d));
+/** A moment (answeredAt), shown as its South African date. */
+const fmtMoment = (d: Date) => fmtYmd(todayInSA(d));
+
+const checkName = (n: number | null) =>
+  n === 2 ? "three-week check" : n === 1 ? "one-week check" : "later check";
+
+/** The engine's referral reasons (policy.ts `refer`), in plain words. */
+function referralWords(note: string, name: string): string {
+  if (note.startsWith("can follow a worked example"))
+    return `${name} can follow a worked example, but can't yet do a new question without help.`;
+  if (note.startsWith("cannot yet manage even with hints"))
+    return `After many sessions, ${name} can't yet manage this even with hints.`;
+  if (note.startsWith("no progress") || note.startsWith("no clear progress"))
+    return `After many sessions, ${name} isn't yet making progress on the questions done without help.`;
+  if (note.includes("two later checks") || note.startsWith("forgotten twice"))
+    return `Twice now, ${name} couldn't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
+  if (note.startsWith("still"))
+    return `Even after going over it again with extra support, ${name} can't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
+  return `Learners can't help ${name} enough with this on its own yet.`;
+}
+
+/** One stored conclusion, in a sentence. */
+export function decisionWords(
+  d: ParentDecision,
+  name: string,
+  answers: ParentJourneyInput["answers"],
+): string {
+  const ev = d.evidence.map((i) => answers[i]).filter(Boolean);
+  const right = ev.filter((a) => a.correct).length;
+  const days = new Set(ev.map((a) => a.day)).size;
+  const check = checkName(d.laterCheck);
+  switch (d.kind) {
+    case "explanation_worked":
+      return `After the lesson, ${name} got the next few questions right alone. A good start; we'll check again over the coming days.`;
+    case "b_helped":
+      return `The first explanation didn't help enough, so we taught it a different way. After that, ${name} got more of the next questions right.`;
+    case "b_not_shown":
+      return `${name} improved. We can't say which explanation made the difference.`;
+    case "independent_confirmed":
+      return `${name} did this without help: ${right} of ${ev.length} new questions right, on ${days} ${days === 1 ? "day" : "days"}, including a story question.`;
+    case "remembered":
+      return `At the ${check}, after a break with no practice, ${name} could still do it without help.`;
+    case "alone_while_practising":
+      return `At the ${check}, ${name} did it without help. ${name} had also practised in the days before, so this shows it is still there with practice, not yet that it stays without practice.`;
+    case "forgotten":
+      return `At the ${check}, ${name} couldn't yet do this without help after a break. That is normal; we will teach it again.`;
+    case "not_shown_while_practising":
+      return `At the ${check}, ${name} couldn't yet do this without help, even though ${name} has been practising. That can happen when practice still has help. We'll practise it a bit more, then check again without help before deciding what's next.`;
+    case "practise_again":
+      return `${name} still does this best with a little help. We're practising it with less and less help, then checking again without help.`;
+    case "revision_needed":
+      return d.note.includes("no new lesson")
+        ? `${name} couldn't yet do this alone at the check, so we're going over it again with practice, then checking again without help.`
+        : `${name} couldn't yet do this alone at the check, so we're going over it again with a short lesson and practice, then checking again without help.`;
+    case "retaught":
+      // policy.ts writes this note only when the mix-up showed again at the check.
+      return d.note.startsWith("the mix-up showed again")
+        ? "The same mix-up came back, so we're teaching it again, starting with the explanation that helped before."
+        : "We're teaching it again, starting with the explanation that helped before.";
+    case "late_check_passed":
+      return `${name} did it without help at a later check that was done late. Because it was late, we don't know yet whether ${name} remembers it over time.`;
+    case "late_check_failed":
+      return `A later check, done late, didn't go well yet. We're teaching it again.`;
+    case "not_yet_confirmed":
+      return `${name} is still improving. We don't know yet whether ${name} can do this without help, so practice continues.`;
+    case "insufficient_recent_evidence":
+      return "There hasn't been enough recent practice to say anything about this. We don't know yet.";
+    case "copying_noticed":
+      return `${name} follows the worked example closely, but can't yet do new questions without it.`;
+    case "parent_suggested":
+      return referralWords(d.note, name);
+  }
+}
+
+/** The whole parent view of one journey. */
+export function journeyForParent(
+  j: ParentJourneyInput,
+  name: string,
+  today: string,
+): ParentJourneyView {
+  const last = j.decisions.at(-1);
+  const asked = [...j.decisions].reverse().find((d) => d.kind === "parent_suggested");
+  const due = j.nextDueOn ? fmtDay(j.nextDueOn) : null;
+  const dueLater = j.nextDueOn && dateToDay(j.nextDueOn) > today;
+
+  let label: ParentJourneyView["label"];
+  let status: string;
+  let next: string;
+  // Founder, 11 December 2026 (option 2): when the questions or rules change, an unfinished
+  // journey is closed and the child starts afresh. It reached no conclusion, so none is claimed.
+  const closed = j.closedReason === "questions_changed";
+  switch (closed ? "closed" : j.phase) {
+    case "closed":
+      label = "Stopped early";
+      status = `We updated the questions for this, so this round stopped before it reached an answer. Nothing ${name} did is lost.`;
+      next = `${name} starts again with the new questions, from the first lesson.`;
+      break;
+    case "starting":
+    case "explaining":
+      label = "Learning";
+      status = `${name} is learning this: a short lesson, then a few questions to try alone. If one way doesn't help, we try another.`;
+      next = "More questions over the next few days, to see what has been learnt.";
+      break;
+    case "practising":
+      label = "Practising";
+      status = `${name} is practising this with help, a little less help each time.`;
+      next = "When the help is no longer needed, a few new questions without help.";
+      break;
+    case "checking":
+      label = "Checking";
+      status = `${name} is answering new questions without help, so we can see what ${name} can do alone.`;
+      next = "If they go well over a few days, we'll say so here. If not, more practice first.";
+      break;
+    case "waiting_for_later_check":
+      label = "Waiting";
+      status = `${name} has shown this without help. Now we wait, to see whether it stays.`;
+      next = dueLater
+        ? `A short check from ${due}, done without hints.`
+        : "A short check is due now, done without hints.";
+      break;
+    case "revising":
+      label = "Going over it";
+      status = `We're going over this again with ${name}.`;
+      next = "Then a few new questions without help.";
+      break;
+    case "finished":
+      label = "Finished";
+      status = asked
+        ? `Learners has done what it can on this for now.`
+        : last?.kind === "remembered"
+          ? `${name} can do this without help, and it was still there at the later checks.`
+          : last?.kind === "alone_while_practising"
+            ? `${name} can do this without help while practising it. We don't know yet whether it stays without practice.`
+            : last?.kind === "late_check_passed"
+              ? `${name} did it without help at a late check. We don't know yet whether it stays.`
+              : last?.kind === "insufficient_recent_evidence"
+                ? "We don't know yet: there wasn't enough recent practice to tell."
+                : last?.kind === "not_yet_confirmed"
+                  ? `${name} is improving, but we don't know yet whether ${name} can do this without help.`
+                  : `This journey has ended.`;
+      next = asked
+        ? "See below for how you can help."
+        : last?.kind === "not_yet_confirmed"
+          ? "More practice will help; we'll start again from what helped."
+          : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";
+      break;
+  }
+
+  const days = [...new Set(j.answers.map((a) => a.day))].sort((a, b) => a - b);
+  const start = dateToDay(j.startedOn);
+  const dayName = (d: number) => fmtYmd(addDays(start, d));
+  const practice =
+    days.length === 0
+      ? "No questions answered in this journey yet."
+      : `Worked on this on ${days.length} ${days.length === 1 ? "day" : "days"} since ${dayName(0)}; last on ${dayName(days.at(-1)!)}.`;
+
+  return {
+    label,
+    status,
+    next,
+    parentAsked: asked && !closed ? decisionWords(asked, name, j.answers) : null,
+    practice,
+    timeline: j.decisions.map((d) => ({
+      on: fmtDay(d.decidedOn),
+      text: decisionWords(d, name, j.answers),
+    })),
+    seenElsewhere: j.observations.map(
+      (o) =>
+        `${fmtMoment(o.seenOn)}: this mix-up also showed while ${name} was working on another mix-up. Noted, but it doesn't change anything here.`,
+    ),
+  };
+}

@@ -1,0 +1,101 @@
+"use server";
+
+import { notFound, redirect } from "next/navigation";
+import { z } from "zod";
+import { getDb } from "@/db/client";
+import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
+import {
+  startPractice,
+  submitAnswer,
+  submitHelp,
+  tutorExample,
+  type AnswerResult,
+  type HelpResult,
+} from "@/practice/session";
+import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
+
+export async function startPracticeAction(topicId: string) {
+  const { learner } = await requireChild();
+  const id = await startPractice(getDb(), learner, topicId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (!id) notFound();
+  redirect(`/kids/practice/${id}`);
+}
+
+// Stage 34 activities. Each start function checks what this child may see and whether the
+// activity is offered; when it is not, the child goes back to where they came from.
+const Code = z.string().max(16);
+const Id = z.string().max(64);
+
+export async function startQuickAction(subjectCode: string) {
+  const { learner } = await requireChild();
+  const code = Code.parse(subjectCode);
+  const id = await startQuick(getDb(), learner, code, opts());
+  redirect(id ? `/kids/practice/${id}` : "/kids/quick");
+}
+
+export async function startMemoryAction(subjectCode: string) {
+  const { learner } = await requireChild();
+  const code = Code.parse(subjectCode);
+  const id = await startMemory(getDb(), learner, { subjectCode: code }, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/subjects/${encodeURIComponent(code)}`);
+}
+
+export async function startMasteryAction(topicId: string) {
+  const { learner } = await requireChild();
+  const topic = Id.parse(topicId);
+  const id = await startMastery(getDb(), learner, topic, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+export async function startPuzzlesAction(topicId: string) {
+  const { learner } = await requireChild();
+  const topic = Id.parse(topicId);
+  const id = await startPuzzles(getDb(), learner, topic, opts());
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+const opts = () => ({ allowDraftContent: getConfig().allowDraftContent });
+
+const AnswerInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(100),
+  answer: z.string().max(50), // a number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word
+  timeTakenMs: z.number().min(0).max(86_400_000).optional(),
+  hintShown: z.boolean().optional(),
+});
+
+export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<AnswerResult> {
+  const { learner } = await requireChild();
+  const parsed = AnswerInput.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "not_found" };
+  // submitAnswer checks the session belongs to THIS child.
+  return submitAnswer(getDb(), learner.id, parsed.data);
+}
+
+/** "Show me how": a worked example like the current question (never the question itself). */
+export async function tutorExampleAction(sessionId: string) {
+  const { learner } = await requireChild();
+  if (typeof sessionId !== "string" || sessionId.length > 64) return null;
+  // tutorExample checks the session belongs to THIS child.
+  return tutorExample(getDb(), learner.id, sessionId);
+}
+
+const HelpInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(100),
+  step: z.enum(["again", "twin"]),
+  answer: z.string().max(50).optional(),
+  gaveUp: z.boolean().optional(),
+});
+
+/** Stage 49a: a try after help, or "Show me the answer". */
+export async function helpAction(input: z.infer<typeof HelpInput>): Promise<HelpResult> {
+  const { learner } = await requireChild();
+  const parsed = HelpInput.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "not_found" };
+  // submitHelp checks the session belongs to THIS child and that this help step is open.
+  return submitHelp(getDb(), learner.id, parsed.data);
+}
