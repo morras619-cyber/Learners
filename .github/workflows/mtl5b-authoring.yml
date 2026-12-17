@@ -31,5 +31,11 @@ jobs:
           test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-002.equal-parts-review-1.json)" = d6c2c385f4a7ae1d95f4732b1908bfc570e0cda0
           test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-003.compare-review-1.json)" = 595d8b879c6752ac30263200c6851aedc61f5354
           test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-004.equivalence-review-1.json)" = 03129e256eb2300d37b1417afea5fc38363ccc03
-      - name: Validate all seven authoring manifests
+      - name: Verify pinned advanced revisions
+        run: |
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-007.mixed-numbers-review-1.json)" = c6f92256e7d5ad2c8593853b963667cf741e2789
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-008.fractions-of-quantities-review-1.json)" = 0d69ada49e60d2ee67b9486713202cac672ad20c
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-009.number-line-review-1.json)" = 568172357396b638212aea52e35ceda61177f5d9
+          test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-011.percentages-review-1.json)" = b96b9510d16bcab8ec1c9af8319b943e4ae4b9eb
+      - name: Validate all eleven authoring manifests
         run: node --test docs/specs/master-teaching-library/mtl5b/*.test.cjs
