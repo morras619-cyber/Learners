@@ -1,0 +1,36 @@
+name: EI3.3 controlled reasoning investigation
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: ["src/learning/first-day/ei3-investigation.ts","src/learning/first-day/ei3-investigation.test.ts","scripts/review/ei3-investigation.ts",".github/workflows/ei3-investigation.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preserve source and prior candidate
+        run: git diff --exit-code c93db4694b90db26a87ec1f5f84d42376890a14b HEAD -- data src/simulation src/diagnosis src/learning/first-day/diagnostic.ts src/learning/first-day/ei3-experimental.ts src/learning/first-day/teaching-core.ts scripts/review/ei1-baseline.ts scripts/review/ei3-compare.ts src/learning/first-day/ei3-ablation.ts src/learning/first-day/ei3-ablation.test.ts scripts/review/ei3-ablation.ts .github/workflows/ei3-ablation.yml
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 49933779986
+          name: ei1-frozen-baseline
+          path: artifacts/ei1
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/ei3-investigation.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-investigation
+          path: artifacts/ei3-3/
+      - run: cat artifacts/ei3-3/summary.txt >> "$GITHUB_STEP_SUMMARY"
