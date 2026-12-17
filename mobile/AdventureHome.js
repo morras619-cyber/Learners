@@ -9,6 +9,7 @@ import BuddyPortrait from "./BuddyPortrait";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Image,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -218,18 +219,72 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   );
 }
 function AdventureDashboard({ lang, grade, name, buddy, centres, open, children, sample }) {
-  const { width, fontScale } = useWindowDimensions();
+  const { fontScale } = useWindowDimensions();
   const [failed, setFailed] = useState(false);
-  const [available, setAvailable] = useState(width);
-  const layout = capeLayout(available, fontScale, centres);
-  // Use the flowing dashboard when the fixed illustrations cannot fit the content.
+  const [bounds, setBounds] = useState(null);
+  // Only the activity itself can scroll. Home owns exactly the space left by
+  // the safe area, header and (in the sample app) navigation and preview banner.
+  if (sample?.challenge) {
+    return <ScrollView bounces={false} contentContainerStyle={{ padding: 12 }}>{sample.challenge}</ScrollView>;
+  }
+  const layout = bounds && capeLayout(bounds.width, fontScale, centres, bounds.height);
   return (
-    <View onLayout={e => setAvailable(e.nativeEvent.layout.width)} style={{ width: "100%" }}>
-      {layout && !failed && name?.length <= 13 && buddy ? (
+    <View
+      style={{ flex: 1, width: "100%", backgroundColor: WRAGGIES.teal, justifyContent: "center" }}
+      onLayout={({ nativeEvent: { layout: frame } }) => setBounds(frame)}
+    >
+      {bounds && (layout && (layout.compact || failed || !buddy) ? (
+        <CompactHome {...{ bounds, lang, grade, name, buddy, centres, open, sample }} />
+      ) : layout ? (
         <CapeHome {...{ layout, lang, grade, name, buddy, open, sample }} onError={() => setFailed(true)} />
       ) : (
-        <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+        <ScrollView bounces={false} overScrollMode="never">
+          <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+        </ScrollView>
+      ))}
+    </View>
+  );
+}
+// In short split-screen windows and at larger type sizes, give the controls
+// real rows instead of shrinking text into the painted captions.
+function CompactHome({ bounds, lang, grade, name, buddy, centres, open, sample }) {
+  const columns = bounds.width >= 520 ? 4 : 2;
+  const rows = 8 / columns;
+  const showGreeting = bounds.height >= rows * 56 + 68;
+  const showIcons = bounds.height >= rows * 100 + 68;
+  const t = (en, af) => (lang ? af : en);
+  const items = [
+    [sample?.label ?? t("Explore your subjects", "Verken jou vakke"), sample?.start ?? (() => open("practice")), art.practice],
+    ...centres.map(c => [c[lang ? 3 : 2], () => open(c[0]), art[c[0]]]),
+    [t("My calendar", "My kalender"), () => open("calendar"), art.plan],
+  ];
+  return (
+    <View style={{ flex: 1, padding: 4 }}>
+      {showGreeting && (
+        <View style={{ flexDirection: "row", alignItems: "center", height: 60 }}>
+          {buddy && <BuddyPortrait buddy={buddy} style={{ width: 60, height: 60 }} />}
+          <Text numberOfLines={2} adjustsFontSizeToFit style={{ flex: 1, color: "white", textAlign: "center", fontFamily: DISPLAY_BOLD, fontSize: 18 }}>
+            {t("Hi, ", "Hallo, ")}{name}! · {t("Grade ", "Graad ")}{grade}
+          </Text>
+        </View>
       )}
+      {Array.from({ length: rows }, (_, row) => (
+        <View key={row} style={{ flex: 1, flexDirection: "row" }}>
+          {items.slice(row * columns, (row + 1) * columns).map(([label, press, icon], col) => (
+            <Pressable key={label} accessibilityRole="button" accessibilityLabel={label}
+              disabled={row === 0 && col === 0 && !!sample?.disabled} onPress={press}
+              style={({ pressed }) => ({
+                flex: 1, margin: 3, padding: 3, justifyContent: "center", alignItems: "center",
+                borderRadius: 14, backgroundColor: pressed || (!row && !col) ? WRAGGIES.gold : "#FFF7E6",
+              })}>
+              {showIcons && <Image accessible={false} source={icon} style={{ width: 42, height: 42, borderRadius: 9 }} />}
+              <Text numberOfLines={2} adjustsFontSizeToFit style={{ flexShrink: 1, fontSize: 16, fontFamily: DISPLAY_SEMIBOLD, textAlign: "center", color: WRAGGIES.ink }}>
+                {label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      ))}
     </View>
   );
 }

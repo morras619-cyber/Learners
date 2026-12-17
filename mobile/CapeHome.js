@@ -49,8 +49,11 @@ function Greeting({ size, lang, buddy, greeting, grade, onError }) {
         <Text
           accessibilityRole="header"
           adjustsFontSizeToFit
-          numberOfLines={1}
-          style={[s.name, { fontSize: size * Math.min(0.066, 0.77 / greeting.length) }]}
+          numberOfLines={greeting.length > 21 ? 2 : 1}
+          style={[
+            s.name,
+            { fontSize: size * Math.max(0.034, Math.min(0.066, 0.77 / greeting.length)) },
+          ]}
         >
           {greeting}
         </Text>
@@ -69,7 +72,7 @@ function Greeting({ size, lang, buddy, greeting, grade, onError }) {
 }
 
 function Deck({ layout, lang, open, sample, onError }) {
-  const { size, height, tiles } = layout;
+  const { size, height, tiles, actionTop, actionHeight } = layout;
   const t = (en, af) => (lang ? af : en);
   const action = sample?.label ?? t("Explore your subjects", "Verken jou vakke");
   return (
@@ -96,7 +99,11 @@ function Deck({ layout, lang, open, sample, onError }) {
         accessibilityState={{ disabled: !!(sample?.disabled || sample?.challenge) }}
         disabled={!!(sample?.disabled || sample?.challenge)}
         onPress={sample?.start ?? (() => open("practice"))}
-        style={({ pressed }) => [s.action, pressed && s.pressed]}
+        style={({ pressed }) => [
+          s.action,
+          { top: actionTop, height: actionHeight },
+          pressed && s.pressed,
+        ]}
       >
         <Text
           numberOfLines={1}
@@ -138,31 +145,47 @@ export default function CapeHome({ layout, lang, name, grade, buddy, open, sampl
   const greeting = t("Hi, ", "Hallo, ") + name + "!";
   const title = t("Upcoming school tests", "Komende skooltoetse");
   const status = t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.");
+  const { size, split, footer, heroHeight, deckHeight } = layout;
+  const calendarLink = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("My calendar", "My kalender") + ", " + title}
+      accessibilityHint={status}
+      onPress={() => open("calendar")}
+      style={({ pressed }) => [s.calendar, { height: footer }, pressed && { opacity: 0.75 }]}
+    >
+      <Image accessible={false} source={calendar} style={s.calendarImage} resizeMode="cover" />
+      <View style={{ flex: 1 }}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={s.calendarTitle}>
+          {title}
+        </Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={s.calendarStatus}>
+          {status}
+        </Text>
+      </View>
+    </Pressable>
+  );
   return (
-    <View style={[s.root, { width: layout.size }]}>
-      <Greeting
-        lang={lang}
-        size={layout.size}
-        buddy={buddy}
-        greeting={greeting}
-        grade={t("Grade ", "Graad ") + grade}
-        onError={onError}
-      />
-      {sample?.challenge && <View style={{ padding: 12 }}>{sample.challenge}</View>}
-      <Deck {...{ layout, lang, open, sample, onError }} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t("My calendar", "My kalender") + ", " + title}
-        accessibilityHint={status}
-        onPress={() => open("calendar")}
-        style={({ pressed }) => [s.calendar, pressed && { opacity: 0.75 }]}
-      >
-        <Image accessible={false} source={calendar} style={s.calendarImage} resizeMode="cover" />
-        <View style={{ flex: 1 }}>
-          <Text style={s.calendarTitle}>{title}</Text>
-          <Text style={s.calendarStatus}>{status}</Text>
+    <View style={[s.root, { flexDirection: split ? "row" : "column", alignItems: "center" }]}>
+      <View style={{ width: size }}>
+        <View style={{ height: heroHeight, overflow: "hidden" }}>
+          <View style={{ position: "absolute", bottom: 0, width: size }}>
+            <Greeting
+              lang={lang}
+              size={size}
+              buddy={buddy}
+              greeting={greeting}
+              grade={t("Grade ", "Graad ") + grade}
+              onError={onError}
+            />
+          </View>
         </View>
-      </Pressable>
+        {split && calendarLink}
+      </View>
+      <View style={{ width: size, height: deckHeight, overflow: "hidden" }}>
+        <Deck {...{ layout, lang, open, sample, onError }} />
+      </View>
+      {!split && calendarLink}
     </View>
   );
 }
@@ -210,9 +233,6 @@ const s = StyleSheet.create({
     position: "absolute",
     left: "33.7%",
     width: "56.6%",
-    top: "13.7%",
-    height: "12%",
-    minHeight: 48,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -237,15 +257,15 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   calendar: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    width: "100%",
+    paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: 9,
     borderTopWidth: 2,
     borderColor: "#22847b",
   },
   calendarImage: { height: 42, width: 47, borderRadius: 11 },
   calendarTitle: { color: "#ffda83", fontFamily: DISPLAY_SEMIBOLD, fontSize: 18 },
-  calendarStatus: { color: "#fff9ed", fontFamily: "NunitoSans_700Bold", fontSize: 14 },
+  calendarStatus: { color: "#fff9ed", fontFamily: "NunitoSans_700Bold", fontSize: 13 },
 });

@@ -72,37 +72,37 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
           )}
         </View>
       )}
-      <ImageBackground
-        source={
-          page === "learn"
-            ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
-            : require("./assets/adventure/landscape.webp")
-        }
-        style={[s.background, page === "home" && { backgroundColor: WRAGGIES.teal }]}
-        imageStyle={practice ? { opacity: 0 } : page === "home" ? { width: "100%", height: "100%" } : undefined}
-        resizeMode="cover"
-      >
-        <ScrollView
-          key={page}
-          ref={scrollRef}
-          onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
-          style={s.viewport}
-          bounces={!practice}
-          nestedScrollEnabled
-          contentContainerStyle={[s.content, page === "home" && { flexGrow: 1, backgroundColor: WRAGGIES.teal }, practice && s.practiceContent]}
-          keyboardShouldPersistTaps="handled"
+      {page === "home" ? (
+        <AdventureHome
+          live
+          lang={lang}
+          grade={profile.gradeNumber}
+          name={profile.nickname}
+          buddy={buddy}
+          centres={centres}
+          open={open}
+        />
+      ) : (
+        <ImageBackground
+          source={
+            page === "learn"
+              ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
+              : require("./assets/adventure/landscape.webp")
+          }
+          style={s.background}
+          imageStyle={practice ? { opacity: 0 } : undefined}
+          resizeMode="cover"
         >
-          {page === "home" ? (
-            <AdventureHome
-              live
-              lang={lang}
-              grade={profile.gradeNumber}
-              name={profile.nickname}
-              buddy={buddy}
-              centres={centres}
-              open={open}
-            />
-          ) : (
+          <ScrollView
+            key={page}
+            ref={scrollRef}
+            onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
+            style={s.viewport}
+            bounces={!practice}
+            nestedScrollEnabled
+            contentContainerStyle={[s.content, practice && s.practiceContent]}
+            keyboardShouldPersistTaps="handled"
+          >
             <View
               style={[s.panel, page === "learn" && s.learningPanel, showLandscape && s.landscapePanel, practice && s.practicePanel]}
             >
@@ -142,9 +142,9 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                 </>
               )}
             </View>
-          )}
-        </ScrollView>
-      </ImageBackground>
+          </ScrollView>
+        </ImageBackground>
+      )}
     </SafeAreaView>
   );
 }

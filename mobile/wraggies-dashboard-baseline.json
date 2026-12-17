@@ -65,11 +65,11 @@
   },
   "capeHome": {
     "branch": "wraggies-v3-mobile",
-    "status": "Approved Cape Home design direction. Forward-facing companions and sunbird motion pending device review.",
+    "status": "Approved Cape Home design direction. Fixed viewport layout pending device review.",
     "files": {
-      "mobile/AdventureHome.js": "e2291fda4eb7af4d96d1c4f9381330717c4044c9",
-      "mobile/CapeHome.js": "e806e99ea0d3731baf767489683e055217a9dee5",
-      "mobile/capeLayout.cjs": "8464f0a7201aac21a3ecf77cc9d71a3d84e2bb12",
+      "mobile/AdventureHome.js": "1edc136d374c829df1aabe95e3cbf9286dc7dcd4",
+      "mobile/CapeHome.js": "72d655d99b3c68d62420f4599b5ead6e6c4c7074",
+      "mobile/capeLayout.cjs": "96aecadeeea75568b50e579dc4bb464f1c6660ea",
       "mobile/assets/cape/balcony.webp": "e35b6e52bbc5abd0b2d16c7372edf2c43f12a8e0",
       "mobile/assets/cape/deck.webp": "23baf3f5d968bc68597d8e70a12e09e54fc36a43",
       "mobile/assets/cape/rhino.webp": "cbd13f80f1bbdb7253d5377e7a8200cc3f9ecdc3",
@@ -92,7 +92,9 @@
       "mobile/assets/cape/bird-look.webp": "9fbe827f743988e67896838d39427256bb27a2b1",
       "mobile/assets/cape/bird-sing.webp": "56e2128675b4657e907cd097f5896319d8bc4661",
       "mobile/assets/cape/bird-spring.webp": "2515130f6db8825eb3be907811a97acdce79cc5c",
-      "mobile/assets/cape/bird-up.webp": "f95ac5a217b661da867245ae0c594174897cde99"
+      "mobile/assets/cape/bird-up.webp": "f95ac5a217b661da867245ae0c594174897cde99",
+      "mobile/LiveLearner.js": "5f48e1d99ee50fc0d550d911f4247f33a84b0bd7",
+      "mobile/App.js": "d406513ce2584ef3a09bc9d1a07490d7a0cf95f9"
     }
   }
 }

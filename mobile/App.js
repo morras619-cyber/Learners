@@ -151,6 +151,16 @@ function Learner() {
     ["space", "☆", "My space", "My ruimte"],
   ];
   if (access) return <AccountAccess onClose={() => setAccess(false)} />;
+  const PageBody = page === "home" ? View : ScrollView;
+  const pageBodyProps = page === "home"
+    ? { style: { flex: 1 } }
+    : {
+        contentContainerStyle: [
+          s.content,
+          { width: "100%", maxWidth: 1100, alignSelf: "center" },
+          page === "learn" && { padding: responsive.padding, backgroundColor: "transparent" },
+        ],
+      };
   if (page === "pizza-preview" && PizzaShopPreview)
     return <PizzaShopPreview onClose={() => P("world")} />;
   if (page === "sample-practice")
@@ -166,30 +176,14 @@ function Learner() {
       </View>
       <ImageBackground
         source={
-          page === "home"
-            ? require("./assets/adventure/landscape.webp")
-            : page === "learn"
-              ? require("./assets/practice-centre/polish/landscape.webp")
-              : undefined
+          page === "learn"
+            ? require("./assets/practice-centre/polish/landscape.webp")
+            : undefined
         }
-        style={{ flex: 1, backgroundColor: C.cream }}
+        style={{ flex: 1, backgroundColor: page === "home" ? C.teal : C.cream }}
         resizeMode="cover"
       >
-        <ScrollView
-          key={page}
-          contentContainerStyle={[
-            s.content,
-            { width: "100%", maxWidth: 1100, alignSelf: "center" },
-            page === "home" && { padding: 0, gap: 0, backgroundColor: "transparent" },
-            page === "learn" && {
-              padding: responsive.padding,
-              backgroundColor: "transparent",
-              width: "100%",
-              maxWidth: 1100,
-              alignSelf: "center",
-            },
-          ]}
-        >
+        <PageBody key={page} {...pageBodyProps}>
           <Text
             style={[
               s.preview,
@@ -355,7 +349,7 @@ function Learner() {
               {button(t("Back home", "Terug huis toe"), () => P("home"))}
             </>
           ) : null}
-        </ScrollView>
+        </PageBody>
         <View
           style={[
             s.nav,

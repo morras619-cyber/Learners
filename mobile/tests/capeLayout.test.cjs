@@ -34,9 +34,36 @@ test("tile hit areas cover the picture and caption without overlapping", () => {
     }
   }
 });
-test("switch to the flowing layout for narrow screens, large fonts and unmatched destinations", () => {
-  assert.equal(capeLayout(320, 1, centres), null);
-  assert.equal(capeLayout(390, 1.3, centres), null);
+test("retain small phones, use compact buttons for large type and reject unknown centres", () => {
+  assert.equal(capeLayout(320, 1, centres, 478).tiles.length, 6);
+  assert.ok(capeLayout(390, 1.3, centres, 680).compact);
   assert.equal(capeLayout(390, 1, centres.slice(1)), null);
   assert.equal(capeLayout(390, 1, [...centres.slice(1), centres[1]]), null);
+});
+test("Home fits the measured safe viewport and keeps all six captions and the footer visible", () => {
+  for (const [width, available] of [
+    [320, 478],
+    [360, 512],
+    [375, 570],
+    [393, 703],
+    [430, 768],
+    [768, 900],
+    [1024, 650],
+    [740, 280],
+    [1366, 940],
+  ]) {
+    const scene = capeLayout(width, 1, centres, available);
+    const { size, split, heroHeight, deckHeight, footer, actionTop, actionHeight, tiles } = scene;
+    assert.ok(size * (split ? 2 : 1) <= width);
+    const stack = heroHeight + footer;
+    assert.ok((split ? Math.max(stack, deckHeight) : stack + deckHeight) <= available + 0.001);
+    assert.ok(heroHeight >= 0.56 * size - 0.001);
+    assert.ok(footer >= 48 && actionHeight >= 48);
+    assert.ok(actionTop + actionHeight <= tiles[0].top + 0.001);
+    for (const tile of tiles) {
+      assert.ok(tile.height >= 48 && tile.width >= 48);
+      assert.ok(tile.top + tile.height <= deckHeight);
+    }
+  }
+  assert.ok(capeLayout(568, 1, centres, 215).compact);
 });
