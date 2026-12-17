@@ -45,3 +45,26 @@ test("all ten selected companions resolve to three distinct existing optimised p
   }
   assert.equal(mascotExpression(999, "excited"), 999);
 });
+
+test("each forward portrait preserves master dimensions and fits its blink overlay", () => {
+  const root = path.resolve(__dirname, "..", "assets");
+  const masters = require("../assets/mascots/inventory.json")["front-facing"];
+  const portraits = Object.keys(masters).filter((name) => name.endsWith("-neutral"));
+  assert.equal(portraits.length, 10);
+  // Transparent WebPs store canvas dimensions minus one in the VP8X header.
+  function canvas(name) {
+    const data = fs.readFileSync(path.join(root, name));
+    assert.equal(data.toString("ascii", 12, 16), "VP8X", name);
+    return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+  }
+  for (const name of portraits) {
+    const master = fs.readFileSync(path.join(root, "mascots/front-facing", masters[name].source));
+    const [width, height] = canvas("mascots/optimised/" + name + ".webp");
+    assert.equal(width, master.readUInt32BE(16), name);
+    assert.equal(height, master.readUInt32BE(20), name);
+    const [w, h] = canvas("workshop/" + name.replace("-neutral", "-blink.webp"));
+    // Both layers are centred with contain. Allow subpixel rounding at each edge.
+    const edgeOffset = Math.abs((height * w) / width - h) / 2;
+    assert.ok(edgeOffset < 1, name);
+  }
+});

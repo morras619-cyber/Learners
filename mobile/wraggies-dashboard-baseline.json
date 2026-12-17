@@ -65,14 +65,25 @@
   },
   "capeHome": {
     "branch": "wraggies-v3-mobile",
-    "status": "Approved Cape Home design direction. Initial implementation snapshot pending device review.",
+    "status": "Approved Cape Home design direction. Forward-facing companions pending device review.",
     "files": {
-      "mobile/AdventureHome.js": "95ff0dbba78b4b731b8b4c0774c2e31f45fd980f",
-      "mobile/CapeHome.js": "23ca23ac7ce7366628ce62ebabde564cd9a34ed6",
+      "mobile/AdventureHome.js": "e2291fda4eb7af4d96d1c4f9381330717c4044c9",
+      "mobile/CapeHome.js": "5ec41494c449596ec376c8701c4c0d5c901a8e56",
       "mobile/capeLayout.cjs": "8464f0a7201aac21a3ecf77cc9d71a3d84e2bb12",
       "mobile/assets/cape/balcony.webp": "e35b6e52bbc5abd0b2d16c7372edf2c43f12a8e0",
       "mobile/assets/cape/deck.webp": "23baf3f5d968bc68597d8e70a12e09e54fc36a43",
-      "mobile/assets/cape/rhino.webp": "cbd13f80f1bbdb7253d5377e7a8200cc3f9ecdc3"
+      "mobile/assets/cape/rhino.webp": "cbd13f80f1bbdb7253d5377e7a8200cc3f9ecdc3",
+      "mobile/BuddyPortrait.js": "f6ed11c3132de11af0c98a94b57e02e173728e98",
+      "mobile/assets/mascots/optimised/elephant-neutral.webp": "064423fdf8cfac5a120c4009d6d8b7a4e1d74a6d",
+      "mobile/assets/mascots/optimised/fox-neutral.webp": "4b584a539c495085021a6bf5eb17cbd8bcbfd062",
+      "mobile/assets/mascots/optimised/giraffe-neutral.webp": "1a26e96bc9a11941505a71648fee3f5b48ed3d0c",
+      "mobile/assets/mascots/optimised/lion-neutral.webp": "0a5a6a657b1377b948a30b8b6e102c5d87a83d44",
+      "mobile/assets/mascots/optimised/owl-neutral.webp": "ca6fabd7525c385faf55e64ef997cc4e05bf396f",
+      "mobile/assets/mascots/optimised/panda-neutral.webp": "6a21fdd125f5476f5dd26921ad42d483978fd55a",
+      "mobile/assets/mascots/optimised/penguin-neutral.webp": "2857e644da83de1c78d4569a062eccff364a335c",
+      "mobile/assets/mascots/optimised/rabbit-neutral.webp": "e3c46883616601ab9ec4d141cabf4c170f151155",
+      "mobile/assets/mascots/optimised/rhino-neutral.webp": "33c7b797a4997ae7e8e47bf5fa1284fd10cec538",
+      "mobile/assets/mascots/optimised/zebra-neutral.webp": "811fd4f6b091eef4adc92ff34223991d9baca990"
     }
   }
 }

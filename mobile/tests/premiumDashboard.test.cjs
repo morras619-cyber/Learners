@@ -5,7 +5,9 @@ const path = require("node:path");
 const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 test("premium dashboard keeps selected mascot, shared responsive grid and navigation", () => {
   const home = read("AdventureHome.js");
-  assert.match(home, /<Mascot\s+source=\{buddy\}/);
+  assert.match(home.slice(home.indexOf("function FlowingDashboard")), /<BuddyPortrait\s+buddy=\{buddy\}/);
+  assert.match(read("CapeHome.js"), /<BuddyPortrait\s+buddy=\{buddy\}/);
+  assert.match(read("BuddyPortrait.js"), /mascotExpression\(buddy, "neutral"\)/);
   assert.match(home, /<WoodenSign hanging/);
   assert.match(home, /<GradePlaque>/);
   assert.match(home, /<GoldButton onPress=\{\(\) => open\("practice"\)\}/);

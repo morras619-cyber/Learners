@@ -5,7 +5,7 @@ import { WRAGGIES } from "./brandTheme";
 import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel, useGraphicSurface } from "./PremiumUI";
 import { Ionicons } from "@expo/vector-icons";
 import { mascotExpression } from "./mascotAssets";
-import Mascot from "./Mascot";
+import BuddyPortrait from "./BuddyPortrait";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Image,
@@ -111,11 +111,9 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   };
   const challenge = active && (
     <View style={s.calendar}>
-      <Mascot
-        source={mascotExpression(
-          buddy,
-          answer !== null && answer === active[5] ? "excited" : "neutral",
-        )}
+      <BuddyPortrait
+        buddy={buddy}
+        excited={answer !== null && answer === active[5]}
         style={{ width: 80, height: 90, alignSelf: "center" }}
       />
       <Text style={s.label}>{active[lang ? 3 : 2]}</Text>
@@ -254,8 +252,8 @@ function FlowingDashboard({ lang, grade, name, buddy, centres, open, children })
           responsive.wide && !responsive.stacked && { height: 180 },
         ]}
       >
-        <Mascot
-          source={buddy}
+        <BuddyPortrait
+          buddy={buddy}
           style={[
             s.buddy,
             responsive.stacked && { width: 120, height: 130, marginBottom: 0 },

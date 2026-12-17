@@ -49,7 +49,9 @@ const faces = {
 const time = (value, toValue, duration) =>
   Animated.timing(value, { toValue, duration, useNativeDriver: true, isInteraction: false });
 const layer = { position: "absolute", width: "100%", height: "100%" };
-export default function BuddyPortrait({ buddy, style, excited = false, paused = false, gesture }) {
+export default function BuddyPortrait({
+  buddy, style, excited = false, paused = false, gesture, onError,
+}) {
   const face = faces[Object.keys(buddies).find((key) => buddies[key] === buddy)];
   const motion = useLearningMotion() && !paused;
   const [bob] = useState(() => new Animated.Value(0));
@@ -59,12 +61,14 @@ export default function BuddyPortrait({ buddy, style, excited = false, paused = 
     if (!motion) return;
     const breathe = Animated.loop(Animated.sequence([time(bob, -1.5, 1950), time(bob, 0, 1950)]));
     const lids = Animated.loop(
-      Animated.sequence([
-        Animated.delay(4100),
-        time(blink, 1, 65),
-        Animated.delay(55),
-        time(blink, 0, 90),
-      ]),
+      Animated.sequence(
+        [3100, 4900, 3750, 5500].flatMap((rest) => [
+          Animated.delay(rest),
+          time(blink, 1, 55),
+          Animated.delay(65),
+          time(blink, 0, 85),
+        ]),
+      ),
     );
     breathe.start();
     lids.start();
@@ -111,6 +115,7 @@ export default function BuddyPortrait({ buddy, style, excited = false, paused = 
         <Image
           accessible={false}
           source={mascotExpression(buddy, "neutral")}
+          onError={onError}
           resizeMode="contain"
           style={layer}
           fadeDuration={0}

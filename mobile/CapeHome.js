@@ -3,19 +3,19 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { PopPressable as Pressable } from "./PopPressable";
 import { buddies, mascotExpression } from "./mascotAssets";
+import BuddyPortrait from "./BuddyPortrait";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 
 const balcony = require("./assets/cape/balcony.webp");
 const deck = require("./assets/cape/deck.webp");
-const rhino = require("./assets/cape/rhino.webp");
 const calendar = require("./assets/adventure/plan.webp");
 
 function Greeting({ size, buddy, greeting, grade, onError }) {
-  const isRhino = buddy === buddies.rhino;
-  const portrait = isRhino ? rhino : mascotExpression(buddy, "neutral");
-  const asset = Image.resolveAssetSource(portrait);
-  const width = Math.min(size * 0.493, (size * 0.545 * asset.width) / asset.height);
+  const asset = Image.resolveAssetSource(mascotExpression(buddy, "neutral"));
+  const width = size * 0.493;
+  // The original rhino canvas has 31 extra transparent rows under the hoodie.
+  const hem = buddy === buddies.rhino ? width * (31 / 1312) : 0;
   return (
     <View style={{ height: (size * 2) / 3 }}>
       <Image
@@ -25,19 +25,24 @@ function Greeting({ size, buddy, greeting, grade, onError }) {
         resizeMode="stretch"
         style={s.backdrop}
       />
-      <Image
-        source={portrait}
-        onError={onError}
-        accessible={false}
-        resizeMode="contain"
+      {/* Keep the hem behind the railing throughout the breathing cycle. */}
+      <View
+        pointerEvents="none"
         style={{
           position: "absolute",
           left: size * 0.223 - width / 2,
+          bottom: size * 0.072,
           width,
           height: (width * asset.height) / asset.width,
-          bottom: size * (isRhino ? 0.033 : 0.072),
+          overflow: "hidden",
         }}
-      />
+      >
+        <BuddyPortrait
+          buddy={buddy}
+          onError={onError}
+          style={{ position: "absolute", bottom: -2 - hem, width, height: "100%" }}
+        />
+      </View>
       <View style={s.greeting}>
         <Text
           accessibilityRole="header"
