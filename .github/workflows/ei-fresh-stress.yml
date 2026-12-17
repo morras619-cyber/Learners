@@ -1,0 +1,29 @@
+name: EI prospective fresh synthetic stress
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei-fresh-stress.yml"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen candidate and simulator
+        run: git diff --exit-code 29c8a9eacfaabcd91c1866b7c1eba0dff6955b74 HEAD -- data src/simulation src/diagnosis src/learning/first-day scripts/review/ei3-investigation.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/ei-fresh-stress.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ei-fresh-stress
+          path: artifacts/ei-fresh-stress/
+      - run: cat artifacts/ei-fresh-stress/summary.json >> "$GITHUB_STEP_SUMMARY"
