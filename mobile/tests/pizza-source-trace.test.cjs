@@ -13,7 +13,7 @@ test("PS2B.2 every source reference resolves to the actual transcription objecti
   for(const x of trace.rows){
     const s=fs.readFileSync(path.join(root,x.transcription),"utf8");
     const t=s.slice(s.indexOf('code: "'+x.topicCode+'"'));
-    const objs=t.split("objectives: [")[1].split(/\n    \],/)[0];
+    const objs=t.split("objectives: [")[1].split(/\n {4}\],/)[0];
     const entries=[...objs.matchAll(/\bconcept:\s*("(?:[^"\\]|\\.)*")\s*,\s*text:\s*("(?:[^"\\]|\\.)*")\s*,\s*atpPage:\s*(\d+)/g)];
     const e=entries[Number(x.objectiveCode.slice(-2))-1];
     assert.ok(e,x.objectiveCode);assert.equal(JSON.parse(e[1]),x.objectiveConcept);assert.equal(JSON.parse(e[2]),x.objectiveText);assert.equal(+e[3],x.sourcePage);

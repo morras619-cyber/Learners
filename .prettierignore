@@ -15,6 +15,6 @@ data/simulation/hidden/teach-*.json
 
 # The native app and its review snapshots keep the mobile branch's exact bytes: mobile tests
 # freeze source text and registries (mobile/tests/*.test.cjs), and mobile has its own lint check.
-mobile/
-review/
-scripts/pizza-preview/
+/mobile/
+/review/
+/scripts/pizza-preview/

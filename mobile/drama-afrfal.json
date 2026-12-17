@@ -206,9 +206,9 @@
     "key": "t3-radio",
     "language": "af",
     "title": "Radiodrama: Die stem in die nag",
-    "text": "KARAKTERS: Anele (13), Jamie (13), Verteller\n\nKLANKEFFEK: Wind wat huil. 'n Deur wat kraak.\nVERTELLER: Dit is middernag in die ou skoolkoshuis. Anele en Jamie kan nie slaap nie.\nANELE: (fluister) Jamie ... hoor jy dit?\nKLANKEFFEK: Voetstappe in die gang. Stadig. Een, twee, drie.\nJAMIE: (bang) Dit kom van die solder af!\nANELE: Almal sê die koshuis spook. Kom ons gaan kyk.\nJAMIE: Is jy mal? Ek bly in my bed!\nKLANKEFFEK: 'n Swaar slag. Iets wat val.\nVERTELLER: Anele neem die flitslig en sluip die trappe op. Jamie volg, met die kombers om sy skouers.\nANELE: (hard) Wie is daar?\nKLANKEFFEK: 'n Kat wat miaau.\nJAMIE: (lag van verligting) Dis net Kaptein, die koshuiskat!\nANELE: En kyk ... hy het die ou boks met trofeë omgestamp.\nVERTELLER: Die volgende oggend het die koshuisvader die boks oopgemaak. Daarin was foto's van die eerste leerders in 1952, wat almal vergeet het.",
+    "text": "KARAKTERS: Anele (13), Jamie (13), Verteller\n\nKLANKEFFEK: Wind wat huil. 'n Deur wat kraak.\nVERTELLER: Dit is middernag in die ou skoolkoshuis. Anele en Jamie kan nie slaap nie.\nANELE: (fluister) Jamie ... hoor jy dit?\nKLANKEFFEK: Voetstappe in die gang. Stadig. Een, twee, drie.\nJAMIE: (bang) Dit kom van die solder af!\nANELE: Almal sê daar is iets snaaks op die solder. Kom ons gaan kyk.\nJAMIE: Is jy mal? Ek bly in my bed!\nKLANKEFFEK: 'n Swaar slag. Iets wat val.\nVERTELLER: Anele neem die flitslig en sluip die trappe op. Jamie volg, met die kombers om sy skouers.\nANELE: (hard) Wie is daar?\nKLANKEFFEK: 'n Kat wat miaau.\nJAMIE: (lag van verligting) Dis net Kaptein, die koshuiskat!\nANELE: En kyk ... hy het die ou boks met trofeë omgestamp.\nVERTELLER: Die volgende oggend het die koshuisvader die boks oopgemaak. Daarin was foto's van die eerste leerders in 1952, wat almal vergeet het.",
     "subtype": "radio",
-    "passageSha256": "9e565063323e682ab0473a540e0074a4ab94996cebe31e33bf7078c4ed5ee32b",
+    "passageSha256": "19ead9af21d2f98a8fc1719da828373d9bbe74a46218b8e9bab62ad477844c45",
     "questions": [
       {
         "id": "AFRFAL-G7-T3-02-01-Q2",
@@ -235,7 +235,7 @@
       {
         "id": "AFRFAL-G7-T3-02-01-Q1",
         "format": "choose_one",
-        "prompt": "Waarom het die radiodrama klankeffekte?",
+        "prompt": "Hoekom het die radiodrama klankeffekte?",
         "reason": "Presentation-sensitive question: retain original delivery"
       },
       {
@@ -255,6 +255,12 @@
         "format": "match",
         "prompt": "Pas elke karakter by sy beskrywing.",
         "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys die toneelaanwysing '(lag van verligting)' oor Ruan?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   },
@@ -264,14 +270,14 @@
     "key": "t3-toneel",
     "language": "af",
     "title": "Toneel uit 'Die erfenis'",
-    "text": "KARAKTERS: Ouma Mavis, Kagiso (12), Lindi (14)\n\n(Ouma se sitkamer. Op die tafel lê 'n ou, gekraakte kalbas.)\nLINDI: Ouma, waarom bewaar Ouma dié ou ding? Dit is mos stukkend.\nOUMA MAVIS: (tel dit versigtig op) Hierdie kalbas het my ouma se ouma gehad. Daarin het sy water van die rivier af gedra, elke dag, tien kilometer.\nKAGISO: Tien kilometer! Elke dag?\nOUMA MAVIS: Elke dag. Sodat haar kinders kon drink en skool toe gaan.\nLINDI: (stil) Ek kla as ek tien minute na die bus moet loop.\nOUMA MAVIS: (glimlag) Die kalbas is nie stukkend nie, my kind. Dit is vol: vol stories.\n(Kagiso neem die kalbas en hou dit soos 'n skat vas.)",
+    "text": "KARAKTERS: Ouma Mavis, Kagiso (12), Lindi (14)\n\n(Ouma se sitkamer. Op die tafel lê 'n ou, gekraakte kalbas.)\nLINDI: Ouma, hoekom bewaar Ouma dié ou ding? Dit is mos stukkend.\nOUMA MAVIS: (tel dit versigtig op) Hierdie kalbas het my ouma se ouma gehad. Daarin het sy water van die rivier af gedra, elke dag, tien kilometer.\nKAGISO: Tien kilometer! Elke dag?\nOUMA MAVIS: Elke dag. Sodat haar kinders kon drink en skool toe gaan.\nLINDI: (stil) Ek kla as ek tien minute na die bus moet loop.\nOUMA MAVIS: (glimlag) Die kalbas is nie stukkend nie, my kind. Dit is vol: vol stories.\n(Kagiso neem die kalbas en hou dit soos 'n skat vas.)",
     "subtype": "stage",
-    "passageSha256": "f77501ce5a73e5c4c155810923109a0e0bc6fe7ad24997ae26fae216bd86ce3e",
+    "passageSha256": "f25020b527fb2104f8ac32b837507aebd5a965e823011d1b0a986cb510e12891",
     "questions": [
       {
         "id": "AFRFAL-G7-T3-02-03-Q1",
         "format": "choose_one",
-        "prompt": "Waarom bewaar Ouma Mavis die ou kalbas?"
+        "prompt": "Hoekom bewaar Ouma Mavis die ou kalbas?"
       },
       {
         "id": "AFRFAL-G7-T3-02-03-Q2",
@@ -294,14 +300,26 @@
       {
         "id": "AFRFAL-G7-T3-02-03-W1",
         "format": "written",
-        "prompt": "Waarom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
+        "prompt": "Hoekom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
         "reason": "Written or unsupported response"
       },
       {
         "id": "AFRFAL-G7-T3-02-03-W2",
         "format": "written",
-        "prompt": "Wat is die woorde tussen hakies in die toneel, en waarom is hulle daar?",
+        "prompt": "Wat is die woorde tussen hakies in die toneel, en hoekom is hulle daar?",
         "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe ver moes die eerste eienaar van die kalbas elke dag met water loop?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Hersiening: Waar speel die toneel 'Die erfenis' af?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   }

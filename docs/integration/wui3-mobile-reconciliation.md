@@ -83,3 +83,58 @@ The BMR7 workflow itself runs only on `integration` and `learners-mobile-develop
 does not run on the candidate. Before the candidate goes to integration (WUI6), the mobile
 owner refreshes the 7 snapshots and the RG2 freeze for integration's text, and retires the
 ledger. Until then this is an open item, not a pass.
+
+## WUI3R: reading reconciliation done on the candidate (founder, 17 December 2026)
+
+The founder moved mobile and backend development to Claude and removed the wait for Astra.
+The open items above are now closed on the candidate. Integration's question bank stays the
+single source; nothing in `data/questions` changed and no question ID was removed.
+
+**Reading snapshots.** The 7 Afrikaans FAL Grade 7 story and drama snapshots (VERHAAL,
+ROMAN, VERHAAL2, T2-ROMAN, VOLKSVERHAAL, RADIO, TONEEL) plus 3 Afrikaans HL Grade 6 story
+snapshots and 2 newspaper entries now carry integration's title and text. Script:
+`docs/integration/wui3r/refresh-reading-snapshots.cjs` (repeatable; a second run changes
+nothing). Templates, layouts, illustrations, artwork links and character names are unchanged.
+Every question that already had the new layout keeps it (story 1,458, drama 91 eligible).
+The 15 questions integration added to those passages after the presentation review (3 drama,
+7 story, 5 poetry) keep the existing renderer, marked "held", until a visual review.
+
+**BMR3 variants retired.** `mobile/bmr3ReadingVariants.json` held integration's corrected
+text as a side copy. The main snapshots now carry that text, so the side copy is empty and the
+script first checked that every variant matched the refreshed snapshot exactly. Keeping both
+would make the app find two matches and fall back to the plain layout.
+
+**RG2 registry.** `docs/integration/wui3r/reconcile-rg2.cjs` re-fingerprinted the 26 records
+whose text or questions changed on integration (19 Afrikaans FAL Grade 7, 7 Afrikaans HL Grade
+6). Each keeps its previous fingerprints under `integrationReconciliation`. No genre changed:
+the edits were wording fixes. The 11 Afrikaans FAL Grade 7 passages that exist only on
+integration are registered separately in `rg2/integration-additions.json`, marked "pending
+independent review" (ChatGPT genre review) and not eligible for a new layout. The freeze file
+records the change as an amendment. `verify.cjs` and `verify-freeze.cjs` still check every
+passage, question and artwork link.
+
+**BMR7 ledger retired.** The 17 exceptions described differences between two copies of the
+bank that no longer exist. They are kept under `retiredExceptions` for the record; the ledger
+check now requires zero differences, which is stricter than before.
+
+**BMR6 connected reading.** The test now takes its two Grade 7 passages (VERHAAL, RADIO) from
+the main snapshots instead of the retired variants. It still round-trips them through the
+real API and database.
+
+**Tooling.** Mobile dev dependencies installed (`npm ci --include=dev`), which fixed the 4
+ESLint configuration tests. 9 lint errors inherited from the mobile branches were fixed
+(`PopPressable.js` hook rules, one regex). `.prettierignore` entries are now anchored to the
+repository root, so `docs/mobile` and `docs/review` are format-checked again.
+
+**Dedicated check.** `.github/workflows/candidate-mobile-verification.yml` runs on pushes to
+`wraggies-unified-candidate` and pull requests into integration. It runs the RG2 checks, the
+BMR7 drift guard and ledger, mobile lint and tests, an offline app bundle for iOS and Android,
+the marking lock and the BMR6 test on a throwaway local database. It has no secrets, no Expo
+account and no deployment; `workflow-safety.test.ts` enforces that.
+
+Results (local): mobile 267/267, lint clean, BMR7 drift guard 6/6, ledger 73 identical and 0
+differences, RG2 integrity and freeze pass, marking lock pass, BMR6 2/2, root quick checks
+(format, lint, types, 2,708 unit tests) pass.
+
+Waiting on others: ChatGPT genre review of the 11 additions; visual review of the 15 held
+questions. Astra's unpublished work is reviewed for compatibility when it arrives.

@@ -99,6 +99,18 @@ describe("GitHub workflows cannot reach secrets or the hosted database from isol
     expect(urls.length).toBeGreaterThan(0);
     for (const u of urls) expect(new URL(u).hostname).toBe("localhost");
   });
+
+  // WUI3R (founder, 17 December 2026): the candidate's own mobile check verifies only.
+  it("the candidate mobile verification uses no secrets, no deployment and only a local database", () => {
+    const w = readFileSync(`${DIR}/candidate-mobile-verification.yml`, "utf8");
+    expect(w).not.toMatch(/secrets\./);
+    expect(w).not.toMatch(/EXPO_TOKEN|VERCEL|vercel|eas (build|submit|update)|prisma migrate/);
+    expect(w).toMatch(/^permissions:\n {2}contents: read$/m);
+    expect(w).toMatch(/persist-credentials: false/);
+    const urls = w.match(/postgres(ql)?:\/\/[^\s"']+/g) ?? [];
+    expect(urls.length).toBeGreaterThan(0);
+    for (const u of urls) expect(new URL(u).hostname).toBe("localhost");
+  });
 });
 
 describe("the required check for integration and main cannot be met by a light or skipped run", () => {

@@ -8,7 +8,16 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const hash = (v) => crypto.createHash("sha256").update(JSON.stringify(v), "utf8").digest("hex");
 const auditDir = "docs/mobile/reading-genre-audit/rg2";
 const subjects = ["afrfal", "engfal", "enghl", "afrhl"];
-const records = subjects.flatMap((s) => read(auditDir + "/" + s + ".json").records);
+const frozenRecords = subjects.flatMap((s) => read(auditDir + "/" + s + ".json").records);
+// WUI3R: passages added to the authoritative bank after the RG2C freeze. Registered (fingerprints
+// checked below) but pending independent genre review and outside every presentation rollout.
+const additions = read(auditDir + "/integration-additions.json").records;
+for (const r of additions) {
+  assert.equal(r.verification, "integration_reconciled_pending_review", r.passageId);
+  assert.equal(r.review, "genre_classified_pending_independent_review", r.passageId);
+  assert.equal(r.illustration, null, r.passageId);
+}
+const records = [...frozenRecords, ...additions];
 const sourcePaths = subjects.flatMap((s) =>
   fs
     .readdirSync(path.join(root, "data/questions", s))
@@ -66,8 +75,11 @@ for (const [source, bank] of banks)
         assert.ok(identities.has(identity(source, key, language)), source + " " + key);
       }
 assert.equal(sourceCount, records.length);
-assert.equal(records.length, 847);
-assert.equal(qids.size, 3867);
+// RG2C froze 847 passages and 3867 question IDs. WUI3R: integration adds 11 passages (27 questions)
+// and 25 questions linked to existing passages.
+assert.equal(frozenRecords.length, 847);
+assert.equal(additions.length, 11);
+assert.equal(qids.size, 3867 + 27 + 25);
 const art = read("mobile/storyIllustrationRegistry.json");
 for (const a of art) {
   const r = records.find(
@@ -81,6 +93,7 @@ for (const a of art) {
 assert.equal(art.length, 31);
 console.log("RG2A integrity verified:", {
   passages: records.length,
+  pendingIndependentReview: additions.length,
   questionIds: qids.size,
   artwork: art.length,
 });

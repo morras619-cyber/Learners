@@ -6332,7 +6332,7 @@
     {
       "passageId": "AFRFAL-G7-CORE-T1-VERHAAL-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-verhaal",
       "language": "af",
       "title": "Die fiets",
@@ -6345,7 +6345,8 @@
         "AFRFAL-G7-T1-02-01-Q3",
         "AFRFAL-G7-T1-02-01-Q4",
         "AFRFAL-G7-T1-02-01-Q5",
-        "AFRFAL-G7-T3-02-04-Q1"
+        "AFRFAL-G7-T3-02-04-Q1",
+        "AFRFAL-G7-T4-02-04-Q6"
       ],
       "writtenQuestionIds": [
         "AFRFAL-G7-T1-02-01-W1",
@@ -6355,7 +6356,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "39b48b6a178f83a34f5fc25c008d6406a1fdd6ce38d26b1a5b8017d74bbb7000",
-      "questionSetSha256": "aaafccbcb7d36d7bcfafa8ecee051c785edb32f85bb5edd98b5e775b6bee18b9",
+      "questionSetSha256": "20de60c1b77a3072bf7982d6c47c4b739d0e26883fe1ab8ed66f57a54839dc71",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6382,6 +6383,10 @@
           "id": "AFRFAL-G7-T3-02-04-Q1"
         },
         {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q6"
+        },
+        {
           "source": "data/questions/afrfal/grade7-written.json",
           "id": "AFRFAL-G7-T1-02-01-W1"
         },
@@ -6402,12 +6407,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T4-02-04-Q6"],
+        "previousTitle": "Die fiets",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "39b48b6a178f83a34f5fc25c008d6406a1fdd6ce38d26b1a5b8017d74bbb7000",
+        "previousQuestionSetSha256": "aaafccbcb7d36d7bcfafa8ecee051c785edb32f85bb5edd98b5e775b6bee18b9"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-gedig",
       "language": "af",
       "title": "Ma se kombuis",
@@ -6418,13 +6434,16 @@
         "AFRFAL-G7-T1-02-02-Q1",
         "AFRFAL-G7-T1-02-02-Q2",
         "AFRFAL-G7-T1-02-02-Q3",
-        "AFRFAL-G7-T4-02-04-Q2"
+        "AFRFAL-G7-T1-02-02-Q6",
+        "AFRFAL-G7-T1-02-02-Q8",
+        "AFRFAL-G7-T4-02-04-Q2",
+        "AFRFAL-G7-T4-02-04-Q8"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-02-W1"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "a3e7d173fb252c3619268adfdb28e8553342fb3c86a9e6549bbd19d94565ef2d",
-      "questionSetSha256": "a7b138f26d8d58cafbd52cd44fdbe567da3ca9a806ecabb1cc82b3142834c93e",
+      "questionSetSha256": "0e4f681aad621fd2d89236aa7e9195aa4ec6e3380b9db9eb5ab65da947c3b3ae",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6440,7 +6459,19 @@
         },
         {
           "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-02-Q6"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-02-Q8"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T4-02-04-Q2"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q8"
         },
         {
           "source": "data/questions/afrfal/grade7-written.json",
@@ -6455,24 +6486,44 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [
+          "AFRFAL-G7-T1-02-02-Q6",
+          "AFRFAL-G7-T1-02-02-Q8",
+          "AFRFAL-G7-T4-02-04-Q8"
+        ],
+        "previousTitle": "Ma se kombuis",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "a3e7d173fb252c3619268adfdb28e8553342fb3c86a9e6549bbd19d94565ef2d",
+        "previousQuestionSetSha256": "a7b138f26d8d58cafbd52cd44fdbe567da3ca9a806ecabb1cc82b3142834c93e"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-STROKIE-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-strokie",
       "language": "af",
       "title": "Strokiesprent: Die selfie",
       "genre": "comic",
       "subtype": null,
       "review": "genre_reviewed_not_runtime_approved",
-      "questionIds": ["AFRFAL-G7-T1-02-02-Q4", "AFRFAL-G7-T1-02-02-Q5", "AFRFAL-G7-T4-02-04-Q3"],
+      "questionIds": [
+        "AFRFAL-G7-T1-02-02-Q4",
+        "AFRFAL-G7-T1-02-02-Q5",
+        "AFRFAL-G7-T1-02-02-Q7",
+        "AFRFAL-G7-T4-02-04-Q3"
+      ],
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-02-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "e1a5c55b9d46e8f4d67d9d4766a3758fdebb6387a364eb6e02ef988a6fea00dd",
-      "questionSetSha256": "2ac3a4f5048362da12da0f05f94c8271dfbe5eafee3574cd6dc4007a2f62b899",
+      "questionSetSha256": "4eacbd683b1bb7d83169072c7b9f49052e9f4b3fbcd499c575ba008f4a83de9f",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6481,6 +6532,10 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T1-02-02-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-02-Q7"
         },
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6499,12 +6554,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T1-02-02-Q7"],
+        "previousTitle": "Strokiesprent: Die selfie",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "e1a5c55b9d46e8f4d67d9d4766a3758fdebb6387a364eb6e02ef988a6fea00dd",
+        "previousQuestionSetSha256": "2ac3a4f5048362da12da0f05f94c8271dfbe5eafee3574cd6dc4007a2f62b899"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-ROMAN-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-roman",
       "language": "af",
       "title": "Uit die roman 'Die laaste span'",
@@ -6517,13 +6583,17 @@
         "AFRFAL-G7-T1-02-03-Q3",
         "AFRFAL-G7-T1-02-03-Q4",
         "AFRFAL-G7-T1-02-03-Q5",
+        "AFRFAL-G7-T1-02-03-Q6",
+        "AFRFAL-G7-T1-02-03-Q7",
+        "AFRFAL-G7-T1-02-03-Q8",
+        "AFRFAL-G7-T3-02-04-Q8",
         "AFRFAL-G7-T4-02-04-Q1"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-03-W1", "AFRFAL-G7-T1-02-03-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "f2a4bd9dae8f11c2c0ebd1cf1e51f2910e668f01fccdae575a437b68418d4c3f",
-      "questionSetSha256": "29a0da03d9e0938f2c7c8c28a2ede624af47b1dcfc2e40e2ac8bb4e5e4ff5e46",
+      "passageSha256": "3963be2b909b8344098ba842f246d1055ca402eace54a06d48728d0f0a2d17f2",
+      "questionSetSha256": "77221e22d2603feeb0c40695e0846f7f404995b8493872e11b138d125275d746",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6547,6 +6617,22 @@
         },
         {
           "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-03-Q6"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-03-Q7"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-03-Q8"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-04-Q8"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T4-02-04-Q1"
         },
         {
@@ -6566,12 +6652,28 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": [
+          "AFRFAL-G7-T1-02-03-Q6",
+          "AFRFAL-G7-T1-02-03-Q7",
+          "AFRFAL-G7-T1-02-03-Q8",
+          "AFRFAL-G7-T3-02-04-Q8"
+        ],
+        "previousTitle": "Uit die roman 'Die laaste span'",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "f2a4bd9dae8f11c2c0ebd1cf1e51f2910e668f01fccdae575a437b68418d4c3f",
+        "previousQuestionSetSha256": "29a0da03d9e0938f2c7c8c28a2ede624af47b1dcfc2e40e2ac8bb4e5e4ff5e46"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-VERHAAL2-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-verhaal2",
       "language": "af",
       "title": "Ouma se resep",
@@ -6584,13 +6686,14 @@
         "AFRFAL-G7-T1-02-04-Q3",
         "AFRFAL-G7-T1-02-04-Q4",
         "AFRFAL-G7-T1-02-04-Q5",
+        "AFRFAL-G7-T1-02-04-Q6",
         "AFRFAL-G7-T3-02-04-Q4"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-04-W1", "AFRFAL-G7-T1-02-04-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "99df27c1faf0eb4989184136d62e78e8eb89cdbdd569112762b6ce092b4b603b",
-      "questionSetSha256": "5befdc64977f1c3bbb958c3422fb5107e71e11afcd7e37a71269fde67b012572",
+      "passageSha256": "fbaa8017bd61b2f4fa27288c88f73c0bca05013a26db57a9923868f241427f2d",
+      "questionSetSha256": "dafda6940d2976a3a57151899810dee52f1576ee0b1d5b799691cadaefc00e56",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6614,6 +6717,10 @@
         },
         {
           "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T1-02-04-Q6"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T3-02-04-Q4"
         },
         {
@@ -6633,12 +6740,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T1-02-04-Q6"],
+        "previousTitle": "Ouma se resep",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "99df27c1faf0eb4989184136d62e78e8eb89cdbdd569112762b6ce092b4b603b",
+        "previousQuestionSetSha256": "5befdc64977f1c3bbb958c3422fb5107e71e11afcd7e37a71269fde67b012572"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T1-ARTIKEL-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t1-artikel",
       "language": "af",
       "title": "Skermtyd: is dit regtig so sleg?",
@@ -6655,8 +6773,8 @@
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-05-W1", "AFRFAL-G7-T1-02-05-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "48b269b3e101782a56c4b416598f2119854b771fe31e2e800c2c349077d0a361",
-      "questionSetSha256": "8e5d952c45e77a4c9554bbcf8e8b2f3a65e0b21063c34b16531e94062c8c1c02",
+      "passageSha256": "bfde96e3bc37bba854f84dc2e763ca2f609cdff1c09ec0bcac2377776556a17d",
+      "questionSetSha256": "9f9bceec3bb9946827863a858ca0f1f6a35a0c5d1d00a2cc2c3a5c3af3ba5621",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6695,12 +6813,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Explicit magazine byline and reasoned personal viewpoint; retain magazine primary genre.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Skermtyd: is dit regtig so sleg?",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "48b269b3e101782a56c4b416598f2119854b771fe31e2e800c2c349077d0a361",
+        "previousQuestionSetSha256": "8e5d952c45e77a4c9554bbcf8e8b2f3a65e0b21063c34b16531e94062c8c1c02"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-PLAKKAAT-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t2-plakkaat",
       "language": "af",
       "title": "Advertensie: SUPERSAP",
@@ -6712,13 +6841,15 @@
         "AFRFAL-G7-T2-02-01-Q2",
         "AFRFAL-G7-T2-02-01-Q3",
         "AFRFAL-G7-T2-02-01-Q4",
-        "AFRFAL-G7-T2-02-01-Q5"
+        "AFRFAL-G7-T2-02-01-Q5",
+        "AFRFAL-G7-T2-02-01-Q8",
+        "AFRFAL-G7-T4-02-04-Q7"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T2-02-01-W1", "AFRFAL-G7-T2-02-01-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "a6fdb225aed19044fb280bd9964289a2111af98ceabd13896376798e89b881fc",
-      "questionSetSha256": "52c2b30bf842a2fcecc4320266592e57c96b0e3cf79652289ad9feb4f87f7ba5",
+      "questionSetSha256": "ffe0f5c0676685d1ff456107c069eceed753dc9f615bde1a950cebc4d70d5f7f",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6741,6 +6872,14 @@
           "id": "AFRFAL-G7-T2-02-01-Q5"
         },
         {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T2-02-01-Q8"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-04-Q7"
+        },
+        {
           "source": "data/questions/afrfal/grade7-written.json",
           "id": "AFRFAL-G7-T2-02-01-W1"
         },
@@ -6757,24 +6896,40 @@
       "runtimeEligible": false,
       "semanticDecision": "Product promotion with explicit visual layout, persuasive claims and small-print disclaimer.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T2-02-01-Q8", "AFRFAL-G7-T4-02-04-Q7"],
+        "previousTitle": "Advertensie: SUPERSAP",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "a6fdb225aed19044fb280bd9964289a2111af98ceabd13896376798e89b881fc",
+        "previousQuestionSetSha256": "52c2b30bf842a2fcecc4320266592e57c96b0e3cf79652289ad9feb4f87f7ba5"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-INSTRUKSIE-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t2-instruksie",
       "language": "af",
       "title": "Hoe om 'n groentetuin in 'n bak te plant",
       "genre": "instructions",
       "subtype": null,
       "review": "genre_reviewed_not_runtime_approved",
-      "questionIds": ["AFRFAL-G7-T2-02-02-Q1", "AFRFAL-G7-T2-02-02-Q2", "AFRFAL-G7-T2-02-02-Q3"],
+      "questionIds": [
+        "AFRFAL-G7-T2-02-02-Q1",
+        "AFRFAL-G7-T2-02-02-Q2",
+        "AFRFAL-G7-T2-02-02-Q3",
+        "AFRFAL-G7-T2-02-02-Q6"
+      ],
       "writtenQuestionIds": ["AFRFAL-G7-T2-02-02-W1", "AFRFAL-G7-T2-02-02-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "185b58403eec64e81adcd6c4689435c6f6bc200e4a4593f97bdeac4297cb8f3a",
-      "questionSetSha256": "58e89ae4e53114b36e5335a4d3b5ea224c4d3459f6eb9b1c86423e7d57bec730",
+      "questionSetSha256": "b8a5d7c17683ae203dbff5dc5cae3917a1ea948aa67c73cc4e0f7b1f1f5f0ff3",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6787,6 +6942,10 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T2-02-02-Q3"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T2-02-02-Q6"
         },
         {
           "source": "data/questions/afrfal/grade7-written.json",
@@ -6805,24 +6964,41 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T2-02-02-Q6"],
+        "previousTitle": "Hoe om 'n groentetuin in 'n bak te plant",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "185b58403eec64e81adcd6c4689435c6f6bc200e4a4593f97bdeac4297cb8f3a",
+        "previousQuestionSetSha256": "58e89ae4e53114b36e5335a4d3b5ea224c4d3459f6eb9b1c86423e7d57bec730"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t2-gedig",
       "language": "af",
       "title": "Die taxi",
       "genre": "poetry",
       "subtype": null,
       "review": "genre_reviewed_not_runtime_approved",
-      "questionIds": ["AFRFAL-G7-T2-02-02-Q4", "AFRFAL-G7-T2-02-02-Q5", "AFRFAL-G7-T4-02-04-Q4"],
+      "questionIds": [
+        "AFRFAL-G7-T2-02-02-Q4",
+        "AFRFAL-G7-T2-02-02-Q5",
+        "AFRFAL-G7-T2-02-02-Q7",
+        "AFRFAL-G7-T2-02-02-Q8",
+        "AFRFAL-G7-T4-02-04-Q4"
+      ],
       "writtenQuestionIds": ["AFRFAL-G7-T2-02-02-W3"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "0972214b97c0050005f24e61faf156c5d26f3da590817019592d7be036910d78",
-      "questionSetSha256": "f97320a6be0b90808adb4540650f621a8a72418cd1221300e7e342740c7acf24",
+      "questionSetSha256": "09793fbb886bab65ebe83ae86d27c9d62d6844449b644fad289c503486d9c139",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6831,6 +7007,14 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T2-02-02-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T2-02-02-Q7"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T2-02-02-Q8"
         },
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6849,12 +7033,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T2-02-02-Q7", "AFRFAL-G7-T2-02-02-Q8"],
+        "previousTitle": "Die taxi",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "0972214b97c0050005f24e61faf156c5d26f3da590817019592d7be036910d78",
+        "previousQuestionSetSha256": "f97320a6be0b90808adb4540650f621a8a72418cd1221300e7e342740c7acf24"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-ROMAN-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t2-roman",
       "language": "af",
       "title": "Uit die roman 'Seun van die see'",
@@ -6873,8 +7068,8 @@
       "writtenQuestionIds": ["AFRFAL-G7-T2-02-03-W1", "AFRFAL-G7-T2-02-03-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "154f880f23ecf01a1060bc1d9f773b82d3c8a022a664ca2fcc76ca9c248a12e7",
-      "questionSetSha256": "8da979ebcf1b06eb37677abcf8bf8dad520308a6ac6eac943668f6ccc8235618",
+      "passageSha256": "f8f52637bf2bdd7516b5100a1d38afa670c61ff41b93a487bc8588eaea2c12ef",
+      "questionSetSha256": "c4cf5b5c6a2675ba180a94aad42318a77c9e3312562b9ad27129194e64a849ea",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6921,12 +7116,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Uit die roman 'Seun van die see'",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "154f880f23ecf01a1060bc1d9f773b82d3c8a022a664ca2fcc76ca9c248a12e7",
+        "previousQuestionSetSha256": "8da979ebcf1b06eb37677abcf8bf8dad520308a6ac6eac943668f6ccc8235618"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T2-VORM-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t2-vorm",
       "language": "af",
       "title": "Aansoekvorm: Skoolkoor",
@@ -6938,13 +7144,14 @@
         "AFRFAL-G7-T2-02-04-Q2",
         "AFRFAL-G7-T2-02-04-Q3",
         "AFRFAL-G7-T2-02-04-Q4",
-        "AFRFAL-G7-T2-02-04-Q5"
+        "AFRFAL-G7-T2-02-04-Q5",
+        "AFRFAL-G7-T2-02-04-Q6"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T2-02-04-W1", "AFRFAL-G7-T2-02-04-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "d5f2e96827d1bae13aca44fbbfd2d3a484f587a506531a3bc39553ce9bac0dd3",
-      "questionSetSha256": "85067372e71454fae104618bec20157170a22e1d689c153101700dad66a1ce9b",
+      "passageSha256": "0d9b9ac51d9fed172ed41dcfb571c8061a2433c54bb0c75d13db88b468086fa4",
+      "questionSetSha256": "57c398be5ce8c4dcabcf3a4bbe4ac27f730d7b8942f90c19f9c5b496c60b7bbb",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -6967,6 +7174,10 @@
           "id": "AFRFAL-G7-T2-02-04-Q5"
         },
         {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T2-02-04-Q6"
+        },
+        {
           "source": "data/questions/afrfal/grade7-written.json",
           "id": "AFRFAL-G7-T2-02-04-W1"
         },
@@ -6983,12 +7194,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Structured choir membership application with fields, options and parental consent; reading only.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T2-02-04-Q6"],
+        "previousTitle": "Aansoekvorm: Skoolkoor",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "d5f2e96827d1bae13aca44fbbfd2d3a484f587a506531a3bc39553ce9bac0dd3",
+        "previousQuestionSetSha256": "85067372e71454fae104618bec20157170a22e1d689c153101700dad66a1ce9b"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-RADIO-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t3-radio",
       "language": "af",
       "title": "Radiodrama: Die stem in die nag",
@@ -7001,13 +7223,14 @@
         "AFRFAL-G7-T3-02-01-Q3",
         "AFRFAL-G7-T3-02-01-Q4",
         "AFRFAL-G7-T3-02-01-Q5",
+        "AFRFAL-G7-T3-02-01-Q6",
         "AFRFAL-G7-T3-02-04-Q2"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T3-02-01-W1", "AFRFAL-G7-T3-02-01-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "9e565063323e682ab0473a540e0074a4ab94996cebe31e33bf7078c4ed5ee32b",
-      "questionSetSha256": "7022ce742e6e20758c63c91332b67f83eeafd149815390b5c89c7360b6ebf9cb",
+      "passageSha256": "19ead9af21d2f98a8fc1719da828373d9bbe74a46218b8e9bab62ad477844c45",
+      "questionSetSha256": "e9231a5375665dc8d839c55062d79b2e86eb47ea7037fa25dee0ceaaa788b8f7",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7028,6 +7251,10 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T3-02-01-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-01-Q6"
         },
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7056,12 +7283,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T3-02-01-Q6"],
+        "previousTitle": "Radiodrama: Die stem in die nag",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "9e565063323e682ab0473a540e0074a4ab94996cebe31e33bf7078c4ed5ee32b",
+        "previousQuestionSetSha256": "7022ce742e6e20758c63c91332b67f83eeafd149815390b5c89c7360b6ebf9cb"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-VOLKSVERHAAL-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t3-volksverhaal",
       "language": "af",
       "title": "Die jakkals en die wolf se stryd oor die vis",
@@ -7073,13 +7311,14 @@
         "AFRFAL-G7-T3-02-02-Q2",
         "AFRFAL-G7-T3-02-02-Q3",
         "AFRFAL-G7-T3-02-02-Q4",
+        "AFRFAL-G7-T3-02-02-Q5",
         "AFRFAL-G7-T3-02-04-Q3"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T3-02-02-W1"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "42186a45d7db38a29b671c733b5ee528eb42865b68a229beeb470893ba548e56",
-      "questionSetSha256": "4534618d28a515c8f134610346e46e84429c1a4989e95520706e20d489ec68db",
+      "passageSha256": "c32a7cadd5586513bf99907744f5f6b91b80a0cf65cc664b8234d053a6d2c97b",
+      "questionSetSha256": "37f822e452fa89e947c8fc8f1ae5e794efe341ec14a6d3217233e9aeaec44755",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7099,6 +7338,10 @@
         },
         {
           "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-02-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T3-02-04-Q3"
         },
         {
@@ -7114,12 +7357,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Talking animals and a concluding moral; linked revision question expressly identifies fable.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T3-02-02-Q5"],
+        "previousTitle": "Die jakkals en die wolf se stryd oor die vis",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "42186a45d7db38a29b671c733b5ee528eb42865b68a229beeb470893ba548e56",
+        "previousQuestionSetSha256": "4534618d28a515c8f134610346e46e84429c1a4989e95520706e20d489ec68db"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-TONEEL-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t3-toneel",
       "language": "af",
       "title": "Toneel uit 'Die erfenis'",
@@ -7130,13 +7384,15 @@
         "AFRFAL-G7-T3-02-03-Q1",
         "AFRFAL-G7-T3-02-03-Q2",
         "AFRFAL-G7-T3-02-03-Q3",
-        "AFRFAL-G7-T3-02-03-Q4"
+        "AFRFAL-G7-T3-02-03-Q4",
+        "AFRFAL-G7-T3-02-03-Q5",
+        "AFRFAL-G7-T3-02-04-Q6"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T3-02-03-W1", "AFRFAL-G7-T3-02-03-W2"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "f77501ce5a73e5c4c155810923109a0e0bc6fe7ad24997ae26fae216bd86ce3e",
-      "questionSetSha256": "36a06b3258e6e8b42c8a8fa15bed632629c936f1b4dc468a8508af6e5fb0f513",
+      "passageSha256": "f25020b527fb2104f8ac32b837507aebd5a965e823011d1b0a986cb510e12891",
+      "questionSetSha256": "ecad6bf52f1200a86dd13d3bfd59e087d96318c95a6b3eeaca6e78bd0c978485",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7155,6 +7411,14 @@
           "id": "AFRFAL-G7-T3-02-03-Q4"
         },
         {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-03-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-04-Q6"
+        },
+        {
           "source": "data/questions/afrfal/grade7-written.json",
           "id": "AFRFAL-G7-T3-02-03-W1"
         },
@@ -7171,12 +7435,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T3-02-03-Q5", "AFRFAL-G7-T3-02-04-Q6"],
+        "previousTitle": "Toneel uit 'Die erfenis'",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "f77501ce5a73e5c4c155810923109a0e0bc6fe7ad24997ae26fae216bd86ce3e",
+        "previousQuestionSetSha256": "36a06b3258e6e8b42c8a8fa15bed632629c936f1b4dc468a8508af6e5fb0f513"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t3-infografika",
       "language": "af",
       "title": "Infografika: Water in Suid-Afrika",
@@ -7188,13 +7463,14 @@
         "AFRFAL-G7-T3-02-05-Q2",
         "AFRFAL-G7-T3-02-05-Q3",
         "AFRFAL-G7-T3-02-05-Q4",
-        "AFRFAL-G7-T3-02-05-Q5"
+        "AFRFAL-G7-T3-02-05-Q5",
+        "AFRFAL-G7-T3-02-05-Q6"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T3-02-05-W1"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "cac3e2c4ade9c598dc6021d14e68205a8a6c6f3c93796e6f817e25802a26c56d",
-      "questionSetSha256": "3ccc1ea26091392e991743dafbf45b11c967601654234457774359457a2ad6da",
+      "questionSetSha256": "2687e7a0a5001e21e8ad2419547a504a9850d8ccf2b5303e9135f440f86067aa",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7215,6 +7491,10 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T3-02-05-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T3-02-05-Q6"
         },
         {
           "source": "data/questions/afrfal/grade7-written.json",
@@ -7241,12 +7521,23 @@
           "startParagraph": 7,
           "endParagraph": 7
         }
-      ]
+      ],
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T3-02-05-Q6"],
+        "previousTitle": "Infografika: Water in Suid-Afrika",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "cac3e2c4ade9c598dc6021d14e68205a8a6c6f3c93796e6f817e25802a26c56d",
+        "previousQuestionSetSha256": "3ccc1ea26091392e991743dafbf45b11c967601654234457774359457a2ad6da"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-KAART-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t4-kaart",
       "language": "af",
       "title": "Kaart van die skoolkamp",
@@ -7258,13 +7549,16 @@
         "AFRFAL-G7-T4-02-01-Q2",
         "AFRFAL-G7-T4-02-01-Q3",
         "AFRFAL-G7-T4-02-01-Q4",
-        "AFRFAL-G7-T4-02-01-Q5"
+        "AFRFAL-G7-T4-02-01-Q5",
+        "AFRFAL-G7-T4-02-01-Q6",
+        "AFRFAL-G7-T4-02-01-Q7",
+        "AFRFAL-G7-T4-02-01-Q8"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T4-02-01-W1"],
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "1e4c2569f1697eb40890d254e1cb3b1ea78577e5c70b467667bbb40debff6806",
-      "questionSetSha256": "730ed26c6759caa1446961480a60ddf8b6ee65dcfb7425469cde153abed8b849",
+      "questionSetSha256": "9bd62af52b2b80869d933ed90aa59d43e0e965f74e7b013a096a74503c832a28",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7285,6 +7579,18 @@
         {
           "source": "data/questions/afrfal/grade7.json",
           "id": "AFRFAL-G7-T4-02-01-Q5"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-01-Q6"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-01-Q7"
+        },
+        {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-01-Q8"
         },
         {
           "source": "data/questions/afrfal/grade7-written.json",
@@ -7311,12 +7617,27 @@
           "startParagraph": 2,
           "endParagraph": 2
         }
-      ]
+      ],
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [
+          "AFRFAL-G7-T4-02-01-Q6",
+          "AFRFAL-G7-T4-02-01-Q7",
+          "AFRFAL-G7-T4-02-01-Q8"
+        ],
+        "previousTitle": "Kaart van die skoolkamp",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "1e4c2569f1697eb40890d254e1cb3b1ea78577e5c70b467667bbb40debff6806",
+        "previousQuestionSetSha256": "730ed26c6759caa1446961480a60ddf8b6ee65dcfb7425469cde153abed8b849"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-NOTULE-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t4-notule",
       "language": "af",
       "title": "Notule van die leerderraadsvergadering",
@@ -7328,13 +7649,14 @@
         "AFRFAL-G7-T4-02-02-Q2",
         "AFRFAL-G7-T4-02-02-Q3",
         "AFRFAL-G7-T4-02-02-Q4",
-        "AFRFAL-G7-T4-02-02-Q5"
+        "AFRFAL-G7-T4-02-02-Q5",
+        "AFRFAL-G7-T4-02-02-Q8"
       ],
       "writtenQuestionIds": ["AFRFAL-G7-T4-02-02-W1"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "ffc157c5522982fa23e98d5b5bb58978eafdd38c1ccfe251a28242b6f6f73cb7",
-      "questionSetSha256": "943894856dc49184c47fca425c09f4f183d963df9bdaa0c4f8af7ef98813f4c3",
+      "passageSha256": "c3fb2b825c5fac1f8f24d41f583d655554d84bc8002d83e628d42932720a73b6",
+      "questionSetSha256": "eb6094464119ecc1b3c87d4339956fc237f26235ab4d54ecaa7cac6fec865d52",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7357,6 +7679,10 @@
           "id": "AFRFAL-G7-T4-02-02-Q5"
         },
         {
+          "source": "data/questions/afrfal/grade7.json",
+          "id": "AFRFAL-G7-T4-02-02-Q8"
+        },
+        {
           "source": "data/questions/afrfal/grade7-written.json",
           "id": "AFRFAL-G7-T4-02-02-W1"
         }
@@ -7369,12 +7695,23 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": true,
+        "addedQuestionIds": ["AFRFAL-G7-T4-02-02-Q8"],
+        "previousTitle": "Notule van die leerderraadsvergadering",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "ffc157c5522982fa23e98d5b5bb58978eafdd38c1ccfe251a28242b6f6f73cb7",
+        "previousQuestionSetSha256": "943894856dc49184c47fca425c09f4f183d963df9bdaa0c4f8af7ef98813f4c3"
+      }
     },
     {
       "passageId": "AFRFAL-G7-CORE-T4-EPOS-AF",
       "source": "data/questions/afrfal/grade7.json",
-      "sourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+      "sourceBlobSha": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
       "key": "t4-epos",
       "language": "af",
       "title": "E-pos",
@@ -7392,7 +7729,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "4b27a5a8e10f1737b8e2ec6eb3cae494d095f96bea9daeb156bb5ed6c2217918",
-      "questionSetSha256": "4b80a8750cc7dda57b9007e07e33dbc714178d9b0518c8e2dd0df3204a234860",
+      "questionSetSha256": "008ae508bbd165e453d2fa346ca3289cde8f9dadadecda53edcee67fd54e041a",
       "questionSources": [
         {
           "source": "data/questions/afrfal/grade7.json",
@@ -7431,7 +7768,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Formal request with sender, recipient, subject and attachment label.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "E-pos",
+        "previousSourceBlobSha": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "previousPassageSha256": "4b27a5a8e10f1737b8e2ec6eb3cae494d095f96bea9daeb156bb5ed6c2217918",
+        "previousQuestionSetSha256": "4b80a8750cc7dda57b9007e07e33dbc714178d9b0518c8e2dd0df3204a234860"
+      }
     },
     {
       "passageId": "AFRFAL-G4-WRITTEN-OPSOM-BOME-AF",
@@ -7564,7 +7912,7 @@
     {
       "passageId": "AFRFAL-G7-WRITTEN-OPSOM-HOUER-AF",
       "source": "data/questions/afrfal/grade7-written.json",
-      "sourceBlobSha": "8b8de7b73b999d9221b865bf01d2d92a553217e0",
+      "sourceBlobSha": "136a0be68d43d395f8e261a2f9aeebd8e8c6de70",
       "key": "opsom-houer",
       "language": "af",
       "title": "'n Biblioteek in 'n houer",
@@ -7575,7 +7923,7 @@
       "writtenQuestionIds": ["AFRFAL-G7-T1-02-04-W9"],
       "existingReviewedTemplate": null,
       "illustration": null,
-      "passageSha256": "80fe8e6e8e09d1e1a644bbc8b8a7336476d5bd72052bb71a08525815a5e4c5ea",
+      "passageSha256": "497b39225e29aed8b5633a54ae74ca51a6d3356171f5bd6ff62dd049a4abdcfb",
       "questionSetSha256": "62fb57b8245346ca04ecfc42aa96b1f01e1311854e12414f5ede4a0fceb3df98",
       "questionSources": [
         {
@@ -7591,7 +7939,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade7-afrfal",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": true,
+        "questionSetChanged": false,
+        "addedQuestionIds": [],
+        "previousTitle": "'n Biblioteek in 'n houer",
+        "previousSourceBlobSha": "8b8de7b73b999d9221b865bf01d2d92a553217e0",
+        "previousPassageSha256": "80fe8e6e8e09d1e1a644bbc8b8a7336476d5bd72052bb71a08525815a5e4c5ea",
+        "previousQuestionSetSha256": "62fb57b8245346ca04ecfc42aa96b1f01e1311854e12414f5ede4a0fceb3df98"
+      }
     },
     {
       "passageId": "AFRFAL-G7-WRITTEN-OPSOM-AANSLUITVORM-AF",

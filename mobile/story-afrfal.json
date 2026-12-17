@@ -1852,7 +1852,7 @@
       {
         "id": "AFRFAL-G7-T1-02-01-Q3",
         "format": "best_explanation",
-        "prompt": "Waarom het Themba sy woede laat staan?"
+        "prompt": "Hoekom het Themba sy woede laat staan?"
       },
       {
         "id": "AFRFAL-G7-T1-02-01-Q4",
@@ -1874,7 +1874,7 @@
       {
         "id": "AFRFAL-G7-T1-02-01-W1",
         "format": "written",
-        "prompt": "Waarom was Themba woedend toe hy Arjun op die fiets sien?",
+        "prompt": "Hoekom was Themba woedend toe hy Arjun op die fiets sien?",
         "reason": "Existing unsupported/written response route"
       },
       {
@@ -1888,6 +1888,12 @@
         "format": "written",
         "prompt": "Watter twee dinge het Themba daardie somer gekry? Verduidelik.",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T4-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Eksamenhersiening: Watter sin is die beste opsomming van 'Die fiets'?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   },
@@ -1897,10 +1903,10 @@
     "key": "t1-roman",
     "language": "af",
     "title": "Uit die roman 'Die laaste span'",
-    "text": "Coach Mabaso het die span in 'n kring laat staan. Die son het warm op die stowwerige veld gebrand.\n\n\"Ons speel Saterdag teen Hoërskool Rivierkant,\" het hy gesê. \"Hulle het verlede jaar die beker gewen.\"\n\nLebo het sy skoene vasgemaak. Hy was die kleinste speler in die span, en almal het geweet hy is die vinnigste.\n\n\"Rivierkant is die beste span in die provinsie,\" het Jaco gemompel. \"Ons gaan pak kry.\"\n\n\"Hulle het verlede jaar twaalf wedstryde gewen,\" het Coach Mabaso gesê. \"Maar hulle het nog nooit teen hierdie span gespeel nie.\"\n\nLebo het na die gate in sy skoene gekyk. Die ander span het nuwe toerusting en 'n gras-veld. Hulle het 'n stowwerige veld en een ou bal.\n\nMaar toe Coach Mabaso sy hand in die middel van die kring druk, het elke hand bo-op syne gekom. Een vir een.",
+    "text": "Afrigter Mabaso het die span in 'n kring laat staan. Die son het warm op die stowwerige veld gebrand.\n\n\"Ons speel Saterdag teen Rivierkant,\" het hy gesê. \"Hulle het verlede jaar die beker gewen.\"\n\nLebo het sy skoene vasgemaak. Hy was die kleinste speler in die span, en almal het geweet hy is die vinnigste.\n\n\"Rivierkant is die beste span in die provinsie,\" het Jaco gemompel. \"Ons gaan pak kry.\"\n\n\"Hulle het verlede jaar twaalf wedstryde gewen,\" het Afrigter Mabaso gesê. \"Maar hulle het nog nooit teen hierdie span gespeel nie.\"\n\nLebo het na die gate in sy skoene gekyk. Die ander span het nuwe toerusting en 'n grasveld. Hulle het 'n stowwerige veld en een ou bal.\n\nMaar toe Afrigter Mabaso sy hand in die middel van die kring druk, het elke hand bo-op syne gekom. Een vir een.",
     "subtype": "novel_extract",
     "art": null,
-    "passageSha256": "f2a4bd9dae8f11c2c0ebd1cf1e51f2910e668f01fccdae575a437b68418d4c3f",
+    "passageSha256": "3963be2b909b8344098ba842f246d1055ca402eace54a06d48728d0f0a2d17f2",
     "questions": [
       {
         "id": "AFRFAL-G7-T1-02-03-Q1",
@@ -1937,7 +1943,7 @@
       {
         "id": "AFRFAL-G7-T1-02-03-W1",
         "format": "written",
-        "prompt": "Waarom het Jaco gedink die span gaan “pak kry”?",
+        "prompt": "Hoekom het Jaco gedink die span gaan “pak kry”?",
         "reason": "Existing unsupported/written response route"
       },
       {
@@ -1945,6 +1951,30 @@
         "format": "written",
         "prompt": "Wat wys die einde van die uittreksel, waar elke hand bo-op die afrigter se hand kom?",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Wat sal waarskynlik Saterdag gebeur?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Jaco het gemompel: 'Ons gaan pak kry.' Wat beteken 'gemompel'?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-03-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom sê Afrigter Mabaso: 'Maar hulle het nog nooit teen hierdie span gespeel nie'?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q8",
+        "format": "choose_one",
+        "prompt": "Hersiening: Wat is die hoofkonflik in 'Die laaste span'?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   },
@@ -1954,10 +1984,10 @@
     "key": "t1-verhaal2",
     "language": "af",
     "title": "Ouma se resep",
-    "text": "Elke Sondag het Ouma Rosie koeksisters gemaak. Die hele straat het die reuk geken.\n\nToe Ouma siek word, het Lerato besluit om self koeksisters te maak vir die kerkbasaar. Maar Ouma het nooit die resep neergeskryf nie. \"Dit is in my hande,\" het sy altyd gesê.\n\nLerato het drie keer probeer. Die eerste keer was die deeg te hard. Die tweede keer het die stroop gebrand. Die derde keer het die koeksisters in die olie uitmekaar geval.\n\nMoedeloos het sy by Ouma se bed gaan sit. Ouma het haar hand gevat. \"Wys my jou hande,\" het sy gesê.\n\nOuma het Lerato se vingers beweeg: so vou jy, so vleg jy, so druk jy die punte vas. \"Die stroop moet yskoud wees,\" het sy gefluister, \"en die koeksisters warm.\"\n\nDie volgende dag het Lerato twintig perfekte koeksisters na die basaar geneem. Hulle was binne tien minute uitverkoop.\n\nDaardie aand het sy die resep in 'n boek neergeskryf. Bo-aan het sy geskryf: Ouma Rosie se hande.",
+    "text": "Elke Sondag het Ouma Rosie koeksisters gemaak. Die hele straat het die reuk geken.\n\nToe Ouma haar enkel verstuit en moes rus, het Lerato besluit om self koeksisters te maak vir die kerkbasaar. Maar Ouma het nooit die resep neergeskryf nie. \"Dit is in my hande,\" het sy altyd gesê.\n\nLerato het drie keer probeer. Die eerste keer was die deeg te hard. Die tweede keer het die stroop gebrand. Die derde keer het die koeksisters in die olie uitmekaar geval.\n\nMoedeloos het sy by Ouma op die rusbank gaan sit. Ouma het haar hand gevat. \"Wys my jou hande,\" het sy gesê.\n\nOuma het Lerato se vingers beweeg: so vou jy, so vleg jy, so druk jy die punte vas. \"Die stroop moet yskoud wees,\" het sy saggies gesê, \"en die koeksisters warm.\"\n\nDie volgende dag het Lerato twintig perfekte koeksisters na die basaar geneem. Hulle was binne tien minute uitverkoop.\n\nDaardie aand het sy die resep in 'n boek neergeskryf. Bo-aan het sy geskryf: Ouma Rosie se hande.",
     "subtype": "short_narrative",
     "art": null,
-    "passageSha256": "99df27c1faf0eb4989184136d62e78e8eb89cdbdd569112762b6ce092b4b603b",
+    "passageSha256": "fbaa8017bd61b2f4fa27288c88f73c0bca05013a26db57a9923868f241427f2d",
     "questions": [
       {
         "id": "AFRFAL-G7-T1-02-04-Q1",
@@ -1972,7 +2002,7 @@
       {
         "id": "AFRFAL-G7-T1-02-04-Q3",
         "format": "best_explanation",
-        "prompt": "Waarom skryf Lerato 'Ouma Rosie se hande' bo-aan die resep?"
+        "prompt": "Hoekom skryf Lerato 'Ouma Rosie se hande' bo-aan die resep?"
       },
       {
         "id": "AFRFAL-G7-T1-02-04-Q4",
@@ -1994,7 +2024,7 @@
       {
         "id": "AFRFAL-G7-T1-02-04-W1",
         "format": "written",
-        "prompt": "Waarom kon Lerato nie Ouma se resep volg nie?",
+        "prompt": "Hoekom kon Lerato nie Ouma se resep volg nie?",
         "reason": "Existing unsupported/written response route"
       },
       {
@@ -2002,6 +2032,12 @@
         "format": "type_short",
         "prompt": "Hoe moet die stroop wees, volgens Ouma?",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T1-02-04-Q6",
+        "format": "order",
+        "prompt": "Rangskik die sinne om 'n opsomming van 'Ouma se resep' te maak.",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   },
@@ -2011,15 +2047,15 @@
     "key": "t2-roman",
     "language": "af",
     "title": "Uit die roman 'Seun van die see'",
-    "text": "Die dag toe Pa nie van die see af teruggekom het nie, het die hele dorpie by die hawe gewag.\n\nSipho het op die kaai gestaan, sy hande diep in sy sakke. Die wind het sy oë laat traan, het hy vir homself gesê. Dit was net die wind.\n\nMa het nie gehuil nie. Sy het teen die muur van die vishuis gestaan, so regop soos 'n mas, en na die horison gestaar.\n\n\"Hy is die beste skipper aan hierdie kus,\" het ou oom Frans gesê. \"As iemand die storm kan oorleef, is dit hy.\"\n\nTeen sonsondergang het 'n klein liggie op die water verskyn. Eers het niemand iets gesê nie. Toe het iemand begin roep, en toe almal.\n\nSipho het gehardloop. Hy het tot aan die punt van die kaai gehardloop, en hy het nie omgegee wie sy trane sien nie.",
+    "text": "Die dag toe Pa se boot nie betyds terug was nie, het die hele dorpie by die hawe gewag.\n\nSipho het op die kaai gestaan, sy hande diep in sy sakke. Die wind het sy oë laat traan, het hy vir homself gesê. Dit was net die wind.\n\nMa het nie gehuil nie. Sy het teen die muur van die vishuis gestaan, so regop soos 'n mas, en na die horison gestaar.\n\n\"Hy is die beste skipper aan hierdie kus,\" het ou oom Frans gesê. \"As iemand veilig deur 'n storm kan vaar, is dit hy.\"\n\nTeen sonsondergang het 'n klein liggie op die water verskyn. Eers het niemand iets gesê nie. Toe het iemand begin roep, en toe almal.\n\nSipho het gehardloop. Hy het tot aan die punt van die kaai gehardloop, en hy het nie omgegee wie sy trane sien nie.",
     "subtype": "novel_extract",
     "art": null,
-    "passageSha256": "154f880f23ecf01a1060bc1d9f773b82d3c8a022a664ca2fcc76ca9c248a12e7",
+    "passageSha256": "f8f52637bf2bdd7516b5100a1d38afa670c61ff41b93a487bc8588eaea2c12ef",
     "questions": [
       {
         "id": "AFRFAL-G7-T2-02-03-Q1",
         "format": "choose_one",
-        "prompt": "Waarom wag die dorpie by die hawe?"
+        "prompt": "Hoekom wag die dorpie by die hawe?"
       },
       {
         "id": "AFRFAL-G7-T2-02-03-Q2",
@@ -2073,10 +2109,10 @@
     "key": "t3-volksverhaal",
     "language": "af",
     "title": "Die jakkals en die wolf se stryd oor die vis",
-    "text": "Lank gelede het Jakkals en Wolf saam langs die pad geloop. Hulle het 'n vragwa gesien vol vis.\n\n\"Ek het 'n plan,\" het Jakkals gesê. Hy het op die pad gaan lê asof hy dood is. Die boer het hom opgetel en op die wa gegooi. Op die wa het Jakkals vis vir vis afgegooi, en toe self afgespring.\n\nWolf was jaloers. \"Ek kan dit ook doen,\" het hy gesê. Hy het op die pad gaan lê. Maar die boer het hom herken. \"Daar lê die wolf wat my skape vang!\" het hy geskree, en Wolf met 'n stok weggejaag.\n\nToe Wolf by Jakkals kom, het Jakkals al die vis geëet, en net die grate vir Wolf oorgelos.\n\nSo is dit tot vandag toe: die slim een eet, en die gulsige een kry die grate.",
+    "text": "Lank gelede het Jakkals en Wolf saam langs die pad geloop. Hulle het 'n vragwa gesien vol vis.\n\n\"Ek het 'n plan,\" het Jakkals gesê. Hy het op die pad gaan lê asof hy flou geval het. Die boer het hom opgetel en op die wa gegooi. Op die wa het Jakkals vis vir vis afgegooi, en toe self afgespring.\n\nWolf was jaloers. \"Ek kan dit ook doen,\" het hy gesê. Hy het op die pad gaan lê. Maar die boer het hom herken. \"Daar lê die wolf wat my skape vang!\" het hy geskree, en Wolf weggejaag.\n\nToe Wolf by Jakkals kom, het Jakkals al die vis geëet, en net die grate vir Wolf oorgelos.\n\nSo is dit tot vandag toe: die slim een eet, en die gulsige een kry die grate.",
     "subtype": "fable",
     "art": null,
-    "passageSha256": "42186a45d7db38a29b671c733b5ee528eb42865b68a229beeb470893ba548e56",
+    "passageSha256": "c32a7cadd5586513bf99907744f5f6b91b80a0cf65cc664b8234d053a6d2c97b",
     "questions": [
       {
         "id": "AFRFAL-G7-T3-02-02-Q1",
@@ -2086,7 +2122,7 @@
       {
         "id": "AFRFAL-G7-T3-02-02-Q2",
         "format": "best_explanation",
-        "prompt": "Waarom werk die plan nie vir Wolf nie?"
+        "prompt": "Hoekom werk die plan nie vir Wolf nie?"
       },
       {
         "id": "AFRFAL-G7-T3-02-02-Q3",
@@ -2108,8 +2144,14 @@
       {
         "id": "AFRFAL-G7-T3-02-02-W1",
         "format": "written",
-        "prompt": "Hoe het Jakkals die vis gekry, en waarom het Wolf se plan misluk?",
+        "prompt": "Hoe het Jakkals die vis gekry, en hoekom het Wolf se plan misluk?",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Waar speel die volksverhaal oor Jakkals en Wolf hoofsaaklik af?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
       }
     ]
   }

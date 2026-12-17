@@ -9,14 +9,16 @@ const POP_PREVIEW = process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1";
 export function PopPressable({ style, onPressIn, onPressOut, disabled, ...props }) {
   const motion = useLearningMotion();
   const enabled = POP_PREVIEW && motion && !disabled;
-  const scale = useRef(new Animated.Value(1)).current;
+  // One animated value per control, created once (state, so it is not read from a ref while rendering).
+  const [scale] = useState(() => new Animated.Value(1));
   const running = useRef(null);
-  const [pressed, setPressed] = useState(false);
+  const [pressedState, setPressed] = useState(false);
+  // A stale "pressed" flag from before the effect was switched off is ignored, not reset in an effect.
+  const pressed = enabled && pressedState;
   useEffect(() => {
     if (!enabled) {
       running.current?.stop();
       scale.setValue(1);
-      setPressed(false);
     }
     return () => running.current?.stop();
   }, [enabled, scale]);

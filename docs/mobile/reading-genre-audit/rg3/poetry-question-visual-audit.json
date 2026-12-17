@@ -2564,6 +2564,30 @@
       "status": "written-path-unchanged"
     },
     {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q6",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T4-02-04-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "true_false",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
       "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
       "questionId": "AFRFAL-G7-T2-02-02-Q4",
       "source": "data/questions/afrfal/grade7.json",
@@ -2590,6 +2614,22 @@
       "source": "data/questions/afrfal/grade7-written.json",
       "format": "written",
       "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q7",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "true_false",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
     }
   ]
 }

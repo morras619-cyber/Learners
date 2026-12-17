@@ -8,7 +8,7 @@ const { readingLayout, joinPassage } = require("../readingPassage.cjs");
 const root = path.join(__dirname, "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const hash = (s) => createHash("sha256").update(s).digest("hex");
-test("DR1–DR3: all 31 drama passages and 145 linked questions reconcile with the frozen registry", () => {
+test("DR1–DR3: all 31 drama passages and 148 linked questions reconcile with the frozen registry", () => {
   const registry = ["enghl", "engfal", "afrhl", "afrfal"].flatMap((s) => JSON.parse(read("docs/mobile/reading-genre-audit/rg2/" + s + ".json")).records.filter((r) => r.genre === "drama"));
   assert.equal(dramaEntries.length, 31);
   assert.deepEqual(dramaEntries.map((e) => e.passageId).sort(), registry.map((r) => r.passageId).sort());
@@ -48,7 +48,8 @@ test("DR1–DR3: all 31 drama passages and 145 linked questions reconcile with t
     }
   }
   assert.equal(eligible,91);
-  assert.equal(held,54);
+  // WUI3R (17 Dec 2026): questions integration added later are held until they get a visual review.
+  assert.equal(held,54 + 3);
   assert.equal(dramaEntries.filter((e) => e.subtype==="radio").length,4);
   assert.equal(dramaEntries.filter((e) => e.subtype==="multi_scene_stage").length,1);
 });

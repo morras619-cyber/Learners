@@ -10175,7 +10175,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "2cbb49ad95e1f5ce3f97c386e58321a478356a48551e9bc480f459541ae193a0",
-      "questionSetSha256": "da3babc8631b68c705197d9ef80f6b0f0f3bb507f4fa852d4508e4adc3f4588b",
+      "questionSetSha256": "4138d13b90e401a876a69534b82b4df74ea628eefb2f06b65ed4a8e8a4c2a851",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10218,7 +10218,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Graad 6's bou 'n hotel vir bye",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "2cbb49ad95e1f5ce3f97c386e58321a478356a48551e9bc480f459541ae193a0",
+        "previousQuestionSetSha256": "da3babc8631b68c705197d9ef80f6b0f0f3bb507f4fa852d4508e4adc3f4588b"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T1-NOVELLE-AF",
@@ -10244,7 +10255,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "4c54e4371607d608fca0a79b17a182ac3369ce191d84e0c9c98e0c8e8a81fbed",
-      "questionSetSha256": "d071438b2bf24c8e426b0c311ee7279970ad3854fb0ea5ccb7e6b7d4acc652db",
+      "questionSetSha256": "dc2c827a0f14e72a15aa4a2ab19975b4c4c5d1f4d1c2fb75d86ec352b51b06a7",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10295,7 +10306,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Uit 'Die Klipkoppie se Geheim' - Hoofstuk 7",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "4c54e4371607d608fca0a79b17a182ac3369ce191d84e0c9c98e0c8e8a81fbed",
+        "previousQuestionSetSha256": "d071438b2bf24c8e426b0c311ee7279970ad3854fb0ea5ccb7e6b7d4acc652db"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T1-ADVERTENSIE-AF",
@@ -10496,7 +10518,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "e698e24e6692b023f9fcba0c0b3b42c08eefc7de27d4e07eb3cd3694c9736338",
-      "questionSetSha256": "5a1fcae0927f1d138060fda4af130f6db18d3b75ab67554cf0c453a2e543c49f",
+      "questionSetSha256": "354186d51b40fb8f5ed0016ad1a5d2c967aa7935d242a7434be1747945678d23",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10535,7 +10557,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Piesangbrood (8 snye)",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "e698e24e6692b023f9fcba0c0b3b42c08eefc7de27d4e07eb3cd3694c9736338",
+        "previousQuestionSetSha256": "5a1fcae0927f1d138060fda4af130f6db18d3b75ab67554cf0c453a2e543c49f"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T2-STORIE-AF",
@@ -10561,7 +10594,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "23ece141967e705c4317bd59b76928410ffe12891dc52cc152f74134c1a0e6c7",
-      "questionSetSha256": "b4f2a7d7521fdbd22a42de74b97be003370feecdc97fc664016ff9bad73674bd",
+      "questionSetSha256": "e424859ab8345d0ca4bf91a186d89f51658faa7341560242698ca8268654278f",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10612,7 +10645,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Tweede",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "23ece141967e705c4317bd59b76928410ffe12891dc52cc152f74134c1a0e6c7",
+        "previousQuestionSetSha256": "b4f2a7d7521fdbd22a42de74b97be003370feecdc97fc664016ff9bad73674bd"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
@@ -10706,7 +10750,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "3a80e04481a47e6846f25be9d28d934017f479799cf387ccd1889102de68b7d7",
-      "questionSetSha256": "db65dfb6fd699b068419d40556046574f22f58b0770757dce4df5718409745c7",
+      "questionSetSha256": "01189987ce0cf5d6a7b83b3222302720520175f1bfd8d5d59834519c0fe743ee",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10757,7 +10801,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Forecast narrative, explicit city/weather/minimum/maximum table and warning; linked questions assess table organisation and values.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Weerberig vir môre, Woensdag",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "3a80e04481a47e6846f25be9d28d934017f479799cf387ccd1889102de68b7d7",
+        "previousQuestionSetSha256": "db65dfb6fd699b068419d40556046574f22f58b0770757dce4df5718409745c7"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T3-FABEL-AF",
@@ -10783,7 +10838,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "e51cf48972d90e04a88a83e80f2756c3c5d15b981efa0ee3ad292427240c807b",
-      "questionSetSha256": "18bc255e38a4961ce31fa45257575a8cba20af7a4b6acb0d52c7d0ac42f0cbc7",
+      "questionSetSha256": "b49a15d2222a83448e51cfb39bf5e0a7f7bfc72208a7733e77351becef4cc6d8",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -10834,7 +10889,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Die meerkat wat nie wou wag nie (fabel)",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "e51cf48972d90e04a88a83e80f2756c3c5d15b981efa0ee3ad292427240c807b",
+        "previousQuestionSetSha256": "18bc255e38a4961ce31fa45257575a8cba20af7a4b6acb0d52c7d0ac42f0cbc7"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T3-NAVORSING-AF",
@@ -11001,7 +11067,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "300023903a4ae322eb67e6288ceb70457feea2920d60993728a8b655ffbe6d39",
-      "questionSetSha256": "905a0c0e1793fd2b6c30eddcf82e3d9369c6d1627aa7671a9236709b4c6eb370",
+      "questionSetSha256": "d14a1ed134b3cbe063650920a28983c8be47a5f4ad94c9313e2969f08ad1a88b",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
@@ -11048,7 +11114,18 @@
       "runtimeEligible": false,
       "semanticDecision": "Retain RG2A genre after reviewing full original passage and linked question prompts and keyed answer representations; no conflicting genre evidence identified.",
       "semanticReviewBatch": "RG2B-grade6-afrhl",
-      "visualReview": "pending_per_question"
+      "visualReview": "pending_per_question",
+      "integrationReconciliation": {
+        "batch": "WUI3R-integration-reconciliation",
+        "reason": "Integration is the authoritative question bank (founder, 17 December 2026). Genre and subtype re-checked against the new text and kept.",
+        "passageTextChanged": false,
+        "questionSetChanged": true,
+        "addedQuestionIds": [],
+        "previousTitle": "Strokiesprent: Net nog een video",
+        "previousSourceBlobSha": "04e4007f9afaac4297d31471930a212d927403dc",
+        "previousPassageSha256": "300023903a4ae322eb67e6288ceb70457feea2920d60993728a8b655ffbe6d39",
+        "previousQuestionSetSha256": "905a0c0e1793fd2b6c30eddcf82e3d9369c6d1627aa7671a9236709b4c6eb370"
+      }
     },
     {
       "passageId": "AFRHL-G6-CORE-T4-LEGENDE-AF",

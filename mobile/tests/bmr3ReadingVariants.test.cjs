@@ -1,31 +1,37 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const variants = require("../bmr3ReadingVariants.json");
-const { storyEntries } = require("../storyPresentation.cjs");
-const { dramaEntries } = require("../dramaPresentation.cjs");
-const { readingLayout, joinPassage } = require("../readingPassage.cjs");
+const { storyEntries, storyEntryForQuestion } = require("../storyPresentation.cjs");
+const { dramaEntries, dramaForQuestion } = require("../dramaPresentation.cjs");
 
-test("BMR3: reconciled backend variants use existing renderers without altering text or eligibility", () => {
+// BMR3 kept second snapshots of integration's reading text while mobile and integration had
+// separate question banks. WUI3R (17 December 2026) unified the banks and moved that text into
+// the main snapshots, so the variants are retired: a second snapshot of the same passage would
+// make the exact matcher find two entries and fall back to the plain renderer.
+test("BMR3: variants are retired once the main snapshots hold integration's text", () => {
+  assert.deepEqual(variants, { story: [], drama: [] });
+});
+
+test("BMR3: every main story and drama snapshot matches the authoritative bank exactly once", () => {
+  const root = path.join(__dirname, "../..");
+  const banks = new Map();
+  const bank = (p) => banks.get(p) ?? banks.set(p, JSON.parse(fs.readFileSync(path.join(root, p), "utf8"))).get(p);
   let count = 0;
-  for (const [genre, entries] of Object.entries(variants)) {
-    const source = genre === "story" ? storyEntries : dramaEntries;
-    const flags = { allowStory: true, allowDrama: true };
-    for (const entry of entries) {
-      const old = source.find((x) => x.passageId === entry.passageId);
-      assert.ok(old);
-      for (const q of entry.questions) {
-        assert.ok(old.questions.some((x) => x.id === q.id && x.format === q.format));
-        assert.ok(!old.held.some((x) => x.id === q.id));
-        const input = { type: "tap", prompt: q.prompt, tap: { format: q.format, passage: { title: entry.title, text: entry.text } } };
-        const layout = readingLayout(input, flags);
-        assert.equal(layout[genre], true, q.id);
-        assert.equal(joinPassage(layout), entry.text);
-        assert.ok(!readingLayout(input)?.[genre]);
-        assert.ok(!readingLayout({ ...input, prompt: q.prompt + "!" }, flags)?.[genre]);
-        assert.ok(!readingLayout({ ...input, tap: { ...input.tap, passage: { title: entry.title, text: entry.text + "!" } } }, flags)?.[genre]);
+  for (const [entries, match, flag] of [
+    [storyEntries, (q) => storyEntryForQuestion(q, true)?.passageId, "story"],
+    [dramaEntries, (q) => (dramaForQuestion(q, true) ? "drama" : null), "drama"],
+  ]) {
+    for (const e of entries) {
+      const p = bank(e.source).passages[e.key][e.language];
+      assert.deepEqual({ title: e.title, text: e.text }, { title: p.title, text: p.text }, e.passageId);
+      for (const q of e.questions) {
+        const input = { type: "tap", prompt: q.prompt, tap: { format: q.format, passage: { title: e.title, text: e.text } } };
+        assert.equal(match(input), flag === "story" ? e.passageId : "drama", q.id);
         count++;
       }
     }
   }
-  assert.equal(count, 32);
+  assert.equal(count, 1458 + 91);
 });

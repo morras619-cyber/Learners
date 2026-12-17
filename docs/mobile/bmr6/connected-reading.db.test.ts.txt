@@ -144,12 +144,13 @@ describe("BMR6 connected reading", () => {
       if (!c) throw Error("Missing genre " + genre);
       picks.set(genre + ":" + c.entry.language, c);
     }
-    // Explicit Grade 7 backend variants and Grade 6 illustrated story in both subjects.
-    for (const genre of ["story", "drama"]) {
-      const e = variants[genre][0] as Entry;
-      const q = e.questions.find((x) => x.format === "choose_one") || e.questions[0];
-      const c = cases.find((x) => x.genre === genre && x.q.id === q.id);
-      if (!c) throw Error("Missing BMR3 variant");
+    // Explicit Grade 7 passages and Grade 6 illustrated story in both subjects.
+    // WUI3R: the BMR3 variants were retired once the main snapshots carried integration's
+    // corrected text, so the same two Grade 7 passages now come from the main snapshots.
+    for (const [genre, passageId] of [["story", "AFRFAL-G7-CORE-T1-VERHAAL-AF"], ["drama", "AFRFAL-G7-CORE-T3-RADIO-AF"]]) {
+      const own = cases.filter((x) => x.genre === genre && x.entry.passageId === passageId);
+      const c = own.find((x) => x.q.format === "choose_one") || own[0];
+      if (!c) throw Error("Missing Grade 7 " + genre + " passage " + passageId);
       picks.set(genre + ":variant", c);
     }
     const outsider = await phoneChild(6, "en", "en");

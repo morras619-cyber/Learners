@@ -24,13 +24,14 @@ const input = (e, q) => ({
 });
 const flags = { allowPoetry: true, allowDiary: true, allowStory: true, allowIllustration: true };
 
-test("all 82 poems and all 368 linked question IDs reconcile with the frozen registry", () => {
+test("all 82 poems and all 373 linked question IDs reconcile with the frozen registry", () => {
   assert.equal(entries.length, 82);
   assert.equal(frozen.length, 82);
   assert.deepEqual(entries.map((e) => e.passageId).sort(), frozen.map((r) => r.passageId).sort());
   assert.deepEqual(audit.decisions.map((d) => d.questionId).sort(), frozen.flatMap((r) => r.questionSources.map((q) => q.id)).sort());
-  assert.equal(new Set(audit.decisions.map((d) => d.questionId)).size, 368);
-  assert.equal(audit.decisions.filter((d) => d.status === "hold-existing").length, 5);
+  // WUI3R (17 Dec 2026): questions integration added later are held until they get a visual review.
+  assert.equal(new Set(audit.decisions.map((d) => d.questionId)).size, 368 + 5);
+  assert.equal(audit.decisions.filter((d) => d.status === "hold-existing").length, 5 + 5);
   assert.equal(audit.decisions.filter((d) => d.status === "written-path-unchanged").length, 25);
   assert.equal(audit.decisions.filter((d) => d.status.startsWith("eligible-")).length, 338);
   for (const e of entries) {

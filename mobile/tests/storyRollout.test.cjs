@@ -48,7 +48,8 @@ test("SS1–SS3: all 290 stories match the frozen registry, preserve source and 
     }
   }
   assert.equal(eligible, 1458);
-  assert.equal(held, 80);
+  // WUI3R (17 Dec 2026): questions integration added later are held until they get a visual review.
+  assert.equal(held, 80 + 7);
   assert.equal(storyEntries.filter((e) => e.art).length, 30);
   assert.equal(storyEntries.filter((e) => !e.art).length, 260);
   assert.deepEqual(storyEntries.filter((e) => e.art).map((e) => e.art).sort(), art.filter((e) => e.filename !== "g4-engfal-ayandas-diary-v01.webp").map((e) => e.filename).sort());
