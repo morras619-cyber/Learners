@@ -1,0 +1,2338 @@
+{
+  "schema": "mtl.authoring/0.3",
+  "interfaceTarget": "rc.2 provisional; partition selection, unequal geometry and counters require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4a-foundations.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-003",
+  "skillId": "FR6-COMPARE",
+  "lessonId": "LESSON-FR-003-A",
+  "lessonRevision": "compare-review-1",
+  "entryFrame": "whole",
+  "tasks": [
+    {
+      "id": "fr6.compare.model.1-2.1-8",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare one half and one eighth of equal wholes.",
+        "af": "Vergelyk een helfte en een agtste van ewe groot gehele."
+      }
+    },
+    {
+      "id": "fr6.compare.model.2-5.2-10",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare two fifths with two tenths.",
+        "af": "Vergelyk twee vyfdes met twee tiendes."
+      }
+    },
+    {
+      "id": "fr6.compare.model.3-4.1-2",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare three quarters and one half.",
+        "af": "Vergelyk drie kwarte en een helfte."
+      }
+    },
+    {
+      "id": "fr6.compare.model.1-3.1-6",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare one third and one sixth.",
+        "af": "Vergelyk een derde en een sesde."
+      }
+    },
+    {
+      "id": "fr6.compare.greater.2-3.2-9",
+      "role": "independent",
+      "demand": "compare-greater",
+      "facts": {
+        "operands": [
+          "2/3",
+          "2/9"
+        ]
+      },
+      "prompt": {
+        "en": "Which is greater: 2/3 or 2/9?",
+        "af": "Watter is groter: 2/3 of 2/9?"
+      },
+      "answer": "2/3",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.compare.greater.1-4.3-8",
+      "role": "independent",
+      "demand": "compare-greater",
+      "facts": {
+        "operands": [
+          "1/4",
+          "3/8"
+        ]
+      },
+      "prompt": {
+        "en": "Which is greater: 1/4 or 3/8?",
+        "af": "Watter is groter: 1/4 of 3/8?"
+      },
+      "answer": "3/8",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.compare.greater.2-5.2-10",
+      "role": "historical",
+      "demand": "compare-greater",
+      "facts": {
+        "operands": [
+          "2/5",
+          "2/10"
+        ]
+      },
+      "prompt": {
+        "en": "Which is bigger, 2/5 or 2/10?",
+        "af": "Watter is groter, 2/5 of 2/10?"
+      },
+      "answer": "2/5",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.compare.greater.1-4.1-8",
+      "role": "historical",
+      "demand": "compare-greater",
+      "facts": {
+        "operands": [
+          "1/4",
+          "1/8"
+        ]
+      },
+      "prompt": {
+        "en": "Which is bigger, 1/4 or 1/8?",
+        "af": "Watter is groter, 1/4 of 1/8?"
+      },
+      "answer": "1/4",
+      "responseFormat": "fraction-equivalent"
+    }
+  ],
+  "independentTasks": [
+    "fr6.compare.greater.2-3.2-9",
+    "fr6.compare.greater.1-4.3-8"
+  ],
+  "historicalTasks": [
+    "fr6.compare.greater.2-5.2-10",
+    "fr6.compare.greater.1-4.1-8"
+  ],
+  "frames": [
+    {
+      "id": "whole",
+      "stepId": "whole",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the two bars. They have exactly the same length.",
+        "af": "Kyk na die twee stroke. Hulle is presies ewe lank."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Divide the first bar into two equal parts and the second into eight.",
+            "af": "Verdeel die eerste strook in twee gelyke dele en die tweede in agt."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "1 = 1",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "1"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "="
+            },
+            {
+              "id": "math0.part.2",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "first.0"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 1,
+          "slots": [
+            "second.0"
+          ],
+          "selectedIndices": [],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.part.0",
+            "math0.part.1",
+            "math0.part.2"
+          ],
+          "why": {
+            "en": "Comparing fractions of objects only tells us which amount is bigger if we use the same size whole.",
+            "af": "Wanneer ons breuke van voorwerpe vergelyk, gebruik ons ewe groot gehele om die hoeveelhede regverdig te vergelyk."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Divide both bars",
+          "af": "Verdeel albei stroke"
+        },
+        "kind": "splitAll",
+        "splits": [
+          {
+            "object": "first",
+            "factor": 2,
+            "lineage": [
+              {
+                "parentId": "first.0",
+                "childIds": [
+                  "first.0.0",
+                  "first.0.1"
+                ]
+              }
+            ]
+          },
+          {
+            "object": "second",
+            "factor": 8,
+            "lineage": [
+              {
+                "parentId": "second.0",
+                "childIds": [
+                  "second.0.0",
+                  "second.0.1",
+                  "second.0.2",
+                  "second.0.3",
+                  "second.0.4",
+                  "second.0.5",
+                  "second.0.6",
+                  "second.0.7"
+                ]
+              }
+            ]
+          }
+        ],
+        "selectionAfter": [
+          {
+            "object": "first",
+            "indices": [
+              0
+            ]
+          },
+          {
+            "object": "second",
+            "indices": [
+              0
+            ]
+          }
+        ],
+        "to": "denominators"
+      }
+    },
+    {
+      "id": "denominators",
+      "stepId": "denominators",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the denominators 2 and 8. Compare one shaded piece on each bar.",
+        "af": "Kyk na die noemers 2 en 8. Vergelyk een ingekleurde deel op elke strook."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which single piece is bigger?",
+            "af": "Watter enkele deel is groter?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "first.0.0",
+            "first.0.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "first.part.0",
+            "second.part.0"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/8",
+            "label": {
+              "en": "1/8",
+              "af": "1/8"
+            }
+          },
+          {
+            "id": "1/2",
+            "label": {
+              "en": "1/2",
+              "af": "1/2"
+            }
+          }
+        ],
+        "correct": "1/2",
+        "onCorrect": "denominators-physical",
+        "onOther": "denominators-coach"
+      }
+    },
+    {
+      "id": "denominators-coach",
+      "stepId": "denominators",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "The half covers more of the same length than the eighth. Look at the shaded lengths.",
+            "af": "Die helfte bedek meer van dieselfde lengte as die agtste. Kyk na die ingekleurde lengtes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "first.0.0",
+            "first.0.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "first.part.0",
+            "second.part.0"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "denominators-physical"
+      }
+    },
+    {
+      "id": "denominators-physical",
+      "stepId": "denominators",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the denominators 2 and 8. Compare one shaded piece on each bar.",
+        "af": "Kyk na die noemers 2 en 8. Vergelyk een ingekleurde deel op elke strook."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split each half into four equal pieces. Keep the shaded length unchanged.",
+            "af": "Verdeel elke helfte in vier gelyke dele. Hou die ingekleurde lengte onveranderd."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "first.0.0",
+            "first.0.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "first.part.0",
+            "second.part.0"
+          ],
+          "why": {
+            "en": "Sharing one whole between more equal pieces makes each piece smaller. Eight is more pieces, not a bigger piece.",
+            "af": "As ons een geheel in meer gelyke dele verdeel, word elke deel kleiner. Agt beteken meer dele, nie 'n groter deel nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "kind": "splitAll",
+        "splits": [
+          {
+            "object": "first",
+            "factor": 4,
+            "lineage": [
+              {
+                "parentId": "first.0.0",
+                "childIds": [
+                  "first.0.0.0",
+                  "first.0.0.1",
+                  "first.0.0.2",
+                  "first.0.0.3"
+                ]
+              },
+              {
+                "parentId": "first.0.1",
+                "childIds": [
+                  "first.0.1.0",
+                  "first.0.1.1",
+                  "first.0.1.2",
+                  "first.0.1.3"
+                ]
+              }
+            ]
+          }
+        ],
+        "label": {
+          "en": "Divide the half into eighths",
+          "af": "Verdeel die helfte in agtstes"
+        },
+        "to": "check"
+      }
+    },
+    {
+      "id": "check",
+      "stepId": "check",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the one half when it is divided into eighths.",
+        "af": "Kyk na die een helfte wanneer dit in agtstes verdeel is."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which comparison matches the bars?",
+            "af": "Watter vergelyking pas by die stroke?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "first.0.0.0",
+            "first.0.0.1",
+            "first.0.0.2",
+            "first.0.0.3",
+            "first.0.1.0",
+            "first.0.1.1",
+            "first.0.1.2",
+            "first.0.1.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "4/8 > 1/8",
+            "label": {
+              "en": "4/8 > 1/8",
+              "af": "4/8 > 1/8"
+            }
+          },
+          {
+            "id": "4/8 < 1/8",
+            "label": {
+              "en": "4/8 < 1/8",
+              "af": "4/8 < 1/8"
+            }
+          }
+        ],
+        "correct": "4/8 > 1/8",
+        "onCorrect": "check-new-example",
+        "onOther": "check-coach"
+      }
+    },
+    {
+      "id": "check-coach",
+      "stepId": "check",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Four eighths covers more than one eighth. The greater-than sign opens towards the larger amount.",
+            "af": "Vier agtstes bedek meer as een agtste. Die groter-as-teken se oop kant wys na die groter hoeveelheid."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "first.0.0.0",
+            "first.0.0.1",
+            "first.0.0.2",
+            "first.0.0.3",
+            "first.0.1.0",
+            "first.0.1.1",
+            "first.0.1.2",
+            "first.0.1.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "The half covers four eighths of the same whole. The other amount covers just one eighth. Four eighths is bigger.",
+            "af": "Die helfte bedek vier agtstes van dieselfde geheel. Die ander hoeveelheid bedek net een agtste. Vier agtstes is groter."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check-new-example"
+      }
+    },
+    {
+      "id": "check-new-example",
+      "stepId": "check",
+      "task": "fr6.compare.model.1-2.1-8",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the one half when it is divided into eighths.",
+        "af": "Kyk na die een helfte wanneer dit in agtstes verdeel is."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "4",
+          "d": "8"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "first",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "first.0.0.0",
+            "first.0.0.1",
+            "first.0.0.2",
+            "first.0.0.3",
+            "first.0.1.0",
+            "first.0.1.1",
+            "first.0.1.2",
+            "first.0.1.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "second",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 8,
+          "slots": [
+            "second.0.0",
+            "second.0.1",
+            "second.0.2",
+            "second.0.3",
+            "second.0.4",
+            "second.0.5",
+            "second.0.6",
+            "second.0.7"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "same-top"
+      }
+    },
+    {
+      "id": "same-top",
+      "stepId": "same-top",
+      "task": "fr6.compare.model.2-5.2-10",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at both top numbers: 2. Then compare the bottom numbers.",
+        "af": "Kyk na albei tellers: 2. Vergelyk dan die noemers."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the larger fraction.",
+            "af": "Kies die groter breuk."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "5"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "10"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fifths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "fifths.0",
+            "fifths.1",
+            "fifths.2",
+            "fifths.3",
+            "fifths.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "tenths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 10,
+          "slots": [
+            "tenths.0",
+            "tenths.1",
+            "tenths.2",
+            "tenths.3",
+            "tenths.4",
+            "tenths.5",
+            "tenths.6",
+            "tenths.7",
+            "tenths.8",
+            "tenths.9"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2/10",
+            "label": {
+              "en": "2/10",
+              "af": "2/10"
+            }
+          },
+          {
+            "id": "2/5",
+            "label": {
+              "en": "2/5",
+              "af": "2/5"
+            }
+          }
+        ],
+        "correct": "2/5",
+        "onCorrect": "same-top-new-example",
+        "onOther": "same-top-coach"
+      }
+    },
+    {
+      "id": "same-top-coach",
+      "stepId": "same-top",
+      "task": "fr6.compare.model.2-5.2-10",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "The same number of bigger pieces gives the bigger amount. Two fifths covers more.",
+            "af": "Dieselfde aantal groter dele gee die groter hoeveelheid. Twee vyfdes bedek meer."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "5"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "10"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fifths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "fifths.0",
+            "fifths.1",
+            "fifths.2",
+            "fifths.3",
+            "fifths.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "tenths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 10,
+          "slots": [
+            "tenths.0",
+            "tenths.1",
+            "tenths.2",
+            "tenths.3",
+            "tenths.4",
+            "tenths.5",
+            "tenths.6",
+            "tenths.7",
+            "tenths.8",
+            "tenths.9"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "We have two pieces in each amount. Two larger fifths cover more than two smaller tenths of an equal whole.",
+            "af": "Ons het twee dele in elke hoeveelheid. Twee groter vyfdes bedek meer as twee kleiner tiendes van 'n ewe groot geheel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "same-top-new-example"
+      }
+    },
+    {
+      "id": "same-top-new-example",
+      "stepId": "same-top",
+      "task": "fr6.compare.model.2-5.2-10",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at both top numbers: 2. Then compare the bottom numbers.",
+        "af": "Kyk na albei tellers: 2. Vergelyk dan die noemers."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "5"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "2",
+          "d": "10"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fifths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 5,
+          "slots": [
+            "fifths.0",
+            "fifths.1",
+            "fifths.2",
+            "fifths.3",
+            "fifths.4"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "tenths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 10,
+          "slots": [
+            "tenths.0",
+            "tenths.1",
+            "tenths.2",
+            "tenths.3",
+            "tenths.4",
+            "tenths.5",
+            "tenths.6",
+            "tenths.7",
+            "tenths.8",
+            "tenths.9"
+          ],
+          "selectedIndices": [
+            0,
+            1
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "different-top"
+      }
+    },
+    {
+      "id": "different-top",
+      "stepId": "different-top",
+      "task": "fr6.compare.model.3-4.1-2",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Now both top AND bottom numbers differ.",
+        "af": "Nou verskil die tellers EN die noemers."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Compare the shaded lengths. Which is bigger?",
+            "af": "Vergelyk die ingekleurde lengtes. Watter is groter?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "quarters",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarters.0",
+            "quarters.1",
+            "quarters.2",
+            "quarters.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "halves",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halves.0",
+            "halves.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/2",
+            "label": {
+              "en": "1/2",
+              "af": "1/2"
+            }
+          },
+          {
+            "id": "3/4",
+            "label": {
+              "en": "3/4",
+              "af": "3/4"
+            }
+          }
+        ],
+        "correct": "3/4",
+        "onCorrect": "different-top-new-example",
+        "onOther": "different-top-coach"
+      }
+    },
+    {
+      "id": "different-top-coach",
+      "stepId": "different-top",
+      "task": "fr6.compare.model.3-4.1-2",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Three quarters covers more than half the same whole. Use the whole amounts, not only the denominators.",
+            "af": "Drie kwarte bedek meer as 'n helfte van dieselfde geheel. Gebruik die hele hoeveelhede, nie net die noemers nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "quarters",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarters.0",
+            "quarters.1",
+            "quarters.2",
+            "quarters.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "halves",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halves.0",
+            "halves.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Three quarters covers more than one half, even though four is the larger denominator. The numerator also matters.",
+            "af": "Drie kwarte bedek meer as een helfte, al is vier die groter noemer. Die teller maak ook saak."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "different-top-new-example"
+      }
+    },
+    {
+      "id": "different-top-new-example",
+      "stepId": "different-top",
+      "task": "fr6.compare.model.3-4.1-2",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Now both top AND bottom numbers differ.",
+        "af": "Nou verskil die tellers EN die noemers."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "quarters",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 4,
+          "slots": [
+            "quarters.0",
+            "quarters.1",
+            "quarters.2",
+            "quarters.3"
+          ],
+          "selectedIndices": [
+            0,
+            1,
+            2
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "halves",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 2,
+          "slots": [
+            "halves.0",
+            "halves.1"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.compare.model.1-3.1-6",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Both top numbers are 1. Look at the sizes of thirds and sixths.",
+        "af": "Albei tellers is 1. Kyk na die groottes van derdes en sesdes."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the bigger fraction.",
+            "af": "Kies die groter breuk."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "sixths.part.0"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/6",
+            "label": {
+              "en": "1/6",
+              "af": "1/6"
+            }
+          },
+          {
+            "id": "1/3",
+            "label": {
+              "en": "1/3",
+              "af": "1/3"
+            }
+          }
+        ],
+        "correct": "1/3",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.compare.model.1-3.1-6",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "One third covers more than one sixth. Count the same number of pieces but compare their sizes.",
+            "af": "Een derde bedek meer as een sesde. Tel dieselfde aantal dele, maar vergelyk hulle groottes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "sixths.part.0"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.compare.model.1-3.1-6",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions on your own, or leave the lesson. There will be no teaching cues in the independent questions.",
+            "af": "Probeer twee ander vrae op jou eie, of verlaat die les. Daar sal geen onderrigleidrade in die onafhanklike vrae wees nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "1",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thirds",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 3,
+          "slots": [
+            "thirds.0",
+            "thirds.1",
+            "thirds.2"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "First equal whole",
+            "af": "Eerste ewe groot geheel"
+          }
+        },
+        {
+          "id": "sixths",
+          "kind": "partition",
+          "whole": "equal-length-unit",
+          "parts": 6,
+          "slots": [
+            "sixths.0",
+            "sixths.1",
+            "sixths.2",
+            "sixths.3",
+            "sixths.4",
+            "sixths.5"
+          ],
+          "selectedIndices": [
+            0
+          ],
+          "label": {
+            "en": "Second equal whole",
+            "af": "Tweede ewe groot geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "hold",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "thirds.part.0",
+            "sixths.part.0"
+          ],
+          "why": {
+            "en": "Each third is twice as long as a sixth of the same whole.",
+            "af": "Elke derde is twee maal so lank soos 'n sesde van dieselfde geheel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}
