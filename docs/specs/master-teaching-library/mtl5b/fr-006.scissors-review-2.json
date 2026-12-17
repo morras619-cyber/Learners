@@ -32,7 +32,7 @@
       }
     },
     {
-      "id": "fr6.ribbon.subtract.3-4.1-2",
+      "id": "fr6.symbolic.subtract.3-4.1-2",
       "operation": "subtract",
       "operands": [
         "3/4",
@@ -1674,7 +1674,7 @@
     {
       "id": "guided-split",
       "stepId": "guided-rename",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "do",
       "questionKind": "none",
@@ -1765,7 +1765,7 @@
     {
       "id": "guided-remove-0",
       "stepId": "guided-removing",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "do",
       "questionKind": "none",
@@ -1870,7 +1870,7 @@
     {
       "id": "guided-remove-1",
       "stepId": "guided-removing",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "do",
       "questionKind": "none",
@@ -1976,7 +1976,7 @@
     {
       "id": "guided-answer",
       "stepId": "guided-answer",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "check",
       "questionKind": "guided-question",
@@ -2111,7 +2111,7 @@
     {
       "id": "guided-coach",
       "stepId": "guided-feedback",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "why",
       "questionKind": "none",
@@ -2210,7 +2210,7 @@
     {
       "id": "guided-done",
       "stepId": "guided-done",
-      "task": "fr6.ribbon.subtract.3-4.1-2",
+      "task": "fr6.symbolic.subtract.3-4.1-2",
       "mode": "guided",
       "moment": "check",
       "questionKind": "none",
