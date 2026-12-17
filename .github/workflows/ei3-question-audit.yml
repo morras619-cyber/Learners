@@ -1,0 +1,28 @@
+name: EI3.3.3 investigative question audit
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-question-audit.yml"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen content and engines
+        run: git diff --exit-code 5449cceacf1a6dc816aec8bb1fd88863b1617506 HEAD -- data src/simulation src/diagnosis src/i18n src/learning/first-day scripts/review/ei-fresh-stress.ts
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/ei3-question-audit.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ei3-question-audit
+          path: artifacts/ei3-question-audit/
