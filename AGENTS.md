@@ -36,3 +36,11 @@ desktop and ultrawide, in English and Afrikaans, with one shared design system, 
 equivalent learning and functionality on native and web. Do not build portrait-only screens. Changes to
 the standard need founder approval.
 The approved responsive Home designs and checks are recorded in `docs/design/home/README.md`.
+
+## Wraggies Smart Teaching Board (founder-approved brief, 17 December 2026)
+
+Before work on the practice desk chalkboard, highlighting or step help, read
+`docs/specs/wraggies-smart-teaching-board.md`. Steps come only from generator numbers or validated
+annotations and must equal the marking answer; never infer an operation from keywords; board help is
+recorded through the existing evidence rule; the board is off in tests, checks and diagnostics; keep
+Astra's graphics and the MTL isolation guard.

@@ -33,6 +33,9 @@ founder's aim: "prove that one experience genuinely helps a child overcome a mat
 difficulty" rather than expand diagnostic rules. All work so far is simulation only, with
 made-up learners.
 
+Smart Teaching Board (founder brief, 17 December 2026): STB1 mascot grounding built; STB2 onwards
+planned in `docs/specs/wraggies-smart-teaching-board.md`, waiting for founder decisions (section 8).
+
 ## What is authoritative (live in the app)
 
 | Component                                                     | Where                                               | Status                             |

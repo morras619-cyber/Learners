@@ -136,3 +136,11 @@ Before any work on homework intelligence, machine learning or simulated learners
 ## Founder-endorsed continuous learning and World strategy — 16 December 2026
 
 Read [Continuous Learning Cycle and Content Engine](docs/specs/wraggies-continuous-learning-cycle.md) and [Wraggies World](docs/specs/wraggies-world.md) alongside WHIE, WLI and WVLL before work on practice progression, daily missions, content sustainability, games, clubhouse or subscription retention. Founder agreed to the direction and requested documentation. CLC1 and WW1 are proposed bounded read-only audits, not automatically authorized implementation. Preserve existing rules, protected baselines and approved visual/educational content; no artificial content gates, manipulative retention, unverified academic marking or paid runtime AI. Report and stop for approval.
+
+## Smart Teaching Board
+
+Read [the Smart Teaching Board spec](docs/specs/wraggies-smart-teaching-board.md) before any work on the
+practice desk chalkboard. Founder-approved brief (17 December 2026), built in small milestones with a
+report and a stop after each. Trusted steps only (generator numbers or validated annotations, checked
+against the marking answer), no keyword guessing, one evidence system, off in formal and independent
+modes, Astra's graphics preserved.

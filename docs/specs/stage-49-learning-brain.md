@@ -1,5 +1,8 @@
 # Stage 49: The Learning Brain, proven on Grade 6 fractions
 
+> The Smart Teaching Board ([spec](wraggies-smart-teaching-board.md)) is part of this Brain: board
+> help that reveals a step is recorded as support through `independence()`, never as a separate system.
+
 Status: **final plan (version 3), approved by the founder on 8 December 2026.** Work
 continues part by part (section 10), with a report and a stop after each.
 Part 49a (help, then try again) is built and approved. **Part 49b is built and waiting for
