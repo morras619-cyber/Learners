@@ -1,0 +1,25 @@
+name: MTL5B.1 versioned teaching authoring
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths:
+      - "docs/specs/master-teaching-library/mtl5b/**"
+      - ".github/workflows/mtl5b-authoring.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preserve frozen application and prior lessons
+        run: git diff --exit-code a34487047104b7dad6b98b94140790c840ee94b0 HEAD -- src data mobile prisma scripts/review docs/specs/master-teaching-library/fractions.json docs/specs/master-teaching-library/mtl2-pizza.html docs/specs/master-teaching-library/mtl3-scissors.html docs/specs/master-teaching-library/mtl4a-foundations.html docs/specs/master-teaching-library/mtl4b-advanced.html
+      - name: Verify pinned authoring revision
+        run: test "$(git hash-object docs/specs/master-teaching-library/mtl5b/fr-006.scissors-review-2.json)" = b5085bc7b099308a32fb1b73ee00ae36a7dbd54a
+      - name: Validate authoring manifest
+        run: node --test docs/specs/master-teaching-library/mtl5b/authoring.test.cjs
