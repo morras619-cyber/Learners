@@ -44,3 +44,12 @@ Children see integration's corrected text, in the plain reading layout. No outda
 shown. Refreshing the snapshots and frozen registries for these 7 items changes reviewed mobile
 artefacts, so it is left to the mobile owner (Astra). Until then those 3 mobile tests stay red.
 They are not part of the root `CI` workflow.
+
+## Step 2: merge `wraggies-v3-mobile`
+
+Clean merge (Cape Home dashboard, animated sunbird, compact Practice Centre, Maths practice desk
+with private chalkboard). It changes only `mobile/`, `docs/mobile/integration/25-maths-practice-desk.md`
+and `.github/workflows/mobile-preview.yml`, whose push trigger is now `wraggies-v3-mobile` only (it
+uses the Expo token, so it never runs on the candidate). `data/questions` is still identical to
+integration. Mobile tests: 259 of 266 pass. The 7 failures are the same as after step 1 (4 need
+`mobile/node_modules`, 3 are the snapshot refresh above). No new failures.

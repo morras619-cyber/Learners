@@ -46,8 +46,8 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   return (
     <SafeAreaView style={[s.safe, practice && s.practiceSafe]}>
       {!practice && (
-        <View style={s.header}>
-          <BrandWordmark />
+        <View style={[s.header, page === "home" && { justifyContent: "space-between" }]}>
+          {page === "home" ? <View style={{ width: "42%", height: 56 }}><BrandWordmark /></View> : <BrandWordmark />}
           {page !== "home" && (
             <Pressable
               accessibilityRole="button"
@@ -58,43 +58,51 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
               <Ionicons name="home-outline" size={23} color="#FFF7E6" />
             </Pressable>
           )}
-          <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
-            <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
-            <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
-          </GoldButton>
+          {page === "home" ? (
+            <Pressable accessibilityRole="button" disabled={busy} onPress={onLogout}
+              style={({ pressed }) => [s.exit, (pressed || busy) && { opacity: 0.65 }]}>
+              <Ionicons name="log-out-outline" size={21} color="white" />
+              <Text style={s.exitText}>{t("Sign out", "Meld af")}</Text>
+            </Pressable>
+          ) : (
+            <GoldButton disabled={busy} onPress={onLogout} style={s.button}>
+              <Ionicons name="log-out-outline" size={19} color={WRAGGIES.ink} />
+              <Text style={s.label}>{t("Sign out", "Meld af")}</Text>
+            </GoldButton>
+          )}
         </View>
       )}
-      <ImageBackground
-        source={
-          page === "learn"
-            ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
-            : require("./assets/adventure/landscape.webp")
-        }
-        style={s.background}
-        imageStyle={practice ? { opacity: 0 } : undefined}
-        resizeMode="cover"
-      >
-        <ScrollView
-          key={page}
-          ref={scrollRef}
-          onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
-          style={s.viewport}
-          bounces={!practice}
-          nestedScrollEnabled
-          contentContainerStyle={[s.content, practice && s.practiceContent]}
-          keyboardShouldPersistTaps="handled"
+      {page === "home" ? (
+        <AdventureHome
+          live
+          lang={lang}
+          grade={profile.gradeNumber}
+          name={profile.nickname}
+          buddy={buddy}
+          centres={centres}
+          open={open}
+        />
+      ) : (
+        <ImageBackground
+          source={
+            page === "learn"
+              ? (showLandscape ? landscape : require("./assets/adventure/academy.webp"))
+              : require("./assets/adventure/landscape.webp")
+          }
+          style={s.background}
+          imageStyle={practice ? { opacity: 0 } : undefined}
+          resizeMode="cover"
         >
-          {page === "home" ? (
-            <AdventureHome
-              live
-              lang={lang}
-              grade={profile.gradeNumber}
-              name={profile.nickname}
-              buddy={buddy}
-              centres={centres}
-              open={open}
-            />
-          ) : (
+          <ScrollView
+            key={page}
+            ref={scrollRef}
+            onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
+            style={s.viewport}
+            bounces={!practice}
+            nestedScrollEnabled
+            contentContainerStyle={[s.content, practice && s.practiceContent]}
+            keyboardShouldPersistTaps="handled"
+          >
             <View
               style={[s.panel, page === "learn" && s.learningPanel, showLandscape && s.landscapePanel, practice && s.practicePanel]}
             >
@@ -134,13 +142,16 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                 </>
               )}
             </View>
-          )}
-        </ScrollView>
-      </ImageBackground>
+          </ScrollView>
+        </ImageBackground>
+      )}
     </SafeAreaView>
   );
 }
 const s = StyleSheet.create({
+  exit: { flexShrink: 1, flexDirection: "row", gap: 6, alignItems: "center", minHeight: 48, borderRadius: 20,
+    paddingHorizontal: 14, borderWidth: 1, borderColor: "#46978B", backgroundColor: "#096963", borderBottomWidth: 3, borderBottomColor: "#003D3C" },
+  exitText: { flexShrink: 1, color: "white", fontFamily: DISPLAY_SEMIBOLD, fontSize: 17 },
   practiceSafe: { backgroundColor: "#FFF7E6" },
   viewport: { flex: 1 },
   practiceContent: { flexGrow: 1 },

@@ -1,3 +1,4 @@
+import WorkshopEntry from "./Workshop";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
@@ -81,6 +82,9 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
       ) : (
         <>
           <Image source={art[active.code]} style={s.hero} resizeMode="cover" />
+          {grade === 6 && active.code === "math" && (!term || topic?.id === "sample-fractions") && (
+            <WorkshopEntry lang={lang} buddy={buddy} />
+          )}
           {topic ? (
             <View style={s.panel}>
               <Text style={s.label}>{t("Explore this topic", "Verken hierdie onderwerp")}</Text>

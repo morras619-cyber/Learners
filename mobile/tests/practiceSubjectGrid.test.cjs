@@ -26,3 +26,22 @@ test("grid fits phone and tablet widths and tile plaques stay in bounds",()=>{
   }
   for(const centre of Object.values(centres))assert.ok(centre-.095>0&&centre+.095<1);
 });
+test("language captions keep the level separate and avoid a lone final word", () => {
+  const { captionParts } = require("../practiceSubjectGrid.cjs");
+  for (const lang of [0, 1]) {
+    const [af, en] = subjectTiles([item("AFRFAL"), item("ENGFAL")], lang);
+    assert.deepEqual(captionParts(af.label), {
+      title: "Afrikaans",
+      detail: "Eerste Addisionele\u00a0Taal",
+    });
+    assert.equal(captionParts(en.label).detail, "First Additional\u00a0Language");
+  }
+});
+test("compact icons retain a wide caption and accessible touch target", () => {
+  for (const width of [280, 320, 350, 375, 390, 430, 768]) {
+    const { size, iconWidth } = gridGeometry(width, 1);
+    assert.ok(iconWidth <= 112 && iconWidth < size * 0.7);
+    assert.ok(size >= 154);
+    assert.equal(gridGeometry(width, 1.5).columns, 1);
+  }
+});

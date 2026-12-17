@@ -6,6 +6,7 @@ import * as SecureStore from "expo-secure-store";
 import MobileAccess from "./MobileAccess";
 const { previewOrigin, previewFetch } = require("./previewTransport.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
+const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
 const KEY = "learners.preview.connection.v1";
 const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
 export default function PreviewConnection({ onClose }) {
@@ -51,13 +52,14 @@ export default function PreviewConnection({ onClose }) {
         await createMobileApi(base, transport).children(undefined);
       } catch (e) {
         verified = e.status === 401 && e.message === "unauthorized";
+        if (!verified) throw e;
       }
       if (!verified) throw Error("not_verified");
       await SecureStore.setItemAsync(KEY, JSON.stringify({ base, key: secret }), options);
       K("");
       C({ base, key: secret });
-    } catch {
-      E("Connection not verified. Check the preview address and bypass key.");
+    } catch (e) {
+      E(connectionDiagnostic(e));
     } finally {
       B(false);
     }

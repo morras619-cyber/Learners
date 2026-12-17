@@ -1,3 +1,4 @@
+import BuddyPicker from "./BuddyPicker";
 import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
@@ -27,7 +28,7 @@ const PizzaShopPreview =
     : null;
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { buddies } from "./mascotAssets";
-const { ids, labels, af, mascotId } = require("./previewProfile.cjs");
+const { mascotId } = require("./previewProfile.cjs");
 const profileId = "demo-learner-1";
 const preferenceKey = "learners-preview:mascot:" + profileId;
 import React, { useState, useEffect } from "react";
@@ -37,7 +38,6 @@ import {
   ScrollView,
   ImageBackground,
   StyleSheet,
-  Image,
   StatusBar,
   useWindowDimensions,
 } from "react-native";
@@ -52,6 +52,7 @@ const C = {
 };
 export default function App() {
   const [loaded, error] = useFonts({
+    PatrickHand: require("./assets/practice-desk/PatrickHand.ttf"),
     NunitoSans_400Regular,
     NunitoSans_700Bold,
     NunitoSans_800ExtraBold,
@@ -151,6 +152,16 @@ function Learner() {
     ["space", "☆", "My space", "My ruimte"],
   ];
   if (access) return <AccountAccess onClose={() => setAccess(false)} />;
+  const PageBody = page === "home" ? View : ScrollView;
+  const pageBodyProps = page === "home"
+    ? { style: { flex: 1 } }
+    : {
+        contentContainerStyle: [
+          s.content,
+          { width: "100%", maxWidth: 1100, alignSelf: "center" },
+          page === "learn" && { padding: responsive.padding, backgroundColor: "transparent" },
+        ],
+      };
   if (page === "pizza-preview" && PizzaShopPreview)
     return <PizzaShopPreview onClose={() => P("world")} />;
   if (page === "sample-practice")
@@ -166,30 +177,14 @@ function Learner() {
       </View>
       <ImageBackground
         source={
-          page === "home"
-            ? require("./assets/adventure/landscape.webp")
-            : page === "learn"
-              ? require("./assets/adventure/academy.webp")
-              : undefined
+          page === "learn"
+            ? require("./assets/practice-centre/polish/landscape.webp")
+            : undefined
         }
-        style={{ flex: 1, backgroundColor: C.cream }}
+        style={{ flex: 1, backgroundColor: page === "home" ? C.teal : C.cream }}
         resizeMode="cover"
       >
-        <ScrollView
-          key={page}
-          contentContainerStyle={[
-            s.content,
-            { width: "100%", maxWidth: 1100, alignSelf: "center" },
-            page === "home" && { padding: 0, gap: 0, backgroundColor: "transparent" },
-            page === "learn" && {
-              padding: responsive.padding,
-              backgroundColor: "transparent",
-              width: "100%",
-              maxWidth: 1100,
-              alignSelf: "center",
-            },
-          ]}
-        >
+        <PageBody key={page} {...pageBodyProps}>
           <Text
             style={[
               s.preview,
@@ -287,34 +282,7 @@ function Learner() {
                 setAccess(true),
               )}
               <Text style={s.h1}>{t("My space", "My ruimte")}</Text>
-              <Image source={buddies[buddyId]} style={s.largeBuddy} />
-              <Text style={s.h2}>{t("Choose your companion", "Kies jou maatjie")}</Text>
-              <View style={s.grid}>
-                {ids.map((id, i) => (
-                  <Pressable
-                    key={id}
-                    disabled={!ready}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: id === buddyId, disabled: !ready }}
-                    onPress={() => chooseBuddy(id)}
-                    style={[
-                      s.choice,
-                      {
-                        width: fontScale > 1.35 ? "100%" : width < 350 ? "48%" : "30%",
-                        alignItems: "center",
-                        backgroundColor: id === buddyId ? C.yellow : "white",
-                      },
-                    ]}
-                  >
-                    <Image
-                      source={buddies[id]}
-                      style={{ width: 65, height: 80 }}
-                      resizeMode="contain"
-                    />
-                    <Text style={s.small}>{(lang ? af : labels)[i]}</Text>
-                  </Pressable>
-                ))}
-              </View>
+              {ready && <BuddyPicker savedId={saveError ? null : buddyId} initialId={buddyId} lang={lang} onChoose={chooseBuddy} />}
               {saveError && (
                 <Text style={s.body}>
                   {t(
@@ -382,7 +350,7 @@ function Learner() {
               {button(t("Back home", "Terug huis toe"), () => P("home"))}
             </>
           ) : null}
-        </ScrollView>
+        </PageBody>
         <View
           style={[
             s.nav,
@@ -450,7 +418,6 @@ const s = StyleSheet.create({
   preview: { fontSize: 10, color: C.muted, fontFamily: "NunitoSans_700Bold", letterSpacing: 0.6 },
   welcome: { flexDirection: "row", alignItems: "center" },
   buddy: { width: 115, height: 132, resizeMode: "contain" },
-  largeBuddy: { width: 180, height: 210, alignSelf: "center", resizeMode: "contain" },
   kicker: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: C.muted, letterSpacing: 1 },
   h1: { fontSize: 30, fontFamily: DISPLAY_BOLD, color: C.ink },
   h2: { fontSize: 19, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },

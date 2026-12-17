@@ -1,5 +1,7 @@
+import PracticeDesk from "./PracticeDesk";
+import { Board, BoardLabel, Strip, PrimaryAction } from "./FractionsUI";
 import { WRAGGIES } from "./brandTheme";
-import { mascotExpression } from "./mascotAssets";
+import BuddyPortrait from "./BuddyPortrait";
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -14,10 +16,15 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import Mascot from "./Mascot";
 import { useLearningMotion, SplitLesson, AnswerCard, FeedbackBurst } from "./LearningMotion";
 const { items, transition, initial } = require("./questionPreview.cjs");
-const C = { teal: WRAGGIES.teal, cream: "#FFF7E6", ink: WRAGGIES.ink, purple: "#8B80E8", gold: WRAGGIES.gold };
+const C = {
+  teal: WRAGGIES.teal,
+  cream: "#FFF7E6",
+  ink: WRAGGIES.ink,
+  purple: "#8B80E8",
+  gold: WRAGGIES.gold,
+};
 function Fraction({ value }) {
   const [n, d] = value.split("/");
   return (
@@ -25,23 +32,6 @@ function Fraction({ value }) {
       <Text style={s.number}>{n}</Text>
       <View style={s.line} />
       <Text style={s.number}>{d}</Text>
-    </View>
-  );
-}
-function Bar({ parts, filled }) {
-  return (
-    <View accessible accessibilityLabel={filled + " / " + parts} style={s.bar}>
-      {Array.from({ length: parts }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            flex: 1,
-            backgroundColor: i < filled ? C.purple : "#fff",
-            borderRightWidth: i === parts - 1 ? 0 : 1,
-            borderColor: C.ink,
-          }}
-        />
-      ))}
     </View>
   );
 }
@@ -176,6 +166,7 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
       </View>
       <ImageBackground
         source={require("./assets/adventure/academy.webp")}
+        imageStyle={{ width: "100%", height: "100%" }}
         style={{ flex: 1 }}
         resizeMode="cover"
       >
@@ -187,38 +178,96 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
           scrollEventThrottle={16}
           contentContainerStyle={s.scroll}
         >
-          <Pressable
-            accessibilityRole="switch"
-            accessibilityState={{ checked: vibrate }}
-            onPress={() => setVibrate((v) => !v)}
-            style={s.preference}
-          >
-            <Text style={s.body}>
-              {t("Vibration", "Vibrasie")}: {vibrate ? t("On", "Aan") : t("Off", "Af")}
-            </Text>
-          </Pressable>
           <Animated.View style={{ opacity: fade, gap: 12 }}>
-            <Text style={s.preview}>
-              {t(
-                "Learning preview • no XP or progress saved",
-                "Leervoorskou • geen XP of vordering gestoor nie",
-              )}
-            </Text>
-            <ImageBackground
-              source={require("./assets/adventure/wood.webp")}
-              imageStyle={{ borderRadius: 16 }}
-              style={s.sign}
-            >
-              <Text accessibilityRole="header" style={s.signText}>
-                {t("Equivalent fractions", "Gelykwaardige breuke")}
-              </Text>
-            </ImageBackground>
+            {!state.done && (
+              <View style={[s.visual, stacked && { flexDirection: "column" }]}>
+                <View style={s.mascotStage}>
+                  <Animated.View
+                    style={{
+                      flex: 1,
+                      transform: [
+                        {
+                          translateY: reaction.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: [0, state.selected === item.correct ? -14 : -4],
+                          }),
+                        },
+                      ],
+                    }}
+                  >
+                    <BuddyPortrait
+                      buddy={buddy}
+                      excited={state.checked && state.selected === item.correct}
+                      style={{ width: "100%", height: "100%" }}
+                    />
+                  </Animated.View>
+                  <ImageBackground
+                    source={require("./assets/adventure/wood.webp")}
+                    imageStyle={{ borderRadius: 5 }}
+                    style={s.rail}
+                  />
+                </View>
+                <View
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    gap: 8,
+                    alignSelf: "stretch",
+                    justifyContent: "center",
+                  }}
+                >
+                  {message && (
+                    <View
+                      ref={bubbleRef}
+                      collapsable={false}
+                      onLayout={() => {
+                        if (!state.checked) reveal();
+                      }}
+                    >
+                      <Animated.View
+                        style={[
+                          s.bubble,
+                          {
+                            opacity: bubble,
+                            transform: [
+                              {
+                                scale: bubble.interpolate({
+                                  inputRange: [0, 1],
+                                  outputRange: [0.92, 1],
+                                }),
+                              },
+                            ],
+                          },
+                        ]}
+                      >
+                        <View style={[s.tail, stacked && s.tailTop]} />
+                        <Text accessibilityLiveRegion="polite" style={s.bubbleText}>
+                          {message}
+                        </Text>
+                      </Animated.View>
+                    </View>
+                  )}
+                  {!message && (
+                    <Text style={[s.bubble, s.question]}>
+                      {t("Equivalent fractions", "Gelykwaardige breuke")}
+                    </Text>
+                  )}
+                </View>
+              </View>
+            )}
             <View style={s.panel}>
+              <Text style={s.preview}>
+                {t(
+                  "Learning preview • no XP or progress saved",
+                  "Leervoorskou • geen XP of vordering gestoor nie",
+                )}
+              </Text>
               {state.done ? (
                 <>
                   <Text style={s.question}>{t("Activity complete!", "Aktiwiteit voltooi!")}</Text>
-                  <Mascot
-                    source={mascotExpression(buddy, "excited")}
+                  <BuddyPortrait
+                    buddy={buddy}
+                    excited
                     style={{ width: 130, height: 150, alignSelf: "center" }}
                   />
                   <Text style={s.body}>
@@ -239,85 +288,19 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                 </>
               ) : (
                 <>
-                  <Text accessibilityRole="header" style={s.question}>
-                    {t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan")}{" "}
-                    {item.base}?
-                  </Text>
-                  <View style={[s.visual, stacked && { flexDirection: "column" }]}>
-                    <View style={s.mascotStage}>
-                      <Animated.View
-                        style={{
-                          flex: 1,
-                          transform: [
-                            {
-                              translateY: reaction.interpolate({
-                                inputRange: [0, 1],
-                                outputRange: [0, state.selected === item.correct ? -14 : -4],
-                              }),
-                            },
-                          ],
-                        }}
-                      >
-                        <Mascot
-                          source={mascotExpression(
-                            buddy,
-                            state.checked && state.selected === item.correct
-                              ? "excited"
-                              : "neutral",
-                          )}
-                          style={{ width: "100%", height: "100%" }}
-                        />
-                      </Animated.View>
-                      <ImageBackground
-                        source={require("./assets/adventure/wood.webp")}
-                        imageStyle={{ borderRadius: 5 }}
-                        style={s.rail}
-                      />
-                    </View>
-                    <View
-                      style={{
-                        flex: 1,
-                        minWidth: 0,
-                        gap: 8,
-                        alignSelf: "stretch",
-                        justifyContent: "center",
-                      }}
-                    >
-                      {message && (
-                        <View
-                          ref={bubbleRef}
-                          collapsable={false}
-                          onLayout={() => {
-                            if (!state.checked) reveal();
-                          }}
-                        >
-                          <Animated.View
-                            style={[
-                              s.bubble,
-                              {
-                                opacity: bubble,
-                                transform: [
-                                  {
-                                    scale: bubble.interpolate({
-                                      inputRange: [0, 1],
-                                      outputRange: [0.92, 1],
-                                    }),
-                                  },
-                                ],
-                              },
-                            ]}
-                          >
-                            <View style={[s.tail, stacked && s.tailTop]} />
-                            <Text accessibilityLiveRegion="polite" style={s.bubbleText}>
-                              {message}
-                            </Text>
-                          </Animated.View>
-                        </View>
-                      )}
-                      <Bar parts={item.parts} filled={item.filled} />
-                      <Fraction value={item.base} />
-                    </View>
-                  </View>
+                  <PracticeDesk
+                    key={state.index}
+                    compact
+                    maths
+                    lang={lang}
+                    buddy={buddy}
+                    prompt={t("Which fraction is equivalent to", "Watter breuk is gelykwaardig aan") + " " + item.base + "?"}
+                    hint={!!request && !state.checked}
+                  />
+                  <Board>
+                    <Strip parts={item.parts} filled={item.filled} purple />
+                    <BoardLabel>{item.base}</BoardLabel>
+                  </Board>
                   <View style={s.grid}>
                     {item.choices.map((choice, i) => (
                       <AnswerCard
@@ -337,6 +320,11 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
                         ]}
                       >
                         <Fraction value={choice} />
+                        {!state.checked && state.selected === i && (
+                          <View style={{ position: "absolute", right: 8, top: 8 }}>
+                            <Ionicons name="checkmark-circle" color={C.teal} size={22} />
+                          </View>
+                        )}
                       </AnswerCard>
                     ))}
                   </View>
@@ -395,6 +383,16 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
               )}
             </>
           )}
+          <Pressable
+            accessibilityRole="switch"
+            accessibilityState={{ checked: vibrate }}
+            onPress={() => setVibrate((v) => !v)}
+            style={s.preference}
+          >
+            <Text style={s.body}>
+              {t("Vibration", "Vibrasie")}: {vibrate ? t("On", "Aan") : t("Off", "Af")}
+            </Text>
+          </Pressable>
         </ScrollView>
         <View style={s.footer}>
           {!state.done && (
@@ -416,6 +414,8 @@ export default function QuestionScreen({ lang, buddy, onClose }) {
   );
 }
 function ActionButton({ label, icon, onPress, style, disabled = false }) {
+  if (style === s.gold)
+    return <PrimaryAction label={label} onPress={onPress} disabled={disabled} />;
   return (
     <Pressable
       accessibilityRole="button"
@@ -452,7 +452,14 @@ const s = StyleSheet.create({
   },
   tailTop: { left: "48%", top: -6, transform: [{ rotate: "135deg" }] },
   bubbleText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 15, color: WRAGGIES.ink },
-  preference: { alignSelf: "flex-end", backgroundColor: C.cream, borderRadius: 12, padding: 8 },
+  preference: {
+    minHeight: 48,
+    justifyContent: "center",
+    alignSelf: "flex-end",
+    backgroundColor: C.cream,
+    borderRadius: 12,
+    padding: 8,
+  },
   footer: { backgroundColor: C.cream, padding: 10, borderTopWidth: 1, borderColor: "#E5C28A" },
   safe: { flex: 1, backgroundColor: C.teal },
   header: {
@@ -463,8 +470,8 @@ const s = StyleSheet.create({
     backgroundColor: C.teal,
   },
   back: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: 22,
     backgroundColor: "#28736D",
     alignItems: "center",
@@ -491,16 +498,6 @@ const s = StyleSheet.create({
     padding: 5,
     borderRadius: 8,
   },
-  sign: { padding: 14, borderWidth: 2, borderColor: "#DDA66A", borderRadius: 16 },
-  signText: {
-    color: C.cream,
-    fontFamily: "NunitoSans_800ExtraBold",
-    fontSize: 23,
-    textAlign: "center",
-    textShadowColor: "#583319",
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 3,
-  },
   panel: {
     backgroundColor: C.cream,
     borderRadius: 24,
@@ -518,14 +515,6 @@ const s = StyleSheet.create({
   visual: { flexDirection: "row", alignItems: "center", gap: 10 },
   mascotStage: { width: 105, height: 130, alignSelf: "center" },
   rail: { position: "absolute", bottom: 0, left: 0, right: 0, height: 9 },
-  bar: {
-    height: 32,
-    borderWidth: 2,
-    borderColor: C.ink,
-    borderRadius: 5,
-    overflow: "hidden",
-    flexDirection: "row",
-  },
   fraction: { alignItems: "center", alignSelf: "center", minWidth: 32 },
   number: { fontSize: 22, lineHeight: 27, color: C.ink, fontFamily: "NunitoSans_800ExtraBold" },
   line: { height: 2, backgroundColor: C.ink, width: "100%", minWidth: 26 },
@@ -539,7 +528,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 8,
   },
-  selected: { backgroundColor: "#FFE4A5", borderColor: "#A66B16" },
+  selected: { backgroundColor: "#e1f4ed", borderWidth: 3, borderBottomWidth: 5 },
   correct: { backgroundColor: "#D5EDDA", borderColor: "#357A48" },
   wrong: { backgroundColor: "#FBE0D9", borderColor: "#B45C4E" },
   tools: { flexDirection: "row", flexWrap: "wrap", gap: 8 },

@@ -62,7 +62,7 @@ export default function OpenPractice({ api, token, lang, onOpen, onExpired }) {
         <Pressable
           key={round.sessionId}
           accessibilityRole="button"
-          onPress={() => onOpen(round.sessionId)}
+          onPress={() => onOpen(round.sessionId, round.topic.subject?.code)}
           style={({ pressed }) => [s.round, pressed && premium.pressed]}
         >
           <ResumeIcon round={round} />

@@ -24,14 +24,14 @@ export default function AdventureHeader({ title, subtitle, buddy }) {
         >
           <ImageBackground
             source={require("./assets/adventure/wood.webp")}
-            imageStyle={{ borderRadius: 4 }}
+            imageStyle={{ width: "100%", height: "100%", borderRadius: 4 }}
             style={s.rail}
           />
           {[0, 1, 2, 3].map((i) => (
             <ImageBackground
               key={i}
               source={require("./assets/adventure/wood.webp")}
-              imageStyle={{ borderRadius: 5 }}
+              imageStyle={{ width: "100%", height: "100%", borderRadius: 5 }}
               style={s.post}
             />
           ))}
@@ -46,7 +46,7 @@ export default function AdventureHeader({ title, subtitle, buddy }) {
       <View style={[s.signWrap, stacked && { width: "100%", flex: 0 }]}>
         <ImageBackground
           source={require("./assets/adventure/wood.webp")}
-          imageStyle={{ borderRadius: 18 }}
+          imageStyle={{ width: "100%", height: "100%", borderRadius: 18 }}
           style={s.sign}
         >
           <Text accessibilityRole="header" style={s.title}>
