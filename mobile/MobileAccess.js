@@ -1,9 +1,12 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
+import { GoldButton } from "./PremiumUI";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
 import {
   View,
   Text,
   TextInput,
-  Pressable,
   ScrollView,
   Image,
   ImageBackground,
@@ -12,6 +15,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
 import LiveLearner from "./LiveLearner";
+import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
@@ -199,11 +203,11 @@ export default function MobileAccess({
       <ImageBackground source={require("./assets/adventure/landscape.webp")} style={{ flex: 1 }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
           <View style={s.top}>
-            <Image source={buddies.lion} style={s.logo} />
-            <Text style={s.brand}>Learners</Text>
             <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
           </View>
-          <View style={s.card}>
+          <View style={s.accountGroup}>
+            <BrandHero />
+            <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
             {!api ? (
               <Text style={s.body}>
@@ -276,7 +280,8 @@ export default function MobileAccess({
                   disabled={busy || !/^\d{4}$/.test(pin)}
                 />
                 <ActionButton
-                  label={t("Back", "Terug")}
+                  variant="teal"
+                label={t("Back", "Terug")}
                   onPress={() => {
                     P("");
                     S("children");
@@ -299,6 +304,7 @@ export default function MobileAccess({
             )}
             {onClose && stage !== "profile" && stage !== "pin" && (
               <ActionButton
+                variant="teal"
                 label={t("Connection settings", "Verbindinginstellings")}
                 onPress={onClose}
                 disabled={busy}
@@ -310,44 +316,40 @@ export default function MobileAccess({
                 "Slegs voorskou. Die toestelkoppeling word veilig gestoor; jou PIN word nie gestoor nie.",
               )}
             </Text>
+            </View>
           </View>
         </ScrollView>
       </ImageBackground>
     </SafeAreaView>
   );
 }
-function ActionButton({ label, onPress, disabled }) {
+function ActionButton({ label, onPress, disabled, variant = "gold" }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[s.button, disabled && { opacity: 0.5 }]}
-    >
-      <Text style={s.label}>{label}</Text>
-    </Pressable>
+    <GoldButton onPress={onPress} disabled={disabled} variant={variant} useGraphic={false}>
+      <Text style={[s.label, variant === "teal" && { color: "#FFF7E6" }]}>{label}</Text>
+    </GoldButton>
   );
 }
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#105B56" },
-  content: { padding: 18, gap: 24, width: "100%", maxWidth: 680, alignSelf: "center" },
-  top: { flexDirection: "row", alignItems: "center", gap: 10 },
+  safe: { flex: 1, backgroundColor: WRAGGIES.teal },
+  content: { flexGrow: 1, padding: 18, width: "100%", maxWidth: 680, alignSelf: "center" },
+  accountGroup: { flexGrow: 1, justifyContent: "center", gap: 0, paddingVertical: 8 },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   logo: { width: 58, height: 64, resizeMode: "contain" },
-  brand: { flex: 1, color: "white", fontSize: 26, fontFamily: "NunitoSans_800ExtraBold" },
   card: { backgroundColor: "#FFF7E6", padding: 20, borderRadius: 24, gap: 16 },
-  title: { fontSize: 25, color: "#193C38", fontFamily: "NunitoSans_800ExtraBold" },
+  title: { fontSize: 25, color: WRAGGIES.ink, fontFamily: DISPLAY_BOLD },
   body: { fontSize: 16, color: "#526D67" },
   input: {
     backgroundColor: "white",
     borderWidth: 1,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     padding: 15,
     borderRadius: 12,
     fontSize: 20,
-    color: "#193C38",
+    color: WRAGGIES.ink,
   },
-  button: { backgroundColor: "#FFB84D", padding: 14, borderRadius: 14, alignItems: "center" },
-  label: { color: "#193C38", fontSize: 16, fontFamily: "NunitoSans_800ExtraBold" },
+  button: { backgroundColor: WRAGGIES.gold, borderColor: WRAGGIES.teal, borderWidth: 1, padding: 14, borderRadius: 14, alignItems: "center" },
+  label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: DISPLAY_SEMIBOLD },
   child: {
     flexDirection: "row",
     alignItems: "center",

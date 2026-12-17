@@ -1,0 +1,62 @@
+{
+  "archive": "Learners-R2.2-drama-assets.zip",
+  "archiveSha256": "02caae278fb54feef6e1592a5302d53165108aaa659ed425b614e5a237c4e81d",
+  "runtimeDirectory": "mobile/assets/reading-drama",
+  "runtimeTotalBytes": 363940,
+  "assets": [
+    {
+      "file": "curtain-top.webp",
+      "bytes": 75026,
+      "sha256": "64ecce4601fbf391b59062290e03deececc791698cce57b77055aaac9e9c9f6b",
+      "gitBlobSha": "99923a495232aee56ab6584b53deaecd0c309b88"
+    },
+    {
+      "file": "curtain-left.webp",
+      "bytes": 46146,
+      "sha256": "d9dc50348326e3070c14d6ccf970bb222eec96bf1a8ae64780fc0b523ba6b644",
+      "gitBlobSha": "ca390bdc79712de821fd79f9689cf328622377f1"
+    },
+    {
+      "file": "curtain-right.webp",
+      "bytes": 46170,
+      "sha256": "390a6a7c68c4ce06f55555ba0dc16b6fb0a72ea19449a29b46dd51aebf6f8ed1",
+      "gitBlobSha": "8a5e60cd3af4392e4ad9d31a31238a173524aa80"
+    },
+    {
+      "file": "drama-sign.webp",
+      "bytes": 65974,
+      "sha256": "35f856d8d3f45a41b2a8b100c6a5dd4d24d74c3806cbbd724a05d420028bc9f3",
+      "gitBlobSha": "34ebffc1a108bc5e158d08a3c68c8a7c0b75b8c8"
+    },
+    {
+      "file": "spotlight-left.webp",
+      "bytes": 27794,
+      "sha256": "95078d2bd19d54c1cba33901f08ee618724dab8ba6957096b0e9facb6613626f",
+      "gitBlobSha": "9e6631d1572b7945732aa87ee8387c13066818f5"
+    },
+    {
+      "file": "spotlight-right.webp",
+      "bytes": 26586,
+      "sha256": "1c1ab30dafa8c646e9f4fdf5943daef9867ced1e2755c58bb6f4ec326a27a5b3",
+      "gitBlobSha": "67be3fa40207dfd951d409ca6e1048cdcd1e569a"
+    },
+    {
+      "file": "cast-icon.webp",
+      "bytes": 23784,
+      "sha256": "c03210b9a82db00c403689d7d11fc66b3cc7be670011b325f5c00bb6e1a69b21",
+      "gitBlobSha": "005e0d1cf085c00fc5b01b87173e710702a42ee0"
+    },
+    {
+      "file": "stage-clapperboard.webp",
+      "bytes": 23578,
+      "sha256": "4842dd889577fc2de8a61f888f574d06eeb8b296e29bb080cc623f1b723cf82d",
+      "gitBlobSha": "8e36a2234357651a7add1ff4d2539d2b83338dff"
+    },
+    {
+      "file": "gold-divider.webp",
+      "bytes": 28882,
+      "sha256": "a009873e6bb6a5a4184f83e09ca652731405cdaf3f7d32fbe7a0e4f1eb3ff259",
+      "gitBlobSha": "af993309b032c4e4e6e1e5dde10c68d297c49dd6"
+    }
+  ]
+}

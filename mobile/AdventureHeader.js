@@ -1,3 +1,4 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { ImageBackground, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import Mascot from "./Mascot";
@@ -109,7 +110,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     fontSize: 25,
     color: "#FFF7E6",
     textAlign: "center",
@@ -127,7 +128,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 5,
     color: "#193C38",
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     textAlign: "center",
     fontSize: 15,
   },

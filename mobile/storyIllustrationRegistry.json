@@ -1,0 +1,1099 @@
+[
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t2-storie",
+    "language": "af",
+    "title": "Die nuwe tekkies",
+    "text": "Ayanda wou al maande lank nuwe tekkies hê: wit tekkies met 'n blou streep, net soos dié van die ander kinders in haar klas. Haar ou tekkies was geskeur, en die sool het geklap as sy loop.\n\n\"Ons het nie nou geld daarvoor nie, my kind,\" het haar ma gesê. \"Miskien in Desember.\"\n\nAyanda het besluit om self te spaar. Elke Saterdag het sy vir tannie Grace langsaan die wasgoed opgehang. Sy het R20 per keer gekry en die geld in 'n ou blikkie onder haar bed gebêre.\n\nNá drie maande het sy R240 gehad. Sy en haar ma het winkel toe gegaan. Die tekkies se prys was R220.\n\nBy die kasregister het Ayanda na haar ma gekyk. \"Ma, dit is my geld. Ek wil self betaal.\"\n\nDie kassier het geglimlag. \"Jy het hard gewerk vir hierdie tekkies, nè?\"\n\nAyanda het die nuwe tekkies dadelik aangetrek. Hulle was mooi, maar wat haar die trotsste gemaak het, was dat sy dit self verdien het.",
+    "filename": "die-nuwe-tekkies-v01.webp",
+    "sha256": "c47d11e8b310f0ebc2bfc7ee599a77e2987962d326f4729ebdfe61ba458e48d0",
+    "bytes": 130306,
+    "exactContentSha256": "b247e53e89b175d5fa77e4f7720d04336c74ecb4d099ee800340298c89c393de",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q1",
+        "prompt": "Hoe het Ayanda die geld vir die tekkies gekry?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q2",
+        "prompt": "Hoekom wou Ayanda die tekkies self betaal?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q3",
+        "prompt": "Wat is die boodskap van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q4",
+        "prompt": "Som die storie op: rangskik die gebeure.",
+        "format": "order"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q5",
+        "prompt": "Wat beteken 'gebêre' in die sin: 'die geld in 'n ou blikkie onder haar bed gebêre'?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q6",
+        "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies betaal het?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q7",
+        "prompt": "Wat beteken die woorde 'die sool het geklap as sy loop'?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T2-02-02-Q8",
+        "prompt": "Ayanda se ma het gesê hulle sal die tekkies dadelik gaan koop.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "The party",
+    "text": "Ayesha is six today. Her friends come to her party. They eat cake and play games. Ayesha says thank you.",
+    "filename": "the-party-v02.webp",
+    "sha256": "36c6bfd428198dd6a1a3666b8f3a50659b1ac83c085c29885ed59667fcb1f605",
+    "bytes": 127362,
+    "exactContentSha256": "b58fa80f1a9c16a0d704f3e5e3ca979079835c967579de71c4fbbc71d82c33f9",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-03-Q1",
+        "prompt": "Who is six today?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q2",
+        "prompt": "What do they eat?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q3",
+        "prompt": "What is the story about?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q1",
+        "prompt": "Put the story in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q2",
+        "prompt": "Why do her friends come?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q3",
+        "prompt": "How old is Ayesha?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade1.json",
+    "key": "bike",
+    "language": "en",
+    "title": "The bike",
+    "text": "Thabo rides his bike fast down the hill. He falls off. Mom puts a plaster on his knee. Now Thabo rides slowly.",
+    "filename": "the-bike-v02.webp",
+    "sha256": "9545e9cf36dac7e6ca959fd01339f2510e565c82803c7c478da64f556d1d15f4",
+    "bytes": 140012,
+    "exactContentSha256": "a804053922f007ee4da261b4f43e37f6a3bc399ef2dc7e8778f407f355402dd6",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-02-Q1",
+        "prompt": "Who rides a bike?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q1",
+        "prompt": "Put the story in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q2",
+        "prompt": "Why did Thabo fall off?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q3",
+        "prompt": "Where does Thabo ride?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrhl/grade1.json",
+    "key": "kobus",
+    "language": "af",
+    "title": "Kobus se hond",
+    "text": "Kobus het 'n nuwe hond. Die hond is honger en dors. Kobus gee hom voedsel en water. Nou kwispel die hond.",
+    "filename": "kobus-se-hond-v02.webp",
+    "sha256": "baeac056b1426decf299d1b43fe1caaf11fa19a6b95a27f2ef8e6255084120ff",
+    "bytes": 137204,
+    "exactContentSha256": "d9a7bc50029e552b621223bee26a5c418ace2458bc5f9f88ca1b9792b7f1fbb0",
+    "questions": [
+      {
+        "id": "AFRHL-G1-T3-04-05-Q1",
+        "prompt": "Hoe voel die hond eerste?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-05-Q2",
+        "prompt": "Wat wys die hond is bly?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-05-Q3",
+        "prompt": "Kobus sorg goed vir sy hond.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-06-Q1",
+        "prompt": "Wat het 'n troeteldier nodig?",
+        "format": "choose_all"
+      },
+      {
+        "id": "AFRHL-G1-T3-04-06-Q2",
+        "prompt": "Wat gee Kobus vir die hond?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade3.json",
+    "key": "surprise",
+    "language": "en",
+    "title": "The surprise",
+    "text": "It was Nandi's birthday, but nobody said anything. Mom went to work. Dad went to the shop. Even Gran was quiet. Nandi felt sad all day.\n\nAfter school, she walked into the kitchen. \"Surprise!\" shouted everyone. There was a big chocolate cake and all her friends!\n\nGran gave her a hug. \"We wanted to surprise you,\" she said. Nandi laughed and cried at the same time.",
+    "filename": "the-surprise-v02.webp",
+    "sha256": "db6dbe1d5a23fd8bfdd4443ad48a5aa58badee35fd9071f09e4a219ed857d59d",
+    "bytes": 135396,
+    "exactContentSha256": "bbac1765174c1ea6ca81e9211482bfbc06b84ff224ea091aa058a61342686ce7",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-06-Q3",
+        "prompt": "Why was Gran so quiet?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q4",
+        "prompt": "Nandi is the main character.",
+        "format": "true_false"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q6",
+        "prompt": "What is the main idea?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q1",
+        "prompt": "Who is the main character?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q2",
+        "prompt": "Why did nobody say anything?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q3",
+        "prompt": "Should they have told her?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrhl/grade3.json",
+    "key": "koek",
+    "language": "af",
+    "title": "Die koek vir Oupa",
+    "text": "Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
+    "filename": "die-koek-vir-oupa-v02.webp",
+    "sha256": "44e7db08f61d3aa2e6162b8da92acbf0109b1a3a6778ae661bf6f9fab78c811c",
+    "bytes": 135606,
+    "exactContentSha256": "2cc61a6540d9c94d9cda39c7d085907ad82164ee0318cb4058d8be480e4aee86",
+    "questions": [
+      {
+        "id": "AFRHL-G3-T2-03-03-Q1",
+        "prompt": "Sit die gebeure in volgorde.",
+        "format": "order"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q2",
+        "prompt": "Waar speel die storie af?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q3",
+        "prompt": "Hoekom het die koek gebrand?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q4",
+        "prompt": "Hoe lyk die koek toe?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q5",
+        "prompt": "Vir wie bak hulle die koek?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q6",
+        "prompt": "Hoekom smeer Anja versiersel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q7",
+        "prompt": "Oupa hou van die koek.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G3-T2-03-03-Q8",
+        "prompt": "Wanneer speel die storie af?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Phone",
+    "text": "Lwazi found a phone on the bench at the bus stop. It was a new, expensive phone.\n\n\"Finders keepers,\" said his friend Junior. \"Nobody will know.\"\n\nLwazi looked at the phone. The screen lit up: \"Mom calling.\"\n\nHe thought about his own mother, and how worried she would be if he lost something important.\n\nLwazi answered. \"Hello? I found this phone at the bus stop on Main Road.\"\n\nAn hour later, a girl and her mother came running to the bus stop. The girl hugged her phone. Her mother tried to give Lwazi R100, but he shook his head.\n\n\"I'm just glad you have it back,\" he said.",
+    "filename": "the-phone-v01.webp",
+    "sha256": "8d22b340012860875f4a67982a23a70e2ad0972c0cc479850d4804ef74acfd7f",
+    "bytes": 131162,
+    "exactContentSha256": "793c97fa4b7074a14c8f0836b4630296cd2f1a183ff3cd8518479a0a5f8289f9",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q1",
+        "prompt": "What is Lwazi's problem in the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q2",
+        "prompt": "Which word best describes Lwazi?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q3",
+        "prompt": "Why did Lwazi think about his own mother?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Old Bicycle",
+    "text": "Musa's father could not afford a new bicycle. Instead, he brought home an old, rusty one from the scrapyard.\n\nMusa was disappointed. His friends had shiny new bikes. \"I can't ride that,\" he said.\n\nHis father smiled. \"Let's fix it together.\"\n\nEvery Saturday for a month, they worked on the bicycle. They cleaned the rust, fixed the chain and painted it bright yellow.\n\nWhen it was finished, Musa rode it to school. His friends crowded around. \"Where did you buy it?\" they asked.\n\n\"We didn't buy it,\" Musa said proudly. \"My father and I built it.\"",
+    "filename": "the-old-bicycle-v02.webp",
+    "sha256": "a66cf5003de2aec2d2273ce6ba000c7ffcfa735ef08b74ef5ff522ebb1504910",
+    "bytes": 136964,
+    "exactContentSha256": "723e7cd25ce7c31e0732b972ae6f0bf0783b56a6ef4bb7ccc36bca92fc570332",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q1",
+        "prompt": "How did Musa feel when he first saw the old bicycle?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q2",
+        "prompt": "How does Musa change during the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q3",
+        "prompt": "What is the theme of 'The Old Bicycle'?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story-solo",
+    "language": "en",
+    "title": "The Solo",
+    "text": "Mila had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Mila practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Mila walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
+    "filename": "the-solo-v02.webp",
+    "sha256": "0b22b2a9f38ae1fb5b214285dcc3f0c2cb69d607d06c8b0fed31d4cb83190914",
+    "bytes": 125894,
+    "exactContentSha256": "47a02c0fe86f40367847b80fc289cb8d0fad2a6e53dd6b057197b839e88cfcde",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q4",
+        "prompt": "What kind of conflict does Mila face?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q5",
+        "prompt": "'Her knees were like jelly.' What does this simile tell us?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q6",
+        "prompt": "What is Pieter's role in the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q7",
+        "prompt": "Put these events of the plot in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q8",
+        "prompt": "True or false: 'The Solo' is told by a first-person narrator.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "Two Seeds",
+    "text": "Mrs Khoza gave each learner a bean seed and a paper cup of soil. \"Look after it for three weeks,\" she said.\n\nBongani watered his seed every morning and put the cup on the sunny windowsill. Lindo forgot about his cup in a dark cupboard.\n\nAfter a week, Bongani's seed had a small green shoot. Lindo's soil was dry and bare.\n\nLindo felt embarrassed. That afternoon, he asked Bongani what he had done. Bongani showed him: a little water each day, and plenty of light.\n\nLindo moved his cup to the windowsill. Two weeks later, a pale shoot pushed through his soil. It was smaller than Bongani's, but it was growing.",
+    "filename": "two-seeds-v02.webp",
+    "sha256": "8cd2c178c7e2f9d51581b2005b88ac59aa2d7360e506ea1b191619d34e91ec0b",
+    "bytes": 143022,
+    "exactContentSha256": "c8d655d3891bc6059b3a3774915263554784d5c4c651fde151d91c5f408379ff",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-03-Q1",
+        "prompt": "What is the setting of the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q2",
+        "prompt": "Put the events of the plot in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q3",
+        "prompt": "What is the central idea of the story?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q8",
+        "prompt": "In 'Two Seeds', Bongani's seed had 'a small green shoot'. What does 'shoot' mean here?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-novelette",
+    "language": "af",
+    "title": "Uit 'Mariska en die verlore hondjie' - Hoofstuk 2",
+    "text": "Mariska het oral gesoek. Sy het onder die bed gekyk, agter die wasgoedlyn en selfs in die ou kruiwa. Maar Kolletjie was nêrens nie.\n\nTrane het oor haar wange gerol. \"Kolletjie is nog so klein,\" het sy vir haar broer, Johan, gesê. \"Hy ken nie die strate nie.\"\n\nJohan het haar hand vasgehou. \"Kom ons maak plakkate,\" het hy gesê. \"Ons sit dit by die winkel en by die kerk op.\"\n\nDie volgende oggend het die telefoon gelui. Dit was tannie Sanna van die bakkery. \"Ek dink ek het iets van julle hier,\" het sy gelag. \"Hy eet al my broodkrummels op!\"",
+    "filename": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp",
+    "sha256": "8a4b3c2efccd5f36cff6add8ab4bbca5f3404fa19c64311d9a748dfdbf8bae86",
+    "bytes": 139476,
+    "exactContentSha256": "0ecff5456f0417ec1c4dd276e8f65defb0544a9f13264741e3e4518635c02874",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-02-Q1",
+        "prompt": "Hoe voel Mariska aan die begin van die uittreksel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q2",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag by sy antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q3",
+        "prompt": "Hoekom het tannie Sanna gelag?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "4ba1918ea2e725d3bf0c4f78f936eb38154e7daacc12b94e78ccb29f5c47360d",
+    "approvedQuestionSetSha256": "5dfb4ee9ccaaf2ef89396eeef2c60a0fbb4674eb07dab0e5b562eec8441825f8",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-verhaal",
+    "language": "af",
+    "title": "Die verjaarsdagkoek",
+    "text": "Francois wou vir sy ma 'n verjaarsdagkoek bak. Hy het alles mooi afgemeet: meel, suiker, eiers en melk. Maar toe hy die koek uit die oond haal, het dit in die middel ingesak soos 'n plat pannekoek.\n\nFrancois se oë het gebrand. \"Nou is alles bederf,\" het hy gefluister.\n\nSy suster, Lize, het na die koek gekyk. \"Nee wat,\" het sy gesê. \"Ons sny dit in blokkies en maak 'n poeding met vla en vrugte.\"\n\nToe Ma daardie aand by die huis kom, het daar 'n groot bak op die tafel gestaan. \"Wat 'n heerlike verrassing!\" het sy gesê, en sy het vir Francois en Lize 'n drukkie gegee.",
+    "filename": "g4-afrhl-die-verjaarsdagkoek-v01.webp",
+    "sha256": "2a0f69965082c21ee09a080b2441884c68c9bf2deff4c380b623abbb8e0d0b7d",
+    "bytes": 137304,
+    "exactContentSha256": "03bfa8d8afa0821b926620235e848ac7cced263ed7e2f82bc0027fd4437e2fb4",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-03-Q1",
+        "prompt": "Wie is die hoofkarakter in die verhaal?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q2",
+        "prompt": "Die koek het ingesak 'soos 'n plat pannekoek'. Wat beteken dit?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q3",
+        "prompt": "Watter woord beskryf Lize die beste?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "9a3830683b09427a354d7eef08f54b9f5d9689a6e60374e41ec3acb7d1ee8bbf",
+    "approvedQuestionSetSha256": "66cc77a3e54314d09f71778085cfd885764ca4466ea97f9bf845a13e9fd2362e",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t3-mite",
+    "language": "af",
+    "title": "Hoekom die uil snags wakker bly",
+    "text": "Lank, lank gelede het al die voëls bedags gewerk en snags geslaap. Net Uil was anders. Hy het altyd gesê: \"Ek is die slimste voël in die bos. Ek hoef nie na ander te luister nie.\"\n\nEen dag het Arend al die voëls bymekaargeroep. \"'n Groot storm kom,\" het hy gesê. \"Ons moet vanmiddag ons neste sterk maak.\" Al die voëls het takkies en gras gaan haal. Maar Uil het net op sy tak gesit en geslaap.\n\nDaardie nag het die storm gekom. Uil se nes het weggewaai, en hy moes die hele nag wakker sit en die takke vashou.\n\nVan daardie dag af slaap Uil bedags, en snags sit hy wakker en uitkyk. As jy in die nag \"Hoe-hoe!\" hoor, vra Uil steeds vir homself: \"Hoe kon ek nie geluister het nie?\"",
+    "filename": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp",
+    "sha256": "90bc654154e687ece1a419ab77c6b7debf84f6a9423c532048f4f215452e1fe4",
+    "bytes": 151104,
+    "exactContentSha256": "2d48dc27ae9b446e875a0c1a9f0c58b080921c1da6d9431f1cb5be57734d3645",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T3-02-01-Q1",
+        "prompt": "Wat is die boodskap (moraal) van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-01-Q2",
+        "prompt": "'n Uil wat praat en ander voëls bymekaar roep, is 'n onrealistiese gebeurtenis in die storie.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G4-T3-02-01-Q3",
+        "prompt": "Hoekom noem ons hierdie storie 'n mite?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "62b5e4d706e209490f641b0016ee61759d6d59786fbb214c53795fb67778a9f4",
+    "approvedQuestionSetSha256": "43fc53454be63aa7d9cbdc905937dfabceb2308c797dde8752a496e56a08156f",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle",
+    "language": "af",
+    "title": "Uit 'Mia en die Muis' - Hoofstuk 1",
+    "text": "Mia het haar skooltas oopgemaak. Daar, tussen haar boeke, sit 'n klein grys muis!\n\n\"Eek!\" skree Mia. Die hele klas kyk na haar.\n\nDie muis spring uit die tas en hardloop onder juffrou Mokoena se tafel in.\n\n\"Moenie bang wees nie,\" sê Juffrou. \"Hy is net honger.\" Sy sit 'n stukkie kaas op die vloer.\n\nDie muis kom stadig uit. Hy eet die kaas. Mia glimlag. Sy is nie meer bang nie.\n\n\"Kan ons hom hou, Juffrou?\" vra sy.",
+    "filename": "g4-afrfal-mia-en-die-muis-v01.webp",
+    "sha256": "784ba1e4bcf57f2d391e0683c2bb489ab41db175ef44e7da9a2c2b1c7508478f",
+    "bytes": 128902,
+    "exactContentSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q1",
+        "prompt": "Wat kry Mia in haar skooltas?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q2",
+        "prompt": "Hoe voel Mia aan die einde?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q3",
+        "prompt": "Beantwoord die vrae oor die uittreksel.",
+        "format": "match"
+      }
+    ],
+    "approvedInputSha256": "1f150723ce250e525ff72deef14566507a361fef23ecebde369f9036031ce875",
+    "approvedQuestionSetSha256": "985fd930c9dbebca89014c376229dce9dbd596dba1f9a7aa422f301df02a1a1d",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-kortverhaal",
+    "language": "af",
+    "title": "Die rooi bal",
+    "text": "Sipho het 'n nuwe rooi bal gekry. Hy speel elke dag daarmee in die straat.\n\nEen middag skop hy die bal te hard. Dit vlieg oor die muur in ou mev. Pillay se tuin in.\n\nSipho is bang. Mev. Pillay is altyd stil, en haar hond is groot.\n\nHy klop aan die hek. Mev. Pillay maak oop. Sy hou die rooi bal in haar hand.\n\n\"Is dit joune?\" vra sy. Sy glimlag. \"Ek het ook graag sokker gespeel toe ek klein was.\"\n\nVan daardie dag af speel Sipho en mev. Pillay se hond saam in die straat.",
+    "filename": "g4-afrfal-die-rooi-bal-v01.webp",
+    "sha256": "9aa3cdb8fed288e3ec2fdc45586b08308be47b2249cfa0d0ada97110d1f75ac7",
+    "bytes": 146578,
+    "exactContentSha256": "288ad14d8d147f8a774da3ef613011c956e015182cde31e00e27a1426a273dfb",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q1",
+        "prompt": "Hoekom is Sipho bang?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q2",
+        "prompt": "Watter woord beskryf mev. Pillay aan die einde van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-03-Q3",
+        "prompt": "Rangskik die gebeure van die storie.",
+        "format": "order"
+      }
+    ],
+    "approvedInputSha256": "9d87c7b18e25300603675bd5d4093b26b5c76c7c82206f2e84692cf213d81368",
+    "approvedQuestionSetSha256": "a449a2f29002a26c995061f5e074e72139f4f86462e25387078f6ca0282fdc16",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-vlieer",
+    "language": "af",
+    "title": "Oupa se vlieër",
+    "text": "Lwazi en sy oupa het 'n vlieër van papier en stokkies gemaak. Dit was rooi en geel, met 'n lang stert.\n\nOp Saterdag het die wind gewaai. Hulle het na die oop veld agter die skool gestap. \"Hou die tou styf vas,\" het Oupa gesê.\n\nDie vlieër het opgestyg, hoër en hoër, tot dit soos 'n klein voëltjie in die lug gelyk het. Lwazi het gejuig.\n\nSkielik het die tou gebreek. Die vlieër het in 'n hoë boom vasgehaak. Lwazi se lip het gebewe.\n\n\"Moenie bekommerd wees nie,\" het Oupa gesê. \"Ons maak môre 'n nuwe een, nog groter.\" Lwazi het geglimlag. Hy kon nie wag nie.",
+    "filename": "g4-afrfal-oupa-se-vlieer-v01.webp",
+    "sha256": "714e5bcc68cde5aed8e2b8861b4b10e6f8597dc6722d52194cecaf3a10cd5e1b",
+    "bytes": 140270,
+    "exactContentSha256": "78e367b4d37dbb065b449722b4c1f50f639248ef95eedf3be8eb9695967dfdb4",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q5",
+        "prompt": "'... tot dit soos 'n klein voëltjie in die lug gelyk het.' Wat wil die skrywer hiermee wys?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q6",
+        "prompt": "'Lwazi se lip het gebewe.' Hoe voel hy op hierdie oomblik?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q7",
+        "prompt": "Vertel die storie oor: rangskik die gebeure.",
+        "format": "order"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q8",
+        "prompt": "Wat beteken 'opgestyg' in die storie?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "ebf57cf1dac364df4c27832e990f6506a9bf9e425479100cb1895360c32b71f2",
+    "approvedQuestionSetSha256": "1369755d9eb46f379295446956d09649eac364ddfbbc8b51d578a311244ed287",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-novelette",
+    "language": "en",
+    "title": "From 'Sipho and the Big Match' - Chapter 3",
+    "text": "Sipho tied his laces twice. His hands were shaking. Today was the final, and the whole school was watching.\n\n\"You can do it,\" said his best friend, Kagiso. \"Just play like you do at break.\"\n\nThe whistle blew. Sipho ran onto the field. The grass was wet, and the ball was quick and slippery. In the first minute he fell on his bottom, and some children laughed.\n\nSipho stood up and wiped the mud off his knees. He remembered Kagiso's words. He took a deep breath and ran after the ball again.",
+    "filename": "g4-enghl-sipho-and-the-big-match-v01.webp",
+    "sha256": "badfb0d4e77f12aec9074d6e8cb4e9e5f18fe3b10662b5fb361fcda4c945bcb6",
+    "bytes": 149170,
+    "exactContentSha256": "2a2bfc0c01bdbf9d4e33d794e193a6f33abd9d0213c95e26bfaf4dbc09fdf676",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-02-Q1",
+        "prompt": "How does Sipho feel at the start of the extract?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q2",
+        "prompt": "Use the summary questions. Match each question to its answer.",
+        "format": "match"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q3",
+        "prompt": "Why did Sipho get up and run after the ball again?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q4",
+        "prompt": "Why did some children laugh during the match?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "c088ea4ebcdf31e2aac2ad15d9f9219582e288fe6a3d3357b7b77a3597432f80",
+    "approvedQuestionSetSha256": "6ded88c12d0e83b62e54e5f1f82364fa0f289f93e76b7e43b54d064c01aa4af7",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Clever Hen",
+    "text": "A hen lived on a farm near Bloemfontein. Every night a jackal came to the farm, looking for a meal.\n\nOne night the jackal saw the hen sitting high on the roof. \"Come down, friend,\" said the jackal sweetly. \"All the animals are friends now. There is a new rule.\"\n\nThe hen looked down the road. \"How wonderful!\" she said. \"Then you will not mind the farmer's dogs. They are running this way to tell you the good news.\"\n\nThe jackal's ears went flat. \"I must go,\" he said quickly, and he ran away into the dark.\n\nThe hen smiled and went to sleep.",
+    "filename": "g4-enghl-the-clever-hen-v01.webp",
+    "sha256": "a50f58b02a65fb74335af6e288406e0604a8d30f0f14c7159e73f193a3d688d2",
+    "bytes": 149130,
+    "exactContentSha256": "e9420a9a3b60bba4f6822839b025990df6d914eaf7b59efef0b697f8437068af",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-03-Q1",
+        "prompt": "Who is the main character in the story?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q2",
+        "prompt": "In the story, the jackal speaks 'sweetly'. What does 'sweetly' mean here?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q3",
+        "prompt": "Why did the jackal run away?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "703e83fe9ac2dad267e4c034af13001bb91e677d33763ed4cc3e70c820134110",
+    "approvedQuestionSetSha256": "c2a9ddfd31d811019c6d7d2c7d4d6db44402f67e6fc2b335facce8b79571b4e4",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-novelette",
+    "language": "en",
+    "title": "From 'Thabo and the Lost Goat'",
+    "text": "Thabo looked everywhere. The goat was not in the kraal. It was not near the river.\n\n\"Gogo will be so sad,\" he said. Gogo loved that little white goat.\n\nThen Thabo heard a sound: \"Meh-eh-eh!\" It came from the old mango tree.\n\nHe looked up. The goat was standing on a low branch, eating mango leaves!\n\nThabo laughed. \"You clever goat! How did you get up there?\"",
+    "filename": "g4-engfal-thabo-and-the-lost-goat-v01.webp",
+    "sha256": "e34e3756c67596f3dc9faafe3719bfae3c067ee265399d1ce702b9cf0e4e0cdf",
+    "bytes": 143908,
+    "exactContentSha256": "1c553dc461649ffad20a7880138125c6a1227f3549f6e1199b223b93ff2194a0",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q1",
+        "prompt": "Who is the main character?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q2",
+        "prompt": "Where did Thabo find the goat?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q3",
+        "prompt": "How did Thabo feel at the end?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q4",
+        "prompt": "How did Thabo find out where the goat was?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q5",
+        "prompt": "Thabo looked in the kraal. Which dictionary meaning of 'kraal' fits the story?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "fd8cddac478bfaabe283d720a180ba15738315b58d727510ae0595b697505c36",
+    "approvedQuestionSetSha256": "345e4a413a0ebb80412947f5e1f391f1ad248a5b6f6597476cb542b435d41e35",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The New Ball",
+    "text": "Grace got a new red ball for her birthday. She took it to school.\n\nAt break, she played alone. The other children watched her.\n\nThen Grace had an idea. She kicked the ball to Sam. Sam kicked it to Ayesha. Soon everyone was playing together.\n\n\"Sharing is more fun,\" Grace said with a big smile.",
+    "filename": "g4-engfal-the-new-ball-v01.webp",
+    "sha256": "da5670543ddf62494ad3076d2b6139656ddeabb2b771084d6e465a2ba98a19df",
+    "bytes": 149216,
+    "exactContentSha256": "9719ce55b9842790c8d653c71bf2d169cbfd3def0c489b08cdb16558ba67a87a",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q1",
+        "prompt": "What did Grace get for her birthday?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q2",
+        "prompt": "Put the story in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q3",
+        "prompt": "What is the lesson of the story?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "8c981204606b845fac651800f91a328f4c18a4fd42b4763144ddacea0919d179",
+    "approvedQuestionSetSha256": "1fae47660e247b179b0e4a0f99cde658eb4c76e917157368432a33b250ef2152",
+    "batchId": "G4-01"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-verhaal",
+    "language": "af",
+    "title": "Die verlore sleutel",
+    "text": "Ouma Rosie kon haar huissleutel nêrens kry nie. Sy het in haar handsak gesoek, onder die mat en selfs in die suikerpot.\n\n\"Ek sal help soek,\" het haar kleinseun, Pieter, gesê. Hy het soos 'n speurder rondgeloop met 'n vergrootglas wat hy by die skool gemaak het.\n\nEers het hy in die kombuis gesoek, toe in die tuin. Daar, langs die blombedding, het iets in die son geblink. Dit was die sleutel! Ouma het dit laat val toe sy die rose natgegooi het.\n\n\"Jy is my held,\" het Ouma gesê en vir hom 'n stuk melktert gegee. Pieter het van oor tot oor geglimlag.",
+    "filename": "g4-afrhl-die-verlore-sleutel-v01.webp",
+    "sha256": "3b506dfe7bc96f97c1f08d0368c081907a25bcf5c19efbe823063b933b7ec326",
+    "bytes": 146212,
+    "exactContentSha256": "11d12d21efdc74d48f921ed19ac361b2c0e688adb531b77dd69471d794c8e21b",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-01-Q1",
+        "prompt": "Som die verhaal op met die skryfraam. Pas elke vraag by sy antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-01-Q2",
+        "prompt": "'Pieter het van oor tot oor geglimlag.' Wat beteken dit?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-01-Q3",
+        "prompt": "Hoe het die sleutel in die tuin beland?",
+        "format": "choose_one"
+      }
+    ],
+    "approvedInputSha256": "761a15cff2cb2e5f3cce9c544fd2d31f3dda703db94d254c446005ee39a78e91",
+    "approvedQuestionSetSha256": "d2e0e11a61c1a0a741374b74282ab5823292fc8939bb9daeb151994b6cb65b17",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-novelette2",
+    "language": "af",
+    "title": "Uit 'Lara en die nuwe skool' - Hoofstuk 1",
+    "text": "Dit was Maandagoggend, die eerste skooldag van die jaar. Lara het voor die hek van haar nuwe skool gestaan. Haar maag was vol skoenlappers. Sy het niemand hier geken nie, want haar gesin het eers in Desember na die dorp getrek.\n\nIn die klas het sy heel agter gaan sit. Toe die klok vir pouse lui, het sy alleen onder 'n boom gaan sit en haar toebroodjie uitgehaal.\n\n'n Meisie met twee lang vlegsels het nader gestap. \"Hallo, ek is Mieke,\" het sy gesê. \"Ek het gesien jy teken 'n perd agterop jou boek. Ek is ook mal oor perde. Kan ek by jou sit?\"\n\nLara het geglimlag en opgeskuif. Skielik was die skoenlappers weg.",
+    "filename": "g4-afrhl-lara-en-die-nuwe-skool-v01.webp",
+    "sha256": "d021cbbf66019b7c703330ecff11950976bea9605acd05f7511a0f251745192f",
+    "bytes": 147576,
+    "exactContentSha256": "4541ac8eec58a98c41e321bf8842e26ce52ce82aeb683d9433f5dbc35b0beeee",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-02-Q4",
+        "prompt": "Hoe voel Lara toe sy voor die skoolhek staan?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q5",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag oor die uittreksel by die antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q6",
+        "prompt": "Rangskik die hoofgebeure in die volgorde waarin dit in die uittreksel gebeur.",
+        "format": "order"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-02-Q7",
+        "prompt": "Hoekom is die skoenlappers aan die einde weg?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "c5d1a53239a57128a845677c3c8baef1833aba7a2696de56f5d32faf6384ef63",
+    "approvedQuestionSetSha256": "2a7d0a6d4b31353e8a81366bc1e2e9ddf9a9e6a109c53fd73a30d6484068723e",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t1-kortverhaal2",
+    "language": "af",
+    "title": "Oupa se vlieër",
+    "text": "Oupa Jakob en Ruan het die hele Saterdagoggend in die motorhuis gewerk. Hulle het twee dun latte vasgebind, rooi papier oor die raam gespan en 'n lang stert van lappies gemaak.\n\nDie middag het hulle na die oop veld agter die dorp gestap. Die wind het sterk gewaai. Ruan het gehardloop, en die vlieër het hoër en hoër geklim totdat dit net 'n rooi kolletjie teen die blou lug was.\n\nToe ruk die wind die tou uit Ruan se hande! Die vlieër het oor die veld gedwarrel en in 'n doringboom vasgehaak.\n\nRuan se gesig het betrek. Maar Oupa het net gelag. \"Kom ons haal die leer by die huis,\" het hy gesê. \"'n Goeie vlieër gee nie so maklik op nie, en ons ook nie.\"\n\n'n Halfuur later het die rooi kolletjie weer hoog bo die veld gedans.",
+    "filename": "g4-afrhl-oupa-se-vlieer-v01.webp",
+    "sha256": "016801f35b8f91ab6cacb058990a4918d894e322e10113c0bc0031beb83944db",
+    "bytes": 131256,
+    "exactContentSha256": "5ff2fe8f49a06f0f7a31693767b5de5b87a5b89b2d1dec7398870086be72ea61",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T1-02-03-Q4",
+        "prompt": "'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q5",
+        "prompt": "Wat kan jy uit die storie aflei oor Oupa Jakob?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q6",
+        "prompt": "Die vlieër het in die doringboom beland omdat Ruan die tou self gelos het.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q7",
+        "prompt": "'... totdat dit net 'n rooi kolletjie teen die blou lug was.' Watter prentjie vorm jy in jou gedagtes?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRHL-G4-T1-02-03-Q8",
+        "prompt": "Kies AL die dinge wat Oupa en Ruan gebruik het om die vlieër te maak.",
+        "format": "choose_all"
+      }
+    ],
+    "approvedInputSha256": "92ab95165907783bf107a722353935d096c0b23a3ab5396eac2f7623395ef061",
+    "approvedQuestionSetSha256": "2567a2778a780cd2d4b25c99aaac085483ebd144add73e43ef16f67c094e5e8f",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t3-mite",
+    "language": "af",
+    "title": "Hoekom die haas 'n gesplete lip het",
+    "text": "Lank, lank gelede het die Maan vir Haas 'n boodskap gegee. \"Gaan sê vir die diere: net soos ek elke maand weer groot word, sal die reën ook elke jaar weer kom.\"\n\nMaar Haas was haastig. Hy het nie mooi geluister nie. Hy het vir die diere gesê: \"Die Maan sê die reën sal nie weer kom nie.\"\n\nDie diere was bekommerd, en die Maan was baie teleurgesteld. Sy het met haar silwer vinger aan Haas se lip geraak. Toe het sy lip in twee gedeel. Daarom het die haas tot vandag toe 'n gesplete lip.\n\nMoraal: Luister mooi voordat jy praat.",
+    "filename": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp",
+    "sha256": "e406186a87598e6b28609d5efc4ed3ed6bf4943b8f347a0472623642ed517c6a",
+    "bytes": 150200,
+    "exactContentSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q1",
+        "prompt": "Watter boodskap moes Haas vir die diere gee?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q2",
+        "prompt": "Wat is die moraal van die verhaal?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q3",
+        "prompt": "Kies AL die gebeure wat nie in die regte lewe kan gebeur nie (onrealisties).",
+        "format": "choose_all"
+      },
+      {
+        "id": "AFRFAL-G4-T3-02-01-Q4",
+        "prompt": "Hoekom het Haas vir die diere 'n ander boodskap gegee as wat die Maan gesê het?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "6862282da3d907cf894af5a97e750a97817bd4b239ff0bea4f5f9f264c8d6a2d",
+    "approvedQuestionSetSha256": "b588a944f3dab81abd6ef536cc2a62e17a2dbe1fa250d428d739cecc78cf4d67",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-kortverhaal",
+    "language": "af",
+    "title": "Die verlore tand",
+    "text": "Diya se tand was los. Sy het dit heeldag met haar tong gedruk.\n\nBy die skool het sy 'n appel geëet. Krak! Die tand het uitgeval, reg in die appel.\n\n\"My tand!\" het Diya geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.\n\nDiya en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Diya was hartseer.\n\nToe sien Ayanda iets wit tussen die gras blink. \"Hier is dit!\" het sy geskree.\n\nDaardie aand het Diya die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.",
+    "filename": "g4-afrfal-die-verlore-tand-v01.webp",
+    "sha256": "ed65f482e32209cc5b9d3741312bdc98db71e2a588a6a5509984726c4c013c39",
+    "bytes": 148556,
+    "exactContentSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q1",
+        "prompt": "Beantwoord die vrae oor die storie.",
+        "format": "match"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q2",
+        "prompt": "'Krak!' Watter soort woord is dit?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q3",
+        "prompt": "Hoe voel Diya aan die einde van die storie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-01-Q4",
+        "prompt": "Hoekom het Diya die tand onder haar kussing gesit?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "4ee6a8753683a7409a21e559fbd0ffd25f889dd016d7f351fd3fbbbc408edb0a",
+    "approvedQuestionSetSha256": "3ffc317de05769e295696c325866cbb867a74dbc1ddac9587737b24400eef0e7",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t1-novelle2",
+    "language": "af",
+    "title": "Uit 'Ntombi se nuwe skool' - Hoofstuk 2",
+    "text": "Dit was Ntombi se eerste dag by haar nuwe skool. Pouse het sy alleen op 'n bankie gesit en haar toebroodjie geëet. Die ander kinders het op die speelgrond gespeel en gelag.\n\n'n Meisie met lang vlegsels het nader gekom. \"Hallo, ek is Annie,\" het sy gesê. \"Wil jy saam met ons touspring?\"\n\nNtombi het eers geskrik, maar toe geknik. Sy het die tou gevat en twintig keer gespring sonder om te struikel.\n\n\"Jy is goed!\" het Annie gelag. Toe die klok lui, het Ntombi en Annie hand aan hand klas toe gestap.",
+    "filename": "g4-afrfal-ntombi-se-nuwe-skool-v01.webp",
+    "sha256": "3e4dc0e8caba6bda341a21366bda6fbc94d9a907eb8d938af045549a04373829",
+    "bytes": 144610,
+    "exactContentSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q5",
+        "prompt": "Hoe voel Ntombi heel aan die begin van die uittreksel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q6",
+        "prompt": "Gebruik die skryfraam. Pas elke vraag by die antwoord.",
+        "format": "match"
+      },
+      {
+        "id": "AFRFAL-G4-T1-02-02-Q7",
+        "prompt": "Rangskik die hoofgebeure van die uittreksel.",
+        "format": "order"
+      }
+    ],
+    "approvedInputSha256": "469102dc8cd0eeff529a0412d0f4613e40224e0298fcde20a50b9caf07dfeb3a",
+    "approvedQuestionSetSha256": "41fa8039403960fefc2ee867a6c792510ae616d4190f1b5252818f59f53bc934",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "How the Zebra Got Its Stripes",
+    "text": "Long ago, when the world was new, all the animals were plain. Zebra was pure white, and he was very proud of his clean coat.\n\nOne hot day, Baboon guarded the only waterhole. He had made a big fire next to it. \"This water is mine!\" he shouted.\n\nZebra was thirsty. \"Let me drink!\" he said, and he kicked Baboon so hard that Baboon flew onto the rocks. But Zebra stumbled back through the fire. The flames burnt black lines all over his white coat.\n\nFrom that day on, Zebra has had black stripes. And Baboon still has a bare, red patch where he landed on the hot rocks.",
+    "filename": "g4-enghl-how-the-zebra-got-its-stripes-v01.webp",
+    "sha256": "2c11100ba429a16102ff2a1dad0337d614140578e3e1d63699359e0bd08f42af",
+    "bytes": 145490,
+    "exactContentSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-01-Q1",
+        "prompt": "What does this myth explain?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q2",
+        "prompt": "Where does most of the story happen?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q3",
+        "prompt": "True or false: A zebra really got its stripes from walking through a fire.",
+        "format": "true_false"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q8",
+        "prompt": "True or false: In the myth, Baboon shared the waterhole with the other animals.",
+        "format": "true_false"
+      }
+    ],
+    "approvedInputSha256": "fb19a48c200cf7ddd50aa7dbd2bbd0dd808a8bc147d74c9053a984e550e1a575",
+    "approvedQuestionSetSha256": "26597cf9396b66fbcb7e58872df77a61f31f23e91f541644bd7e68920d932803",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The New Girl",
+    "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class.",
+    "filename": "g4-enghl-the-new-girl-v01.webp",
+    "sha256": "59c6a6ae773093b05e2c0c690296a161d41865977095a2f3579eafb6dde27467",
+    "bytes": 151170,
+    "exactContentSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-01-Q1",
+        "prompt": "Why did Naledi go to talk to Amahle?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q2",
+        "prompt": "Where does the story happen?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q3",
+        "prompt": "What is the message of the story?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q8",
+        "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week.",
+        "format": "true_false"
+      }
+    ],
+    "approvedInputSha256": "804636c6e76460ee5f4e867b5bb20cf114e4537c7806d23d5954e82b2cda0a98",
+    "approvedQuestionSetSha256": "1c595226af313e78adaa3683d68b3ca9416a9cc6e8dcefc93b1ebaf4fb9fde9a",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "Why the Sun and Moon Live in the Sky (a myth)",
+    "text": "Long ago, the Sun and the Moon lived on the earth. Their best friend was the Sea.\n\nOne day the Sun said, \"Sea, please visit our house.\" The Sea came with all the fish and crabs. The water rose higher and higher.\n\nThe Sun and the Moon climbed onto the roof. The water kept rising. At last they jumped up into the sky.\n\nAnd that is why the Sun and the Moon live in the sky today.",
+    "filename": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp",
+    "sha256": "b3d509570962280759d85c52579baef8a91a08ed2227ce3aae571b2ec9d575d3",
+    "bytes": 145604,
+    "exactContentSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q1",
+        "prompt": "Where did the Sun and the Moon live long ago?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q2",
+        "prompt": "Put the events in order.",
+        "format": "order"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q3",
+        "prompt": "Why is this story a myth?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "183381cc24d49826a9c62bb2468bfd8d304d50cfe3499d985f2d589c1198d3a3",
+    "approvedQuestionSetSha256": "780dd65d643fe08d2aff59caba3bba6c63d2059b821deaa38dfd13db896ccf37",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The Lost Shoe",
+    "text": "Emma had only one school shoe. The other one was gone!\n\nShe looked under her bed. She looked in the kitchen. She even looked in the dog's basket.\n\n\"Hurry, Emma! The taxi is coming!\" Mama called.\n\nThen Emma saw Bobo, the puppy, under the table. He was chewing something black.\n\n\"My shoe!\" Emma cried. Bobo wagged his tail. The shoe was wet, but it was not broken.\n\nThat night, Emma put both shoes on a high shelf.",
+    "filename": "g4-engfal-the-lost-shoe-v01.webp",
+    "sha256": "19e58ab20ea1fd25ba9b91acee5d3c5edb42689e647178f3b0007fccb405607a",
+    "bytes": 132350,
+    "exactContentSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q1",
+        "prompt": "Who took Emma's shoe?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q2",
+        "prompt": "Where did Emma look first?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q3",
+        "prompt": "Why did Emma put her shoes on a high shelf?",
+        "format": "best_explanation"
+      }
+    ],
+    "approvedInputSha256": "a4e5e411f8dcd7a34ed07d776836ba69488f24d1a36ea4f12fff044b0877262e",
+    "approvedQuestionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
+    "batchId": "G4-02"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-diary",
+    "language": "en",
+    "title": "From the novelette 'Ayanda's New School': Ayanda's diary",
+    "text": "Monday, 3 February\n\nDear Diary\n\nToday was my first day at my new school in Mthatha. I did not know anybody. At break I sat alone under a tree. I felt shy and lonely.\n\nThen a girl called Sophie sat next to me. She shared her orange with me and showed me the library. Now I have a friend!\n\nTomorrow I will take two apples to school, one for me and one for Sophie.",
+    "filename": "g4-engfal-ayandas-diary-v01.webp",
+    "sha256": "afe6cb1280e5e19b9e3cc0587dfd7b058eb8b88fbdf2064188bf6b1dc63f9a68",
+    "bytes": 67442,
+    "exactContentSha256": "5f7d87d1713b0138dd6b2bbfab1793f2f44d6181366843754bbd08be28eee853",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q6",
+        "prompt": "This text is a diary, not an ordinary story. Choose ALL the clues that show it is a diary.",
+        "format": "choose_all"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q7",
+        "prompt": "How did Ayanda feel at break, before Sophie came?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q8",
+        "prompt": "Use the summary frame. Match each question to its answer from the diary.",
+        "format": "match"
+      }
+    ],
+    "approvedInputSha256": "ea57337a3fdedc7773dd708e9454595d6e8e8f548670910c6dfef7ba25974580",
+    "approvedQuestionSetSha256": "a84f2d69b1ac1d55a95f1c054d503aeb7973f9686d542d3691db85084061e3dd",
+    "batchId": "D4-AYANDA-01",
+    "layout": "diary-portrait"
+  }
+]

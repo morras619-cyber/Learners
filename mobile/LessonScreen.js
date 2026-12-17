@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import { mascotExpression } from "./mascotAssets";
 import React, { useState } from "react";
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from "react-native";
@@ -45,7 +46,7 @@ export default function LessonScreen({ lang, buddy, onClose }) {
               accessibilityRole="button"
               accessibilityState={{ selected: method === m }}
               onPress={() => change(m)}
-              style={[s.method, method === m && { backgroundColor: "#FFB84D" }]}
+              style={[s.method, method === m && { backgroundColor: WRAGGIES.gold }]}
             >
               <Text style={s.label}>
                 {m === 1
@@ -156,7 +157,7 @@ function Visual({ visual: v, lang }) {
               {Array.from({ length: f.d }, (_, j) => (
                 <View
                   key={j}
-                  style={[s.part, { backgroundColor: j < f.n ? "#FFB84D" : "#E5EBE7" }]}
+                  style={[s.part, { backgroundColor: j < f.n ? WRAGGIES.gold : "#E5EBE7" }]}
                 />
               ))}
             </View>
@@ -186,18 +187,18 @@ function Visual({ visual: v, lang }) {
 }
 const s = StyleSheet.create({
   root: { gap: 12, width: "100%", maxWidth: 760, alignSelf: "center" },
-  board: { backgroundColor: "#105B56", padding: 18, borderRadius: 20, gap: 5 },
+  board: { backgroundColor: WRAGGIES.teal, padding: 18, borderRadius: 20, gap: 5 },
   heading: { fontSize: 25, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
   white: { color: "white", fontSize: 14 },
   panel: { backgroundColor: "#FFF7E6", borderRadius: 20, padding: 14, gap: 14 },
   small: { fontSize: 13, color: "#526D67" },
-  title: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
-  body: { fontSize: 17, lineHeight: 25, color: "#193C38", fontFamily: "NunitoSans_400Regular" },
+  title: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
+  body: { fontSize: 17, lineHeight: 25, color: WRAGGIES.ink, fontFamily: "NunitoSans_400Regular" },
   bubble: { backgroundColor: "#FFE9BD", borderRadius: 18, padding: 14 },
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   method: {
@@ -213,13 +214,13 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
   },
   secondary: { backgroundColor: "#E4F1E8" },
   track: { height: 9, backgroundColor: "#DCE7E0", borderRadius: 9, overflow: "hidden" },
-  fill: { height: 9, backgroundColor: "#105B56" },
+  fill: { height: 9, backgroundColor: WRAGGIES.teal },
   visual: { backgroundColor: "white", borderRadius: 16, padding: 16, gap: 14 },
   strip: { flexDirection: "row", height: 42, gap: 2 },
   part: { flex: 1, borderWidth: 1, borderColor: "#A4B6AC", borderRadius: 3 },
-  dot: { width: 24, height: 24, borderRadius: 12, backgroundColor: "#105B56" },
+  dot: { width: 24, height: 24, borderRadius: 12, backgroundColor: WRAGGIES.teal },
 });

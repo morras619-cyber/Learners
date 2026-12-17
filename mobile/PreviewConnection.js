@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useMemo, useState } from "react";
 import { Text, TextInput, Pressable, StyleSheet, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -122,14 +123,14 @@ export default function PreviewConnection({ onClose }) {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: "#FFF7E6" },
   card: { padding: 24, gap: 16 },
-  title: { fontSize: 26, color: "#105B56", fontFamily: "NunitoSans_800ExtraBold" },
-  label: { fontSize: 16, color: "#193C38" },
+  title: { fontSize: 26, color: WRAGGIES.teal, fontFamily: "NunitoSans_800ExtraBold" },
+  label: { fontSize: 16, color: WRAGGIES.ink },
   input: {
     padding: 14,
     borderWidth: 1,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     borderRadius: 12,
     backgroundColor: "white",
   },
-  button: { padding: 16, backgroundColor: "#FFB84D", borderRadius: 14 },
+  button: { padding: 16, backgroundColor: WRAGGIES.gold, borderRadius: 14 },
 });

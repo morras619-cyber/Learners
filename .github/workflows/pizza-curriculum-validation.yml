@@ -1,0 +1,36 @@
+name: Pizza Shop curriculum validation
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths:
+      - "data/curriculum/pizza-shop-*.json"
+      - "data/curriculum/grade*_maths_question_templates.json"
+      - "data/diagnostics/grade6_fractions.json"
+      - "scripts/curriculum/g*-maths-*-atp.transcription.ts"
+      - "scripts/pizza-curriculum/**"
+      - "mobile/tests/pizza-curriculum-map.test.cjs"
+      - "mobile/tests/pizza-source-trace.test.cjs"
+      - "mobile/tests/pizza-grade6-generator.test.cjs"
+      - "mobile/tests/pizza-other-grades-generator.test.cjs"
+      - "mobile/tests/pizza-adaptive-session.test.cjs"
+      - "mobile/tests/pizza-question-presentation.test.cjs"
+      - "mobile/tests/pizza-educational-quality.test.cjs"
+      - "mobile/tests/pizza-foundation-review.test.cjs"
+      - "mobile/tests/pizza-intermediate-review.test.cjs"
+      - "mobile/tests/pizza-grade6-review.test.cjs"
+      - "mobile/tests/pizza-grade7-review.test.cjs"
+      - ".github/workflows/pizza-curriculum-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  curriculum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run isolated curriculum and generator tests
+        run: node --test mobile/tests/pizza-curriculum-map.test.cjs mobile/tests/pizza-source-trace.test.cjs mobile/tests/pizza-grade6-generator.test.cjs mobile/tests/pizza-other-grades-generator.test.cjs mobile/tests/pizza-adaptive-session.test.cjs mobile/tests/pizza-question-presentation.test.cjs mobile/tests/pizza-educational-quality.test.cjs mobile/tests/pizza-foundation-review.test.cjs mobile/tests/pizza-intermediate-review.test.cjs mobile/tests/pizza-grade6-review.test.cjs mobile/tests/pizza-grade7-review.test.cjs

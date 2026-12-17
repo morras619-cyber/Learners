@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, View, Text, Pressable, StyleSheet } from "react-native";
 const { subdivide, dotCounts } = require("./fractionExplore.cjs");
@@ -177,7 +178,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 10,
     borderRadius: 12,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
   },
   dotRow: {
     flexDirection: "row",

@@ -58,7 +58,9 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: |
+            backend/package-lock.json
+            mobile-source/mobile/package-lock.json
       - name: Record tested commit pair
         run: |
           printf "Backend: %s\nMobile: %s\n" "$(git -C backend rev-parse HEAD)" "$(git -C mobile-source rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -66,6 +68,9 @@ jobs:
         run: node --test mobile-source/docs/mobile/bmr7/check-content.test.cjs
       - name: Check exact question-bank divergence ledger
         run: node mobile-source/docs/mobile/bmr7/check-content.cjs backend mobile-source
+      - name: Install exact mobile dependencies
+        working-directory: mobile-source/mobile
+        run: npm ci --include=dev
       - name: Verify frozen reading classification and native presentation
         working-directory: mobile-source
         run: |

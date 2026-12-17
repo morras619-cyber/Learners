@@ -1,3 +1,7 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
+import { premium } from "./PremiumUI";
 // M22_LAYOUT
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -6,15 +10,21 @@ import {
   NunitoSans_700Bold,
   NunitoSans_800ExtraBold,
 } from "@expo-google-fonts/nunito-sans";
+import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
 // M21_LAYOUT
 import AdventureHome from "./AdventureHome";
 import LearningCentre from "./LearningCentre";
 import QuestionScreen from "./QuestionScreen";
 import MobileAccess from "./MobileAccess";
+import { BrandWordmark } from "./BrandLogo";
 const AccountAccess =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
-    ? require("./PreviewConnection").default
+    ? require("./DiaryPreviewLauncher").default
     : MobileAccess;
+const PizzaShopPreview =
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
+    ? require("./PizzaShopPreview").default
+    : null;
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { buddies } from "./mascotAssets";
 const { ids, labels, af, mascotId } = require("./previewProfile.cjs");
@@ -24,7 +34,6 @@ import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
-  Pressable,
   ScrollView,
   ImageBackground,
   StyleSheet,
@@ -35,18 +44,19 @@ import {
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 const { centres, questions } = require("./model.cjs");
 const C = {
-  teal: "#105B56",
+  teal: WRAGGIES.teal,
   cream: "#FFF7E6",
-  yellow: "#FFB84D",
-  ink: "#193C38",
+  yellow: WRAGGIES.gold,
+  ink: WRAGGIES.ink,
   muted: "#526D67",
 };
-const lion = require("./assets/mascots/optimised/lion.webp");
 export default function App() {
   const [loaded, error] = useFonts({
     NunitoSans_400Regular,
     NunitoSans_700Bold,
     NunitoSans_800ExtraBold,
+    Fredoka_600SemiBold,
+    Fredoka_700Bold,
   });
   if (!loaded && !error) return null;
   return (
@@ -141,14 +151,15 @@ function Learner() {
     ["space", "☆", "My space", "My ruimte"],
   ];
   if (access) return <AccountAccess onClose={() => setAccess(false)} />;
+  if (page === "pizza-preview" && PizzaShopPreview)
+    return <PizzaShopPreview onClose={() => P("world")} />;
   if (page === "sample-practice")
     return <QuestionScreen lang={lang} buddy={buddies[buddyId]} onClose={() => P("learn")} />;
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={s.safe}>
       <StatusBar barStyle="light-content" backgroundColor={C.teal} />
       <View style={s.header}>
-        <Image source={lion} style={s.logo} />
-        <Text style={s.brand}>Learners</Text>
+        <BrandWordmark />
         <Pressable accessibilityRole="button" onPress={() => L(1 - lang)} style={s.language}>
           <Text style={s.white}>{lang ? "AF" : "EN"} ⇄</Text>
         </Pressable>
@@ -332,6 +343,11 @@ function Learner() {
               </View>
               {tile(centres[5])}
             </>
+          ) : page === "calendar" ? (
+            <>
+              {card(t("My calendar", "My kalender"), t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie."))}
+              {button(t("Back home", "Terug huis toe"), () => P("home"))}
+            </>
           ) : selected ? (
             <>
               <Text style={s.h1}>{selected[lang ? 3 : 2]}</Text>
@@ -354,13 +370,15 @@ function Learner() {
                   ),
                 )}
               {page === "world" &&
-                card(
+                (PizzaShopPreview ? (
+                  <>
+                    {card(t("Pizza Shop", "Pizzawinkel"), t("Development playtest only. Curriculum and rewards are not approved.", "Slegs ontwikkelingstoets. Kurrikulum en belonings is nie goedgekeur nie."))}
+                    {button(t("Play Pizza Shop", "Speel Pizzawinkel"), () => P("pizza-preview"))}
+                  </>
+                ) : card(
                   t("Pizza Shop", "Pizzawinkel"),
-                  t(
-                    "Planned fraction adventure. Not playable yet.",
-                    "Beplande breukavontuur. Nog nie speelbaar nie.",
-                  ),
-                )}
+                  t("Planned fraction adventure. Not playable yet.", "Beplande breukavontuur. Nog nie speelbaar nie."),
+                ))}
               {button(t("Back home", "Terug huis toe"), () => P("home"))}
             </>
           ) : null}
@@ -418,6 +436,7 @@ function Learner() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.teal },
   header: {
+    ...premium.header,
     backgroundColor: C.teal,
     flexDirection: "row",
     alignItems: "center",
@@ -425,17 +444,15 @@ const s = StyleSheet.create({
     paddingVertical: 8,
     gap: 10,
   },
-  logo: { width: 42, height: 42, resizeMode: "contain" },
-  brand: { color: "white", fontSize: 25, fontFamily: "NunitoSans_800ExtraBold", flex: 1 },
-  language: { padding: 12, borderRadius: 14, backgroundColor: "#28736D" },
-  white: { color: "white", fontFamily: "NunitoSans_700Bold" },
+  language: { ...premium.goldButton },
+  white: { color: WRAGGIES.ink, fontFamily: DISPLAY_SEMIBOLD },
   content: { padding: 18, gap: 16, backgroundColor: C.cream, flexGrow: 1 },
   preview: { fontSize: 10, color: C.muted, fontFamily: "NunitoSans_700Bold", letterSpacing: 0.6 },
   welcome: { flexDirection: "row", alignItems: "center" },
   buddy: { width: 115, height: 132, resizeMode: "contain" },
   largeBuddy: { width: 180, height: 210, alignSelf: "center", resizeMode: "contain" },
   kicker: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: C.muted, letterSpacing: 1 },
-  h1: { fontSize: 30, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  h1: { fontSize: 30, fontFamily: DISPLAY_BOLD, color: C.ink },
   h2: { fontSize: 19, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
   body: { fontSize: 15, lineHeight: 22, color: C.muted },
   hero: { backgroundColor: C.teal, borderRadius: 24, padding: 20, gap: 10 },
@@ -445,7 +462,7 @@ const s = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 1,
   },
-  heroTitle: { fontSize: 27, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
+  heroTitle: { fontSize: 27, fontFamily: DISPLAY_BOLD, color: "white" },
   heroBody: { color: "#E2F0EA", fontSize: 15, lineHeight: 22 },
   button: {
     backgroundColor: C.yellow,
@@ -456,12 +473,12 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   secondary: { backgroundColor: "#E4F1E8" },
-  buttonText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  buttonText: { fontSize: 16, fontFamily: DISPLAY_SEMIBOLD, color: C.ink },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 10 },
   tile: { borderRadius: 20, padding: 14, minHeight: 140, gap: 7 },
   emoji: { fontSize: 28 },
   bigEmoji: { fontSize: 64, textAlign: "center" },
-  tileTitle: { fontSize: 17, fontFamily: "NunitoSans_800ExtraBold", color: C.ink },
+  tileTitle: { fontSize: 17, fontFamily: DISPLAY_SEMIBOLD, color: C.ink },
   small: { fontSize: 13, lineHeight: 18, color: C.muted },
   card: { backgroundColor: "white", borderRadius: 20, padding: 18, gap: 12 },
   choice: { backgroundColor: "#F2F4EF", padding: 16, borderRadius: 14, minHeight: 48 },
@@ -476,5 +493,5 @@ const s = StyleSheet.create({
   },
   active: { backgroundColor: "#E4F1E8" },
   navIcon: { fontSize: 24, color: C.teal, fontFamily: "NunitoSans_700Bold" },
-  navText: { fontSize: 10, fontFamily: "NunitoSans_700Bold", color: C.ink, textAlign: "center" },
+  navText: { fontSize: 10, fontFamily: DISPLAY_SEMIBOLD, color: C.ink, textAlign: "center" },
 });

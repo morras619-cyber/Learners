@@ -1,16 +1,19 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   View,
   Text,
-  Pressable,
-  ImageBackground,
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import SubjectCarousel from "./SubjectCarousel";
+import PracticeSubjectGrid from "./PracticeSubjectGrid";
+import PracticeCentreHeading from "./PracticeCentreHeading";
 import AdventureHeader from "./AdventureHeader";
 import LivePractice from "./LivePractice";
+import LiveCheckup from "./LiveCheckup";
 import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
 const art = {
@@ -30,6 +33,8 @@ export default function LiveLearningCentre({
   buddy,
   onExpired,
   onPracticeChange,
+  onRootChange,
+  viewportHeight,
 }) {
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
@@ -38,6 +43,22 @@ export default function LiveLearningCentre({
     [topic, Q] = useState(null),
     [retry, R] = useState(0);
   const [sessionId, setSessionId] = useState(null);
+  const [checkupId, setCheckupId] = useState(null);
+  useEffect(() => {
+    onRootChange?.(!subject && !sessionId && !checkupId);
+  }, [subject, sessionId, checkupId, onRootChange]);
+  const [diagnostic, setDiagnostic] = useState(null);
+  const [diagnosticError, setDiagnosticError] = useState(null);
+  const diagnosticRequest = useRef(0);
+  const currentDiagnostic =
+    diagnostic?.topic === topic && diagnostic?.token === token && diagnostic?.retry === retry
+      ? diagnostic.data
+      : null;
+  const currentDiagnosticError =
+    diagnosticError?.topic === topic &&
+    diagnosticError?.token === token &&
+    diagnosticError?.retry === retry;
+
   const openSession = (id) => {
     setSessionId(id);
     onPracticeChange?.(true);
@@ -75,6 +96,32 @@ export default function LiveLearningCentre({
       live = false;
     };
   }, [api, token, subject, topic, retry]);
+  useEffect(() => {
+    if (!topic || profile.gradeNumber !== 6) return;
+    let live = true;
+    const request = ++diagnosticRequest.current;
+    api
+      .topicSteps(token, topic)
+      .then((data) => {
+        if (!live || request !== diagnosticRequest.current) return;
+        if (
+          data.version !== 1 ||
+          data.topicId !== topic ||
+          !data.checkup ||
+          !Array.isArray(data.steps)
+        )
+          throw Error("invalid_response");
+        setDiagnostic({ topic, token, retry, data });
+      })
+      .catch((e) => {
+        if (!live || request !== diagnosticRequest.current) return;
+        if (e.message === "unauthorized") expired();
+        else if (e.message !== "not_available") setDiagnosticError({ topic, token, retry });
+      });
+    return () => {
+      live = false;
+    };
+  }, [api, token, topic, retry, profile.gradeNumber]);
   const data = isCurrent(result) ? result.data : null;
   const error = isCurrent(failure);
   const back = () => {
@@ -93,7 +140,7 @@ export default function LiveLearningCentre({
   const row = (label, fn) => (
     <Pressable accessibilityRole="button" style={s.row} onPress={fn}>
       <Text style={[s.label, { flex: 1, textAlign: "left" }]}>{label}</Text>
-      <Ionicons name="chevron-forward" size={20} color="#105B56" />
+      <Ionicons name="chevron-forward" size={20} color={WRAGGIES.teal} />
     </Pressable>
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
@@ -115,10 +162,49 @@ export default function LiveLearningCentre({
       setStarting(false);
     }
   };
+  const startDiagnostic = async () => {
+    if (startLock.current || !currentDiagnostic || currentDiagnostic.checkup.doneToday) return;
+    startLock.current = true;
+    setStarting(true);
+    setStartError(false);
+    try {
+      const result = await api.startCheckup(token, topic);
+      if (result.version !== 1 || typeof result.sessionId !== "string")
+        throw Error("invalid_response");
+      setCheckupId(result.sessionId);
+      onPracticeChange?.(true);
+    } catch (e) {
+      if (e.message === "unauthorized") onExpired();
+      else if (e.message === "done_today") R((n) => n + 1);
+      else setStartError(true);
+    } finally {
+      startLock.current = false;
+      setStarting(false);
+    }
+  };
+  if (checkupId)
+    return (
+      <LiveCheckup
+        key={checkupId}
+        api={api}
+        token={token}
+        topicId={topic}
+        sessionId={checkupId}
+        lang={lang}
+        buddy={buddy}
+        onExpired={onExpired}
+        onClose={() => {
+          setCheckupId(null);
+          onPracticeChange?.(false);
+          R((n) => n + 1);
+        }}
+      />
+    );
   if (sessionId)
     return (
       <LivePractice
         key={sessionId}
+        viewportHeight={viewportHeight}
         api={api}
         token={token}
         sessionId={sessionId}
@@ -154,16 +240,7 @@ export default function LiveLearningCentre({
     <View style={s.root}>
       {subject && button(t("Back", "Terug"), back)}
       {!subject ? (
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          resizeMode="cover"
-          imageStyle={s.gradeBoardImage}
-          style={s.gradeBoard}
-        >
-          <Text style={[s.label, { color: "#FFF7E6", fontSize: 25 }]}>
-            {t("Grade", "Graad")} {profile.gradeNumber}
-          </Text>
-        </ImageBackground>
+        <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
       ) : (
         <AdventureHeader
           title={data?.topic?.title || data?.subject?.name || t("Learning Centre", "Leersentrum")}
@@ -187,7 +264,7 @@ export default function LiveLearningCentre({
           })}
         </View>
       ) : !data ? (
-        <ActivityIndicator color="#105B56" accessibilityLabel={t("Loading", "Laai")} />
+        <ActivityIndicator color={WRAGGIES.teal} accessibilityLabel={t("Loading", "Laai")} />
       ) : (
         <>
           {data.showsDraft && (
@@ -202,6 +279,7 @@ export default function LiveLearningCentre({
           )}
           {!subject ? (
             <>
+              <PracticeSubjectGrid subjects={subjects} art={art} lang={lang} onOpen={(x) => S(x.code)} />
               <OpenPractice
                 api={api}
                 token={token}
@@ -209,19 +287,6 @@ export default function LiveLearningCentre({
                 onOpen={openSession}
                 onExpired={onExpired}
               />
-              <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
-              {subjects.length ? (
-                <SubjectCarousel
-                  subjects={subjects}
-                  art={art}
-                  lang={lang}
-                  onOpen={(x) => S(x.code)}
-                />
-              ) : (
-                <Text style={s.body}>
-                  {t("No subjects available.", "Geen vakke beskikbaar nie.")}
-                </Text>
-              )}
             </>
           ) : topic ? (
             <View style={s.panel}>
@@ -238,6 +303,71 @@ export default function LiveLearningCentre({
                 <Text style={s.body}>
                   {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
                 </Text>
+              )}
+              {currentDiagnostic && (
+                <View style={s.diagnostic}>
+                  <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
+                  <Text style={s.body}>
+                    {t(
+                      "Try a few questions on your own. It helps us choose what to learn next.",
+                      "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
+                    )}
+                  </Text>
+                  {currentDiagnostic.checkup.doneToday ? (
+                    <Text style={s.body}>
+                      {t(
+                        "Done for today. Come back tomorrow.",
+                        "Klaar vir vandag. Kom môre terug.",
+                      )}
+                    </Text>
+                  ) : (
+                    <Pressable
+                      accessibilityRole="button"
+                      disabled={starting}
+                      onPress={startDiagnostic}
+                      style={s.button}
+                    >
+                      <Text style={s.label}>
+                        {currentDiagnostic.checkup.unfinished
+                          ? t("Carry on check-up", "Gaan voort met kontrole")
+                          : t("Start check-up", "Begin kontrole")}
+                      </Text>
+                    </Pressable>
+                  )}
+                  {currentDiagnostic.steps.length > 0 && (
+                    <View style={s.diagnostic}>
+                      <Text style={s.label}>{t("Next steps", "Volgende stappe")}</Text>
+                      {currentDiagnostic.steps.map((skill) => (
+                        <View key={skill.skillId}>
+                          <Text style={s.body}>{skill.name}</Text>
+                          {!!skill.whyText && <Text style={s.body}>{skill.whyText}</Text>}
+                        </View>
+                      ))}
+                      <Text style={s.body}>
+                        {t(
+                          "Personalised lesson activities are not connected yet.",
+                          "Persoonlike lesaktiwiteite is nog nie gekoppel nie.",
+                        )}
+                      </Text>
+                    </View>
+                  )}
+                  {!!currentDiagnostic.journeys?.length && (
+                    <Text style={s.body}>
+                      {t(
+                        "Your teaching journey is available on the website. Mobile journeys are coming later.",
+                        "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
+                      )}
+                    </Text>
+                  )}
+                </View>
+              )}
+              {currentDiagnosticError && (
+                <View style={s.diagnostic}>
+                  <Text accessibilityRole="alert" style={s.body}>
+                    {t("Could not load the check-up.", "Kon nie die kontrole laai nie.")}
+                  </Text>
+                  {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
+                </View>
               )}
               {data.activities?.practice && (
                 <Pressable
@@ -288,30 +418,18 @@ export default function LiveLearningCentre({
 }
 const s = StyleSheet.create({
   root: { gap: 12 },
-  gradeBoard: {
-    alignSelf: "center",
-    minWidth: 150,
-    minHeight: 56,
-    marginTop: 10,
-    paddingHorizontal: 24,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: "#D9A364",
-    overflow: "hidden",
-  },
-  gradeBoardImage: { borderRadius: 12 },
+  diagnostic: { gap: 10, padding: 12, borderRadius: 14, backgroundColor: "#E7F1ED" },
+  subjectHeading: { fontFamily: DISPLAY_BOLD, fontSize: 19, color: WRAGGIES.ink, textAlign: "center" },
   label: {
     fontSize: 16,
-    fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    fontFamily: DISPLAY_SEMIBOLD,
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   body: { fontSize: 15, lineHeight: 22, color: "#526D67" },
   notice: { padding: 10, borderRadius: 14, backgroundColor: "#FFF0CC" },
   panel: { padding: 16, borderRadius: 20, backgroundColor: "white", gap: 12 },
-  button: { padding: 14, backgroundColor: "#FFB84D", borderRadius: 14 },
+  button: { padding: 14, backgroundColor: WRAGGIES.gold, borderRadius: 14 },
   row: {
     flexDirection: "row",
     alignItems: "center",

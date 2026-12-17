@@ -1,9 +1,12 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
-import SubjectCarousel from "./SubjectCarousel";
-import { ImageBackground } from "react-native";
+import PracticeSubjectGrid from "./PracticeSubjectGrid";
+import PracticeCentreHeading from "./PracticeCentreHeading";
 import LessonScreen from "./LessonScreen";
 import AdventureHeader from "./AdventureHeader";
-import { View, Text, Pressable, StyleSheet, useWindowDimensions, Image } from "react-native";
+import { View, Text, StyleSheet, useWindowDimensions, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 const { previewSubjects, previewTopics } = require("./learningPreview.cjs");
 const art = {
@@ -47,26 +50,12 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
     <View style={s.root}>
       {active && (
         <Pressable accessibilityRole="button" onPress={back} style={s.back}>
-          <Ionicons name="chevron-back" size={22} color="#105B56" />
+          <Ionicons name="chevron-back" size={22} color={WRAGGIES.teal} />
           <Text style={s.label}>{t("Back", "Terug")}</Text>
         </Pressable>
       )}
       {!active ? (
-        <ImageBackground
-          source={require("./assets/worlds/grade.webp")}
-          resizeMode="contain"
-          style={{
-            height: 90,
-            marginTop: 12,
-            justifyContent: "center",
-            alignItems: "center",
-            paddingTop: 20,
-          }}
-        >
-          <Text style={{ fontFamily: "NunitoSans_800ExtraBold", fontSize: 25, color: "#FFF7E6" }}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-        </ImageBackground>
+        <PracticeCentreHeading lang={lang} grade={grade} />
       ) : (
         <AdventureHeader
           title={heading}
@@ -86,30 +75,8 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
       </View>
       {!active ? (
         <>
-          <View style={s.ribbon}>
-            <Text style={s.label}>{t("Choose your subject", "Kies jou vak")}</Text>
-          </View>
-          {subjects.length > 0 && (
-            <SubjectCarousel
-              key={grade}
-              subjects={subjects}
-              art={art}
-              lang={lang}
-              onOpen={(item) => {
-                setSubject(item.code);
-                setTerm(null);
-                setTopic(null);
-              }}
-            />
-          )}
-          {!subjects.length && (
-            <Text style={s.body}>
-              {t(
-                "No preview subjects for this grade yet.",
-                "Nog geen voorbeeldvakke vir hierdie graad nie.",
-              )}
-            </Text>
-          )}
+          <PracticeSubjectGrid key={grade} subjects={subjects} art={art} lang={lang}
+            onOpen={(item) => { setSubject(item.code); setTerm(null); setTopic(null); }} />
         </>
       ) : (
         <>
@@ -146,7 +113,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                   onPress={() => setTopic(item)}
                 >
                   <Text style={[s.label, { flex: 1, textAlign: "left" }]}>{item.names[lang]}</Text>
-                  <Ionicons name="chevron-forward" size={20} color="#105B56" />
+                  <Ionicons name="chevron-forward" size={20} color={WRAGGIES.teal} />
                 </Pressable>
               ))}
               {!topics.length && (
@@ -184,7 +151,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
                     ]}
                     onPress={() => setTerm(n)}
                   >
-                    <Ionicons name="book-outline" size={30} color="#105B56" />
+                    <Ionicons name="book-outline" size={30} color={WRAGGIES.teal} />
                     <Text style={s.label}>
                       {t("Term", "Kwartaal")} {n}
                     </Text>
@@ -217,7 +184,7 @@ export default function LearningCentre({ lang, grade, buddy, onSample }) {
 }
 const s = StyleSheet.create({
   root: { gap: 8 },
-  title: { fontSize: 28, fontFamily: "NunitoSans_800ExtraBold", color: "#105B56" },
+  title: { fontSize: 28, fontFamily: DISPLAY_BOLD, color: WRAGGIES.teal },
   body: { fontSize: 14, lineHeight: 21, color: "#526D67", fontFamily: "NunitoSans_400Regular" },
   notice: { padding: 7, borderRadius: 14, backgroundColor: "#FFF0CC" },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 12 },
@@ -245,13 +212,13 @@ const s = StyleSheet.create({
   hero: { width: "100%", height: 150, borderRadius: 20 },
   label: {
     fontSize: 16,
-    fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    fontFamily: DISPLAY_SEMIBOLD,
+    color: WRAGGIES.ink,
     textAlign: "center",
     paddingHorizontal: 6,
   },
   panel: { padding: 16, borderRadius: 20, backgroundColor: "white", gap: 12 },
-  action: { padding: 14, minHeight: 48, borderRadius: 14, backgroundColor: "#FFB84D" },
+  action: { padding: 14, minHeight: 48, borderRadius: 14, backgroundColor: WRAGGIES.gold },
   back: {
     backgroundColor: "#FFF7E6",
     borderRadius: 12,

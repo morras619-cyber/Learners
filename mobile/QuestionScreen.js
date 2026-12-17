@@ -1,3 +1,4 @@
+import { WRAGGIES } from "./brandTheme";
 import { mascotExpression } from "./mascotAssets";
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -16,7 +17,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Mascot from "./Mascot";
 import { useLearningMotion, SplitLesson, AnswerCard, FeedbackBurst } from "./LearningMotion";
 const { items, transition, initial } = require("./questionPreview.cjs");
-const C = { teal: "#105B56", cream: "#FFF7E6", ink: "#193C38", purple: "#8B80E8", gold: "#FFB84D" };
+const C = { teal: WRAGGIES.teal, cream: "#FFF7E6", ink: WRAGGIES.ink, purple: "#8B80E8", gold: WRAGGIES.gold };
 function Fraction({ value }) {
   const [n, d] = value.split("/");
   return (
@@ -431,7 +432,7 @@ function ActionButton({ label, icon, onPress, style, disabled = false }) {
 const s = StyleSheet.create({
   bubble: {
     backgroundColor: "#FFFDF5",
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     borderWidth: 1.5,
     borderRadius: 16,
     padding: 10,
@@ -446,11 +447,11 @@ const s = StyleSheet.create({
     backgroundColor: "#FFFDF5",
     borderLeftWidth: 1.5,
     borderBottomWidth: 1.5,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     transform: [{ rotate: "45deg" }],
   },
   tailTop: { left: "48%", top: -6, transform: [{ rotate: "135deg" }] },
-  bubbleText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 15, color: "#193C38" },
+  bubbleText: { fontFamily: "NunitoSans_800ExtraBold", fontSize: 15, color: WRAGGIES.ink },
   preference: { alignSelf: "flex-end", backgroundColor: C.cream, borderRadius: 12, padding: 8 },
   footer: { backgroundColor: C.cream, padding: 10, borderTopWidth: 1, borderColor: "#E5C28A" },
   safe: { flex: 1, backgroundColor: C.teal },
@@ -561,7 +562,7 @@ const s = StyleSheet.create({
     textAlign: "center",
   },
   help: { backgroundColor: C.cream, flexGrow: 1 },
-  hint: { backgroundColor: "#DCD3FF", flexGrow: 1 },
+  hint: { backgroundColor: WRAGGIES.softGold, flexGrow: 1 },
   gold: { backgroundColor: C.gold, minHeight: 54 },
   feedback: { backgroundColor: "#E9E4FA", borderRadius: 12, padding: 12, gap: 8 },
   body: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: C.ink, textAlign: "center" },

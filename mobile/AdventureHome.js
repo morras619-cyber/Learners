@@ -1,10 +1,13 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
+import { GoldButton, WoodenSign, GradePlaque, premium, graphics, graphicsReady, GraphicBackdrop, MissionPanel, useGraphicSurface } from "./PremiumUI";
+import { Ionicons } from "@expo/vector-icons";
 import { mascotExpression } from "./mascotAssets";
 import Mascot from "./Mascot";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Image,
-  ImageBackground,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -22,6 +25,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const { daily, dayKey } = require("./daily.cjs");
 const { missionKey } = require("./previewProfile.cjs");
 const pizza = require("./assets/adventure/pizza.webp");
+const calendarArtwork = require("./assets/premium/calendar.webp");
+const { GOLD_BUTTON_RATIO, MISSION_BUTTON_MAX_WIDTH, dashboardTileMetrics, calendarBoardMetrics } = require("./premiumGeometry.cjs");
 export default function AdventureHome({
   lang,
   grade,
@@ -99,7 +104,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
   return (
     <AdventureDashboard {...{ lang, grade, name, buddy, centres, open }}>
-      <View style={s.mission}>
+      <MissionPanel style={s.mission}>
         <View style={s.ribbon}>
           <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
         </View>
@@ -133,8 +138,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             ]}
           />
         </View>
-        <Pressable
-          accessibilityRole="button"
+        <GoldButton
           disabled={completed === null || saving}
           onPress={() => {
             A(mission);
@@ -147,8 +151,8 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             {completed ? t("Review mission", "Hersien missie") : t("Start mission", "Begin missie")}{" "}
             ›
           </Text>
-        </Pressable>
-      </View>
+        </GoldButton>
+      </MissionPanel>
       {active && (
         <View style={s.calendar}>
           <Mascot
@@ -190,13 +194,13 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, ope
             </Text>
           )}
           {answer !== null && (
-            <Pressable disabled={saving} onPress={finish} style={s.start}>
+            <GoldButton disabled={saving} onPress={finish}>
               <Text style={s.startText}>{t("Finish mission", "Voltooi missie")}</Text>
-            </Pressable>
+            </GoldButton>
           )}
-          <Pressable onPress={() => A(null)} style={s.start}>
-            <Text style={s.startText}>{t("Close challenge", "Sluit uitdaging")}</Text>
-          </Pressable>
+          <GoldButton variant="teal" onPress={() => A(null)}>
+            <Text style={[s.startText, { color: "#FFF7E6" }]}>{t("Close challenge", "Sluit uitdaging")}</Text>
+          </GoldButton>
         </View>
       )}
     </AdventureDashboard>
@@ -206,6 +210,8 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
   const { width, fontScale } = useWindowDimensions();
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
+  const proportionalMission = width >= 350 && fontScale <= 1.25;
+  const tileMetrics = dashboardTileMetrics(width, responsive.columns, fontScale);
   return (
     <View style={[s.landscape, { width: "100%", maxWidth: 1100, alignSelf: "center" }]}>
       <View
@@ -213,7 +219,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           s.greeting,
           responsive.stacked && {
             height: undefined,
-            flexDirection: "column",
+            flexDirection: "column-reverse",
             alignItems: "center",
           },
           responsive.wide && !responsive.stacked && { height: 180 },
@@ -224,119 +230,133 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, open, children 
           style={[
             s.buddy,
             responsive.stacked && { width: 120, height: 130, marginBottom: 0 },
-            responsive.wide && !responsive.stacked && { height: 210 },
+            responsive.wide && !responsive.stacked && { height: 190, marginBottom: -46 },
           ]}
         />
-        <ImageBackground
-          source={require("./assets/adventure/wood.webp")}
-          imageStyle={{ borderRadius: 12 }}
-          style={[s.sign, responsive.stacked && { flex: 0, width: "100%" }]}
-        >
+        <WoodenSign hanging style={[s.sign, responsive.wide && s.wideSign, responsive.stacked && s.stackedSign]}>
           <Text style={s.greetingText}>
             {t("Hi, ", "Hallo, ")}
             {name}!
           </Text>
-          <Text style={s.grade}>
-            {t("Grade", "Graad")} {grade}
-          </Text>
-        </ImageBackground>
+          <GradePlaque>{t("Grade", "Graad")} {grade}</GradePlaque>
+        </WoodenSign>
       </View>
       {children || (
-        <View style={s.mission}>
+        <MissionPanel style={s.mission}>
           <View style={s.ribbon}>
             <Text style={s.ribbonText}>{t("TODAY’S MISSION", "VANDAG SE MISSIE")}</Text>
           </View>
-          <Text style={s.missionBody}>
-            {t(
-              "Daily missions are not connected yet.",
-              "Daaglikse missies is nog nie gekoppel nie.",
-            )}
-          </Text>
-          <Pressable accessibilityRole="button" onPress={() => open("practice")} style={s.start}>
-            <Text style={s.startText}>{t("Explore your subjects", "Verken jou vakke")}</Text>
-          </Pressable>
-        </View>
+          <View style={[s.liveMissionRow, responsive.stacked && s.missionStack]}>
+            <View style={s.missionArt}>
+              <Image source={art.practice} style={s.missionArtImage} resizeMode="cover" accessible={false} />
+            </View>
+            <View style={s.missionCopy}>
+              <Text style={s.missionBody}>
+                {t(
+                  "Daily missions are not connected yet.",
+                  "Daaglikse missies is nog nie gekoppel nie.",
+                )}
+              </Text>
+              <GoldButton onPress={() => open("practice")}
+                style={[s.missionAction, proportionalMission && s.proportionalMissionAction]}
+                useGraphic={proportionalMission} artResizeMode="contain">
+                <Text style={[s.startText, s.actionLabel]}>{t("Explore your subjects", "Verken jou vakke")}</Text>
+                <Ionicons name="chevron-forward" size={18} color={WRAGGIES.ink} />
+              </GoldButton>
+            </View>
+          </View>
+        </MissionPanel>
       )}
       <View style={s.grid}>
         {centres.map((c) => (
-          <Pressable
-            key={c[0]}
-            accessibilityRole="button"
-            accessibilityLabel={c[lang ? 3 : 2]}
-            onPress={() => open(c[0])}
-            style={[s.tile, { width: responsive.tileWidth + "%", backgroundColor: c[6] }]}
-          >
-            <Image
-              source={art[c[0]]}
-              style={[s.art, responsive.wide && { height: 120 }]}
-              resizeMode="contain"
-            />
-            <Text style={s.label}>{c[lang ? 3 : 2]}</Text>
-          </Pressable>
+          <DashboardTile key={c[0]} c={c} lang={lang} open={open} responsive={responsive} metrics={tileMetrics} />
         ))}
       </View>
-      <View style={s.calendar}>
-        <Text style={s.label}>{t("Upcoming school tests", "Komende skooltoetse")}</Text>
-        <Text style={s.note}>
-          {t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")}
-        </Text>
-      </View>
+      <CalendarBoard lang={lang} open={open} width={width} fontScale={fontScale} responsive={responsive} />
     </View>
   );
 }
+function CalendarBoard({ lang, open, width, fontScale, responsive }) {
+  const t = (a, b) => (lang ? b : a);
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const source = Image.resolveAssetSource(calendarArtwork);
+  const metrics = calendarBoardMetrics(width, responsive.columns, fontScale);
+  const title = t("My calendar", "My kalender");
+  const status = t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.");
+  // Use the approved artwork on the three-column grid. For larger text,
+  // other column counts or an image failure, offer a single accessible
+  // calendar entry without a second wooden board.
+  if (!metrics || !(source?.width > 1) || failed) {
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityHint={status}
+        onPress={() => open("calendar")} style={premium.creamCard}>
+        <View style={[s.calendarRow, responsive.stacked && s.missionStack]}>
+          <Ionicons name="calendar-outline" size={30} color={WRAGGIES.ink} />
+          <View style={s.calendarCopy}>
+            <Text style={[s.label, s.calendarTitle]}>{title}</Text>
+            <Text style={[s.note, s.calendarNote]}>{status}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={WRAGGIES.ink} />
+        </View>
+      </Pressable>
+    );
+  }
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title}
+      accessibilityHint={status} onPress={() => open("calendar")}
+      style={[s.hangingCalendar, metrics.frame, !loaded && s.hangingCalendarLoading]}>
+      <Image source={calendarArtwork} resizeMode="stretch" accessible={false}
+        onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
+        style={[s.hangingCalendarImage, metrics.image]} />
+      <Text style={s.hangingCalendarTitle}>{title}</Text>
+      <Text style={s.hangingCalendarStatus}>{status}</Text>
+    </Pressable>
+  );
+}
+function DashboardTile({ c, lang, open, responsive, metrics }) {
+  const surface = useGraphicSurface();
+  const useArtwork = graphicsReady && metrics != null;
+  // Real numeric dimensions are present at first render. The two children stay in
+  // normal layout flow, independent of the asynchronous backdrop measurement.
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={c[lang ? 3 : 2]}
+      onPress={() => open(c[0])} onLayout={surface.onLayout}
+      style={({ pressed }) => [premium.tile, { width: responsive.tileWidth + "%" },
+        useArtwork && s.graphicTile, useArtwork && metrics.frame,
+        useArtwork && surface.loaded && s.loadedTile, pressed && premium.pressed]}>
+      {useArtwork && <GraphicBackdrop source={graphics.tile} surface={surface} />}
+      <View style={[premium.tileWell, { backgroundColor: c[6] },
+        useArtwork && s.graphicTileWell, useArtwork && metrics.well]}>
+        <Image source={art[c[0]]} style={useArtwork ? metrics.image : [s.art, responsive.wide && { height: 120 }]}
+          resizeMode={useArtwork ? "cover" : "contain"} accessible={false} />
+      </View>
+      <View style={[premium.tileCaption, useArtwork && s.graphicTileLabel, useArtwork && metrics.caption,
+        useArtwork && surface.loaded && s.graphicTileCaption]}>
+        <Text style={[s.label, useArtwork && s.graphicTileText]}>{c[lang ? 3 : 2]}</Text>
+      </View>
+    </Pressable>
+  );
+}
 const s = StyleSheet.create({
-  landscape: { padding: 12, gap: 10 },
+  landscape: { paddingHorizontal: 12, paddingTop: 0, paddingBottom: 12, gap: 10 },
   greeting: { height: 142, flexDirection: "row", alignItems: "flex-end", gap: 4 },
-  buddy: { width: "45%", height: 190, marginBottom: -38, zIndex: 0 },
-  sign: {
-    flex: 1,
-    backgroundColor: "#8D5029",
-    borderWidth: 2,
-    borderColor: "#D9A364",
-    borderRadius: 12,
-    padding: 12,
-    alignItems: "center",
-    alignSelf: "center",
-  },
+  buddy: { width: "45%", height: 155, marginBottom: -46, zIndex: 0 },
+  sign: { flex: 1, alignSelf: "flex-start", maxWidth: 360 },
+  wideSign: { minHeight: 170 },
+  stackedSign: { flex: 0, width: "100%", alignSelf: "center" },
   greetingText: {
     fontSize: 23,
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     color: "#FFF7E6",
     textAlign: "center",
+    textShadowColor: "#583319", textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2,
   },
-  grade: {
-    backgroundColor: "#FFDC9C",
-    color: "#193C38",
-    fontFamily: "NunitoSans_700Bold",
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 9,
-    marginTop: 8,
-  },
-  mission: {
-    zIndex: 1,
-    backgroundColor: "#105B56",
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: "#58B6A5",
-    padding: 12,
-    gap: 9,
-    elevation: 4,
-    shadowColor: "#123D32",
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 3 },
-  },
-  ribbon: {
-    alignSelf: "flex-start",
-    backgroundColor: "#FFB84D",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  ribbonText: { fontSize: 11, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
+  mission: { ...premium.tealPanel, zIndex: 1 },
+  ribbon: { ...premium.plaque },
+  ribbonText: { fontSize: 11, fontFamily: DISPLAY_BOLD, color: WRAGGIES.ink },
   missionRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  missionTitle: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
+  missionTitle: { fontSize: 23, fontFamily: DISPLAY_BOLD, color: "white" },
   missionBody: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 13,
@@ -344,37 +364,43 @@ const s = StyleSheet.create({
     marginTop: 4,
   },
   pizza: { width: 84, height: 78, borderRadius: 12 },
-  start: {
-    backgroundColor: "#FFB84D",
-    borderRadius: 18,
-    minHeight: 48,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  startText: { fontSize: 16, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
-  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7 },
-  tile: {
-    borderRadius: 17,
-    borderWidth: 2,
-    borderColor: "#FFFFFF",
-    padding: 6,
-    minHeight: 124,
-    alignItems: "center",
-    justifyContent: "center",
-    elevation: 3,
-    shadowColor: "#183D30",
-    shadowOpacity: 0.15,
-    shadowRadius: 3,
-    shadowOffset: { width: 0, height: 2 },
-  },
+  start: { ...premium.goldButton },
+  startText: { fontSize: 16, fontFamily: DISPLAY_SEMIBOLD, color: WRAGGIES.ink },
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 7, position: "relative", zIndex: 2 },
+  liveMissionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  missionStack: { flexDirection: "column", alignItems: "stretch" },
+  missionArt: { width: 64, height: 64, alignSelf: "center", alignItems: "center", justifyContent: "center", borderRadius: 12, overflow: "hidden", flexShrink: 0 },
+  // Slight overscan trims the pale outer edge; the 64pt clipped window is unchanged.
+  missionArtImage: { width: 70, height: 70, flexShrink: 0 },
+  missionCopy: { flex: 1, minWidth: 0, gap: 5 },
+  missionAction: { flexDirection: "row", gap: 3, alignSelf: "center", width: "100%" },
+  proportionalMissionAction: { maxWidth: MISSION_BUTTON_MAX_WIDTH, aspectRatio: GOLD_BUTTON_RATIO },
+  actionLabel: { flexShrink: 1, textAlign: "center", fontSize: 14 },
+  loadedTile: { backgroundColor: "transparent" },
+  graphicTile: { borderWidth: 0, borderBottomWidth: 0, flexShrink: 0,
+    shadowOpacity: 0, elevation: 0, justifyContent: "flex-start", alignItems: "center", gap: 0 },
+  graphicTileWell: { flex: 0, flexShrink: 0, marginBottom: 0, overflow: "hidden" },
+  graphicTileLabel: { flexShrink: 0, minHeight: 0, paddingVertical: 0, paddingHorizontal: 2 },
+  graphicTileCaption: { backgroundColor: "transparent", borderColor: "transparent", borderTopColor: "transparent", borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: "transparent" },
+  graphicTileText: { fontSize: 12, lineHeight: 13, textAlign: "center" },
   art: { width: "100%", height: 82, borderRadius: 10 },
   label: {
     fontSize: 14,
-    fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    fontFamily: DISPLAY_SEMIBOLD,
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
-  calendar: { backgroundColor: "#FFF7E6", borderRadius: 16, padding: 12, gap: 5 },
+  hangingCalendar: { alignSelf: "center", justifyContent: "center", position: "relative", zIndex: 0, flexShrink: 0, gap: 2 },
+  hangingCalendarLoading: { backgroundColor: "#995628", borderRadius: 18 },
+  hangingCalendarImage: { position: "absolute", top: 0, left: 0 },
+  hangingCalendarTitle: { fontFamily: DISPLAY_BOLD, fontSize: 15, color: "#FFF7E6" },
+  hangingCalendarStatus: { fontFamily: "NunitoSans_400Regular", fontSize: 11, color: "#FFF7E6" },
+  calendar: { ...premium.creamCard },
+  calendarRow: { flexDirection: "row", alignItems: "center", gap: 9, width: "100%" },
+  calendarArt: { width: 47, height: 47, alignSelf: "center", borderRadius: 8 },
+  calendarCopy: { flex: 1, minWidth: 0, gap: 2 },
+  calendarTitle: { textAlign: "left", fontSize: 15 },
+  calendarNote: { textAlign: "left", color: WRAGGIES.ink },
   note: {
     fontFamily: "NunitoSans_400Regular",
     fontSize: 13,

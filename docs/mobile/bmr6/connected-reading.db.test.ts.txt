@@ -1,0 +1,199 @@
+/**
+ * BMR6: actual seeded database content -> server question projection -> native genre dispatcher,
+ * plus authenticated practice API round trips with synthetic learners.
+ * Run ONLY in isolated CI, never against the hosted database. No secrets or real accounts.
+ */
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({ db: undefined as unknown }));
+vi.mock("@/db/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/db/client")>();
+  return { ...real, getDb: () => state.db };
+});
+vi.mock("@/lib/config", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/config")>();
+  return {
+    ...real,
+    getConfig: () => ({ ...real.getConfig(), isProduction: false, allowDraftContent: true }),
+  };
+});
+
+import { GET as viewRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
+import { POST as answerRoute } from "@/app/api/mobile/v1/practice/[sessionId]/answer/route";
+import { GET as openRoute } from "@/app/api/mobile/v1/practice/open/route";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { giveAccountConsent } from "@/lib/consent";
+import { childLogin, createFamilyDevice } from "@/lib/family-device";
+import { createChild } from "@/lib/learners";
+import { createSession, questionsForTopics, scriptedAnswer, tapVariant } from "@/practice/session";
+
+type Lang = "en" | "af";
+type Entry = { passageId: string; source: string; key: string; language: Lang; title: string;
+  text: string; filename?: string; questions: { id: string; prompt: string; format: string }[] };
+type Case = { genre: string; entry: Entry; q: Entry["questions"][number] };
+const mobile = process.env.BMR6_MOBILE_ROOT;
+if (!mobile) throw Error("BMR6_MOBILE_ROOT required");
+const requireMobile = createRequire(resolve(mobile, "package.json"));
+const json = (p: string) => JSON.parse(readFileSync(resolve(mobile, p), "utf8"));
+const { readingLayout, joinPassage } = requireMobile("./readingPassage.cjs");
+const { storyEntries } = requireMobile("./storyPresentation.cjs");
+const { dramaEntries } = requireMobile("./dramaPresentation.cjs");
+const { informationEntries } = requireMobile("./informationPresentation.cjs");
+const variants = json("bmr3ReadingVariants.json");
+variants.story = [...variants.story, ...json("bmr6StoredStoryVariants.json")];
+const registries: [string, Entry[]][] = [
+  ["story", storyEntries], ["drama", dramaEntries], ["diary", json("diaryReview.json")],
+  ["poetry", json("poetryReview.json")], ["newspaper", json("newspaperReview.json")],
+  ["information", informationEntries], ["instructions", json("instructionsReview.json")],
+  ["illustration", json("storyIllustrationRegistry.json")],
+];
+const cases: Case[] = registries.flatMap(([genre, entries]) => entries.flatMap((entry) =>
+  entry.questions.map((q) => {
+    // BMR3 approved explicit alternatives only, never infer a new genre or rewrite the source.
+    const alt = (variants[genre] || []).find((e: Entry) =>
+      e.passageId === entry.passageId && e.questions.some((x) => x.id === q.id));
+    return { genre, entry: alt || entry, q: alt?.questions.find((x: Entry["questions"][number]) => x.id === q.id) || q };
+  })));
+const flags = { allowDrama: true, allowStory: true, allowIllustration: true, allowDiary: true,
+  allowPoetry: true, allowNewspaper: true, newspaperAssetsReady: true,
+  allowInformation: true, informationAssetsReady: true, allowInstructions: true };
+function check(c: Case, current: unknown) {
+  const q = current as { type: string; prompt: string; tap: { format: string; passage: { title: string; text: string } } };
+  expect(q.type, c.q.id).toBe("tap");
+  expect(q.prompt, c.q.id).toBe(c.q.prompt);
+  expect(q.tap.format, c.q.id).toBe(c.q.format);
+  expect(q.tap.passage, c.q.id).toEqual({ title: c.entry.title, text: c.entry.text });
+  const layout = readingLayout(q, flags);
+  expect(layout, c.q.id).toBeTruthy();
+  expect(joinPassage(layout), c.q.id).toBe(c.entry.text);
+  if (c.genre === "illustration") expect(layout.illustration, c.q.id).toBe(c.entry.filename);
+  else expect(layout[c.genre], c.q.id + " " + c.genre).toBeTruthy();
+}
+const db = testDb();
+state.db = db;
+beforeAll(async () => {
+  // Hard fail before the test helper can truncate anything unless this is our disposable CI service.
+  const url = new URL(process.env.TEST_DATABASE_URL || "");
+  if (url.hostname !== "localhost" || url.pathname !== "/learners_test") throw Error("Not isolated BMR6 database");
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+afterAll(() => db.$disconnect());
+let made = 0;
+async function phoneChild(grade: number, lang: Lang, home: Lang) {
+  const parent = await db.user.create({ data: { email: "bmr6-" + (++made) + "@example.com", emailVerified: true } });
+  await giveAccountConsent(db, parent.id);
+  const child = await createChild(db, parent.id, {
+    nickname: "Lindi", gradeNumber: grade, avatarKey: "lion", language: lang,
+    homeLanguage: home, pin: "1234", consent: true,
+  });
+  const { token: device } = await createFamilyDevice(db, parent.id);
+  const login = await childLogin(db, device, child.id, "1234");
+  if (!login.ok) throw Error("Synthetic login failed");
+  return { child, token: login.sessionToken };
+}
+const get = (token: string) => new Request("https://example.test", { headers: { authorization: "Bearer " + token } });
+const post = (token: string, body: unknown) => new Request("https://example.test", {
+  method: "POST", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: JSON.stringify(body),
+});
+const params = (sessionId: string) => ({ params: Promise.resolve({ sessionId }) });
+function keys(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) v.forEach((x) => keys(x, out));
+  else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { out.add(k); keys(x, out); }
+  return out;
+}
+describe("BMR6 connected reading", () => {
+  it("all approved tap associations survive the real database import and server projection", async () => {
+    const ids = [...new Set(cases.map((c) => c.q.id))];
+    const rows = await db.question.findMany({ where: { authoredKey: { in: ids } }, select: { authoredKey: true, content: true, status: true } });
+    const byKey = new Map(rows.map((r) => [r.authoredKey, r]));
+    expect(rows.length).toBe(ids.length);
+    const failures: string[] = [];
+    for (const c of cases) {
+      try {
+        const row = byKey.get(c.q.id);
+        expect(row?.status, c.q.id).not.toBe("retired");
+        if (!row) throw Error("Missing authored key");
+        // tapVariant is the exact server projection used by createSession, not a hand-built passage.
+        const projected = tapVariant(c.q.id, row.content, c.entry.language, Math.random);
+        check(c, { type: projected.type, prompt: projected.prompt, tap: projected.tap });
+      } catch (e) { failures.push(c.genre + " " + c.q.id + ": " + String(e)); }
+    }
+    console.log("BMR6 stored-content projection:", cases.length, "associations;", ids.length, "distinct questions;", failures.length, "failures");
+    if (failures.length) console.log(failures.slice(0, 60).join("\n"));
+    expect(failures).toEqual([]);
+  }, 180_000);
+
+  it("authenticated API returns exact reading, server marks, replay records once, family isolation holds", async () => {
+    // Select one representative per genre/language where available, prioritising Grade 6.
+    const picks = new Map<string, Case>();
+    const ranked = [...cases].sort((a, b) =>
+      Number(/grade6\.json$/.test(b.entry.source)) - Number(/grade6\.json$/.test(a.entry.source)));
+    for (const c of ranked) {
+      if (c.q.format !== "choose_one") continue;
+      const k = c.genre + ":" + c.entry.language;
+      if (!picks.has(k)) picks.set(k, c);
+    }
+    // Instructions pilot uses order/match as well: require coverage even without choose_one.
+    for (const [genre] of registries) if (![...picks.values()].some((c) => c.genre === genre)) {
+      const c = ranked.find((x) => x.genre === genre);
+      if (!c) throw Error("Missing genre " + genre);
+      picks.set(genre + ":" + c.entry.language, c);
+    }
+    // Explicit Grade 7 backend variants and Grade 6 illustrated story in both subjects.
+    for (const genre of ["story", "drama"]) {
+      const e = variants[genre][0] as Entry;
+      const q = e.questions.find((x) => x.format === "choose_one") || e.questions[0];
+      const c = cases.find((x) => x.genre === genre && x.q.id === q.id);
+      if (!c) throw Error("Missing BMR3 variant");
+      picks.set(genre + ":variant", c);
+    }
+    const outsider = await phoneChild(6, "en", "en");
+    let passed = 0;
+    for (const c of picks.values()) {
+      const row = await db.question.findFirstOrThrow({ where: { authoredKey: c.q.id }, select: {
+        id: true, objective: { select: { topicId: true, topic: { select: { grade: { select: { number: true } }, subject: { select: { code: true } } } } } },
+      } });
+      const subject = row.objective.topic.subject.code;
+      const home: Lang = subject === "AFRHL" || subject === "ENGFAL" ? "af" : "en";
+      const kid = await phoneChild(row.objective.topic.grade.number, c.entry.language, home);
+      const learner = { id: kid.child.id, gradeNumber: row.objective.topic.grade.number, language: c.entry.language };
+      const qs = await questionsForTopics(db, learner, [row.objective.topicId], true);
+      const selected = qs.find((q) => q.id === row.id);
+      expect(selected, c.q.id + " is eligible").toBeTruthy();
+      // Deterministic one-question test round, using real engine and imported question, no
+      // new production selector or route. The normal random start path is covered by existing CI.
+      const id = await createSession(db, learner, row.objective.topicId, [selected!], { size: 1, activity: "round", inOrder: true, allowDraftContent: true });
+      expect(id).toBeTruthy();
+      const v = await viewRoute(get(kid.token), params(id!));
+      expect(v.status).toBe(200);
+      const body = await v.json();
+      expect(body.noHints).toBe(false);
+      expect(body.help).toBeNull();
+      for (const k of ["answer", "mark", "correctAnswer", "workedStep", "memo", "plan", "mixUps", "accept"]) expect(keys(body.current).has(k)).toBe(false);
+      check(c, body.current);
+      expect((await viewRoute(get(outsider.token), params(id!))).status).toBe(404);
+      const open = await (await openRoute(get(kid.token))).json();
+      expect(open.open.some((x: { sessionId: string }) => x.sessionId === id)).toBe(true);
+      const right = await scriptedAnswer(db, id!, 0, true);
+      const res = await answerRoute(post(kid.token, { index: 0, answer: right }), params(id!));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toMatchObject({ correct: true, finished: true });
+      const replay = await answerRoute(post(kid.token, { index: 0, answer: right }), params(id!));
+      expect(replay.status).toBe(200);
+      expect(await replay.json()).toMatchObject({ correct: true, replayed: true });
+      expect(await db.attempt.count({ where: { practiceSessionId: id! } })).toBe(1);
+      const done = await (await viewRoute(get(kid.token), params(id!))).json();
+      expect(done.completed).toBe(true);
+      expect(done.correctCount).toBe(1);
+      console.log("BMR6 API pass:", c.genre, subject, row.objective.topic.grade.number, c.q.id);
+      passed++;
+    }
+    console.log("BMR6 API round trips:", passed, "passed across", new Set([...picks.values()].map((c) => c.genre)).size, "presentation categories");
+    expect(passed).toBe(picks.size);
+  }, 300_000);
+});

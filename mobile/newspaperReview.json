@@ -1,0 +1,1077 @@
+[
+  {
+    "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-bottles",
+    "language": "en",
+    "title": "Learners turn old bottles into a garden",
+    "text": "By Nomsa Khumalo\n\nMTHATHA - Grade 4 learners at Sunrise Primary School have built a vegetable garden out of old plastic bottles.\n\nOver three months, the learners collected more than 2 000 empty bottles from their homes and the streets. They cut the bottles open, filled them with soil and planted spinach, carrots and onions.\n\n\"We wanted to stop the bottles from going to the dump,\" said learner Kamo Sithole, 10.\n\nTheir teacher, Mr Pillay, said the vegetables will be cooked at the school's soup kitchen. \"Now the children see that waste can be useful,\" he said.\n\nThe school hopes to sell some vegetables at a market in June.\n\n[Picture: Learners water rows of spinach growing in cut plastic bottles.]",
+    "art": "bottleGarden",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Who wrote this article?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q5",
+        "format": "match",
+        "prompt": "Match each question to its answer from the article."
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "What is the central idea of the article?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Why did the newspaper choose this picture?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-NEWS-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "news",
+    "language": "en",
+    "title": "School wins tree prize",
+    "text": "On Friday, Sunrise Primary won a prize for planting 100 trees. The children worked for three months.\n\n\"We are very proud,\" said the principal, Mrs Khumalo.\n\nThe trees will give shade and clean air.",
+    "art": "ENGHL-G3-CORE-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T4-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "When did the school win?"
+      },
+      {
+        "id": "ENGHL-G3-T4-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "Who said, \"We are very proud\"?"
+      },
+      {
+        "id": "ENGHL-G3-T4-04-06-Q4",
+        "format": "choose_one",
+        "prompt": "How many trees did they plant?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-RIVER-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "river",
+    "language": "en",
+    "title": "Children clean up the river",
+    "text": "On Saturday, 30 children from Hill Street Primary cleaned the banks of the Blue River. They picked up 50 bags of rubbish.\n\n\"The river looks beautiful again,\" said Mr Ndlovu, a teacher.\n\nThe children want to clean the river every month.",
+    "art": "ENGHL-G3-CORE-RIVER-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T4-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "What did the children pick up?"
+      },
+      {
+        "id": "ENGHL-G3-T4-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "What is the headline?"
+      },
+      {
+        "id": "ENGHL-G3-T4-04-03-Q7",
+        "format": "true_false",
+        "prompt": "Mr Ndlovu is a child."
+      },
+      {
+        "id": "ENGHL-G3-T4-04-03-Q8",
+        "format": "choose_one",
+        "prompt": "How many bags did they fill?"
+      },
+      {
+        "id": "ENGHL-G3-T4-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "Who said the river looks beautiful?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-news",
+    "language": "en",
+    "title": "Young swimmer wins gold",
+    "text": "By Thabo Molefe\n\nGQEBERHA - Ten-year-old Zola Mthembu won a gold medal at the school swimming gala on Saturday.\n\nZola swam 50 metres in just 38 seconds. \"I practise every morning before school,\" she said. \"My coach says I must never give up.\"\n\nHer mother, Mrs Mthembu, was very proud. \"We cheered so loudly that we lost our voices!\" she said.\n\nZola wants to swim for South Africa one day.",
+    "art": "ENGHL-G4-CORE-T4-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What is the headline of this article?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q2",
+        "format": "match",
+        "prompt": "Match each question to its answer from the article."
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Why does Zola swim so well?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "In 'Young swimmer wins gold', Zola won at a 'swimming gala'. What is a gala?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-news",
+    "language": "en",
+    "title": "Two schools, one goal: clean water",
+    "text": "EAST LONDON - Two schools in the Eastern Cape have found different ways to save water during the drought.\n\nAt Ilinge Primary, learners collect rainwater from the roofs in big green tanks. The water is used for the vegetable garden and to flush toilets.\n\nAt Sea View Primary, learners fitted taps that switch off by themselves. They also put up posters in every bathroom reminding everyone to close the taps.\n\nBoth schools say they now use about half as much water as last year. \"Every drop counts,\" said Ilinge's principal, Mr Ndlovu.",
+    "art": "ENGHL-G5-CORE-T1-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "How are the two schools the same?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-04-Q2",
+        "format": "match",
+        "prompt": "Match each school to what it does."
+      },
+      {
+        "id": "ENGHL-G5-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "What does 'drought' mean in this article?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-bench",
+    "language": "en",
+    "title": "Learners build bench from bottle bricks",
+    "text": "POLOKWANE - Grade 5 learners at a primary school in the city have built a garden bench out of plastic bottles.\n\nOver three months, the learners collected 400 empty bottles from homes and shops nearby. They packed each bottle tightly with chip packets and sweet wrappers to make hard \"eco-bricks\".\n\nBuilders from a nearby company helped the learners join the eco-bricks together with cement. The bench now stands under a marula tree next to the netball court.\n\n\"Our playground used to be full of litter,\" said Palesa, a Grade 5 learner. \"Now the rubbish is part of something useful.\"\n\nThe school hopes to build a second bench next term.",
+    "art": "ENGHL-G5-CORE-T1-BENCH-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "How many bottles did the learners collect?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "What can you work out about the playground now?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Use the clues in the article. What is an 'eco-brick'?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-04-Q8",
+        "format": "true_false",
+        "prompt": "True or false: Builders helped the learners join the eco-bricks together."
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-news",
+    "language": "en",
+    "title": "Learners turn plastic into a school garden",
+    "text": "DURBAN - Grade 6 learners at Umlazi Primary have built a vegetable garden from 2 000 plastic bottles collected over three months.\n\nThe bottles were cut in half, filled with soil and hung along the school fence. Spinach, onions and herbs now grow in them, and the vegetables are used in the school's lunch programme.\n\n\"We were tired of seeing bottles in the street,\" said learner Ayanda Zulu (12). \"Now they feed us instead.\"\n\nThe school principal, Mrs Naidoo, said the project had taught learners about recycling and about growing food. \"It is the best project our school has ever done,\" she said.\n\nThe learners plan to add a rainwater tank next year.",
+    "art": "ENGHL-G6-CORE-T1-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What is this article mostly about?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Scan the article. How long did the learners take to collect the bottles?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "\"It is the best project our school has ever done.\" Why is this sentence an opinion?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: Ayanda's words 'Now they feed us instead' carry a message that rubbish can be turned into something useful."
+      }
+    ],
+    "written": [
+      {
+        "id": "ENGHL-G6-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Why did the learners start the bottle garden? Give two reasons from the article."
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-W2",
+        "format": "written",
+        "prompt": "\"It is the best project our school has ever done.\" Is this a fact or an opinion? Give a reason for your answer."
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-W3",
+        "format": "type_short",
+        "prompt": "What do the learners plan to add next year?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-news2",
+    "language": "en",
+    "title": "Volunteers clear the river, and the birds come back",
+    "text": "PHOTO: Smiling volunteers in gumboots lift an old tyre out of the water.\n\nKOMANI - On Saturday, 60 volunteers spent six hours removing rubbish from the Sibeko River, which runs past three schools in the town.\n\nThey filled 140 bags with plastic, cans and old clothes. They also pulled out four tyres and a broken fridge.\n\nMr Johan Venter, who has walked along the river every morning for 30 years, said kingfishers had already come back. \"I had not seen one here since 2015,\" he said.\n\nThe organiser, Ms Lindiwe Mthembu, said people were still dumping rubbish at night. \"We cannot clean the river every week. The town must put up lights and bins at the bridge,\" she said.\n\nThe municipality said it would discuss her request at its next meeting.\n\nThe volunteers will meet again on the first Saturday of next month. Everyone is welcome.",
+    "art": "ENGHL-G6-CORE-T1-NEWS2-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Scan the article. How many bags did the volunteers fill with rubbish?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-Q6",
+        "format": "best_explanation",
+        "prompt": "Ms Mthembu asks for lights and bins at the bridge. Which is the best explanation of how this could solve the problem?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "The newspaper chose a photo of smiling volunteers lifting a tyre. What view of the clean-up does this photo give readers?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-article",
+    "language": "en",
+    "title": "Learners turn plastic into bricks",
+    "text": "DURBAN - Grade 7 learners at Umlazi Primary School have built a garden bench out of plastic bottles.\n\nOver three months, the learners collected more than 2 000 bottles from their homes and streets. They filled each bottle tightly with chip packets and sweet wrappers to make \"eco-bricks\".\n\n\"It is the most exciting project we have ever done,\" said learner Zinhle Dube (13). \"Our streets look cleaner, and we have somewhere to sit at break.\"\n\nPrincipal Mrs Naidoo said the school plans to build a second bench next term. Other schools in the area have already asked how to start their own projects.\n\nPlastic can take hundreds of years to break down. Projects like this keep it out of rivers and the sea.",
+    "art": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "What is the main idea of the article?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "Which statement from the article is an opinion?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "What is the writer's viewpoint on the project?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "Is the language of the article mostly formal or informal?"
+      }
+    ],
+    "written": [
+      {
+        "id": "ENGHL-G7-T1-02-05-W1",
+        "format": "written",
+        "prompt": "What are “eco-bricks”, according to the article?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-05-W2",
+        "format": "written",
+        "prompt": "Give two ways in which the project helps the school or the community."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-WRITTEN-SUMMARY-T1-EN",
+    "source": "data/questions/enghl/grade6-written.json",
+    "key": "summary-t1",
+    "language": "en",
+    "title": "Learners turn plastic into a garden",
+    "text": "LEARNERS TURN PLASTIC INTO A GARDEN\nBy our reporter\n\nDURBAN - Grade 6 learners at a school in Umlazi have turned old plastic bottles into a vegetable garden that now helps to feed them.\n\nThe idea came from their teacher, Mrs Dlamini, after the class saw how many bottles lay in the streets near the school. \"We were tired of walking past rubbish every day. Now it feeds us,\" said Ayanda (12).\n\nFor three months, the class collected bottles from their homes and from the side of the road. By the end of the term they had more than 2 000. Some were dirty, so they washed them all first.\n\nNext, the learners cut each bottle in half and made small holes in the bottom to let extra water out. They filled the bottles with soil and compost. Then they hung them in rows on the school fence, where there is a lot of sun. It took them a whole week.\n\nToday spinach, onions, beetroot and herbs grow in the bottles. Each week the learners pick the vegetables and take them to the kitchen for the school's lunch scheme. Some of them have even started small bottle gardens at home.\n\nThe principal says the children have learnt about recycling, healthy food and teamwork. \"They have learnt more from this garden than from any worksheet,\" she said.\n\nWatering is hard work, because the learners had to carry buckets from a tap that is far away, many times a day. They now hope to raise money for a rainwater tank next year, so that the garden can be watered easily, even in the dry months.",
+    "art": "ENGHL-G6-WRITTEN-SUMMARY-T1-EN",
+    "questions": [],
+    "written": [
+      {
+        "id": "ENGHL-G6-T1-03-01-W1",
+        "format": "on_paper",
+        "prompt": "On paper, summarise the newspaper article “Learners turn plastic into a garden”. Write 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-WRITTEN-SUMMARY-T1-EN",
+    "source": "data/questions/enghl/grade7-written.json",
+    "key": "summary-t1",
+    "language": "en",
+    "title": "Learners turn plastic into bricks",
+    "text": "LEARNERS TURN PLASTIC INTO BRICKS\n\nDURBAN - Learners at a primary school in Umlazi have found a clever way to deal with the plastic that blows through their streets. They turn it into building blocks called eco-bricks.\n\nThe project began last year, after a Grade 7 class counted the litter on the road outside the school. In one short walk they found more than three hundred chip packets, sweet wrappers and plastic bags. Their Natural Sciences teacher, Mr Mthembu, challenged them to solve the problem.\n\nTo make an eco-brick, a learner takes an empty plastic bottle and stuffs it with clean, dry plastic, pushing it down with a stick until the bottle is as hard as a brick. Wet or dirty plastic is not used, because it can rot.\n\nOver three months, the learners collected more than two thousand bottles from homes and neighbours. They then joined the eco-bricks together with cement to build a long bench under the playground trees.\n\nThe bench has made a big difference. The streets near the school are much cleaner, and learners now have a shady place to sit and eat at break.\n\n\"I never thought rubbish could become something so useful,\" said Grade 7 learner Zinhle.\n\nThe school now plans to build a second bench and a low garden wall next term. Other schools nearby have asked the learners to show them how.\n\nPlastic can take hundreds of years to break down. Every eco-brick keeps it out of rivers and the sea.",
+    "art": "ENGHL-G7-WRITTEN-SUMMARY-T1-EN",
+    "questions": [],
+    "written": [
+      {
+        "id": "ENGHL-G7-T1-02-04-W9",
+        "format": "on_paper",
+        "prompt": "On paper, summarise the article “Learners turn plastic into bricks” in 7 points. Give only the main ideas; leave out examples and what people said. Use full sentences and your own words, 70 to 80 words. Number your points 1 to 7; the numbers do not count as words."
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-news",
+    "language": "en",
+    "title": "Learners plant 100 trees",
+    "text": "LEARNERS PLANT 100 TREES\nBy Thandi Mokoena\n\nPOLOKWANE - On Friday, Grade 4 learners at a primary school planted 100 trees around their school.\n\nThey planted the trees to give shade and to make the school green. A local nursery gave the trees.\n\n\"We will water them every day,\" said learner Kagiso (10).",
+    "art": "ENGFAL-G4-CORE-T4-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who wrote the article?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q2",
+        "format": "match",
+        "prompt": "Match each question to its answer from the article."
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Why did the learners plant trees?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-blankets",
+    "language": "en",
+    "title": "Learners collect 500 blankets for winter",
+    "text": "LEARNERS COLLECT 500 BLANKETS FOR WINTER\nBy Sipho Dlamini\n\nEAST LONDON - Grade 4 learners from a primary school in the city collected 500 blankets for an old-age home last week.\n\nThe learners asked people in their area to give blankets they no longer used. Some families also knitted new ones.\n\n\"The old people get very cold in winter. We wanted to keep them warm,\" said learner Ayesha Patel (9).\n\nThe blankets were handed over on Tuesday.\n\n[Picture: Smiling learners carry piles of colourful blankets into the old-age home.]",
+    "art": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "What does the first paragraph (the lead paragraph) do?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Why did the learners collect blankets?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q6",
+        "format": "true_false",
+        "prompt": "True or false: Some of the blankets were knitted by families."
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Why did the newspaper choose this picture?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "Which other headline would also fit this article?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-news",
+    "language": "en",
+    "title": "Library opens in Khayelitsha",
+    "text": "NEW LIBRARY FOR KHAYELITSHA\n\nCAPE TOWN - A new library opened in Khayelitsha on Monday. It has more than 5 000 books and ten computers.\n\nChildren can borrow three books at a time. The library is open from 9:00 to 17:00, Monday to Saturday.\n\n\"We have waited a long time for this,\" said Mrs Dlamini, a parent. \"Now our children have a safe place to read and do homework.\"",
+    "art": "ENGFAL-G5-CORE-T1-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "When did the library open?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "How many books can a child borrow at a time?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Why is Mrs Dlamini happy about the library?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-river",
+    "language": "en",
+    "title": "Learners clean up river",
+    "text": "LEARNERS CLEAN UP RIVER\n\nMBOMBELA - On Saturday, 40 Grade 5 learners from a local primary school cleaned up the banks of a river near their school.\n\nThey collected 120 bags of rubbish in five hours. Most of it was plastic bottles and chip packets.\n\n\"Last year we filled 200 bags,\" said the principal, Mrs Ndlovu. \"This year there was less rubbish. People are learning.\"\n\nThe learners now plan to put up signs that say: Keep our river clean!",
+    "art": "ENGFAL-G5-CORE-T1-RIVER-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "How was this year's clean-up different from last year's?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Mrs Ndlovu says, 'People are learning.' What does she mean?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q7",
+        "format": "true_false",
+        "prompt": "True or false: Most of the rubbish was plastic bottles and chip packets."
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-04-Q8",
+        "format": "choose_one",
+        "prompt": "'They collected 120 bags of rubbish.' What does 'collected' mean here?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-news",
+    "language": "en",
+    "title": "Girls' team goes to the national finals",
+    "text": "LOCAL GIRLS REACH NATIONAL NETBALL FINALS\nBy Sam Pillay\n\nPIETERMARITZBURG - The under-13 netball team from Edendale Primary will play in the national finals in Johannesburg next month.\n\nThe team won all eight of their matches this season. Coach Mrs Zondo said the girls practised every afternoon, even in the rain.\n\n\"We are a small school, but we have big hearts,\" said captain Ayanda Ngcobo (12).\n\nThe school needs R15 000 to pay for the bus and the hotel. Parents are selling cakes every Friday to raise the money.",
+    "art": "ENGFAL-G6-CORE-T1-NEWS-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What is the article mainly about?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Why are the parents selling cakes?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "'We are a small school, but we have big hearts.' What does Ayanda mean?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q4",
+        "format": "true_false",
+        "prompt": "True or false: The team lost two matches this season."
+      }
+    ],
+    "written": [
+      {
+        "id": "ENGFAL-G6-T1-02-01-W1",
+        "format": "type_short",
+        "prompt": "Where will the national finals be played?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-W2",
+        "format": "written",
+        "prompt": "How are the parents helping the team? Why is this help needed?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-W3",
+        "format": "written",
+        "prompt": "\"We are a small school, but we have big hearts.\" What does the captain mean?"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-news-river",
+    "language": "en",
+    "title": "Learners clean up the river",
+    "text": "RIVER CLEAN-UP BRINGS THE BIRDS BACK\nBy our reporter\n\n[Photo: Smiling learners in gloves hold up full rubbish bags next to the river.]\n\nMBALIVILLE - Last Saturday, 40 Grade 6 learners from Thornbush Hill Primary picked up rubbish along the Mbali River. In four hours, they filled 65 bags with plastic, cans and old shoes.\n\nLast year the river was so dirty that the birds went away. \"Now we can see herons again,\" said Mr Dube, who lives next to the river.\n\nThe learners want the town to put more bins along the river path. \"If there are bins, people will not throw their rubbish into the water,\" said learner Zinhle Khumalo (11).\n\nThe next clean-up is on 3 May. Everyone is welcome.",
+    "art": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "How many bags of rubbish did the learners fill?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Why did the photographer take a picture of smiling learners holding full bags?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: Zinhle thinks that more bins will help to keep rubbish out of the river."
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-news-garden",
+    "language": "en",
+    "title": "Learners grow food for their school",
+    "text": "LEARNERS GROW FOOD FOR THEIR SCHOOL\n\nA once-empty corner of a primary school's grounds is now green with spinach, beans and tomatoes.\n\nLast year, a group of 25 Grade 7 learners started the vegetable garden with help from a local farmer. They dug the beds, built a compost heap and collected rainwater from the roof in old drums.\n\nToday the garden gives vegetables to the school's feeding scheme twice a week.\n\n\"At first, the soil was as hard as a rock,\" said Ayanda, 13. \"Now it is soft and full of worms.\"\n\nThe principal, Mr Pillay, said: \"These learners have shown that you are never too young to make a difference. I believe every school in the country should have a garden like this.\"\n\nNext term, the learners plan to sell their extra vegetables to parents.",
+    "art": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q4",
+        "format": "choose_one",
+        "prompt": "Skim the article. Which other headline would also fit it well?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "Scan the article. How often does the garden give vegetables to the feeding scheme?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q6",
+        "format": "choose_one",
+        "prompt": "'The soil was as hard as a rock.' What figure of speech is this?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q7",
+        "format": "true_false",
+        "prompt": "True or false: 'Every school in the country should have a garden like this' is a fact."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q8",
+        "format": "choose_one",
+        "prompt": "What does the principal mean by 'you are never too young to make a difference'?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "ENGFAL-G6-WRITTEN-T1-SUMMARY-EN",
+    "source": "data/questions/engfal/grade6-written.json",
+    "key": "t1-summary",
+    "language": "en",
+    "title": "Learners grow food for their village",
+    "text": "LEARNERS GROW FOOD FOR THEIR VILLAGE\nBy Thandi Mabaso\n\nPOLOKWANE - A small school garden is now helping more than forty families in a village near Polokwane.\n\nTwo years ago, the learners of Lehlaba Primary School started growing vegetables on an empty piece of land behind their classrooms. Their science teacher, Mr Lesiba Mphahlele, showed them how to dig the beds, plant seeds and make compost from food scraps.\n\nToday the garden is full of spinach, tomatoes, onions and beans. The school uses some of the vegetables in its daily lunches. The rest is given to older people in the village who cannot work in their own gardens any more.\n\nWater was a big problem at first, because the area gets very little rain. The learners solved it by collecting rainwater from the school roof in large tanks. They also cover the soil with dry grass to keep it damp.\n\n\"I am proud that we can help our neighbours,\" said Grade 6 learner Kgomotso Ledwaba (11).\n\nThe school now hopes to plant fruit trees next year. It is asking the community to give young trees and garden tools.",
+    "art": "ENGFAL-G6-WRITTEN-T1-SUMMARY-EN",
+    "questions": [],
+    "written": [
+      {
+        "id": "ENGFAL-G6-T1-03-01-W1",
+        "format": "on_paper",
+        "prompt": "On paper, summarise the newspaper article about the school garden in 5 sentences. Give only the main ideas, not small details or what people said. Use your own words, 60 to 70 words."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G2-CORE-BOME-AF",
+    "source": "data/questions/afrhl/grade2.json",
+    "key": "bome",
+    "language": "af",
+    "title": "Skool plant 100 bome",
+    "text": "Die leerders van Laerskool Sonop het Vrydag 100 bome geplant. Elke klas het tien bome gekry. \"Die bome gee skaduwee en skoon lug,\" sê juf Maree. \"Ons is trots op ons skool.\"",
+    "art": "AFRHL-G2-CORE-BOME-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G2-T4-04-03-Q6",
+        "format": "choose_one",
+        "prompt": "Hoeveel bome het die skool geplant?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-03-Q7",
+        "format": "choose_one",
+        "prompt": "Wat gee bome volgens juf Maree?"
+      },
+      {
+        "id": "AFRHL-G2-T4-04-03-Q8",
+        "format": "true_false",
+        "prompt": "Elke klas het twintig bome gekry."
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-koerant",
+    "language": "af",
+    "title": "Leerders plant 100 bome",
+    "text": "Deur Zanele Dlamini\n\nKIMBERLEY - Leerders van Laerskool Kameeldoring het verlede Vrydag 100 inheemse bome op die skoolterrein geplant.\n\nDie Graad 4-klasse het die bome by 'n plaaslike kwekery gekry. \"Bome gee skaduwee, skoon lug en huise vir voëls,\" het die hoof, mev. Petersen, gesê.\n\nElke klas sal nou na tien bome omsien en hulle elke week water gee.\n\n\"Ek het my boom Groen Reus genoem,\" het Kabelo (9) gesê. \"Ek gaan hom sien groei tot hy groter is as die skool!\"",
+    "art": "AFRHL-G4-CORE-T4-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-03-Q1",
+        "format": "match",
+        "prompt": "Pas elke deel van die koerantberig by die regte teks."
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Wanneer het die leerders die bome geplant?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Hoekom sê mev. Petersen is bome belangrik?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+    "source": "data/questions/afrhl/grade4.json",
+    "key": "t4-koerant2",
+    "language": "af",
+    "title": "Skoolspan wen skaaktrofee",
+    "text": "Deur Pieter van Wyk\n\nSOETWATER - Die skaakspan van Laerskool Soetwater het Saterdag die streekkampioenskap in die stadsaal gewen. Dit is die eerste keer in tien jaar dat die skool hierdie trofee wen.\n\nVyf leerders van Graad 4 en 5 het in die span gespeel. Die kaptein, Zinhle Mokoena (10), het die laaste spel gewen.\n\n\"Ons het elke middag ná skool geoefen,\" het Zinhle gesê. \"Skaak leer jou om geduldig te wees en vooruit te dink.\"\n\nDie afrigter, mnr. Ismail Khan, is baie trots op die span. Volgende maand speel hulle in die provinsiale kampioenskap in Bloemfontein.\n\nFoto: Die span hou die blink trofee omhoog.",
+    "art": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G4-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Wie het hierdie berig geskryf?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q5",
+        "format": "match",
+        "prompt": "Pas elke vraag by die antwoord uit die hoofparagraaf."
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofgedagte van die berig?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom is 'n foto van die span met die trofee 'n goeie keuse vir hierdie berig?"
+      },
+      {
+        "id": "AFRHL-G4-T4-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "'Skaak leer jou om geduldig te wees.' Wat beteken 'geduldig' hier?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "title": "Jong uitvinder wen toekenning",
+    "text": "Deur Pieter Mostert\n\nPOLOKWANE - 'n Elfjarige leerder van Laerskool Mopani het die nasionale Jong Wetenskaplikes-kompetisie gewen.\n\nTshepo Maake (11) het 'n waterfilter uit plastiekbottels, sand en houtskool gebou. \"Ons dorp het dikwels vuil water ná 'n storm,\" het hy gesê. \"Ek wou iets maak wat enige gesin kan nabou.\"\n\nDie beoordelaars het gesê sy projek is \"eenvoudig, goedkoop en baie slim\".\n\nTshepo het R5 000 en 'n rekenaar vir sy skool gewen. Hy wil eendag 'n ingenieur word.",
+    "art": "AFRHL-G5-CORE-T1-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G5-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Watter woord in die opskrif sê vir jou die berig gaan oor iemand wat iets nuuts gemaak het?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Hoekom het Tshepo die waterfilter gebou?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-04-Q3",
+        "format": "best_explanation",
+        "prompt": "Wat kan jy uit die berig aflei oor Tshepo?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-bome",
+    "language": "af",
+    "title": "Leerders plant 500 bome",
+    "text": "Deur Nomsa Dlamini\n\nKIMBERLEY - Leerders van 'n plaaslike laerskool het verlede Vrydag 500 inheemse bome langs die rivier geplant.\n\nDie projek het begin toe Graad 5-leerders in die klas geleer het dat bome help om grond vas te hou. \"Ons het gesien hoe die rivierwal elke somer verder wegspoel,\" het die hoof, mnr. Jacobs, gesê.\n\nDie munisipaliteit het die boompies geskenk, en ouers het grawe en kruiwaens gebring. Elke klas sal nou 'n ry bome oppas en water gee.\n\n\"Ek wil eendag vir my kinders wys watter boom ek geplant het,\" het Kefilwe (10) gesê.",
+    "art": "AFRHL-G5-CORE-T1-BOME-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G5-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Wie het die boompies vir die skool gegee?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "'Elke klas sal nou 'n ry bome oppas.' Wat beteken 'oppas' hier?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-04-Q7",
+        "format": "true_false",
+        "prompt": "Volgens die berig spoel die rivierwal elke somer verder weg."
+      },
+      {
+        "id": "AFRHL-G5-T1-02-04-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die leerders die bome juis langs die rivier geplant?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "title": "Graad 6's bou 'n hotel vir bye",
+    "text": "KAAPSTAD – Die Graad 6-leerders van Laerskool Bergsig het Maandag 'n \"byehotel\" in die skooltuin oopgemaak.\n\nDie hotel is 'n houtraam vol hol bamboesstokkies en blokke hout met gaatjies in. Wilde bye wat alleen leef, lê hul eiers in die gaatjies.\n\n\"Baie mense is bang vir bye, maar sonder bye sal ons nie genoeg vrugte en groente hê nie,\" sê Kagiso Mokoena (12), wat die projek begin het.\n\nVolgens die natuurwetenskaponderwyser, mnr. Pieter Fourie, was daar verlede jaar byna geen bye in die tuin nie. \"Ons hoop die hotel bring hulle terug,\" sê hy.\n\nDie leerders het R350 met 'n koekverkoping ingesamel om die hout en skroewe te koop. Hulle gaan elke week tel hoeveel gaatjies toegemaak is: 'n toe gaatjie beteken 'n by het daar eiers gelê.\n\nOuers wat wil help, kan ou bamboesstokke by die skoolkantoor afgee.",
+    "art": "AFRHL-G6-CORE-T1-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G6-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die hoofgedagte van die koerantberig?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe het die leerders die geld vir die hout en skroewe gekry?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom gaan die leerders elke week die toe gaatjies tel?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Kagiso sê: 'Sonder bye sal ons nie genoeg vrugte en groente hê nie.' Hoekom het die joernalis hierdie woorde in die berig gebruik?"
+      }
+    ],
+    "written": [
+      {
+        "id": "AFRHL-G6-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Hoekom het die leerders die byehotel gebou? Gee twee redes uit die berig."
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-W2",
+        "format": "type_short",
+        "prompt": "Hoe weet die leerders dat 'n by eiers in 'n gaatjie gelê het?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-W3",
+        "format": "written",
+        "prompt": "Hoe kan ouers help? Waarom dink jy is dit nodig?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+    "source": "data/questions/afrhl/grade6.json",
+    "key": "t1-boekbus",
+    "language": "af",
+    "title": "Boekbus bring stories na plaasskole",
+    "text": "BLOUBOKDORP – 'n Ou bus wat amper by die skroothoop beland het, is nou 'n biblioteek op wiele.\n\nDie \"Boekbus\" het Dinsdag vir die eerste keer by drie plaasskole buite Bloubokdorp stilgehou. Binne-in die bus is daar rakke met meer as 2 000 boeke, sagte kussings en 'n klein leestafel.\n\n\"Baie van ons leerders woon ver van 'n biblioteek af,\" sê me. Ayanda Zulu, skoolhoof van Laerskool Tolbos. \"Nou kom die boeke na hulle toe.\"\n\n'n Groep oudleerders van die skole het twee jaar lank geld ingesamel om die bus te koop en reg te maak.\n\nElke skool sal die bus een keer elke twee weke kry. Leerders mag elke keer twee boeke uitneem.\n\nFoto-onderskrif: Graad 6-leerders van Laerskool Tolbos kies boeke in die Boekbus. Die bus is helder geel geverf sodat almal dit van ver af kan sien.",
+    "art": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G6-T1-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe gereeld sal elke skool die Boekbus kry?"
+      },
+      {
+        "id": "AFRHL-G6-T1-02-01-Q7",
+        "format": "match",
+        "prompt": "Pas elke deel van die koerantberig oor die Boekbus by sy werk."
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-berig",
+    "language": "af",
+    "title": "Koerantberig",
+    "text": "BOTTELS WORD BANKIES\nDeur Nadia Fourie\n\nSOETWATERDAL - Leerders van die plaaslike laerskool het die afgelope ses maande meer as 2 000 plastiekbottels met stukkies sagte plastiek volgestop. Verlede Vrydag het hulle die bottels gebruik om drie bankies in die dorp se park te bou.\n\n\"Ons wou iets doen met al die plastiek wat op die speelgrond rondlê,\" sê Kagiso Mokoena (13), voorsitter van die skool se omgewingsklub.\n\nDie bottels word so styf volgestop dat hulle so hard soos bakstene word. 'n Plaaslike bouer, mnr. Jan Steyn, het die leerders gewys hoe om die bottels met klei en sement aanmekaar te bou.\n\nDie bankies is werklik 'n wonderlike prestasie. Hierdie jong mense wys vir ons grootmense hoe dit gedoen moet word.\n\nDie klub beplan om volgende jaar 'n tuinmuur by die kliniek te bou.",
+    "art": "AFRHL-G7-CORE-T1-BERIG-AF",
+    "questions": [
+      {
+        "id": "AFRHL-G7-T1-02-05-Q5",
+        "format": "choose_one",
+        "prompt": "Watter sin uit die berig gee die joernalis se eie mening?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-05-Q6",
+        "format": "choose_one",
+        "prompt": "Watter stylfiguur gebruik die opskrif 'Bottels word bankies'?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-05-Q7",
+        "format": "true_false",
+        "prompt": "Die eerste paragraaf van die berig vertel wie, wat, waar en wanneer."
+      },
+      {
+        "id": "AFRHL-G7-T1-02-05-Q8",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'prestasie' in die berig?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRHL-G7-WRITTEN-OPSOM-MIS-AF",
+    "source": "data/questions/afrhl/grade7-written.json",
+    "key": "opsom-mis",
+    "language": "af",
+    "title": "Water uit die mis",
+    "text": "Deur Marike Fourie, Kusnuus\n\nLangs die Weskus reën dit baie min. Party jare val daar minder as 100 mm reën. Tog rol daar byna elke oggend 'n dik mis van die see af oor die land. Nou het 'n paar dorpies 'n slim plan gemaak om water uit dié mis te kry.\n\nHulle span groot nette tussen twee pale, regop teen die wind. Die nette is van fyn plastiekdraad gemaak. As die mis deur die gaatjies waai, bly klein druppels aan die draad vas. Die druppels groei, word swaar en loop teen die net af. Onder die net is 'n geut wat die water na 'n tenk lei.\n\nOp 'n mistige dag kan een groot net tot 150 liter water vang. Die water word vir groentetuine en vir die bokke op die plase gebruik. Vroeër moes die boere water met 'n vragmotor van ver af aanry.\n\nDie nette het groot voordele. Hulle het geen krag of pomp nodig nie, en hulle is goedkoop om te maak. Hulle besoedel ook nie die omgewing nie.\n\nDaar is egter probleme. Sterk winde skeur soms die nette, en dan moet hulle herstel word. Voëls sit graag op die pale en mors op die nette. Die nette moet dus gereeld skoongemaak word.\n\nDie mense van die dorpies is trots op hul projek. 'n Ouma van tagtig sê: “Ons het altyd na die mis gekyk en gekla. Nou weet ons die mis is eintlik 'n wolk vol water.” Ander dorpe in droë dele van die land wil nou ook nette oprig.",
+    "art": "AFRHL-G7-WRITTEN-OPSOM-MIS-AF",
+    "questions": [],
+    "written": [
+      {
+        "id": "AFRHL-G7-T1-02-04-W9",
+        "format": "on_paper",
+        "prompt": "Skryf op papier 'n opsomming van die artikel “Water uit die mis” in 7 genommerde punte. Gee net die hoofgedagtes, nie voorbeelde of aanhalings nie. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 70 tot 80 woorde in volsinne en in jou eie woorde."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-koerant",
+    "language": "af",
+    "title": "Skool plant 50 bome",
+    "text": "Deur Pieter Botha\n\nKIMBERLEY - Die leerders van 'n laerskool in Kimberley het verlede Vrydag 50 bome by hul skool geplant.\n\nElke klas het een boom gekry. Die leerders sal die bome elke week water gee.\n\n\"Bome gee vir ons skaduwee en skoon lug,\" het die skoolhoof, mnr. Dlamini, gesê.\n\nGraad 4-leerder Kea (9) het gesê: \"Ek gaan my boom Groen Gertjie noem!\"\n\nDie bome is deur 'n kwekery in die dorp geskenk.",
+    "art": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die opskrif van die koerantberig?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Wie het die berig geskryf?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q3",
+        "format": "match",
+        "prompt": "Beantwoord die vrae oor die berig."
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Hoekom is bome goed, volgens die skoolhoof?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-daktuin",
+    "language": "af",
+    "title": "Jong boer kweek groente op die dak",
+    "text": "JONG BOER KWEEK GROENTE OP DIE DAK\n\nDeur Anna Mokoena\n\nGraad 5-leerder Zanele Khumalo (11) kweek groente op die plat dak van haar skool se biblioteek.\n\nZanele het verlede jaar met drie emmers en 'n sakkie saad begin. Nou het sy twintig emmers vol spinasie, uie en kruie.\n\n\"Ek wou wys dat 'n mens nie 'n groot plaas nodig het om groente te kweek nie,\" sê sy.\n\nDie groente gaan na die skool se sopkombuis. Die hoof, me. Fourie, sê: \"Zanele het ons almal geleer om nie op te gee nie.\"\n\n[Foto: Zanele gee haar spinasie water tussen die emmers op die dak.]",
+    "art": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Wat sê die eerste paragraaf (die hoofparagraaf) vir die leser?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'kweek' in die artikel?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom is die foto van Zanele tussen haar emmers 'n goeie keuse vir die artikel?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Zanele het met twintig emmers begin."
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "title": "Leerders maak strand skoon",
+    "text": "Deur Anele Mbeki\n\nGQEBERHA - Meer as 200 leerders van drie skole het Saterdag 'n strand skoongemaak. Elke skool het 'n span gestuur: die Seesterre, die Robbe en die Dolfyne.\n\nDie leerders het in twee uur 85 sakke vullis opgetel. Die meeste vullis was plastiekbottels en lekkergoedpapiere.\n\n\"Plastiek is gevaarlik vir die visse en voëls in die see,\" het Graad 5-leerder Zola Mkhize (11) gesê.\n\nDie Seesterre het die meeste sakke (40) opgetel. Die Robbe het 25 sakke en die Dolfyne 20 sakke opgetel.\n\nDie skole wil die skoonmaakdag elke jaar hou.",
+    "art": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Hoeveel sakke vullis het die leerders altesaam opgetel?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Watter span het die meeste sakke opgetel?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Wat beteken 'vullis' in die berig?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q4",
+        "format": "true_false",
+        "prompt": "Die Robbe het meer sakke as die Dolfyne opgetel."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Wie het die berig geskryf?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Hoeveel meer sakke het die Seesterre as die Robbe opgetel?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-koerant",
+    "language": "af",
+    "title": "Erfenisdag: leerders deel hul voedsel en kultuur",
+    "text": "Deur Lindiwe Khumalo\n\nPOLOKWANE - Op Erfenisdag, 24 September, het die leerders van 'n laerskool in Polokwane hul eie kultuur skool toe gebring.\n\nElke klas het 'n tafel met tradisionele voedsel gehad: pap en sous, bobotie, roosterkoek, vetkoek en samoesas. Leerders het tradisionele klere gedra en liedjies in hul huistale gesing.\n\n\"Ons praat baie tale in ons klas, maar ons lag almal in dieselfde taal,\" het Graad 6-leerder Tshepo Maake (12) gesê.\n\nDie skoolhoof, me. Rossouw, het gesê: \"Wanneer ons mekaar se geregte eet en mekaar se liedjies leer, leer ons mekaar ken.\"\n\nDie skool het R3 000 met die verkoop van die geregte ingesamel. Die geld gaan na die skool se biblioteek.\n\n[Foto: Glimlaggende leerders in kleurryke tradisionele klere staan om 'n tafel vol geregte.]",
+    "art": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Op watter datum is Erfenisdag?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wat sal die skool met die R3 000 doen?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Tshepo sê: 'Ons lag almal in dieselfde taal.' Wat bedoel hy?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Watter boodskap oor kultuur wil die berig gee?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q5",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die koerant juis hierdie foto gekies?"
+      }
+    ],
+    "written": [
+      {
+        "id": "AFRFAL-G6-T1-02-01-W1",
+        "format": "type_short",
+        "prompt": "Waarheen gaan die geld wat die skool ingesamel het?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-W2",
+        "format": "written",
+        "prompt": "Noem twee dinge wat die leerders op Erfenisdag gedoen het."
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-W3",
+        "format": "written",
+        "prompt": "\"Ons lag almal in dieselfde taal.\" Wat bedoel Tshepo?"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-tuinberig",
+    "language": "af",
+    "title": "Tuin vol groente, hande vol werk",
+    "text": "Deur Pieter Mokoena\n\nSONSKYNDORP - Die Graad 6-leerders van die dorp se laerskool het vanjaar 'n leë stuk grond agter die skoolsaal in 'n groentetuin verander.\n\nElke Woensdagmiddag werk die leerders twee uur lank in die tuin. Hulle plant spinasie, wortels, uie en pampoene. Ouers en bure het grawe en gieters geskenk.\n\n\"Eers het ons net klippe en onkruid gesien,\" sê Amahle Ndlovu (11). \"Nou is alles groen. Ek voel trots elke keer as ek hier verbystap.\"\n\nDie eerste oes het in Oktober gekom. Die skool het die groente aan die ouetehuis in die dorp geskenk.\n\nDie tuinklub soek nog helpers. Leerders wat wil help, kan mnr. Jacobs in die personeelkamer gaan sien.\n\n[Foto: Drie leerders met modderige hande hou trots 'n groot pampoen omhoog. Agter hulle is lang rye groen plante.]",
+    "art": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Wat het die skool met die eerste oes gedoen?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die fotograaf waarskynlik juis leerders met modderige hande en 'n groot pampoen afgeneem?"
+      }
+    ],
+    "written": []
+  },
+  {
+    "passageId": "AFRFAL-G4-WRITTEN-OPSOM-BOME-AF",
+    "source": "data/questions/afrfal/grade4-written.json",
+    "key": "opsom-bome",
+    "language": "af",
+    "title": "Leerders plant 50 bome by hul skool",
+    "text": "Deur Thabo Nkosi\n\nKLEINDORP – Die Graad 4-leerders van 'n laerskool in Kleindorp het verlede Vrydag 50 bome op hul skoolterrein geplant.\n\nDaar was geen skadu by die skool nie. In die somer moes die leerders in die son eet en speel. Daarom het hulle besluit om bome te plant.\n\n'n Kwekery in die dorp het die klein boompies geskenk. Elke klas het 'n paar bome langs die sportveld geplant. Elke boom het 'n kaartjie met die naam van die klas gekry. Die ouers het die gate gegrawe, en die leerders het die bome geplant en water gegee.\n\n“Ons sal elke week vir ons boom water gee,” het Lindiwe (9) gesê.\n\nDie hoof, mnr. Pillay, is baie trots. “Oor 'n paar jaar kan die leerders koel onder die bome sit,” het hy gesê.",
+    "art": "AFRFAL-G4-WRITTEN-OPSOM-BOME-AF",
+    "questions": [],
+    "written": [
+      {
+        "id": "AFRFAL-G4-T4-03-03-W1",
+        "format": "on_paper",
+        "prompt": "Skryf op papier 'n opsomming van die koerantberig in 5 genommerde sinne. Sê wie, wat, waar, wanneer, hoekom en hoe. Nommer jou sinne 1 tot 5. Die nommers tel nie as woorde nie. Skryf 30 tot 40 woorde in volsinne en in jou eie woorde."
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-WRITTEN-OPSOM-HOUER-AF",
+    "source": "data/questions/afrfal/grade7-written.json",
+    "key": "opsom-houer",
+    "language": "af",
+    "title": "'n Biblioteek in 'n houer",
+    "text": "Deur Lerato Dube, Skoolnuus\n\nLaerskool Rivierkant in Limpopo het nooit 'n biblioteek gehad nie. Die skool het net 'n paar ou boeke in 'n kas in die personeelkamer gehad. Nou het die leerders 'n nuwe biblioteek, en dit is in 'n ou skeepshouer!\n\n'n Plaaslike besigheid het die houer aan die skool geskenk. Ouers en onderwysers het die houer in drie naweke heeltemal verander. Hulle het vensters uitgesny, die mure geverf en rakke ingesit. Die boeke staan op die rakke volgens onderwerp. Op die dak is 'n sonpaneel wat krag vir die ligte en 'n waaier gee.\n\nMense van die dorp het meer as 2 000 boeke geskenk. Daar is storieboeke, tydskrifte en boeke oor diere, sport en die ruimte. Die boeke is in Afrikaans, Engels en Sepedi. Die leerders het self 'n naam vir die biblioteek gekies: Die Boekeboot.\n\nElke graad besoek die biblioteek een keer per week. Leerders mag twee boeke op 'n slag uitneem. Graad 7-leerders help in die pouses as biblioteekassistente.\n\nMe. Mokoena, die hoof, sê die leerders lees nou baie meer. “Kinders wat nooit 'n boek wou optel nie, staan nou in 'n ry om in te gaan,” sê sy.\n\nDie skool het nog een probleem: in die somer word die houer baie warm. Die ouers samel nou geld in om 'n ekstra dak bo-oor die houer te bou.",
+    "art": "AFRFAL-G7-WRITTEN-OPSOM-HOUER-AF",
+    "questions": [],
+    "written": [
+      {
+        "id": "AFRFAL-G7-T1-02-04-W9",
+        "format": "on_paper",
+        "prompt": "Skryf op papier 'n opsomming van die artikel “'n Biblioteek in 'n houer” in 7 genommerde punte. Gee net die hoofgedagtes. Nommer jou sinne 1 tot 7. Die nommers tel nie as woorde nie. Skryf 40 tot 50 woorde in volsinne en in jou eie woorde."
+      }
+    ]
+  }
+]
