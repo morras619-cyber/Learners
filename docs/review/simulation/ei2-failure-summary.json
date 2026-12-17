@@ -1,0 +1,330 @@
+{
+  "baselineHash": "f2a480a919a55f978e126b9afff049e9f0f8d070da8458a541e7afd508132ad8",
+  "replayed": 1280,
+  "replayedAnswers": 6198,
+  "missed": 139,
+  "primary": {
+    "belief-not-expressed-as-wrong": 12,
+    "expressed-but-no-matching-code": 15,
+    "fewer-than-two-matched-forms": 59,
+    "insufficient-matched-count": 28,
+    "no-coded-opportunity": 22,
+    "sensitive-correct-veto": 3
+  },
+  "flags": {
+    "noOpportunity": 22,
+    "noObservableWrongBelief": 13,
+    "noMatchedHit": 49,
+    "fewerThanTwoForms": 108,
+    "insufficientHitCount": 136,
+    "contradictorySensitiveCorrect": 16,
+    "competingWrongCode": 8,
+    "budgetReached": 92,
+    "stoppedForUncertainty": 9,
+    "supportStillSuggested": 136
+  },
+  "bySkill": {
+    "FR6-ADDSUB": {
+      "missed": 69,
+      "primary": {
+        "belief-not-expressed-as-wrong": 5,
+        "expressed-but-no-matching-code": 12,
+        "fewer-than-two-matched-forms": 29,
+        "no-coded-opportunity": 22,
+        "sensitive-correct-veto": 1
+      },
+      "flaggedForSupport": 69
+    },
+    "FR6-EQUIV": {
+      "missed": 26,
+      "primary": {
+        "belief-not-expressed-as-wrong": 1,
+        "expressed-but-no-matching-code": 2,
+        "fewer-than-two-matched-forms": 21,
+        "sensitive-correct-veto": 2
+      },
+      "flaggedForSupport": 26
+    },
+    "FR6-COMPARE": {
+      "missed": 44,
+      "primary": {
+        "belief-not-expressed-as-wrong": 6,
+        "expressed-but-no-matching-code": 1,
+        "fewer-than-two-matched-forms": 9,
+        "insufficient-matched-count": 28
+      },
+      "flaggedForSupport": 41
+    }
+  },
+  "falseNamed": [
+    {
+      "id": "H1-011",
+      "seed": 39839,
+      "group": "no-mixup",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "hits": [
+        {
+          "form": "compare-unit",
+          "prompt": "Which is bigger?",
+          "raw": "2/8",
+          "correctAnswer": "2/5",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-symbol",
+          "prompt": "Which sign goes in the box?\n9/10 □ 36/100",
+          "raw": "<",
+          "correctAnswer": ">",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-story",
+          "prompt": "Lerato walked 3/8 km to school. Kagiso walked 2/4 km to school. Who walked further?",
+          "raw": "first",
+          "correctAnswer": "second",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        }
+      ]
+    },
+    {
+      "id": "H1-027",
+      "seed": 75307,
+      "group": "no-mixup",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "hits": [
+        {
+          "form": "compare-unit",
+          "prompt": "Which is bigger?",
+          "raw": "2/8",
+          "correctAnswer": "2/6",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-symbol",
+          "prompt": "Which sign goes in the box?\n2/4 □ 4/8",
+          "raw": "<",
+          "correctAnswer": "=",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-story",
+          "prompt": "Annelie walked 2/8 km to school. Refilwe walked 1/4 km to school. Who walked further?",
+          "raw": "first",
+          "correctAnswer": "same",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        }
+      ]
+    },
+    {
+      "id": "H1-050",
+      "seed": 75307,
+      "group": "unclear",
+      "skill": "FR6-COMPARE",
+      "named": "WHOLE_NUMBER_THINKING",
+      "held": null,
+      "hits": [
+        {
+          "form": "compare-unit",
+          "prompt": "Which is bigger?",
+          "raw": "2/8",
+          "correctAnswer": "2/6",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-symbol",
+          "prompt": "Which sign goes in the box?\n2/4 □ 4/8",
+          "raw": "<",
+          "correctAnswer": "=",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "compare-story",
+          "prompt": "Annelie walked 2/8 km to school. Refilwe walked 1/4 km to school. Who walked further?",
+          "raw": "first",
+          "correctAnswer": "same",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed",
+            "guess_plausible"
+          ],
+          "usedBelief": null
+        }
+      ]
+    },
+    {
+      "id": "EI1-19",
+      "seed": 64709,
+      "group": "random-guesser",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "hits": [
+        {
+          "form": "equiv-missing",
+          "prompt": "Fill in the missing bottom number:\n1/2 = 2/?",
+          "raw": "3",
+          "correctAnswer": "4",
+          "typed": true,
+          "why": [
+            "did_not_know",
+            "guessed"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "equiv-choose",
+          "prompt": "Which fraction is the same as 3/10?",
+          "raw": "13/20",
+          "correctAnswer": "6/20",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed"
+          ],
+          "usedBelief": null
+        }
+      ]
+    },
+    {
+      "id": "EI1-21",
+      "seed": 17411,
+      "group": "repeat-guesser",
+      "skill": "FR6-EQUIV",
+      "named": "EQUIV_ADDS_SAME_NUMBER",
+      "held": null,
+      "hits": [
+        {
+          "form": "equiv-missing",
+          "prompt": "Fill in the missing top number:\n1/4 = ?/8",
+          "raw": "5",
+          "correctAnswer": "2",
+          "typed": true,
+          "why": [
+            "did_not_know",
+            "guessed"
+          ],
+          "usedBelief": null
+        },
+        {
+          "form": "equiv-choose",
+          "prompt": "Which fraction is the same as 3/5?",
+          "raw": "6/8",
+          "correctAnswer": "9/15",
+          "typed": false,
+          "why": [
+            "did_not_know",
+            "guessed"
+          ],
+          "usedBelief": null
+        }
+      ]
+    }
+  ],
+  "supportWithoutAcademicNeed": {
+    "total": 404,
+    "reasonsOverlapping": {
+      "guess_copy": 1,
+      "guessed": 14,
+      "knew": 260,
+      "misread": 14,
+      "needs_help": 57,
+      "no_transfer": 27,
+      "other_form": 8,
+      "slip": 118,
+      "swapped_when_writing": 1,
+      "symbols": 154,
+      "unsure_alone": 115,
+      "wording": 16
+    },
+    "byStatus": {
+      "check-further": 252,
+      "support-suggested": 152
+    }
+  },
+  "missedAcademicNeeds": {
+    "total": 49,
+    "byTruth": {
+      "belief": 3,
+      "gap": 7,
+      "procedure": 17,
+      "understands": 22
+    },
+    "byStatus": {
+      "early-success": 24,
+      "limited-evidence": 25
+    }
+  },
+  "teachingSelectionMismatch": {
+    "total": 208,
+    "anotherAcademicNeed": 19,
+    "anotherObservedAcademicNeed": 19,
+    "anotherFlaggedAcademicNeed": 19,
+    "reasonsOverlapping": {
+      "guess_copy": 1,
+      "guessed": 12,
+      "knew": 150,
+      "misread": 14,
+      "needs_help": 23,
+      "no_transfer": 19,
+      "other_form": 2,
+      "slip": 63,
+      "swapped_when_writing": 1,
+      "symbols": 96,
+      "unsure_alone": 52,
+      "wording": 14
+    }
+  }
+}
