@@ -89,8 +89,8 @@ function pizzas(cutNow){let d=cutNow?4:2,n=cutNow?2:1;let s=pie(86,80,61,d,n)+pi
  if(step===2&&!cutNow)s+='<line class="cut" x1="86" y1="80" x2="147" y2="80" stroke="#105b56" stroke-width="3" stroke-dasharray="5 4"/>';
  return wrap(s+label(86,158,n+"/"+d,20)+label(254,158,"1/4",20)+label(170,85,"+",24),cutNow?t().cutCaption:t().first+" 1/2 + "+t().second+" 1/4");}
 function moveScene(){const left=Math.max(0,2-moved),right=moved===3?0:1;
- let s=pie(62,62,43,4,left,Math.min(moved,2))+pie(62,148,32,4,right)+pie(236,91,77,4,moved,0,true);
- s+=label(62,116,left+"/4")+label(236,184,moved+"/4",21)+label(133,95,"→",28);return wrap(s,t().joinCaption+" "+moved+"/4");}
+ let s=pie(52,85,43,4,left,Math.min(moved,2))+pie(155,85,43,4,right)+pie(288,85,43,4,moved,0,true);
+ s+=label(52,146,left+"/4",18)+label(155,146,right+"/4",18)+label(288,146,moved+"/4",18)+label(221,90,"→",24);return wrap(s,t().joinCaption+" "+left+"/4 + "+right+"/4 → "+moved+"/4");}
 function bars(values){let s="";values.forEach((b,i)=>{const x=30,y=29+i*75,w=280/b.d;
  for(let j=0;j<b.d;j++)s+='<rect x="'+(x+j*w)+'" y="'+y+'" width="'+w+'" height="35" fill="'+(j<b.n?'#105b56':'#fff9e9')+'" stroke="#3e5148" stroke-width="1.3"/>';
  s+=label(170,y+54,b.n+"/"+b.d,18);});return s;}
@@ -106,10 +106,10 @@ function render(focus){const l=t();document.documentElement.lang=lang;document.q
  if(step===1){body="<p>"+esc(l.predict)+"</p>"+pizzas(false);controls=predicted?btn("next",l.next):btn("more",l.more,true)+btn("less",l.less,true)+btn("same",l.same,true);}
  if(step===2){body="<p>"+esc(cut?l.cutDone:l.cutIntro)+"</p>"+pizzas(cut);controls=cut?eq("1/2 = 2/4")+btn("next",l.next):btn("cut",l.cut);}
  if(step===3){body="<p>"+esc(moved===3?l.moveDone:l.moveIntro)+"</p>"+moveScene();controls=moved===3?btn("next",l.next):btn("move",l.move+" ("+moved+"/3)");}
- if(step===4){body="<p>"+esc(l.denominator)+"</p>"+wrap(pie(170,82,76,4,3)+label(170,179,"3/4",22),l.plate);
+ if(step===4){body="<p>"+esc(l.denominator)+"</p>"+wrap(pie(170,82,76,4,3)+label(170,179,denom?"3/4":"?",22),l.plate+" — "+(lang==="en"?"three filled and one empty equal piece":"drie gevulde en een leë ewe groot deel"));
  controls=denom?eq("2/4 + 1/4 = 3/4")+btn("next",l.next):btn("denom-3","3",true)+btn("denom-4","4",true)+btn("denom-6","6",true);}
  if(step===5){body="<p>"+esc(l.sense)+"</p>"+wrap(bars([{d:2,n:1},{d:6,n:2}]),l.halfCaption);controls=sense?btn("next",l.next):btn("bigger",lang==="en"?"Bigger":"Groter",true)+btn("smaller",lang==="en"?"Smaller":"Kleiner",true);}
- if(step===6){body="<p>"+esc(guidedCut?l.guidedReady:l.guidedIntro)+"</p>"+eq("1/2 + 1/8 = ?")+wrap(bars([{d:guidedCut?8:2,n:guidedCut?4:1},{d:8,n:1}]),l.guidedCaption);controls=guidedRight?eq("4/8 + 1/8 = 5/8")+btn("next",l.next):!guidedCut?btn("guided-cut",l.guidedCut):btn("guided-4","4/8",true)+btn("guided-5","5/8",true)+btn("guided-6","6/8",true);}
+ if(step===6){body="<p>"+esc(guidedCut?l.guidedReady:l.guidedIntro)+"</p>"+eq("1/2 + 1/8 = ?")+wrap(bars([{d:guidedCut?8:2,n:guidedCut?4:1},{d:8,n:1}]),(guidedCut?l.guidedCaption:(lang==="en"?"Equal-length strips: one half and one eighth.":"Ewe lang stroke: een helfte en een agtste.")));controls=guidedRight?eq("4/8 + 1/8 = 5/8")+btn("next",l.next):!guidedCut?btn("guided-cut",l.guidedCut):btn("guided-4","4/8",true)+btn("guided-5","5/8",true)+btn("guided-6","6/8",true);}
  if(step===7||step===8){body="<p>"+esc(l.independentIntro)+"</p>"+eq(questions[step-7].q)+'<label class="answer-label" for="response">'+esc(l.answerLabel)+'</label><input id="response" data-testid="response" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="1/4" value="'+esc(entry)+'">';controls=btn("submit",l.submit)+btn("unsure",l.notSure,true);}
  if(step===9){const good=answers.filter(a=>a.outcome==="correct").length;body='<div class="equation" data-testid="score">'+good+' / 2</div><p>'+esc(good===2?l.resultGood:l.resultMore)+'</p>'+answers.map((a,i)=>'<p><strong>'+esc(questions[i].q)+'</strong><br>'+esc(l.your)+': '+esc(a.raw??l.resultUnsure)+' — '+esc(a.outcome==="correct"?l.resultCorrect:a.outcome==="incorrect"?l.resultWrong:l.resultUnsure)+'<br>'+esc(l.expected)+': '+esc(questions[i].answer)+'</p>').join("")+'<p>'+esc(l.noMastery)+'</p>';controls=btn("restart",good===2?l.restart:l.review);}
  panel.innerHTML='<div class="check">'+esc(l.phase[step])+'</div><h1 id="heading" tabindex="-1">'+esc(l.title[step])+'</h1>'+body+'<div class="feedback" role="status" aria-live="polite">'+esc(feedback)+'</div><div class="buttons">'+controls+'</div>';
