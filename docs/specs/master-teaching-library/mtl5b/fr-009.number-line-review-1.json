@@ -1,0 +1,2007 @@
+{
+  "schema": "mtl.authoring/0.4",
+  "interfaceTarget": "rc.2 provisional; group, line, mixed and grid models require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4b-advanced.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-009",
+  "skillId": "FR6-COMPARE",
+  "lessonId": "LESSON-FR-009-A",
+  "lessonRevision": "number-line-review-1",
+  "entryFrame": "whole",
+  "tasks": [
+    {
+      "id": "fr6.line.model.zero-to-one",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Locate fractions on one number line.",
+        "af": "Plaas breuke op een getallelyn."
+      }
+    },
+    {
+      "id": "fr6.line.model.2-3.3-6",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare two thirds and three sixths.",
+        "af": "Vergelyk twee derdes en drie sesdes."
+      }
+    },
+    {
+      "id": "fr6.compare.greater.3-5.7-10",
+      "role": "independent",
+      "demand": "compare-greater",
+      "facts": {
+        "operands": [
+          "3/5",
+          "7/10"
+        ]
+      },
+      "prompt": {
+        "en": "Which is greater, 3/5 or 7/10?",
+        "af": "Watter is groter, 3/5 of 7/10?"
+      },
+      "answer": "7/10",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.compare.smaller.2-4.3-8",
+      "role": "independent",
+      "demand": "compare-smaller",
+      "facts": {
+        "operands": [
+          "2/4",
+          "3/8"
+        ]
+      },
+      "prompt": {
+        "en": "Which is smaller, 2/4 or 3/8?",
+        "af": "Watter is kleiner, 2/4 of 3/8?"
+      },
+      "answer": "3/8",
+      "responseFormat": "fraction-equivalent"
+    }
+  ],
+  "independentTasks": [
+    "fr6.compare.greater.3-5.7-10",
+    "fr6.compare.smaller.2-4.3-8"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "whole",
+      "stepId": "whole",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the distance from 0 to 1.",
+        "af": "Kyk na die afstand van 0 tot 1."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Divide this distance into two equal intervals.",
+            "af": "Verdeel hierdie afstand in twee gelyke intervalle."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "0"
+        },
+        {
+          "id": "math1",
+          "symbol": "→"
+        },
+        {
+          "id": "math2",
+          "symbol": "1"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 1,
+          "marks": [],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "Fractions have positions on a number line. Equal distances represent equal amounts.",
+            "af": "Breuke het posisies op 'n getallelyn. Gelyke afstande verteenwoordig gelyke hoeveelhede."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Fractions have positions on a number line. Equal distances represent equal amounts.",
+            "af": "Breuke het posisies op 'n getallelyn. Gelyke afstande verteenwoordig gelyke hoeveelhede."
+          }
+        }
+      ],
+      "action": {
+        "kind": "refineLine",
+        "object": "line",
+        "intervals": 2,
+        "addMarks": [
+          {
+            "id": "mid",
+            "n": 1,
+            "den": 2,
+            "label": "?"
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Mark the halfway point",
+          "af": "Merk die halfpadpunt"
+        },
+        "to": "half"
+      }
+    },
+    {
+      "id": "half",
+      "stepId": "half",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the 2 at the bottom of 1/2.",
+        "af": "Kyk na die 2 onder in 1/2."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the fraction at the midpoint.",
+            "af": "Kies die breuk by die middelpunt."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 2,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "?"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two equal intervals go from zero to one. The numerator one means we move one interval from zero.",
+            "af": "Twee gelyke intervalle gaan van nul tot een. Die teller een beteken ons beweeg een interval vanaf nul."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two equal intervals go from zero to one. The numerator one means we move one interval from zero.",
+            "af": "Twee gelyke intervalle gaan van nul tot een. Die teller een beteken ons beweeg een interval vanaf nul."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/2",
+            "label": {
+              "en": "1/2",
+              "af": "1/2"
+            }
+          },
+          {
+            "id": "2/2",
+            "label": {
+              "en": "2/2",
+              "af": "2/2"
+            }
+          }
+        ],
+        "correct": "1/2",
+        "onCorrect": "mark-quarters",
+        "onOther": "half-coach"
+      }
+    },
+    {
+      "id": "half-coach",
+      "stepId": "half",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "One of the two equal intervals takes us halfway; two takes us all the way to one.",
+            "af": "Een van die twee gelyke intervalle neem ons halfpad; twee neem ons tot by een."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 2,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "?"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two equal intervals go from zero to one. The numerator one means we move one interval from zero.",
+            "af": "Twee gelyke intervalle gaan van nul tot een. Die teller een beteken ons beweeg een interval vanaf nul."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two equal intervals go from zero to one. The numerator one means we move one interval from zero.",
+            "af": "Twee gelyke intervalle gaan van nul tot een. Die teller een beteken ons beweeg een interval vanaf nul."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "mark-quarters"
+      }
+    },
+    {
+      "id": "mark-quarters",
+      "stepId": "half",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the 2 at the bottom of 1/2.",
+        "af": "Kyk na die 2 onder in 1/2."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Mark quarters on the same line; locate three quarters.",
+            "af": "Merk kwarte op dieselfde lyn; plaas drie kwarte."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 2,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "?"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "refineLine",
+        "object": "line",
+        "intervals": 4,
+        "updateLabels": [
+          {
+            "id": "mid",
+            "label": "1/2"
+          }
+        ],
+        "addMarks": [
+          {
+            "id": "threequarters",
+            "n": 3,
+            "den": 4,
+            "label": "3/4"
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "mark-eighths"
+      }
+    },
+    {
+      "id": "mark-eighths",
+      "stepId": "half",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the 2 at the bottom of 1/2.",
+        "af": "Kyk na die 2 onder in 1/2."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Split each quarter interval into two eighths. Keep both points in the same positions.",
+            "af": "Verdeel elke kwartinterval in twee agtstes. Hou albei punte op dieselfde plekke."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 4,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "refineLine",
+        "object": "line",
+        "intervals": 8,
+        "addMarks": [],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "scale"
+      }
+    },
+    {
+      "id": "scale",
+      "stepId": "scale",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 4 and 8. Eight is twice four.",
+        "af": "Kyk na 4 en 8. Agt is twee maal vier."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Mark three quarters using eighths.",
+            "af": "Merk drie kwarte met agtstes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "3 × 2",
+          "d": "4 × 2",
+          "components": [
+            {
+              "id": "math2.n.part.0",
+              "value": "3"
+            },
+            {
+              "id": "math2.n.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.part.2",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.part.0",
+              "value": "4"
+            },
+            {
+              "id": "math2.d.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.part.2",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.part.0",
+            "math2.n.part.1",
+            "math2.n.part.2"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.part.0",
+            "math2.d.part.1",
+            "math2.d.part.2"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "6",
+            "label": {
+              "en": "6",
+              "af": "6"
+            }
+          },
+          {
+            "id": "8",
+            "label": {
+              "en": "8",
+              "af": "8"
+            }
+          }
+        ],
+        "correct": "6",
+        "onCorrect": "label-eighths",
+        "onOther": "scale-coach"
+      }
+    },
+    {
+      "id": "scale-coach",
+      "stepId": "scale",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Each of the three quarters is two eighths, so three quarters is six eighths.",
+            "af": "Elkeen van die drie kwarte is twee agtstes, dus is drie kwarte ses agtstes."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "n": "3 × 2",
+          "d": "4 × 2",
+          "components": [
+            {
+              "id": "math2.n.part.0",
+              "value": "3"
+            },
+            {
+              "id": "math2.n.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math2.n.part.2",
+              "value": "2"
+            },
+            {
+              "id": "math2.d.part.0",
+              "value": "4"
+            },
+            {
+              "id": "math2.d.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math2.d.part.2",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n.part.0",
+            "math2.n.part.1",
+            "math2.n.part.2"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d.part.0",
+            "math2.d.part.1",
+            "math2.d.part.2"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math4.n"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math4.d"
+          ],
+          "why": {
+            "en": "We can split each quarter into two eighths. The position of three quarters remains the same.",
+            "af": "Ons kan elke kwart in twee agtstes verdeel. Die posisie van drie kwarte bly dieselfde."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "label-eighths"
+      }
+    },
+    {
+      "id": "label-eighths",
+      "stepId": "scale",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 4 and 8. Eight is twice four.",
+        "af": "Kyk na 4 en 8. Agt is twee maal vier."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Keep three quarters at the same point and mark five eighths.",
+            "af": "Hou drie kwarte by dieselfde punt en merk vyf agtstes."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "refineLine",
+        "object": "line",
+        "intervals": 8,
+        "updateLabels": [
+          {
+            "id": "threequarters",
+            "label": "3/4 = 6/8"
+          }
+        ],
+        "addMarks": [
+          {
+            "id": "fiveeighths",
+            "n": 5,
+            "den": 8,
+            "label": "5/8"
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "compare"
+      }
+    },
+    {
+      "id": "compare",
+      "stepId": "compare",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 5/8 and 6/8 on the same line.",
+        "af": "Kyk na 5/8 en 6/8 op dieselfde lyn."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the larger amount.",
+            "af": "Kies die groter hoeveelheid."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "5",
+          "d": "8"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "6",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "5/8",
+            "label": {
+              "en": "5/8",
+              "af": "5/8"
+            }
+          },
+          {
+            "id": "6/8",
+            "label": {
+              "en": "6/8",
+              "af": "6/8"
+            }
+          }
+        ],
+        "correct": "6/8",
+        "onCorrect": "mark-quarter",
+        "onOther": "compare-coach"
+      }
+    },
+    {
+      "id": "compare-coach",
+      "stepId": "compare",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "The point for six eighths is farther right. That is also three quarters.",
+            "af": "Die punt vir ses agtstes lê verder regs. Dit is ook drie kwarte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "5",
+          "d": "8"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "6",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Every step has the same size. Six steps from zero is farther right than five steps.",
+            "af": "Elke stap is ewe groot. Ses stappe vanaf nul is verder regs as vyf stappe."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "mark-quarter"
+      }
+    },
+    {
+      "id": "mark-quarter",
+      "stepId": "compare",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 5/8 and 6/8 on the same line.",
+        "af": "Kyk na 5/8 en 6/8 op dieselfde lyn."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Mark one quarter. Compare the quarter, half and three-quarter positions.",
+            "af": "Merk een kwart. Vergelyk die kwart-, half- en driekwartposisies."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "refineLine",
+        "object": "line",
+        "intervals": 8,
+        "addMarks": [
+          {
+            "id": "quarter",
+            "n": 1,
+            "den": 4,
+            "label": "1/4"
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "order"
+      }
+    },
+    {
+      "id": "order",
+      "stepId": "order",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare the marked quarter, half and three quarters.",
+        "af": "Vergelyk die gemerkte kwart, helfte en drie kwarte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the order from smallest to largest.",
+            "af": "Kies die volgorde van kleinste na grootste."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            },
+            {
+              "id": "quarter",
+              "n": 1,
+              "den": 4,
+              "label": "1/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/2, 1/4, 3/4",
+            "label": {
+              "en": "1/2, 1/4, 3/4",
+              "af": "1/2, 1/4, 3/4"
+            }
+          },
+          {
+            "id": "1/4, 1/2, 3/4",
+            "label": {
+              "en": "1/4, 1/2, 3/4",
+              "af": "1/4, 1/2, 3/4"
+            }
+          },
+          {
+            "id": "3/4, 1/2, 1/4",
+            "label": {
+              "en": "3/4, 1/2, 1/4",
+              "af": "3/4, 1/2, 1/4"
+            }
+          }
+        ],
+        "correct": "1/4, 1/2, 3/4",
+        "onCorrect": "order-new-example",
+        "onOther": "order-coach"
+      }
+    },
+    {
+      "id": "order-coach",
+      "stepId": "order",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Start at the leftmost point and move right: quarter, half, three quarters.",
+            "af": "Begin by die linkerkantste punt en beweeg regs: kwart, helfte, drie kwarte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            },
+            {
+              "id": "quarter",
+              "n": 1,
+              "den": 4,
+              "label": "1/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "One quarter is two eighths; one half is four eighths; three quarters is six eighths. They increase from left to right.",
+            "af": "Een kwart is twee agtstes; een helfte is vier agtstes; drie kwarte is ses agtstes. Hulle word groter van links na regs."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "order-new-example"
+      }
+    },
+    {
+      "id": "order-new-example",
+      "stepId": "order",
+      "task": "fr6.line.model.zero-to-one",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Compare the marked quarter, half and three quarters.",
+        "af": "Vergelyk die gemerkte kwart, helfte en drie kwarte."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example.",
+            "af": "Kom ons gebruik 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "n": "1",
+          "d": "2"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "4"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 8,
+          "marks": [
+            {
+              "id": "mid",
+              "n": 1,
+              "den": 2,
+              "label": "1/2"
+            },
+            {
+              "id": "threequarters",
+              "n": 3,
+              "den": 4,
+              "label": "3/4 = 6/8"
+            },
+            {
+              "id": "fiveeighths",
+              "n": 5,
+              "den": 8,
+              "label": "5/8"
+            },
+            {
+              "id": "quarter",
+              "n": 1,
+              "den": 4,
+              "label": "1/4"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.line.model.2-3.3-6",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 2/3 and 3/6. Both can be located using sixths.",
+        "af": "Kyk na 2/3 en 3/6. Albei kan met sesdes aangedui word."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the greater fraction.",
+            "af": "Kies die groter breuk."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 6,
+          "marks": [
+            {
+              "id": "twothirds",
+              "n": 2,
+              "den": 3,
+              "label": "2/3"
+            },
+            {
+              "id": "threeSixths",
+              "n": 3,
+              "den": 6,
+              "label": "3/6"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3/6",
+            "label": {
+              "en": "3/6",
+              "af": "3/6"
+            }
+          },
+          {
+            "id": "2/3",
+            "label": {
+              "en": "2/3",
+              "af": "2/3"
+            }
+          }
+        ],
+        "correct": "2/3",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.line.model.2-3.3-6",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Four sixths is greater than three sixths. Follow the line to the right.",
+            "af": "Vier sesdes is groter as drie sesdes. Volg die lyn na regs."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 6,
+          "marks": [
+            {
+              "id": "twothirds",
+              "n": 2,
+              "den": 3,
+              "label": "2/3"
+            },
+            {
+              "id": "threeSixths",
+              "n": 3,
+              "den": 6,
+              "label": "3/6"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.line.model.2-3.3-6",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions independently, or leave the lesson.",
+            "af": "Probeer twee ander vrae onafhanklik, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "2",
+          "d": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "?"
+        },
+        {
+          "id": "math2",
+          "n": "3",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "numberLine",
+          "id": "line",
+          "start": "0",
+          "end": "1",
+          "intervals": 6,
+          "marks": [
+            {
+              "id": "twothirds",
+              "n": 2,
+              "den": 3,
+              "label": "2/3"
+            },
+            {
+              "id": "threeSixths",
+              "n": 3,
+              "den": 6,
+              "label": "3/6"
+            }
+          ],
+          "label": {
+            "en": "One number line, from 0 to 1",
+            "af": "Een getallelyn, van 0 tot 1"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.n"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2.d"
+          ],
+          "why": {
+            "en": "Two thirds is four sixths. Four sixths lies to the right of three sixths.",
+            "af": "Twee derdes is vier sesdes. Vier sesdes lê regs van drie sesdes."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}
