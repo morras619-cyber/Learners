@@ -240,7 +240,7 @@ const falseLessons=previousRuns.filter(r=>r.mode==="investigation-12"&&r.propose
 if(falseLessons.length!==3)throw Error("Expected three prior misaligned selected lessons");
 writeFileSync("artifacts/ei3-3-1/prior-false-lessons.json",JSON.stringify(falseLessons,null,2)+"\n");
 console.log("PRIOR_FALSE_LESSONS "+JSON.stringify(falseLessons));
-const old=summary["combined-12"].all, prev=summary["investigation-12"].all;
+const baseline12=summary["combined-12"].all, prev=summary["investigation-12"].all;
 const rate=(n:number,d:number)=>d?n/d:null;
 const align=(r:Run)=>r.proposedLesson!==null&&r.bySkill.some(f=>f.skill===r.proposedLesson&&f.need);
 const metrics=modes.filter(m=>m.startsWith("refinement")).map(mode=>{
@@ -248,9 +248,9 @@ const metrics=modes.filter(m=>m.startsWith("refinement")).map(mode=>{
  const a=previousRuns.filter(r=>r.mode==="investigation-12"),b=runs.filter(r=>r.mode===mode);
  if(a.length!==b.length||a.some((r,i)=>r.id!==b[i].id||r.seed!==b[i].seed))throw Error("Unpaired refinement");
  const p=next.actionPolicy, precision=rate(p.lessonAligned,p.lessonSelected),coverage=rate(p.needSessionsLesson,p.needSessions),recall=rate(next.held.identified,next.held.total);
- const gates={precision:precision!==null&&precision>=old.actionPolicy.lessonAligned/old.actionPolicy.lessonSelected,
+ const gates={precision:precision!==null&&precision>=baseline12.actionPolicy.lessonAligned/baseline12.actionPolicy.lessonSelected,
    coverage:coverage!==null&&coverage>=prev.actionPolicy.needSessionsLesson/prev.actionPolicy.needSessions,
-   recall:recall!==null&&recall>=old.held.identified/old.held.total,
+   recall:recall!==null&&recall>=baseline12.held.identified/baseline12.held.total,
    falseNamed:next.named.false<=prev.named.false,
    budget:next.maxQuestions<=12,modelCoverage:next.unmodeledQuestions===0,validAnswers:next.invalidRuns===0};
  const falseLessons=b.filter(r=>r.proposedLesson!==null&&!align(r)).map(r=>({id:r.id,seed:r.seed,group:r.group,skill:r.proposedLesson,finding:r.bySkill.find(f=>f.skill===r.proposedLesson),answers:r.answers.filter(a=>a.skill===r.proposedLesson)}));
