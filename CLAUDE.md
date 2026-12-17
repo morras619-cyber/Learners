@@ -53,7 +53,10 @@ Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2
 - End of each stage report: what was built, which tests ran and passed, what was uncertain,
   what to check by hand.
 - A failing test is fixed before moving on. Never skip or disable a test to get green.
-- `npm run ci` must pass before saying a stage is done.
+- `npm run ci` must pass before saying a stage is done. A successful **full** GitHub CI run on the
+  same commit counts the same as a local `npm run ci` (founder, 17 December 2026): the `CI`
+  workflow at level `full` with `ci-result` green. A light (documents-only) or skipped run does not
+  count. Database-version, migration and recovery rehearsals still run where their checklist says.
 
 ## Stack
 

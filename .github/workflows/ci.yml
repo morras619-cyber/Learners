@@ -13,13 +13,26 @@ name: CI
 
 on:
   push:
+  # Pull requests into integration and main are tested by "Required full CI" (ci-required.yml),
+  # which always runs this workflow at the full level. This trigger covers other pull requests.
   pull_request:
+    branches-ignore: [integration, main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      force_full:
+        description: "Always run every job (used by ci-required.yml)"
+        type: boolean
+        default: false
+    outputs:
+      level:
+        description: "full or light"
+        value: ${{ jobs.scope.outputs.level }}
 
 # A newer push to the same work branch cancels the run it supersedes. integration and main never
 # cancel: every commit there is verified in full.
 concurrency:
-  group: ci-${{ github.event_name }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/integration' && github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -38,7 +51,7 @@ env:
 jobs:
   scope:
     # A pull request from a branch of this repository is already tested by that branch's push run.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    if: inputs.force_full || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -53,9 +66,11 @@ jobs:
           REF: ${{ github.ref }}
           BEFORE: ${{ github.event.before }}
           SHA: ${{ github.sha }}
+          FORCE_FULL: ${{ inputs.force_full }}
         run: |
           level=full
-          if [ "$EVENT" = push ] && [ "$REF" != refs/heads/integration ] && [ "$REF" != refs/heads/main ] \
+          # Light is possible only for a push to a work branch, never when forced, never for a PR.
+          if [ "$FORCE_FULL" != true ] && [ "$EVENT" = push ] && [ "$REF" != refs/heads/integration ] && [ "$REF" != refs/heads/main ] \
              && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' \
              && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             if git diff --name-only "$BEFORE" "$SHA" | node scripts/build/ci-scope.mjs; then level=light; fi

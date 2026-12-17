@@ -100,3 +100,43 @@ describe("GitHub workflows cannot reach secrets or the hosted database from isol
     for (const u of urls) expect(new URL(u).hostname).toBe("localhost");
   });
 });
+
+describe("the required check for integration and main cannot be met by a light or skipped run", () => {
+  const ci = readFileSync(`${DIR}/ci.yml`, "utf8");
+  const req = readFileSync(`${DIR}/ci-required.yml`, "utf8");
+
+  it("Required full CI runs only for pull requests into integration and main", () => {
+    const t = triggers(req);
+    expect([...t.keys()]).toEqual(["pull_request"]);
+    expect(branchesOf(t.get("pull_request") ?? "").sort()).toEqual(["integration", "main"]);
+  });
+
+  it("it always runs the CI workflow at the full level", () => {
+    expect(req).toMatch(/uses: \.\/\.github\/workflows\/ci\.yml\s+with:\s+force_full: true/);
+  });
+
+  it("the required job can never be skipped and fails unless the full CI succeeded at level full", () => {
+    const job = req.slice(req.indexOf("  required-full-ci:"));
+    expect(job).toMatch(/if: always\(\)/);
+    expect(job).toMatch(/test "\$RESULT" = success/);
+    expect(job).toMatch(/test "\$LEVEL" = full/);
+  });
+
+  it("CI never runs its own (skippable) pull-request run for integration or main", () => {
+    const pr = triggers(ci).get("pull_request") ?? "";
+    expect(pr).toMatch(/branches-ignore: \[integration, main\]/);
+  });
+
+  it("CI chooses light only for a push to a work branch, never when forced", () => {
+    expect(ci).toMatch(/\[ "\$FORCE_FULL" != true \] && \[ "\$EVENT" = push \]/);
+    expect(ci).toMatch(
+      /"\$REF" != refs\/heads\/integration \] && \[ "\$REF" != refs\/heads\/main \]/,
+    );
+  });
+
+  it("at full level ci-result requires every job to have succeeded", () => {
+    expect(ci).toMatch(
+      /level === "full" \? \["scope", "static", "unit", "db", "e2e"\] : \["scope", "static"\]/,
+    );
+  });
+});

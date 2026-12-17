@@ -189,3 +189,36 @@ Candidate commit `5ef8cae`, GitHub run 50064656474, first push, so the full leve
 
 Vercel created no deployment and posted no status for the candidate's commits, so the
 `deploymentEnabled: false` safeguard works.
+
+## 6. Required checks: a light or skipped run must never count (founder request, WUI2)
+
+**Finding: with `ci.yml` alone, a required check could be met without the full CI.**
+
+- GitHub reports a job that is skipped by its `if` condition as **success**. A required check in
+  that state does not block a merge.
+- **Skipped run.** A pull request from a branch of this repository skips its own `ci-result` (to
+  avoid running CI twice). Requiring `ci-result` would accept that skipped check.
+- **Light run.** A documents-only push run posts a green `ci-result` on the same commit. A pull
+  request whose head commit only had a light run could therefore show a green `ci-result`.
+
+**Fix** (candidate, `ci-required.yml`). The check to require is **`required-full-ci`**.
+
+- It runs only for pull requests into `integration` or `main`. A push run can never create a
+  check with this name, light or skipped.
+- It always runs the CI workflow at the full level (`force_full`), whoever opened the pull
+  request.
+- It has `if: always()`, so it is never skipped. It fails unless the full CI succeeded **and**
+  reported level `full`.
+- `ci.yml` no longer runs its own skippable pull-request run for `integration` or `main`.
+- `scripts/build/workflow-safety.test.ts` enforces each of these points on every CI run.
+
+**Before enforcing it in branch rules (a GitHub setting, the founder's decision):**
+
+- `ci-required.yml` takes effect for pull requests into `integration` only once it is on
+  `integration`. The first pull request from the candidate into `integration` (WUI7) is the live
+  proof. Check that `required-full-ci` appears on it, runs every job, and that no other check
+  named `required-full-ci` exists on that commit.
+- Only then add `required-full-ci` (not `ci-result`) as the required check for `integration` and
+  `main`.
+- Direct pushes to `integration` always run the full CI and never cancel, but branch rules are
+  what stop an unverified merge.
