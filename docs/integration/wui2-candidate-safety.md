@@ -34,18 +34,18 @@ The CRA branch (`learners-cra5a-academic-calendar`) received safeguards 1 and 2 
 
 ## GitHub workflow triggers (checked 17 December 2026, integration 169afaf)
 
-| Workflow                           | Runs on                                                       | Secrets                                | Runs for the candidate?             |
-| ---------------------------------- | ------------------------------------------------------------- | -------------------------------------- | ----------------------------------- |
-| `ci.yml`                           | every push and pull request                                   | none; throwaway Postgres in the runner | **yes: safe** (local database only) |
-| `bmr3-reading-reconciliation.yml`  | push `learners-reading-reconciliation`; PR into `integration` | none                                   | no                                  |
-| `bmr3-regenerate-review.yml`       | push `learners-reading-reconciliation` (one path)             | none                                   | no                                  |
-| `bmr4-hosted-preflight.yml`        | push `integration` (own file only)                            | `PREFLIGHT_*` (read-only role)         | no                                  |
-| `bmr7-content-compatibility.yml`   | push / PR for `integration`, `learners-mobile-development`    | none                                   | no                                  |
-| `m2-reconciliation-validation.yml` | push `learners-m2-reconciliation`, `integration`              | none                                   | no                                  |
-| `mascot-inventory.yml`             | push `learners-mobile-development` (mascot paths)             | none                                   | no                                  |
-| `mobile-ci.yml`                    | push `learners-mobile-development` (mobile paths)             | `Expo`                                 | no                                  |
-| `mobile-preview.yml`               | push `learners-mobile-development` (preview request)          | `Expo`                                 | no                                  |
-| `question-preflight.yml`           | push `integration`; manual                                    | `PREFLIGHT_*` (read-only role)         | no                                  |
+| Workflow                                          | Runs on                                                       | Secrets                            | Runs for the candidate?              |
+| ------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| `ci.yml` (parallel jobs since the WUI2 CI review) | every push; pull requests from forks; manual                  | none; a throwaway Postgres per job | **yes: safe** (local databases only) |
+| `bmr3-reading-reconciliation.yml`                 | push `learners-reading-reconciliation`; PR into `integration` | none                               | no                                   |
+| `bmr3-regenerate-review.yml`                      | push `learners-reading-reconciliation` (one path)             | none                               | no                                   |
+| `bmr4-hosted-preflight.yml`                       | push `integration` (own file only)                            | `PREFLIGHT_*` (read-only role)     | no                                   |
+| `bmr7-content-compatibility.yml`                  | push / PR for `integration`, `learners-mobile-development`    | none                               | no                                   |
+| `m2-reconciliation-validation.yml`                | push `learners-m2-reconciliation`, `integration`              | none                               | no                                   |
+| `mascot-inventory.yml`                            | push `learners-mobile-development` (mascot paths)             | none                               | no                                   |
+| `mobile-ci.yml`                                   | push `learners-mobile-development` (mobile paths)             | `Expo`                             | no                                   |
+| `mobile-preview.yml`                              | push `learners-mobile-development` (preview request)          | `Expo`                             | no                                   |
+| `question-preflight.yml`                          | push `integration`; manual                                    | `PREFLIGHT_*` (read-only role)     | no                                   |
 
 `scripts/build/workflow-safety.test.ts` enforces this on every CI run:
 

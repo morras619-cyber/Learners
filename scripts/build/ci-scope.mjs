@@ -1,0 +1,55 @@
+/**
+ * CI scope (WUI2 CI efficiency review, 17 December 2026; docs/integration/wui2-ci-efficiency.md).
+ * Reads changed file paths (one per line) on stdin. Exit 0 = every file is "light" (documentation
+ * or graphics nothing tests read), so the push needs only the static checks. Exit 1 = run the full
+ * CI. When in doubt the answer is full. Plain Node, no packages.
+ */
+import { pathToFileURL } from "node:url";
+
+/**
+ * Folders under docs/ that tests or the content fingerprint read: changes there always run the
+ * full CI. scripts/build/ci-scope.test.ts fails if a test starts reading another docs/ or design/
+ * path that this list does not cover.
+ */
+export const DOCS_READ_BY_TESTS = [
+  "docs/review/",
+  "docs/sources/",
+  "docs/standards/",
+  "docs/specs/master-teaching-library/",
+];
+
+const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
+
+export function isLightPath(file) {
+  if (DOCS_READ_BY_TESTS.some((dir) => file.startsWith(dir))) return false;
+  if (file.startsWith("docs/")) return true;
+  if (file.startsWith("design/")) return true;
+  if (file.startsWith("mobile/assets/") && IMAGE.test(file)) return true;
+  // Markdown outside code, content, agent instructions and the folders above.
+  if (
+    file.endsWith(".md") &&
+    !["src/", "data/", "prisma/", "scripts/", ".claude/", ".github/", "mobile/"].some((d) =>
+      file.startsWith(d),
+    )
+  )
+    return true;
+  return false;
+}
+
+export function isLightChange(files) {
+  return files.length > 0 && files.every(isLightPath);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  let input = "";
+  process.stdin.on("data", (d) => (input += d));
+  process.stdin.on("end", () => {
+    const files = input
+      .split("\n")
+      .map((f) => f.trim())
+      .filter(Boolean);
+    const light = isLightChange(files);
+    console.log(`${files.length} changed file(s): ${light ? "light" : "full"} CI.`);
+    process.exit(light ? 0 : 1);
+  });
+}

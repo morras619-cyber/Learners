@@ -15,6 +15,11 @@ export default defineConfig({
           include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
           exclude: ["**/*.db.test.ts", "**/node_modules/**"],
           environment: "node",
+          // Some simulation and question-format checks are CPU-heavy. The 5-second default made
+          // them fail when a busy machine ran them next to the db project (CI run for bc04439,
+          // 17 December 2026), although nothing was wrong. A timeout only limits waiting time:
+          // every assertion still runs.
+          testTimeout: 30_000,
         },
       },
       {
