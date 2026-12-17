@@ -1,0 +1,27 @@
+name: EI3.3.4A teaching decision architecture
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-teaching-policy.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify prior engine, content, registry and evaluators frozen
+        run: git diff --exit-code de807f1312b45aead1ed4c2908e360e9f1160de6 HEAD -- data src/simulation src/diagnosis src/i18n src/learning/first-day ':(exclude)src/learning/first-day/ei3-teaching-policy.test.ts' scripts/review/ei3-investigative-draft.ts scripts/review/ei3-evidence-registry.ts scripts/review/ei3-investigative-marking.ts scripts/review/ei3-investigative-visual-review.ts scripts/review/ei-fresh-stress.ts docs/specs/ei3-investigative-draft docs/specs/ei3-evidence-registry
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
+      - run: npx tsx scripts/review/export-ei3-teaching-policy.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ei3-teaching-policy
+          path: artifacts/ei3-teaching-policy/
