@@ -131,7 +131,7 @@ test("a parent adds a project, weekly rugby and a test; the child is reminded an
   await expect(page.getByRole("region", { name: "Coming up" }).getByText("Rugby")).toBeVisible();
 
   // The calendar: Project A shows as done; the week view pages forward
-  await page.getByRole("link", { name: "My calendar" }).first().click();
+  await page.getByRole("link", { name: "My calendar" }).click();
   const comingUp = page.getByRole("region", { name: "Coming up" });
   await expect(comingUp.getByRole("button", { name: "Done!" })).toBeVisible();
   await expect(comingUp.getByText("Rugby").first()).toBeVisible();
@@ -142,7 +142,7 @@ test("a parent adds a project, weekly rugby and a test; the child is reminded an
 
   // Back with the parent: the project is done, so its reminder has gone
   await page.goto("/kids/home");
-  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);
   await expect(

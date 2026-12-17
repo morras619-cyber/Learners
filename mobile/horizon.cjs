@@ -1,5 +1,6 @@
 // One coordinate system for native points and browser CSS pixels.
 // Artwork extends through system insets. Only interactive frames respect them.
+// Child touch targets (calendar, bottom navigation) never drop below 48 (WUI6R).
 const destinations = ["practice", "exams", "homework", "world", "plan", "club"];
 function horizon(width, height, inset = { top: 0, bottom: 0, left: 0, right: 0 }) {
   const box = (left, top, width, height) => ({ left, top, width, height });
@@ -9,13 +10,13 @@ function horizon(width, height, inset = { top: 0, bottom: 0, left: 0, right: 0 }
   const cx = inset.left + w / 2;
   const rail = Math.round(height * (wide ? 0.384 : 0.308));
   const pad = Math.max(5, Math.min(w, h) * 0.016);
-  const navH = Math.min(84, Math.max(46, h * 0.076));
+  const navH = Math.min(84, Math.max(48, h * 0.076));
   const navW = Math.min(w - 2 * pad, 1100, wide ? h * 1.55 : w);
   const nav = box(cx - navW / 2, height - inset.bottom - pad - navH, navW, navH);
   const start = rail + height * (wide ? 0.047 : 0.027);
   const area = nav.top - pad - start;
   const gap = Math.min(22, Math.max(4, area * 0.024));
-  const calH = Math.min(114, Math.max(45, area * (wide ? 0.25 : 0.14)));
+  const calH = Math.min(114, Math.max(48, area * (wide ? 0.25 : 0.14)));
   const boardH = wide ? Math.min(area - gap - calH, w * 0.19) : Math.min(area * 0.32, w * 0.34);
   const boardW = Math.min(w * 0.94, boardH * 3.1, wide ? w * 0.415 : w);
   const gridH = wide ? area : area - boardH - calH - gap * 2;

@@ -27,6 +27,8 @@ function Label({ children, size, color = ink, lines = 1 }) {
     <Text
       numberOfLines={lines}
       adjustsFontSizeToFit
+      // Child text floor (WUI6R): shrink to fit, but never far below the size asked for.
+      minimumFontScale={0.86}
       style={{ textAlign: "center", fontFamily: DISPLAY_SEMIBOLD, fontSize: size, color }}
     >
       {children}
@@ -63,7 +65,7 @@ export default function HorizonHome({
     sample?.status ??
     t("Daily missions are not connected yet.", "Missies is nog nie gekoppel nie.");
   const disabled = !!sample?.disabled;
-  const heading = Math.max(11, mission.height * 0.14);
+  const heading = Math.max(14, mission.height * 0.14);
   return (
     <View style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
       <Image
@@ -155,7 +157,7 @@ export default function HorizonHome({
       </Pressable>
       {sample && (
         <View style={[s.preview, { top: g.logo.top + g.logo.height, left: g.logo.left }]}>
-          <Label size={10} color="white">
+          <Label size={12} color="white">
             {t("Sample learner", "Voorbeeldleerder")}
           </Label>
         </View>
@@ -175,18 +177,19 @@ export default function HorizonHome({
           resizeMode="stretch"
         />
         <View style={at({ top: "11%", height: "77%", left: "33%", width: "61%" })}>
-          <Label size={Math.max(10, Math.min(heading, mission.width * 0.045))} color="#ffda83">
+          <Label size={Math.max(14, Math.min(heading, mission.width * 0.045))} color="#ffda83">
             {t("TODAY’S MISSION", "VANDAG SE MISSIE")}
           </Label>
           <View style={[s.center, { flex: 1 }]}>
             <Text
               numberOfLines={short ? 1 : 2}
               adjustsFontSizeToFit
+              minimumFontScale={0.86}
               style={{
                 color: ivory,
                 fontFamily: "NunitoSans_700Bold",
                 textAlign: "center",
-                fontSize: Math.max(9, Math.min(heading * 0.82, mission.width * 0.036)),
+                fontSize: Math.max(14, Math.min(heading * 0.82, mission.width * 0.036)),
               }}
             >
               {short ? (sample ? status.split(" · ")[0] : disconnected) : status}
@@ -199,7 +202,7 @@ export default function HorizonHome({
               resizeMode="stretch"
               accessible={false}
             />
-            <Label size={Math.max(10, Math.min(heading, mission.width * 0.04))}>
+            <Label size={Math.max(14, Math.min(heading, mission.width * 0.04))}>
               {title + " →"}
             </Label>
           </View>
@@ -225,9 +228,10 @@ export default function HorizonHome({
               />
               <View style={[s.center, { flex: 1 }]}>
                 <Label
+                  lines={2}
                   size={Math.max(
-                    9,
-                    Math.min(Math.max(11, box.height * 0.126), (box.width * 1.54) / label.length),
+                    14,
+                    Math.min(box.height * 0.126, (box.width * 1.54) / label.length),
                   )}
                 >
                   {label}
@@ -253,10 +257,10 @@ export default function HorizonHome({
           }}
         />
         <View style={{ flex: 1 }}>
-          <Label size={Math.min(calendar.height * 0.31, calendar.width * 0.055)}>
+          <Label size={Math.max(14, Math.min(calendar.height * 0.31, calendar.width * 0.055))}>
             {t("Upcoming school tests", "Komende skooltoetse")}
           </Label>
-          <Label size={Math.max(10, Math.min(calendar.height * 0.25, calendar.width * 0.037))}>
+          <Label size={Math.max(14, Math.min(calendar.height * 0.25, calendar.width * 0.037))}>
             {calendar.width < 275
               ? disconnected
               : t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")}
@@ -283,7 +287,9 @@ export default function HorizonHome({
             ]}
           >
             <Ionicons name={icon} size={nav.height * 0.41} color="#075353" />
-            <Label size={Math.min(nav.width * 0.029 + 1, nav.height * 0.24)}>{t(en, af)}</Label>
+            <Label size={Math.max(14, Math.min(nav.width * 0.029 + 1, nav.height * 0.24))}>
+              {t(en, af)}
+            </Label>
           </Pressable>
         ))}
       </View>

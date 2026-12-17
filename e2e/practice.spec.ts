@@ -207,7 +207,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await expect(page.getByLabel(/^[1-9]\d* XP$/)).toBeVisible();
 
   // Dress-up: items unlock with XP; locked ones cannot be chosen
-  await page.getByRole("link", { name: "Dress up" }).last().click();
+  await page.getByRole("link", { name: "My clubhouse" }).click();
   await expect(page.getByRole("button", { name: "Cap, locked until 20 XP" })).toBeDisabled();
   await page.getByRole("button", { name: "Sunshine" }).click();
   await expect(page.getByRole("button", { name: "Sunshine" })).toHaveAttribute(
@@ -217,7 +217,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await page.getByRole("link", { name: "Back" }).click();
 
   // Another child on the same device cannot open Sipho's session
-  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Ayanda", "1470");
   await page.goto(sessionUrl);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
@@ -245,8 +245,8 @@ test("a child who learns in Afrikaans sees Afrikaans screens, questions and tuto
   await expect(page).toHaveURL(/\/kids\/home$/);
   await expect(page.getByRole("heading", { name: "Hallo Anri!" })).toBeVisible();
   await expect(page.locator("[lang='af-ZA']").first()).toBeVisible();
-  await expect(visible(page, "Graad 4").first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Teken uit" }).first()).toBeVisible();
+  await expect(visible(page, "Graad 4")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Teken uit" })).toBeVisible();
 
   // Curriculum names come from the official Afrikaans CAPS; the banner is in Afrikaans too.
   await expect(
@@ -328,6 +328,6 @@ test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page
     await finishHelp(page);
 
     await page.goto("/kids/home");
-    await page.getByRole("button", { name: "Log out" }).first().click();
+    await page.getByRole("button", { name: "Log out" }).click();
   }
 });

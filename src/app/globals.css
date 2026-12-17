@@ -11,6 +11,8 @@
   --font-sans:
     var(--font-nunito-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
     sans-serif;
+  --font-display:
+    var(--font-fredoka), var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Brand colours (docs/design/visual-direction.md). */
   --color-brand-teal: #105b56;
@@ -37,6 +39,17 @@ body {
     Roboto,
     Arial,
     sans-serif;
+}
+
+/* Shared typography (WUI6R): Fredoka for display headings and controls, Nunito Sans for
+   everything that teaches, including answer choices. Action buttons get it from the kids/ui
+   button styles. In the base layer, so a page can still choose otherwise. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-synthesis-weight: none;
+  }
 }
 
 /* ---- Children's screens: the animal buddy and little celebrations ---- */

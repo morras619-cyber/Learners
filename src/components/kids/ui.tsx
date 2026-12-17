@@ -18,13 +18,13 @@ export const SOFT_SHADOW =
   "shadow-[0_1px_2px_rgba(16,91,86,0.08),0_10px_24px_-10px_rgba(16,91,86,0.30)]";
 
 /** The main action: Next, Start, Continue. Deep teal. */
-export const BTN_PRIMARY = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
+export const BTN_PRIMARY = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
 /** "Check answer": green, with a tick. */
-export const BTN_CHECK = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
+export const BTN_CHECK = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
 /** Finishing something well: "I've got it!". */
 export const BTN_DONE = BTN_PRIMARY;
 /** A quieter choice: log out, back to the list. */
-export const BTN_QUIET = `flex min-h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-white px-4 text-xl font-bold text-brand-teal ring-1 ring-brand-teal/10 ${SOFT_SHADOW} ${PRESS}`;
+export const BTN_QUIET = `flex font-display min-h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-white px-4 text-xl font-bold text-brand-teal ring-1 ring-brand-teal/10 ${SOFT_SHADOW} ${PRESS}`;
 
 const ACCENTS = {
   teal: "",

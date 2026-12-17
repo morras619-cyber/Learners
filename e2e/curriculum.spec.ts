@@ -102,7 +102,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
 
   // A Grade 2 child sees Grade 2 topics (2023/24 plan) and cannot open a Grade 4 topic
   await page.goto("/kids/home");
-  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Naledi", "1357");
   await expect(banner(page)).toBeVisible();
   await page.getByRole("link", { name: /Mathematics/ }).click();
@@ -252,7 +252,7 @@ test("a Grade 7 child sees Economic and Management Sciences, Life Orientation, T
 
   // The parent sees the choice on the child's page (setting up the device logged them out)
   await page.goto("/kids/home");
-  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await logIn(page, email);
   await page
     .getByRole("link", { name: /Lerato/ })
@@ -288,7 +288,7 @@ test("a child marks what their class is doing now, and the parent can choose it 
   ).toBeVisible();
 
   // The parent chooses a Natural Sciences and Technology topic
-  await page.getByRole("button", { name: "Log out" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await logIn(page, email);
   await page
     .getByRole("link", { name: /Thando/ })

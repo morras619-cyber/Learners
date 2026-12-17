@@ -56,6 +56,8 @@ type Props = {
   avatar: string;
   greeting: string;
   grade: string;
+  /** The mission board's heading: Today's adventure, Adventure done! or the plain welcome. */
+  title: string;
   mission: string;
   action: string;
   target: string;
@@ -83,6 +85,7 @@ export function Horizon({
   avatar,
   greeting,
   grade,
+  title,
   mission,
   action,
   target,
@@ -103,13 +106,14 @@ export function Horizon({
     return () => observer.disconnect();
   }, []);
   const t = (en: string, afrikaans: string) => (af ? afrikaans : en);
+  // Soft hyphens mark where the Afrikaans compounds may break on narrow tiles.
   const labels = af
     ? [
-        "Oefensentrum",
-        "Eksamensentrum",
-        "Huiswerkhulp",
+        "Oefen\u00adsentrum",
+        "Eksamen\u00adsentrum",
+        "Huiswerk\u00adhulp",
         "Learners-wêreld",
-        "Studieplan",
+        "Studie\u00adplan",
         "My klubhuis",
       ]
     : [
@@ -144,7 +148,10 @@ export function Horizon({
   const g = horizon(width, height);
   const { sign, nav, rail, buddy } = g;
   const birdSize = rail * 0.32;
-  const title = t("Today’s mission", "Vandag se missie");
+  // Documented exception (WUI6R): on the smallest landscape screens (568×320) the mission
+  // board is too short for three lines and a button, so it shows the title and the button,
+  // at no less than 12px, and the progress line is read out but not shown.
+  const short = g.mission.height < 90;
   return (
     <section id="dashboard" className={css.stage} ref={stage} aria-label={t("Home", "Tuis")}>
       {size && (
@@ -163,7 +170,11 @@ export function Horizon({
             loading="eager"
             alt="Wraggies — Nou verstaan ek!"
           />
-          <div className={css.box} style={{ ...buddy, overflow: "hidden" }}>
+          <div
+            className={css.box}
+            style={{ ...buddy, overflow: "hidden" }}
+            data-animal={Object.hasOwn(faces, avatar) ? avatar : "rhino"}
+          >
             <div className={css.actor} style={{ bottom: avatar === "rhino" ? "-4%" : "-2%" }}>
               <Image
                 src={face}
@@ -220,10 +231,10 @@ export function Horizon({
           ))}
           <div className={css.sign} style={sign}>
             <Image alt="" src={plaque} sizes="60vw" fill />
-            <strong style={{ fontSize: sign.width * Math.min(0.105, 1.12 / greeting.length) }}>
+            <h1 style={{ fontSize: sign.width * Math.min(0.105, 1.12 / greeting.length) }}>
               {greeting}
-            </strong>
-            <span style={{ fontSize: sign.width * 0.064 }}>{grade}</span>
+            </h1>
+            <span style={{ fontSize: Math.max(14, sign.width * 0.064) }}>{grade}</span>
           </div>
           <div
             className={css.account}
@@ -237,7 +248,7 @@ export function Horizon({
               aria-label={warning}
               title={warning}
               className={css.warning}
-              style={{ top: g.logo.top + g.logo.height, left: g.logo.left, width: g.logo.width }}
+              style={{ top: g.logo.top + g.logo.height, left: g.logo.left, minWidth: g.logo.width }}
             >
               {t("Prototype", "Prototipe")}
             </div>
@@ -251,8 +262,11 @@ export function Horizon({
               fill
             />
             <div
+              className={short ? css.short : undefined}
               style={{
-                fontSize: Math.max(10, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
+                fontSize: short
+                  ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
+                  : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
               }}
             >
               <strong>{title}</strong>
@@ -263,38 +277,39 @@ export function Horizon({
               </b>
             </div>
           </a>
-          {g.tiles.map((box, i) => (
-            <div
-              key={destinations[i]}
-              style={{
-                ...box,
-                fontSize: Math.max(
-                  9,
-                  Math.min(Math.max(11, box.height * 0.126), (box.width * 1.62) / labels[i].length),
-                ),
-              }}
-              className={css.tile}
-            >
-              {item(
-                i,
-                <>
-                  <Image
-                    alt=""
-                    src={icons[i]}
-                    style={{ height: box.height < 82 ? "66%" : "73%" }}
-                  />
-                  <span>{labels[i]}</span>
-                </>,
-              )}
-            </div>
-          ))}
+          {g.tiles.map((box, i) => {
+            const size = Math.max(
+              14,
+              Math.min(box.height * 0.126, (box.width * 1.62) / labels[i].length),
+            );
+            // A label that needs two lines takes room from the picture rather than being cut.
+            const lines = labels[i].length * size * 0.56 > box.width * 0.9 ? 2 : 1;
+            const label = lines * size * 1.05 + 8;
+            return (
+              <div key={destinations[i]} style={{ ...box, fontSize: size }} className={css.tile}>
+                {item(
+                  i,
+                  <>
+                    <Image
+                      alt=""
+                      src={icons[i]}
+                      style={{
+                        height: `min(${box.height < 82 ? 66 : 73}%, ${box.height - label}px)`,
+                      }}
+                    />
+                    <span>{labels[i]}</span>
+                  </>,
+                )}
+              </div>
+            );
+          })}
           <Link
             prefetch={false}
             href="/kids/calendar"
             className={css.calendar}
             style={{
               ...g.calendar,
-              fontSize: Math.min(g.calendar.height * 0.31, g.calendar.width * 0.055),
+              fontSize: Math.max(14, Math.min(g.calendar.height * 0.31, g.calendar.width * 0.055)),
             }}
           >
             <Image
@@ -309,7 +324,10 @@ export function Horizon({
           </Link>
           <nav
             className={css.nav}
-            style={{ ...nav, fontSize: Math.min(nav.width * 0.029 + 1, nav.height * 0.24) }}
+            style={{
+              ...nav,
+              fontSize: Math.max(14, Math.min(nav.width * 0.029 + 1, nav.height * 0.24)),
+            }}
           >
             <a href="#dashboard" aria-current="page">
               <NavIcon path="M2 11L12 3L22 11M5 9V21H10V14H14V21H19V9" />

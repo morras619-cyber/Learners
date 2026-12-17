@@ -10,7 +10,6 @@ import {
   subjectsForGrade,
   topicForLearner,
 } from "@/curriculum/browse";
-import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
 import { getDeviceToken, requireChild } from "@/lib/child-session";
 import { findDevice } from "@/lib/family-device";
@@ -24,14 +23,7 @@ import { Horizon } from "./Horizon";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
-import {
-  BTN_PRIMARY,
-  BTN_QUIET,
-  cardClass,
-  IconTile,
-  SOFT_SHADOW,
-  type Accent,
-} from "@/components/kids/ui";
+import { BTN_PRIMARY, cardClass, IconTile, SOFT_SHADOW, type Accent } from "@/components/kids/ui";
 import {
   ArrowRight,
   BookIcon,
@@ -39,9 +31,7 @@ import {
   Chevron,
   ClipboardIcon,
   FlagIcon,
-  Logo,
   PinIcon,
-  ShirtIcon,
   StarIcon,
   SubjectIcon,
 } from "@/components/kids/icons";
@@ -122,15 +112,7 @@ async function ChildHome() {
         avatar={learner.avatarKey}
         greeting={t.hi(learner.nickname)}
         grade={t.grade(learner.gradeNumber)}
-        mission={
-          showMission
-            ? m.mission.steps(mission.steps.length) + " · " + m.mission.about(mission.minutes)
-            : t.readyToLearn
-        }
-        action={
-          showMission ? (mission.done ? m.mission.end.title : m.mission.letsGo) : t.whatToLearn
-        }
-        target={showMission ? "/kids/mission" : "#subjects"}
+        {...missionBoard(mission, showMission, m, greeting(t))}
         calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
         warning={showsDraft && m.prototype}
         account={
@@ -139,44 +121,13 @@ async function ChildHome() {
           </form>
         }
       />
+      {/* Everything below the Horizon scene. The scene already holds the greeting, grade,
+          mission, calendar, clubhouse (dress-up) and Log out, so they are not repeated here. */}
       <div
         id="profile"
         className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 p-6 text-center text-zinc-900"
       >
         {showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-
-        <header className="flex w-full items-center gap-2">
-          <Logo className="mr-auto" />
-          <span className="flex min-h-11 items-center gap-1 rounded-full bg-[#fff1d6] px-3 text-lg font-extrabold text-[#8a4b00] ring-1 ring-[#ffb84d]/40">
-            <StarIcon className="h-6 w-6" />
-            <span aria-label={`${xp} XP`}>{xp} XP</span>
-          </span>
-          <Link
-            href="/kids/dress-up"
-            aria-label={t.dressUp}
-            className={`rounded-full bg-white p-0.5 ring-2 ring-white ${SOFT_SHADOW}`}
-          >
-            <Buddy
-              avatarKey={learner.avatarKey}
-              hat={learner.outfitHat}
-              background={learner.outfitBackground}
-              size="xs"
-            />
-          </Link>
-        </header>
-
-        <div className="flex w-full flex-col items-start text-left">
-          <p className="flex w-full items-center justify-between gap-2 text-lg font-bold text-zinc-600">
-            {greeting(t)}
-            <span className="text-brand-teal rounded-full bg-[#dcefe9] px-3 py-1 text-base font-extrabold">
-              {t.grade(learner.gradeNumber)}
-            </span>
-          </p>
-          <h1 className="text-brand-teal text-4xl font-black tracking-tight">
-            {t.hi(learner.nickname)}
-          </h1>
-          <p className="text-2xl leading-tight font-extrabold text-[#1b2540]">{t.readyToLearn}</p>
-        </div>
 
         {pushKey && mayNotify && !mayNotify.subscribed && (
           <div
@@ -193,22 +144,6 @@ async function ChildHome() {
         )}
 
         <XpCard xp={xp} m={m} />
-
-        {showMission && (
-          <MissionCard
-            mission={mission}
-            m={m}
-            buddy={
-              <Buddy
-                avatarKey={learner.avatarKey}
-                hat={learner.outfitHat}
-                background={learner.outfitBackground}
-                mood={mission.done ? "happy" : "idle"}
-                size="sm"
-              />
-            }
-          />
-        )}
 
         {study && !showMission && (
           <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
@@ -351,72 +286,39 @@ async function ChildHome() {
           <Chevron className="h-6 w-6 text-zinc-400" />
         </Link>
 
-        <Link href="/kids/calendar" className={cardClass("yellow")}>
-          <IconTile tone="yellow">
-            <ClipboardIcon className="h-9 w-9" />
-          </IconTile>
-          <span className="flex-1">{m.calendar.open}</span>
-          <Chevron className="h-6 w-6 text-zinc-400" />
-        </Link>
-        <Link href="/kids/dress-up" className={cardClass("lavender")}>
-          <IconTile tone="lavender">
-            <ShirtIcon className="h-9 w-9" />
-          </IconTile>
-          <span className="flex-1">{t.dressUp}</span>
-          <Chevron className="h-6 w-6 text-zinc-400" />
-        </Link>
         <SoundToggle language={learner.language} />
-        <form action={switchChildAction} className="w-full">
-          <button type="submit" className={BTN_QUIET}>
-            {t.logOut}
-          </button>
-        </form>
       </div>
     </div>
   );
 }
 
-/** "Today's adventure": the steps, about how long, how many are done. */
-function MissionCard({
-  mission,
-  m,
-  buddy,
-}: {
-  mission: MissionView;
-  m: ReturnType<typeof messagesFor>;
-  buddy: ReactNode;
-}) {
+/**
+ * The Horizon mission board: Today's adventure (steps, about how long, how many are done) and
+ * its one button, or, with no adventure today, the time-of-day welcome and the subject list.
+ */
+function missionBoard(
+  mission: MissionView | null,
+  showMission: boolean,
+  m: ReturnType<typeof messagesFor>,
+  welcome: string,
+) {
+  if (!mission || !showMission)
+    return {
+      title: welcome,
+      mission: m.kids.readyToLearn,
+      action: m.kids.whatToLearn,
+      target: "#subjects",
+    };
   const t = m.mission;
+  const n = mission.steps.length;
   const done = mission.steps.filter((s) => s.done).length;
   const started = done > 0 || mission.steps.some((s) => s.progress);
-  return (
-    <Link
-      href="/kids/mission"
-      className={`flex w-full flex-col gap-3 rounded-[28px] p-5 text-left ring-1 transition active:scale-[0.99] ${SOFT_SHADOW} ${
-        mission.done ? "bg-[#e3f6f3] ring-[#2a9d8f]/30" : "bg-[#fff1d6] ring-[#ffb84d]/40"
-      }`}
-    >
-      <span className="flex items-center gap-3">
-        <span className="shrink-0">{buddy}</span>
-        <span className="flex-1">
-          <span className="block text-2xl leading-tight font-black text-[#1b2540]">
-            {mission.done ? t.end.title : t.title}
-          </span>
-          <span className="block text-lg font-bold text-zinc-600">
-            {t.steps(mission.steps.length)} · {t.about(mission.minutes)}
-          </span>
-          <span className="block text-lg font-bold text-zinc-600">
-            {t.doneOf(done, mission.steps.length)}
-          </span>
-        </span>
-      </span>
-      {!mission.done && (
-        <span className="bg-brand-teal flex min-h-14 items-center justify-center gap-2 rounded-[22px] text-2xl font-extrabold text-white">
-          {started ? t.carryOn : t.letsGo} <ArrowRight className="h-6 w-6" />
-        </span>
-      )}
-    </Link>
-  );
+  return {
+    title: mission.done ? t.end.title : t.title,
+    mission: `${started ? t.doneOf(done, n) : t.steps(n)} · ${t.about(mission.minutes)}`,
+    action: mission.done ? t.end.whatYouDid : started ? t.carryOn : t.letsGo,
+    target: "/kids/mission",
+  };
 }
 
 /** XP so far and how close the next dress-up item is (cosmetic only). */
@@ -435,7 +337,7 @@ function XpCard({ xp, m }: { xp: number; m: ReturnType<typeof messagesFor> }) {
         <span className="text-lg font-extrabold text-[#1b2540]">{t.yourProgress}</span>
         <span className="flex items-center gap-1 text-lg font-extrabold text-[#1b2540]">
           <StarIcon className="h-6 w-6" />
-          {xp} XP
+          <span aria-label={`${xp} XP`}>{xp} XP</span>
         </span>
       </div>
       <div className="mt-3 h-3.5 w-full overflow-hidden rounded-full bg-[#ece6d8]" aria-hidden>
