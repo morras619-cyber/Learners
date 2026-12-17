@@ -45,6 +45,7 @@ jobs:
           EXPO_PUBLIC_PREVIEW_TOOLS: "1"
         run: npx expo export --platform ios --output-dir dist-preview-ios
       - name: Start temporary Expo Go tunnel
+        id: tunnel
         env:
           EXPO_TOKEN: ${{ secrets.Expo }}
           EXPO_UNSTABLE_TUNNEL_V2: "1"
@@ -67,6 +68,16 @@ jobs:
           done
           cat /tmp/expo-preview.log
           test -n "$url"
+          echo "address=$url" >> "$GITHUB_OUTPUT"
+          echo "pid=$pid" >> "$GITHUB_OUTPUT"
+          trap - EXIT
+      - name: "Expo Go preview · ${{ steps.tunnel.outputs.address }}"
+        env:
+          EXPO_PID: ${{ steps.tunnel.outputs.pid }}
+        run: |
+          set -euo pipefail
+          pid="$EXPO_PID"
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
           echo "Preview available for up to 60 minutes."
           for i in $(seq 1 360); do
             kill -0 "$pid"
