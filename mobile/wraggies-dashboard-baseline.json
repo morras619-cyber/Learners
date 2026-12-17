@@ -65,10 +65,10 @@
   },
   "capeHome": {
     "branch": "wraggies-v3-mobile",
-    "status": "Approved Cape Home design direction. Forward-facing companions pending device review.",
+    "status": "Approved Cape Home design direction. Forward-facing companions and sunbird motion pending device review.",
     "files": {
       "mobile/AdventureHome.js": "e2291fda4eb7af4d96d1c4f9381330717c4044c9",
-      "mobile/CapeHome.js": "5ec41494c449596ec376c8701c4c0d5c901a8e56",
+      "mobile/CapeHome.js": "e806e99ea0d3731baf767489683e055217a9dee5",
       "mobile/capeLayout.cjs": "8464f0a7201aac21a3ecf77cc9d71a3d84e2bb12",
       "mobile/assets/cape/balcony.webp": "e35b6e52bbc5abd0b2d16c7372edf2c43f12a8e0",
       "mobile/assets/cape/deck.webp": "23baf3f5d968bc68597d8e70a12e09e54fc36a43",
@@ -83,7 +83,16 @@
       "mobile/assets/mascots/optimised/penguin-neutral.webp": "2857e644da83de1c78d4569a062eccff364a335c",
       "mobile/assets/mascots/optimised/rabbit-neutral.webp": "e3c46883616601ab9ec4d141cabf4c170f151155",
       "mobile/assets/mascots/optimised/rhino-neutral.webp": "33c7b797a4997ae7e8e47bf5fa1284fd10cec538",
-      "mobile/assets/mascots/optimised/zebra-neutral.webp": "811fd4f6b091eef4adc92ff34223991d9baca990"
+      "mobile/assets/mascots/optimised/zebra-neutral.webp": "811fd4f6b091eef4adc92ff34223991d9baca990",
+      "mobile/Sunbird.js": "f158ccfb66acb7a25fffa0af96d91055230eef53",
+      "mobile/sunbirdMotion.cjs": "5d8462bccb51803ce00e095dcae145c6a1c5aff5",
+      "mobile/assets/cape/empty-balcony.webp": "c032869831198faad6a01ef8dc45337110acf7c4",
+      "mobile/assets/cape/bird-down.webp": "d75182f103c50017055f9f9501880fb015ea9ff2",
+      "mobile/assets/cape/bird-land.webp": "3d42692a80e4c62ce7bb2ff855dd26eee0e18b26",
+      "mobile/assets/cape/bird-look.webp": "9fbe827f743988e67896838d39427256bb27a2b1",
+      "mobile/assets/cape/bird-sing.webp": "56e2128675b4657e907cd097f5896319d8bc4661",
+      "mobile/assets/cape/bird-spring.webp": "2515130f6db8825eb3be907811a97acdce79cc5c",
+      "mobile/assets/cape/bird-up.webp": "f95ac5a217b661da867245ae0c594174897cde99"
     }
   }
 }

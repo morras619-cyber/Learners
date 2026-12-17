@@ -1,3 +1,4 @@
+import Sunbird from "./Sunbird";
 import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,11 +8,11 @@ import BuddyPortrait from "./BuddyPortrait";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 
-const balcony = require("./assets/cape/balcony.webp");
+const balcony = require("./assets/cape/empty-balcony.webp");
 const deck = require("./assets/cape/deck.webp");
 const calendar = require("./assets/adventure/plan.webp");
 
-function Greeting({ size, buddy, greeting, grade, onError }) {
+function Greeting({ size, lang, buddy, greeting, grade, onError }) {
   const asset = Image.resolveAssetSource(mascotExpression(buddy, "neutral"));
   const width = size * 0.493;
   // The original rhino canvas has 31 extra transparent rows under the hoodie.
@@ -25,6 +26,7 @@ function Greeting({ size, buddy, greeting, grade, onError }) {
         resizeMode="stretch"
         style={s.backdrop}
       />
+      <Sunbird size={size} lang={lang} onError={onError} />
       {/* Keep the hem behind the railing throughout the breathing cycle. */}
       <View
         pointerEvents="none"
@@ -139,6 +141,7 @@ export default function CapeHome({ layout, lang, name, grade, buddy, open, sampl
   return (
     <View style={[s.root, { width: layout.size }]}>
       <Greeting
+        lang={lang}
         size={layout.size}
         buddy={buddy}
         greeting={greeting}
