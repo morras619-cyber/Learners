@@ -27,3 +27,11 @@ The charter supplements existing educational standards, project status and found
 Flag any conflict. Approval of the charter is not approval of individual features, content,
 expenses, experimental activation, merges or deployment. Follow the charter's evidence,
 release gates and Definition of Done, and record any outstanding limitations.
+
+## Wraggies universal design standard (founder-approved 17 December 2026, permanent)
+
+Before any graphical or screen work, read `docs/standards/wraggies-universal-design-standard.md`
+(GitHub issue #4). Every screen supports phone portrait and landscape, tablet portrait and landscape,
+desktop and ultrawide, in English and Afrikaans, with one shared design system, shared artwork and
+equivalent learning and functionality on native and web. Do not build portrait-only screens. Changes to
+the standard need founder approval.

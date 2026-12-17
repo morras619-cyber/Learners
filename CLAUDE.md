@@ -116,10 +116,18 @@ privacy); any cost (hosting, email, paid services - prefer free tiers in develop
 
 ## UI
 
-Mobile-first. Child screens: large touch targets (min 48px), big text, minimal reading.
-Font: Nunito Sans, stored in the project and served by our own server (founder decision,
-Stage 24; `src/app/fonts/`), with system fonts as fallback. Never load fonts from other sites.
-Brand colours and look: `docs/design/visual-direction.md`.
+**Universal design standard (founder, 17 December 2026, permanent):** read
+`docs/standards/wraggies-universal-design-standard.md` (issue #4) before every graphical task. Every screen
+must work in phone portrait, phone landscape, tablet portrait, tablet landscape, desktop and ultrawide,
+in English and Afrikaans, with one shared design system and equivalent learning on native and web.
+Never build a portrait-only screen that needs redesigning later. A graphical milestone is done only with
+screenshots in all six formats, automated checks, independent review and founder approval.
+
+Child screens: large touch targets (min 48px), big text, minimal reading. Fonts: Fredoka 600/700 for
+display headings and controls, Nunito Sans for educational text, both stored in the project and served
+by our own server (Nunito: Stage 24, `src/app/fonts/`), with system fonts as fallback. Never load fonts
+from other sites. Brand colours and look: the universal standard above, `mobile/WRAGGIES-VISUAL-STANDARD.md`
+and `docs/design/visual-direction.md`.
 
 ## Founder-priority intelligence research — 16 December 2026
 

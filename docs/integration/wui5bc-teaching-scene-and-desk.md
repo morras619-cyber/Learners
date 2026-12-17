@@ -36,17 +36,19 @@ What it changes:
   operation signs on the chalkboard ("auto-chalk"). Only words the learner selected can contribute.
 - Three new tests. Mobile: 270 of 270 pass; lint is clean.
 
-### Auto-chalk: limits and teacher review
+### Auto-chalk: operation inference disabled (founder decision, 17 December 2026)
 
-The parser guesses an operation from words such as "difference", "each" or "share". Those guesses are teaching
-heuristics and **need teacher review** (doc 28). Today it can run only inside the maths Practice Desk, which the
-server must allow and which is shown only in practice rounds, quick practice and puzzles. It never appears in
-practice tests, assessments, MTL lessons or MTL predictions. A new check in `scripts/review/mtl-boundary.test.ts`
-fails if the MTL review harness ever uses the parser, or if the desk's practice-only gate changes. The chalk is a
-note on the board, never an answer: marking stays with the server under the marking lock.
+ChatGPT's educational review found that guessing an operation from keywords such as "each", "elke",
+"difference" or "verskil" is unreliable. The founder decided: keep learner-controlled highlighting, number transfer
+and explicit symbol transfer; disable automatic operation inference until it is educationally reviewed; never infer
+an operation merely from a keyword.
 
-Teacher review item: confirm the English and Afrikaans word lists in `mobile/chalkExpression.cjs` (for example
-"difference" as subtraction, "each"/"elke" as multiplication or division) for Grades 4 to 7.
+`mobile/chalkExpression.cjs` now copies only the tokens the learner selected, in question order: numbers (digits or
+number words) and the symbols + − × ÷ = printed in the question. Two numbers keep a wide gap so the child chooses the
+operation. Mobile tests cover English and Afrikaans keywords that must never produce a sign. The desk still runs only
+in practice rounds, quick practice and puzzles, never in tests, assessments, MTL lessons or predictions
+(`scripts/review/mtl-boundary.test.ts`). The chalk is a note on the board, never an answer: marking stays with the
+server under the marking lock.
 
 ## Not changed
 

@@ -1,14 +1,18 @@
-// Only learner-selected tokens can contribute chalk. The surrounding sentence
-// disambiguates a selected phrase, but never supplies an unselected operand.
-const signs = new Map();
-for (const [sign, words] of Object.entries({
-  "+": ["+", "plus", "add", "sum", "combine", "bymekaar", "som"],
-  "−": ["−", "-", "minus", "subtract", "difference", "verskil", "spends", "bestee"],
-  "×": ["×", "*", "times", "multiply", "product", "maal", "vermenigvuldig", "produk"],
-  "÷": ["÷", "/", "divide", "divided", "gedeel", "verdeel", "quotient", "kwosiënt"],
-  "=": ["=", "equals", "equal", "gelyk"],
-}))
-  for (const word of words) signs.set(word, sign);
+// Founder decision, 17 December 2026 (ChatGPT educational review of WUI5c): never infer an
+// operation from a keyword. Words such as "each", "elke", "difference" or "verskil" do not
+// reliably name an operation, so choosing the operation stays with the child. Only tokens the
+// learner selected are copied, in question order: numbers (digits or number words) and
+// mathematical symbols printed in the question itself. Automatic operation inference stays
+// disabled until it has been educationally reviewed.
+const symbols = new Map([
+  ["+", "+"],
+  ["−", "−"],
+  ["-", "−"],
+  ["×", "×"],
+  ["*", "×"],
+  ["÷", "÷"],
+  ["=", "="],
+]);
 
 const numberWords = new Map();
 for (const list of [
@@ -19,67 +23,17 @@ for (const list of [
 
 function chalkExpression(parts, marks) {
   const selected = new Set(marks);
-  const words = parts.map((part) => part.toLowerCase());
-  const text = words.join("").replace(/\s+/g, " ");
-  const sharing = /\b(share|shares|shared|sharing|gelykop)\b/.test(text);
-  const groups = /\b(each|elk|elke|groups of|groepe van)\b/.test(text);
-  const numbers = [];
-  const operations = new Set();
-  for (const [i, word] of words.entries()) {
+  const chalk = [];
+  for (const [i, part] of parts.entries()) {
     if (!selected.has(i)) continue;
-    if (numberWords.has(word) || /^\d/.test(word)) {
-      numbers.push(numberWords.get(word) ?? parts[i]);
-      continue;
-    }
-    const before = words[i - 1]?.trim() === "" ? words[i - 2] : null,
-      after = words[i + 1]?.trim() === "" ? words[i + 2] : null;
-    const phrase = (a, b) => (word === a && after === b) || (before === a && word === b);
-    let sign = signs.get(word);
-    if (phrase("equal", "parts") || phrase("equal", "groups")) continue;
-    if (
-      sharing &&
-      [
-        "share",
-        "shares",
-        "shared",
-        "sharing",
-        "equally",
-        "gelykop",
-        "deel",
-        "each",
-        "elke",
-      ].includes(word)
-    )
-      sign = "÷";
-    else if (phrase("put", "together") || phrase("tel", "op") || phrase("voeg", "saam")) sign = "+";
-    else if (
-      phrase("take", "away") ||
-      phrase("taken", "away") ||
-      phrase("trek", "af") ||
-      phrase("less", "than") ||
-      phrase("minder", "as")
-    )
-      sign = "−";
-    else if (
-      phrase("groups", "of") ||
-      phrase("groepe", "van") ||
-      ["each", "elk", "elke"].includes(word)
-    )
-      sign = "×";
-    else if (["altogether", "altesaam"].includes(word)) sign = groups ? "×" : "+";
-    else if (phrase("deel", "deur")) sign = "÷";
-    if (sign) operations.add(sign);
+    const word = part.trim().toLowerCase();
+    if (numberWords.has(word) || /^\d/.test(word))
+      chalk.push({ number: true, text: numberWords.get(word) ?? part.trim() });
+    else if (symbols.has(word)) chalk.push({ number: false, text: symbols.get(word) });
   }
-  // For ambiguous or multi-step selections leave the calculation to the child.
-  if (operations.size !== 1 || numbers.length > 2) return numbers.join("   ");
-  const [op] = operations;
-  const reverse =
-    (op === "÷" && /\b(friends share|children share|maats deel|kinders deel)\b/.test(text)) ||
-    (op === "−" &&
-      /\b(less than|minder as|take away .+ from|subtract .+ from|trek .+ van)\b/.test(text));
-  if (reverse) numbers.reverse();
-  if (!numbers.length) return op;
-  if (numbers.length === 1) return reverse ? op + " " + numbers[0] : numbers[0] + " " + op;
-  return numbers.join(" " + op + " ");
+  // Two numbers side by side keep a wide gap: the child decides what goes between them.
+  return chalk
+    .map((c, i) => (i && c.number && chalk[i - 1].number ? "   " : i ? " " : "") + c.text)
+    .join("");
 }
-module.exports = { chalkExpression };
+module.exports = { chalkExpression, symbols };

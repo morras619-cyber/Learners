@@ -15,9 +15,9 @@ Nothing is switched on: `runtimeEligible` stays `false` and `visualReview` stays
 all 11. The 15 held questions on older passages also stay held. `rg2/verify.cjs` now fails if any
 of these values change without a new record.
 
-**Count to confirm:** the founder's message reported 28 associated questions. The bank links 27
-questions to these 11 passages (3+2+3+2+3+2+2+3+3+2+2), with no written questions. This does not
-affect any classification; ChatGPT is asked to confirm which count is right.
+**Question count accepted:** the bank links 27 questions to these 11 passages (3+2+3+2+3+2+2+3+3+2+2), with no
+written questions. The founder accepted 27 as the authoritative count on 17 December 2026; the earlier report of 28 is
+superseded. The visual review hold and the recorded wording corrections below are unchanged.
 
 ## Wording corrections (recorded for review, not applied)
 
