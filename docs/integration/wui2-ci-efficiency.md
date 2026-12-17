@@ -163,4 +163,29 @@ decision.
 
 ## 5. Measured after
 
-Filled in from the candidate's first GitHub run (see issue #2).
+Candidate commit `5ef8cae`, GitHub run 50064656474, first push, so the full level ran.
+**Result: success in 9.0 minutes from start to finish** (13:31:57 to 13:40:59 UTC), against about
+49 minutes before.
+
+| Job                              |    Time | Result                       |
+| -------------------------------- | ------: | ---------------------------- |
+| scope                            | 0.2 min | full                         |
+| static (format, lint, typecheck) | 2.2 min | passed                       |
+| unit                             | 1.9 min | 96 files, 2,701 tests passed |
+| db shard 1                       | 6.8 min | 9 files, 146 tests           |
+| db shard 2                       | 8.6 min | 9 files, 663 tests           |
+| db shard 3                       | 8.0 min | 9 files, 338 tests           |
+| db shard 4                       | 3.8 min | 8 files, 90 tests            |
+| db shard 5                       | 6.3 min | 8 files, 92 tests            |
+| e2e (migrate, build, browser)    | 7.8 min | 67 passed                    |
+| ci-result                        | 0.0 min | success                      |
+
+**Nothing was dropped.**
+
+- The db shards ran 43 of 43 files and 1,329 tests.
+- Unit plus db made 4,030 tests: the 4,026 from the local full run on `17dad13`, plus the 4 new
+  CI-scope tests.
+- All 67 browser tests ran.
+
+Vercel created no deployment and posted no status for the candidate's commits, so the
+`deploymentEnabled: false` safeguard works.
