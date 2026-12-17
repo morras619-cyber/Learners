@@ -1,0 +1,22 @@
+name: EI3.3.4D corrected learning cycle
+on:
+  push:
+    branches: [wraggies-first-day-diagnostic]
+    paths: [".github/workflows/ei3-corrected-cycle.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify frozen previous work
+        run: git diff --exit-code f7d50166e477f2157cc7706904f133b151ef51d3 HEAD -- data src ':(exclude)src/learning/first-day/ei3-corrected-cycle.test.ts' scripts/review/ei3-teaching-cycle.ts scripts/review/ei3-teaching-policy.ts scripts/review/ei3-cycle-readiness.ts scripts/review/ei3-evidence-registry.ts scripts/review/ei3-investigative-draft.ts scripts/review/ei3-investigative-marking.ts docs/specs/ei3-evidence-registry docs/specs/ei3-investigative-draft
+      - run: npm ci
+      - run: npx vitest run --project unit src/learning/first-day
