@@ -1,0 +1,12 @@
+# EI3.3.2 — Cognitive Evidence Architecture
+Status: isolated implementation; no live integration, no new accuracy claim.
+Baseline frozen at 1e2967ea784231ee4f7d1e7f5cfc974679028819. The prior stress set is now development evidence and must not be reused as an independent holdout.
+
+## Evidence model
+Separate observable academic opportunities into conceptual, procedural, and transfer. An item must have a human-reviewed, exact-language/fingerprint opportunity with a reasoning-family key; an existing content category is only a review hint. Correctness is not proof of the intended reasoning. Choice and constructed evidence are reported separately. No automatic skill or dimension label is derived from a question bank category. No claim of transfer, mastery or retention from first-session data.
+Accessibility is an observable outcome difference across a human-reviewed matched pair with comparable mathematical demands and one intended changed axis. Pairing is not a causal experiment. Unmatched contrast, uncertainty, assisted or invalid answers do not diagnose a cause.
+Evidence reliability records first attempt, assistance, repeated item, uncertainty, invalid input, actual answer outcome, provenance and observed mathematical patterns. A repeated numeric variant does not create another reasoning family. Supporting, contrary and alternative evidence remain visible; no diagnosis or probabilities.
+Review references in this prototype are caller assertions, not verified credentials. No review fixture is approved curriculum content. Actual approval, authenticated reviewer provenance and a versioned registry must be implemented before integration. Input is a single isolated session for three Grade 6 fraction skills, not persistent learner history. No teaching decision or adaptation is emitted.
+
+## Next stage: EI3.3.3
+Review all scoped question forms and concrete generated items in EN and AF for mathematical demand, alternative solving strategies, reading/notation load, modality, actual distractor sensitivity, accessible alternatives and matched-pair comparability. Need independent educator review. Record unresolved forms without treating them as evidence. Inventory is preparation, not approval. EI3.3.4 will separately design teaching selection, including deferral and support, after reviewed evidence exists. EI3.3.5 must use sealed independent educator cases and predeclared metrics; new synthetic tests alone cannot establish actual learning or classroom accuracy.
