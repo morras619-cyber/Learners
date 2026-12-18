@@ -4,6 +4,12 @@ name: Candidate Master Teaching Library
 on:
   push:
     branches: [wraggies-unified-candidate]
+    # Founder efficiency directive (18 December 2026): run only when what these checks read changes.
+    # Pull requests into integration always run in full.
+    paths:
+      - "docs/specs/master-teaching-library/**"
+      - "review/**"
+      - ".github/workflows/candidate-mtl-library.yml"
   pull_request:
     branches: [integration]
   workflow_dispatch:

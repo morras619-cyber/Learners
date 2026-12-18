@@ -58,6 +58,29 @@ Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2
   workflow at level `full` with `ci-result` green. A light (documents-only) or skipped run does not
   count. Database-version, migration and recovery rehearsals still run where their checklist says.
 
+## Verification levels (founder efficiency directive, 18 December 2026)
+
+Release-candidate deadline 31 December 2026. Verify by risk; when unsure, use the higher level.
+
+- **Level 1, rapid:** graphics, layout, wording, single assets, preview configuration, docs.
+  Targeted checks plus the protected-boundary checks that apply (`scripts/build/*.test.ts`,
+  frozen and marking locks). No full database or browser suite for unrelated changes.
+- **Level 2, feature:** new components, feature improvements, Smart Teaching Board question
+  families, mobile and website integration, new teaching. Run the unit, integration, database and
+  platform tests the change actually touches.
+- **Level 3, full:** milestones, shared architecture, sign-in and authorisation, database and
+  schema, marking, mastery and learner evidence, curriculum imports, release candidates, promotion
+  into integration or main. The complete suite: full GitHub CI (`ci-result` green at level full).
+- Never run the full suite locally and then again on GitHub: one green full GitHub CI run on the
+  exact commit is enough. A light or Level 1 check never satisfies a full or release gate.
+- Don't block on GitHub Actions. Report the commit, checks done, checks outstanding, workflow
+  links and known failures, then carry on with safe work. Never call something verified before its
+  required checks have passed.
+- Founder preview requests come first: once the temporary environment passes its startup,
+  connection and safety checks, send the link straight away, marked development-only while other
+  checks are pending. Pending checks never authorise a deployment.
+- Batch related changes into one coherent push; don't rebuild unrelated parts.
+
 ## Stack
 
 Next.js (App Router, `src/`), TypeScript strict, Tailwind, PostgreSQL via Docker Compose,

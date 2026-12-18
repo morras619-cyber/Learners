@@ -19,6 +19,7 @@ describe("CI scope: only documentation and graphics nothing tests read are light
       "design/reading-drama/scene.png",
       "mobile/assets/mascots/lion-happy.png",
       "README.md",
+      ".github/test-environment-request",
     ])
       expect(isLightPath(f), f).toBe(true);
   });
@@ -31,6 +32,7 @@ describe("CI scope: only documentation and graphics nothing tests read are light
       "prisma/schema.prisma",
       "prisma/migrations/x/migration.sql",
       ".github/workflows/ci.yml",
+      ".github/workflows/test-environment.yml",
       "package.json",
       "package-lock.json",
       "vercel.json",

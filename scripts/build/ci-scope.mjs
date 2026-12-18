@@ -27,6 +27,8 @@ const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
 export function isLightPath(file) {
   if (DOCS_READ_BY_TESTS.some((dir) => file.startsWith(dir))) return false;
   if (file.startsWith("docs/")) return true;
+  // The test-environment request file only starts a temporary environment; nothing reads it.
+  if (file === ".github/test-environment-request") return true;
   if (file.startsWith("design/")) return true;
   if (file.startsWith("mobile/assets/") && IMAGE.test(file)) return true;
   // Markdown outside code, content, agent instructions and the folders above.

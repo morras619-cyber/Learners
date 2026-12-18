@@ -16,6 +16,15 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Verification levels (founder efficiency directive, 18 December 2026)
+
+Three levels by risk: Level 1 (graphics, wording, docs, preview settings: targeted and protected-
+boundary checks only), Level 2 (features: the tests the change touches), Level 3 (milestones,
+schema, auth, marking, mastery, evidence, curriculum imports, release, promotion: full GitHub CI).
+Unsure means the higher level. No duplicate local-then-GitHub full runs, no blocking polling of
+Actions, preview links go to the founder as soon as the environment's own checks pass. Details:
+CLAUDE.md "Verification levels" and `docs/integration/wui2-ci-efficiency.md` section 7.
+
 ## Learners standards charter (founder-approved 15 December 2026)
 
 Before planning, implementing, reviewing or declaring a milestone complete, read the

@@ -5,6 +5,19 @@ name: Candidate mobile verification
 on:
   push:
     branches: [wraggies-unified-candidate]
+    # Founder efficiency directive (18 December 2026): run only when the app, the backend it talks to,
+    # the content or these checks change. Pull requests into integration always run in full.
+    paths:
+      - "mobile/**"
+      - "src/**"
+      - "data/**"
+      - "prisma/**"
+      - "scripts/**"
+      - "docs/mobile/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vitest.config.*"
+      - ".github/workflows/candidate-mobile-verification.yml"
   pull_request:
     branches: [integration]
   workflow_dispatch:

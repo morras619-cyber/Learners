@@ -222,3 +222,25 @@ Vercel created no deployment and posted no status for the candidate's commits, s
   `main`.
 - Direct pushes to `integration` always run the full CI and never cancel, but branch rules are
   what stop an unverified merge.
+
+## 7. Founder efficiency directive (18 December 2026)
+
+Approved and applied on `wraggies-unified-candidate`:
+
+- **Verification levels 1 to 3** (CLAUDE.md, "Verification levels"). Level 3 stays the full
+  GitHub CI; a lighter check never satisfies a full or release gate.
+- **Candidate workflows run only when what they read changes** (push to the candidate only; pull
+  requests into integration always run in full):
+  - `candidate-mtl-library.yml`: `docs/specs/master-teaching-library/**`, `review/**`, itself.
+  - `candidate-mobile-verification.yml`: `mobile/**`, `src/**`, `data/**`, `prisma/**`,
+    `scripts/**`, `docs/mobile/**`, package files, the Vitest config, itself.
+- **CI treats `.github/test-environment-request` as light** (`scripts/build/ci-scope.mjs`), so
+  starting a temporary test environment costs only the static checks.
+- Measured before (recent candidate runs): CI average 8.5 min (longest 14.5), mobile verification
+  2.1 min, Master Teaching Library 0.5 min, test environment 2.2 min. Each trivial push started
+  about 11 runner-minutes of checks; a test-environment request now starts the environment and
+  the static CI checks only.
+
+Unchanged: the WUI2 workflow-safety test, protected and frozen-file checks, marking lock,
+security tests, full CI for every push to integration and main, and the required full CI for
+pull requests into them.
