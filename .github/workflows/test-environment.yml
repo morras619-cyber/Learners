@@ -232,6 +232,10 @@ jobs:
             echo "Made-up learners only. Everything is deleted when this run ends. To restart, see docs/test-environment.md."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: "Website ${{ env.SERVER_URL }}"
+        if: env.SELF_CHECK_ONLY != '1'
+        run: echo "Website (parent sign-in, link a phone) $SERVER_URL"
+
       - name: "Open · ${{ steps.expo.outputs.address }}"
         if: env.SELF_CHECK_ONLY != '1'
         run: |
