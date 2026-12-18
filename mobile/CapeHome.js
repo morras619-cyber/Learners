@@ -71,10 +71,11 @@ function Greeting({ size, lang, buddy, greeting, grade, onError }) {
   );
 }
 
-function Deck({ layout, lang, open, sample, onError }) {
+function Deck({ layout, lang, open, sample, mission, onError }) {
+  const m = mission ?? sample;
   const { size, height, tiles, actionTop, actionHeight } = layout;
   const t = (en, af) => (lang ? af : en);
-  const action = sample?.label ?? t("Explore your subjects", "Verken jou vakke");
+  const action = m?.label ?? t("Explore your subjects", "Verken jou vakke");
   return (
     <View style={{ height }}>
       <Image
@@ -89,16 +90,16 @@ function Deck({ layout, lang, open, sample, onError }) {
           {t("TODAY’S MISSION", "VANDAG SE MISSIE")}
         </Text>
         <Text numberOfLines={2} adjustsFontSizeToFit style={[s.status, { fontSize: size * 0.033 }]}>
-          {sample?.status ??
+          {m?.status ??
             t("Daily missions are not connected yet.", "Missies is nog nie gekoppel nie.")}
         </Text>
       </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={action}
-        accessibilityState={{ disabled: !!(sample?.disabled || sample?.challenge) }}
-        disabled={!!(sample?.disabled || sample?.challenge)}
-        onPress={sample?.start ?? (() => open("practice"))}
+        accessibilityState={{ disabled: !!(m?.disabled || sample?.challenge) }}
+        disabled={!!(m?.disabled || sample?.challenge)}
+        onPress={m?.start ?? (() => open("practice"))}
         style={({ pressed }) => [
           s.action,
           { top: actionTop, height: actionHeight },
@@ -140,7 +141,7 @@ function Deck({ layout, lang, open, sample, onError }) {
   );
 }
 
-export default function CapeHome({ layout, lang, name, grade, buddy, open, sample, onError }) {
+export default function CapeHome({ layout, lang, name, grade, buddy, open, sample, mission, onError }) {
   const t = (en, af) => (lang ? af : en);
   const greeting = t("Hi, ", "Hallo, ") + name + "!";
   const title = t("Upcoming school tests", "Komende skooltoetse");
@@ -183,7 +184,7 @@ export default function CapeHome({ layout, lang, name, grade, buddy, open, sampl
         {split && calendarLink}
       </View>
       <View style={{ width: size, height: deckHeight, overflow: "hidden" }}>
-        <Deck {...{ layout, lang, open, sample, onError }} />
+        <Deck {...{ layout, lang, open, sample, mission, onError }} />
       </View>
       {!split && calendarLink}
     </View>

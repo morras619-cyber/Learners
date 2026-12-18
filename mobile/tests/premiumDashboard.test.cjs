@@ -10,7 +10,8 @@ test("premium dashboard keeps selected mascot, shared responsive grid and naviga
   assert.match(read("BuddyPortrait.js"), /mascotExpression\(buddy, "neutral"\)/);
   assert.match(home, /<WoodenSign hanging/);
   assert.match(home, /<GradePlaque>/);
-  assert.match(home, /<GoldButton onPress=\{\(\) => open\("practice"\)\}/);
+  // The tutor's one button (founder direction, 18 December 2026); the Practice Centre otherwise.
+  assert.match(home, /<GoldButton onPress=\{mission\?\.start \?\? \(\(\) => open\("practice"\)\)\}/);
   assert.match(home, /centres\.map/);
   assert.match(home, /onPress=\{\(\) => open\(c\[0\]\)\}/);
   assert.match(home, /responsive\.tileWidth/);

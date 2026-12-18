@@ -45,6 +45,7 @@ export default function HorizonHome({
   open,
   centres,
   sample,
+  tutorMission,
   tools,
   art,
   onError,
@@ -57,14 +58,15 @@ export default function HorizonHome({
   const actorHeight = (actorWidth * image.height) / image.width;
   const birdSize = rail * 1.55;
   const short = mission.height < 92;
+  const m = tutorMission ?? sample;
   const title =
-    sample?.label ??
+    m?.label ??
     (short ? t("Subjects", "Vakke") : t("Explore your subjects", "Verken jou vakke"));
   const disconnected = t("Not connected yet", "Nog nie gekoppel nie");
   const status =
-    sample?.status ??
+    m?.status ??
     t("Daily missions are not connected yet.", "Missies is nog nie gekoppel nie.");
-  const disabled = !!sample?.disabled;
+  const disabled = !!m?.disabled;
   const heading = Math.max(14, mission.height * 0.14);
   return (
     <View style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
@@ -167,7 +169,7 @@ export default function HorizonHome({
         accessibilityRole="button"
         accessibilityLabel={status + ". " + title}
         disabled={disabled}
-        onPress={sample?.start ?? (() => open("practice"))}
+        onPress={m?.start ?? (() => open("practice"))}
         style={[at(mission), { opacity: disabled ? 0.8 : 1 }]}
       >
         <Image
@@ -192,7 +194,7 @@ export default function HorizonHome({
                 fontSize: Math.max(14, Math.min(heading * 0.82, mission.width * 0.036)),
               }}
             >
-              {short ? (sample ? status.split(" · ")[0] : disconnected) : status}
+              {short ? (m ? status.split(" · ")[0] : disconnected) : status}
             </Text>
           </View>
           <View style={[s.center, { height: "40%" }]}>

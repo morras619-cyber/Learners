@@ -7,7 +7,7 @@ import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
 const { diagnosticAnswer, checkupView } = require("./liveCheckup.cjs");
 
-function Action({ label, onPress, disabled, selected, primary }) {
+export function Action({ label, onPress, disabled, selected, primary }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,7 +21,7 @@ function Action({ label, onPress, disabled, selected, primary }) {
   );
 }
 
-function Question({ question, lang, busy, submit }) {
+export function Question({ question, lang, busy, submit, notSure = true, ruledOut = [] }) {
   const [value, setValue] = useState("");
   const t = (en, af) => (lang ? af : en);
   const answer = diagnosticAnswer(question, value);
@@ -35,9 +35,13 @@ function Question({ question, lang, busy, submit }) {
         (question.choices || []).map((choice) => (
           <Action
             key={choice.key}
-            label={choice.label}
+            label={
+              ruledOut.includes(choice.key)
+                ? choice.label + " · " + t("already tried", "reeds probeer")
+                : choice.label
+            }
             selected={value === choice.key}
-            disabled={busy}
+            disabled={busy || ruledOut.includes(choice.key)}
             onPress={() => setValue(choice.key)}
           />
         ))
@@ -84,11 +88,13 @@ function Question({ question, lang, busy, submit }) {
         disabled={busy || !answer}
         onPress={() => submit(answer)}
       />
-      <Action
-        label={t("I'm not sure", "Ek is nie seker nie")}
-        disabled={busy}
-        onPress={() => submit(diagnosticAnswer(question, "", true))}
-      />
+      {notSure && (
+        <Action
+          label={t("I'm not sure", "Ek is nie seker nie")}
+          disabled={busy}
+          onPress={() => submit(diagnosticAnswer(question, "", true))}
+        />
+      )}
     </View>
   );
 }
@@ -224,7 +230,7 @@ export default function LiveCheckup({
     </View>
   );
 }
-const s = StyleSheet.create({
+export const s = StyleSheet.create({
   root: { padding: 18, gap: 18, flex: 1, backgroundColor: "#FFF7E6" },
   top: { flexDirection: "row", alignItems: "center", gap: 16 },
   close: { minWidth: 44, minHeight: 44, justifyContent: "center", alignItems: "center" },

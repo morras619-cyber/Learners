@@ -77,13 +77,27 @@ start; the first full run on 18 December 2026 took under 2½ minutes), and open 
 
 1. **Get a link code.** Open the Website address in Safari. Safari asks for a password:
    user `tester`, your private test password. Sign in as `demo.parent@example.com` with the
-   same private password. Open **Account**, tap **Link a child's phone**, choose Thabo and Anri,
-   and keep the code on screen.
+   same private password. Open **Account**, tap **Link a child's phone**, choose the learners
+   (Lerato, Sipho, Marike, Thabo, Anri), and keep the code on screen.
 2. **Open the app.** Copy the Expo Go link (`exps://…`) into Safari and open it in Expo Go. On **Connect your account**,
    type the linking code and tap **Connect**.
-3. **Pick a learner.** Thabo learns in English (PIN 3579). Anri learns in Afrikaans (PIN 1357).
-   Their PINs are made up and only work on a phone the parent linked.
-4. **Smart Teaching Board.** On the learner's home, tap **Carry on** (Afrikaans: **Gaan voort**): the first round is
+   If the app opens a sample learner, tap **My space**, then **Connect a learner account**.
+3. **Pick a learner and tap the one button.** On Home, tap the big **Today's mission** button. The
+   app asks the server what this learner needs next, from their own made-up evidence, and opens
+   it. When it ends, the next activity adapts; close the app and come back to carry on.
+
+   | Learner | Language  | PIN  | The button opens                                                  |
+   | ------- | --------- | ---- | ----------------------------------------------------------------- |
+   | Lerato  | English   | 2580 | a short discovery check-up (new learner)                          |
+   | Sipho   | English   | 1470 | teaching: a lesson, then questions alone, then practice with help |
+   | Marike  | Afrikaans | 3690 | the same as Sipho, in Afrikaans                                   |
+   | Thabo   | English   | 3579 | the next planned step from the demo history                       |
+
+   The run's Summary repeats this table as the server works it out. All PINs are made up and
+   only work on a phone the parent linked. Anri (Afrikaans, PIN 1357) is Grade 4: her button
+   opens the Practice Centre.
+
+4. **Smart Teaching Board.** Open the **Practice Centre** and tap **Carry on** (Afrikaans: **Gaan voort**): the first round is
    "4 pens cost R116. How many rand do 7 pens cost?", then "What is 3/4 of 20?" (Afrikaans: "4 penne
    kos R116…", "Wat is 3/4 van 20?"). Mark numbers on the Practice Desk to see the steps.
 5. **Everything else.** All features implemented on the branch are there: subjects, topics,

@@ -28,6 +28,14 @@ experimental, and what is waiting for the founder. Last updated: 10 December 202
 
 ## Current milestone
 
+**Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning
+experience behind one primary button on the approved Home screen (a personal tutor: discover,
+understand, interact, practise, verify, remember, progress), reusing the existing Brain. As built
+and waiting for review: `docs/specs/stage-49-learning-brain.md` section 21. **Frozen meanwhile:**
+STB expansion to more families (STB-2 not started), new educational games, more illustrations,
+advanced Homework Helper, unnecessary graphical redesigns, competing engines. Preview access,
+hosting preparation and release-critical safety work continue.
+
 Grade 6 fractions: diagnosis, teaching and learning brought together in one experience. The
 founder's aim: "prove that one experience genuinely helps a child overcome a mathematical
 difficulty" rather than expand diagnostic rules. All work so far is simulation only, with

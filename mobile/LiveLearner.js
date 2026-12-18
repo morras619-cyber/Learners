@@ -2,7 +2,7 @@ import { PopPressable as Pressable } from "./PopPressable";
 import { DISPLAY_SEMIBOLD } from "./displayTypography";
 import { WRAGGIES } from "./brandTheme";
 import { GoldButton } from "./PremiumUI";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import PageScene from "./PageScene";
@@ -10,8 +10,10 @@ import CentreIntro from "./CentreIntro";
 import AdventureHome from "./AdventureHome";
 import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
+import LiveTutor from "./LiveTutor";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
+const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 const PizzaShopPreview =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" ? require("./PizzaShopPreview").default : null;
 
@@ -27,6 +29,29 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
   };
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
+  // The Home mission panel's one button: what the tutor says comes next (founder direction,
+  // 18 December 2026). Asked again each time Home shows, so it follows the child's progress.
+  const [next, setNext] = useState(null);
+  useEffect(() => {
+    if (page !== "home") return;
+    let live = true;
+    api
+      .next(token)
+      .then((data) => live && setNext(tutorNext(data)))
+      .catch((e) => {
+        if (live && e.message === "unauthorized") onExpired();
+      });
+    return () => {
+      live = false;
+    };
+  }, [api, token, page, onExpired]);
+  const words = next && tutorWords(next, lang);
+  const mission = words && {
+    label: words.label,
+    status: words.status,
+    start: () => (words.go ? setPage("tutor") : open("practice")),
+  };
+  const tutoring = page === "tutor";
   const open = (id) => {
     if (id === "practice") setAtPracticeRoot(true);
     setPage(id === "practice" ? "learn" : id);
@@ -39,7 +64,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
     <PageScene
       home={page === "home"}
       source={
-        practice
+        practice || tutoring
           ? undefined
           : page === "learn"
             ? showLandscape
@@ -48,7 +73,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             : require("./assets/adventure/landscape.webp")
       }
     >
-      {!practice && page !== "home" && (
+      {!practice && !tutoring && page !== "home" && (
         <View style={s.header}>
           <BrandWordmark />
           <Pressable
@@ -75,6 +100,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
           buddy={buddy}
           centres={centres}
           open={open}
+          mission={mission}
         />
       ) : (
         <View style={s.viewport}>
@@ -83,12 +109,12 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
             ref={scrollRef}
             onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
             style={s.viewport}
-            bounces={!practice}
+            bounces={!practice && !tutoring}
             nestedScrollEnabled
             contentContainerStyle={[
               s.content,
-              page !== "learn" && { flexGrow: 1, justifyContent: "center" },
-              practice && s.practiceContent,
+              page !== "learn" && !tutoring && { flexGrow: 1, justifyContent: "center" },
+              (practice || tutoring) && s.practiceContent,
             ]}
             keyboardShouldPersistTaps="handled"
           >
@@ -97,10 +123,20 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                 s.panel,
                 page === "learn" && s.learningPanel,
                 (showLandscape || page !== "learn") && s.landscapePanel,
-                practice && s.practicePanel,
+                (practice || tutoring) && s.practicePanel,
               ]}
             >
-              {page === "learn" ? (
+              {tutoring ? (
+                <LiveTutor
+                  api={api}
+                  token={token}
+                  lang={lang}
+                  buddy={buddy}
+                  onExpired={onExpired}
+                  onClose={() => setPage("home")}
+                  onOpenPractice={() => open("practice")}
+                />
+              ) : page === "learn" ? (
                 <LiveLearningCentre
                   api={api}
                   token={token}

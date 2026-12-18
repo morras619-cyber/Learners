@@ -26,6 +26,14 @@ genuinely different way until the child understands independently, says "we don'
 the evidence is thin, and calls in a parent or teacher when it cannot help enough. The benchmark
 is measurable learning, not how sophisticated the app looks.
 
+## Current priority (founder, 18 December 2026)
+
+One guided Grade 6 fractions experience behind one Home button, reusing the existing Brain (no
+competing learner profile, evidence system or engine). Frozen: STB expansion, new games, new
+illustrations, advanced Homework Helper, unnecessary redesigns. Deterministic rules are not
+machine learning; no unvalidated predictions, no paid runtime AI; simulations are never proof
+of learning. Plan: `docs/specs/stage-49-learning-brain.md` section 21.
+
 ## Project status
 
 Read `PROJECT_STATUS.md` at the start of every session: what is authoritative, what is

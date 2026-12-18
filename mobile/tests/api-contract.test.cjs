@@ -37,6 +37,7 @@ const cases = [
     child,
     { index: 0, marks: ["q1", "q2"], next: 0 },
   ],
+  ["next", [child], "GET", "/next", child],
   ["topicSteps", [child, id], "GET", "/topics/" + id + "/steps", child],
   ["startCheckup", [child, id], "POST", "/checkups", child, { topicId: id }],
   [

@@ -541,6 +541,21 @@ The same session view and answer routes serve the check-up and the three practic
 
 Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` with the same `explanation`. `english: true`: no lesson in the child's language yet, shown in English (mark the text `lang="en"`). A skill with no second explanation answers `way=2` with explanation 1.
 
+### The one "Start learning" button (built 18 December 2026; session token)
+
+`GET next` → `{ version: 1, next, skillName, showsDraft }`. Source: `src/lib/mobile-tutor.ts`, which calls the tutor (`src/learning/tutor.ts`); tests: `src/learning/tutor.db.test.ts`, `src/lib/mobile-p2.db.test.ts`. Read-only: asking records nothing. Closed in production (404), like every Priority 2 route. `next` is one of:
+
+| `kind`     | Fields                                                                                                    | The phone opens                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `none`     | –                                                                                                         | nothing: the button opens the Practice Centre (only Grade 6 fractions is led so far, and drafts must be allowed) |
+| `checkup`  | `topicId`, `resume`, `why`: `carry_on`, `discover` (never seen yet) or `more_evidence` (not sure yet)     | `POST checkups {topicId}` (carries on an unfinished one)                                                         |
+| `journey`  | `topicId`, `skillId`, `why`: `carry_on`, `memory_check`, `next_sitting` or `teach`                        | `POST journeys {skillId}`                                                                                        |
+| `step`     | `topicId`, `skillId`, `step` (`lesson`, `guided`, `independent`, `retest`), `explanation` (1 or 2), `why` | `POST topics/{topicId}/steps {skillId, kind}` (teaching engine off)                                              |
+| `practice` | `topicId`, `skillId`, `why: "until"`, `on` (day the journey continues, or null)                           | `POST journeys/extra {skillId}` (never evidence)                                                                 |
+| `rest`     | `topicId`, `on`                                                                                           | "Done for today"; the button opens the Practice Centre                                                           |
+
+The phone decides nothing: every route it opens checks everything again. `skillName` is in the child's language. The tutor never reads the `mastery` table. No label such as "needs help", no score.
+
 ### Teaching journeys (built 13 December 2026, Priority 2; only where `TEACHING_ENGINE` is on, never in production)
 
 Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).

@@ -41,10 +41,11 @@ export default function AdventureHome({
   centres,
   open,
   tools,
+  mission,
   live = false,
 }) {
   return live ? (
-    <AdventureDashboard {...{ lang, grade, name, buddy, centres, tools, open }} />
+    <AdventureDashboard {...{ lang, grade, name, buddy, centres, tools, open, mission }} />
   ) : (
     <SampleAdventureHome {...{ lang, grade, name, profileId, buddy, centres, tools, open }} />
   );
@@ -221,7 +222,7 @@ function SampleAdventureHome({ lang, grade, name, profileId, buddy, centres, too
     </AdventureDashboard>
   );
 }
-function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, children, sample }) {
+function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, children, sample, mission }) {
   const { fontScale } = useWindowDimensions();
   const [failed, setFailed] = useState(false);
   const [bounds, setBounds] = useState(null);
@@ -252,6 +253,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, ch
       centres.length === 6 ? (
         <HorizonHome
           {...{ bounds, insets, lang, grade, name, buddy, open, centres, sample, tools, art }}
+          tutorMission={mission}
           onError={() => setFailed(true)}
         />
       ) : bounds && tools ? (
@@ -260,7 +262,7 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, ch
             <GoldButton onPress={tools.action} disabled={tools.busy}>
               <Text>{sample ? (lang ? "AF ⇄" : "EN ⇄") : lang ? "Meld af" : "Sign out"}</Text>
             </GoldButton>
-            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children, mission }} />
             {sample && (
               <GoldButton onPress={() => open("space")}>
                 <Text>{lang ? "My ruimte" : "My space"}</Text>
@@ -271,15 +273,15 @@ function AdventureDashboard({ lang, grade, name, buddy, centres, tools, open, ch
       ) : (
         bounds &&
         (layout && (layout.compact || failed || !buddy) ? (
-          <CompactHome {...{ bounds, lang, grade, name, buddy, centres, open, sample }} />
+          <CompactHome {...{ bounds, lang, grade, name, buddy, centres, open, sample: sample ?? mission }} />
         ) : layout ? (
           <CapeHome
-            {...{ layout, lang, grade, name, buddy, open, sample }}
+            {...{ layout, lang, grade, name, buddy, open, sample, mission }}
             onError={() => setFailed(true)}
           />
         ) : (
           <ScrollView bounces={false} overScrollMode="never">
-            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children }} />
+            <FlowingDashboard {...{ lang, grade, name, buddy, centres, open, children, mission }} />
           </ScrollView>
         ))
       )}
@@ -329,7 +331,7 @@ function CompactHome({ bounds, lang, grade, name, buddy, centres, open, sample }
     </View>
   );
 }
-function FlowingDashboard({ lang, grade, name, buddy, centres, open, children }) {
+function FlowingDashboard({ lang, grade, name, buddy, centres, open, children, mission }) {
   const { width, fontScale } = useWindowDimensions();
   const t = (a, b) => (lang ? b : a);
   const responsive = require("./responsive.cjs").homeLayout(width, fontScale);
@@ -375,15 +377,16 @@ function FlowingDashboard({ lang, grade, name, buddy, centres, open, children })
             </View>
             <View style={s.missionCopy}>
               <Text style={s.missionBody}>
-                {t(
-                  "Daily missions are not connected yet.",
-                  "Daaglikse missies is nog nie gekoppel nie.",
-                )}
+                {mission?.status ??
+                  t(
+                    "Daily missions are not connected yet.",
+                    "Daaglikse missies is nog nie gekoppel nie.",
+                  )}
               </Text>
-              <GoldButton onPress={() => open("practice")}
+              <GoldButton onPress={mission?.start ?? (() => open("practice"))}
                 style={[s.missionAction, proportionalMission && s.proportionalMissionAction]}
                 useGraphic={proportionalMission} artResizeMode="contain">
-                <Text style={[s.startText, s.actionLabel]}>{t("Explore your subjects", "Verken jou vakke")}</Text>
+                <Text style={[s.startText, s.actionLabel]}>{mission?.label ?? t("Explore your subjects", "Verken jou vakke")}</Text>
                 <Ionicons name="chevron-forward" size={18} color={WRAGGIES.ink} />
               </GoldButton>
             </View>

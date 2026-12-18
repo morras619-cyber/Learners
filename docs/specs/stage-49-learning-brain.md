@@ -840,3 +840,47 @@ Everyday practice in other subjects keeps today's help until fractions shows thi
   through the existing learner-evidence records; neither adds mistake codes, and a help request
   is never read as a misconception (decision 7).
 - Plan and status: `docs/specs/wraggies-smart-teaching-board.md`, section 10.
+
+## 21. Current priority: one guided Grade 6 fractions experience (founder, 18 December 2026)
+
+Founder direction: complete one exceptional guided Grade 6 fractions learning experience, behind
+one primary button on the existing approved Home screen, like a personal tutor: understand the
+learner, choose the next skill, teach interactively, ask an independent question, teach another
+way if still unsure, verify and check retention later. Frozen meanwhile: STB expansion, new games,
+new illustrations, advanced Homework Helper, unnecessary redesigns, competing engines.
+
+What was missing was the connection, not a new Brain. Implementation sequence (as built, waiting
+for review):
+
+1. **G1 Tutor next step** (`src/learning/tutor.ts`, `GET /api/mobile/v1/next`): one function
+   reads the existing evidence (check-ups and how sure we are, planned steps, teaching journeys,
+   memory checks) and names the one next activity. Order: carry on; memory check due; teach a
+   likely mix-up; next planned step; short discovery check-up for a new learner; practice of a
+   skill taught today; more evidence when not sure yet; done for today. No new evidence, store or
+   rule; never reads `mastery`.
+2. **G2 Phone** (`mobile/LiveTutor.js`, `LiveSession.js`, `LiveLesson.js`, `tutorFlow.cjs`): the
+   Home mission button shows the tutor's line and opens the activity; journeys and planned steps
+   play on the phone with the lesson first, right or wrong where the website shows it, and the
+   website's help ladder (hint and try again; first one explained and a similar one alone; "Show
+   me the answer"). After each activity the tutor is asked again, so the next activity adapts.
+   Wiring only: the approved Home looks the same (its locked fingerprints were updated for the
+   new button wiring, founder direction of 18 December 2026).
+3. **G3 Made-up learners** (`scripts/test-environment/prepare.ts --learners`, test environment
+   only): Lerato (new: discovery check-up), Sipho and Marike (likely mix-up: teaching journey, in
+   English and Afrikaans), Thabo (demo history: planned step). The self-check proves two of
+   these through the public address.
+4. **Next**: the founder tests on the phone; then language review of the new phone lines; then
+   the teaching visuals of the Master Teaching Library inside the phone lesson, once the MTL
+   isolation guard's trusted server delivery is approved.
+
+Path to interpretable knowledge tracing (not built, not active):
+
+- The deterministic Brain stays the baseline. Its rules are rules, not machine learning.
+- First step when approved: Bayesian Knowledge Tracing per skill, offline and in shadow only,
+  fed by the same independent answers (`independentAnswer`), with its four parameters visible
+  and explainable to a teacher. It changes nothing a child or parent sees.
+- It may only be compared against the deterministic Brain on recorded and made-up data. Made-up
+  learner simulations can test that the system behaves sensibly; they are never evidence that
+  it helps children learn.
+- Any switch-on needs founder approval after a review with real (consented) evidence. No paid
+  runtime AI service.

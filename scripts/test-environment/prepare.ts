@@ -4,7 +4,10 @@
  * - replaces the demo parent's public demo password with the founder's private test password,
  * - locks the demo admin (random password nobody knows),
  * - opens one practice round per demo child with the two Smart Teaching Board demonstrations
- *   (Thabo in English, Anri in Afrikaans), shown first under "Carry on" on the phone.
+ *   (Thabo in English, Anri in Afrikaans), shown first under "Carry on" on the phone,
+ * - (--learners) adds made-up Grade 6 learners whose different evidence makes the Home screen's
+ *   one "Start learning" button open different activities (founder direction, 18 December 2026),
+ *   and prints what the button does for each.
  *
  * It refuses to run unless TEST_ENVIRONMENT=temporary and the database is on this machine, so it
  * can never touch a hosted database. It prints no password, PIN or link code.
@@ -18,6 +21,10 @@ import { hashPassword } from "@/lib/password";
 import { LEVELS } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
 import { createSession, templateVariant } from "@/practice/session";
+import { createChild } from "@/lib/learners";
+import { tutorNextStep, type TutorStep } from "@/learning/tutor";
+import { mixUpBlocked, mixUpKinds } from "@/learning/packs/grade6-fractions";
+import checkKinds from "../../data/engine/grade6-fractions-check-kinds.json";
 import { DEMO_ADMIN_EMAIL, DEMO_PARENT_EMAIL } from "../../src/db/seed";
 
 /** The two demonstrations, word for word as the generators write them. */
@@ -30,6 +37,8 @@ const CHILDREN = [
   ["Anri", "af"],
 ] as const;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+/** The made-up demo PINs from the seed (src/db/seed.ts), for the summary table. */
+const DEMO_LEARNER_PINS = [{ nickname: "Thabo", pin: "3579" }] as const;
 
 export function refuseUnlessTemporary(env: Record<string, string | undefined>): string {
   if (env.TEST_ENVIRONMENT !== "temporary")
@@ -102,6 +111,82 @@ export async function openDemoRound(
   return id;
 }
 
+/**
+ * Made-up Grade 6 learners for the guided learning demonstration. Each has different evidence,
+ * so the tutor recommends something different: a new learner gets a short discovery check-up;
+ * a learner whose check-up showed the same mix-up three times over two days gets teaching.
+ * PINs are made up and work only on a phone the demo parent linked.
+ */
+export const TUTOR_LEARNERS = [
+  { nickname: "Lerato", language: "en", pin: "2580", avatarKey: "lion", evidence: "new" },
+  { nickname: "Sipho", language: "en", pin: "1470", avatarKey: "elephant", evidence: "mix-up" },
+  { nickname: "Marike", language: "af", pin: "3690", avatarKey: "giraffe", evidence: "mix-up" },
+] as const;
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Made-up check-up answers that make one fractions mix-up "likely" (the same mix-up three times,
+ * over two days), as the tutor's own tests do (src/learning/tutor.db.test.ts).
+ */
+export async function seedLikelyMixUp(db: Db, learnerId: string, now: Date) {
+  const code = Object.keys(checkKinds.mixUps).filter((c) => mixUpBlocked(c) === null)[0];
+  const skill = await db.diagnosticSkill.findFirstOrThrow({
+    where: { code: mixUpKinds(code).kinds[0].skill },
+    orderBy: { createdAt: "desc" },
+  });
+  const items = await db.diagnosticItem.findMany({
+    where: { skillId: skill.id },
+    orderBy: { generatorKey: "asc" },
+  });
+  const at = (day: number) => new Date(now.getTime() + day * DAY_MS);
+  const session = await db.practiceSession.create({
+    data: {
+      learnerProfileId: learnerId,
+      topicId: skill.topicId,
+      kind: "checkup",
+      completedAt: at(-2),
+    },
+  });
+  for (const [k, day] of [-3, -3, -2].entries()) {
+    const item = items[k % items.length];
+    await db.attempt.create({
+      data: {
+        practiceSessionId: session.id,
+        learnerProfileId: learnerId,
+        objectiveId: item.objectiveId,
+        questionIndex: k,
+        shown: {},
+        answerGiven: "1",
+        isCorrect: false,
+        diagnosticItemId: item.id,
+        skillId: skill.id,
+        category: item.category,
+        misconceptionCode: code,
+        answeredAt: at(day),
+      },
+    });
+  }
+}
+
+/** What the one button does, in plain words (for the run's summary). */
+export function describeStep(next: TutorStep): string {
+  switch (next.kind) {
+    case "checkup":
+      return next.resume ? "carries on the check-up" : `starts a short check-up (${next.why})`;
+    case "journey":
+      return `teaching journey (${next.why}): lesson, then questions with help`;
+    case "step":
+      return `planned step: ${next.step}`;
+    case "practice":
+      return `extra practice until ${next.on ?? "later"}`;
+    case "rest":
+      return "done for today";
+    default:
+      return "nothing for this grade yet";
+  }
+}
+
 async function main() {
   const password = refuseUnlessTemporary(process.env);
   const cfg = parseConfig(process.env);
@@ -122,6 +207,41 @@ async function main() {
         });
       }
       console.log("Demo parent: private test password set. Demo admin: locked.");
+    }
+
+    if (process.argv.includes("--learners")) {
+      const opts = { allowDraftContent: true, now: new Date() };
+      for (const l of TUTOR_LEARNERS) {
+        let child = await db.learnerProfile.findFirst({
+          where: { nickname: l.nickname, guardianLinks: { some: { userId: parent.id } } },
+        });
+        if (!child) {
+          child = await createChild(db, parent.id, {
+            nickname: l.nickname,
+            gradeNumber: 6,
+            avatarKey: l.avatarKey,
+            language: l.language,
+            homeLanguage: l.language,
+            pin: l.pin,
+            consent: true,
+          });
+          if (l.evidence === "mix-up") await seedLikelyMixUp(db, child.id, opts.now);
+        }
+      }
+      // What the button does now, for every Grade 6 learner in the demo family.
+      const sixes = await db.learnerProfile.findMany({
+        where: { gradeNumber: 6, guardianLinks: { some: { userId: parent.id } } },
+        orderBy: { nickname: "asc" },
+      });
+      for (const c of sixes) {
+        const next = await tutorNextStep(db, c, opts);
+        const pin = [...TUTOR_LEARNERS, ...DEMO_LEARNER_PINS].find(
+          (x) => x.nickname === c.nickname,
+        )?.pin;
+        console.log(
+          `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${describeStep(next)} |`,
+        );
+      }
     }
 
     if (process.argv.includes("--rounds")) {

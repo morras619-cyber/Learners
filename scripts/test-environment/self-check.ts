@@ -1,8 +1,11 @@
 /**
  * Temporary test environment (docs/test-environment.md): proves, through the PUBLIC tunnel
  * address, that a phone can link, a child can sign in with a PIN, and the Smart Teaching Board
- * gives the pens steps in English and Afrikaans. It uses its own practice round and its own
+ * gives the pens steps in English and Afrikaans, and the Home screen's one "Start learning" button
+ * recommends different activities for made-up learners with different evidence (a short check-up
+ * for a new learner, teaching for a likely mix-up). It uses its own practice round and its own
  * linked phone, and removes both afterwards, so the founder's demonstration rounds stay untouched.
+ * Asking for the next step records nothing.
  *
  * Usage: SERVER_URL=https://... tsx scripts/test-environment/self-check.ts
  * Prints only results, never a code, token or PIN.
@@ -11,7 +14,10 @@ import { createDb } from "@/db/client";
 import { parseConfig } from "@/lib/config";
 import { createLinkCode } from "@/lib/phone-link";
 import { DEMO_CHILDREN, DEMO_PARENT_EMAIL } from "../../src/db/seed";
-import { openDemoRound, refuseUnlessTemporary } from "./prepare";
+import { openDemoRound, refuseUnlessTemporary, TUTOR_LEARNERS } from "./prepare";
+
+/** What the one button must recommend for each made-up learner (prepare.ts --learners). */
+const EXPECT_NEXT = { Lerato: ["checkup", "discover"], Sipho: ["journey", "teach"] } as const;
 
 const EXPECT = {
   en: ["116 ÷ 4 = 29", "29 × 7 = 203"],
@@ -104,6 +110,29 @@ async function main() {
           });
         });
       }
+    }
+
+    // The one button: different evidence, different next activity (GET next is read-only).
+    for (const [nickname, [kind, why]] of Object.entries(EXPECT_NEXT)) {
+      const made = TUTOR_LEARNERS.find((l) => l.nickname === nickname)!;
+      const child = await db.learnerProfile.findFirstOrThrow({
+        where: { nickname, guardianLinks: { some: { userId: parent.id } } },
+      });
+      const code = await createLinkCode(db, parent.id, [child.id]);
+      if (!code.ok) throw new Error("Could not make a link code.");
+      const linked = await call(base, "/device/link", undefined, { code: code.code });
+      const login = await call(base, "/session/login", String(linked.deviceToken ?? ""), {
+        childId: child.id,
+        pin: made.pin,
+      });
+      const session = String(login.sessionToken ?? "");
+      const next = (await call(base, "/next", session)) as {
+        next?: { kind?: string; why?: string };
+      };
+      if (next.next?.kind !== kind || next.next?.why !== why)
+        throw new Error(`${nickname}: the button gave ${JSON.stringify(next.next)}.`);
+      await call(base, "/session/logout", session, {});
+      console.log(`${nickname}: the Start learning button gives ${kind} (${why}).`);
     }
   } finally {
     await db.familyDevice.deleteMany({ where: { createdAt: { gte: started } } });

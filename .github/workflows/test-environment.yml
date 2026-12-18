@@ -113,6 +113,8 @@ jobs:
           npx prisma migrate deploy
           npx tsx scripts/db/seed.ts
           npx tsx scripts/test-environment/prepare.ts --password
+          # Made-up Grade 6 learners for the one "Start learning" button, and what it does for each.
+          npx tsx scripts/test-environment/prepare.ts --learners | tee /tmp/learners.md
       - run: npm run build
 
       - name: Start the app behind the password gate
@@ -205,12 +207,18 @@ jobs:
             echo "| Closes | $(sast "$end"), or when you cancel this run |"
             echo
             echo "**1. Get a link code.** Open the website in Safari. Browser password: user \`tester\`, your private test password."
-            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose Thabo and Anri, and keep the code on screen."
+            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose the learners (Lerato, Sipho, Marike, Thabo, Anri), and keep the code on screen."
             echo
             echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. On **Connect your account**, type the linking code and tap **Connect**."
             echo
-            echo "**3. Pick a learner.** Thabo (English, PIN 3579) or Anri (Afrikaans, PIN 1357)."
-            echo "Under **Carry on** (Gaan voort) the first round is the pens question then 3/4 of 20. Mark numbers to see the Smart Teaching Board."
+            echo "**3. Pick a learner.** On Home, tap the one big **Today's mission** button: the app chooses the activity from that learner's own made-up evidence."
+            echo
+            echo "| Learner | Language | PIN | The button opens |"
+            echo "|---|---|---|---|"
+            cat /tmp/learners.md
+            echo
+            echo "Link Lerato, Sipho, Marike and Thabo together on one code to compare them. When an activity ends, the next one adapts; close the app and come back to carry on."
+            echo "Smart Teaching Board: Thabo (English, PIN 3579) or Anri (Afrikaans, PIN 1357), **Practice Centre**, then **Carry on**: the pens question, then 3/4 of 20."
             echo
             echo "Made-up learners only. Everything is deleted when this run ends. To restart, see docs/test-environment.md."
           } >> "$GITHUB_STEP_SUMMARY"

@@ -55,6 +55,7 @@ import { GET as journeyView } from "@/app/api/mobile/v1/journeys/[sessionId]/rou
 import { POST as journeyAnswer } from "@/app/api/mobile/v1/journeys/[sessionId]/answer/route";
 import { POST as journeyHelp } from "@/app/api/mobile/v1/journeys/[sessionId]/help/route";
 import { POST as journeyLesson } from "@/app/api/mobile/v1/journeys/[sessionId]/lesson-done/route";
+import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { scriptedDxAnswer } from "@/diagnosis/checkup";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { seedCurriculum } from "@/db/seed";
@@ -711,5 +712,38 @@ describe("parent insights adapter (no phone route until parent sign-in, D2)", ()
       teachingEngine: false,
     });
     expect(off!.journeys).toEqual([]);
+  });
+});
+
+describe("phone 'Start learning' button (GET next)", () => {
+  it("names one activity from the child's own evidence, then follows the check-up it started", async () => {
+    const kid = await phoneChild();
+    const skill = await fractions();
+    const first = await nextRoute(get(kid.token));
+    expect(first.status).toBe(200);
+    const a = await first.json();
+    noSecrets(a);
+    expect(a.next).toMatchObject({ kind: "checkup", topicId: skill.topicId, why: "discover" });
+    expect(a.showsDraft).toBe(true);
+
+    // Opening it through the existing check-up route; the button then carries on with it.
+    expect((await checkupStart(post(kid.token, { topicId: skill.topicId }))).status).toBe(201);
+    const b = await (await nextRoute(get(kid.token))).json();
+    expect(b.next).toMatchObject({ kind: "checkup", resume: true });
+
+    // A brother or sister's button is about their own evidence only.
+    const sib = await siblingOf(kid.parentId);
+    const c = await (await nextRoute(get(sib.token))).json();
+    expect(c.next).toMatchObject({ kind: "checkup", why: "discover" });
+  });
+
+  it("needs a signed-in child, offers nothing with drafts off, and is closed in production", async () => {
+    expect((await nextRoute(new Request(URL_))).status).toBe(401);
+    const kid = await phoneChild();
+    state.allowDraft = false;
+    const off = await (await nextRoute(get(kid.token))).json();
+    expect(off).toMatchObject({ next: { kind: "none" }, skillName: null, showsDraft: false });
+    state.production = true;
+    expect((await nextRoute(get(kid.token))).status).toBe(404);
   });
 });
