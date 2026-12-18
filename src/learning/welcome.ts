@@ -209,21 +209,31 @@ export async function welcomeGame(db: Db, learner: Learner, now = new Date()) {
   const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
   const attempts = await db.attempt.findMany({
     where: { learnerProfileId: learner.id, answeredAt: { gte: since } },
-    select: { isCorrect: true, answeredAt: true, practiceSession: { select: { topicId: true } } },
+    select: {
+      isCorrect: true,
+      answeredAt: true,
+      practiceSession: {
+        select: { topicId: true, topic: { select: { subject: { select: { code: true } } } } },
+      },
+    },
     orderBy: { answeredAt: "asc" },
   });
   if (attempts.length === 0) return null;
-  const topics = new Map<string, { wrong: number; last: number }>();
+  const topics = new Map<string, { wrong: number; last: number; subjectCode: string }>();
   for (const a of attempts) {
-    const t = topics.get(a.practiceSession.topicId) ?? { wrong: 0, last: 0 };
+    const t = topics.get(a.practiceSession.topicId) ?? {
+      wrong: 0,
+      last: 0,
+      subjectCode: a.practiceSession.topic.subject.code,
+    };
     if (!a.isCorrect) t.wrong += 1;
     t.last = a.answeredAt.getTime();
     topics.set(a.practiceSession.topicId, t);
   }
-  const [topicId] = [...topics.entries()].sort(
+  const [topicId, t] = [...topics.entries()].sort(
     (a, b) => b[1].wrong - a[1].wrong || b[1].last - a[1].last,
   )[0];
-  return { topicId };
+  return { topicId, subjectCode: t.subjectCode };
 }
 
 /** The welcome is over (the child may still look around). Safe to send twice. */

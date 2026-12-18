@@ -30,9 +30,11 @@ export default function Welcome({
   onBuddy,
   onDone,
   onExpired,
+  pizzaShop,
+  onPizzaShop,
 }) {
   const w = words(lang);
-  const [step, setStep] = useState("buddy");
+  const [step, setStep] = useState(welcome.resumeAt || "buddy");
   const [line, setLine] = useState(0);
   const [buddyId, setBuddyId] = useState(welcome.avatarKey || "lion");
   const [enjoys, setEnjoys] = useState(welcome.enjoys);
@@ -85,8 +87,11 @@ export default function Welcome({
 
   const startGame = () =>
     run(async () => {
-      const topicId = gameTopic(await api.welcomeGame(token));
-      if (!topicId) return setStep("tour");
+      const game = gameTopic(await api.welcomeGame(token));
+      if (!game) return setStep("tour");
+      // Maths: the Learners World game, the Pizza Shop (founder, 18 December 2026).
+      if (game.subjectCode === "MATH" && pizzaShop) return onPizzaShop();
+      const topicId = game.topicId;
       let r;
       try {
         r = await api.startPuzzles(token, topicId);

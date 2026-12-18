@@ -7,10 +7,15 @@ test("pizza preview entry and production gate", () => {
   assert.match(read("App.js"), /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"\s*\? require\("\.\/PizzaShopPreview"\)/);
   assert.match(read("DiaryPreviewLauncher.js"), /Play Pizza Shop/);
   const live = read("LiveLearner.js");
-  assert.match(live, /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1"\s*\? require\("\.\/PizzaShopPreview"\)/);
+  // Founder, 18 December 2026: every learner sees the Pizza Shop where the test environment turns it on;
+  // production builds set neither flag and leave it out.
+  assert.match(
+    live,
+    /process\.env\.EXPO_PUBLIC_PREVIEW_TOOLS === "1" \|\| process\.env\.EXPO_PUBLIC_PIZZA_SHOP === "1"\s*\? require\("\.\/PizzaShopPreview"\)/,
+  );
   assert.match(live, /page === "world" && PizzaShopPreview/);
   assert.match(live, /onPress=\{\(\) => setPage\("pizza-preview"\)\}/);
-  assert.match(live, /<PizzaShopPreview onClose=\{\(\) => setPage\("world"\)\} \/>/);
+  assert.match(live, /<PizzaShopPreview onClose=\{\(\) => setPage\(welcome \? "welcome" : "world"\)\} \/>/);
   assert.equal((live.match(/<PizzaShopPreview\b/g) || []).length, 1);
 });
 test("pizza preview has no native bridge or external navigation", () => {

@@ -132,3 +132,12 @@ the opening time plus about 3 minutes of setup.
 | `scripts/test-environment/gate.mjs`                 | Password gate in front of the website                |
 | `scripts/test-environment/self-check.ts`            | End-to-end check through the public address          |
 | `scripts/test-environment/test-environment.test.ts` | Safety tests for the above                           |
+
+## Pizza Shop for every learner (founder, 18 December 2026)
+
+In this test environment every learner sees the Pizza Shop in Learners World (flag `EXPO_PUBLIC_PIZZA_SHOP=1`,
+set only in `test-environment.yml`). A new child's welcome opens it straight after the first questions when the
+topic they got most wrong is maths; for other subjects the welcome opens practice puzzles as before. Closing the
+Pizza Shop returns the child to the welcome's look around. It is still the playtest: it gives no rewards and
+records nothing. Production builds set neither flag, so the Pizza Shop stays out of them until its review items
+are cleared and the founder approves.

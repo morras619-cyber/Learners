@@ -114,10 +114,11 @@ function firstActivity(data) {
   return { kind: f.kind, topicId: f.topicId };
 }
 
-/** The game's topic, or null. */
+/** The game's topic and subject, or null. */
 function gameTopic(data) {
   const g = data && data.version === 1 ? data.game : null;
-  return g && typeof g.topicId === "string" ? g.topicId : null;
+  if (!g || typeof g.topicId !== "string") return null;
+  return { topicId: g.topicId, subjectCode: typeof g.subjectCode === "string" ? g.subjectCode : null };
 }
 
 module.exports = { MAX_PICKS, WORDS, words, togglePick, welcomeReply, firstActivity, gameTopic };

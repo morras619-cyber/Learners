@@ -17,8 +17,12 @@ import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 const { welcomeReply } = require("./welcomeFlow.cjs");
+// The Pizza Shop playtest: in preview builds and the test environment (founder, 18 December 2026:
+// every learner sees it in Learners World); left out of production builds until it is reviewed.
 const PizzaShopPreview =
-  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" ? require("./PizzaShopPreview").default : null;
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" || process.env.EXPO_PUBLIC_PIZZA_SHOP === "1"
+    ? require("./PizzaShopPreview").default
+    : null;
 
 export default function LiveLearner({
   api,
@@ -90,7 +94,7 @@ export default function LiveLearner({
   const showLandscape = page === "learn" && atPracticeRoot && !practice && isRealArtwork(landscape);
   const selected = centres.find((item) => item[0] === page);
   if (page === "pizza-preview" && PizzaShopPreview)
-    return <PizzaShopPreview onClose={() => setPage("world")} />;
+    return <PizzaShopPreview onClose={() => setPage(welcome ? "welcome" : "world")} />;
   return (
     <PageScene
       home={page === "home"}
@@ -165,6 +169,12 @@ export default function LiveLearner({
                   nickname={profile.nickname}
                   welcome={welcome}
                   onBuddy={setBuddyKey}
+                  pizzaShop={!!PizzaShopPreview}
+                  onPizzaShop={() => {
+                    // Back from the game, the welcome carries on with the look around.
+                    setWelcome({ ...welcome, resumeAt: "tour" });
+                    setPage("pizza-preview");
+                  }}
                   onExpired={onExpired}
                   onDone={() => {
                     setWelcome(null);

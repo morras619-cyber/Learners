@@ -46,7 +46,11 @@ test("first questions and the game are what the server names, nothing else", () 
   });
   assert.equal(firstActivity({ version: 1, first: { kind: "exam", topicId: "t1" } }), null);
   assert.equal(firstActivity({ version: 1, first: null }), null);
-  assert.equal(gameTopic({ version: 1, game: { topicId: "t2" } }), "t2");
+  assert.deepEqual(gameTopic({ version: 1, game: { topicId: "t2", subjectCode: "MATH" } }), {
+    topicId: "t2",
+    subjectCode: "MATH",
+  });
+  assert.deepEqual(gameTopic({ version: 1, game: { topicId: "t2" } }), { topicId: "t2", subjectCode: null });
   assert.equal(gameTopic({ version: 1, game: null }), null);
 });
 

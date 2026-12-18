@@ -224,6 +224,7 @@ describe("the child's welcome", () => {
       });
     expect((await (await gameRoute(get(kid.token))).json()).game).toEqual({
       topicId: fr.topicId,
+      subjectCode: "MATH",
     });
   });
 

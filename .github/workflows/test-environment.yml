@@ -145,13 +145,20 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
       - name: Install the phone app
         working-directory: mobile
-        run: npm ci
+        run: |
+          set -euo pipefail
+          npm ci
+          # Founder (18 December 2026): every test learner sees the Pizza Shop in Learners World.
+          # The audited game file is checked by its fingerprint; the production build still leaves it out.
+          npx expo install react-native-webview --npm
+          python3 ../scripts/prepare-pizza-preview.py
 
       - name: Start the app for Expo Go (behind the second tunnel)
         id: expo
         working-directory: mobile
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          EXPO_PUBLIC_PIZZA_SHOP: "1"
           # Founder approval (18 December 2026): sign the app in to the founder's Expo account so
           # Expo Go opens it while signed in. Only this step sees the token.
           EXPO_TOKEN: ${{ secrets.Expo }}
@@ -160,7 +167,7 @@ jobs:
           set -euo pipefail
           export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
           export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
-          # Production mode, as learners would run it: preview-only code (Pizza Shop, its WebView) is left out.
+          # Production mode, as learners would run it; the Pizza Shop playtest is the one preview part let in.
           nohup npx expo start --go --no-dev --minify --port 8081 > /tmp/expo.log 2>&1 &
           pid=$!
           echo "EXPO_PID=$pid" >> "$GITHUB_ENV"
@@ -178,7 +185,8 @@ jobs:
           curl -fsS --max-time 300 -o /tmp/bundle.js "$launch" || { tail -60 /tmp/expo.log; exit 1; }
           echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
           grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
-          if grep -q -E 'WRAGGIES_PIZZA_PREVIEW_ONLY|LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          if grep -q -E 'LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          grep -q WRAGGIES_PIZZA_PREVIEW_ONLY /tmp/bundle.js || { echo "Pizza Shop missing from the bundle."; exit 1; }
           url="exps://$host"
           echo "address=$url" >> "$GITHUB_OUTPUT"
           start=$(date -u +%s)
