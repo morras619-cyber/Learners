@@ -1,0 +1,219 @@
+# Wraggies temporary test environment (docs/test-environment.md).
+# A private, throwaway copy of the app for the founder's phone: its own empty database inside this
+# runner, made-up learners only, the real backend, a Cloudflare quick tunnel for the server and an
+# Expo Go tunnel for the app. Everything disappears when the run ends or is cancelled.
+# It never connects to the hosted database or the website hosting, and imports nothing there.
+name: Wraggies test environment
+on:
+  # From the phone: edit and commit .github/test-environment-request on the candidate branch.
+  push:
+    branches: [wraggies-unified-candidate]
+    paths: [".github/test-environment-request"]
+  # "Run workflow" button (shown by GitHub once this file is also on the default branch).
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to keep it open"
+        type: choice
+        options: ["30", "60", "90"]
+        default: "60"
+      branch:
+        description: "Branch to test"
+        default: wraggies-unified-candidate
+permissions:
+  contents: read
+concurrency:
+  # One environment at a time: a new request stops the one before it.
+  group: wraggies-test-environment
+  cancel-in-progress: true
+env:
+  TEST_ENVIRONMENT: temporary
+  APP_ENV: preview
+  ALLOW_DRAFT_CONTENT: "true"
+  TEACHING_ENGINE: "true"
+  MAIL_TRANSPORT: memory
+  DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv
+  CLOUDFLARED_IMAGE: cloudflare/cloudflared:2026.12.1@sha256:f982e967f083fdb1c6da08954f21e839e117c269f914ec84bfb364f944788cc7
+jobs:
+  environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: learners
+          POSTGRES_PASSWORD: learners_dev_password
+          POSTGRES_DB: learners_testenv
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U learners" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
+
+      - name: Private password and run settings (never printed)
+        env:
+          PASSWORD: ${{ secrets.TEST_ENVIRONMENT_PASSWORD }}
+          MINUTES: ${{ inputs.minutes || '60' }}
+          BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+          secret() { node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'; }
+          if [ "${#PASSWORD}" -ge 12 ]; then
+            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
+          else
+            # No password saved yet: run every check with a random password nobody knows, then stop.
+            PASSWORD=$(secret)
+            echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
+          fi
+          AUTH=$(secret)
+          echo "::add-mask::$PASSWORD"
+          echo "::add-mask::$AUTH"
+          echo "TEST_ENVIRONMENT_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$AUTH" >> "$GITHUB_ENV"
+          echo "MINUTES=$MINUTES" >> "$GITHUB_ENV"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          echo "COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Start the server tunnel (Cloudflare quick tunnel, no account)
+        run: |
+          set -euo pipefail
+          docker run -d --name wraggies-tunnel --network host "$CLOUDFLARED_IMAGE" \
+            tunnel --no-autoupdate --url http://127.0.0.1:8080 > /dev/null
+          for i in $(seq 1 60); do
+            url=$(docker logs wraggies-tunnel 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | head -1 || true)
+            [ -n "$url" ] && break
+            sleep 2
+          done
+          test -n "$url" || { docker logs wraggies-tunnel; exit 1; }
+          echo "Server address: $url"
+          echo "SERVER_URL=$url" >> "$GITHUB_ENV"
+          echo "APP_URL=$url" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Throwaway database in this runner (migrations, content, made-up family)
+        run: |
+          set -euo pipefail
+          npx prisma migrate deploy
+          npx tsx scripts/db/seed.ts
+          npx tsx scripts/test-environment/prepare.ts --password
+      - run: npm run build
+
+      - name: Start the app behind the password gate
+        run: |
+          set -euo pipefail
+          nohup npx next start -p 3000 > /tmp/app.log 2>&1 &
+          echo "APP_PID=$!" >> "$GITHUB_ENV"
+          nohup node scripts/test-environment/gate.mjs 8080 3000 > /tmp/gate.log 2>&1 &
+          echo "GATE_PID=$!" >> "$GITHUB_ENV"
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SERVER_URL/api/mobile/v1/profile" || true)
+            [ "$code" = "401" ] && break
+            sleep 2
+          done
+          [ "$code" = "401" ] || { tail -50 /tmp/app.log; exit 1; }
+          echo "App reachable through the public address (phone API answers 401 without a token)."
+
+      - name: Self-check through the public address (link, PIN, board EN and AF)
+        run: |
+          set -euo pipefail
+          npx tsx scripts/test-environment/self-check.ts
+          npx tsx scripts/test-environment/prepare.ts --rounds
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install the phone app
+        working-directory: mobile
+        run: npm ci
+
+      - name: Start the Expo Go tunnel
+        id: expo
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.Expo }}
+          EXPO_UNSTABLE_TUNNEL_V2: "1"
+          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          CI: "1"
+        run: |
+          set -euo pipefail
+          export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
+          nohup npx expo start --go --tunnel --port 8081 > /tmp/expo.log 2>&1 &
+          pid=$!
+          echo "EXPO_PID=$pid" >> "$GITHUB_ENV"
+          url=""
+          for i in $(seq 1 90); do
+            kill -0 "$pid" 2>/dev/null || { cat /tmp/expo.log; exit 1; }
+            url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const u=new URL(JSON.parse(s).launchAsset.url);if(u.hostname.endsWith(".on.expo.app")||u.hostname.endsWith(".exp.direct"))console.log((u.protocol==="https:"?"exps://":"exp://")+u.host)}catch{}})' || true)
+            [ -n "$url" ] && break
+            sleep 2
+          done
+          test -n "$url" || { cat /tmp/expo.log; exit 1; }
+          echo "address=$url" >> "$GITHUB_OUTPUT"
+          start=$(date -u +%s)
+          end=$((start + MINUTES * 60))
+          echo "END=$end" >> "$GITHUB_ENV"
+          sast() { TZ=Africa/Johannesburg date -d "@$1" '+%H:%M on %a %d %b (SAST)'; }
+          if [ "$SELF_CHECK_ONLY" = "1" ]; then
+            {
+              echo "## Wraggies test environment: every check passed, not opened"
+              echo
+              echo "Commit \`$COMMIT\` ($BRANCH). Server tunnel, app, self-check (link, PIN, board in English and Afrikaans) and the Expo Go link all worked."
+              echo "No private password is saved, so nobody could sign in, and the run stops here."
+              echo "Save one as the repository secret **TEST_ENVIRONMENT_PASSWORD** (12+ characters), then start again (docs/test-environment.md)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## Wraggies test environment is open"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Expo Go link (copy into Safari) | \`$url\` |"
+            echo "| Website (parent sign-in, link a phone) | $SERVER_URL |"
+            echo "| Commit | \`$COMMIT\` ($BRANCH) |"
+            echo "| Opened | $(sast "$start") |"
+            echo "| Closes | $(sast "$end"), or when you cancel this run |"
+            echo
+            echo "**1. Get a link code.** Open the website in Safari. Browser password: user \`tester\`, your private test password."
+            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose Thabo and Anri, and keep the code on screen."
+            echo
+            echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. On **Connect your account**, type the linking code and tap **Connect**."
+            echo
+            echo "**3. Pick a learner.** Thabo (English, PIN 3579) or Anri (Afrikaans, PIN 1357)."
+            echo "Under **Carry on** (Gaan voort) the first round is the pens question then 3/4 of 20. Mark numbers to see the Smart Teaching Board."
+            echo
+            echo "Made-up learners only. Everything is deleted when this run ends. To restart, see docs/test-environment.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Open · ${{ steps.expo.outputs.address }}"
+        if: env.SELF_CHECK_ONLY != '1'
+        run: |
+          set -euo pipefail
+          echo "Expo Go link: ${{ steps.expo.outputs.address }}"
+          echo "Server: $SERVER_URL"
+          while [ "$(date -u +%s)" -lt "$END" ]; do
+            for pid in "$APP_PID" "$GATE_PID" "$EXPO_PID"; do
+              kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log; exit 1; }
+            done
+            docker inspect -f '{{.State.Running}}' wraggies-tunnel | grep -q true || { echo "Tunnel stopped."; exit 1; }
+            sleep 20
+          done
+          echo "Time is up: closing."
+
+      - name: Close everything
+        if: always()
+        run: |
+          for pid in "${EXPO_PID:-}" "${GATE_PID:-}" "${APP_PID:-}"; do
+            [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
+          done
+          docker rm -f wraggies-tunnel > /dev/null 2>&1 || true
+          echo "Closed. The runner, its database and both tunnels are deleted with it."

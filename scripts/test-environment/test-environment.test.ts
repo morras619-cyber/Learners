@@ -1,0 +1,83 @@
+import { readFileSync } from "node:fs";
+import type { AddressInfo } from "node:net";
+import http from "node:http";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { allowed, startGate } from "./gate.mjs";
+import { refuseUnlessTemporary } from "./prepare";
+
+const PASSWORD = "a-long-private-test-password";
+const basic = (u: string, p: string) => `Basic ${Buffer.from(`${u}:${p}`).toString("base64")}`;
+
+describe("test environment setup refuses anything but a local throwaway database", () => {
+  const ok = {
+    TEST_ENVIRONMENT: "temporary",
+    DATABASE_URL: "postgresql://learners:x@localhost:5432/learners_test",
+    TEST_ENVIRONMENT_PASSWORD: PASSWORD,
+  };
+  it("runs for a database on this machine", () => {
+    expect(refuseUnlessTemporary(ok)).toBe(PASSWORD);
+  });
+  it("refuses a hosted database, a Vercel build, a missing switch or a short password", () => {
+    const neon = "postgresql://u:p@ep-example.eu-central-1.aws.neon.tech/neondb";
+    expect(() => refuseUnlessTemporary({ ...ok, DATABASE_URL: neon })).toThrow(/not on this/);
+    expect(() => refuseUnlessTemporary({ ...ok, VERCEL: "1" })).toThrow(/Vercel/);
+    expect(() => refuseUnlessTemporary({ ...ok, TEST_ENVIRONMENT: undefined })).toThrow();
+    expect(() => refuseUnlessTemporary({ ...ok, TEST_ENVIRONMENT_PASSWORD: "short" })).toThrow();
+  });
+});
+
+describe("password gate", () => {
+  it("lets the phone API through and asks for the password everywhere else", () => {
+    expect(allowed("/api/mobile/v1/children", undefined, PASSWORD)).toBe(true);
+    expect(allowed("/", undefined, PASSWORD)).toBe(false);
+    expect(allowed("/signup", basic("tester", "wrong-password-xx"), PASSWORD)).toBe(false);
+    expect(allowed("/api/auth/sign-in", undefined, PASSWORD)).toBe(false);
+    expect(allowed("/api/mobile/v2/x", undefined, PASSWORD)).toBe(false);
+    expect(allowed("/", basic("tester", PASSWORD), PASSWORD)).toBe(true);
+  });
+
+  let app: http.Server;
+  let gate: http.Server;
+  let seen: http.IncomingHttpHeaders | undefined;
+  const port = (s: http.Server) => (s.address() as AddressInfo).port;
+  beforeAll(async () => {
+    app = http.createServer((req, res) => {
+      seen = req.headers;
+      res.end("app:" + req.url);
+    });
+    await new Promise<void>((r) => app.listen(0, "127.0.0.1", () => r()));
+    gate = await startGate({ listenPort: 0, appPort: port(app), password: PASSWORD });
+  });
+  afterAll(() => {
+    gate.close();
+    app.close();
+  });
+  const get = (path: string, auth?: string) =>
+    fetch(`http://127.0.0.1:${port(gate)}${path}`, {
+      headers: auth ? { authorization: auth } : {},
+    });
+
+  it("forwards allowed requests and never passes the gate password to the app", async () => {
+    const page = await get("/", basic("tester", PASSWORD));
+    expect(await page.text()).toBe("app:/");
+    expect(seen?.authorization).toBeUndefined();
+    const phone = await get("/api/mobile/v1/children", "Bearer device-token");
+    expect(await phone.text()).toBe("app:/api/mobile/v1/children");
+    expect(seen?.authorization).toBe("Bearer device-token");
+  });
+  it("refuses pages without the password", async () => {
+    const res = await get("/");
+    expect(res.status).toBe(401);
+    expect(res.headers.get("www-authenticate")).toMatch(/^Basic/);
+  });
+});
+
+describe("test environment workflow", () => {
+  const wf = readFileSync(".github/workflows/test-environment.yml", "utf8");
+  it("never reaches the hosted database or Vercel and keeps one run at a time", () => {
+    expect(wf).not.toMatch(/neon|vercel|DATABASE_URL_UNPOOLED|secrets\.DATABASE/i);
+    expect(wf).toMatch(/cancel-in-progress: true/);
+    expect(wf).toMatch(/DATABASE_URL: postgresql:\/\/learners:[^@]+@localhost:5432\//);
+    expect(wf).toMatch(/TEST_ENVIRONMENT: temporary/);
+  });
+});

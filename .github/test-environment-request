@@ -1,0 +1,6 @@
+Wraggies test environment request.
+To open a new test environment from your phone: edit this file, change the line below to
+anything new (for example today's date and time), and commit it straight to
+wraggies-unified-candidate. See docs/test-environment.md.
+
+request: first run
