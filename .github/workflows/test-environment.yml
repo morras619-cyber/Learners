@@ -150,6 +150,9 @@ jobs:
         working-directory: mobile
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          # Founder approval (18 December 2026): sign the app in to the founder's Expo account so
+          # Expo Go opens it while signed in. Only this step sees the token.
+          EXPO_TOKEN: ${{ secrets.Expo }}
           CI: "1"
         run: |
           set -euo pipefail

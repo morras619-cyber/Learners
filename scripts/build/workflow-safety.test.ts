@@ -83,7 +83,11 @@ describe("GitHub workflows cannot reach secrets or the hosted database from isol
       // Founder-approved WUI2 exception (18 December 2026): the temporary test environment alone may
       // read exactly one secret, TEST_ENVIRONMENT_PASSWORD, which opens only throwaway environments.
       if (w.file === "test-environment.yml") {
-        expect(w.text.match(/secrets\.[A-Za-z_]+/g)).toEqual(["secrets.TEST_ENVIRONMENT_PASSWORD"]);
+        // Founder approval (18 December 2026): also the Expo token, so Expo Go opens it signed in.
+        expect([...new Set(w.text.match(/secrets\.[A-Za-z_]+/g))].sort()).toEqual([
+          "secrets.Expo",
+          "secrets.TEST_ENVIRONMENT_PASSWORD",
+        ]);
         continue;
       }
       for (const [name, settings] of triggers(w.text)) {
