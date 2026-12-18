@@ -721,6 +721,12 @@ model LearnerProfile {
   homeLanguage      String    @default("en") // "en" or "af" (CHECK): Home Language subject; the other is First Additional Language
   artForms          String[]  @default([]) // Grade 7 only: the two Creative Arts subjects taken (CHECK); empty = not chosen
   missionsOn        Boolean   @default(true) // parent's switch: show "Today's adventure" (Stage 32)
+  /// The child's own welcome (founder, 18 December 2026). What the child SAYS, by tapping subject
+  /// cards: never evidence of what they can do (src/learning/welcome.ts). Subject codes, at most 3
+  /// each (CHECK), no free text.
+  saysEnjoys        String[]  @default([])
+  saysHard          String[]  @default([])
+  welcomedAt        DateTime? // the child finished the welcome; null = not yet
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 

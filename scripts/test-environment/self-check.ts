@@ -131,8 +131,14 @@ async function main() {
       };
       if (next.next?.kind !== kind || next.next?.why !== why)
         throw new Error(`${nickname}: the button gave ${JSON.stringify(next.next)}.`);
+      // Only the new learner gets the welcome.
+      const hello = (await call(base, "/welcome", session)) as { needed?: boolean };
+      if (hello.needed !== (made.evidence === "new"))
+        throw new Error(`${nickname}: the welcome is ${hello.needed ? "on" : "off"}.`);
       await call(base, "/session/logout", session, {});
-      console.log(`${nickname}: the Start learning button gives ${kind} (${why}).`);
+      console.log(
+        `${nickname}: welcome ${hello.needed ? "on" : "off"}; the button gives ${kind} (${why}).`,
+      );
     }
   } finally {
     await db.familyDevice.deleteMany({ where: { createdAt: { gte: started } } });

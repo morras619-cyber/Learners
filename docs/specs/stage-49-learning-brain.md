@@ -884,3 +884,34 @@ Path to interpretable knowledge tracing (not built, not active):
   it helps children learn.
 - Any switch-on needs founder approval after a review with real (consented) evidence. No paid
   runtime AI service.
+
+## 22. What the child says: the welcome (founder, 18 December 2026)
+
+A new child (Grade 4 and up; Grades 1-3 wait for read-aloud) picks a buddy, taps up to three
+subjects they enjoy and up to three that feel hard, answers a few questions, plays a game on the
+topic with the most wrong answers, sees around the app and is invited back tomorrow
+(`src/learning/welcome.ts`, `mobile/Welcome.js`).
+
+**How the picks feed the Brain (the founder's question: how many points is a pick worth?).** The
+Brain does not add points; it weighs answers with how sure it is. A pick is worth **zero
+evidence**, on purpose: a child may tap a subject for fun, out of shyness, or because a friend
+finds it hard. Instead a pick decides **where to look first**, and the answers decide the rest:
+
+| The child says      | The answers show | The Brain                              |
+| ------------------- | ---------------- | -------------------------------------- |
+| feels hard          | a difficulty     | teaches it (because of the answers)    |
+| feels hard          | it goes well     | claims nothing; keeps looking as usual |
+| nothing / enjoys it | a difficulty     | still teaches it: the evidence wins    |
+
+That is how day one already gives an indication without guessing: the first questions go where
+the child points (the Grade 6 fractions check-up when maths is picked; otherwise practice in that
+subject, which gives right or wrong but no mix-up claims). The tutor's one button orders its
+check-up topics the same way. More than three picks is refused, so "everything is hard" is not a
+pick. The parent sees the picks as "What the child told us", with the note that it is not a
+result. Stored: `saysEnjoys`, `saysHard`, `welcomedAt` (docs/data-inventory.md).
+
+Later, and only offline in shadow (section 21): a knowledge-tracing model may try a pick as a
+small starting guess for a skill, and must show on recorded data that it predicts better than
+ignoring it before anyone proposes switching it on. Comparing what children say with what their
+answers show (over- or under-confidence) is a possible later parent insight; it needs
+educational review first.

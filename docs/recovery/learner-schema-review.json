@@ -1,7 +1,7 @@
 {
   "note": "Founder principle 7 (17 December 2026): a change to learner data structures (the app schema) triggers a review of recovery and data-preservation procedures. Checked by src/db/learner-schema-review.test.ts. Update blocks/digest/reviewedOn only together with a new review below.",
   "blocks": 51,
-  "digest": "7f3c9426e06dc3414c52859c2454edb6d1f5f7ab25d6c5eabf95e613bebd2048",
-  "reviewedOn": "2026-12-17",
-  "review": "Baseline: the app schema as of the CRA5E.3 release candidate (37 migrations). Recovery reviewed in CRA5E.3.4: full backup and restore rehearsed on PostgreSQL 17 with made-up data (docs/specs/cra5e3-execution-safety.md section 4, evidence/recovery-pg17.txt); the release candidate changes no app (learner) table; export/delete and docs/data-inventory.md unchanged by it."
+  "digest": "6f9d67ea61ecbdab26401c6bd5357da83acdc4dd5e07a2bd3f0c849172ebb953",
+  "reviewedOn": "2026-12-18",
+  "review": "Welcome (founder, 18 December 2026; migration 20270520090000_learner_welcome): three new columns on learner_profiles (saysEnjoys, saysHard: up to three subject codes each, CHECK; welcomedAt). Additive only, with defaults: no existing row or attempt changes and no backfill. Backup/restore: ordinary columns, carried by the same pg_dump/pg_restore procedure (docs/specs/cra5e3-execution-safety.md section 4); no new table, sequence or role. Export: all three added to the child data download (src/lib/child-data.ts). Delete: they live on the profile row, removed with it. Data inventory: three rows added. Rollback: drop the constraint learner_profiles_says_check and the three columns; older code never reads them. Not applied to any hosted database. Previous review: CRA5E.3 baseline of 17 December 2026 (51 blocks)."
 }

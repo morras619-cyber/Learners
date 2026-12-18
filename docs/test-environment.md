@@ -86,12 +86,12 @@ start; the first full run on 18 December 2026 took under 2½ minutes), and open 
    app asks the server what this learner needs next, from their own made-up evidence, and opens
    it. When it ends, the next activity adapts; close the app and come back to carry on.
 
-   | Learner | Language  | PIN  | The button opens                                                  |
-   | ------- | --------- | ---- | ----------------------------------------------------------------- |
-   | Lerato  | English   | 2580 | a short discovery check-up (new learner)                          |
-   | Sipho   | English   | 1470 | teaching: a lesson, then questions alone, then practice with help |
-   | Marike  | Afrikaans | 3690 | the same as Sipho, in Afrikaans                                   |
-   | Thabo   | English   | 3579 | the next planned step from the demo history                       |
+   | Learner | Language  | PIN  | The button opens                                                                               |
+   | ------- | --------- | ---- | ---------------------------------------------------------------------------------------------- |
+   | Lerato  | English   | 2580 | the welcome (a new learner): pick a buddy and subjects, a few questions, a game, a look around |
+   | Sipho   | English   | 1470 | teaching: a lesson, then questions alone, then practice with help                              |
+   | Marike  | Afrikaans | 3690 | the same as Sipho, in Afrikaans                                                                |
+   | Thabo   | English   | 3579 | the next planned step from the demo history                                                    |
 
    The run's Summary repeats this table as the server works it out. All PINs are made up and
    only work on a phone the parent linked. Anri (Afrikaans, PIN 1357) is Grade 4: her button

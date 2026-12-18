@@ -22,6 +22,7 @@ import { LEVELS } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
 import { createSession, templateVariant } from "@/practice/session";
 import { createChild } from "@/lib/learners";
+import { needsWelcome } from "@/learning/welcome";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { mixUpBlocked, mixUpKinds } from "@/learning/packs/grade6-fractions";
 import checkKinds from "../../data/engine/grade6-fractions-check-kinds.json";
@@ -228,6 +229,17 @@ async function main() {
           if (l.evidence === "mix-up") await seedLikelyMixUp(db, child.id, opts.now);
         }
       }
+      // Only the new learner gets the welcome; everyone else has already met their buddy.
+      await db.learnerProfile.updateMany({
+        where: {
+          guardianLinks: { some: { userId: parent.id } },
+          nickname: {
+            notIn: TUTOR_LEARNERS.filter((l) => l.evidence === "new").map((l) => l.nickname),
+          },
+          welcomedAt: null,
+        },
+        data: { welcomedAt: opts.now },
+      });
       // What the button does now, for every Grade 6 learner in the demo family.
       const sixes = await db.learnerProfile.findMany({
         where: { gradeNumber: 6, guardianLinks: { some: { userId: parent.id } } },
@@ -235,11 +247,14 @@ async function main() {
       });
       for (const c of sixes) {
         const next = await tutorNextStep(db, c, opts);
+        const hello = (await needsWelcome(db, c, opts.now))
+          ? "the welcome (buddy, subject picks, a few questions, a game, a look around), then "
+          : "";
         const pin = [...TUTOR_LEARNERS, ...DEMO_LEARNER_PINS].find(
           (x) => x.nickname === c.nickname,
         )?.pin;
         console.log(
-          `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${describeStep(next)} |`,
+          `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${hello}${describeStep(next)} |`,
         );
       }
     }

@@ -38,6 +38,12 @@ const cases = [
     { index: 0, marks: ["q1", "q2"], next: 0 },
   ],
   ["next", [child], "GET", "/next", child],
+  ["welcome", [child], "GET", "/welcome", child],
+  ["welcomePicks", [child, { hard: [] }], "POST", "/welcome", child, { hard: [] }],
+  ["welcomeFirst", [child], "GET", "/welcome/first", child],
+  ["welcomeGame", [child], "GET", "/welcome/game", child],
+  ["welcomeDone", [child], "POST", "/welcome/done", child, {}],
+  ["startPuzzles", [child, id], "POST", "/practice/puzzles", child, { topicId: id }],
   ["topicSteps", [child, id], "GET", "/topics/" + id + "/steps", child],
   ["startCheckup", [child, id], "POST", "/checkups", child, { topicId: id }],
   [

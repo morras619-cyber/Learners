@@ -111,6 +111,12 @@ function createMobileApi(base, fetcher = fetch) {
     boardPractice: (token, id, body) =>
       call("/practice/" + encodeURIComponent(id) + "/board", token, body),
     next: (token) => call("/next", token),
+    welcome: (token) => call("/welcome", token),
+    welcomePicks: (token, picks) => call("/welcome", token, picks),
+    welcomeFirst: (token) => call("/welcome/first", token),
+    welcomeGame: (token) => call("/welcome/game", token),
+    welcomeDone: (token) => call("/welcome/done", token, {}),
+    startPuzzles: (token, topicId) => call("/practice/puzzles", token, { topicId }),
     topicSteps: (token, id) => call("/topics/" + encodeURIComponent(id) + "/steps", token),
     startCheckup: (token, topicId) => call("/checkups", token, { topicId }),
     startLearningStep: (token, topicId, skillId, kind) =>

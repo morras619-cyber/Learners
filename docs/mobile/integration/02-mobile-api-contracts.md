@@ -556,6 +556,20 @@ Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` wit
 
 The phone decides nothing: every route it opens checks everything again. `skillName` is in the child's language. The tutor never reads the `mastery` table. No label such as "needs help", no score.
 
+### The child's welcome (built 18 December 2026; session token)
+
+Source: `src/lib/mobile-welcome.ts` and `src/learning/welcome.ts`; tests: `src/lib/mobile-welcome.db.test.ts`. Closed in production (404).
+
+| Route                                    | Reply                                                                                                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET welcome`                            | `{ version: 1, needed, subjects: [{code, name}], said: {avatarKey, enjoys, hard} \| null }`. `needed`: Grade 4 or above, not finished, and new (never practised, or added in the last 7 days) |
+| `POST welcome {avatarKey, enjoys, hard}` | `{ version: 1, saved: true }`; 400 for anything but the child's own subject codes, at most 3 each, no repeats, no other fields                                                                |
+| `GET welcome/first`                      | `{ version: 1, first: {kind: "checkup" \| "practice", topicId, subjectCode} \| null }`: open it with `POST checkups` or `POST practice`                                                       |
+| `GET welcome/game`                       | `{ version: 1, game: {topicId} \| null }`: today's topic with the most wrong answers; open `POST practice/puzzles`, else `POST practice`                                                      |
+| `POST welcome/done`                      | `{ version: 1, tomorrow }`: finished (safe to send twice); `tomorrow` = the Start learning button has something for this child                                                                |
+
+What the child taps is never marked and never evidence: it only orders where the first questions look.
+
 ### Teaching journeys (built 13 December 2026, Priority 2; only where `TEACHING_ENGINE` is on, never in production)
 
 Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).

@@ -11,14 +11,45 @@ import AdventureHome from "./AdventureHome";
 import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
 import LiveTutor from "./LiveTutor";
+import Welcome from "./Welcome";
+import { buddies } from "./mascotAssets";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
+const { welcomeReply } = require("./welcomeFlow.cjs");
 const PizzaShopPreview =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" ? require("./PizzaShopPreview").default : null;
 
-export default function LiveLearner({ api, token, profile, buddy, onExpired, onLogout, busy }) {
+export default function LiveLearner({
+  api,
+  token,
+  profile,
+  buddy: saved,
+  onExpired,
+  onLogout,
+  busy,
+}) {
   const [page, setPage] = useState("home");
+  // A new child's welcome (founder, 18 December 2026): asked once when the app opens.
+  const [welcome, setWelcome] = useState(null);
+  const [buddyKey, setBuddyKey] = useState(null);
+  const buddy = (buddyKey && buddies[buddyKey]) || saved;
+  useEffect(() => {
+    let live = true;
+    api
+      .welcome(token)
+      .then((data) => {
+        const reply = welcomeReply(data);
+        if (live && reply.needed) {
+          setWelcome(reply);
+          setPage("welcome");
+        }
+      })
+      .catch(() => {}); // no welcome is fine; Home works as before
+    return () => {
+      live = false;
+    };
+  }, [api, token]);
   const [practice, setPractice] = useState(false);
   const [atPracticeRoot, setAtPracticeRoot] = useState(true);
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -51,7 +82,7 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
     status: words.status,
     start: () => (words.go ? setPage("tutor") : open("practice")),
   };
-  const tutoring = page === "tutor";
+  const tutoring = page === "tutor" || page === "welcome";
   const open = (id) => {
     if (id === "practice") setAtPracticeRoot(true);
     setPage(id === "practice" ? "learn" : id);
@@ -126,7 +157,21 @@ export default function LiveLearner({ api, token, profile, buddy, onExpired, onL
                 (practice || tutoring) && s.practicePanel,
               ]}
             >
-              {tutoring ? (
+              {page === "welcome" && welcome ? (
+                <Welcome
+                  api={api}
+                  token={token}
+                  lang={lang}
+                  nickname={profile.nickname}
+                  welcome={welcome}
+                  onBuddy={setBuddyKey}
+                  onExpired={onExpired}
+                  onDone={() => {
+                    setWelcome(null);
+                    setPage("home");
+                  }}
+                />
+              ) : tutoring ? (
                 <LiveTutor
                   api={api}
                   token={token}

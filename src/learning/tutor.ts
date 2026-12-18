@@ -21,8 +21,9 @@
  */
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
-import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { journeyCards } from "@/learning/engine/sitting";
+import { checkupTopicsToLookAt } from "@/learning/welcome";
 
 export type TutorStep =
   /** Grade 6 fractions is the only topic the tutor leads so far: no button for this child. */
@@ -58,8 +59,20 @@ export async function tutorNextStep(
   opts: { allowDraftContent: boolean; now?: Date },
 ): Promise<TutorStep> {
   const now = opts.now ?? new Date();
-  const [topicId] = await checkupTopicIds(db, learner, opts.allowDraftContent);
-  if (!topicId) return { kind: "none" };
+  // Where to look first: a subject the child says feels hard (src/learning/welcome.ts). What the
+  // child says only orders the topics; the answers decide everything below.
+  const says = await db.learnerProfile.findUnique({
+    where: { id: learner.id },
+    select: { saysHard: true },
+  });
+  const [first] = await checkupTopicsToLookAt(
+    db,
+    learner,
+    opts.allowDraftContent,
+    says?.saysHard ?? [],
+  );
+  if (!first) return { kind: "none" };
+  const topicId = first.topicId;
   const d = await topicDiagnosis(db, learner, topicId, {
     allowDraftContent: opts.allowDraftContent,
     now,

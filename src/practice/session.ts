@@ -12,7 +12,8 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
-import { independence, independentAnswer } from "@/learning/independence";
+import { independence } from "@/learning/independence";
+import { independentAnswer } from "@/learning/independent-answer";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
