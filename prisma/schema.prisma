@@ -738,6 +738,7 @@ model LearnerProfile {
   stickers          Sticker[]
   mastery           Mastery[]
   xpEntries         XpLedger[]
+  gameSessions      GameSession[]
   learnerSessions   LearnerSession[]
   classTopics       ClassTopic[]
   calendarEvents    CalendarEvent[]
@@ -892,6 +893,7 @@ enum ActivityKind {
   memory // memory challenge: things practised 7 or more days ago, no hints
   mastery // mastery challenge: a whole topic at the ATP's own numbers, no hints
   puzzle // a set of Maths puzzles, made by code
+  game_check // Pizza Shop: the fresh, no-hints check after a game (founder, 18 December 2026)
 
   @@schema("app")
 }
@@ -1397,6 +1399,8 @@ enum XpReason {
   session_completed
   weak_topic_improved
   mission_completed
+  game_order // Pizza Shop: an order served after its maths was answered (founder, 18 December 2026)
+  game_bonus // Pizza Shop: double stars after a good independent check
 
   @@schema("app")
 }
@@ -1414,12 +1418,48 @@ model XpLedger {
   /// The daily mission's bonus (Stage 32). Unique: a mission can only ever have one bonus.
   dailyMissionId    String?          @unique @db.Uuid
   dailyMission      DailyMission?    @relation(fields: [dailyMissionId], references: [id], onDelete: Cascade)
+  /// Pizza Shop (founder, 18 December 2026): the game and which star in it ("order-3", "bonus").
+  /// Unique together, so a repeated or refreshed submission can never give the same stars twice.
+  gameSessionId     String?          @db.Uuid
+  gameSession       GameSession?     @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
+  gameSlot          String?
   amount            Int // > 0 (CHECK)
   reason            XpReason
   createdAt         DateTime         @default(now())
 
+  @@unique([gameSessionId, gameSlot])
   @@index([learnerProfileId, createdAt])
   @@map("xp_ledger")
+  @@schema("app")
+}
+
+/// One Pizza Shop game (founder, 18 December 2026; docs/specs/pizza-shop-ps3-ps7.md). The server
+/// made every maths card and keeps the answers here; the game only ever sees the questions. Playing
+/// is never mastery evidence: only the fresh check afterwards (`checkSessionId`) is marked by the
+/// ordinary practice engine. Removed with the child.
+model GameSession {
+  id               String         @id @default(uuid()) @db.Uuid
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  game             String // "pizza"
+  grade            Int
+  term             Int
+  /// The maths topic the game was opened for (from the Brain, class topic or welcome), if any.
+  topicId          String?        @db.Uuid
+  /// The cards: question, choices, answer, hints and solution (server only).
+  orders           Json
+  /// Per order: tries, help steps seen, answered, served; and the difficulty level.
+  progress         Json
+  /// The independent check offered after the game, once started.
+  checkSessionId   String?        @unique @db.Uuid
+  /// The shop decoration the child chose (unlocked by total stars, nothing spent).
+  skin             String?
+  startedAt        DateTime       @default(now())
+  finishedAt       DateTime?
+  xp               XpLedger[]
+
+  @@index([learnerProfileId, startedAt])
+  @@map("game_sessions")
   @@schema("app")
 }
 

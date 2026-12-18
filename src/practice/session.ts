@@ -54,9 +54,9 @@ import {
 /** Mastery challenge (Stage 34): passed with at most this many wrong (7 of 8). */
 export const MASTERY_MAX_WRONG = 1;
 
-/** XP for finishing an activity: a quick challenge is half a round, so half the XP. */
+/** XP for finishing an activity: a quick challenge (and the 5-question Pizza Shop check) is half a round, so half the XP. */
 export const activityXp = (activity: ActivityKind | undefined) =>
-  activity === "quick" ? XP_QUICK_CHALLENGE : XP_SESSION_COMPLETED;
+  activity === "quick" || activity === "game_check" ? XP_QUICK_CHALLENGE : XP_SESSION_COMPLETED;
 import {
   answerInWords,
   markAnswer,

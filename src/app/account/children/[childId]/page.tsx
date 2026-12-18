@@ -364,6 +364,7 @@ const ACTIVITY_NAMES = {
   memory: "Memory challenge",
   mastery: "Mastery challenge",
   puzzle: "Puzzles",
+  game_check: "Pizza Shop check",
 } as const;
 
 export default function ChildProgressPage({ params }: PageProps<"/account/children/[childId]">) {

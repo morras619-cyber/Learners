@@ -20,7 +20,7 @@ export function startOfSaDay(now: Date): Date {
 export const XP_MISSION_BONUS = 10;
 
 type Award = {
-  reason: "session_completed" | "weak_topic_improved" | "mission_completed";
+  reason: "session_completed" | "weak_topic_improved" | "mission_completed" | "game_order" | "game_bonus";
   amount: number;
 };
 
@@ -30,9 +30,15 @@ export async function awardXp(
   learnerProfileId: string,
   /**
    * The practice session, or `{ practiceTestId }` for a practice test (Stage 31d), or
-   * `{ dailyMissionId }` for a daily mission's bonus (Stage 32).
+   * `{ dailyMissionId }` for a daily mission's bonus (Stage 32), or `{ gameSessionId, gameSlot }`
+   * for a Pizza Shop star (founder, 18 December 2026).
    */
-  source: string | { practiceTestId: string } | { dailyMissionId: string },
+  source:
+    | string
+    | { practiceTestId: string }
+    | { dailyMissionId: string }
+    /** A Pizza Shop star: unique per game and slot, so a repeat never gives it twice. */
+    | { gameSessionId: string; gameSlot: string },
   awards: Award[],
   now: Date,
 ) {

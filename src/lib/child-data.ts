@@ -39,6 +39,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     missions,
     phones,
     journeys,
+    games,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -129,7 +130,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     db.xpLedger.findMany({
       where: { learnerProfileId: id },
       orderBy: { createdAt: "asc" },
-      select: { amount: true, reason: true, createdAt: true },
+      select: { amount: true, reason: true, gameSlot: true, createdAt: true },
     }),
     // Stage 49b: "Never gave up" stickers (a reward, kept apart from the learning record).
     db.sticker.findMany({
@@ -269,6 +270,22 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         },
       },
     }),
+    // Pizza Shop games (founder, 18 December 2026): the cards shown, how each was answered, the
+    // decoration chosen. Playing is never mastery evidence.
+    db.gameSession.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { startedAt: "asc" },
+      select: {
+        game: true,
+        grade: true,
+        term: true,
+        orders: true,
+        progress: true,
+        skin: true,
+        startedAt: true,
+        finishedAt: true,
+      },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -318,6 +335,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
     })),
     dailyMissions: missions.map((m) => ({ ...m, day: m.day.toISOString().slice(0, 10) })),
+    gameSessions: games,
     /** The teaching engine's journey per skill: what happened (events, in order) and each
      * conclusion with the answers it rests on (evidence = positions in the journey's answers). */
     teachingJourneys: journeys.map(({ skill, startedOn, nextDueOn, decisions, ...j }) => ({
