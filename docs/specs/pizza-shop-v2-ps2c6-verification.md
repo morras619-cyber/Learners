@@ -26,7 +26,8 @@ existing topic code and template, source-quoted · **R** revision of an earlier 
 | 6     | V price, change, cash balance, slice price (whole rand; to be generated from the G4–5 forms)                                                                                                                                                                                                                                                                                                                                                       | V compare, related-denominator add/subtract, mixed (same denominator), portion, percentage of a price (discount amount), fraction → percent, decimals with cents; N equivalent (≤99, G6-01); **dropped** duplicate G6-T2-06-08 | R Term 2                                                                                                                                                           | R Terms 1–2                                                |
 | 7     | V discount → final price, unrelated-denominator add/subtract, fraction of a whole number, decimals in kg (3 places); N fraction → percent, mixed numbers, fraction × fraction (proper only, partial); N percentage decrease (final price; teacher-review); price and change as **warm-up only, no evidence**; new **rate** ("4 pizzas cost R260, what do 7 cost?", G7-T1-01-05); **blocked as evidence** equivalent (G7-01) and conversion (G7-02) | R Term 1                                                                                                                                                                                                                       | R Term 1                                                                                                                                                           | R Term 1                                                   |
 
-Every cell has a safe activity. Pure revision cells: 10 of 28 (G2 T3–4 fractions are partly revision, partly new).
+Every cell has a safe activity. Pure revision combinations: 8 of 28 (G4 T4, G5 T3–4, G6 T3–4, G7 T2–4). Partial
+revision: 2 (G2 T3–4: new sharing and money, Term 2 fractions revised).
 
 ## Deliberately not forced into the game
 
@@ -71,3 +72,18 @@ The game itself: never. The independent check after a session uses fresh questio
 Centre templates for the same topic and the existing marking, with no hints. In a revision cell that check is for
 the earlier-term topic, so it can add retention evidence under the existing rules. Warm-up forms (G7 price and
 change) and blocked forms never lead to a check.
+
+## Founder decisions (18 December 2026)
+
+1. Grade 7 price-rate orders approved (G7-T1-01-05, rate kind only).
+2. Grade 7 equivalent-fraction answers never count automatically towards a second objective.
+3. R300 stays as a conservative, game-specific money ceiling for the supported Grade 4–6 activities. It is not an
+   official CAPS maximum. Input and result limits are stated separately, including for Grade 7 rates.
+4. Term placement follows the applicable authorised ATP; CAPS governs content. Unapproved 2027 mappings stay off.
+5. Same-grade earlier-term revision approved.
+6. Uncertain or teacher-review forms stay disabled until resolved: Grade 7 percentage decrease (G7-T1-03-08),
+   Grade 2 quarters, Grade 7 conversion and equivalent as evidence. Grade 1 Term 2 money uses coins only (no R10
+   note).
+7. Simplified presentation for younger learners (no ×, ÷ or a/b in Grades 1–3) is a Pizza Shop design choice, not a
+   universal CAPS rule.
+8. This register corrected to 8 pure and 2 partial revision combinations.
