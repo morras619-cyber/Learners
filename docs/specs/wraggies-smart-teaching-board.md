@@ -1,7 +1,8 @@
 # Wraggies Smart Teaching Board (STB)
 
-Status: **founder-approved development brief (17 December 2026). STB1 built. STB2 onwards
-planned, not built.** Release-candidate target: 31 December 2026.
+Status: **founder-approved development brief (17 December 2026). STB1 built. First functional
+slice (STB2+3+4 for two families, mobile only) built 17 December 2026, awaiting founder and
+ChatGPT review.** Release-candidate target: 31 December 2026.
 
 This document is the reference for all Smart Teaching Board work. Read it with
 [Stage 49: the Learning Brain](stage-49-learning-brain.md), the
@@ -145,8 +146,8 @@ never guesses which step the child might mean.**
 | Milestone    | Scope                                                                                                                          | Status                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
 | STB1         | All ten mascots stand behind the ledge in every format                                                                         | **Built** (commit 0c9e9bc)                                |
-| STB2+3 slice | Board model and self-check for `ratio-rate` (rate) and `fraction-of`; text positions; server step action; states A to G; EN/AF | Planned                                                   |
-| STB4 slice   | Assistance recorded, gating, fresh question, tests across refresh and devices                                                  | Planned, needs decision 1                                 |
+| STB2+3 slice | Board model and self-check for `ratio-rate` (rate) and `fraction-of`; text positions; server step action; states A to G; EN/AF | **Built**, mobile (section 9)                             |
+| STB4 slice   | Assistance recorded, gating, fresh question, tests across refresh and devices                                                  | **Built** (decision 1 as approved)                        |
 | STB5         | Chalk text, gold emphasis, stacked fractions, one step at a time, reduced motion, using Astra's existing chalk styles          | Any substantial new visual needs founder/ChatGPT approval |
 | STB6         | Priority A families, then B to D, with an honest coverage report                                                               | Planned                                                   |
 | STB7         | Web board using the same layer                                                                                                 | Planned, needs decision 2                                 |
@@ -155,7 +156,8 @@ never guesses which step the child might mean.**
 **First demonstration:** "4 pens cost R116. How many rand do 7 pens cost?"
 
 1. The mascot stands behind the ledge and the board shows Ready.
-2. The child marks 4 and R116, and the board shows `116 ÷ 4 = 29` with "First find the price of one."
+2. The child marks 4 and R116, and the board shows `116 ÷ 4 = 29` with "We divide R116 by 4 to
+   find the cost of one pen."
 3. The child marks 7, and the board shows `29 × 7 = 203`.
 4. The answer is recorded as assisted, and a fresh independent question follows.
 5. The same in Afrikaans, on mobile and on the web.
@@ -164,15 +166,39 @@ never guesses which step the child might mean.**
 
 ## 7. Coverage today
 
-| Family                             | Board model   | Note                              |
-| ---------------------------------- | ------------- | --------------------------------- |
-| All maths families                 | 0 of about 70 | Not started                       |
-| `ratio-rate` (rate), `fraction-of` | Planned first | Only two-step text exists today   |
-| `add-fractions` (Grade 4)          | Next          | Already keeps numbers `{a, b, d}` |
+Measured 17 December 2026 over all 108 maths templates (every parameter set in the local demo
+database, 25 seeds, English and Afrikaans). "Facts" means the structured numbers a generator
+already keeps for the tutor.
 
-Coverage will be reported per family, grade and language as each one is added.
+| Group                                                    | Families | Board today         | What a board needs                                                                     |
+| -------------------------------------------------------- | -------- | ------------------- | -------------------------------------------------------------------------------------- |
+| `ratio-rate` (rate questions), `fraction-of`             | 2        | **Yes** (EN and AF) | Done. Share-in-a-ratio questions from `ratio-rate` have no board yet                   |
+| Single-operation families with structured facts          | 13       | No                  | A generator-side model from facts already kept (`add`, `subtract`, `add-fractions`, …) |
+| Step-text-only families, several numbers in the prompt   | 48       | No                  | A generator-side model (as for the two above); these are the priority for STB6         |
+| Step-text-only families, one number or picture questions | 41       | No                  | Usually no relationship to reveal; neutral highlighting only                           |
+| No parameter set in the database                         | 4        | No                  | Not in use (`scientific-notation`, `solve-equation`, `unknown-angle`, `chance`)        |
 
-## 8. Decisions for the founder
+The 48 priority families include `word-problem`, `share-equally`, `percent-of`, `simple-interest`,
+`time-interval`, `convert-units`, `money`, `area-formula`, `volume`, the five `ems.*` money
+families and the four number puzzles. None of the 90 step-text families can be read safely from
+their display explanations (requirement 2), so each needs its relationships written in its
+generator from its own numbers. There is no authored maths metadata to reuse.
+
+## 8. Decisions (founder, 17 December 2026)
+
+1. **Recording:** reuse the existing hint-shown flag; no new column or migration. Once the board
+   identifies a relationship, reveals an operation, gives an intermediate calculation or shows a
+   solution, the attempt is recorded as assisted **before** the guidance is delivered. Clearing the
+   board, removing highlights, restarting or switching devices does not erase it. Interpretive and
+   answer-revealing guidance is off in formal assessments, independent verification, diagnostic
+   evidence collection and memory checks.
+2. **Platform:** mobile first, on Astra's Practice Desk, without redesigning it; the website follows
+   after founder and ChatGPT review, using the same server layer (one interpretation, not two
+   engines).
+3. **Difficulty codes:** no new mistake codes. Asking for help or highlighting a number is not
+   evidence of a misconception. Existing identifiers only where genuinely applicable.
+
+The proposals these decisions answered are kept below for history.
 
 1. **How board help is recorded.**
    - **Recommended:** reuse the existing "hint shown" mark on the attempt, and note which board
@@ -185,3 +211,42 @@ Coverage will be reported per family, grade and language as each one is added.
      comparison against the mobile desk before approval.
 3. **Difficulty codes.** There is no code for unit-price or whole-number operation mix-ups. Until
    the founder approves one, board use records no misconception.
+
+## 9. What the first slice does (17 December 2026)
+
+- **One trusted layer** (`src/practice/board.ts`). A generator builds a board model from its own
+  numbers: quantities (where they sit in the prompt, their exact values) and steps (which marks a
+  step needs, the operation, the exact result, an explanation). Nothing is read from display text
+  or keywords. `trustedBoard` recomputes every step with exact fractions and refuses the board
+  (neutral highlighting only, plus a server warning) unless the last step equals the marked
+  answer and every step follows from the previous one.
+- **Server only.** The full model stays in the session plan. The phone receives only the quantity
+  places and labels (`board` in the question view). Steps come one request at a time from
+  `POST /api/mobile/v1/practice/{sessionId}/board` with the marked quantity ids.
+- **Order-independent.** A step unlocks when all the quantities it needs are marked, whatever
+  order they were tapped in. Two or more marks that unlock nothing give the neutral "Mark the
+  numbers you need." A step that needs no new mark (the numerator step) waits for "Next step".
+  Removing a mark takes the steps that needed it away; the record stays.
+- **Recorded first.** The server writes the number of steps given (`plan.board`) before it
+  returns them. The answer then sets `hintShown` (supported) and `shown.boardSteps`; the level
+  does not rise, and the run of right answers starts again, so the fresh check alone cannot make
+  the child climb. A fresh question of the same kind (same generator family, checked) with a
+  different answer follows at the same level with the board off, so the child's own work is
+  still checked.
+- **Gating.** The board is available only in maths practice rounds, quick practice and puzzles,
+  before the first answer, when help is allowed. It is off in check-ups, memory checks, practice
+  tests, independent fresh questions and after a round ends.
+- **Phone.** Astra's desk is unchanged in layout: marked quantities show their labels on the
+  chalkboard, steps show in chalk, and the explanation shows under the question. The keypad and
+  the child's own working are unchanged; when no board exists, marking works as before.
+- **Neutral ids.** The device sees quantities as `q1`, `q2`, … in prompt order; the model's own
+  names (which would hint at the method) stay on the server.
+- **Open question for the founder (independent review, 17 December 2026).** Existing mastery and
+  "improved" rules count every right answer, including answers after a tap hint. Board-assisted
+  answers are counted the same way today. Because the board can show the whole calculation,
+  should mastery, "improved" and weak-topic XP count only independent answers? This changes a
+  protected educational rule, so it is not changed here.
+- **Known limits.** Stacked fractions and the visual fraction models are not on the board yet
+  (STB5, needs visual approval). The board is not offered during the help "try again" step. The
+  fresh question makes the round one question longer. The topic heading on demo rounds is the
+  demo topic's English name. Afrikaans wording needs a fluent reviewer.

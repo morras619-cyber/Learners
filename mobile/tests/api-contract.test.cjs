@@ -29,6 +29,14 @@ const cases = [
   ["answerPractice", [child, id, answer], "POST", "/practice/" + id + "/answer", child, answer],
   ["helpPractice", [child, id, help], "POST", "/practice/" + id + "/help", child, help],
   ["examplePractice", [child, id], "POST", "/practice/" + id + "/example", child, {}],
+  [
+    "boardPractice",
+    [child, id, { index: 0, marks: ["q1", "q2"], next: 0 }],
+    "POST",
+    "/practice/" + id + "/board",
+    child,
+    { index: 0, marks: ["q1", "q2"], next: 0 },
+  ],
   ["topicSteps", [child, id], "GET", "/topics/" + id + "/steps", child],
   ["startCheckup", [child, id], "POST", "/checkups", child, { topicId: id }],
   [

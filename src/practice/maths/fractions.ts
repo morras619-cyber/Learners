@@ -2,6 +2,7 @@
  * Fraction, decimal and percentage templates (Grades 1-7). Fractions are written as a child
  * writes them ("3/4", "2 1/4"); decimals with a comma ("0,75").
  */
+import { fractionOfBoard } from "../board";
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import { choicesWith, define } from "../template-kit";
@@ -410,11 +411,13 @@ export const FRACTION_TEMPLATES = {
       const n = randomInt(rng, 1, d - 1);
       const whole = d * randomInt(rng, 1, Math.max(1, Math.floor(max / d)));
       const one = whole / d;
+      const fraction = words ? m.mq.fractionName(n, d) : `${n}/${d}`;
       return {
         type: "numeric",
-        prompt: m.mq.fractionOfNumber(words ? m.mq.fractionName(n, d) : `${n}/${d}`, f(whole)),
+        prompt: m.mq.fractionOfNumber(fraction, f(whole)),
         answer: one * n,
         workedStep: m.mq.fractionOfStep(f(whole), f(d), f(one), f(n), f(one * n)),
+        board: fractionOfBoard(m.mq, f, fraction, n, d, whole),
         facts: {
           kind: "steps",
           steps: [

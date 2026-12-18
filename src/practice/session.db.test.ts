@@ -160,6 +160,7 @@ describe("starting practice", () => {
     const id = await startPractice(db, { id: child.id, gradeNumber: 4 }, multiplicationId, DRAFTS);
     const view = await practiceView(db, child.id, id!);
     expect(Object.keys(view!.current!).sort()).toEqual([
+      "board", // Smart Teaching Board: number positions and button words only, checked below
       "choices",
       "level",
       "prompt",
@@ -168,6 +169,14 @@ describe("starting practice", () => {
       "visual",
     ]);
     expect(view!.current!.tap).toBeNull();
+    const board = view!.current!.board;
+    if (board) {
+      expect(Object.keys(board).sort()).toEqual(["quantities", "words"]);
+      for (const q of board.quantities)
+        expect(Object.keys(q).sort()).toEqual(["end", "id", "label", "start"]);
+      expect(Object.keys(board.words).sort()).toEqual(["next", "notEnough", "ready"]);
+    }
+    expect(JSON.stringify(view)).not.toContain('"steps"');
     expect(JSON.stringify(view)).not.toContain('"answer"');
     expect(JSON.stringify(view)).not.toContain("workedStep");
   });

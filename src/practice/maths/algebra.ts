@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
+import { rateBoard } from "../board";
 import { choicesWith, define } from "../template-kit";
 import { notSameValue, power, signed, smaller, step } from "./kit";
 
@@ -260,6 +261,7 @@ export const ALGEBRA_TEMPLATES = {
         prompt: m.mq.rate(f(k), f(each * k), f(want)),
         answer: each * want,
         workedStep: m.mq.rateStep(f(each), f(want), f(each * want)),
+        board: rateBoard(m.mq, f, k, each, want),
         facts: {
           kind: "steps",
           steps: [

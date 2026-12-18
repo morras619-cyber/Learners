@@ -108,6 +108,8 @@ function createMobileApi(base, fetcher = fetch) {
       call("/practice/" + encodeURIComponent(id) + "/help", token, body),
     examplePractice: (token, id) =>
       call("/practice/" + encodeURIComponent(id) + "/example", token, {}),
+    boardPractice: (token, id, body) =>
+      call("/practice/" + encodeURIComponent(id) + "/board", token, body),
     topicSteps: (token, id) => call("/topics/" + encodeURIComponent(id) + "/steps", token),
     startCheckup: (token, topicId) => call("/checkups", token, { topicId }),
     startLearningStep: (token, topicId, skillId, kind) =>

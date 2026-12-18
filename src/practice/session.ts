@@ -26,7 +26,17 @@ import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } fr
 import type { Visual } from "./visuals";
 import type { Facts } from "./templates";
 import { explain, type Step } from "./tutor";
+import {
+  boardView,
+  markedIds,
+  revealBoard,
+  trustedBoard,
+  type BoardModel,
+  type BoardReveal,
+  type BoardView,
+} from "./board";
 import { messagesFor } from "@/i18n";
+import { boardWordsFor } from "@/i18n/board-words";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { awardXp, XP_QUICK_CHALLENGE, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
 import {
@@ -78,6 +88,8 @@ export type Variant = {
   tap?: TapView;
   /** Tap questions: the answer key, for marking. Server only. */
   mark?: MarkKey;
+  /** Smart Teaching Board steps, checked against the answer (src/practice/board.ts). Server only. */
+  board?: BoardModel;
 };
 
 /**
@@ -94,6 +106,11 @@ type PlanItem = {
   authoredKey?: string;
   variants?: Variant[];
   level?: Level;
+  /**
+   * Smart Teaching Board: a fresh question with new numbers put in straight after a question the
+   * board helped with, so the child shows they can do it alone. The board is off for it.
+   */
+  freshCheck?: boolean;
 } & Partial<Variant>;
 
 type LevelState = { level: Level; streak: number };
@@ -127,6 +144,12 @@ type Plan = {
    * answer. That answer is then supported, not independent (src/learning/independence.ts).
    */
   exampleBefore?: number[];
+  /**
+   * Smart Teaching Board: questions (by index) where the board gave a step before the first
+   * answer, with the most steps given. That answer is supported (recorded as a hint shown).
+   * Kept on the server, so clearing marks, restarting or changing device never erases it.
+   */
+  board?: Record<string, number>;
 };
 
 /** The question the child gets for this slot. */
@@ -366,6 +389,7 @@ export function templateVariant(
     workedStep: g.workedStep,
     visual: g.visual,
     facts: g.facts,
+    board: trustedBoard(g.board, g.prompt, String(g.answer), templateKey),
   };
 }
 
@@ -452,16 +476,43 @@ export type QuestionView = {
   visual: Visual | null;
   level: number | null;
   tap: TapView | null;
+  /** Smart Teaching Board: where the quantities are, never the steps. Null when it is off. */
+  board: BoardView | null;
 };
 
-const questionView = (item: Variant, level: number | null, noHints = false): QuestionView => ({
+const questionView = (
+  item: Variant,
+  level: number | null,
+  noHints = false,
+  board: BoardView | null = null,
+): QuestionView => ({
   type: item.type,
   prompt: item.prompt,
   choices: item.choices,
   visual: item.visual ?? null,
   level,
   tap: item.tap ? (noHints ? { ...item.tap, hint: "" } : item.tap) : null,
+  board,
 });
+
+type OwnSession = NonNullable<Awaited<ReturnType<typeof ownSession>>>;
+
+/**
+ * Where the Smart Teaching Board may help: only where practice help is already allowed
+ * (ordinary, quick and puzzle maths rounds with hints on), never on a fresh check, never in
+ * memory or mastery challenges, tests, check-ups or lessons (they do not use this code).
+ */
+function boardFor(s: OwnSession, plan: Plan, slot: PlanItem | undefined): BoardModel | null {
+  if (!slot || plan.noHints || plan.pending || s.completedAt || slot.freshCheck) return null;
+  if (s.activity && !["round", "quick", "puzzle"].includes(s.activity)) return null;
+  if (s.topic.subject.code !== "MATH") return null;
+  return served(slot).board ?? null;
+}
+
+function boardWords(language: Language | undefined) {
+  const w = boardWordsFor(messagesFor(language).mq);
+  return { ready: w.ready, notEnough: w.notEnough, next: w.next };
+}
 
 /** A question explained once the child has finished trying it: the answer and how it works. */
 export type Explained = { correctAnswer: string; workedStep: string; tutor: Step[] | null };
@@ -590,7 +641,12 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
       index === 0 && !plan.pending && !!plan.firstTime && !!item?.facts && !plan.noHints,
     current:
       item && slot
-        ? questionView(item, slot.variants ? (slot.level ?? 1) : null, plan.noHints)
+        ? questionView(
+            item,
+            slot.variants ? (slot.level ?? 1) : null,
+            plan.noHints,
+            ((b) => (b ? boardView(b, boardWords(plan.language)) : null))(boardFor(s, plan, slot)),
+          )
         : null,
     /** The open help step, or null (Stage 49a). */
     help: helpSlot ? helpView(plan, helpSlot, given) : null,
@@ -900,6 +956,80 @@ type AnswerInput = {
   hintShown?: boolean;
 };
 
+/** A fresh question from the same template, fair against the one just helped with. */
+async function freshCheck(db: Db, plan: Plan, slot: PlanItem, rng: Rng): Promise<PlanItem | null> {
+  if (!slot.templateKey || !slot.variants) return null;
+  const q = await db.question.findUnique({
+    where: { id: slot.questionId },
+    select: { templateKey: true, params: true },
+  });
+  if (!q?.templateKey) return null;
+  const level: Level = slot.level ?? 1;
+  const m = messagesFor(plan.language);
+  const original = served(slot);
+  for (let n = 0; n < TWIN_TRIES; n++) {
+    const variants = LEVELS.map((l) => templateVariant(q.templateKey!, q.params, l, rng, m));
+    // The check must ask the same kind of problem the board helped with (one template can make
+    // several kinds, e.g. a rate or a share in a ratio): the generator's own board family says so.
+    if (variants[level - 1].board?.family !== original.board?.family) continue;
+    // Never the answer the board has just shown.
+    if (variants[level - 1].answer === original.answer) continue;
+    if (!isFairTwin(original, variants[level - 1], twinStrictness(n, TWIN_TRIES))) continue;
+    return {
+      questionId: slot.questionId,
+      objectiveId: slot.objectiveId,
+      templateKey: slot.templateKey,
+      variants,
+      level,
+      freshCheck: true,
+    };
+  }
+  return null;
+}
+
+export type BoardResult =
+  | ({ ok: true; index: number } & BoardReveal)
+  | { ok: false; reason: "not_found" | "not_available" | "stale" };
+
+/**
+ * Smart Teaching Board: the steps the child's marks unlock on the current question. Marks are
+ * quantity ids from the view; only their set counts, never their order. When a step will be
+ * given, the question is first recorded as helped (then its answer is supported). Taking marks
+ * away gives fewer steps but never removes that record.
+ */
+export async function boardHelp(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; marks: string[]; next: number },
+): Promise<BoardResult> {
+  return retryOnPlanChange(() => boardHelpOnce(db, learnerId, input));
+}
+
+async function boardHelpOnce(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; marks: string[]; next: number },
+): Promise<BoardResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const index = s._count.attempts;
+  const slot = plan.items[index];
+  const board = boardFor(s, plan, slot);
+  if (!board) return { ok: false, reason: "not_available" };
+  // A screen still showing a question that was already answered.
+  if (input.index !== index) return { ok: false, reason: "stale" };
+  const marks = markedIds(board, input.marks);
+  const reveal = revealBoard(board, marks, input.next);
+  const key = String(index);
+  if (reveal.steps.length > (plan.board?.[key] ?? 0)) {
+    // Recorded before the step is sent (founder decision 1).
+    plan.board = { ...plan.board, [key]: reveal.steps.length };
+    await writePlan(db, s.id, s.plan, plan);
+  }
+  return { ok: true, index, ...reveal };
+}
+
 export async function submitAnswer(
   db: Db,
   learnerId: string,
@@ -932,11 +1062,18 @@ async function submitAnswerOnce(
   const marked = markVariant(item, input.answer);
   if (!marked.ok) return marked;
   const { answerGiven, correct, mixUp } = marked;
+  // The Smart Teaching Board giving a step counts as a hint (founder decision 1, 17 Dec 2026).
+  const boardSteps = plan.board?.[String(input.index)] ?? 0;
+  // After board help, a fresh question with new numbers comes next, with the board off.
+  if (boardSteps > 0 && !slot.freshCheck && !plan.items[input.index + 1]?.freshCheck) {
+    const fresh = await freshCheck(db, plan, slot, rng);
+    if (fresh) plan.items.splice(input.index + 1, 0, fresh);
+  }
   const finished = input.index === plan.items.length - 1;
 
   // Was this the child's own, unaided work? (The one rule: src/learning/independence.ts.)
   // A hint only counts as seen where there was one to open.
-  const hintBefore = !!input.hintShown && !!item.tap?.hint && !plan.noHints;
+  const hintBefore = (!!input.hintShown && !!item.tap?.hint && !plan.noHints) || boardSteps > 0;
   const exampleBefore = !!plan.exampleBefore?.includes(input.index);
   const { independent } = independence({ attempt: "first", hintBefore, exampleBefore });
 
@@ -964,6 +1101,9 @@ async function submitAnswerOnce(
     const next = plan.items[input.index + 1];
     if (next) next.level = plan.level.level;
   }
+  // Board help also breaks a run of right answers, so the fresh check that follows cannot make
+  // the child climb on its own (right straight after an explanation is not yet evidence).
+  if (plan.level && boardSteps > 0) plan.level = { ...plan.level, streak: 0 };
 
   const timeTakenMs =
     input.timeTakenMs === undefined
@@ -986,6 +1126,7 @@ async function submitAnswerOnce(
             workedStep: item.workedStep,
             templateKey: slot.templateKey ?? null,
             level: answeredAt,
+            ...(boardSteps > 0 && { boardSteps }),
             ...(item.tap && {
               authoredKey: slot.authoredKey,
               format: item.tap.format,

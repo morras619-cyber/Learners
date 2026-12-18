@@ -1,5 +1,5 @@
 import { usePageLayout } from "./PageScene";
-import React, { useReducer, useRef, useState } from "react";
+import React, { useEffect, useReducer, useRef, useState } from "react";
 import {
   Image,
   KeyboardAvoidingView,
@@ -21,6 +21,7 @@ const { deskBottomPercent, slimBottom } = require("./mascotGrounding.cjs");
 import { WRAGGIES } from "./brandTheme";
 
 const { tokens, clues, move } = require("./practiceDesk.cjs");
+const { quantityOf, boardIds, boardDisplay } = require("./teachingBoard.cjs");
 const scene = require("./assets/practice-desk/classroom.webp");
 const { teal, ink } = WRAGGIES;
 
@@ -99,7 +100,7 @@ function rowRoles(rows, attention = []) {
 const buddyName = (buddy) => Object.keys(buddies).find((key) => buddies[key] === buddy);
 const SLIM_BUDDY = 72;
 
-function Scene({ buddy, value, open, t, width }) {
+function Scene({ buddy, value, open, t, width, ready }) {
   const size = Math.min(width, 550);
   return (
     <View style={[s.scene, { width: "100%", maxWidth: size }]}>
@@ -125,7 +126,7 @@ function Scene({ buddy, value, open, t, width }) {
           adjustsFontSizeToFit
           style={[s.chalk, { fontSize: size * (value ? 0.077 : 0.053) }]}
         >
-          {value || t("Tap to work it out", "Tik om dit uit te werk")}
+          {value || ready || t("Tap to work it out", "Tik om dit uit te werk")}
         </Text>
       </Pressable>
     </View>
@@ -134,7 +135,7 @@ function Scene({ buddy, value, open, t, width }) {
 
 // WUI6: the same desk as a slim wooden strip for narrow portrait screens (opt-in `slim`), so
 // the question and its maths stay near the top. Same mascot, same chalkboard, same editor.
-function SlimScene({ buddy, value, open, t }) {
+function SlimScene({ buddy, value, open, t, ready }) {
   return (
     <View style={s.slim}>
       {buddy && (
@@ -154,7 +155,7 @@ function SlimScene({ buddy, value, open, t }) {
       >
         {!value && <Ionicons name="pencil-outline" size={20} color="#fffdf4" />}
         <Text numberOfLines={2} adjustsFontSizeToFit style={[s.chalk, { fontSize: value ? 24 : 20, flexShrink: 1 }]}>
-          {value || t("Tap to work it out", "Tik om dit uit te werk")}
+          {value || ready || t("Tap to work it out", "Tik om dit uit te werk")}
         </Text>
       </Pressable>
     </View>
@@ -304,6 +305,8 @@ export default function PracticeDesk({
   attention,
   autoChalk = true,
   slim = false,
+  board,
+  askBoard,
 }) {
   const t = (en, af) => (lang ? af : en);
   const { width: windowWidth } = useWindowDimensions();
@@ -319,7 +322,46 @@ export default function PracticeDesk({
   const [editing, edit] = useState(false);
   const [highlight, setHighlight] = useState(false);
   const { marks } = state;
-  const toggle = (index) => write({ index, prompt, maths: maths && autoChalk });
+  // Smart Teaching Board (docs/specs/wraggies-smart-teaching-board.md): marks pick whole
+  // quantities and the server says which steps they unlock. Nothing is copied to the working.
+  const parts = tokens(prompt);
+  const ids = board ? boardIds(board, parts, marks) : [];
+  const [next, setNext] = useState(0);
+  // Each answer is kept with the marks it was for, so a step the current marks no longer
+  // support is never left on the board (removing a mark shows fewer steps at once).
+  const [answer, setAnswer] = useState({ key: "", reveal: null });
+  const askRef = useRef(askBoard);
+  useEffect(() => {
+    askRef.current = askBoard;
+  });
+  const key = ids.join(",") + "|" + next;
+  useEffect(() => {
+    const [marked, taps] = key.split("|");
+    const wanted = marked ? marked.split(",") : [];
+    if (!board || !askRef.current || (wanted.length < 2 && taps === "0")) return;
+    let live = true;
+    askRef.current(wanted, Number(taps)).then(
+      (reveal) => live && setAnswer({ key, reveal }),
+      // Any failure leaves the neutral board: marks and manual working still work.
+      () => live && setAnswer({ key, reveal: null }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [key, board]);
+  const reveal = answer.key === key ? answer.reveal : null;
+  const shown = board ? boardDisplay(board, ids, reveal) : null;
+  const toggle = (index) => {
+    if (index === null) {
+      setNext(0);
+      return write({ index: null, prompt, maths: false });
+    }
+    const group = board ? quantityOf(board, parts, index) : null;
+    if (!group) return write({ index, prompt, maths: maths && autoChalk && !board });
+    // A quantity such as "R116" is two tokens: they are marked and unmarked together.
+    const on = group.some((i) => marks.includes(i));
+    for (const i of group) if (marks.includes(i) === on) write({ index: i, prompt, maths: false });
+  };
   const question = (
     <MarkedQuestion
       {...{ prompt, maths, hint, marks }}
@@ -330,14 +372,21 @@ export default function PracticeDesk({
   return (
     <View style={split && { flexDirection: "row", gap: 14, alignItems: "center" }}>
       {!compact && slim && (
-        <SlimScene buddy={buddy} value={state.value} t={t} open={() => !disabled && edit(true)} />
+        <SlimScene
+          buddy={buddy}
+          value={shown?.text || state.value}
+          ready={board?.words.ready}
+          t={t}
+          open={() => !disabled && edit(true)}
+        />
       )}
       {!compact && !slim && (
         <View style={split ? { width: "43%" } : { marginHorizontal: -bleed }}>
           <Scene
             width={split ? Math.min(1100, layout.usable) * 0.43 : width}
             buddy={buddy}
-            value={state.value}
+            value={shown?.text || state.value}
+            ready={board?.words.ready}
             t={t}
             open={() => !disabled && edit(true)}
           />
@@ -380,6 +429,16 @@ export default function PracticeDesk({
           </Text>
         )}
         {question}
+        {!!shown?.say && (
+          <Text style={s.say} accessibilityLiveRegion="polite">
+            {shown.say}
+          </Text>
+        )}
+        {!!shown?.more && (
+          <View style={s.bar}>
+            <Tool label={board.words.next} caption onPress={() => setNext(next + 1)} />
+          </View>
+        )}
       </View>
       {editing && (
         <Editor
@@ -478,6 +537,7 @@ const s = StyleSheet.create({
     textDecorationLine: "underline",
     textDecorationColor: teal,
   },
+  say: { fontFamily: "NunitoSans_700Bold", color: teal, fontSize: 17, lineHeight: 23, marginTop: 8 },
   tip: { fontFamily: "NunitoSans_400Regular", color: teal, fontSize: 15, marginBottom: 6 },
   page: { flex: 1, backgroundColor: "#fffaf1" },
   editor: { flexGrow: 1, alignSelf: "center", width: "100%", maxWidth: 620 },

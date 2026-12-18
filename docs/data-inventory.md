@@ -189,7 +189,13 @@ Notes:
   whether the child opened the hint in "practise with hints" before answering (since Stage 49a
   also in everyday practice), and `attempts.exampleShown` (yes/no, Stage 49a) whether they
   watched "Show me how" before answering; either makes the answer "supported", not the child's
-  own unaided work, and never changes rewards. While a round is open its `plan` also lists the
+  own unaided work, and never changes rewards. Since the Smart Teaching Board (17 December 2026,
+  founder decision 1), `attempts.hintShown` is also yes when the board gave the child a step
+  (an operation, a part result or the answer) before answering, and `attempts.shown` then also
+  keeps `boardSteps` (how many steps were given). The open round's `plan` keeps, by question,
+  the most board steps given (`board`) and marks a fresh question added after board help
+  (`freshCheck`). The child's highlights themselves are never stored or sent; only the ids of the
+  marked quantities go to the server with a board request. No new column. While a round is open its `plan` also lists the
   questions where "Show me how" was opened before answering. A lesson's
   `practice_sessions.plan` holds only which explanation was read (1, or 2 for "learn it another
   way"); which step an answer came from is `practice_sessions.kind`. The round a skill is in

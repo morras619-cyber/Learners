@@ -129,6 +129,7 @@ export function asTapChoices(q: GeneratedQuestion, rng: Rng): GeneratedQuestion 
     workedStep: q.workedStep,
     visual: q.visual,
     facts: q.facts,
+    board: q.board,
   };
 }
 

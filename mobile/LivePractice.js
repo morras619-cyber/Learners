@@ -118,6 +118,8 @@ export function Question({
   topic,
   exampleSeen,
   mathsDesk = false,
+  board,
+  onBoard,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -164,6 +166,7 @@ export function Question({
           prompt={question.prompt} lang={lang} buddy={buddy} topic={topic}
           maths compact={!!reading} disabled={busy}
           hint={focus}
+          board={board || undefined} askBoard={onBoard}
         />
       ) : <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>}
       {tap?.picture && (
@@ -696,6 +699,13 @@ export default function LivePractice({
               noHints={view.noHints !== false}
               topic={view.topic?.title || t("Practice", "Oefening")}
               mathsDesk={mathsDesk}
+              board={!view.help && question === view.current ? view.current.board : null}
+              onBoard={(marks, next) =>
+                api.boardPractice(token, sessionId, { index: view.index, marks, next }).then((r) => {
+                  if (r.version !== 1 || !Array.isArray(r.steps)) throw Error("invalid_response");
+                  return r;
+                })
+              }
               exampleSeen={exampleSeen}
               busy={busy}
               lang={lang}
