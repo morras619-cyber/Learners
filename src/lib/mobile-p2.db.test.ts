@@ -55,6 +55,7 @@ import { GET as journeyView } from "@/app/api/mobile/v1/journeys/[sessionId]/rou
 import { POST as journeyAnswer } from "@/app/api/mobile/v1/journeys/[sessionId]/answer/route";
 import { POST as journeyHelp } from "@/app/api/mobile/v1/journeys/[sessionId]/help/route";
 import { POST as journeyLesson } from "@/app/api/mobile/v1/journeys/[sessionId]/lesson-done/route";
+import { POST as journeyScene } from "@/app/api/mobile/v1/journeys/[sessionId]/scene/route";
 import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { scriptedDxAnswer } from "@/diagnosis/checkup";
 import type { DxQuestion } from "@/diagnosis/generators";
@@ -64,6 +65,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
 import { parentLearningInsights } from "@/lib/mobile-parent-insights";
+import { allScenes } from "@/teaching/scenes";
 
 const db = testDb();
 state.db = db;
@@ -602,21 +604,86 @@ describe("phone teaching journeys", () => {
       },
     );
 
+    // Explanation 1 is the teaching scene for the child's own mix-up (FR-005), one frame at a
+    // time from the server (trusted delivery, 19 December 2026).
     let v = await (await journeyView(get(kid.token), sp(sessionId))).json();
     expect(v).toMatchObject({ lessonExplanation: 1, current: null, mode: null, showsDraft: true });
-    expect(v.lesson).toMatchObject({ skillId: skill.id, explanation: 1 });
-    expect(v.lesson.steps.length).toBeGreaterThan(0);
-    noSecrets({ ...v, lesson: null });
+    expect(v.lesson).toBeNull();
+    expect(v.scene).toMatchObject({ why: "lesson", step: 1 });
+    const lib = allScenes().find((l) => l.difficultyId === "FR-005")!;
+    expect(v.scene.frame.frameId).toBe(lib.entryFrame);
+    noSecrets(v);
+    expect(JSON.stringify(v)).not.toMatch(
+      /"(route|correct|correctOptionId|onCorrect|onOther|frames)":/,
+    );
     // No answers before the lesson is read.
     const tooSoon = await journeyAnswer(post(kid.token, { index: 0, answer: "1" }), sp(sessionId));
     expect(tooSoon.status).toBe(409);
     expect(await tooSoon.json()).toEqual({ error: "lesson_first" });
-    // Only the explanation the engine asked for counts.
+    // "Lesson finished" cannot skip the scene, whichever explanation it names.
     expect((await journeyLesson(post(kid.token, { explanation: 2 }), sp(sessionId))).status).toBe(
-      404,
+      409,
     );
-    const read = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
-    expect(await read.json()).toEqual({ version: 1, done: true, replayed: false });
+    const skip = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+    expect(skip.status).toBe(409);
+    expect(await skip.json()).toEqual({ error: "scene_first" });
+    // Later frames, made-up choices and bad input are refused.
+    const later = Object.keys(lib.frames).find((f) => f !== lib.entryFrame)!;
+    const ahead = await journeyScene(
+      post(kid.token, { frameId: later, choiceId: null }),
+      sp(sessionId),
+    );
+    expect(ahead.status).toBe(409);
+    expect(await ahead.json()).toEqual({ error: "not_current" });
+    for (const body of [{ frameId: "x y" }, { frameId: lib.entryFrame, choiceId: "1; drop" }, {}])
+      expect((await journeyScene(post(kid.token, body), sp(sessionId))).status).toBe(400);
+    // Another family, and a brother or sister, cannot move the scene.
+    for (const token of [(await phoneChild()).token, (await siblingOf(kid.parentId)).token])
+      expect(
+        (
+          await journeyScene(
+            post(token, { frameId: lib.entryFrame, choiceId: null }),
+            sp(sessionId),
+          )
+        ).status,
+      ).toBe(404);
+    // The child works through it, still mixed up: each answer brings only the next frame.
+    const shown = new Set<string>();
+    for (let i = 0; i < 80 && v.scene; i++) {
+      const frame = v.scene.frame;
+      shown.add(frame.frameId);
+      const route = lib.frames[frame.frameId].route;
+      const choiceId =
+        route.kind === "choice"
+          ? (frame.action.choices
+              .map((c: { id: string }) => c.id)
+              .find((c: string) => c !== route.correct) ?? route.correct)
+          : null;
+      const r = await journeyScene(
+        post(kid.token, { frameId: frame.frameId, choiceId }),
+        sp(sessionId),
+      );
+      expect(r.status).toBe(200);
+      const next = await r.json();
+      expect(next.replayed).toBe(false);
+      noSecrets(next);
+      expect(JSON.stringify(next)).not.toMatch(
+        /"(route|correct|correctOptionId|onCorrect|onOther|frames)":/,
+      );
+      if (i === 0) {
+        // A tap sent twice (a weak connection) changes nothing.
+        const again = await journeyScene(
+          post(kid.token, { frameId: frame.frameId, choiceId }),
+          sp(sessionId),
+        );
+        expect(await again.json()).toMatchObject({ replayed: true });
+      }
+      v = next;
+    }
+    expect(v.scene).toBeNull();
+    expect(shown.size).toBeGreaterThan(3);
+    // The scene is teaching, not marking: it wrote no answers.
+    expect(await db.attempt.count({ where: { practiceSessionId: sessionId } })).toBe(0);
     const readAgain = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
     expect(await readAgain.json()).toEqual({ version: 1, done: true, replayed: true });
 
@@ -624,6 +691,30 @@ describe("phone teaching journeys", () => {
     expect(v).toMatchObject({ lesson: null, mode: "lesson-check", feedback: false, index: 0 });
     expect(v.current.hint).toBeNull();
     noSecrets(v);
+
+    // An "another way" scene open in a sitting: its questions wait until the scene is done.
+    {
+      const row = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+      const plan = row.plan as Record<string, unknown>;
+      const other = allScenes().find((l) => l.difficultyId === "FR-006")!;
+      const scene = {
+        difficultyId: other.difficultyId,
+        lessonId: other.lessonId,
+        revision: other.revision,
+        why: "another-way",
+        frameId: other.entryFrame,
+        steps: [],
+        done: false,
+      };
+      await db.practiceSession.update({
+        where: { id: sessionId },
+        data: { plan: { ...plan, scene } },
+      });
+      const wait = await journeyAnswer(post(kid.token, { index: 0, answer: "1" }), sp(sessionId));
+      expect(wait.status).toBe(409);
+      expect(await wait.json()).toEqual({ error: "scene_first" });
+      await db.practiceSession.update({ where: { id: sessionId }, data: { plan: plan as object } });
+    }
 
     // A question that finds out says nothing about right or wrong; replay is safe.
     const q = await planItem(sessionId, 0);

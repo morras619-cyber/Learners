@@ -132,3 +132,21 @@ test("planned steps: practice shows right or wrong, a re-check does not", () => 
   assert.equal(sessionView({ ...base, kind: "retest" }, id, "step").feedback, false);
   assert.throws(() => sessionView({ ...base, kind: "checkup" }, id, "step"), /invalid_response/);
 });
+
+test("a journey teaching scene is one frame from the server, nothing more", () => {
+  const id = "00000000-0000-4000-8000-000000000004";
+  const frame = { frameId: "look-1", locale: "en", moment: "look", prompt: [] };
+  const base = { version: 1, sessionId: id, index: 0, completed: false, lesson: null, current: null };
+  const v = sessionView({ ...base, scene: { why: "another-way", step: 2, frame } }, id, "journey");
+  assert.deepEqual(v.scene, { why: "another-way", step: 2, frame });
+  // An unknown reason or a frame without an id is not a scene, and then there is nothing to show.
+  assert.throws(() => sessionView({ ...base, scene: { why: "later", frame } }, id, "journey"));
+  assert.throws(() => sessionView({ ...base, scene: { why: "lesson", frame: {} } }, id, "journey"));
+  // Planned steps never carry scenes.
+  const step = sessionView(
+    { ...base, kind: "guided", current: { type: "numeric" }, scene: { why: "lesson", frame } },
+    id,
+    "checkup",
+  );
+  assert.equal(step.scene, null);
+});

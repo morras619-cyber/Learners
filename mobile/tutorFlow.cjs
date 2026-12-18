@@ -253,7 +253,15 @@ function sessionView(data, sessionId, source) {
     (source === "journey" || ["guided", "independent", "retest"].includes(data.kind));
   if (!ok) throw Error("invalid_response");
   const lesson = source === "journey" ? data.lesson : null;
-  if (!data.completed && !lesson && !data.current) throw Error("invalid_response");
+  // A teaching scene: the server sends only the one frame the child is on now.
+  const scene =
+    source === "journey" &&
+    data.scene &&
+    ["lesson", "another-way"].includes(data.scene.why) &&
+    typeof data.scene.frame?.frameId === "string"
+      ? { why: data.scene.why, step: data.scene.step ?? 0, frame: data.scene.frame }
+      : null;
+  if (!data.completed && !lesson && !scene && !data.current) throw Error("invalid_response");
   if (data.current && !["numeric", "fraction", "multiple_choice"].includes(data.current.type))
     throw Error("invalid_response");
   return {
@@ -266,6 +274,7 @@ function sessionView(data, sessionId, source) {
     completed: data.completed,
     xpEarned: Number.isInteger(data.xpEarned) ? data.xpEarned : 0,
     lesson: lesson && Array.isArray(lesson.steps) ? lesson : null,
+    scene,
     lessonExplanation: source === "journey" ? data.lessonExplanation : null,
     current: data.current ?? null,
     mode: source === "journey" ? (data.mode ?? null) : null,

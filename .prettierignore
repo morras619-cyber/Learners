@@ -21,3 +21,4 @@ data/simulation/hidden/teach-*.json
 /docs/specs/master-teaching-library/
 # Doc 28 carries a zero-context recovery diff that must stay byte-exact to apply (WUI5c).
 /docs/mobile/integration/28-native-teaching-handover.md
+src/teaching/scene-library.json

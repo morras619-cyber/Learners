@@ -13,8 +13,9 @@ import type { EngineEvent, Purpose } from "./types";
 import type { PackQuestion, SubjectPack } from "./pack";
 
 export type VisitToday =
-  /** The sitting can start: `visits` visit events (today) are added first. */
-  | { ok: true; visits: number }
+  /** The sitting can start: `visits` visit events (today) are added first. `memoryCheck`: it
+   * begins with a memory check (a later check's first question). */
+  | { ok: true; visits: number; memoryCheck: boolean }
   /** Not today. `on` is the first journey day a sitting is useful (tomorrow or a check date). */
   | { ok: false; on: number; why: "tomorrow" | "memory-check" | "finished" };
 
@@ -53,7 +54,8 @@ export function visitToday(
     visits++;
     pos = trial;
   }
-  return { ok: true, visits };
+  const memoryCheck = pos.next?.type === "ask" && pos.next.purpose === "later-check";
+  return { ok: true, visits, memoryCheck };
 }
 
 /** A stable whole number from a text (FNV-1a), for reproducible question choices. */

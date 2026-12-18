@@ -942,3 +942,85 @@ Open for the founder and a teacher:
 - The new child lines (EN and AF) in `mobile/tutorFlow.cjs` need the language review.
 - The Master Teaching Library's interactive scenes stay out of the app (isolation guard) until a
   trusted server delivery is approved separately.
+
+## 24. Teaching quality: teaching scenes and earlier help (founder, 19 December 2026)
+
+Development and the temporary test environment only. Every scene is a draft, not
+teacher-reviewed; nothing here reaches real learners (`ALLOW_DRAFT_CONTENT` is false in
+production, and `EARLY_HELP` cannot be switched on there).
+
+### 24.1 Teaching scenes, delivered by the server
+
+- The eleven approved Master Teaching Library scenes (FR-001 to FR-011) are built from the
+  library's own compiler into `src/teaching/scene-library.json`
+  (`scripts/teaching/build-scene-library.cjs`, checked in CI). Only `src/teaching/scenes.ts`
+  reads it, and only the teaching sitting (`src/learning/engine/sitting.ts`) uses that.
+- Which scene: the permanent difficulty ID whose library entry covers the journey's skill and the
+  mix-up the check-up found (for example FR6-ADDSUB with "adds tops and bottoms" is FR-005).
+  The engine's own order is unchanged: explanation A (now that scene), A again, then B (the idea
+  lesson the library names as the alternative), then guided practice.
+- The phone gets one frame at a time; routes, expected choices, the scene's own independent tasks
+  and later frames stay on the server (`POST journeys/{id}/scene`, doc 02). A choice in a scene
+  only picks the next authored frame: teaching, never marking, never evidence. Independent
+  evidence still comes only from the app's own check-ups and journey questions.
+
+### 24.2 Early help: four different responses
+
+| Response                               | When                                                                    | What happens                                                                                         | Status                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Change the explanation ("another way") | 3 unsuccessful teaching sittings since the last new explanation         | A different scene for the same skill the child has not had, general pictures (the number line) first | Built, `EARLY_HELP` switch, development and test environment only |
+| Look back at earlier skills            | Existing tutor rule (P0.1)                                              | A short check-up on the earlier skills, then teaching them first                                     | Unchanged                                                         |
+| Gentle parent heads-up                 | 5 meaningful unsuccessful sittings on at least 2 days                   | Computed only; nothing is sent or shown                                                              | Proposal, needs approval and wording                              |
+| Formal referral to a grown-up          | Existing engine rule (12 flat practice days, or the 21-day window ends) | Unchanged                                                                                            | Unchanged, as instructed                                          |
+
+A sitting is "meaningful" when the child answered at least 2 questions; "unsuccessful" when
+fewer than half were right (`src/learning/early-help.ts`).
+
+### 24.3 What the 30-day walk-through showed (made-up children)
+
+| Child                                     | Without early help               | With early help                                                                |
+| ----------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------ |
+| Thando (a different picture helps)        | Referred to a grown-up on day 19 | Number line scene (FR-009) on day 10; right answers from then on; no referral  |
+| Marike (the app's teaching does not help) | Referred on day 19               | Three other scenes (days 10, 13, 16); referred on day 19, the same day         |
+| Sipho (one mix-up, lesson fixes it)       | Can do it alone                  | The same: FR-005 scene on day 3, memory checks on days 14 and 28, "remembered" |
+| Ayanda, Lerato                            | Unchanged                        | Unchanged                                                                      |
+
+The heads-up would be computed on day 6 for both Thando and Marike, before "another way" starts
+on day 10, because the engine's own A, A again, B lesson sittings count as unsuccessful too.
+These are constructed children: this shows the mechanism works, not that the scenes help real
+children.
+
+### 24.4 Memory checks are protected
+
+Check-ups (look-back and weekly), extra practice and scenes cannot move or spoil the 7-day and
+21-day memory checks: the walk-through checks that every journey's later checks fall exactly on
+"can do it alone" + 7 and + 21 days and never carry a scene. Fixed on the way: the tutor now
+offers a due memory check before a look-back check-up, and the journey card says it is a memory
+check (it never did before). The independent-evidence and "remembered" rules (no practice in the
+7 days before) are unchanged.
+
+### 24.5 For the founder's decision
+
+1. Heads-up timing: keep 5 sittings (day 6, before another way is tried), or only after the
+   first "another way" has also not helped?
+2. Heads-up wording, proposed for approval (not built): "Thando has found comparing fractions
+   tricky this week. Wraggies is trying a different way to explain it. You could ask Thando to
+   show you one of the pictures." Never "struggling", never from one session.
+3. Whether to evaluate an earlier formal referral, now that early help exists (not changed).
+4. Afrikaans scene wording and the new header "Kom ons probeer dit anders" need language review.
+5. Teacher review: several scenes' closing frames say "No hints will appear in the independent
+   questions" (FR-001 to FR-004, FR-006) or "Try two different questions independently" (FR-007
+   to FR-009, FR-011). After an "another way" scene the next questions are guided practice with
+   help, so that sentence does not match. The wording belongs to the library and was not changed.
+
+### 24.6 Independent review (assessment specialist, 19 December 2026)
+
+Passed: a scene choice is never marking or evidence; only the current frame reaches the phone;
+nothing is delivered where drafts are not allowed; a heads-up never comes from one day. Fixed
+after review: (1) a memory check due today now goes first when a skill has two open journeys
+(`startSkillSitting` passes the due check to `pickJourney`; a full two-journey database scenario
+is still to be written); (2) only finished scenes count as "already shown", so a scene left
+unfinished, for example on the website, which does not draw scenes yet, is offered again rather
+than using up the library; (3) the phone's answers wait (409 `scene_first`) while an "another way"
+scene is open (test in `src/lib/mobile-p2.db.test.ts`); (4) unit tests for the early-help rule
+(`src/learning/early-help.test.ts`).

@@ -7,7 +7,8 @@
  *   (Thabo in English, Anri in Afrikaans), shown first under "Carry on" on the phone,
  * - (--learners) adds made-up Grade 6 learners whose different evidence makes the Home screen's
  *   one "Start learning" button open different activities (founder direction, 18 December 2026),
- *   and prints what the button does for each.
+ *   and prints what the button does for each. One of them (Thando) has nine made-up days of
+ *   learning behind him, played through the real server functions, so "another way" is next.
  *
  * It refuses to run unless TEST_ENVIRONMENT=temporary and the database is on this machine, so it
  * can never touch a hosted database. It prints no password, PIN or link code.
@@ -26,6 +27,7 @@ import { needsWelcome } from "@/learning/welcome";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { mixUpBlocked, mixUpKinds } from "@/learning/packs/grade6-fractions";
 import checkKinds from "../../data/engine/grade6-fractions-check-kinds.json";
+import { syntheticChildren, type Child } from "./synthetic-child";
 import { DEMO_ADMIN_EMAIL, DEMO_PARENT_EMAIL } from "../../src/db/seed";
 
 /** The two demonstrations, word for word as the generators write them. */
@@ -125,7 +127,30 @@ export const TUTOR_LEARNERS = [
   { nickname: "Sipho", language: "en", pin: "1470", avatarKey: "elephant", evidence: "mix-up" },
   { nickname: "Marike", language: "af", pin: "3690", avatarKey: "giraffe", evidence: "mix-up" },
   { nickname: "Ayanda", language: "en", pin: "4812", avatarKey: "zebra", evidence: "look-back" },
+  { nickname: "Thando", language: "en", pin: "5823", avatarKey: "lion", evidence: "another-way" },
 ] as const;
+
+/**
+ * Thando (teaching quality, founder 19 December 2026): the made-up child of the 30-day
+ * walk-through whose comparing trouble (thinking of the top and bottom as whole numbers) a
+ * different picture clears up. The environment plays his first nine days through the real
+ * server functions (synthetic-child.ts), so on the phone today Wraggies offers "another way":
+ * the number line scene, after three teaching sittings that did not help.
+ */
+export const THANDO = { name: "Thando", gap: { WHOLE_NUMBER_THINKING: ["FR-009"] } };
+export async function playFirstDays(db: Db, learnerId: string, now: Date, days = 9) {
+  // Day 1 began nine South African calendar days ago, at 09:00 there (07:00 UTC).
+  const sa = new Date(now.getTime() + 2 * 3_600_000);
+  const start = new Date(
+    Date.UTC(sa.getUTCFullYear(), sa.getUTCMonth(), sa.getUTCDate(), 7) - days * DAY_MS,
+  );
+  const learner = await db.learnerProfile.findUniqueOrThrow({
+    where: { id: learnerId },
+    select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
+  });
+  const child: Child = { ...THANDO, learner, taught: new Set(), headsUp: new Set(), log: [] };
+  return syntheticChildren(db, start).live(child, days);
+}
 
 const DAY_MS = 86_400_000;
 
@@ -243,6 +268,7 @@ async function main() {
             consent: true,
           });
           if (l.evidence === "mix-up") await seedLikelyMixUp(db, child.id, opts.now);
+          if (l.evidence === "another-way") await playFirstDays(db, child.id, opts.now);
           if (l.evidence === "look-back")
             await seedLikelyMixUp(db, child.id, opts.now, {
               code: "NO_COMMON_DENOMINATOR",
@@ -274,8 +300,12 @@ async function main() {
         const pin = [...TUTOR_LEARNERS, ...DEMO_LEARNER_PINS].find(
           (x) => x.nickname === c.nickname,
         )?.pin;
+        const another =
+          c.nickname === THANDO.name && next.kind === "journey"
+            ? ". Today: another way (a different picture, the number line), after three sittings that did not help"
+            : "";
         console.log(
-          `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${hello}${describeStep(next)} |`,
+          `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${hello}${describeStep(next)}${another} |`,
         );
       }
     }

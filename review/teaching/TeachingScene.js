@@ -373,7 +373,7 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
                   testID={"choice-" + choice.id}
                   accessibilityRole="button"
                   accessibilityLabel={choice.label}
-                  onPress={next}
+                  onPress={() => onAction(key, choice.id)}
                   style={({ pressed }) => [s.answerCard, { minHeight: Math.max(box.touch, 64) }, pressed && s.chosen]}
                 >
                   <Text style={s.buttonText}>{choice.label}</Text>

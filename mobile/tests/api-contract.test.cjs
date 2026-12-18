@@ -80,6 +80,14 @@ const cases = [
     child,
     { explanation: 1 },
   ],
+  [
+    "journeyScene",
+    [child, id, { frameId: "look-1", choiceId: null }],
+    "POST",
+    "/journeys/" + id + "/scene",
+    child,
+    { frameId: "look-1", choiceId: null },
+  ],
 ];
 
 test("every public client method has a contract case", () => {

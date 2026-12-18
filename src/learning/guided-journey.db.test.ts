@@ -14,51 +14,14 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
 import {
-  completeLesson,
-  dxView,
-  startCheckup,
-  submitDx,
-  submitDxHelp,
-  type Learner,
-} from "@/diagnosis/checkup";
-import { startPlannedStep } from "@/diagnosis/report";
-import type { DxQuestion } from "@/diagnosis/generators";
-import { checkupFocus, tutorNextStep, type TutorStep } from "./tutor";
-import {
-  finishJourneyLesson,
-  sittingView,
-  startExtraPractice,
-  startSkillSitting,
-  submitJourneyAnswer,
-  submitJourneyHelp,
-} from "./engine/sitting";
+  syntheticChildren,
+  type Child,
+  type Profile,
+} from "../../scripts/test-environment/synthetic-child";
 
 const db = testDb();
 const START = new Date("2027-03-01T07:00:00Z");
-const day = (d: number, hour = 0) => new Date(START.getTime() + d * 86_400_000 + hour * 3_600_000);
-const opts = (now: Date) => ({ allowDraftContent: true, now, rng: seeded(now.getTime()) });
-function seeded(seed: number) {
-  let s = seed % 2147483647 || 1;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
-
-type Item = { skillCode: string; q: DxQuestion };
-/**
- * A made-up child. `gap` holds the mix-ups they bring, each with the skills that must each have
- * been taught (a lesson finished) before it goes away; null: it never goes away on the app's
- * teaching alone. Right answers everywhere else.
- */
-type Profile = { name: string; gap: Record<string, string[] | null> };
-type Child = Profile & { learner: Learner; taught: Set<string>; log: string[] };
-
-function answerFor(c: Child, item: Item): string {
-  for (const [code, needs] of Object.entries(c.gap)) {
-    if (needs && needs.every((k) => c.taught.has(k))) continue;
-    const wrong = Object.entries(item.q.wrong).find(([, m]) => m === code)?.[0];
-    if (wrong) return wrong;
-  }
-  return item.q.answer;
-}
+const { live } = syntheticChildren(db, START);
 
 async function makeChild(p: Profile, n: number): Promise<Child> {
   const parent = await db.user.create({
@@ -76,140 +39,7 @@ async function makeChild(p: Profile, n: number): Promise<Child> {
     where: { id: child.id },
     select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
   });
-  return { ...p, learner, taught: new Set(), log: [] };
-}
-
-async function planItem(sessionId: string, index: number): Promise<Item> {
-  const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
-  return (s.plan as unknown as { items: Item[] }).items[index];
-}
-
-/** A check-up or planned step session, answered to the end. Returns right/total. */
-async function dxSession(c: Child, sessionId: string, now: Date) {
-  let right = 0;
-  let total = 0;
-  for (let guard = 0; guard < 200; guard++) {
-    const v = (await dxView(db, c.learner.id, sessionId))!;
-    if (v.completed) return `${right}/${total}`;
-    if (v.help) {
-      await submitDxHelp(
-        db,
-        c.learner.id,
-        { sessionId, index: v.index, step: v.help.step, gaveUp: true },
-        opts(now),
-      );
-      continue;
-    }
-    const item = await planItem(sessionId, v.index);
-    const answer = answerFor(c, item);
-    total++;
-    if (answer === item.q.answer) right++;
-    const r = await submitDx(db, c.learner.id, { sessionId, index: v.index, answer }, opts(now));
-    expect(r.ok).toBe(true);
-  }
-  throw new Error("session did not end");
-}
-
-/** A teaching sitting (or extra practice) to the end. */
-async function sitting(c: Child, sessionId: string, code: string, now: Date) {
-  let right = 0;
-  let total = 0;
-  for (let guard = 0; guard < 300; guard++) {
-    const v = (await sittingView(db, c.learner.id, sessionId))!;
-    if (v.completed) return { score: `${right}/${total}`, end: v.end };
-    if (v.lesson) {
-      c.taught.add(code);
-      expect(await finishJourneyLesson(db, c.learner, sessionId, v.lesson, now)).toBe(true);
-      continue;
-    }
-    if (v.help) {
-      await submitJourneyHelp(
-        db,
-        c.learner,
-        { sessionId, index: v.index, step: v.help.step, gaveUp: true },
-        now,
-      );
-      continue;
-    }
-    const item = await planItem(sessionId, v.index);
-    const answer = answerFor(c, item);
-    total++;
-    if (answer === item.q.answer) right++;
-    const r = await submitJourneyAnswer(db, c.learner, { sessionId, index: v.index, answer }, now);
-    expect(r.ok).toBe(true);
-  }
-  throw new Error("sitting did not end");
-}
-
-const skillCode = async (id: string) =>
-  (await db.diagnosticSkill.findUniqueOrThrow({ where: { id } })).code;
-
-/** Do what the tutor names, as the phone does. Returns a line for the log, or null at rest. */
-async function act(c: Child, step: TutorStep, now: Date): Promise<string | null> {
-  switch (step.kind) {
-    case "none":
-    case "rest":
-      return null;
-    case "checkup": {
-      // As the routes do: the check-up looks back when the tutor would.
-      const focus = await checkupFocus(db, c.learner, step.topicId, opts(now));
-      const r = await startCheckup(db, c.learner, step.topicId, { ...opts(now), focus });
-      if (!r.ok) return `check-up refused: ${r.reason}`;
-      const on = focus.length ? ` ${(await Promise.all(focus.map(skillCode))).join("+")}` : "";
-      return `check-up (${step.why}${on}) ${await dxSession(c, r.sessionId, now)}`;
-    }
-    case "step": {
-      const code = await skillCode(step.skillId);
-      const r = await startPlannedStep(
-        db,
-        c.learner,
-        step.topicId,
-        step.skillId,
-        step.step,
-        opts(now),
-      );
-      if (!r.ok) return `${step.step} ${code} refused: ${r.reason}`;
-      if (r.kind === "lesson") {
-        c.taught.add(code);
-        await completeLesson(db, c.learner, step.skillId, {
-          ...opts(now),
-          explanation: r.explanation,
-        });
-        return `lesson ${code} (explanation ${r.explanation}, ${step.why})`;
-      }
-      return `${step.step} ${code} ${await dxSession(c, r.sessionId, now)}`;
-    }
-    case "journey":
-    case "practice": {
-      const code = await skillCode(step.skillId);
-      const r =
-        step.kind === "journey"
-          ? await startSkillSitting(db, c.learner, step.skillId, now)
-          : await startExtraPractice(db, c.learner, step.skillId, now);
-      if (!r.ok) return `${step.kind} ${code} refused: ${r.reason}`;
-      const s = await sitting(c, r.sessionId, code, now);
-      const end = s.end?.finished ? ` -> ${s.end.finished}` : "";
-      return `${step.kind === "journey" ? `teaching (${step.why})` : "practice"} ${code} ${s.score}${end}`;
-    }
-  }
-}
-
-/** Up to `days` days, at most five activities a day (a child stops before that). */
-async function live(c: Child, days: number) {
-  for (let d = 0; d < days; d++) {
-    for (let k = 0; k < 3; k++) {
-      const now = day(d, k);
-      const step = await tutorNextStep(db, c.learner, opts(now));
-      const line = await act(c, step, now);
-      if (line === null) {
-        c.log.push(`day ${d + 1}: rest${step.kind === "rest" ? ` (${step.why})` : ""}`);
-        break;
-      }
-      c.log.push(`day ${d + 1}: ${line}`);
-      if (/refused/.test(line)) break;
-    }
-  }
-  return c.log;
+  return { ...p, learner, taught: new Set(), headsUp: new Set(), log: [] };
 }
 
 beforeAll(async () => {
@@ -239,8 +69,45 @@ function expectSafeJourney(log: string[]) {
   expect(zeroPractice.length).toBeLessThanOrEqual(1);
 }
 
+/**
+ * The engine's memory checks of a child's journeys: the "can do it alone" day, the days its
+ * later-check sittings were held, whether any of them carried a teaching scene, and the
+ * conclusions they led to. Journey days, counted from each journey's start.
+ */
+async function memoryChecksOf(c: Child) {
+  const journeys = await db.skillJourney.findMany({
+    where: { learnerProfileId: c.learner.id },
+    include: { decisions: { orderBy: { seq: "asc" } } },
+  });
+  const sittings = await db.practiceSession.findMany({
+    where: { learnerProfileId: c.learner.id, kind: "journey" },
+    orderBy: { startedAt: "asc" },
+  });
+  return journeys.map((j) => {
+    const mine = sittings
+      .map(
+        (s) =>
+          s.plan as {
+            journeyId: string;
+            day: number;
+            scene?: unknown;
+            items: { purpose: string }[];
+          },
+      )
+      .filter((p) => p.journeyId === j.id);
+    const checks = mine.filter((p) => p.items.some((i) => i.purpose === "later-check"));
+    return {
+      milestone: j.decisions.find((d) => d.kind === "independent_confirmed")?.day ?? null,
+      checkDays: [...new Set(checks.map((p) => p.day))],
+      scenesInChecks: checks.filter((p) => p.scene).length,
+      kinds: j.decisions.map((d) => d.kind),
+    };
+  });
+}
+
 describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", () => {
   const logs = new Map<string, string[]>();
+  const memory = new Map<string, Awaited<ReturnType<typeof memoryChecksOf>>>();
   beforeAll(async () => {
     const profiles: Profile[] = [
       // Knows Grade 6 fractions already.
@@ -257,11 +124,23 @@ describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", (
       },
       // A mix-up the app's teaching does not fix: a grown-up should be called in.
       { name: "Marike", gap: { WHOLE_NUMBER_THINKING: null } },
+      // The same mix-up, which a different picture (the number line scene) clears up.
+      { name: "Thando", gap: { WHOLE_NUMBER_THINKING: ["FR-009"] } },
     ];
     for (const [n, p] of profiles.entries()) {
       const c = await makeChild(p, n);
       logs.set(p.name, await live(c, 30));
+      memory.set(p.name, await memoryChecksOf(c));
     }
+    // The same two children without early help, for the comparison (founder, 19 December).
+    process.env.EARLY_HELP = "false";
+    resetConfigForTests();
+    for (const [n, p] of profiles.filter((x) => ["Marike", "Thando"].includes(x.name)).entries()) {
+      const c = await makeChild(p, 100 + n);
+      logs.set(`${p.name} (no early help)`, await live(c, 30));
+    }
+    delete process.env.EARLY_HELP;
+    resetConfigForTests();
     if (process.env.GUIDED_LOG) {
       const out = [...logs].map(([name, log]) => `${name}\n  ` + log.join("\n  "));
       writeFileSync(process.env.GUIDED_LOG, out.join("\n\n") + "\n");
@@ -320,5 +199,43 @@ describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", (
     const after = log.slice(log.indexOf(referral) + 1);
     expect(lines(after, /teaching|lesson|practice|guided/)).toEqual([]);
     expect(lines(after, /rest \(grown_up\)/).length).toBeGreaterThan(0);
+  });
+
+  it("memory checks keep their 7 and 21 days: look-backs, weekly check-ups, practice and scenes never move or spoil them", () => {
+    let checked = 0;
+    for (const [name, journeys] of memory) {
+      for (const j of journeys) {
+        expect(j.scenesInChecks, name).toBe(0);
+        if (j.milestone === null) continue;
+        const expected = [j.milestone + 7, j.milestone + 21].filter((d) => d < 30);
+        expect(j.checkDays.slice(0, expected.length), name).toEqual(expected);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(2);
+    // The tutor names them as memory checks, first in the day's order.
+    expect(lines(logs.get("Sipho")!, /teaching \(memory_check\) FR6-ADDSUB/).map(dayOf)).toEqual([
+      14, 28,
+    ]);
+    // Sipho's three weeks without practice: his memory is "remembered", the strict claim.
+    expect(memory.get("Sipho")!.flatMap((j) => j.kinds)).toContain("remembered");
+  });
+
+  it("teaching scenes: the mix-up's scene teaches explanation A; another way only after three unsuccessful sittings", () => {
+    expect(lines(logs.get("Sipho")!, /\[scene FR-005 lesson\]/).length).toBeGreaterThan(0);
+    const thando = logs.get("Thando")!;
+    const another = lines(thando, /another-way/);
+    expect(another[0]).toMatch(/\[scene FR-009 another-way\]/);
+    expect(lines(thando, /grown-up/)).toEqual([]);
+    // Without early help the same child keeps failing until the unchanged formal referral.
+    const without = logs.get("Thando (no early help)")!;
+    expect(lines(without, /another-way/)).toEqual([]);
+    expect(lines(without, /-> grown-up/)).toHaveLength(1);
+    // The formal referral is unchanged by early help: the same day for Marike either way.
+    const day = (log: string[]) => dayOf(lines(log, /-> grown-up/)[0]);
+    expect(day(logs.get("Marike")!)).toBe(day(logs.get("Marike (no early help)")!));
+    // A parent heads-up is computed (never sent) after five unsuccessful sittings on 2+ days.
+    expect(lines(logs.get("Marike")!, /parent heads-up/)).toHaveLength(1);
+    expect(lines(logs.get("Sipho")!, /parent heads-up/)).toEqual([]);
   });
 });

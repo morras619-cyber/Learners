@@ -15,3 +15,12 @@ The IES/WWC practice guide Developing Effective Fractions Instruction for Kinder
 
 ## Next
 Build and show actual interactive flagship lesson FR-005 (pizza cutter) and FR-006 (fraction strips/scissors), including step-level checks and feedback. Review against the approved CAPS scope and founder visual standard, then build the remaining teaching scenes. Prefer shipping a reviewed, usable teaching path over adding more diagnostic infrastructure. 
+
+## Trusted server delivery (founder, 19 December 2026)
+The eleven scenes now reach the guided Grade 6 fractions journey through the server only, in
+development and the temporary test environment: `scripts/teaching/build-scene-library.cjs`
+compiles them into `src/teaching/scene-library.json`, `src/teaching/scenes.ts` chooses one and
+sends the phone one frame at a time, and the phone draws it with a byte-identical copy of the
+approved renderer (`mobile/teaching/`). Routes, expected choices, independent tasks and later
+frames never leave the server. Every scene is still a draft (`releaseAllowed: false`): it is never
+shown where draft content is not allowed. See docs/specs/stage-49-learning-brain.md section 24.

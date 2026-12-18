@@ -4,9 +4,16 @@ import { describe, expect, it } from "vitest";
 
 /**
  * WUI5 (founder, 17 December 2026): one marking and learner-evidence system.
- * The Master Teaching Library is a review-only authoring library. No app code (web or
- * native) may import it, its fraction reader or its compiled lessons, so it can never become
- * a second marking or evidence path. Live marking stays in src/questions under the marking lock.
+ * The Master Teaching Library is an authoring library. No app code (web or native) may import
+ * it, its fraction reader or its compiler, so it can never become a second marking or evidence
+ * path. Live marking stays in src/questions under the marking lock.
+ *
+ * Trusted server delivery (founder, 19 December 2026): the approved scenes may now reach
+ * children, but only through the server. The build script turns the library's own renderer
+ * projections into src/teaching/scene-library.json; only src/teaching/scenes.ts (server code)
+ * reads it, only the teaching sitting uses that, and the phone gets one frame at a time from
+ * the journey scene route. The phone keeps a byte-identical copy of the approved renderer and
+ * nothing else: no scenes, routes, answers, walks or sweeps.
  */
 const MTL = /master-teaching-library|mtl-fraction|mtl5b|consolidate\.cjs/;
 
@@ -71,13 +78,89 @@ describe("Master Teaching Library stays outside the app", () => {
       if (name !== "envelope.cjs") expect(text, name).not.toMatch(/correctOptionId|onCorrect/);
       expect(text, name).not.toMatch(/require\(["'][./]*(docs|scripts|src)\//);
     }
-    // The learner apps never import the review harness or its envelopes.
-    const app = [...files("src"), ...files("mobile")].filter((f) =>
-      /\.(ts|tsx|js|jsx|cjs|mjs)$/.test(f),
+    // The learner apps never import the review harness. Its envelope names appear only in the
+    // server's scene library and in the phone's byte-identical renderer copy.
+    const app = [...files("src"), ...files("mobile")].filter(
+      (f) => /\.(ts|tsx|js|jsx|cjs|mjs|json)$/.test(f) && !TEST.test(f),
     );
-    const hits = app.filter((f) =>
-      /review\/teaching|mtl\.review-frame|mtl\.review-independent/.test(readFileSync(f, "utf8")),
+    const hits = app.filter(
+      (f) =>
+        f !== LIBRARY &&
+        !f.startsWith(join("mobile", "teaching") + "/") &&
+        /review\/teaching|mtl\.review-frame|mtl\.review-independent/.test(readFileSync(f, "utf8")),
     );
     expect(hits).toEqual([]);
+  });
+});
+
+const TEST = /\.test\.[cm]?[jt]sx?$/;
+const LIBRARY = join("src", "teaching", "scene-library.json");
+const RENDERER = [
+  "TeachingScene.js",
+  "Models.js",
+  "envelope.cjs",
+  "transitions.cjs",
+  "layout.cjs",
+  "inputs.cjs",
+];
+const LINKS: Record<string, string> = {
+  "PracticeDesk.js": 'export { default } from "../PracticeDesk";',
+  "BuddyPortrait.js": 'export { default } from "../BuddyPortrait";',
+  "brandTheme.js": 'export * from "../brandTheme";',
+  "LearningMotion.js": 'export * from "../LearningMotion";',
+};
+const code = (f: string) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+
+describe("trusted server delivery of the teaching scenes (19 December 2026)", () => {
+  const src = files("src").filter((f) => /\.(ts|tsx)$/.test(f) && !TEST.test(f));
+
+  it("only the server scene module reads the scene library", () => {
+    const readers = src.filter((f) => /scene-library(\.json)?["']/.test(code(f)));
+    expect(readers).toEqual([join("src", "teaching", "scenes.ts")]);
+  });
+
+  it("only the teaching sitting uses the scene module", () => {
+    const users = src.filter((f) => /["']@\/teaching\/scenes["']|["']\.\/scenes["']/.test(code(f)));
+    expect(users).toEqual([join("src", "learning", "engine", "sitting.ts")]);
+    // No browser component reaches the sitting, the scenes or the library.
+    const client = src.filter((f) => /^["']use client["']/m.test(readFileSync(f, "utf8")));
+    expect(client.length).toBeGreaterThan(10);
+    for (const f of client)
+      expect(code(f), f).not.toMatch(/engine\/sitting|teaching\/scenes|scene-library/);
+  });
+
+  it("the library holds renderer frames only: no independent tasks, answers in routes only", () => {
+    const lib = JSON.parse(readFileSync(LIBRARY, "utf8"));
+    expect(lib.lessons).toHaveLength(11);
+    const text = JSON.stringify(lib.lessons.map((l: { frames: object }) => l.frames));
+    expect(text).not.toMatch(/mtl\.review-independent|"independent"\s*:/);
+    for (const lesson of lib.lessons)
+      for (const frame of Object.values(lesson.frames) as { en: object; af: object }[])
+        for (const shown of [frame.en, frame.af])
+          expect(JSON.stringify(shown)).not.toMatch(
+            /"(correctOptionId|onCorrect|onOther|answer|solution|route|next)":/,
+          );
+  });
+
+  it("the phone has the approved renderer byte for byte, and nothing else of the library", () => {
+    const here = join("mobile", "teaching");
+    const names = readdirSync(here).sort();
+    expect(names).toEqual([...RENDERER, ...Object.keys(LINKS)].sort());
+    for (const name of RENDERER)
+      expect(readFileSync(join(here, name), "utf8"), name).toBe(
+        readFileSync(join("review", "teaching", name), "utf8"),
+      );
+    for (const [name, line] of Object.entries(LINKS))
+      expect(code(join(here, name)).trim(), name).toBe(line);
+    const phone = files("mobile").filter(
+      (f) => /\.(js|jsx|cjs|mjs|json)$/.test(f) && !TEST.test(f),
+    );
+    for (const f of phone) {
+      if (f.startsWith(here + "/")) continue;
+      const text = readFileSync(f, "utf8");
+      expect(text, f).not.toMatch(
+        /walks\.(cjs|json)|sweep\.cjs|scene-library|correctOptionId|onCorrect/,
+      );
+    }
   });
 });

@@ -21,6 +21,7 @@ const EXPECT_NEXT = {
   Lerato: ["checkup", "discover"],
   Sipho: ["journey", "teach"],
   Ayanda: ["checkup", "look_back"],
+  Thando: ["journey", "next_sitting"],
 } as const;
 
 const EXPECT = {

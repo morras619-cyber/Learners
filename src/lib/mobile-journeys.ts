@@ -30,6 +30,7 @@ import {
   startSkillSitting,
   submitJourneyAnswer,
   submitJourneyHelp,
+  submitSceneAction,
 } from "@/learning/engine/sitting";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
@@ -48,6 +49,9 @@ const STATUS: Record<string, number> = {
   help_open: 409,
   lesson_first: 409,
   no_lesson: 409,
+  scene_first: 409,
+  not_current: 409,
+  done: 409,
   not_a_number: 422,
   not_a_fraction: 422,
   bad_choice: 422,
@@ -73,6 +77,15 @@ const Help = z
   })
   .strict();
 const LessonDone = z.object({ explanation: z.union([z.literal(1), z.literal(2)]) }).strict();
+const SceneAct = z
+  .object({
+    frameId: z.string().regex(/^[A-Za-z][A-Za-z0-9_.+-]{0,119}$/),
+    choiceId: z
+      .string()
+      .regex(/^option-\d{1,2}$/)
+      .nullable(),
+  })
+  .strict();
 
 type Ctx = { params: Promise<{ sessionId: string }> };
 async function sessionIdOf(ctx: Ctx) {
@@ -122,7 +135,9 @@ export async function sittingForPhone(
     xpEarned: view.xpEarned,
     /** The explanation to read before any question (1, or 2 for "another way"), or null. */
     lessonExplanation: view.lesson,
-    lesson,
+    lesson: view.scene ? null : lesson,
+    /** The teaching scene to do first: its current frame only (null when there is none). */
+    scene: view.scene,
     current: view.lesson ? null : withVisualText(view.current, learner.language),
     mode: view.lesson ? null : view.mode,
     feedback: view.feedback,
@@ -258,6 +273,8 @@ export async function mobileJourneyAnswer(request: Request, ctx: Ctx) {
   const now = await sittingView(db, learner.id, sessionId);
   if (!now) return notFound();
   if (now.lesson) return refused("lesson_first");
+  // A teaching scene ("another way" too) is finished before the sitting's questions.
+  if (now.scene) return refused("scene_first");
   if (now.help && input.data.index !== now.index) return refused("help_open");
   const r = await submitJourneyAnswer(db, learner, { sessionId, ...input.data });
   if (r.ok) {
@@ -334,7 +351,32 @@ export async function mobileJourneyLessonDone(request: Request, ctx: Ctx) {
     if (!items.some((i) => i.purpose === "after-explain")) return refused("no_lesson");
     return mobileJson({ version: VERSION, done: true, replayed: true });
   }
+  // The server decides how explanation A is taught: while its teaching scene is under way, the
+  // lesson is finished by the scene's last frame, never skipped from the phone.
+  if (before.scene?.why === "lesson") return refused("scene_first");
   const ok = await finishJourneyLesson(db, learner, sessionId, input.data.explanation);
   if (!ok) return refused("not_available");
   return mobileJson({ version: VERSION, done: true, replayed: false });
+}
+
+/**
+ * POST journeys/{sessionId}/scene {frameId, choiceId}: the child acted on the teaching scene's
+ * current frame (choiceId: the option tapped, or null for the frame's one action). Answers with
+ * the sitting as the phone shows it: the next frame only, or the questions once the scene ends.
+ * Teaching only: nothing is marked and nothing counts as evidence.
+ */
+export async function mobileJourneyScene(request: Request, ctx: Ctx) {
+  const auth = await journeyLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const input = SceneAct.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const db = getDb();
+  const learner = auth.session.learner;
+  const r = await submitSceneAction(db, learner, { sessionId, ...input.data });
+  if (!r.ok) return refused(r.reason);
+  const view = await sittingForPhone(db, learner, sessionId);
+  if (!view) return notFound();
+  return mobileJson({ ...view, replayed: r.replayed });
 }

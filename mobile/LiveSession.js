@@ -6,6 +6,7 @@ import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
 import LiveLesson from "./LiveLesson";
+import TeachingScene from "./teaching/TeachingScene";
 import { Action, Question, s } from "./LiveCheckup";
 const { sessionView, endLines, WORDS } = require("./tutorFlow.cjs");
 
@@ -155,6 +156,51 @@ export default function LiveSession({
     return (
       <View style={s.root}>
         <ActivityIndicator color={WRAGGIES.teal} />
+      </View>
+    );
+  // A teaching scene from the Master Teaching Library: the server holds the scene and sends one
+  // frame at a time; each tap goes back to it and it answers with what comes next.
+  const sceneAction = (frameId, choiceId) =>
+    guarded(async () => {
+      const data = await api.journeyScene(token, sessionId, {
+        frameId,
+        choiceId: choiceId ?? null,
+      });
+      setView(sessionView(data, sessionId, source));
+    });
+  if (view.scene && !view.completed)
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={[s.top, { paddingHorizontal: 12 }]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Back home", "Terug huis toe")}
+            disabled={busy}
+            onPress={onFinish}
+            style={s.close}
+          >
+            <Ionicons name="close" size={27} color={WRAGGIES.teal} />
+          </Pressable>
+          <Text style={[s.label, { flex: 1 }]}>
+            {view.scene.why === "another-way"
+              ? t("Let's try another way", "Kom ons probeer dit anders")
+              : view.skillName || t("Let's learn this together", "Kom ons leer dit saam")}
+          </Text>
+        </View>
+        {view.showsDraft && (
+          <Text style={s.notice}>
+            {t(
+              "Prototype - content not yet teacher-reviewed",
+              "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+            )}
+          </Text>
+        )}
+        <TeachingScene
+          key={view.scene.frame.frameId}
+          frame={view.scene.frame}
+          buddy={buddy}
+          onAction={sceneAction}
+        />
       </View>
     );
   if (view.lesson && !view.completed)

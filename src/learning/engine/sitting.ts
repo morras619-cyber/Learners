@@ -62,6 +62,15 @@ import type { PackQuestion, SubjectPack } from "./pack";
 import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
+import { earlyHelp, type SittingResult } from "@/learning/early-help";
+import {
+  anotherSceneFor,
+  currentFrame,
+  moveScene,
+  sceneFor,
+  startScene,
+  type SceneState,
+} from "@/teaching/scenes";
 import {
   JourneyChangedError,
   appendEventsIn,
@@ -120,6 +129,12 @@ type JPlan = {
   support?: Support;
   /** The lesson to read now, before any question (explanation 1 is A, 2 is B). */
   lesson?: { method: "A" | "B"; explanation: 1 | 2 };
+  /**
+   * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
+   * the lesson: explanation A taught as the scene for the journey's mix-up. Without: "another
+   * way" (early help) before guided practice. Teaching only: never marked, never evidence.
+   */
+  scene?: SceneState;
   /** The worked example of an "example" sitting. */
   example?: { form: string; key: string; q: DxQuestion };
   /** Questions shown but not asked (examples, twins): never asked again in this journey. */
@@ -156,7 +171,7 @@ export type JourneyCard = {
    * way; ready: today's sitting can start; wait: come back on `on`; finished: see `finished`.
    */
   state: "start" | "resume" | "ready" | "wait" | "finished";
-  /** For "wait": the date to come back, and whether it is a memory check. */
+  /** For "wait": the date to come back. For "wait" and "ready": whether it is a memory check. */
   on: Date | null;
   memoryCheck: boolean;
   /** For "finished": the honest outcome (F6). */
@@ -247,7 +262,11 @@ export async function journeyCards(
       finished: null,
     };
     const states = await Promise.all(b.open.map((r) => sittingState(db, learner.id, r, now)));
+    // A memory check that is due comes before a new journey on the same skill: its day never
+    // moves, and starting something new first would count as practice before it.
+    const memoryDue = states.some((x) => x.state === "ready" && x.memoryCheck);
     if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
+    else if (memoryDue) cards.push({ ...base, state: "ready", memoryCheck: true });
     else if (b.offers.length) cards.push({ ...base, state: "start" });
     else if (states.some((x) => x.state === "ready")) cards.push({ ...base, state: "ready" });
     else if (states.length) {
@@ -279,7 +298,8 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
   const open = await openSitting(db, learnerId, row);
   if (open) return { state: "resume" as const, on: null, memoryCheck: false, row };
   const v = await today(db, learnerId, row, now);
-  if (v.ok) return { state: "ready" as const, on: null, memoryCheck: false, row };
+  // Ready, and today's sitting begins with a memory check.
+  if (v.ok) return { state: "ready" as const, on: null, memoryCheck: v.memoryCheck, row };
   return {
     state: "wait" as const,
     on: dateOfDay(row.startedOn, v.on),
@@ -389,7 +409,9 @@ export async function startSkillSitting(
           id: s.row.id,
           nextDueOn: s.row.nextDueOn,
           updatedAt: s.row.updatedAt,
-          midCheck: next?.type === "ask" && next.purpose === "later-check",
+          // A memory check due today counts too: before the day's visit is added its next
+          // step is a visit, which positionOf alone does not see (review, 19 December 2026).
+          midCheck: (next?.type === "ask" && next.purpose === "later-check") || s.memoryCheck,
         };
       }),
       dayToDate(todayInSA(now)),
@@ -590,8 +612,12 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
+        const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
+        if (scene) plan.scene = startScene(scene, "lesson");
         break;
       }
+      if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
+        await anotherWay(tx, ctx, sessionId, plan);
       plan.support = req.support;
       plan.example = undefined;
       if (req.support === "example") {
@@ -645,6 +671,68 @@ async function advance(
   }
   await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
   return { finished: false };
+}
+
+const skillCodeOf = (ctx: Ctx) =>
+  ctx.content.skills.find((k) => k.id === ctx.row.skillId)?.code ?? "";
+
+/** A journey's sittings (not extra practice), oldest first, for early help. */
+async function journeySittings(
+  tx: Tx,
+  learnerId: string,
+  journey: { id: string; skillId: string },
+  except?: string,
+) {
+  const rows = await tx.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "journey",
+      skillId: journey.skillId,
+      ...(except && { id: { not: except } }),
+    },
+    orderBy: { startedAt: "asc" },
+    select: { plan: true, startedAt: true, attempts: { select: { isCorrect: true } } },
+  });
+  return rows
+    .map((r) => ({ plan: readPlan(r.plan), at: r.startedAt, attempts: r.attempts }))
+    .filter((r) => r.plan.journeyId === journey.id && !r.plan.extra);
+}
+
+const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingResult[] =>
+  rows.map((r) => ({
+    day: todayInSA(r.at),
+    answered: r.attempts.length,
+    right: r.attempts.filter((a) => a.isCorrect).length,
+    taught: !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain"),
+  }));
+
+/**
+ * Early help, step 1 (src/learning/early-help.ts): after three unsuccessful teaching sittings
+ * since the child was last taught, this guided sitting starts with a scene the child has not had
+ * in this journey. Nothing about the engine's next step, evidence or referral changes.
+ */
+async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan) {
+  const earlier = await journeySittings(tx, ctx.learnerId, ctx.row, sessionId);
+  if (!earlyHelp(resultsOf(earlier)).changeExplanation) return;
+  // Only scenes the child finished count as shown: one left unfinished (the website does not
+  // draw scenes yet) is offered again, so the library is never used up with nothing taught.
+  const shown = earlier.flatMap((r) => (r.plan.scene?.done ? [r.plan.scene.difficultyId] : []));
+  const scene = anotherSceneFor(skillCodeOf(ctx), ctx.row.mixUp, shown);
+  if (scene) plan.scene = startScene(scene, "another-way");
+}
+
+/**
+ * The early-help reading of a child's journey (completed sittings only). Computed for review
+ * and evaluation; nothing is shown to a parent or child from it (src/learning/early-help.ts).
+ */
+export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: string) {
+  const journey = await db.skillJourney.findFirst({
+    where: { id: journeyId, learnerProfileId: learnerId },
+    select: { id: true, skillId: true },
+  });
+  if (!journey) return null;
+  const rows = await journeySittings(db as unknown as Tx, learnerId, journey);
+  return earlyHelp(resultsOf(rows));
 }
 
 /** The sitting is over: saved as completed, with its XP (capped daily, cosmetic only). */
@@ -1196,6 +1284,48 @@ export async function finishJourneyLesson(
   return true;
 }
 
+/** A scene the phone shows now: the current frame only, never a route or a later frame. */
+function sceneView(plan: JPlan) {
+  const sc = plan.scene;
+  if (!sc || sc.done || (sc.why === "lesson" && !plan.lesson)) return null;
+  const frame = currentFrame(sc, plan.language);
+  return frame ? { why: sc.why, step: sc.steps.length + 1, frame } : null;
+}
+
+export type SceneActionResult =
+  | { ok: true; replayed: boolean; done: boolean }
+  | { ok: false; reason: "not_found" | "not_current" | "bad_choice" | "done" };
+
+/**
+ * The child acted on the scene's current frame (a choice, or its one action). The server moves
+ * the scene on; at the end of a lesson scene the lesson counts as read (explanation A), exactly
+ * as finishing the lesson page does. Never marked, never evidence. A repeated request for the
+ * frame just done changes nothing.
+ */
+export async function submitSceneAction(
+  db: Db,
+  learner: Learner,
+  input: { sessionId: string; frameId: string; choiceId: string | null },
+  now = new Date(),
+): Promise<SceneActionResult> {
+  const got = await loadSitting(db, learner, input.sessionId);
+  if (!got || !got.plan.scene) return { ok: false, reason: "not_found" };
+  const { s, plan } = got;
+  const before = plan.scene!;
+  if (before.why === "lesson" && !plan.lesson && !before.done) return { ok: false, reason: "done" };
+  const move = moveScene(before, input.frameId, input.choiceId);
+  if (!move.ok) return move;
+  if (move.replayed) return { ok: true, replayed: true, done: move.state.done };
+  const saved = await db.practiceSession.updateMany({
+    where: { id: s.id, completedAt: null, plan: { equals: s.plan as Prisma.InputJsonValue } },
+    data: { plan: asJson({ ...plan, scene: move.state }) },
+  });
+  if (saved.count !== 1) return { ok: false, reason: "not_current" };
+  if (move.state.done && move.state.why === "lesson" && plan.lesson)
+    await finishJourneyLesson(db, learner, s.id, plan.lesson.explanation, now);
+  return { ok: true, replayed: false, done: move.state.done };
+}
+
 // ─── What the screen shows ───
 
 function screen(q: DxQuestion, hint: boolean): DxScreenQuestion {
@@ -1281,6 +1411,8 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
     /** The lesson to read first (the page sends the child there). */
     lesson: !s.completedAt && plan.lesson ? plan.lesson.explanation : null,
+    /** The teaching scene to do first, if any: its current frame only (server delivery). */
+    scene: s.completedAt ? null : sceneView(plan),
     current: item ? screen(p?.step === "twin" ? p.twin!.q : item.q, item.hintBefore) : null,
     mode: item ? modeOf(item, plan.support) : null,
     /** Right or wrong after this question (practice only, F3). */

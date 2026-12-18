@@ -154,15 +154,16 @@ export async function tutorNextStep(
   const resume = card("resume");
   if (resume) return { kind: "journey", topicId, skillId: resume.skillId, why: "carry_on" };
 
+  // A memory check is never moved: its days are fixed by the "can do it alone" milestone, so it
+  // comes before any look-back, weekly check-up, other teaching or practice.
+  const memory = cards.find((c) => c.state === "ready" && c.memoryCheck);
+  if (memory) return { kind: "journey", topicId, skillId: memory.skillId, why: "memory_check" };
+
   const checkupOpen = !d.checkups.doneToday;
   // Look back: find out where the trouble starts before teaching more of the same.
   const back = checkupOpen ? lookBackSkills(d) : [];
   if (back.length)
     return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
-
-  // A memory check is never moved: its days are fixed by the "can do it alone" milestone.
-  const memory = cards.find((c) => c.state === "ready" && c.memoryCheck);
-  if (memory) return { kind: "journey", topicId, skillId: memory.skillId, why: "memory_check" };
 
   const paused = await grownUpPause(db, learner.id, d, now);
   const candidates: TutorStep[] = [];

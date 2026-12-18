@@ -574,14 +574,15 @@ What the child taps is never marked and never evidence: it only orders where the
 
 Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).
 
-| Method and path                         | Body                                    | Success                                                                                                                 | Errors                                                                                                            |
-| --------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| POST `journeys`                         | `{skillId}`                             | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                            | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                            |
-| POST `journeys/extra`                   | `{skillId}`                             | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                   |
-| GET `journeys/{sessionId}`              |                                         | 200 the sitting view (below)                                                                                            | 404                                                                                                               |
-| POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}` | 200 `{version, replayed, finished, feedback, help, xp}`                                                                 | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                             |
-| POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`       | 200 `{version, outcome, explained, help, finished}`                                                                     | 409 `already_answered`; 422; 404                                                                                  |
-| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}`                   | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read)               | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson) |
+| Method and path                         | Body                                             | Success                                                                                                                 | Errors                                                                                                               |
+| --------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| POST `journeys`                         | `{skillId}`                                      | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                            | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                               |
+| POST `journeys/extra`                   | `{skillId}`                                      | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                      |
+| GET `journeys/{sessionId}`              |                                                  | 200 the sitting view (below)                                                                                            | 404                                                                                                                  |
+| POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}`          | 200 `{version, replayed, finished, feedback, help, xp}`                                                                 | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                                |
+| POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`                | 200 `{version, outcome, explained, help, finished}`                                                                     | 409 `already_answered`; 422; 404                                                                                     |
+| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}`                            | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read)               | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson)    |
+| POST `journeys/{sessionId}/scene`       | `{frameId, choiceId: "option-N"\|null}` (strict) | 200 the sitting view (as GET) plus `replayed`; `scene` is the next frame, or null when the scene is finished            | 400 `invalid`; 404 not this child's sitting; 409 `not_current` (not the frame the child is on), `bad_choice`, `done` |
 
 **Journey card** (in `GET topics/{topicId}/steps` → `journeys`, real):
 `{"skillId":"c9f25457-…","name":"Adding and taking away fractions","state":"start","on":null,"memoryCheck":false,"finished":null}`.
@@ -725,3 +726,17 @@ There are 29 kinds. **[GRAPHICS NEEDED – ChatGPT]** for every kind; the full l
 | Answer response with tutor steps              | ≤ 6 KB                                 |
 | Subject and topic lists                       | ≤ 10 KB, cacheable with ETag           |
 | Whole first-milestone session of 10 questions | ≤ 60 KB                                |
+
+### Teaching scenes in journeys (trusted server delivery, founder 19 December 2026)
+
+Where drafts are allowed (development and the temporary test environment only), a journey
+sitting may carry `scene: {why: "lesson"|"another-way", step, frame}` instead of `lesson`.
+`frame` is exactly one Master Teaching Library frame in the approved renderer's envelope
+(`mtl.review-frame/1`), the one the child is on now. The server keeps the scene: which frame
+comes next, which choice it expected, the lesson's own independent tasks and every later frame
+never reach the phone. The phone draws the frame with its byte-identical copy of the approved
+renderer (`mobile/teaching/`) and sends each tap to `POST journeys/{sessionId}/scene`. A tap
+sent twice is answered with `replayed: true` and changes nothing. While a lesson scene is open,
+`lesson-done` answers 409 `scene_first`, and answers wait (409 `lesson_first`) until it ends.
+A choice inside a scene only picks the next authored frame: it is teaching, never marking and
+never evidence. Guard: `scripts/review/mtl-boundary.test.ts`.

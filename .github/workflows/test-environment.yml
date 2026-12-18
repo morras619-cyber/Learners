@@ -216,7 +216,7 @@ jobs:
             echo "| Closes | $(sast "$end"), or when you cancel this run |"
             echo
             echo "**1. Get a link code.** Open the website in Safari. Browser password: user \`tester\`, your private test password."
-            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose the learners (Lerato, Sipho, Marike, Ayanda, Thabo, Anri), and keep the code on screen."
+            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose the learners (Lerato, Sipho, Marike, Ayanda, Thando, Thabo, Anri), and keep the code on screen."
             echo
             echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. On **Connect your account**, type the linking code and tap **Connect**."
             echo

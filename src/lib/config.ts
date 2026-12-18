@@ -59,6 +59,12 @@ export type AppConfig = {
    */
   teachingEngine: boolean;
   /**
+   * Early help (src/learning/early-help.ts): a different teaching scene after three unsuccessful
+   * teaching sittings. Founder, 19 December 2026: a proposal under evaluation. On by default in
+   * development, test and preview, never in production (the app refuses to start with it true).
+   */
+  earlyHelp: boolean;
+  /**
    * The connected Pizza Shop game (phone route and website page). Founder, 18 December 2026:
    * built for the test environment; OFF unless PIZZA_SHOP=true, and refused in production. Off by
    * default so a hosted preview, whose database has no game tables, never offers it.
@@ -103,6 +109,7 @@ const envSchema = z.object({
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   NEXT_ENGINE_SHADOW: booleanString.optional(),
   TEACHING_ENGINE: booleanString.optional(),
+  EARLY_HELP: booleanString.optional(),
   PIZZA_SHOP: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
@@ -180,6 +187,12 @@ export function parseConfig(env: Env): AppConfig {
         "development and preview only; production needs the founder's separate approval.",
     );
   }
+  if (isProduction && e.EARLY_HELP) {
+    problems.push(
+      "EARLY_HELP is true in production. Early help is a proposal under evaluation; production " +
+        "needs the founder's separate approval.",
+    );
+  }
   if (isProduction && e.PIZZA_SHOP) {
     problems.push(
       "PIZZA_SHOP is true in production. The Pizza Shop is approved for the test environment " +
@@ -224,6 +237,7 @@ export function parseConfig(env: Env): AppConfig {
         : null,
     nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? !isProduction,
     teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
+    earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
     pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
   };
 }
