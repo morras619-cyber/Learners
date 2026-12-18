@@ -53,3 +53,42 @@ without answers, stars, decor, check state).
 
 - Afrikaans wording of the order questions (for example "teller", "afslag").
 - XP is still called "XP" on other screens: those words live in frozen files.
+
+## One story per order (founder feedback, 18 December 2026)
+
+> "Everything should align and actually make sense."
+
+In the first test, the question and the kitchen order were made separately: the question asked
+about 9 slices for R18 while the ticket showed a R50 pizza cut into quarters. Now the server makes
+each order's kitchen part from the same numbers as its question (`Card.kitchen` in
+`src/games/pizza/orders.ts`). The game receives it only once the question is solved (it would
+give the answer away before), then builds the ticket, pizza and till from it
+(`linkKitchen` in `scripts/pizza-preview/connected.js`). While the question is open the ticket is
+hidden.
+
+- Money questions: the till asks for the question's own amounts (the price, the change from the
+  question's payment, the discounted price, the cost of the slices or pizzas).
+- Fraction questions: the pizza has the question's slices and toppings (for example 3/8
+  pepperoni and 4/8 mushrooms on one 8-slice pizza; the ticket writes the fractions as the
+  question does).
+- Questions without money keep the grade's usual price and need no change.
+
+What this needed (game limits, not CAPS limits):
+
+- The game cuts pizzas straight across, so a pizza has an even number of slices up to 12. Fraction
+  questions in the game use only such bottom numbers; thirds, fifths and sevenths stay in normal
+  practice. For Grade 2 that means the game uses halves only (thirds and fifths stay in practice).
+- Kilogram decimals, a fraction of a fraction and mixed numbers stay in normal practice: the
+  kitchen cannot show them honestly.
+- Grade 7 "same rate" questions ask about 2 or 3 pizzas (the child makes them).
+- Wording changed so the story matches the kitchen (teacher review): "A pizza costs R a. Extra
+  cheese costs R b. How much is the pizza with extra cheese?"; "You sell a pizza for R…";
+  "The customer wants the bigger part of a pizza with pepperoni: a or b"; "Put a pepperoni and b
+  mushrooms on one pizza. How much of the pizza has a topping?"; "A pizza has a pepperoni. Take
+  the pepperoni off b of the pizza…"; "… of the pizza has pepperoni" (percentages); equivalent
+  fractions use mushrooms rather than cheese (cheese is the base of every pizza).
+- The oven box shows the solved answer at a readable size.
+
+Test: `src/games/pizza/kitchen.test.ts` runs every card of all 28 cells (3 levels, 40 seeds)
+through the real game's own price and pizza rules from the audited ZIP, with each grade's
+profile, and checks the ticket, pizza and till against the question's numbers.

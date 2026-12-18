@@ -155,7 +155,14 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
       solved: p.slots[i].solved,
       served: p.slots[i].served,
       // Shown again once solved, so a reload carries on where the child was.
-      ...(p.slots[i].solved ? { answerId: c.answerId, solution: c.solution } : {}),
+      // The kitchen order is made from the same numbers, so it comes only once solved too.
+      ...(p.slots[i].solved
+        ? {
+            answerId: c.answerId,
+            solution: c.solution,
+            ...(c.kitchen ? { kitchen: c.kitchen } : {}),
+          }
+        : {}),
     })),
     total: ORDERS_PER_GAME,
     finished: g.finishedAt !== null,

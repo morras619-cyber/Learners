@@ -43,13 +43,16 @@ test("a child plays an order in the Pizza Shop with the server's question and he
   await expect(page.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
   const frame = page.frameLocator('iframe[title="Pizza Shop game"]');
   await expect(frame.locator(".mf-kicker")).toContainText("1 / 5", { timeout: 30_000 });
+  // While the question is open, the order ticket waits for it.
+  await expect(frame.locator("#guest article")).toBeHidden();
   // The grade picker and language switch are gone: the server decides both.
   await expect(frame.locator("#bar [data-a=profile]")).toHaveCount(0);
   await expect(frame.locator("#bar [data-a=lang]")).toHaveCount(0);
 
   // Help, step by step: two hints, then the worked answer with the right choice ringed.
   await frame.locator("[data-a=pz-help]").click();
-  await expect(frame.locator(".mf-help")).toHaveCount(1);
+  // The first reply can be slow while the server warms up.
+  await expect(frame.locator(".mf-help")).toHaveCount(1, { timeout: 20_000 });
   await frame.locator("[data-a=pz-help]").click();
   await frame.locator("[data-a=pz-help]").click();
   await expect(frame.locator("[data-a=pz-help]")).toHaveCount(0);
@@ -60,6 +63,11 @@ test("a child plays an order in the Pizza Shop with the server's question and he
   await frame.locator("[data-a=pz-next]").click();
   await expect(frame.locator("#modal")).not.toHaveAttribute("open", "");
   await expect(frame.locator("#actions button").first()).toBeVisible();
+  // The order ticket is shown once the question is solved, made from the question's numbers.
+  await expect(frame.locator("#guest article")).toBeVisible();
+  await expect(frame.locator("#guest .pizzaBar")).toBeVisible();
+  if (process.env.PIZZA_SHOTS)
+    await page.screenshot({ path: `${process.env.PIZZA_SHOTS}/ticket.png` });
 
   // The frame itself is locked: scripts only, no same-origin access, no network.
   await expect(page.locator('iframe[title="Pizza Shop game"]')).toHaveAttribute(

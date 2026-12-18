@@ -39,7 +39,31 @@ export type Card = {
   dots?: number;
   /** When the card is about a fraction of the pizza: the pizza the child then makes. */
   pizza?: { n: number; filled: number };
+  /** The kitchen order built from the same numbers. Sent to the game only once solved. */
+  kitchen: Kitchen;
 };
+
+/**
+ * The order the child then makes and rings up, made from the card's own numbers so the ticket,
+ * the pizza and the till tell the same story as the question (founder, 18 December 2026).
+ * Money is in whole rand. `n` null means the grade's usual slices; `price` null means the
+ * grade's usual price (the card has no money in it); `paid` null means exact money.
+ */
+export type Kitchen = {
+  n: number | null;
+  take: number | null;
+  quantity: number;
+  price: number | null;
+  discount: number;
+  paid: number | null;
+  /**
+   * Toppings for each pizza: which topping and on how many slices (null: every slice). `part` is
+   * the fraction as the card names it, when that is not simply filled/n (for example 1/3 on a
+   * pizza of 6 slices).
+   */
+  pizzas: Row[][];
+};
+export type Row = { topping: number; filled: number | null; part?: [number, number] };
 
 export const LEVELS = 3;
 /** Game-specific money limits in rand (founder decision 3, 18 December 2026): not CAPS maxima. */
@@ -47,8 +71,27 @@ const MONEY_LIMIT: Record<number, number> = { 1: 20, 2: 99, 3: 99, 4: 300, 5: 30
 const MAP = runtimeMap as unknown as { cells: Record<string, Entry[]> };
 
 /** The approved entries for a grade and term (empty if the game has none). */
-export function cellEntries(grade: number, term: number): Entry[] {
+export function mapEntries(grade: number, term: number): Entry[] {
   return MAP.cells[`${grade}-${term}`] ?? [];
+}
+
+/**
+ * Kinds the kitchen cannot show honestly stay in normal practice: kilogram decimals, a fraction
+ * of a fraction and mixed numbers. The game's pizza is cut straight across, so it always has an
+ * even number of slices (2 to 12): fraction cards use only even bottom numbers.
+ */
+const NOT_IN_KITCHEN = new Set(["decimal", "multiplyFraction", "mixed"]);
+const EVEN_ONLY = new Set(["unit", "nonunit", "portion", "toPercent"]);
+export const evenSlices = (d: number) => d % 2 === 0 && d >= 2 && d <= 12;
+export function inKitchen(entry: Entry): boolean {
+  if (NOT_IN_KITCHEN.has(entry.kind)) return false;
+  if (EVEN_ONLY.has(entry.kind)) return (entry.params.denominators as number[]).some(evenSlices);
+  return true;
+}
+
+/** The entries the game's orders use for a grade and term. */
+export function cellEntries(grade: number, term: number): Entry[] {
+  return mapEntries(grade, term).filter(inKitchen);
 }
 
 // ---------------------------------------------------------------- words and numbers
@@ -170,7 +213,33 @@ type Build = {
   solution: Words;
   dots?: number;
   pizza?: { n: number; filled: number };
+  kitchen: Kitchen;
 };
+
+/** A whole pizza with one topping on every slice. */
+function plainOrder(topping: number, price: number | null, more: Partial<Kitchen> = {}): Kitchen {
+  const quantity = more.quantity ?? 1;
+  return {
+    n: null,
+    take: null,
+    quantity,
+    price,
+    discount: 0,
+    paid: null,
+    pizzas: Array.from({ length: quantity }, () => [{ topping, filled: null }]),
+    ...more,
+  };
+}
+/** One pizza of n slices with toppings on some of them. */
+function toppedOrder(n: number, rows: Row[]): Kitchen {
+  return { n, take: null, quantity: 1, price: null, discount: 0, paid: null, pizzas: [rows] };
+}
+
+/** The fewest even slices (at most 12) that show every fraction with this bottom number. */
+const kitchenSlices = (d: number) => (d % 2 ? d * 2 : d);
+/** Fraction f as the card writes it, for the kitchen ticket. */
+const onPizza = (f: Frac): [number, number] => [f.n, f.d];
+const slicesOf = (f: Frac, n: number) => (f.n * n) / f.d;
 
 /** Near whole numbers as wrong choices (never the answer, never negative). */
 function nearInts(rng: Rng, answer: number, count: number, unit = 1): number[] {
@@ -208,6 +277,7 @@ function cardFrom(entry: Entry, level: number, b: Build, rng: Rng, size: number)
     solution: b.solution,
     ...(b.dots !== undefined ? { dots: b.dots } : {}),
     ...(b.pizza ? { pizza: b.pizza } : {}),
+    kitchen: b.kitchen,
   };
 }
 
@@ -217,19 +287,27 @@ type P = Record<string, unknown>;
 const nums = (p: P, k: string) => p[k] as number[];
 const n0 = (p: P, k: string) => p[k] as number;
 
+/** The game's toppings, in the game's own order (0 pepperoni, 1 mushrooms, 2 peppers, 3 olives). */
 const TOPPING: Words[] = [
-  W("olives", "olywe"),
+  W("pepperoni", "pepperoni"),
   W("mushrooms", "sampioene"),
   W("peppers", "soetrissies"),
-  W("tomatoes", "tamaties"),
+  W("olives", "olywe"),
 ];
+const PEPPERONI = 0;
+const MUSHROOMS = 1;
+const OLIVES = 3;
+/** A topping you can count one by one (not pepperoni, which is cut in slices). */
+const countable = (rng: Rng) => randomInt(rng, 1, 3);
 
 function count(rng: Rng, p: P, level: number): Build {
   const k = randomInt(rng, 3, upTo(n0(p, "max"), level, 5));
-  const t = pick(rng, TOPPING);
+  const id = countable(rng);
+  const t = TOPPING[id];
   return {
     prompt: W(`How many ${t.en} are on the pizza?`, `Hoeveel ${t.af} is op die pizza?`),
     dots: k,
+    kitchen: plainOrder(id, null),
     answer: num(k),
     wrong: nearInts(rng, k, 2).map(num),
     hints: [
@@ -268,6 +346,9 @@ function share(rng: Rng, p: P, level: number, grade: number): Build {
       `${people} maats deel ${what.af} gelykop. Hoeveel kry elke maat?`,
     ),
     ...(grade <= 2 && !money && total <= 20 ? { dots: total } : {}),
+    // Money: the friends share the cost of this pizza. Slices: a plain pizza (the slices to share
+    // are often more than one pizza has).
+    kitchen: plainOrder(PEPPERONI, money ? total : null),
     answer,
     wrong,
     hints: [
@@ -321,9 +402,10 @@ function price(rng: Rng, p: P, level: number): Build {
           `Jy betaal met ’n R${a}-muntstuk en ’n R${b}-muntstuk. Hoeveel is dit altesaam?`,
         )
       : W(
-          `A pizza costs R${a} and a drink costs R${b}. How much do they cost together?`,
-          `’n Pizza kos R${a} en ’n drankie kos R${b}. Hoeveel kos hulle saam?`,
+          `A pizza costs R${a}. Extra cheese costs R${b}. How much is the pizza with extra cheese?`,
+          `’n Pizza kos R${a}. Ekstra kaas kos R${b}. Hoeveel kos die pizza met ekstra kaas?`,
         ),
+    kitchen: plainOrder(PEPPERONI, sum),
     answer: rand(sum),
     wrong: nearInts(rng, sum, 3)
       .concat([Math.abs(a - b)])
@@ -334,7 +416,9 @@ function price(rng: Rng, p: P, level: number): Build {
         `Start at R${Math.max(a, b)} and count on R${Math.min(a, b)}.`,
         `Begin by R${Math.max(a, b)} en tel R${Math.min(a, b)} aan.`,
       ),
-      W("Altogether means you add the amounts.", "Altesaam beteken jy tel die bedrae bymekaar."),
+      coins
+        ? W("Altogether means you add the amounts.", "Altesaam beteken jy tel die bedrae bymekaar.")
+        : W("Add the two amounts.", "Tel die twee bedrae bymekaar."),
     ],
     solution: W(
       `R${a} and R${b} make R${sum} altogether.`,
@@ -356,6 +440,7 @@ function change(rng: Rng, p: P, level: number): Build {
       `A pizza costs R${cost}. The customer pays R${paid}. How much change do you give?`,
       `’n Pizza kos R${cost}. Die klant betaal R${paid}. Hoeveel kleingeld gee jy terug?`,
     ),
+    kitchen: plainOrder(PEPPERONI, cost, { paid }),
     answer: rand(back),
     wrong: nearInts(rng, back, 3)
       .concat([paid + cost])
@@ -382,9 +467,10 @@ function balance(rng: Rng, p: P, level: number): Build {
   const end = start + sold;
   return {
     prompt: W(
-      `The till has R${start}. You sell pizzas for R${sold}. How much is in the till now?`,
-      `Die kasregister het R${start}. Jy verkoop pizzas vir R${sold}. Hoeveel is nou in die kasregister?`,
+      `The till has R${start}. You sell a pizza for R${sold}. How much is in the till now?`,
+      `Die kasregister het R${start}. Jy verkoop ’n pizza vir R${sold}. Hoeveel is nou in die kasregister?`,
     ),
+    kitchen: plainOrder(PEPPERONI, sold),
     answer: rand(end),
     wrong: nearInts(rng, end, 2, 10)
       .concat([Math.abs(start - sold)])
@@ -403,15 +489,29 @@ function balance(rng: Rng, p: P, level: number): Build {
 
 function slicePrice(rng: Rng, p: P, level: number, grade: number): Build {
   const max = upTo(n0(p, "max"), level, 20);
-  const unit = pick(
-    rng,
-    nums(p, "unit").filter((u) => u * 2 <= max),
-  );
-  const k = randomInt(rng, 2, Math.min(n0(p, "factorMax"), Math.floor(max / unit)));
+  // The slices come from one pizza cut into an even number of slices (at most 12), and the
+  // whole pizza's price stays within the game limit too.
+  const slices = (k: number) => k + (k % 2);
+  const units = nums(p, "unit").filter((u) => u * 2 <= max);
+  let unit = units[0];
+  let k = 2;
+  for (let tries = 0; tries < 50; tries++) {
+    unit = pick(rng, units);
+    k = randomInt(rng, 2, Math.min(n0(p, "factorMax"), Math.floor(max / unit)));
+    if (slices(k) <= 12 && unit * slices(k) <= max) break;
+    k = 2;
+  }
   const total = unit * k;
+  const n = slices(k);
+  const kitchen: Kitchen = {
+    ...plainOrder(PEPPERONI, unit * n),
+    n,
+    take: k === n ? null : k,
+  };
   const symbols = grade >= 4;
   if (p.divide === true && rng() < 0.5) {
     return {
+      kitchen,
       prompt: W(
         `${k} slices cost R${total}. How much does one slice cost?`,
         `${k} skywe kos R${total}. Hoeveel kos een skyf?`,
@@ -435,6 +535,7 @@ function slicePrice(rng: Rng, p: P, level: number, grade: number): Build {
     };
   }
   return {
+    kitchen,
     prompt: W(
       `One slice costs R${unit}. How much do ${k} slices cost?`,
       `Een skyf kos R${unit}. Hoeveel kos ${k} skywe?`,
@@ -462,11 +563,13 @@ function slicePrice(rng: Rng, p: P, level: number, grade: number): Build {
 /** Name the fraction of a pizza with some slices topped. */
 function nameFraction(rng: Rng, p: P, level: number, unit: boolean): Build {
   const words = p.words === true;
-  const ds = nums(p, "denominators");
+  const all = nums(p, "denominators");
+  const ds = all.filter(evenSlices);
   const d = pick(rng, ds.slice(0, Math.max(1, Math.ceil((ds.length * (level + 1)) / LEVELS))));
   const n = unit || d === 2 ? 1 : randomInt(rng, 2, d - 1);
   const f = { n, d };
-  const t = pick(rng, TOPPING);
+  const id = randomInt(rng, 0, TOPPING.length - 1);
+  const t = TOPPING[id];
   const others: Frac[] = [
     { n: d - n || 1, d },
     { n, d: d + 1 },
@@ -475,7 +578,7 @@ function nameFraction(rng: Rng, p: P, level: number, unit: boolean): Build {
     { n: n + 1, d },
     { n: n - 1, d },
     { n, d: d - 1 },
-    ...ds.filter((x) => x !== d).map((x) => ({ n: 1, d: x })),
+    ...all.filter((x) => x !== d).map((x) => ({ n: 1, d: x })),
   ].filter(
     (x) =>
       x.n >= 1 &&
@@ -491,6 +594,7 @@ function nameFraction(rng: Rng, p: P, level: number, unit: boolean): Build {
       `Die pizza is in ${d} ewe groot skywe gesny. ${n === 1 ? "Een skyf het" : `${n} skywe het`} ${t.af}. Watter breuk van die pizza het ${t.af}?`,
     ),
     pizza: { n: d, filled: n },
+    kitchen: toppedOrder(d, [{ topping: id, filled: n }]),
     answer: fracLabel(f, words),
     wrong: others.map((x) => fracLabel(x, words)),
     hints: [
@@ -512,13 +616,19 @@ function nameFraction(rng: Rng, p: P, level: number, unit: boolean): Build {
 
 function equivalent(rng: Rng, p: P, level: number): Build {
   const words = p.words === true;
-  const base = pick(rng, nums(p, "denominators"));
-  const n = coprimeTop(rng, base);
-  const maxD = (p.maxDenominator as number | undefined) ?? 12;
-  const factors = Array.from({ length: n0(p, "maxFactor") }, (_, i) => i + 2).filter(
-    (k) => base * k <= maxD,
+  // The pizza in the kitchen has the new number of slices, so it is even and at most 12.
+  const maxD = Math.min((p.maxDenominator as number | undefined) ?? 12, 12);
+  const factorsOf = (base: number) =>
+    Array.from({ length: n0(p, "maxFactor") - 1 }, (_, i) => i + 2).filter(
+      (k) => base * k <= maxD && evenSlices(base * k),
+    );
+  const base = pick(
+    rng,
+    nums(p, "denominators").filter((b) => factorsOf(b).length > 0),
   );
-  const k = factors.length ? pick(rng, factors.slice(0, Math.max(1, level + 1))) : 2;
+  const n = coprimeTop(rng, base);
+  const factors = factorsOf(base);
+  const k = pick(rng, factors.slice(0, Math.max(1, level + 1)));
   const d2 = base * k;
   const top = n * k;
   const from = fracLabel({ n, d: base }, words);
@@ -526,14 +636,14 @@ function equivalent(rng: Rng, p: P, level: number): Build {
   return {
     prompt: words
       ? W(
-          `${from.en.replace(/^one /, "One ")} of the pizza has cheese. The pizza is cut into ${d2} equal slices. How many slices have cheese?`,
-          `${from.af.replace(/^een /, "Een ")} van die pizza het kaas. Die pizza is in ${d2} ewe groot skywe gesny. Hoeveel skywe het kaas?`,
+          `${from.en.replace(/^one /, "One ")} of the pizza has mushrooms. The pizza is cut into ${d2} equal slices. How many slices have mushrooms?`,
+          `${from.af.replace(/^een /, "Een ")} van die pizza het sampioene. Die pizza is in ${d2} ewe groot skywe gesny. Hoeveel skywe het sampioene?`,
         )
       : W(
-          `${n}/${base} of the pizza has cheese. The pizza is cut into ${d2} equal slices. ${n}/${base} = ?/${d2}`,
-          `${n}/${base} van die pizza het kaas. Die pizza is in ${d2} ewe groot skywe gesny. ${n}/${base} = ?/${d2}`,
+          `${n}/${base} of the pizza has mushrooms. The pizza is cut into ${d2} equal slices. ${n}/${base} = ?/${d2}`,
+          `${n}/${base} van die pizza het sampioene. Die pizza is in ${d2} ewe groot skywe gesny. ${n}/${base} = ?/${d2}`,
         ),
-    ...(d2 <= 12 && d2 % 2 === 0 ? { pizza: { n: d2, filled: top } } : {}),
+    kitchen: toppedOrder(d2, [{ topping: MUSHROOMS, filled: top }]),
     answer: num(top),
     wrong: nearInts(rng, top, 2)
       .concat([n, n + k])
@@ -563,7 +673,7 @@ function equivalent(rng: Rng, p: P, level: number): Build {
 
 function portion(rng: Rng, p: P, level: number): Build {
   const words = p.words === true;
-  const d = pick(rng, nums(p, "denominators"));
+  const d = pick(rng, nums(p, "denominators").filter(evenSlices));
   const n = p.unitOnly === true ? 1 : coprimeTop(rng, d);
   const max = upTo(n0(p, "max"), level, d * 2);
   const each = randomInt(rng, 1, Math.max(1, Math.floor(max / d)));
@@ -575,6 +685,8 @@ function portion(rng: Rng, p: P, level: number): Build {
       `There are ${total} olives. Put ${f.en} of them on the pizza. How many olives is that?`,
       `Daar is ${total} olywe. Sit ${f.af} daarvan op die pizza. Hoeveel olywe is dit?`,
     ),
+    // In the kitchen the olives go on that fraction of the pizza: n of its d slices.
+    kitchen: toppedOrder(d, [{ topping: OLIVES, filled: n }]),
     answer: num(answer),
     wrong: nearInts(rng, answer, 2)
       .concat([total - answer, each === answer ? total / n : each, total + d])
@@ -599,7 +711,22 @@ function portion(rng: Rng, p: P, level: number): Build {
 
 function compare(rng: Rng, p: P, level: number): Build {
   const ds = nums(p, "denominators");
-  const mode = pick(rng, nums(p, "modes") as unknown as string[]);
+  let mode = "";
+  let a: Frac = { n: 1, d: 2 };
+  let b: Frac = { n: 1, d: 4 };
+  // Both parts must fit on one kitchen pizza (an even number of slices, at most 12).
+  for (let tries = 0; tries < 200; tries++) {
+    mode = pick(rng, nums(p, "modes") as unknown as string[]);
+    [a, b] = compareParts(rng, ds, mode);
+    if (kitchenSlices((a.d * b.d) / gcd(a.d, b.d)) <= 12) break;
+  }
+  void level;
+  const bigger = a.n * b.d > b.n * a.d ? a : b;
+  const n = kitchenSlices((a.d * b.d) / gcd(a.d, b.d));
+  return compareBuild(a, b, bigger, mode, n);
+}
+
+function compareParts(rng: Rng, ds: number[], mode: string): [Frac, Frac] {
   let a: Frac;
   let b: Frac;
   if (mode === "unit") {
@@ -628,13 +755,18 @@ function compare(rng: Rng, p: P, level: number): Build {
     if (m === a.n * k) m = m + 1 < d * k ? m + 1 : m - 1;
     b = { n: m, d: d * k };
   }
-  void level;
-  const bigger = a.n * b.d > b.n * a.d ? a : b;
+  return [a, b];
+}
+
+function compareBuild(a: Frac, b: Frac, bigger: Frac, mode: string, n: number): Build {
   return {
     prompt: W(
-      `Two customers each get part of a pizza: ${fracText(a)} and ${fracText(b)}. Which is more pizza?`,
-      `Twee klante kry elk ’n deel van ’n pizza: ${fracText(a)} en ${fracText(b)}. Watter is meer pizza?`,
+      `The customer wants the bigger part of a pizza with pepperoni: ${fracText(a)} or ${fracText(b)}. Which is more pizza?`,
+      `Die klant wil die groter deel van ’n pizza met pepperoni hê: ${fracText(a)} of ${fracText(b)}. Watter is meer pizza?`,
     ),
+    kitchen: toppedOrder(n, [
+      { topping: PEPPERONI, filled: slicesOf(bigger, n), part: onPizza(bigger) },
+    ]),
     answer: W(fracText(bigger), fracText(bigger)),
     wrong: [
       W(fracText(bigger === a ? b : a), fracText(bigger === a ? b : a)),
@@ -676,6 +808,22 @@ function addSub(
   relation: "same" | "related" | "any",
   mixed: boolean,
 ): Build {
+  // The parts and the answer must fit on one kitchen pizza (even slices, at most 12).
+  for (let tries = 0; tries < 200; tries++) {
+    const b = addSubOnce(rng, p, level, op, relation, mixed);
+    if (b) return b;
+  }
+  throw Error("No fraction sum fits the kitchen pizza");
+}
+
+function addSubOnce(
+  rng: Rng,
+  p: P,
+  level: number,
+  op: "+" | "−",
+  relation: "same" | "related" | "any",
+  mixed: boolean,
+): Build | null {
   const ds = nums(p, "denominators");
   let d1 = pick(rng, ds);
   let d2 = d1;
@@ -687,6 +835,8 @@ function addSub(
     [d1, d2] = pick(rng, pairs);
   }
   const L = (d1 * d2) / gcd(d1, d2);
+  const slices = kitchenSlices(L);
+  if (slices > 12) return null;
   let a: Frac = { n: randomInt(rng, 1, d1 - 1), d: d1 };
   let b: Frac = { n: randomInt(rng, 1, d2 - 1), d: d2 };
   if (mixed) a = { n: a.n + d1 * randomInt(rng, 1, level + 1), d: d1 };
@@ -697,6 +847,8 @@ function addSub(
     [a, b] = [b, a];
     [x, y] = [y, x];
   }
+  // Taking away the whole of what is there leaves nothing: choose other parts.
+  if (op === "−" && x === y && !mixed) return null;
   if (op === "−" && x === y) {
     a = { n: a.n + a.d, d: a.d };
     x += L;
@@ -724,19 +876,39 @@ function addSub(
   const aText = raw(a);
   const bText = raw(b);
   const many = mixed ? W("pizzas", "pizzas") : W("of a pizza", "van ’n pizza");
-  const task =
-    op === "+"
+  // The customer's pizza: adding puts two toppings on one pizza; taking away leaves what is left.
+  const task = mixed
+    ? op === "+"
       ? W(
           `One table eats ${aText} ${many.en} and another table eats ${bText} ${many.en}. How much pizza is that altogether?`,
           `Een tafel eet ${aText} ${many.af} en ’n ander tafel eet ${bText} ${many.af}. Hoeveel pizza is dit altesaam?`,
         )
       : W(
-          `There ${mixed ? "are" : "is"} ${aText} ${many.en} left. A customer takes ${bText} ${many.en}. How much is left now?`,
+          `There are ${aText} ${many.en} left. A customer takes ${bText} ${many.en}. How much is left now?`,
           `Daar is ${aText} ${many.af} oor. ’n Klant vat ${bText} ${many.af}. Hoeveel is nou oor?`,
+        )
+    : op === "+"
+      ? W(
+          `Put ${aText} pepperoni and ${bText} mushrooms on one pizza. How much of the pizza has a topping?`,
+          `Sit ${aText} pepperoni en ${bText} sampioene op een pizza. Watter deel van die pizza het ’n bolaag?`,
+        )
+      : W(
+          `A pizza has ${aText} pepperoni. Take the pepperoni off ${bText} of the pizza. How much of the pizza has pepperoni now?`,
+          `’n Pizza het ${aText} pepperoni. Haal die pepperoni van ${bText} van die pizza af. Watter deel van die pizza het nou pepperoni?`,
         );
+  const kitchen = mixed
+    ? plainOrder(PEPPERONI, null) // Mixed numbers stay in normal practice (see inKitchen).
+    : op === "+"
+      ? toppedOrder(slices, [
+          { topping: PEPPERONI, filled: slicesOf(a, slices), part: onPizza(a) },
+          { topping: MUSHROOMS, filled: slicesOf(b, slices), part: onPizza(b) },
+        ])
+      : toppedOrder(slices, [
+          { topping: PEPPERONI, filled: slicesOf(r, slices), part: onPizza(reduce(r)) },
+        ]);
   return {
     prompt: W(`${task.en} (${aText} ${op} ${bText})`, `${task.af} (${aText} ${op} ${bText})`),
-    pizza: !mixed && L <= 12 && L % 2 === 0 ? { n: L, filled: r.n } : undefined,
+    kitchen,
     answer,
     wrong,
     hints: [
@@ -762,10 +934,13 @@ function addSub(
 }
 
 function shareFraction(rng: Rng, p: P): Build {
-  const people = randomInt(rng, 2, n0(p, "maxPeople"));
+  // Each pizza is cut into one slice per friend, so the number of friends is even (kitchen).
+  const people = 2 * randomInt(rng, 1, Math.floor(n0(p, "maxPeople") / 2));
   const things = randomInt(rng, 1, Math.min(n0(p, "maxThings"), people - 1));
   const f = reduce({ n: things, d: people });
   return {
+    // The kitchen packs one friend's share: one slice from each pizza.
+    kitchen: { ...plainOrder(PEPPERONI, null), n: people, take: things },
     prompt: W(
       `${things} pizza${things === 1 ? " is" : "s are"} shared equally among ${people} friends. How much pizza does each friend get?`,
       `${things} pizza${things === 1 ? " word" : "s word"} gelykop tussen ${people} maats gedeel. Hoeveel pizza kry elke maat?`,
@@ -801,6 +976,7 @@ function percentOf(rng: Rng, p: P, level: number, final: boolean): Build {
   const off = (cost * pct) / 100;
   const answer = final ? cost - off : off;
   return {
+    kitchen: plainOrder(PEPPERONI, cost, { discount: pct }),
     prompt: final
       ? W(
           `A pizza costs R${cost}. Today it is ${pct}% off. What is the new price?`,
@@ -831,14 +1007,15 @@ function percentOf(rng: Rng, p: P, level: number, final: boolean): Build {
 }
 
 function toPercent(rng: Rng, p: P): Build {
-  const d = pick(rng, nums(p, "denominators"));
+  const d = pick(rng, nums(p, "denominators").filter(evenSlices));
   const n = coprimeTop(rng, d);
   const pct = (n * 100) / d;
   return {
     prompt: W(
-      `${n}/${d} of the pizza is eaten. What percentage of the pizza is that?`,
-      `${n}/${d} van die pizza is geëet. Watter persentasie van die pizza is dit?`,
+      `${n}/${d} of the pizza has pepperoni. What percentage of the pizza is that?`,
+      `${n}/${d} van die pizza het pepperoni. Watter persentasie van die pizza is dit?`,
     ),
+    kitchen: toppedOrder(d, [{ topping: PEPPERONI, filled: n }]),
     answer: W(`${pct}%`, `${pct}%`),
     wrong: [n, d, 100 - pct, pct * 2 <= 100 ? pct * 2 : pct / 2]
       .filter((x) => x !== pct && Number.isInteger(x) && x > 0)
@@ -875,6 +1052,7 @@ function decimals(rng: Rng, p: P, level: number): Build {
   ];
   const thing = p.kg === true ? W("cheese", "kaas") : W("pizza dough", "pizzadeeg");
   return {
+    kitchen: plainOrder(PEPPERONI, null), // Not used: kilograms stay in normal practice.
     prompt:
       op === "+"
         ? W(
@@ -917,6 +1095,7 @@ function multiplyFraction(rng: Rng, p: P): Build {
   const r = reduce({ n: a.n * b.n, d: a.d * b.d });
   const t = (f: Frac) => W(fracText(f), fracText(f));
   return {
+    kitchen: plainOrder(PEPPERONI, null), // Not used: stays in normal practice.
     prompt: W(
       `${fracText(b)} of a pizza is left. A customer eats ${fracText(a)} of what is left. What fraction of the whole pizza is that? (${fracText(a)} × ${fracText(b)})`,
       `${fracText(b)} van ’n pizza is oor. ’n Klant eet ${fracText(a)} van wat oor is. Watter breuk van die hele pizza is dit? (${fracText(a)} × ${fracText(b)})`,
@@ -954,11 +1133,13 @@ function rate(rng: Rng, p: P, level: number): Build {
       5 *
       randomInt(rng, n0(p, "unitMin") / 5, upTo(n0(p, "unitMax"), level, n0(p, "unitMin") + 5) / 5);
     const k = randomInt(rng, 2, countMax - 1);
-    const m = randomInt(rng, 2, countMax);
+    // The kitchen makes the m pizzas, so at most 3 (a game limit, not a CAPS one).
+    const m = randomInt(rng, 2, Math.min(3, countMax));
     if (m === k || unit * k > n0(p, "inputMax") || unit * m > n0(p, "resultMax")) continue;
     const given = unit * k;
     const answer = unit * m;
     return {
+      kitchen: plainOrder(PEPPERONI, unit, { quantity: m }),
       prompt: W(
         `${k} pizzas cost R${given}. At the same price each, what do ${m} pizzas cost?`,
         `${k} pizzas kos R${given}. Teen dieselfde prys elk, wat kos ${m} pizzas?`,

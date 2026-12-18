@@ -21,8 +21,30 @@ function linkText(word, af) {
 function linkEscape(text) {
   return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 }
+// The kitchen order made from the server's own numbers for the question, so the ticket, the
+// pizza and the till tell the same story. `game` is the grade's profile, `before` the order the
+// game made (its customer, and its price when the question has no money in it).
+function linkKitchen(k, game, before, quote, reduce) {
+  const n = k.n === null ? game.slices[0] : k.n;
+  const take = k.take === null ? n : k.take;
+  const price = k.price === null ? before.price : k.price * 100;
+  const { gross, due } = quote(price, k.quantity, take, n, k.discount);
+  const paid = k.paid === null ? due : k.paid * 100;
+  const part = (row) => {
+    const filled = row.filled === null ? n : row.filled;
+    if (row.part) return row.part; // the fraction exactly as the question wrote it
+    return game.fractions === "simple" ? [filled, n] : reduce(filled, n);
+  };
+  const pizzas = k.pizzas.map(rows => ({ n, rows: rows.map(row => ({ id: row.topping, parts: [part(row)] })) }));
+  const slices = [...new Set([...game.slices, n])].sort((a, b) => a - b);
+  return {
+    slices,
+    order: { customer: before.customer, n, take, quantity: k.quantity, price, discount: k.discount, gross, due, paid, pizzas,
+      special: false, seconds: game.timer.seconds + 40 * (k.quantity - 1) + 4 * n },
+  };
+}
 if (typeof module === "object") {
-  module.exports = { linkMessage, linkSlot, linkExpectedStars, linkText, linkEscape, LINK_TIMEOUT_MS };
+  module.exports = { linkMessage, linkSlot, linkExpectedStars, linkText, linkEscape, linkKitchen, LINK_TIMEOUT_MS };
 } else {
   let view = null, seq = 0, notice = "";
   const waiting = new Map();
@@ -84,6 +106,26 @@ if (typeof module === "object") {
     return !s.link.ready;
   }
   const card = () => view.orders[s.link.slot];
+  let baseSlices = null;
+  // Once the question is solved, the order becomes the one made from its numbers.
+  function kitchen() {
+    const order = card();
+    if (!order || !order.kitchen || s.link.kitchen || s.phase !== "roll") return;
+    baseSlices = baseSlices || c.slices.slice();
+    const made = linkKitchen(order.kitchen, { ...c, slices: baseSlices }, s.order, Rules.quote, Pizza.reduce);
+    s.order = made.order;
+    Object.assign(s, { pie: 0, wait: 0, roll: 0, coats: [], food: Array(made.order.n).fill(null), tool: null, undo: [], placed: [],
+      bake: 0, partition: c.slices[0], cuts: [], box: [], coins: [], negative: false });
+    s.link.kitchen = true;
+    keepSlices();
+    save();
+  }
+  // The cutting board offers the order's slices too (also after a reload, which rebuilds c).
+  function keepSlices() {
+    baseSlices = baseSlices || c.slices.slice();
+    const own = s && current() && s.link.kitchen ? [s.order.n] : [];
+    c.slices = [...new Set([...baseSlices, ...own])].sort((x, y) => x - y);
+  }
   function visual(order) {
     if (order.pizza) return '<div class="mf-equation">' + circles(order.pizza.filled, order.pizza.n) + "</div>";
     if (order.dots) return '<div class="mf-equation">' + circles(order.dots, order.dots) + "</div>";
@@ -95,6 +137,7 @@ if (typeof module === "object") {
     const shown = help && help.answerId ? help.answerId : solved ? order.answerId : null;
     const helpText = help && help.hint ? '<p class="mf-help">' + word(help.hint) + "</p>" : "";
     const solution = (help && help.solution) || (solved && order.solution);
+    if (solved) kitchen();
     modal.classList.remove("finalSum");
     delete modal.dataset.example;
     modal.innerHTML = '<div class="mf-card"><div class="mf-kicker">' + t("MATHS FIRST", "WISKUNDE EERSTE") + " · " + (order.slot + 1) + " / " + view.total + "</div>" +
@@ -170,6 +213,7 @@ if (typeof module === "object") {
     call("skin", { skin: value }).then(reply => { if (reply.status === 200) { sync(reply.body); save(); render(); } });
   };
   load = function() {
+    baseSlices = null;
     plain(t("Opening the shop…", "Die winkel gaan oop…"), "<p>" + icon(5) + "</p>");
     call("start").then(reply => {
       if (reply.status !== 200 || !reply.body.gameId) return problem();
@@ -206,6 +250,7 @@ if (typeof module === "object") {
   render = function() {
     if (!s || !c) return;
     if (view) sync(view);
+    keepSlices();
     originalRender();
     if (s.phase === "success") {
       serve();
@@ -215,8 +260,8 @@ if (typeof module === "object") {
       const order = card();
       $("work").querySelector(".mf-baking")?.remove();
       $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre"><div class="mf-baking-heading">' +
-        t("Your correct answer", "Jou korrekte antwoord") + '</div><div class="mf-baking-row"><span class="mf-check">✓</span>' +
-        word(order.choices.find(x => x.id === order.answerId)?.label) + "</div></div>");
+        t("Your correct answer", "Jou korrekte antwoord") + '</div><div class="mf-baking-row"><span class="mf-check">✓</span><span class="mf-equation">' +
+        word(order.choices.find(x => x.id === order.answerId)?.label) + "</span></div></div>");
     }
     if (gate()) showCard();
     else if (view && view.finished && s.phase === "roll") finish();
@@ -229,7 +274,7 @@ if (typeof module === "object") {
   };
   let busy = false;
   run = function(action, value) {
-    if (["profile", "lang", "apply"].includes(action)) return;
+    if (["profile", "lang", "apply", "special"].includes(action)) return;
     if (typeof action === "string" && action.startsWith("pz-")) {
       if (busy) return;
       const done = () => { busy = false; };
