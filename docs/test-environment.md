@@ -73,8 +73,8 @@ Do not use **Re-run** on an old run: that repeats the old commit, not the newest
 
 ## Use it
 
-Open the newest run, wait for the step **Open · exps://…** (about 15 to 20 minutes from the
-start: installing, importing content and building take most of it), and open **Summary**.
+Open the newest run, wait for the step **Open · exps://…** (about 3 to 5 minutes from the
+start; the first full run on 18 December 2026 took under 2½ minutes), and open **Summary**.
 
 1. **Get a link code.** Open the Website address in Safari. Safari asks for a password:
    user `tester`, your private test password. Sign in as `demo.parent@example.com` with the
@@ -107,7 +107,7 @@ token, as used before for the phone preview. Free on the current plan; the link 
 run stops.
 
 **GitHub Actions minutes** — a public repository's standard runners are free. One run is roughly
-the opening time plus about 20 minutes of setup.
+the opening time plus about 3 minutes of setup.
 
 ## Files
 
