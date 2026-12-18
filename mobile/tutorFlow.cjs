@@ -65,10 +65,20 @@ function tutorWords(data, lang) {
                 "Let's find out what you already know about fractions.",
                 "Kom ons kyk wat jy reeds van breuke weet.",
               )
-            : t(
-                "A few more questions help us get to know how you work.",
-                "Nog 'n paar vrae help ons om te sien hoe jy werk.",
-              ),
+            : n.why === "look_back"
+              ? t(
+                  "A few questions on something that comes before this, so we know where to help.",
+                  "'n Paar vrae oor iets wat voor dit kom, sodat ons weet waar om te help.",
+                )
+              : n.why === "memory_check"
+                ? t(
+                    "Let's see what you still remember about fractions.",
+                    "Kom ons kyk wat jy nog van breuke onthou.",
+                  )
+                : t(
+                    "A few more questions help us get to know how you work.",
+                    "Nog 'n paar vrae help ons om te sien hoe jy werk.",
+                  ),
         label: start,
         go: true,
       };
@@ -110,7 +120,18 @@ function tutorWords(data, lang) {
       };
     case "rest":
       return {
-        status: t("Done for today. Well done!", "Klaar vir vandag. Mooi so!"),
+        status:
+          n.why === "well_done"
+            ? t(
+                "You know your fractions well! We'll check again soon to see what stuck.",
+                "Jy ken jou breuke goed! Ons kyk binnekort weer wat jy onthou.",
+              )
+            : n.why === "grown_up"
+              ? t(
+                  "You worked hard! A grown-up will help you with the tricky part. Have a rest from it for now.",
+                  "Jy het hard gewerk! 'n Grootmens sal jou met die moeilike deel help. Rus nou eers daarvan.",
+                )
+              : t("Done for today. Well done!", "Klaar vir vandag. Mooi so!"),
         label: t("Explore your subjects", "Verken jou vakke"),
         go: false,
       };

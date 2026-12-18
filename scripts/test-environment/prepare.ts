@@ -115,13 +115,16 @@ export async function openDemoRound(
 /**
  * Made-up Grade 6 learners for the guided learning demonstration. Each has different evidence,
  * so the tutor recommends something different: a new learner gets a short discovery check-up;
- * a learner whose check-up showed the same mix-up three times over two days gets teaching.
+ * a learner whose check-up showed the same mix-up three times over two days gets teaching; a
+ * learner who clearly needs help with adding unlike fractions, and has not shown equivalent
+ * fractions yet, first gets a short "look back" check-up on the earlier skills (P0.1).
  * PINs are made up and work only on a phone the demo parent linked.
  */
 export const TUTOR_LEARNERS = [
   { nickname: "Lerato", language: "en", pin: "2580", avatarKey: "lion", evidence: "new" },
   { nickname: "Sipho", language: "en", pin: "1470", avatarKey: "elephant", evidence: "mix-up" },
   { nickname: "Marike", language: "af", pin: "3690", avatarKey: "giraffe", evidence: "mix-up" },
+  { nickname: "Ayanda", language: "en", pin: "4812", avatarKey: "zebra", evidence: "look-back" },
 ] as const;
 
 const DAY_MS = 86_400_000;
@@ -130,8 +133,14 @@ const DAY_MS = 86_400_000;
  * Made-up check-up answers that make one fractions mix-up "likely" (the same mix-up three times,
  * over two days), as the tutor's own tests do (src/learning/tutor.db.test.ts).
  */
-export async function seedLikelyMixUp(db: Db, learnerId: string, now: Date) {
-  const code = Object.keys(checkKinds.mixUps).filter((c) => mixUpBlocked(c) === null)[0];
+export async function seedLikelyMixUp(
+  db: Db,
+  learnerId: string,
+  now: Date,
+  /** Which mix-up, and the days of the wrong answers (6 answers over 2 days: "needs help"). */
+  o: { code?: string; days?: number[] } = {},
+) {
+  const code = o.code ?? Object.keys(checkKinds.mixUps).filter((c) => mixUpBlocked(c) === null)[0];
   const skill = await db.diagnosticSkill.findFirstOrThrow({
     where: { code: mixUpKinds(code).kinds[0].skill },
     orderBy: { createdAt: "desc" },
@@ -149,7 +158,7 @@ export async function seedLikelyMixUp(db: Db, learnerId: string, now: Date) {
       completedAt: at(-2),
     },
   });
-  for (const [k, day] of [-3, -3, -2].entries()) {
+  for (const [k, day] of (o.days ?? [-3, -3, -2]).entries()) {
     const item = items[k % items.length];
     await db.attempt.create({
       data: {
@@ -174,7 +183,10 @@ export async function seedLikelyMixUp(db: Db, learnerId: string, now: Date) {
 export function describeStep(next: TutorStep): string {
   switch (next.kind) {
     case "checkup":
-      return next.resume ? "carries on the check-up" : `starts a short check-up (${next.why})`;
+      if (next.resume) return "carries on the check-up";
+      return next.why === "look_back"
+        ? "a short look-back check-up on the earlier skills (equivalent fractions), then teaching"
+        : `starts a short check-up (${next.why})`;
     case "journey":
       return `teaching journey (${next.why}): lesson, then questions with help`;
     case "step":
@@ -182,7 +194,11 @@ export function describeStep(next: TutorStep): string {
     case "practice":
       return `extra practice until ${next.on ?? "later"}`;
     case "rest":
-      return "done for today";
+      return next.why === "well_done"
+        ? "well done: a check-up again a week later"
+        : next.why === "grown_up"
+          ? "a grown-up can help: the mix-up rests for now"
+          : "done for today";
     default:
       return "nothing for this grade yet";
   }
@@ -227,6 +243,11 @@ async function main() {
             consent: true,
           });
           if (l.evidence === "mix-up") await seedLikelyMixUp(db, child.id, opts.now);
+          if (l.evidence === "look-back")
+            await seedLikelyMixUp(db, child.id, opts.now, {
+              code: "NO_COMMON_DENOMINATOR",
+              days: [-3, -3, -3, -2, -2, -2],
+            });
         }
       }
       // Only the new learner gets the welcome; everyone else has already met their buddy.

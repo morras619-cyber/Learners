@@ -16,13 +16,16 @@ import {
 } from "@/diagnosis/checkup";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
+import { checkupFocus } from "@/learning/tutor";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
   const { learner } = await requireChild();
-  const r = await startCheckup(getDb(), learner, String(topicId), {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const db = getDb();
+  const allowDraftContent = getConfig().allowDraftContent;
+  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
+  const focus = await checkupFocus(db, learner, String(topicId), { allowDraftContent });
+  const r = await startCheckup(db, learner, String(topicId), { allowDraftContent, focus });
   if (!r.ok) redirect(`/kids/topics/${encodeURIComponent(String(topicId))}`);
   redirect(`/kids/checkup/${r.sessionId}`);
 }

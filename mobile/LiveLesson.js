@@ -5,11 +5,14 @@ import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
 import { PrimaryAction } from "./FractionsUI";
+import FractionExplorer from "./FractionExplorer";
 
 /**
  * A lesson from the server (GET lessons/{skillId} or a journey sitting's lesson), one step at a
  * time: the buddy, the words and the picture model the website's lesson page shows. The child
  * reads to the end and taps "I've finished"; only then is the lesson recorded (onDone).
+ * P0.1: a step with a fraction strip or dots picture adds the hands-on Fraction Explorer (split
+ * the parts, colour rows). It only shows; nothing the child does there is marked or stored.
  */
 export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose }) {
   const t = (en, af) => (lang ? af : en);
@@ -51,6 +54,15 @@ export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose 
             </Text>
             {(step.visual || step.visualText) && (
               <PracticeVisual visual={step.visual} description={step.visualText} lang={lang} />
+            )}
+            {step.visual && (
+              <FractionExplorer
+                key={index + ":" + lang}
+                visual={step.visual}
+                lang={lang}
+                index={index}
+                free
+              />
             )}
           </>
         )}

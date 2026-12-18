@@ -40,6 +40,7 @@ import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
 import { awardSticker } from "@/learning/stickers";
+import { checkupFocus } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -206,9 +207,10 @@ export async function mobileStartCheckup(request: Request) {
   const learner = auth.session.learner;
   const { topicId } = input.data;
   const before = await checkupStatus(db, learner.id, topicId);
-  const r = await startCheckup(db, learner, topicId, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const allowDraftContent = getConfig().allowDraftContent;
+  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
+  const focus = await checkupFocus(db, learner, topicId, { allowDraftContent });
+  const r = await startCheckup(db, learner, topicId, { allowDraftContent, focus });
   if (!r.ok) return refused(r.reason);
   const resumed = before.unfinishedId === r.sessionId;
   return mobileJson({ version: VERSION, sessionId: r.sessionId, resumed }, resumed ? 200 : 201);

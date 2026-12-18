@@ -13,16 +13,31 @@
  * It never reads the `mastery` table, so values worked out under an older rule cannot steer it
  * (founder, 18 December 2026). Deterministic rules, not machine learning.
  *
- * The order is the loop: carry on what is under way; a memory check that is due; teach a
- * difficulty the evidence supports; the next planned step; a short first check-up for a child we
- * have not seen ("discover", never a long test); practice (never counted as evidence) of a skill
- * taught today and due again later; more evidence when we are not sure yet; otherwise "done for
- * today".
+ * The order is the loop: carry on what is under way; LOOK BACK (P0.1: a skill needs help and an
+ * earlier skill it builds on has not been checked enough: today's short check-up asks about that
+ * one); a memory check that is due; teach a difficulty the evidence supports; the next planned
+ * step; a short first check-up for a child we have not seen ("discover", never a long test);
+ * practice (never counted as evidence) of a skill taught and due again later; more evidence when
+ * we are not sure yet; a check-up a week after the last one when nothing else is due; otherwise
+ * "done for today".
+ *
+ * P0.1/P0.2 (founder, 19 December 2026), found by the made-up children walk-through
+ * (guided-journey.db.test.ts):
+ *   - EARLIER SKILL FIRST: the skill data says what a skill builds on (`learnAfter`, and the
+ *     earlier-grade skills). When one of those needs help too and has teaching ready, it comes
+ *     first (equivalent fractions before adding unlike fractions). Memory checks are never moved.
+ *   - PRACTICE: at most one practice sitting a day; not again on a skill whose last practice had
+ *     nothing right (more of the same does not help; the next teaching sitting does); and never
+ *     while a memory check waits (the engine's "remembered" needs a week without practice).
+ *   - A GROWN-UP: after a journey ends "a grown-up can help", the same mix-up is not taught again
+ *     for RULES.rounds.pauseDays (the existing "rest a skill" time), and the child hears why.
  */
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
-import { topicDiagnosis } from "@/diagnosis/report";
+import { RULES, saDay } from "@/diagnosis/evidence";
+import { topicDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { journeyCards } from "@/learning/engine/sitting";
+import { historyOf } from "@/learning/engine/store";
 import { checkupTopicsToLookAt } from "@/learning/welcome";
 
 export type TutorStep =
@@ -31,7 +46,14 @@ export type TutorStep =
   /** Carry on with today's unfinished check-up. */
   | { kind: "checkup"; topicId: string; resume: true; why: "carry_on" }
   /** A short first check-up: we do not know this child yet. */
-  | { kind: "checkup"; topicId: string; resume: false; why: "discover" | "more_evidence" }
+  | {
+      kind: "checkup";
+      topicId: string;
+      resume: false;
+      why: "discover" | "more_evidence" | "memory_check";
+    }
+  /** P0.1: a short check-up on the earlier skills a struggling skill builds on. */
+  | { kind: "checkup"; topicId: string; resume: false; why: "look_back"; skillIds: string[] }
   /** A teaching journey: carry on, a memory check that is due, or start teaching a difficulty. */
   | {
       kind: "journey";
@@ -50,8 +72,55 @@ export type TutorStep =
     }
   /** Practice while a journey waits for its next day. Never evidence: the journey does not move. */
   | { kind: "practice"; topicId: string; skillId: string; why: "until"; on: string | null }
-  /** Nothing is due today. */
-  | { kind: "rest"; topicId: string; on: string | null };
+  /**
+   * Nothing is due today. "well_done": every skill is going well; "grown_up": the app has asked
+   * a grown-up to help with a mix-up and gives it a rest; "today": done for today.
+   */
+  | { kind: "rest"; topicId: string; on: string | null; why: "today" | "well_done" | "grown_up" };
+
+const DAY_MS = 86_400_000;
+
+/**
+ * P0.1 "look back": the earlier skills (at most 2) to ask about today, because a skill they lead
+ * to needs help and we do not know enough about them yet. Pure: the check-up routes and the tutor
+ * use the same answer. A skill already answered on RULES.strong.days days, or RULES.some.answers
+ * times, is not looked back at again (a few questions, never a long test): the ordinary check-ups
+ * add the rest.
+ */
+export function lookBackSkills(d: Pick<TopicDiagnosis, "skills">): string[] {
+  const byCode = new Map(d.skills.map((s) => [s.code, s]));
+  const byId = new Map(d.skills.map((s) => [s.id, s]));
+  const out: string[] = [];
+  for (const s of d.skills) {
+    if (s.kind !== "target" || s.evidence.state !== "needs_help") continue;
+    for (const p of buildsOn(s, byCode, byId)) {
+      if (p.evidence.state !== "not_enough_evidence") continue;
+      if (p.evidence.answers >= RULES.some.answers || p.evidence.days >= RULES.strong.days)
+        continue;
+      if (!out.includes(p.id)) out.push(p.id);
+    }
+  }
+  return out.slice(0, 2);
+}
+
+type DSkill = TopicDiagnosis["skills"][number];
+function buildsOn(s: DSkill, byCode: Map<string, DSkill>, byId: Map<string, DSkill>) {
+  return [
+    ...s.learnAfter.map((c) => byCode.get(c)),
+    ...s.earlierSkillIds.map((id) => byId.get(id)),
+  ].filter((x): x is DSkill => !!x);
+}
+
+/** The check-up routes' focus: the look-back skills when today's check-up should look back. */
+export async function checkupFocus(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: { allowDraftContent: boolean; now?: Date },
+): Promise<string[]> {
+  const d = await topicDiagnosis(db, learner, topicId, opts);
+  return d ? lookBackSkills(d) : [];
+}
 
 export async function tutorNextStep(
   db: Db,
@@ -84,43 +153,63 @@ export async function tutorNextStep(
   const card = (state: string) => cards.find((c) => c.state === state);
   const resume = card("resume");
   if (resume) return { kind: "journey", topicId, skillId: resume.skillId, why: "carry_on" };
-  const ready = card("ready");
-  if (ready) {
-    return {
-      kind: "journey",
-      topicId,
-      skillId: ready.skillId,
-      why: ready.memoryCheck ? "memory_check" : "next_sitting",
-    };
-  }
-  const start = card("start");
-  if (start) return { kind: "journey", topicId, skillId: start.skillId, why: "teach" };
 
+  const checkupOpen = !d.checkups.doneToday;
+  // Look back: find out where the trouble starts before teaching more of the same.
+  const back = checkupOpen ? lookBackSkills(d) : [];
+  if (back.length)
+    return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
+
+  // A memory check is never moved: its days are fixed by the "can do it alone" milestone.
+  const memory = cards.find((c) => c.state === "ready" && c.memoryCheck);
+  if (memory) return { kind: "journey", topicId, skillId: memory.skillId, why: "memory_check" };
+
+  const paused = await grownUpPause(db, learner.id, d, now);
+  const candidates: TutorStep[] = [];
+  for (const c of cards) {
+    if (c.state === "ready" && !paused.has(c.skillId))
+      candidates.push({ kind: "journey", topicId, skillId: c.skillId, why: "next_sitting" });
+  }
+  for (const c of cards) {
+    if (c.state === "start" && !paused.has(c.skillId))
+      candidates.push({ kind: "journey", topicId, skillId: c.skillId, why: "teach" });
+  }
   // The planned steps of skills no journey teaches, in the plan's own order.
   const inJourney = new Set(cards.map((c) => c.skillId));
   for (const p of d.plans) {
-    if (inJourney.has(p.skillId)) continue;
+    if (inJourney.has(p.skillId) || paused.has(p.skillId)) continue;
     const next = p.steps.find((s) => s.status === "next");
     if (next) {
-      return {
+      candidates.push({
         kind: "step",
         topicId,
         skillId: p.skillId,
         step: next.kind,
         explanation: p.explanation,
         why: p.why,
-      };
+      });
     }
   }
+  const chosen = earlierFirst(d, candidates);
+  if (chosen) return chosen;
 
-  const checkupOpen = !d.checkups.doneToday;
   if (d.checkups.finished === 0 && checkupOpen) {
     return { kind: "checkup", topicId, resume: false, why: "discover" };
   }
-  // A skill taught today and due again later: practise it now with right-or-wrong and help after
-  // a wrong answer (never counted as evidence). Practise comes before finding out more.
+  // A skill taught and due again later: practise it now with right-or-wrong and help after a
+  // wrong answer (never counted as evidence). Once a day at most, and not again on a skill whose
+  // last practice had nothing right.
+  const practice = await practiceToday(db, learner.id, now);
+  // Never while a memory check waits: "remembered" needs a week without practice
+  // (RULES of the teaching engine, retention.withoutPracticeDays).
   const waiting = cards
-    .filter((c) => c.state === "wait")
+    .filter(
+      (c) =>
+        c.state === "wait" &&
+        !c.memoryCheck &&
+        !practice.doneToday &&
+        !practice.noneRight.has(c.skillId),
+    )
     .sort((a, b) => (a.on?.getTime() ?? Infinity) - (b.on?.getTime() ?? Infinity))[0];
   if (waiting) {
     return {
@@ -131,9 +220,112 @@ export async function tutorNextStep(
       on: waiting.on ? waiting.on.toISOString().slice(0, 10) : null,
     };
   }
-  // "We don't know yet": gather more evidence before claiming anything.
-  if (checkupOpen && d.sure.word === "not_sure_yet") {
+  // "We don't know yet": gather more evidence before claiming anything, for the topic or for a
+  // skill we have hardly seen.
+  const targets = d.skills.filter((s) => s.kind === "target");
+  const unseen = targets.some((s) => s.evidence.state === "not_enough_evidence");
+  if (checkupOpen && (d.sure.word === "not_sure_yet" || unseen)) {
     return { kind: "checkup", topicId, resume: false, why: "more_evidence" };
   }
-  return { kind: "rest", topicId, on: null };
+  // Nothing else due: a check-up a week after the last one shows what stuck and keeps the
+  // Brain's evidence fresh (it mixes in the week-later re-checks the Brain already schedules).
+  // Teaching sittings are not check-up evidence, so without this a skill taught well in a
+  // journey would keep its old check-up answers for weeks (found by the walk-through, P0.1).
+  const last = await lastCheckup(db, learner.id, topicId);
+  const due = last ? new Date(last.getTime() + RULES.retention.afterDays * DAY_MS) : null;
+  if (checkupOpen && due && due <= now) {
+    return { kind: "checkup", topicId, resume: false, why: "memory_check" };
+  }
+  if (paused.size) return { kind: "rest", topicId, on: null, why: "grown_up" };
+  const allWell = targets.length > 0 && targets.every((s) => s.evidence.state === "strong");
+  const busy = cards.some((c) => c.state === "wait" && !c.memoryCheck);
+  return {
+    kind: "rest",
+    topicId,
+    on: due ? saDay(due) : null,
+    why: allWell && !busy ? "well_done" : "today",
+  };
+}
+
+/**
+ * Earlier skill first: the first candidate whose skill does not build on another candidate's
+ * skill that needs help. If every candidate waits for another (a loop in the data), the first.
+ */
+function earlierFirst(d: TopicDiagnosis, candidates: TutorStep[]): TutorStep | null {
+  const byCode = new Map(d.skills.map((s) => [s.code, s]));
+  const byId = new Map(d.skills.map((s) => [s.id, s]));
+  const offered = new Set(candidates.map((c) => ("skillId" in c ? c.skillId : "")));
+  const waitsFor = (skillId: string) => {
+    const s = byId.get(skillId);
+    if (!s) return false;
+    return buildsOn(s, byCode, byId).some(
+      (p) => p.id !== skillId && offered.has(p.id) && p.evidence.state === "needs_help",
+    );
+  };
+  return candidates.find((c) => "skillId" in c && !waitsFor(c.skillId)) ?? candidates[0] ?? null;
+}
+
+/**
+ * Skills to give a rest because a journey for one of their mix-ups ended "a grown-up can help"
+ * in the last RULES.rounds.pauseDays days: that skill, and any skill whose likely mix-ups are all
+ * ones a grown-up was asked to help with.
+ */
+async function grownUpPause(db: Db, learnerId: string, d: TopicDiagnosis, now: Date) {
+  const since = new Date(now.getTime() - RULES.rounds.pauseDays * DAY_MS);
+  const rows = await db.skillJourney.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      skillId: { in: d.skills.map((s) => s.id) },
+      finishedAt: { gt: since },
+      closedReason: null,
+    },
+  });
+  const referred = rows.filter((r) => historyOf(r)?.outcome?.referred);
+  const codes = new Set(referred.map((r) => r.mixUp));
+  const out = new Set(referred.map((r) => r.skillId));
+  if (!codes.size) return out;
+  const likely = d.findings.filter((f) => f.status === "likely");
+  for (const s of d.skills) {
+    const mine = likely.filter((f) => f.skills.includes(s.code));
+    if (mine.length && mine.every((f) => codes.has(f.code))) out.add(s.id);
+  }
+  return out;
+}
+
+/**
+ * Practice so far: whether there was a practice sitting today, and the skills whose last practice
+ * had nothing right with no teaching sitting since that got something right: more of the same
+ * does not help, so they wait until teaching shows progress.
+ */
+async function practiceToday(db: Db, learnerId: string, now: Date) {
+  const rows = await db.practiceSession.findMany({
+    where: { learnerProfileId: learnerId, kind: "journey", startedAt: { lte: now } },
+    orderBy: { startedAt: "desc" },
+    take: 40,
+    select: { skillId: true, startedAt: true, completedAt: true, correctCount: true, plan: true },
+  });
+  const extra = (r: (typeof rows)[number]) =>
+    (r.plan as { extra?: boolean } | null)?.extra === true;
+  const today = saDay(now);
+  const doneToday = rows.some((r) => extra(r) && saDay(r.startedAt) === today);
+  const noneRight = new Set<string>();
+  const decided = new Set<string>();
+  for (const r of rows) {
+    if (!r.skillId || decided.has(r.skillId) || !r.completedAt) continue;
+    if (r.correctCount > 0) decided.add(r.skillId);
+    else if (extra(r)) {
+      decided.add(r.skillId);
+      noneRight.add(r.skillId);
+    }
+  }
+  return { doneToday, noneRight };
+}
+
+async function lastCheckup(db: Db, learnerId: string, topicId: string) {
+  const r = await db.practiceSession.findFirst({
+    where: { learnerProfileId: learnerId, topicId, kind: "checkup", completedAt: { not: null } },
+    orderBy: { completedAt: "desc" },
+    select: { completedAt: true },
+  });
+  return r?.completedAt ?? null;
 }

@@ -75,3 +75,15 @@ The WLI data foundation should be considered early so valuable educational evide
 ## Continuous learning and World integration
 
 [CLC and Content Engine](wraggies-continuous-learning-cycle.md) coordinates next-step recommendations, fresh content, daily missions and parent reports. [Wraggies World](wraggies-world.md) supplies reviewed game-based practice/transfer opportunities. Begin with safe rule-based coordination and later consider validated WLI models; gameplay and homework completion do not automatically establish mastery.
+
+## Where a model would plug in (P0.1/P0.2, 19 December 2026; not authorization to implement)
+
+The guided Grade 6 fractions journey now has one deterministic decision point,
+`tutorNextStep` (`src/learning/tutor.ts`): the frozen baseline any model must beat. The made-up
+children walk-through (`src/learning/guided-journey.db.test.ts`) is the first offline evaluation
+harness: the same profiles can replay a candidate policy and compare days to independent success,
+failing sittings, practice load and referral timing against the baseline. Candidate places for a
+shadow model, each with the deterministic path as fallback: which earlier skill to look back at,
+explanation A or B first, and how early to suggest a grown-up. The evidence already stored
+(independent first attempts, help steps, journeys' events, memory checks) is the data; nothing new
+is collected, and no model may change thresholds or marking without separate approval.

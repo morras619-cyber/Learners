@@ -181,6 +181,22 @@ describe("the tutor's next step", () => {
     const kid = await makeChild("steps@example.com");
     // Enough evidence for a plan (at least 5 answers over 2 days); 3 answers is "not sure yet".
     await likelyMixUp(kid.id, [-3, -3, -3, -2, -2, -2]);
+    // P0.1: first a short look back at the earlier skills this one builds on (never seen yet).
+    const first = await tutorNextStep(db, kid, opts);
+    expect(first).toMatchObject({ kind: "checkup", why: "look_back" });
+    const focus = first.kind === "checkup" && first.why === "look_back" ? first.skillIds : [];
+    expect(focus.length).toBeGreaterThan(0);
+    // The look-back check-up asks only about those skills...
+    const topicId = first.kind === "checkup" ? first.topicId : "";
+    const r = await startCheckup(db, kid, topicId, { ...opts, focus });
+    expect(r.ok).toBe(true);
+    const session = await db.practiceSession.findUniqueOrThrow({
+      where: { id: r.ok ? r.sessionId : "" },
+    });
+    const items = (session.plan as { items: { skillId: string }[] }).items;
+    expect(new Set(items.map((i) => i.skillId))).toEqual(new Set(focus));
+    // ...and once today's check-up is done, the lesson leads.
+    await db.practiceSession.update({ where: { id: session.id }, data: { completedAt: NOW } });
     const next = await tutorNextStep(db, kid, opts);
     expect(next.kind).toBe("step");
     expect(next).toMatchObject({ step: "lesson" });

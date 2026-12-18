@@ -50,6 +50,28 @@ test("different evidence gives different words; never a label such as 'needs hel
   assert.equal(tutorWords(reply({ kind: "none" }), 0).go, false);
 });
 
+test("P0.1: looking back, a week-later check-up, well done and a grown-up have their own kind words", () => {
+  const w = (next, lang = 0) => tutorWords(reply(next), lang);
+  const back = w({ kind: "checkup", topicId, resume: false, why: "look_back", skillIds: [skillId] });
+  const memory = w({ kind: "checkup", topicId, resume: false, why: "memory_check" });
+  const well = w({ kind: "rest", topicId, on: "2027-03-08", why: "well_done" });
+  const grown = w({ kind: "rest", topicId, on: null, why: "grown_up" });
+  const today = w({ kind: "rest", topicId, on: null, why: "today" });
+  assert.match(back.status, /comes before this/);
+  assert.match(memory.status, /still remember/);
+  assert.match(well.status, /know your fractions well/);
+  assert.match(grown.status, /grown-up will help/);
+  assert.equal(today.status, "Done for today. Well done!");
+  assert.equal(back.go && memory.go, true);
+  assert.equal(well.go || grown.go, false);
+  for (const x of [back, memory, well, grown])
+    assert.doesNotMatch(x.status, /needs help|struggl|weak|score|mark|fail/i);
+  assert.match(
+    w({ kind: "rest", topicId, on: null, why: "grown_up" }, 1).status,
+    /Grootmens sal jou/,
+  );
+});
+
 test("Afrikaans words for an Afrikaans child", () => {
   const w = tutorWords(
     reply(

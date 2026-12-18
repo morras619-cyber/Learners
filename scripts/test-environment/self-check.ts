@@ -17,7 +17,11 @@ import { DEMO_CHILDREN, DEMO_PARENT_EMAIL } from "../../src/db/seed";
 import { openDemoRound, refuseUnlessTemporary, TUTOR_LEARNERS } from "./prepare";
 
 /** What the one button must recommend for each made-up learner (prepare.ts --learners). */
-const EXPECT_NEXT = { Lerato: ["checkup", "discover"], Sipho: ["journey", "teach"] } as const;
+const EXPECT_NEXT = {
+  Lerato: ["checkup", "discover"],
+  Sipho: ["journey", "teach"],
+  Ayanda: ["checkup", "look_back"],
+} as const;
 
 const EXPECT = {
   en: ["116 ÷ 4 = 29", "29 × 7 = 203"],

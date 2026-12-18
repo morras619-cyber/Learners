@@ -91,7 +91,9 @@ export function kindsFor(
   if (req.kind === "same-as-example") {
     const k = [...pool.kinds, ...pool.application].find((x) => x.form === exampleForm);
     if (!k) throw new Error(`no kind ${exampleForm ?? "(none)"} for a same-as-example question`);
-    return [k];
+    // The example's own kind first. Only when it has no fresh question left (a long journey can
+    // use them all: found by the guided walk-through, P0.1) another kind of the same mix-up.
+    return [k, ...pool.kinds.filter((x) => x !== k)];
   }
   const xs = req.kind === "application" ? pool.application : pool.kinds;
   const used = (k: PackQuestionKind) => asked.filter((a) => a.form === k.form).length;

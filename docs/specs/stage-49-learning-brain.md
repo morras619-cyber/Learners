@@ -915,3 +915,30 @@ small starting guess for a skill, and must show on recorded data that it predict
 ignoring it before anyone proposes switching it on. Comparing what children say with what their
 answers show (over- or under-confidence) is a possible later parent insight; it needs
 educational review first.
+
+## 23. P0.1/P0.2: the guided journey, gaps closed (founder, 19 December 2026)
+
+As built, waiting for founder acceptance. A 30-day walk-through with four made-up children
+(`src/learning/guided-journey.db.test.ts`) drives the one "Start learning" button through the real
+server functions and showed where the loop broke. The tutor (`src/learning/tutor.ts`) now keeps
+reading only the existing Brain (check-up evidence, plans, teaching journeys); no rule of the Brain,
+the 80% rule or the teaching engine changed.
+
+| Gap found            | Before                                                                                              | Now                                                                                                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Missing earlier idea | Lerato (equivalent fractions missing) got 0 right on adding for 18 days, then "a grown-up"          | "Look back": when a skill needs help and a skill it builds on (`learnAfter`, earlier-grade skills) has not been seen enough, today's check-up asks 3 questions on that skill. An earlier skill that needs help is taught first. Lerato: equivalent fractions taught on day 3, adding shown alone 5/5 on day 5 |
+| Endless practice     | Practice offered up to 3 times a day, every day, also at 0 right                                    | At most once a day; not again after a practice with nothing right until teaching shows progress; never while a memory check waits ("remembered" needs a week without practice)                                                                                                                                |
+| Child who knows it   | "Done for today" forever after three check-ups                                                      | A check-up a week after the last one (shows what stuck, keeps the Brain's evidence fresh); "You know your fractions well!"                                                                                                                                                                                    |
+| Old evidence         | A skill taught well in a journey kept its old check-up answers, so the plan taught the lesson again | The weekly check-up (above) refreshes the evidence for every child when nothing else is due                                                                                                                                                                                                                   |
+| After a referral     | The same mix-up was taught again at once on another skill                                           | It rests for `RULES.rounds.pauseDays` (14 days); the child hears "A grown-up will help you with the tricky part"                                                                                                                                                                                              |
+| Crash                | A long journey could run out of new questions of the example's kind (server error)                  | Another kind of question for the same mix-up                                                                                                                                                                                                                                                                  |
+| Passive lesson       | The phone lesson was words and a picture only                                                       | Steps with a fraction strip or dots picture add the hands-on Fraction Explorer (split the parts, colour rows); presentation only, never marked or stored                                                                                                                                                      |
+
+Open for the founder and a teacher:
+
+- The approved teaching engine (v4.3) refers to a grown-up only after 12 practice days. Marike
+  (a mix-up the app cannot fix) had 18 daily sittings with nothing right first. Changing that is an
+  engine rule change and needs a separate decision.
+- The new child lines (EN and AF) in `mobile/tutorFlow.cjs` need the language review.
+- The Master Teaching Library's interactive scenes stay out of the app (isolation guard) until a
+  trusted server delivery is approved separately.

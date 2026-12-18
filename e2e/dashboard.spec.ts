@@ -29,7 +29,7 @@ test("a parent sees each child's week, progress, suggestions and activity", asyn
   await expect(kabelo.getByText("Has not practised yet")).toBeVisible();
 
   // Lindi's progress
-  await page.getByRole("link", { name: /Lindi/ }).click();
+  await page.getByRole("link", { name: /^Lindi Grade/ }).click();
   await expect(page).toHaveURL(/\/account\/children\/[0-9a-f-]+$/);
   await expect(visible(page, "Prototype - content not yet teacher-reviewed")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Worth practising together" })).toBeVisible();
@@ -56,7 +56,7 @@ test("a parent sees each child's week, progress, suggestions and activity", asyn
 
 test("another family cannot open a child's progress or edit page", async ({ page }) => {
   await logInAsDemoParent(page);
-  await page.getByRole("link", { name: /Lindi/ }).click();
+  await page.getByRole("link", { name: /^Lindi Grade/ }).click();
   await expect(page).toHaveURL(/\/account\/children\/[0-9a-f-]+$/);
   const progressUrl = page.url();
 

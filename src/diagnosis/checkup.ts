@@ -247,11 +247,20 @@ export type StartResult =
   | { ok: false; reason: "not_available" | "done_today" | "not_unlocked" };
 
 /** Today's check-up for a topic (an unfinished one is carried on). */
+/** A "look back" check-up asks this many questions on each earlier skill (P0.1). */
+export const LOOK_BACK_QUESTIONS = 3;
+
+/**
+ * Today's check-up for a topic. `focus` (P0.1, the tutor's "look back": src/learning/tutor.ts
+ * lookBackSkills): instead of every skill, ask about the skills a struggling skill builds on,
+ * LOOK_BACK_QUESTIONS each, so the Brain can see where the trouble starts. The same check-up in
+ * every other way: no right or wrong shown, "not sure" allowed, follow-ups, one a day, evidence.
+ */
 export async function startCheckup(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: Opts,
+  opts: Opts & { focus?: readonly string[] },
 ): Promise<StartResult> {
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
@@ -263,23 +272,27 @@ export async function startCheckup(
 
   const language = toLanguage(learner.language);
   const m = messagesFor(language);
-  const targets = content.skills.filter((s) => s.kind === "target");
+  const focus = (opts.focus ?? [])
+    .map((id) => content.skills.find((s) => s.id === id))
+    .filter((s): s is (typeof content.skills)[number] => !!s && practiceItems(s).length > 0);
+  const targets = focus.length ? focus : content.skills.filter((s) => s.kind === "target");
+  const perSkill = focus.length ? LOOK_BACK_QUESTIONS : QUESTIONS_PER_SKILL;
   const count = await answeredCounts(
     db,
     learner.id,
     targets.map((s) => s.id),
   );
-  const rounds: PlanItem[][] = Array.from({ length: QUESTIONS_PER_SKILL }, () => []);
+  const rounds: PlanItem[][] = Array.from({ length: perSkill }, () => []);
   for (const skill of targets) {
     const ranked = rankItems(skill, practiceItems(skill), count, rng);
     // Different kinds of question for the same skill where possible.
     const chosen: ItemRow[] = [];
     for (const item of ranked) {
-      if (chosen.length === QUESTIONS_PER_SKILL) break;
+      if (chosen.length === perSkill) break;
       if (!chosen.some((c) => c.category === item.category)) chosen.push(item);
     }
     for (const item of ranked) {
-      if (chosen.length === QUESTIONS_PER_SKILL) break;
+      if (chosen.length === perSkill) break;
       if (!chosen.includes(item)) chosen.push(item);
     }
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));

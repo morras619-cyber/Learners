@@ -26,7 +26,7 @@ test("public pages", async ({ page }) => {
 test("parent pages", async ({ page }) => {
   await logIn(page, "demo.parent@example.com");
   await check(page, "account");
-  await page.getByRole("link", { name: /Lindi/ }).click();
+  await page.getByRole("link", { name: /^Lindi Grade/ }).click();
   await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
   await check(page, "progress");
   await page.getByRole("link", { name: "Edit profile or change PIN" }).click();
