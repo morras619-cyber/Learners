@@ -149,7 +149,8 @@ jobs:
           set -euo pipefail
           export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
           export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
-          nohup npx expo start --go --port 8081 > /tmp/expo.log 2>&1 &
+          # Production mode, as learners would run it: preview-only code (Pizza Shop, its WebView) is left out.
+          nohup npx expo start --go --no-dev --minify --port 8081 > /tmp/expo.log 2>&1 &
           pid=$!
           echo "EXPO_PID=$pid" >> "$GITHUB_ENV"
           host="${METRO_URL#https://}"
@@ -163,9 +164,10 @@ jobs:
           done
           test -n "$ok" || { echo "Manifest: ${launch:-none}"; cat /tmp/expo.log; exit 1; }
           # The phone app's bundle downloads through the tunnel (first build takes a minute).
-          curl -fsS --max-time 300 -o /tmp/bundle.js "$launch"
+          curl -fsS --max-time 300 -o /tmp/bundle.js "$launch" || { tail -60 /tmp/expo.log; exit 1; }
           echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
           grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
+          if grep -q -E 'WRAGGIES_PIZZA_PREVIEW_ONLY|LOCAL VISUAL TEST|x-vercel-protection-bypass' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
           url="exps://$host"
           echo "address=$url" >> "$GITHUB_OUTPUT"
           start=$(date -u +%s)
