@@ -33,7 +33,7 @@ import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
 import { scriptedAnswer, submitAnswer } from "@/practice/session";
 import { XP_DAILY_CAP } from "@/practice/xp";
-import type { Card } from "./orders";
+import { cellEntries, kitchenTarget, makeCard, type Card } from "./orders";
 
 const db = testDb();
 state.db = db;
@@ -96,15 +96,24 @@ async function call(token: string, body: unknown) {
   return { status: res.status, body: (await res.json()) as View };
 }
 
-/** The server's own answer for an order (the test reads the database, as only the server can). */
-async function answerOf(gameId: string, slot: number) {
+/**
+ * The server's own answer for an order (the test reads the database, as only the server can):
+ * a choice for a question card, or the number made in the kitchen for a kitchen-step order.
+ */
+async function cardOf(gameId: string, slot: number) {
   const g = await db.gameSession.findUniqueOrThrow({ where: { id: gameId } });
-  return (g.orders as unknown as Card[])[slot].answerId;
+  return (g.orders as unknown as Card[])[slot];
+}
+async function answerOf(gameId: string, slot: number) {
+  const c = await cardOf(gameId, slot);
+  const target = kitchenTarget(c.kitchen);
+  return target === null ? { choiceId: c.answerId } : { value: target };
 }
 async function wrongOf(gameId: string, slot: number) {
-  const g = await db.gameSession.findUniqueOrThrow({ where: { id: gameId } });
-  const c = (g.orders as unknown as Card[])[slot];
-  return c.choices.find((x) => x.id !== c.answerId)!.id;
+  const c = await cardOf(gameId, slot);
+  const target = kitchenTarget(c.kitchen);
+  if (target !== null) return { value: target + 1 };
+  return { choiceId: c.choices.find((x) => x.id !== c.answerId)!.id };
 }
 
 async function topicByCode(code: string) {
@@ -122,7 +131,7 @@ async function playAll(token: string, gameId: string) {
       op: "answer",
       gameId,
       slot,
-      choiceId: await answerOf(gameId, slot),
+      ...(await answerOf(gameId, slot)),
     });
     expect(a.status).toBe(200);
     v = (await call(token, { op: "served", gameId, slot })).body;
@@ -159,7 +168,7 @@ describe("Pizza Shop on the server", () => {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: wrong,
+      ...wrong,
     });
     expect(one.body.result).toMatchObject({ correct: false, step: 1 });
     expect(one.body.result!.hint).toBeTruthy();
@@ -167,14 +176,14 @@ describe("Pizza Shop on the server", () => {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: wrong,
+      ...wrong,
     });
     expect(two.body.result).toMatchObject({ correct: false, step: 2 });
     const three = await call(kid.token, {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: wrong,
+      ...wrong,
     });
     expect(three.body.result).toMatchObject({ correct: false, step: 3 });
     expect(three.body.result!.solution).toBeTruthy();
@@ -186,12 +195,55 @@ describe("Pizza Shop on the server", () => {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: await answerOf(body.gameId, 0),
+      ...(await answerOf(body.gameId, 0)),
     });
     expect(right.body.result).toMatchObject({ correct: true, firstTry: false });
     // Help still gives the full stars: nothing is taken away.
     const served = await call(kid.token, { op: "served", gameId: body.gameId, slot: 0 });
     expect(served.body.result).toMatchObject({ stars: 2 });
+  });
+
+  it("marks the maths done in the kitchen: a number, not a choice", async () => {
+    const kid = await phoneChild(4);
+    const { body } = await call(kid.token, { op: "start" });
+    // Make the first order a change order (the customer pays with a note).
+    const entry = [1, 2, 3, 4].flatMap((t) => cellEntries(4, t)).find((e) => e.kind === "change")!;
+    const card = { ...makeCard(entry, 4, 0, 7), seed: 7 };
+    const g = await db.gameSession.findUniqueOrThrow({ where: { id: body.gameId } });
+    const orders = g.orders as unknown as Card[];
+    orders[0] = card;
+    await db.gameSession.update({ where: { id: g.id }, data: { orders: orders as object[] } });
+    const target = kitchenTarget(card.kitchen)!;
+    expect(card.kitchen.step).toBe("change");
+    // The order comes up front (it is the question), but no answer or solution does.
+    const v = await call(kid.token, { op: "view", gameId: body.gameId });
+    expect(JSON.stringify(v.body.orders[0])).toMatch(/"step":"change"/);
+    expect(JSON.stringify(v.body.orders[0])).not.toMatch(/answerId|solution|hints/);
+    // A choice is refused for a kitchen order; a wrong number teaches; the right one solves it.
+    const choice = { op: "answer", gameId: body.gameId, slot: 0, choiceId: card.answerId };
+    expect((await call(kid.token, choice)).status).toBe(409);
+    const wrong = await call(kid.token, {
+      op: "answer",
+      gameId: body.gameId,
+      slot: 0,
+      value: target + 100,
+    });
+    expect(wrong.body.result).toMatchObject({ correct: false, step: 1 });
+    const right = await call(kid.token, {
+      op: "answer",
+      gameId: body.gameId,
+      slot: 0,
+      value: target,
+    });
+    expect(right.body.result).toMatchObject({ correct: true, firstTry: false });
+    const served = await call(kid.token, { op: "served", gameId: body.gameId, slot: 0 });
+    expect(served.body.result).toMatchObject({ stars: 2 });
+    // A question card is not answered with a number.
+    const next = await cardOf(body.gameId, 1);
+    if (kitchenTarget(next.kitchen) === null)
+      expect(
+        (await call(kid.token, { op: "answer", gameId: body.gameId, slot: 1, value: 1 })).status,
+      ).toBe(409);
   });
 
   it("gives an order's stars once, however often it is sent", async () => {
@@ -201,7 +253,7 @@ describe("Pizza Shop on the server", () => {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: await answerOf(body.gameId, 0),
+      ...(await answerOf(body.gameId, 0)),
     });
     const sends = await Promise.all(
       [0, 1, 2].map(() => call(kid.token, { op: "served", gameId: body.gameId, slot: 0 })),
@@ -215,7 +267,7 @@ describe("Pizza Shop on the server", () => {
       op: "answer",
       gameId: body.gameId,
       slot: 0,
-      choiceId: await answerOf(body.gameId, 0),
+      ...(await answerOf(body.gameId, 0)),
     });
     expect(await db.xpLedger.count({ where: { learnerProfileId: kid.id } })).toBe(1);
   });
@@ -324,7 +376,7 @@ describe("Pizza Shop on the server", () => {
         op: "answer",
         gameId: body.gameId,
         slot,
-        choiceId: await answerOf(body.gameId, slot),
+        ...(await answerOf(body.gameId, slot)),
       });
       await call(kid.token, { op: "served", gameId: body.gameId, slot });
     }

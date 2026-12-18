@@ -29,7 +29,10 @@ function linkKitchen(k, game, before, quote, reduce) {
   const take = k.take === null ? n : k.take;
   const price = k.price === null ? before.price : k.price * 100;
   const { gross, due } = quote(price, k.quantity, take, n, k.discount);
-  const paid = k.paid === null ? due : k.paid * 100;
+  // The customer pays with a note and the child works out the change (founder, 18 December
+  // 2026), in grades whose profile has change; otherwise the child counts out the price.
+  const note = game.payments.filter(x => x > due).sort((a, b) => a - b)[0] || (Math.floor(due / 10000) + 1) * 10000;
+  const paid = k.paid !== null ? k.paid * 100 : game.change ? note : due;
   const part = (row) => {
     const filled = row.filled === null ? n : row.filled;
     if (row.part) return row.part; // the fraction exactly as the question wrote it
@@ -96,6 +99,8 @@ if (typeof module === "object") {
   }
   const orderKey = () => JSON.stringify([s.seed, s.day, s.slot]);
   const current = () => (s && s.link && s.link.key === orderKey() ? s.link : null);
+  const card = () => view.orders[s.link.slot];
+  const step = () => (current() && card() && card().kitchen && card().kitchen.step) || null;
   function gate() {
     if (!s || !view || s.phase !== "roll") return false;
     if (!current()) {
@@ -103,9 +108,44 @@ if (typeof module === "object") {
       if (slot < 0) return false;
       s.link = { key: orderKey(), slot, ready: false, served: false, award: null };
     }
+    // Maths in the kitchen: no question card, the order itself is the question.
+    if (!s.link.ready && step()) { kitchen(); s.link.ready = true; save(); }
     return !s.link.ready;
   }
-  const card = () => view.orders[s.link.slot];
+  // The kitchen step's answers go to the server, which marks them. The game still checks the
+  // pizza and the till itself, as it always has; it never decides stars or evidence.
+  let pending = null, tip = "";
+  function kitchenAnswer(key, answer, outcome) {
+    const kind = step(), link = current();
+    if (!kind || key !== kind || s.pie !== 0 || card().solved) return;
+    if (outcome === "help") {
+      pending = call("help", { slot: link.slot }).then(reply => {
+        if (reply.status === 200) { sync(reply.body); showTip(reply.body); }
+      });
+      return;
+    }
+    let value = answer;
+    if (kind === "topping") {
+      const row = card().kitchen.pizzas[0][0];
+      value = answer.filter(x => x === row.topping).length;
+      // Right number of slices but the pizza is wrong in another way: not a maths answer.
+      if (outcome !== "ok" && value === (row.filled === null ? s.order.n : row.filled)) return;
+    }
+    if (!Number.isInteger(value)) return;
+    if (outcome === "ok") link.value = value;
+    pending = call("answer", { slot: link.slot, value }).then(reply => {
+      if (reply.status !== 200) return;
+      sync(reply.body);
+      if (!(reply.body.result || {}).correct) showTip(reply.body);
+      else tip = "";
+      save();
+    });
+  }
+  function showTip(body) {
+    const r = body.result || {};
+    tip = r.solution ? word(r.solution) : r.hint ? word(r.hint) : tip;
+    render();
+  }
   let baseSlices = null;
   // Once the question is solved, the order becomes the one made from its numbers.
   function kitchen() {
@@ -185,8 +225,13 @@ if (typeof module === "object") {
     if (!link || link.served || s.phase !== "success") return;
     link.served = true;
     link.award = linkExpectedStars(view);
+    tip = "";
     save();
-    call("served", { slot: link.slot }).then(reply => {
+    // A kitchen step's last answer reaches the server before the order is served.
+    const answered = () => (step() && !card().solved && Number.isInteger(link.value)
+      ? call("answer", { slot: link.slot, value: link.value }).then(reply => { if (reply.status === 200) sync(reply.body); })
+      : null);
+    Promise.resolve(pending).then(answered).then(() => call("served", { slot: link.slot })).then(reply => {
       if (reply.status !== 200) {
         link.served = false;
         $("work").querySelector(".panel")?.insertAdjacentHTML("beforeend", '<p class="grad">' + t("Stars will be added when the connection is back.", "Sterre word bygevoeg wanneer die verbinding terug is.") + "</p>");
@@ -200,6 +245,12 @@ if (typeof module === "object") {
       render();
     });
   }
+  const originalRecord = Evidence.record;
+  Evidence.record = function(...args) {
+    const out = originalRecord.apply(this, args);
+    try { if (view && s) kitchenAnswer(args[2], args[3], args[4]); } catch { /* the game carries on */ }
+    return out;
+  };
   const originalLoad = load, originalRender = render, originalPlay = play, originalRun = run;
   const originalUpdate = update, originalHead = head, originalPause = pause, originalStep = Game.step;
   Game.reward = () => (current() && current().award !== null ? current().award : view ? linkExpectedStars(view) : 0);
@@ -250,13 +301,19 @@ if (typeof module === "object") {
   render = function() {
     if (!s || !c) return;
     if (view) sync(view);
+    gate();
     keepSlices();
+    // The price is on the ticket already: go straight to the change from the customer's note
+    // (unless working out the price is this order's maths).
+    if (s.phase === "price" && current() && s.link.kitchen && s.order.paid > s.order.due && step() !== "price") { s.phase = "change"; s.coins = []; s.negative = false; }
     originalRender();
     if (s.phase === "success") {
       serve();
       if (notice) $("work").querySelector(".panel")?.insertAdjacentHTML("beforeend", '<p class="grad">' + notice + "</p>");
     }
-    if (s.phase === "oven" && current() && current().ready) {
+    if (tip && step() && !card().solved && s.phase !== "success")
+      $("work").insertAdjacentHTML("beforeend", '<p class="mf-help mf-tip" role="status">' + tip + "</p>");
+    if (s.phase === "oven" && current() && current().ready && !step()) {
       const order = card();
       $("work").querySelector(".mf-baking")?.remove();
       $("work").insertAdjacentHTML("beforeend", '<div class="mf-baking mf-baking-centre"><div class="mf-baking-heading">' +
@@ -317,7 +374,7 @@ if (typeof module === "object") {
         return call("start").then(reply => {
           done();
           if (reply.status !== 200 || !reply.body.gameId) return problem();
-          s.link = null; notice = ""; sync(reply.body); modal.close(); save(); render();
+          s.link = null; notice = ""; tip = ""; sync(reply.body); modal.close(); save(); render();
         });
       }
       return;

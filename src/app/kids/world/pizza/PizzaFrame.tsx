@@ -6,7 +6,7 @@ import { startPracticeAction } from "@/app/kids/practice/actions";
 import { pizzaAction } from "./actions";
 
 const OPS = new Set(["start", "view", "answer", "help", "served", "check", "skin"]);
-const KEYS = new Set(["op", "gameId", "slot", "choiceId", "skin"]);
+const KEYS = new Set(["op", "gameId", "slot", "choiceId", "value", "skin"]);
 const UUID = /^[0-9a-f-]{36}$/i;
 
 /**

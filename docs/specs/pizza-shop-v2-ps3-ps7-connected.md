@@ -37,7 +37,7 @@ Status: built for the test environment. Not in production; content not yet teach
 
 ## Messages (phone `POST /api/mobile/v1/pizza`, website server action)
 
-`start`, `view`, `answer {slot, choiceId}`, `help {slot}`, `served {slot}`, `check`,
+`start`, `view`, `answer {slot, choiceId}` (or `{slot, value}` for a kitchen order), `help {slot}`, `served {slot}`, `check`,
 `skin {skin}`. Every call except `start` names the `gameId`. Replies are the game view (orders
 without answers, stars, decor, check state).
 
@@ -92,3 +92,35 @@ What this needed (game limits, not CAPS limits):
 Test: `src/games/pizza/kitchen.test.ts` runs every card of all 28 cells (3 levels, 40 seeds)
 through the real game's own price and pizza rules from the audited ZIP, with each grade's
 profile, and checks the ticket, pizza and till against the question's numbers.
+
+## Change from a note, and maths in the kitchen (founder, 18 December 2026)
+
+Founder: "why can't it instead say something like Sipho gives R100,00 how many change should he
+get?" and, approving it, "Yes, do the change and the maths in the kitchen".
+
+- **Change from a note.** In grades whose game profile has change (not Grade 1 or Grade 2
+  Terms 1-2), the customer pays with the smallest note above the price (or the next R100). The
+  price is already on the ticket, so the till goes straight to `Paid − Price = Change`.
+- **Maths in the kitchen.** Some orders have no question card: the order itself is the question
+  and the server marks what the child makes (`kitchen.step` in `src/games/pizza/orders.ts`):
+  - `topping`: naming fractions and equal fractions, Grade 4 and up. The ticket shows the
+    fraction as the question gives it (for example 1/3 on a pizza of 6 slices); the child puts
+    the topping on that many slices. Grades 1-3 keep the question card, because their tickets
+    show pictures, not fractions.
+  - `price`: the price after a discount, and "one slice costs R…, how much do k slices cost?",
+    Grade 4 and up. The child works it out at the till.
+  - `change`: change from a note, every grade where the change kind is in the term.
+  - Every other kind keeps the question card first.
+- **Marking.** The game sends the number the child made (slices, or cents at the till) as
+  `{ op: "answer", value }`; a card answer is still `{ choiceId }`, and the server refuses the
+  wrong kind. The same help ladder, levels and stars apply. The server works out the expected
+  number from its own order (`kitchenTarget`); `kitchen.test.ts` checks that it is exactly what
+  the game's own rules check, for every grade, term, level and 40 seeds.
+- **What the game knows.** For a kitchen order the game must know the order to check the pizza
+  and the till, so it can work out the answer, as it always could once the order was made. The
+  server still marks it, and the game still never gives itself stars or evidence. The game's own
+  coaching tip on the first lesson orders counts as help.
+
+Open for teacher review: whether placing a topping on 2 of 6 slices for "1/3" is good evidence of
+equivalent fractions in Grade 4-6, and whether a discount worked out at a till (rather than on
+paper) is a fair practice task for Grade 6-7.

@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { cellEntries, LEVELS, makeCard, mapEntries, type Card } from "./orders";
+import { cellEntries, kitchenTarget, LEVELS, makeCard, mapEntries, type Card } from "./orders";
 
 const require = createRequire(import.meta.url);
 const { linkKitchen } = require("../../../scripts/pizza-preview/connected.js");
@@ -36,6 +36,8 @@ type Profile = {
   fractions: string;
   ingredients: number[];
   timer: { seconds: number };
+  payments: number[];
+  change: boolean;
 };
 let game: Game;
 
@@ -123,7 +125,7 @@ describe("Pizza Shop: the kitchen order matches the question", () => {
 
   it("the till asks for the question's own money", () => {
     for (const { grade, term, card } of all) {
-      const { order } = made(grade, term, card);
+      const { c, order } = made(grade, term, card);
       const q = card.prompt.en;
       const a = rands(answerOf(card))[0];
       const R = rands(q);
@@ -149,7 +151,6 @@ describe("Pizza Shop: the kitchen order matches the question", () => {
           break;
         case "share":
           if (/R\d/.test(q)) expect(due, q).toBe(R[0]);
-          else expect(back).toBe(0);
           break;
         case "discountAmount":
           expect(order.gross / 100, q).toBe(R[0]);
@@ -165,9 +166,19 @@ describe("Pizza Shop: the kitchen order matches the question", () => {
           expect(due, q).toBe(a);
           break;
         default:
-          // No money in the question: exact money, no change step with other numbers.
+          // No money in the question: the grade's usual price.
           expect(rands(q)).toHaveLength(0);
-          expect(back).toBe(0);
+      }
+      // The customer pays with a note and the child gives change (grades with change only).
+      if (card.kind !== "change") {
+        if (c.change) {
+          expect(back, q).toBeGreaterThan(0);
+          expect(
+            c.payments.includes(order.paid) || order.paid % 10000 === 0,
+            `${q} paid ${order.paid}`,
+          ).toBe(true);
+          expect(c.payments.filter((x) => x > order.due && x < order.paid)).toHaveLength(0);
+        } else expect(back, q).toBe(0);
       }
       if (grade <= 6)
         expect(order.price / 100).toBeLessThanOrEqual([0, 20, 99, 99, 300, 300, 300][grade]);
@@ -224,6 +235,38 @@ describe("Pizza Shop: the kitchen order matches the question", () => {
           expect(order.take).toBe(/slices cost/.test(q) ? order.take : order.n);
       }
     }
+  });
+
+  it("maths in the kitchen: the server expects exactly what the game itself checks", () => {
+    const seen = new Set<string>();
+    for (const { grade, term, card } of all) {
+      const step = card.kitchen.step ?? null;
+      const target = kitchenTarget(card.kitchen);
+      if (!step) {
+        expect(target).toBeNull();
+        continue;
+      }
+      seen.add(step);
+      const { order } = made(grade, term, card);
+      const q = card.prompt.en;
+      if (step === "topping") {
+        // Grades 1-3 see pictures on the ticket, so their fraction orders keep the card.
+        expect(grade, q).toBeGreaterThanOrEqual(4);
+        expect(game.F.target(order.pizzas[0].rows[0], order.n), q).toBe(target);
+        expect(order.pizzas[0].rows, q).toHaveLength(1);
+        if (card.kind === "equivalent") expect(target, q).toBe(Number(answerOf(card)));
+        else expect(target, q).toBe(ints(q).length > 1 ? ints(q)[1] : 1);
+      } else if (step === "price") {
+        expect(grade, q).toBeGreaterThanOrEqual(4);
+        expect(target, q).toBe(order.due);
+        expect(target! / 100, q).toBe(rands(answerOf(card))[0]);
+      } else {
+        expect(card.kind).toBe("change");
+        expect(target, q).toBe(order.paid - order.due);
+        expect(target! / 100, q).toBe(rands(answerOf(card))[0]);
+      }
+    }
+    expect([...seen].sort()).toEqual(["change", "price", "topping"]);
   });
 
   it("the cutting board offers the order's own slices", () => {

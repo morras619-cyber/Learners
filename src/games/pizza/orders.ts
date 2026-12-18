@@ -62,7 +62,14 @@ export type Kitchen = {
    * pizza of 6 slices).
    */
   pizzas: Row[][];
+  /**
+   * Maths in the kitchen (founder, 18 December 2026): when set, there is no question card. The
+   * child does the maths in the kitchen itself and the server marks it: "topping" is how many
+   * slices get the topping, "price" what the till charges, "change" the change from a note.
+   */
+  step?: KitchenStep | null;
 };
+export type KitchenStep = "topping" | "price" | "change";
 export type Row = { topping: number; filled: number | null; part?: [number, number] };
 
 export const LEVELS = 3;
@@ -233,6 +240,19 @@ function plainOrder(topping: number, price: number | null, more: Partial<Kitchen
 /** One pizza of n slices with toppings on some of them. */
 function toppedOrder(n: number, rows: Row[]): Kitchen {
   return { n, take: null, quantity: 1, price: null, discount: 0, paid: null, pizzas: [rows] };
+}
+
+/**
+ * The answer a kitchen step expects, worked out by the server from the order: slices for a
+ * topping, cents for the till (the game counts money in cents). Null when the card has no step.
+ */
+export function kitchenTarget(k: Kitchen | undefined): number | null {
+  if (!k || !k.step) return null;
+  if (k.step === "topping") return k.pizzas[0][0].filled;
+  const n = k.n ?? 1;
+  const take = k.take ?? n;
+  const due = (k.price! * 100 * k.quantity * take * (100 - k.discount)) / n / 100;
+  return k.step === "price" ? due : k.paid! * 100 - due;
 }
 
 /** The fewest even slices (at most 12) that show every fraction with this bottom number. */
@@ -440,7 +460,7 @@ function change(rng: Rng, p: P, level: number): Build {
       `A pizza costs R${cost}. The customer pays R${paid}. How much change do you give?`,
       `’n Pizza kos R${cost}. Die klant betaal R${paid}. Hoeveel kleingeld gee jy terug?`,
     ),
-    kitchen: plainOrder(PEPPERONI, cost, { paid }),
+    kitchen: plainOrder(PEPPERONI, cost, { paid, step: "change" }),
     answer: rand(back),
     wrong: nearInts(rng, back, 3)
       .concat([paid + cost])
@@ -535,7 +555,8 @@ function slicePrice(rng: Rng, p: P, level: number, grade: number): Build {
     };
   }
   return {
-    kitchen,
+    // From Grade 4 the child works out the slices' price at the till itself.
+    kitchen: { ...kitchen, step: symbols ? "price" : null },
     prompt: W(
       `One slice costs R${unit}. How much do ${k} slices cost?`,
       `Een skyf kos R${unit}. Hoeveel kos ${k} skywe?`,
@@ -594,7 +615,7 @@ function nameFraction(rng: Rng, p: P, level: number, unit: boolean): Build {
       `Die pizza is in ${d} ewe groot skywe gesny. ${n === 1 ? "Een skyf het" : `${n} skywe het`} ${t.af}. Watter breuk van die pizza het ${t.af}?`,
     ),
     pizza: { n: d, filled: n },
-    kitchen: toppedOrder(d, [{ topping: id, filled: n }]),
+    kitchen: { ...toppedOrder(d, [{ topping: id, filled: n, part: onPizza(f) }]), step: "topping" },
     answer: fracLabel(f, words),
     wrong: others.map((x) => fracLabel(x, words)),
     hints: [
@@ -643,7 +664,11 @@ function equivalent(rng: Rng, p: P, level: number): Build {
           `${n}/${base} of the pizza has mushrooms. The pizza is cut into ${d2} equal slices. ${n}/${base} = ?/${d2}`,
           `${n}/${base} van die pizza het sampioene. Die pizza is in ${d2} ewe groot skywe gesny. ${n}/${base} = ?/${d2}`,
         ),
-    kitchen: toppedOrder(d2, [{ topping: MUSHROOMS, filled: top }]),
+    // The ticket shows the fraction as given; the child works out how many of the slices.
+    kitchen: {
+      ...toppedOrder(d2, [{ topping: MUSHROOMS, filled: top, part: [n, base] }]),
+      step: "topping",
+    },
     answer: num(top),
     wrong: nearInts(rng, top, 2)
       .concat([n, n + k])
@@ -976,7 +1001,7 @@ function percentOf(rng: Rng, p: P, level: number, final: boolean): Build {
   const off = (cost * pct) / 100;
   const answer = final ? cost - off : off;
   return {
-    kitchen: plainOrder(PEPPERONI, cost, { discount: pct }),
+    kitchen: plainOrder(PEPPERONI, cost, { discount: pct, step: final ? "price" : null }),
     prompt: final
       ? W(
           `A pizza costs R${cost}. Today it is ${pct}% off. What is the new price?`,
@@ -1242,6 +1267,8 @@ export function makeCard(entry: Entry, grade: number, level: number, seed: numbe
     b.wrong = b.wrong.filter((w) =>
       [...w.en.matchAll(/R(\d+)/g)].every((m) => Number(m[1]) <= limit),
     );
+  // Grades 1-3 see pictures, not fractions, on the ticket: their fraction orders keep the card.
+  if (grade <= 3 && b.kitchen.step === "topping") b.kitchen = { ...b.kitchen, step: null };
   return cardFrom(entry, level, b, rng, grade <= 3 ? 3 : 4);
 }
 

@@ -31,8 +31,15 @@ const slot = z
 export const PizzaCall = z.discriminatedUnion("op", [
   z.object({ op: z.literal("start"), topicId: z.uuid().nullable().optional() }).strict(),
   z.object({ op: z.literal("view"), gameId }).strict(),
+  // A choice for a question card, or the number made in the kitchen (game.ts checks which).
   z
-    .object({ op: z.literal("answer"), gameId, slot, choiceId: z.enum(["a", "b", "c", "d"]) })
+    .object({
+      op: z.literal("answer"),
+      gameId,
+      slot,
+      choiceId: z.enum(["a", "b", "c", "d"]).optional(),
+      value: z.number().int().optional(),
+    })
     .strict(),
   z.object({ op: z.literal("help"), gameId, slot }).strict(),
   z.object({ op: z.literal("served"), gameId, slot }).strict(),
@@ -79,7 +86,8 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
       const body = {
         gameId: call.gameId,
         slot: call.slot,
-        ...(call.op === "answer" ? { choiceId: call.choiceId } : {}),
+        ...(call.op === "answer" && call.choiceId !== undefined ? { choiceId: call.choiceId } : {}),
+        ...(call.op === "answer" && call.value !== undefined ? { value: call.value } : {}),
       };
       const result =
         call.op === "answer"

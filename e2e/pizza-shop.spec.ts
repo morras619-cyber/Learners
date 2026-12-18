@@ -42,30 +42,39 @@ test("a child plays an order in the Pizza Shop with the server's question and he
   await expect(page).toHaveURL(/\/kids\/world\/pizza$/);
   await expect(page.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
   const frame = page.frameLocator('iframe[title="Pizza Shop game"]');
-  await expect(frame.locator(".mf-kicker")).toContainText("1 / 5", { timeout: 30_000 });
-  // While the question is open, the order ticket waits for it.
-  await expect(frame.locator("#guest article")).toBeHidden();
+  const kicker = frame.locator(".mf-kicker");
+  const ticket = frame.locator("#guest .pizzaBar");
+  // Either the question card, or (maths in the kitchen) the order ticket on its own.
+  await expect(frame.locator(".mf-kicker:visible, #guest .pizzaBar:visible").first()).toBeVisible({
+    timeout: 30_000,
+  });
   // The grade picker and language switch are gone: the server decides both.
   await expect(frame.locator("#bar [data-a=profile]")).toHaveCount(0);
   await expect(frame.locator("#bar [data-a=lang]")).toHaveCount(0);
 
-  // Help, step by step: two hints, then the worked answer with the right choice ringed.
-  await frame.locator("[data-a=pz-help]").click();
-  // The first reply can be slow while the server warms up.
-  await expect(frame.locator(".mf-help")).toHaveCount(1, { timeout: 20_000 });
-  await frame.locator("[data-a=pz-help]").click();
-  await frame.locator("[data-a=pz-help]").click();
-  await expect(frame.locator("[data-a=pz-help]")).toHaveCount(0);
-  const ringed = frame.locator(".mf-choice.mf-shown");
-  await expect(ringed).toHaveCount(1);
-  await ringed.click();
-  await expect(frame.locator(".mf-correct")).toBeVisible();
-  await frame.locator("[data-a=pz-next]").click();
+  if (await kicker.isVisible()) {
+    await expect(kicker).toContainText("1 / 5");
+    // While the question is open, the order ticket waits for it.
+    await expect(frame.locator("#guest article")).toBeHidden();
+    // Help, step by step: two hints, then the worked answer with the right choice ringed.
+    await frame.locator("[data-a=pz-help]").click();
+    // The first reply can be slow while the server warms up.
+    await expect(frame.locator(".mf-help")).toHaveCount(1, { timeout: 20_000 });
+    await frame.locator("[data-a=pz-help]").click();
+    await frame.locator("[data-a=pz-help]").click();
+    await expect(frame.locator("[data-a=pz-help]")).toHaveCount(0);
+    const ringed = frame.locator(".mf-choice.mf-shown");
+    await expect(ringed).toHaveCount(1);
+    await ringed.click();
+    await expect(frame.locator(".mf-correct")).toBeVisible();
+    await frame.locator("[data-a=pz-next]").click();
+  }
+  // Maths in the kitchen (or once the question is solved): no card, the order ticket is the
+  // question, made from the server's numbers.
   await expect(frame.locator("#modal")).not.toHaveAttribute("open", "");
   await expect(frame.locator("#actions button").first()).toBeVisible();
-  // The order ticket is shown once the question is solved, made from the question's numbers.
   await expect(frame.locator("#guest article")).toBeVisible();
-  await expect(frame.locator("#guest .pizzaBar")).toBeVisible();
+  await expect(ticket).toBeVisible();
   if (process.env.PIZZA_SHOTS)
     await page.screenshot({ path: `${process.env.PIZZA_SHOTS}/ticket.png` });
 

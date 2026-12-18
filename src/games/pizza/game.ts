@@ -21,7 +21,15 @@ import { topicFilter } from "@/curriculum/browse";
 import { classTopicIds } from "@/lib/class-topics";
 import { createSession, questionsForTopics, totalXp } from "@/practice/session";
 import { awardXp, startOfSaDay, XP_DAILY_CAP } from "@/practice/xp";
-import { cellEntries, LEVELS, makeCard, publicCard, type Card, type Entry } from "./orders";
+import {
+  cellEntries,
+  kitchenTarget,
+  LEVELS,
+  makeCard,
+  publicCard,
+  type Card,
+  type Entry,
+} from "./orders";
 
 export const ORDERS_PER_GAME = 5;
 export const STARS_PER_ORDER = 2;
@@ -154,6 +162,8 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
       help: p.slots[i].help,
       solved: p.slots[i].solved,
       served: p.slots[i].served,
+      // A kitchen-step order has no card: the order itself is the question, so it comes now.
+      ...(c.kitchen?.step ? { kitchen: c.kitchen } : {}),
       // Shown again once solved, so a reload carries on where the child was.
       // The kitchen order is made from the same numbers, so it comes only once solved too.
       ...(p.slots[i].solved
@@ -254,7 +264,11 @@ const SlotInput = z
       .max(ORDERS_PER_GAME - 1),
   })
   .strict();
-export const AnswerInput = SlotInput.extend({ choiceId: z.enum(["a", "b", "c", "d"]) }).strict();
+/** A card answer is a choice; a kitchen-step answer is the number the child made (slices or cents). */
+export const AnswerInput = z.union([
+  SlotInput.extend({ choiceId: z.enum(["a", "b", "c", "d"]) }).strict(),
+  SlotInput.extend({ value: z.number().int().min(-100000).max(100000) }).strict(),
+]);
 export const HelpInput = SlotInput;
 export const ServedInput = SlotInput;
 
@@ -266,7 +280,9 @@ export const ServedInput = SlotInput;
 export async function answerOrder(db: Db, learner: Learner, raw: unknown) {
   const input = AnswerInput.safeParse(raw);
   if (!input.success) return { error: "invalid_request" as const };
-  const { gameId, slot, choiceId } = input.data;
+  const { gameId, slot } = input.data;
+  const choiceId = "choiceId" in input.data ? input.data.choiceId : null;
+  const value = "value" in input.data ? input.data.value : null;
   return db.$transaction(async (tx) => {
     const g = await ownGame(tx, learner, gameId);
     if (!g) return { error: "not_found" as const };
@@ -275,11 +291,15 @@ export async function answerOrder(db: Db, learner: Learner, raw: unknown) {
     const card = cards[slot];
     const s = p.slots[slot];
     if (!card || !s) return { error: "not_found" as const };
+    // A kitchen-step order is answered only with a number, a card only with a choice.
+    const target = kitchenTarget(card.kitchen);
+    if ((target === null) !== (value === null)) return { error: "bad_choice" as const };
+    const right = target === null ? choiceId === card.answerId : value === target;
     // A repeated answer after the order is solved changes nothing (a lost reply, a refresh).
-    if (s.solved)
-      return { correct: choiceId === card.answerId, replayed: true, solution: card.solution };
-    if (!card.choices.some((c) => c.id === choiceId)) return { error: "bad_choice" as const };
-    if (choiceId === card.answerId) {
+    if (s.solved) return { correct: right, replayed: true, solution: card.solution };
+    if (target === null && !card.choices.some((c) => c.id === choiceId))
+      return { error: "bad_choice" as const };
+    if (right) {
       s.solved = true;
       s.firstTry = s.tries === 0 && s.help === 0;
       p.streak = s.firstTry ? p.streak + 1 : 0;

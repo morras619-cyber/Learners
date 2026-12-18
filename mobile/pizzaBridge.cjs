@@ -3,7 +3,7 @@
 // the game sends can carry a sign-in, reach another address, or name a topic; the server checks
 // every call again.
 const OPS = new Set(["start", "view", "answer", "help", "served", "check", "skin"]);
-const KEYS = new Set(["op", "gameId", "slot", "choiceId", "skin"]);
+const KEYS = new Set(["op", "gameId", "slot", "choiceId", "value", "skin"]);
 const MAX_MESSAGE = 2000;
 
 function bridgeRequest(raw, topicId) {

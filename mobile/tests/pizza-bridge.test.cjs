@@ -15,6 +15,9 @@ test("the game's messages pass the bridge unchanged, and the app names the topic
   assert.equal(bridgeRequest(linkMessage(2, { op: "start", topicId: topic }), null), null);
   const answer = { op: "answer", gameId: game, slot: 3, choiceId: "b" };
   assert.deepEqual(bridgeRequest(linkMessage(3, answer), topic), { id: 3, body: answer });
+  // Maths in the kitchen: the number the child made (the server checks it again).
+  const made = { op: "answer", gameId: game, slot: 3, value: 7400 };
+  assert.deepEqual(bridgeRequest(linkMessage(4, made), topic), { id: 4, body: made });
 });
 
 test("the bridge refuses anything else", () => {
