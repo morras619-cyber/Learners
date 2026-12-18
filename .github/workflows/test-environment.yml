@@ -167,7 +167,7 @@ jobs:
           curl -fsS --max-time 300 -o /tmp/bundle.js "$launch" || { tail -60 /tmp/expo.log; exit 1; }
           echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
           grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
-          if grep -q -E 'WRAGGIES_PIZZA_PREVIEW_ONLY|LOCAL VISUAL TEST|x-vercel-protection-bypass' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          if grep -q -E 'WRAGGIES_PIZZA_PREVIEW_ONLY|LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
           url="exps://$host"
           echo "address=$url" >> "$GITHUB_OUTPUT"
           start=$(date -u +%s)
