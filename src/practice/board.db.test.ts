@@ -179,6 +179,72 @@ describe("Demonstration A on the server", () => {
     expect(second.hintShown).toBe(false);
   });
 
+  it("only the child's own answers count towards mastery (founder decision 1, 18 Dec 2026)", async () => {
+    const { child, id } = await round(rateObjective);
+    const objectiveId = (await db.attempt.findFirst({ where: { practiceSessionId: id } }))
+      ?.objectiveId;
+    expect(objectiveId).toBeUndefined();
+    await boardHelp(db, child.id, { sessionId: id, index: 0, marks: ["q1", "q2"], next: 0 });
+    await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await scriptedAnswer(db, id, 0, true),
+    });
+    const helped = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    // Kept in the history as learning activity...
+    expect(helped.hintShown).toBe(true);
+    // ...but not evidence of what the child can do alone.
+    const after = await db.mastery.findUniqueOrThrow({
+      where: {
+        learnerProfileId_objectiveId: {
+          learnerProfileId: child.id,
+          objectiveId: helped.objectiveId,
+        },
+      },
+    });
+    expect(after).toMatchObject({ attemptsCount: 0, correctCount: 0, level: "not_started" });
+    // The fresh question, answered alone, is the first evidence.
+    await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 1,
+      answer: await scriptedAnswer(db, id, 1, true),
+    });
+    const own = await db.mastery.findUniqueOrThrow({
+      where: {
+        learnerProfileId_objectiveId: {
+          learnerProfileId: child.id,
+          objectiveId: helped.objectiveId,
+        },
+      },
+    });
+    expect(own).toMatchObject({ attemptsCount: 1, correctCount: 1, sessionsCount: 1 });
+  });
+
+  it('a helped answer never earns the weak-topic "improved" XP', async () => {
+    const { child, id } = await round(rateObjective);
+    const q = await questionFor(rateObjective);
+    // Flagged "needs practice" before (e.g. from older records); no answers alone since.
+    await db.mastery.create({
+      data: {
+        learnerProfileId: child.id,
+        objectiveId: q.objectiveId,
+        attemptsCount: 6,
+        correctCount: 1,
+        sessionsCount: 2,
+        level: "getting_started",
+        needsPractice: true,
+      },
+    });
+    await boardHelp(db, child.id, { sessionId: id, index: 0, marks: ["q1", "q2"], next: 0 });
+    await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await scriptedAnswer(db, id, 0, true),
+    });
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    expect((s.plan as { improvedObjectiveIds: string[] }).improvedObjectiveIds).toEqual([]);
+  });
+
   it("the fresh question asks the same kind of problem the board helped with", async () => {
     // The rate template also makes share-in-a-ratio questions; the check must stay a rate.
     for (let i = 0; i < 6; i++) {

@@ -12,7 +12,7 @@
  * - Every answer is stored, mastery is updated, and XP is given when the session is finished.
  * - Every function checks that the session belongs to the signed-in child.
  */
-import { independence } from "@/learning/independence";
+import { independence, independentAnswer } from "@/learning/independence";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
 import { z } from "zod";
@@ -163,10 +163,15 @@ type Learner = { id: string; gradeNumber: number; language?: string };
 /** A copy, so that changes to the plan never change the stored version read with it. */
 const readPlan = (json: Prisma.JsonValue) => structuredClone(json) as unknown as Plan;
 
-/** Mastery (topic labels) counts topic-practice answers only; check-ups have their own rules. */
+/**
+ * Mastery (topic labels) counts topic-practice answers only; check-ups have their own rules.
+ * Only the child's own answers count (founder decision 1, 18 December 2026): answers after a
+ * hint, an example or Smart Teaching Board help stay in the history as learning activity.
+ */
 const masteryAnswers = (learnerId: string) => ({
   learnerProfileId: learnerId,
   practiceSession: { kind: "practice" as const },
+  ...independentAnswer,
 });
 
 /** Questions this child may practise for a topic (visible status, own grade, active version). */
@@ -1198,7 +1203,8 @@ async function submitAnswerOnce(
         create: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, ...data },
         update: data,
       });
-      if (before?.needsPractice && !m.needsPractice) {
+      // "Improved" is an academic claim: only the child's own answer can show it.
+      if (independent && before?.needsPractice && !m.needsPractice) {
         plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 

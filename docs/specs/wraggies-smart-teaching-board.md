@@ -250,3 +250,70 @@ The proposals these decisions answered are kept below for history.
   (STB5, needs visual approval). The board is not offered during the help "try again" step. The
   fresh question makes the round one question longer. The topic heading on demo rounds is the
   demo topic's English name. Afrikaans wording needs a fluent reviewer.
+
+## 10. Founder decisions, 18 December 2026
+
+The first slice is approved for continued development, subject to a physical-device and final
+educational review.
+
+### Decision 1: independent mastery (built 18 December 2026)
+
+Only the child's own answers are evidence for mastery, "needs practice", "improved", difficulty
+levels and the weak-topic XP. Answers after a hint, "Show me how" or board help stay in the
+history as learning activity.
+
+What the inspection found:
+
+- Check-ups (`src/diagnosis/evidence.ts`) already leave out "practise with hints" and lessons.
+  Teaching journeys (`src/learning/engine`) already track helped answers per decision. Tries
+  after help live in `help_tries` and were never counted. Difficulty levels already ignored
+  helped answers.
+- The gap: everyday practice's `mastery` record counted every first answer, helped or not. Every
+  reader of progress uses that one record: the parent dashboard and its suggestions, missions,
+  the study plan, "Ready for Friday", activities, the data download, and the weak-topic
+  "improved" XP.
+
+The fix, in one place: `independentAnswer` in `src/learning/independence.ts` (the one rule) is
+now also a database filter, and the mastery calculation in `src/practice/session.ts` uses it.
+"Improved" is also only recorded after an independent answer. Thresholds, minimum evidence and
+memory schedules are unchanged. Participation rewards (round XP, stars, missions) are unchanged.
+
+How the five kinds of learning are kept apart today:
+
+| Kind                      | Where it is recorded                                                |
+| ------------------------- | ------------------------------------------------------------------- |
+| Participation and effort  | practice sessions (answered, right), XP, stars, missions            |
+| Assisted learning         | attempts with hint, example or board help; `help_tries`             |
+| Independent understanding | `mastery` (everyday practice), check-up evidence, journey decisions |
+| Retention                 | week-later re-checks in practice; journey milestone checks          |
+| Transfer                  | teaching journeys only (the Learning Brain)                         |
+
+Not yet done: parents do not see assisted practice as its own line in everyday practice. A
+"practised with help" count per topic can be read from attempts without a schema change; it is
+proposed for the parent pages milestone.
+
+**Historical values (proposal, needs a decision).** Existing `mastery` rows were worked out with
+helped answers included. Attempts are never changed. Each row is worked out again, from the
+child's own answers only, the next time the child answers on that objective, so labels correct
+themselves; "improved" cannot be triggered by that recalculation alone. No real family data
+exists yet (made-up data only), so recommended: rely on this, and add no recalculation script.
+If wanted, a one-off script can list the rows that would change (dry run) before writing
+anything, run only with approval.
+
+### Decisions 2 to 7: order of work
+
+1. **STB-2:** the 13 families that already carry structured numbers, through the existing
+   trusted board layer (generator parameters, no per-question code), each with EN and AF steps,
+   exact arithmetic, answer validation, assistance recording, the fresh independent question,
+   a safe fallback and coverage tests. Question wording and marking unchanged.
+2. **STB-3:** stacked fractions (numerator, bar, denominator) on the chalkboard, inside Astra's
+   board; Master Teaching Library models where they apply, no second visual engine.
+3. **STB-4:** board help after a wrong answer in ordinary practice, inside the existing help
+   ladder, then a fresh independent question. Never in tests, memory checks, check-ups or
+   independent follow-ups.
+4. **STB-5:** website board on Astra's Practice Desk, same server layer.
+5. **STB-6:** the 48 multi-step families, in the listed priority order, with coverage reported
+   per family, variant, grade and language. Unsupported variants keep the plain question.
+6. **Decision 7:** the board teaches the question in front of the child; the Master Teaching
+   Library teaches recurring difficulties through the existing evidence system. No new mistake
+   codes; asking for help is never a misconception.

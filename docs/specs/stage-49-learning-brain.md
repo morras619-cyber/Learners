@@ -830,3 +830,13 @@ Everyday practice in other subjects keeps today's help until fractions shows thi
    wrong answers would tell the child the answer was wrong, which check-ups avoid).
 4. I draft the fractions teaching content (19.5) as **draft for teacher review**. Who is the
    reviewing teacher, and by when? Real children should not see it before that review.
+
+## 20. Roadmap note: Smart Teaching Board and the Brain (founder, 18 December 2026)
+
+- Only independent answers are evidence (decision 1): everyday practice `mastery` now uses the
+  same rule as the Brain (`independentAnswer`, `src/learning/independence.ts`).
+- The Smart Teaching Board gives immediate help with one question; that answer is assisted. The
+  Master Teaching Library teaches recurring difficulties found by the evidence system. Both work
+  through the existing learner-evidence records; neither adds mistake codes, and a help request
+  is never read as a misconception (decision 7).
+- Plan and status: `docs/specs/wraggies-smart-teaching-board.md`, section 10.
