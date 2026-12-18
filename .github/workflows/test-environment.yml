@@ -1,7 +1,8 @@
 # Wraggies temporary test environment (docs/test-environment.md).
 # A private, throwaway copy of the app for the founder's phone: its own empty database inside this
-# runner, made-up learners only, the real backend, a Cloudflare quick tunnel for the server and an
-# Expo Go tunnel for the app. Everything disappears when the run ends or is cancelled.
+# runner, made-up learners only, the real backend, and two Cloudflare quick tunnels (server and
+# Expo Go app). It reads no repository secret (founder rule WUI2). Everything disappears when the
+# run ends or is cancelled.
 # It never connects to the hosted database or the website hosting, and imports nothing there.
 name: Wraggies test environment
 on:
@@ -53,44 +54,47 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
 
-      - name: Private password and run settings (never printed)
+      - name: Run settings (random per-run password, never printed)
         env:
-          PASSWORD: ${{ secrets.TEST_ENVIRONMENT_PASSWORD }}
           MINUTES: ${{ inputs.minutes || '60' }}
           BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.ref_name }}
         run: |
           set -euo pipefail
+          # WUI2 (founder, 17 December 2026): nothing that runs from the candidate branch may read a
+          # repository secret. The password is random for each run and nobody learns it, so this
+          # run checks everything and then stops (docs/test-environment.md, "Open decision").
           secret() { node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'; }
-          if [ "${#PASSWORD}" -ge 12 ]; then
-            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
-          else
-            # No password saved yet: run every check with a random password nobody knows, then stop.
-            PASSWORD=$(secret)
-            echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
-          fi
+          PASSWORD=$(secret)
           AUTH=$(secret)
           echo "::add-mask::$PASSWORD"
           echo "::add-mask::$AUTH"
+          echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
           echo "TEST_ENVIRONMENT_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
           echo "AUTH_SECRET=$AUTH" >> "$GITHUB_ENV"
           echo "MINUTES=$MINUTES" >> "$GITHUB_ENV"
           echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
           echo "COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
-      - name: Start the server tunnel (Cloudflare quick tunnel, no account)
+      - name: Start the two tunnels (Cloudflare quick tunnels, no account)
         run: |
           set -euo pipefail
-          docker run -d --name wraggies-tunnel --network host "$CLOUDFLARED_IMAGE" \
-            tunnel --no-autoupdate --url http://127.0.0.1:8080 > /dev/null
-          for i in $(seq 1 60); do
-            url=$(docker logs wraggies-tunnel 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | head -1 || true)
-            [ -n "$url" ] && break
-            sleep 2
-          done
-          test -n "$url" || { docker logs wraggies-tunnel; exit 1; }
-          echo "Server address: $url"
-          echo "SERVER_URL=$url" >> "$GITHUB_ENV"
-          echo "APP_URL=$url" >> "$GITHUB_ENV"
+          tunnel() { # name, local port -> public https address
+            docker run -d --name "$1" --network host "$CLOUDFLARED_IMAGE" \
+              tunnel --no-autoupdate --url "http://127.0.0.1:$2" > /dev/null
+            for i in $(seq 1 60); do
+              url=$(docker logs "$1" 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | head -1 || true)
+              [ -n "$url" ] && { echo "$url"; return 0; }
+              sleep 2
+            done
+            docker logs "$1" >&2; return 1
+          }
+          server=$(tunnel wraggies-server 8080)
+          app=$(tunnel wraggies-app 8081)
+          echo "Server address: $server"
+          echo "App address: $app"
+          echo "SERVER_URL=$server" >> "$GITHUB_ENV"
+          echo "APP_URL=$server" >> "$GITHUB_ENV"
+          echo "METRO_URL=$app" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
@@ -135,28 +139,34 @@ jobs:
         working-directory: mobile
         run: npm ci
 
-      - name: Start the Expo Go tunnel
+      - name: Start the app for Expo Go (behind the second tunnel)
         id: expo
         working-directory: mobile
         env:
-          EXPO_TOKEN: ${{ secrets.Expo }}
-          EXPO_UNSTABLE_TUNNEL_V2: "1"
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
           CI: "1"
         run: |
           set -euo pipefail
           export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
-          nohup npx expo start --go --tunnel --port 8081 > /tmp/expo.log 2>&1 &
+          export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
+          nohup npx expo start --go --port 8081 > /tmp/expo.log 2>&1 &
           pid=$!
           echo "EXPO_PID=$pid" >> "$GITHUB_ENV"
-          url=""
+          host="${METRO_URL#https://}"
+          ok=""
           for i in $(seq 1 90); do
             kill -0 "$pid" 2>/dev/null || { cat /tmp/expo.log; exit 1; }
-            url=$(curl -fsS --max-time 5 -H 'expo-platform: ios' http://localhost:8081/ 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{const u=new URL(JSON.parse(s).launchAsset.url);if(u.hostname.endsWith(".on.expo.app")||u.hostname.endsWith(".exp.direct"))console.log((u.protocol==="https:"?"exps://":"exp://")+u.host)}catch{}})' || true)
-            [ -n "$url" ] && break
+            # The manifest fetched THROUGH the public tunnel must point at the tunnel itself.
+            launch=$(curl -fsS --max-time 10 -H 'expo-platform: ios' -H 'accept: application/expo+json,application/json' "$METRO_URL/" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{console.log(JSON.parse(s).launchAsset.url)}catch{}})' || true)
+            case "$launch" in "https://$host/"*) ok=1; break;; esac
             sleep 2
           done
-          test -n "$url" || { cat /tmp/expo.log; exit 1; }
+          test -n "$ok" || { echo "Manifest: ${launch:-none}"; cat /tmp/expo.log; exit 1; }
+          # The phone app's bundle downloads through the tunnel (first build takes a minute).
+          curl -fsS --max-time 300 -o /tmp/bundle.js "$launch"
+          echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
+          grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
+          url="exps://$host"
           echo "address=$url" >> "$GITHUB_OUTPUT"
           start=$(date -u +%s)
           end=$((start + MINUTES * 60))
@@ -166,9 +176,9 @@ jobs:
             {
               echo "## Wraggies test environment: every check passed, not opened"
               echo
-              echo "Commit \`$COMMIT\` ($BRANCH). Server tunnel, app, self-check (link, PIN, board in English and Afrikaans) and the Expo Go link all worked."
-              echo "No private password is saved, so nobody could sign in, and the run stops here."
-              echo "Save one as the repository secret **TEST_ENVIRONMENT_PASSWORD** (12+ characters), then start again (docs/test-environment.md)."
+              echo "Commit \`$COMMIT\` ($BRANCH). Server tunnel, app, self-check (link, PIN, board in English and Afrikaans) and the Expo Go app bundle through its tunnel all worked."
+              echo "This run used a random password nobody knows (no secrets from this branch, founder rule WUI2), so it stops here."
+              echo "See docs/test-environment.md, Open decision."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -204,7 +214,9 @@ jobs:
             for pid in "$APP_PID" "$GATE_PID" "$EXPO_PID"; do
               kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log; exit 1; }
             done
-            docker inspect -f '{{.State.Running}}' wraggies-tunnel | grep -q true || { echo "Tunnel stopped."; exit 1; }
+            for t in wraggies-server wraggies-app; do
+              docker inspect -f '{{.State.Running}}' "$t" | grep -q true || { echo "Tunnel $t stopped."; exit 1; }
+            done
             sleep 20
           done
           echo "Time is up: closing."
@@ -215,5 +227,5 @@ jobs:
           for pid in "${EXPO_PID:-}" "${GATE_PID:-}" "${APP_PID:-}"; do
             [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
           done
-          docker rm -f wraggies-tunnel > /dev/null 2>&1 || true
+          docker rm -f wraggies-server wraggies-app > /dev/null 2>&1 || true
           echo "Closed. The runner, its database and both tunnels are deleted with it."

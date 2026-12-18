@@ -18,13 +18,15 @@ One GitHub Actions run on a fresh runner:
 3. Replaces the demo parent's public demo password with the founder's private test password and
    locks the demo admin (`scripts/test-environment/prepare.ts`).
 4. Starts the real app (`next start`) behind a password gate (`scripts/test-environment/gate.mjs`).
-5. Opens a Cloudflare quick tunnel to the gate (an `https://….trycloudflare.com` address).
+5. Opens two Cloudflare quick tunnels (`https://….trycloudflare.com` addresses): one to the
+   gate, one to the phone app's development server.
 6. Self-check through that public address (`scripts/test-environment/self-check.ts`): the
    website refuses visitors without the password, a phone links, Thabo and Anri sign in with their
    PINs, and the Smart Teaching Board gives `116 ÷ 4 = 29` then `29 × 7 = 203` (marked in reverse
    order) in English and Afrikaans. The check uses its own round and phone and removes both.
 7. Opens the two demonstration rounds (pens, then 3/4 of 20) for Thabo and Anri.
-8. Starts the phone app in Expo Go through Expo's tunnel, pointed at the tunnel address.
+8. Starts the phone app's development server behind the second tunnel, pointed at the server
+   tunnel, and checks through the public address that the app bundle downloads and points there.
 9. Writes the Expo Go link, server address, commit, opening and closing time and the steps into
    the run's **Summary** page, then stays open (default 60 minutes; 30, 60 or 90 with the
    button), checking every 20 seconds that each part still runs.
@@ -43,16 +45,20 @@ runner, its database and both tunnels are deleted with it. A new request cancels
 - It holds made-up learners only. The website asks for the private password before anything
   else, so nobody else can sign up or type real details into it.
 
-## One-time setup (founder, from the phone)
+## Open decision: how the founder signs in (founder approval needed)
 
-Save a private password (12 or more characters) as a repository secret named
-**`TEST_ENVIRONMENT_PASSWORD`**:
-<https://github.com/morras619-cyber/Learners/settings/secrets/actions/new>
+The repository is public, so every run log and Summary page is public. The private password
+therefore has to reach the run as a repository secret. But the founder's WUI2 rule (17 December
+2026, enforced by `scripts/build/workflow-safety.test.ts`) says nothing that runs from
+`wraggies-unified-candidate` may read any secret. Until the founder decides, each run uses a
+random password nobody knows: it does every check (tunnels, app, self-check, Expo Go bundle) and
+then stops, and nobody can sign in.
 
-The workflow never prints it (GitHub hides secrets in logs). Without it, a run still does every
-check, with a random password nobody knows, and then stops with a note on its Summary page.
-
-The Expo tunnel uses the existing `Expo` secret, as the earlier phone preview did.
+Recommended: a narrow, named exception to WUI2 for this one workflow and one secret,
+`TEST_ENVIRONMENT_PASSWORD`, which exists only for these throwaway environments and opens nothing
+else. No other secret (no Expo token, no database or hosting secret) would be allowed, and the
+safety test would enforce exactly that. The founder would then save the password once at
+<https://github.com/morras619-cyber/Learners/settings/secrets/actions/new>.
 
 ## Start a test environment from the phone
 
@@ -96,15 +102,15 @@ its old link no longer works), and anything done in the previous run is gone.
 
 ## The tunnel services and their limits
 
-**Cloudflare quick tunnel (server address)** — free, no account, made for testing. Cloudflare
+**Cloudflare quick tunnels (server and app)** — free, no account, made for testing. Cloudflare
 states that quick tunnels are for testing and development only, have no uptime guarantee, a
 limit of 200 requests in flight at once, and no Server-Sent Events. The address is random and
 new each run. Suitable for one founder testing for an hour; not for real families or load. The
 image is pinned by version and digest in the workflow.
 
-**Expo Go tunnel (the app)** — Expo's own tunnel for development builds, with the project's Expo
-token, as used before for the phone preview. Free on the current plan; the link stops when the
-run stops.
+The phone app uses a second Cloudflare quick tunnel (no Expo account or token): Expo Go opens
+`exps://` plus the tunnel host. The earlier phone preview used Expo's own tunnel with the `Expo`
+token; this workflow does not, because of WUI2.
 
 **GitHub Actions minutes** — a public repository's standard runners are free. One run is roughly
 the opening time plus about 3 minutes of setup.
