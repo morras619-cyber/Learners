@@ -6,7 +6,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ db: undefined as unknown, production: false }));
+const state = vi.hoisted(() => ({ db: undefined as unknown, production: false, off: false }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
@@ -18,6 +18,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
     getConfig: () => ({
       ...real.getConfig(),
       isProduction: state.production,
+      pizzaShop: !state.production && !state.off,
       allowDraftContent: true,
     }),
   };
@@ -249,6 +250,10 @@ describe("Pizza Shop on the server", () => {
       new Request("http://localhost/api/mobile/v1/pizza", { method: "POST" }),
     );
     expect(res.status).toBe(401);
+    // Switched off (PIZZA_SHOP not set): the game is simply not there.
+    state.off = true;
+    expect((await call(a.token, { op: "view", gameId: body.gameId })).status).toBe(404);
+    state.off = false;
     state.production = true;
     expect((await call(a.token, { op: "view", gameId: body.gameId })).status).toBe(404);
   });
@@ -298,6 +303,14 @@ describe("Pizza Shop on the server", () => {
       where: { learnerProfileId: kid.id, reason: "game_bonus" },
     });
     expect(bonus).toHaveLength(1);
+    // Back in the shop: a new game starts and says how the check went, without a second bonus.
+    const reopened = await call(kid.token, { op: "start" });
+    expect(reopened.body.gameId).not.toBe(body.gameId);
+    expect(reopened.body.previous).toEqual({ correct: 5, bonus: 10 });
+    expect(
+      await db.xpLedger.count({ where: { learnerProfileId: kid.id, reason: "game_bonus" } }),
+    ).toBe(1);
+    expect((await call(kid.token, { op: "start" })).body.previous).toBeUndefined();
   });
 
   it("recommends ordinary practice, not a check, after a hard game", async () => {

@@ -58,6 +58,12 @@ export type AppConfig = {
    * the app refuses to start with it true there.
    */
   teachingEngine: boolean;
+  /**
+   * The connected Pizza Shop game (phone route and website page). Founder, 18 December 2026:
+   * built for the test environment; OFF unless PIZZA_SHOP=true, and refused in production. Off by
+   * default so a hosted preview, whose database has no game tables, never offers it.
+   */
+  pizzaShop: boolean;
 };
 
 export class ConfigError extends Error {
@@ -97,6 +103,7 @@ const envSchema = z.object({
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   NEXT_ENGINE_SHADOW: booleanString.optional(),
   TEACHING_ENGINE: booleanString.optional(),
+  PIZZA_SHOP: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -173,6 +180,12 @@ export function parseConfig(env: Env): AppConfig {
         "development and preview only; production needs the founder's separate approval.",
     );
   }
+  if (isProduction && e.PIZZA_SHOP) {
+    problems.push(
+      "PIZZA_SHOP is true in production. The Pizza Shop is approved for the test environment " +
+        "only; production needs the founder's separate approval.",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -211,6 +224,7 @@ export function parseConfig(env: Env): AppConfig {
         : null,
     nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? !isProduction,
     teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
+    pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
   };
 }
 

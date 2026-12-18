@@ -539,6 +539,21 @@ export async function claimBonus(db: Db, learner: Learner, gameId: string, now =
   }
 }
 
+/**
+ * Back from a check, the game opens again: if the child's latest game has a finished check, give
+ * its double stars (once) and say how it went, so the shop can show the result.
+ */
+export async function lastCheckResult(db: Db, learner: Learner, now = new Date()) {
+  const last = await db.gameSession.findFirst({
+    where: { learnerProfileId: learner.id, game: "pizza" },
+    orderBy: { startedAt: "desc" },
+    select: { id: true, checkSessionId: true },
+  });
+  if (!last?.checkSessionId) return null;
+  const r = await claimBonus(db, learner, last.id, now);
+  return "error" in r ? null : { correct: r.correct, bonus: r.bonus };
+}
+
 // ---------------------------------------------------------------- decorations
 
 export const SkinInput = z

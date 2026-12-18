@@ -12,6 +12,7 @@ import { mobileBody } from "@/lib/mobile-device-api";
 export async function mobilePizza(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
+  if (!getConfig().pizzaShop) return mobileJson({ error: "not_found" }, 404);
   const { status, body } = await pizzaCall(
     getDb(),
     auth.session.learner,

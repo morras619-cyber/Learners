@@ -182,3 +182,12 @@ describe("parseConfig: TEACHING_ENGINE (founder approval, 10 December 2026)", ()
     expect(parseConfig({ ...prod, TEACHING_ENGINE: "false" }).teachingEngine).toBe(false);
   });
 });
+
+describe("parseConfig: PIZZA_SHOP (founder, 18 December 2026: test environment only)", () => {
+  it("is off unless switched on, and never on in production", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).pizzaShop).toBe(false);
+    expect(parseConfig({ ...base, APP_ENV: "test", PIZZA_SHOP: "true" }).pizzaShop).toBe(true);
+    expect(() => parseConfig({ ...prod, PIZZA_SHOP: "true" })).toThrow(/test environment only/);
+    expect(parseConfig(prod).pizzaShop).toBe(false);
+  });
+});

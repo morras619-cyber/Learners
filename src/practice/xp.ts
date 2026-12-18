@@ -20,7 +20,8 @@ export function startOfSaDay(now: Date): Date {
 export const XP_MISSION_BONUS = 10;
 
 type Award = {
-  reason: "session_completed" | "weak_topic_improved" | "mission_completed" | "game_order" | "game_bonus";
+  reason:
+    "session_completed" | "weak_topic_improved" | "mission_completed" | "game_order" | "game_bonus";
   amount: number;
 };
 

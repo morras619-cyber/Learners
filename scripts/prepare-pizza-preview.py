@@ -36,11 +36,13 @@ def main():
         if html.count(old) != 1:
             raise SystemExit("Unexpected baking timing anchor: " + old)
         html = html.replace(old, new, 1)
-    # Keep the audited ZIP immutable; install the reviewed playtest overlay in its UI scope.
+    # Keep the audited ZIP immutable; install the connected overlay in its UI scope.
     anchor = "\nload()\nif(location.hash==="
     if html.count(anchor) != 1:
         raise SystemExit("Unexpected game boot anchor")
-    overlay = (ROOT / "scripts/pizza-preview/math-first.js").read_text(encoding="utf-8")
+    # PS3 (founder-approved): the connected overlay asks the app around the game for each order's
+    # question and the stars; the page itself still cannot connect anywhere (connect-src 'none').
+    overlay = (ROOT / "scripts/pizza-preview/connected.js").read_text(encoding="utf-8")
     overlay += "\n" + (ROOT / "scripts/pizza-preview/quick-prep.js").read_text(encoding="utf-8")
     styles = (ROOT / "scripts/pizza-preview/math-first.css").read_text(encoding="utf-8")
     if "</script" in overlay.lower() or "</style" in styles.lower():
@@ -62,6 +64,8 @@ def main():
         html = html.replace(old, new, 1)
     html = html.replace(anchor, "\n" + overlay + anchor, 1)
     html = html.replace("</head>", "<style>" + styles + "</style></head>", 1)
+    if "connect-src 'none'" not in html or "ReactNativeWebView" not in html:
+        raise SystemExit("Connected overlay or page lock missing")
     OUTPUT.write_text(json.dumps({"html": html}, ensure_ascii=True), encoding="utf-8")
     print("Verified original HTML and prepared isolated preview payload.")
 

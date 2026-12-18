@@ -12,6 +12,7 @@ import { BrandWordmark } from "./BrandLogo";
 import LiveLearningCentre from "./LiveLearningCentre";
 import LiveTutor from "./LiveTutor";
 import Welcome from "./Welcome";
+import LivePractice from "./LivePractice";
 import { buddies } from "./mascotAssets";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
 const { centres } = require("./model.cjs");
@@ -55,6 +56,17 @@ export default function LiveLearner({
     };
   }, [api, token]);
   const [practice, setPractice] = useState(false);
+  // The Pizza Shop: the topic it was opened for, and a check or practice it sent the child to.
+  const [pizzaTopic, setPizzaTopic] = useState(null);
+  const [pizzaRun, setPizzaRun] = useState(null);
+  const pizzaPractice = (topicId) =>
+    api
+      .startPractice(token, topicId)
+      .then((r) => {
+        setPizzaRun({ sessionId: r.sessionId });
+        setPage("pizza-run");
+      })
+      .catch((e) => e.message === "unauthorized" && onExpired());
   const [atPracticeRoot, setAtPracticeRoot] = useState(true);
   const [viewportHeight, setViewportHeight] = useState(0);
   const scrollRef = useRef(null);
@@ -86,7 +98,7 @@ export default function LiveLearner({
     status: words.status,
     start: () => (words.go ? setPage("tutor") : open("practice")),
   };
-  const tutoring = page === "tutor" || page === "welcome";
+  const tutoring = page === "tutor" || page === "welcome" || page === "pizza-run";
   const open = (id) => {
     if (id === "practice") setAtPracticeRoot(true);
     setPage(id === "practice" ? "learn" : id);
@@ -94,7 +106,20 @@ export default function LiveLearner({
   const showLandscape = page === "learn" && atPracticeRoot && !practice && isRealArtwork(landscape);
   const selected = centres.find((item) => item[0] === page);
   if (page === "pizza-preview" && PizzaShopPreview)
-    return <PizzaShopPreview onClose={() => setPage(welcome ? "welcome" : "world")} />;
+    return (
+      <PizzaShopPreview
+        api={api}
+        token={token}
+        topicId={pizzaTopic}
+        onClose={() => setPage(welcome ? "welcome" : "world")}
+        onCheck={(sessionId) => {
+          setPizzaRun({ sessionId });
+          setPage("pizza-run");
+        }}
+        onPractice={pizzaPractice}
+        onExpired={onExpired}
+      />
+    );
   return (
     <PageScene
       home={page === "home"}
@@ -161,7 +186,22 @@ export default function LiveLearner({
                 (practice || tutoring) && s.practicePanel,
               ]}
             >
-              {page === "welcome" && welcome ? (
+              {page === "pizza-run" && pizzaRun ? (
+                <LivePractice
+                  key={pizzaRun.sessionId}
+                  api={api}
+                  token={token}
+                  sessionId={pizzaRun.sessionId}
+                  lang={lang}
+                  buddy={buddy}
+                  onExpired={onExpired}
+                  onClose={() => {
+                    setPizzaRun(null);
+                    setPage("pizza-preview");
+                  }}
+                  viewportHeight={viewportHeight}
+                />
+              ) : page === "welcome" && welcome ? (
                 <Welcome
                   api={api}
                   token={token}
@@ -170,7 +210,8 @@ export default function LiveLearner({
                   welcome={welcome}
                   onBuddy={setBuddyKey}
                   pizzaShop={!!PizzaShopPreview}
-                  onPizzaShop={() => {
+                  onPizzaShop={(topicId) => {
+                    setPizzaTopic(topicId || null);
                     // Back from the game, the welcome carries on with the look around.
                     setWelcome({ ...welcome, resumeAt: "tour" });
                     setPage("pizza-preview");

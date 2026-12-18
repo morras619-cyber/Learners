@@ -67,3 +67,5 @@ dialog[data-maths-first="1"] {
   }
   .mf-card .mf-help { grid-column: 1 / -1; margin: 6px 0; }
 }
+/* Connected overlay: after the worked answer, the right choice is ringed for the child to tap. */
+.mf-choice.mf-shown{outline:4px solid #31ccac;outline-offset:2px}

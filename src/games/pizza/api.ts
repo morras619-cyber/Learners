@@ -12,6 +12,7 @@ import {
   claimBonus,
   gameView,
   helpOrder,
+  lastCheckResult,
   ORDERS_PER_GAME,
   serveOrder,
   SKINS,
@@ -65,9 +66,10 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
   };
   switch (call.op) {
     case "start": {
+      const previous = await lastCheckResult(db, learner, now);
       const started = await startGame(db, learner, call.topicId ?? null, opts);
       if (!started) return { status: 404, body: { error: "not_available" } };
-      return view(started.gameId, { resumed: started.resumed });
+      return view(started.gameId, { resumed: started.resumed, ...(previous ? { previous } : {}) });
     }
     case "view":
       return view(call.gameId);

@@ -115,6 +115,7 @@ async function ChildHome() {
         {...missionBoard(mission, showMission, m, greeting(t))}
         calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
         warning={showsDraft && m.prototype}
+        pizzaShop={getConfig().pizzaShop}
         account={
           <form action={switchChildAction}>
             <button type="submit">{t.logOut}</button>

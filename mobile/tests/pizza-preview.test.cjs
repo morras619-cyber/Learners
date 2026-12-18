@@ -15,15 +15,19 @@ test("pizza preview entry and production gate", () => {
   );
   assert.match(live, /page === "world" && PizzaShopPreview/);
   assert.match(live, /onPress=\{\(\) => setPage\("pizza-preview"\)\}/);
-  assert.match(live, /<PizzaShopPreview onClose=\{\(\) => setPage\(welcome \? "welcome" : "world"\)\} \/>/);
+  assert.match(live, /<PizzaShopPreview\s+api=\{api\}\s+token=\{token\}\s+topicId=\{pizzaTopic\}\s+onClose=\{\(\) => setPage\(welcome \? "welcome" : "world"\)\}/);
   assert.equal((live.match(/<PizzaShopPreview\b/g) || []).length, 1);
 });
-test("pizza preview has no native bridge or external navigation", () => {
+test("pizza shop has only the checked bridge and no external navigation", () => {
   const source = read("PizzaShopPreview.js");
   assert.match(source, /incognito/);
   assert.match(source, /request\.url === "about:blank"/);
   assert.match(source, /allowFileAccess=\{false\}/);
-  assert.doesNotMatch(source, /onMessage|postMessage|SecureStore|AsyncStorage|fetch\(/);
+  // Founder-approved bridge (PS3): every message goes through bridgeRequest; the sign-in stays here.
+  assert.match(source, /onMessage=\{onMessage\}/);
+  assert.match(source, /bridgeRequest\(event\.nativeEvent\.data, topicId\)/);
+  assert.doesNotMatch(source, /postMessage|SecureStore|AsyncStorage|fetch\(|injectedJavaScript/);
+  assert.doesNotMatch(source, /No learner rewards/);
 });
 test("pizza preview payload is stub or CSP-protected local HTML", () => {
   const payload = JSON.parse(read("pizzaShopPreviewPayload.json"));
@@ -31,7 +35,8 @@ test("pizza preview payload is stub or CSP-protected local HTML", () => {
     assert.match(payload.html, /Content-Security-Policy/);
     assert.match(payload.html, /connect-src 'none'/);
     assert.match(payload.html, /Wraggies Pizza Shop/);
-    assert.match(payload.html, /mathsFirstChoices/);
+    assert.match(payload.html, /linkExpectedStars/);
+    assert.doesNotMatch(payload.html, /mathsFirstChoices/);
     assert.match(payload.html, /mf-baking-centre/);
     assert.match(payload.html, /completePizzaBase/);
     assert.doesNotMatch(payload.html, /Smeer die sous|Strooi die kaas/);

@@ -1,13 +1,30 @@
 import { usePageLayout } from "./PageScene";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, BackHandler, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { WRAGGIES } from "./brandTheme";
 const payload = require("./pizzaShopPreviewPayload.json");
+const { bridgeRequest, bridgeReply } = require("./pizzaBridge.cjs");
 const PREVIEW = "WRAGGIES_PIZZA_PREVIEW_ONLY";
 
-export default function PizzaShopPreview({ onClose }) {
+// The connected Pizza Shop. The game asks; this screen checks each message, adds the child's
+// sign-in and calls the server, which chooses the orders, marks answers and gives stars.
+export default function PizzaShopPreview({ api, token, topicId, onClose, onCheck, onPractice, onExpired }) {
+  const web = useRef(null);
+  const onMessage = useCallback(
+    async (event) => {
+      const request = bridgeRequest(event.nativeEvent.data, topicId);
+      if (!request) return;
+      if (request.open === "check") return onCheck?.(request.sessionId);
+      if (request.open === "practice") return onPractice?.(request.topicId);
+      const reply =
+        api && token ? await api.pizza(token, request.body) : { status: 401, body: { error: "unauthorized" } };
+      if (reply.status === 401 && token) onExpired?.();
+      web.current?.injectJavaScript(bridgeReply(request.id, reply.status, reply.body));
+    },
+    [api, token, topicId, onCheck, onPractice, onExpired],
+  );
   const [error, setError] = useState(false);
   const [active, setActive] = useState(AppState.currentState === "active");
   const source = useMemo(() => ({ html: payload.html || "" }), []);
@@ -39,7 +56,7 @@ export default function PizzaShopPreview({ onClose }) {
           <Text style={s.title}>Pizza Shop</Text>
         </View>
         <Text testID={PREVIEW} style={[s.notice, split && { flex: 1 }]}>
-          PLAYTEST / SPEELTOETS · No learner rewards / Geen leerderbelonings
+          PLAYTEST / SPEELTOETS · Prototype - content not yet teacher-reviewed
         </Text>
       </View>
       {!prepared || error ? (
@@ -56,7 +73,9 @@ export default function PizzaShopPreview({ onClose }) {
         </View>
       ) : (
         <WebView
+          ref={web}
           style={s.web}
+          onMessage={onMessage}
           source={source}
           originWhitelist={["*"]}
           onShouldStartLoadWithRequest={(request) => request.url === "about:blank"}

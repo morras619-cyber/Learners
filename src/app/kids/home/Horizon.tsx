@@ -64,6 +64,7 @@ type Props = {
   calendar: string;
   account: ReactNode;
   warning: string | false;
+  pizzaShop?: boolean;
 };
 function NavIcon({ path }: { path: string }) {
   return (
@@ -92,6 +93,7 @@ export function Horizon({
   calendar,
   account,
   warning,
+  pizzaShop,
 }: Props) {
   const stage = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -124,7 +126,15 @@ export function Horizon({
         "Study plan",
         "My clubhouse",
       ];
-  const links = ["#subjects", null, null, null, "/kids/study", "/kids/dress-up"];
+  // Learners World opens the Pizza Shop where it is switched on (test environment).
+  const links = [
+    "#subjects",
+    null,
+    null,
+    pizzaShop ? "/kids/world/pizza" : null,
+    "/kids/study",
+    "/kids/dress-up",
+  ];
   const item = (index: number, contents: ReactNode) => {
     const href = links[index];
     return href ? (

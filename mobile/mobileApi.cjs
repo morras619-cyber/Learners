@@ -111,6 +111,14 @@ function createMobileApi(base, fetcher = fetch) {
     boardPractice: (token, id, body) =>
       call("/practice/" + encodeURIComponent(id) + "/board", token, body),
     next: (token) => call("/next", token),
+    // Pizza Shop: one door for the game's checked messages; the reply keeps its status.
+    pizza: async (token, body) => {
+      try {
+        return { status: 200, body: await call("/pizza", token, body) };
+      } catch (e) {
+        return { status: e.status || 0, body: { error: e.message } };
+      }
+    },
     welcome: (token) => call("/welcome", token),
     welcomePicks: (token, picks) => call("/welcome", token, picks),
     welcomeFirst: (token) => call("/welcome/first", token),
