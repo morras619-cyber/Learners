@@ -80,6 +80,12 @@ describe("GitHub workflows cannot reach secrets or the hosted database from isol
   it("a workflow that uses secrets runs on push or pull request only for named branches, never an isolated one", () => {
     for (const w of workflows()) {
       if (!/secrets\./.test(w.text)) continue;
+      // Founder-approved WUI2 exception (18 December 2026): the temporary test environment alone may
+      // read exactly one secret, TEST_ENVIRONMENT_PASSWORD, which opens only throwaway environments.
+      if (w.file === "test-environment.yml") {
+        expect(w.text.match(/secrets\.[A-Za-z_]+/g)).toEqual(["secrets.TEST_ENVIRONMENT_PASSWORD"]);
+        continue;
+      }
       for (const [name, settings] of triggers(w.text)) {
         if (name !== "push" && name !== "pull_request") continue;
         const branches = branchesOf(settings);

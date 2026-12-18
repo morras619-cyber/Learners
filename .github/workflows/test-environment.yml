@@ -1,7 +1,7 @@
 # Wraggies temporary test environment (docs/test-environment.md).
 # A private, throwaway copy of the app for the founder's phone: its own empty database inside this
 # runner, made-up learners only, the real backend, and two Cloudflare quick tunnels (server and
-# Expo Go app). It reads no repository secret (founder rule WUI2). Everything disappears when the
+# Expo Go app). It reads one secret only, TEST_ENVIRONMENT_PASSWORD (founder-approved WUI2 exception). Everything disappears when the
 # run ends or is cancelled.
 # It never connects to the hosted database or the website hosting, and imports nothing there.
 name: Wraggies test environment
@@ -54,21 +54,27 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
 
-      - name: Run settings (random per-run password, never printed)
+      - name: Run settings (private password from the one approved secret, never printed)
         env:
           MINUTES: ${{ inputs.minutes || '60' }}
           BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.ref_name }}
+          # Founder-approved WUI2 exception (18 December 2026): this workflow alone may read this one
+          # secret. It opens only these throwaway environments with made-up learners.
+          PRIVATE_PASSWORD: ${{ secrets.TEST_ENVIRONMENT_PASSWORD }}
         run: |
           set -euo pipefail
-          # WUI2 (founder, 17 December 2026): nothing that runs from the candidate branch may read a
-          # repository secret. The password is random for each run and nobody learns it, so this
-          # run checks everything and then stops (docs/test-environment.md, "Open decision").
           secret() { node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'; }
-          PASSWORD=$(secret)
           AUTH=$(secret)
-          echo "::add-mask::$PASSWORD"
           echo "::add-mask::$AUTH"
-          echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
+          if [ "${#PRIVATE_PASSWORD}" -ge 12 ]; then
+            PASSWORD="$PRIVATE_PASSWORD"
+            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
+          else
+            # No secret saved yet: a random password nobody knows, so the run checks and stops.
+            PASSWORD=$(secret)
+            echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
+          fi
+          echo "::add-mask::$PASSWORD"
           echo "TEST_ENVIRONMENT_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
           echo "AUTH_SECRET=$AUTH" >> "$GITHUB_ENV"
           echo "MINUTES=$MINUTES" >> "$GITHUB_ENV"
@@ -179,7 +185,7 @@ jobs:
               echo "## Wraggies test environment: every check passed, not opened"
               echo
               echo "Commit \`$COMMIT\` ($BRANCH). Server tunnel, app, self-check (link, PIN, board in English and Afrikaans) and the Expo Go app bundle through its tunnel all worked."
-              echo "This run used a random password nobody knows (no secrets from this branch, founder rule WUI2), so it stops here."
+              echo "No TEST_ENVIRONMENT_PASSWORD secret (at least 12 characters) is saved, so this run used a random password and stops here."
               echo "See docs/test-environment.md, Open decision."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0

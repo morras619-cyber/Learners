@@ -45,20 +45,13 @@ runner, its database and both tunnels are deleted with it. A new request cancels
 - It holds made-up learners only. The website asks for the private password before anything
   else, so nobody else can sign up or type real details into it.
 
-## Open decision: how the founder signs in (founder approval needed)
+## One-time setup: the private password (founder-approved WUI2 exception, 18 December 2026)
 
-The repository is public, so every run log and Summary page is public. The private password
-therefore has to reach the run as a repository secret. But the founder's WUI2 rule (17 December
-2026, enforced by `scripts/build/workflow-safety.test.ts`) says nothing that runs from
-`wraggies-unified-candidate` may read any secret. Until the founder decides, each run uses a
-random password nobody knows: it does every check (tunnels, app, self-check, Expo Go bundle) and
-then stops, and nobody can sign in.
-
-Recommended: a narrow, named exception to WUI2 for this one workflow and one secret,
-`TEST_ENVIRONMENT_PASSWORD`, which exists only for these throwaway environments and opens nothing
-else. No other secret (no Expo token, no database or hosting secret) would be allowed, and the
-safety test would enforce exactly that. The founder would then save the password once at
-<https://github.com/morras619-cyber/Learners/settings/secrets/actions/new>.
+This workflow alone may read one secret, `TEST_ENVIRONMENT_PASSWORD`, which opens only these
+throwaway environments (browser password and the made-up parent). `scripts/build/workflow-safety.test.ts`
+allows exactly that secret in exactly this workflow. Save it once (at least 12 characters, used
+nowhere else) at <https://github.com/morras619-cyber/Learners/settings/secrets/actions/new>. Without
+it, a run checks everything and then closes.
 
 ## Start a test environment from the phone
 
