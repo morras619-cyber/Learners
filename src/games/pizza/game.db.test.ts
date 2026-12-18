@@ -78,6 +78,7 @@ type View = {
   }[];
   finished: boolean;
   resumed?: boolean;
+  previous?: { correct: number; bonus: number };
   stars: { total: number; today: number; game: number };
   check: { kind: string; topicId?: string; sessionId?: string; bonus?: number | null };
   result?: Record<string, unknown>;
