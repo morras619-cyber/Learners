@@ -242,7 +242,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
           view: journeyForParent(r, child.nickname, today),
           headsUp: (() => {
             const h = headsUps.find((x) => x.journeyId === r.id);
-            return h ? headsUpWords(child.nickname, skillName, h.anotherWay) : null;
+            return h ? headsUpWords(child.nickname, skillName, h.anotherWay, h.note) : null;
           })(),
         };
       })

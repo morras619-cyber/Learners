@@ -55,6 +55,8 @@ export type Child = Profile & {
   headsUp: Set<string>;
   /** Journeys whose heads-up already mentions the new pictures. */
   newPictures: Set<string>;
+  /** Journeys whose note is now the progress note (better with help, not yet alone). */
+  withHelp: Set<string>;
   log: string[];
   /** The parent's account: when given, the heads-up is read as the parent's page reads it. */
   parentId?: string;
@@ -264,6 +266,15 @@ export function syntheticChildren(db: Db, start: Date) {
             c.headsUp.delete(plan.journeyId);
             note = " (parent heads-up withdrawn)";
           }
+          // Better with help, not yet alone: the heads-up becomes the progress note (and back).
+          const progress = heads?.note === "progress-with-help";
+          if (progress && !c.withHelp.has(plan.journeyId)) {
+            c.withHelp.add(plan.journeyId);
+            note += " (parent note: better with help)";
+          } else if (!progress && heads && c.withHelp.has(plan.journeyId)) {
+            c.withHelp.delete(plan.journeyId);
+            note += " (parent note: heads-up again)";
+          } else if (!heads) c.withHelp.delete(plan.journeyId);
           // The note mentions the new pictures only once the child has finished that scene.
           if (heads?.anotherWay && !c.newPictures.has(plan.journeyId)) {
             c.newPictures.add(plan.journeyId);

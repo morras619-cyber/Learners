@@ -64,6 +64,7 @@ import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
+import { independence } from "@/learning/independence";
 import {
   anotherSceneFor,
   currentFrame,
@@ -704,7 +705,9 @@ async function journeySittings(
       plan: true,
       startedAt: true,
       completedAt: true,
-      attempts: { select: { isCorrect: true } },
+      attempts: {
+        select: { isCorrect: true, questionIndex: true, hintShown: true, shown: true },
+      },
     },
   });
   return rows
@@ -718,12 +721,34 @@ async function journeySittings(
 }
 
 const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingResult[] =>
-  rows.map((r) => ({
-    day: todayInSA(r.at),
-    answered: r.attempts.length,
-    right: r.attempts.filter((a) => a.isCorrect).length,
-    taught: !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain"),
-  }));
+  rows.map((r) => {
+    const taught = !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain");
+    // The one rule (src/learning/independence.ts), as brain.ts applies it: guided practice is
+    // a supported activity ("teaching, never proof", types.ts); a hint offered or opened, a
+    // worked example in the sitting, teaching earlier in the same sitting, or a question asked
+    // before (repeat) also makes a first try supported. Help tries are not attempts here.
+    const own = r.attempts.filter((a) => {
+      const item = r.plan.items[a.questionIndex];
+      const shown = (a.shown ?? {}) as { exampleShown?: boolean };
+      return independence({
+        attempt: "first",
+        hintBefore: a.hintShown || !!item?.hintBefore,
+        exampleBefore: !!shown.exampleShown || !!item?.exampleShown || !!r.plan.example,
+        supportedActivity:
+          !item || item.purpose === "practice" || item.purpose === "extra-practice",
+        familiar: !!item?.repeat,
+        afterTeaching: taught,
+      }).independent;
+    });
+    return {
+      day: todayInSA(r.at),
+      answered: r.attempts.length,
+      right: r.attempts.filter((a) => a.isCorrect).length,
+      taught,
+      independentAnswered: own.length,
+      independentRight: own.filter((a) => a.isCorrect).length,
+    };
+  });
 
 /**
  * Early help, step 1 (src/learning/early-help.ts): after three unsuccessful teaching sittings
@@ -756,6 +781,8 @@ export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: str
 
 export type ParentHeadsUp = {
   journeyId: string;
+  /** The heads-up, or the progress note once things go better with help (not yet alone). */
+  note: "heads-up" | "progress-with-help";
   /** A different explanation (an "another way" teaching scene) has been started. */
   anotherWay: boolean;
 };
@@ -786,9 +813,11 @@ export async function parentHeadsUps(
   const out: ParentHeadsUp[] = [];
   for (const j of open) {
     const rows = (await journeySittings(db as unknown as Tx, child.id, j)).filter((r) => r.done);
-    if (!earlyHelp(resultsOf(rows)).parentHeadsUp) continue;
+    const note = earlyHelp(resultsOf(rows)).parentNote;
+    if (!note) continue;
     out.push({
       journeyId: j.id,
+      note,
       anotherWay: rows.some((r) => r.plan.scene?.why === "another-way" && r.plan.scene.done),
     });
   }

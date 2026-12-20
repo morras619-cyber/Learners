@@ -1035,8 +1035,8 @@ All of this works only where the teaching engine, draft content and early help a
    (`parentHeadsUps` in `src/learning/engine/sitting.ts`, scoped to the parent's own family).
    Only completed sittings count. It is withdrawn when later evidence shows improvement: the
    latest 2 meaningful sittings both went well (`EARLY_HELP.improvedAfter`), or the engine finds
-   the child can do it alone (waiting for a later check, or finished). After an improvement the
-   count starts again from zero, so it comes back only after 5 new unsuccessful sittings on 2
+   the child can do it alone (waiting for a later check, or finished). Improvement counts only
+   on the child's own answers (item 7). After an improvement the count starts again from zero, so it comes back only after 5 new unsuccessful sittings on 2
    days, never after one. It is never sent as a message. Walk-through: Thando's note appears on day 6 and
    goes on day 11, after the number-line scene helped; Marike's appears on day 6 and gives way to
    the unchanged formal referral on day 19.
@@ -1072,9 +1072,22 @@ All of this works only where the teaching engine, draft content and early help a
    "memory check" flag in the journey choice was redundant (a due memory check always carries its
    due date, and dated journeys go first) and that the test passed without it; the flag was
    removed so the test now guards the one rule that does the work.
-7. **Open question for the founder.** Sittings where the child had help (a hint or an example)
-   can withdraw the heads-up when they go well. Whether only sittings without help should count
-   as improvement is not yet decided; the engine's own evidence is unchanged either way.
+7. **Assisted and independent improvement (founder, 20 December 2026, second message).** When
+   the latest 2 meaningful sittings go well but not on enough of the child's own answers, the
+   heads-up becomes "Getting better, with help": real progress, and Wraggies will next ask
+   questions with no help to see whether the child can now do it alone. The note is withdrawn
+   only after 2 sittings that went well on at least 2 independent answers each, at least half of
+   them right, or when the engine confirms "can do it alone". Independence is the one rule
+   (`src/learning/independence.ts`, applied as `brain.ts` does): guided practice, a hint offered
+   or opened, a worked example in the sitting, a repeated question, or teaching earlier in the
+   same sitting makes an answer supported. Sittings that went well only with help
+   never reset the count of hard sittings, so a hard sitting after them brings the heads-up back.
+   The engine's evidence, mastery and the formal referral are unchanged. Tests: four cases in
+   `src/learning/early-help.test.ts` (assisted improvement, independent improvement, insufficient
+   evidence, recurrence) and the walk-through (Thando: heads-up day 6, new pictures day 10,
+   "better with help" day 11, withdrawn day 12 once the engine's own checks found he can do it
+   alone). The 50% and 2-answer thresholds reuse the existing early-help values; changing them is
+   a founder decision.
 8. **Website (decision 7).** The website does not draw teaching scenes yet; it gets the same
    server delivery when platform parity is completed. Until then a scene left unfinished on the
    website is offered again on the phone.

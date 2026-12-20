@@ -154,6 +154,7 @@ export async function playFirstDays(db: Db, learnerId: string, now: Date, days =
     taught: new Set(),
     headsUp: new Set(),
     newPictures: new Set(),
+    withHelp: new Set(),
     log: [],
   };
   return syntheticChildren(db, start).live(child, days);

@@ -249,20 +249,37 @@ export function journeyForParent(
 /**
  * The gentle heads-up on the parent's learning page (founder decisions 1 and 2, 20 December
  * 2026): after several hard sittings over more than one day, say what Wraggies is doing
- * differently, without a label for the child. Never "struggling", never from one session, and
- * withdrawn once later sittings show improvement (src/learning/early-help.ts). The parent is not
+ * differently, without a label for the child. Never "struggling", never from one session. When
+ * later sittings go better only with help it becomes a progress note; it is withdrawn once the
+ * child does it alone (src/learning/early-help.ts). The parent is not
  * asked to do anything; the suggestion is optional.
  */
-export function headsUpWords(name: string, skill: string, anotherWay: boolean) {
+export function headsUpWords(
+  name: string,
+  skill: string,
+  anotherWay: boolean,
+  note: "heads-up" | "progress-with-help" = "heads-up",
+) {
+  const thing = skill.toLowerCase();
+  // Founder, 20 December 2026 (second message): improvement with help is good news, but it is
+  // not yet doing it alone. Say so plainly, and keep the note until it is shown alone.
+  if (note === "progress-with-help")
+    return {
+      title: "Getting better, with help",
+      text: `${name} has been doing better at ${thing} with a hint, an example or a new explanation to lean on. That is real progress.`,
+      doing: `Next, Wraggies will ask some questions with no help, to see whether ${name} can now do it alone.`,
+      optional: null,
+      after: `This note goes away once ${name} does well on questions without help in two sittings, or once Wraggies sees ${name} can do it alone.`,
+    };
   return {
     title: "A gentle heads-up",
-    text: `${name} has had several tries at ${skill.toLowerCase()} on different days, and it hasn't clicked yet. That is a normal part of learning.`,
+    text: `${name} has had several tries at ${thing} on different days, and it hasn't clicked yet. That is a normal part of learning.`,
     doing: anotherWay
       ? "Wraggies is now explaining it in a different way, with new pictures, and is watching how the next questions go."
       : "Wraggies is going over it again in small steps, and is watching how the next questions go.",
     optional: anotherWay
       ? `If you like, ask ${name} to show you the pictures from the new explanation.`
       : null,
-    after: "This note goes away by itself once the next sittings go better.",
+    after: "We'll update this note as the next sittings go.",
   };
 }

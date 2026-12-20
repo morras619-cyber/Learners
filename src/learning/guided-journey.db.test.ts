@@ -46,6 +46,7 @@ async function makeChild(p: Profile, n: number): Promise<Child> {
     taught: new Set(),
     headsUp: new Set(),
     newPictures: new Set(),
+    withHelp: new Set(),
     log: [],
     parentId: parent.id,
   };
@@ -255,6 +256,14 @@ describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", (
     expect(shown("Thando")[0]).toBeGreaterThanOrEqual(1);
     expect(gone("Thando")).toHaveLength(1);
     expect(gone("Thando")[0]).toBeGreaterThan(shown("Thando")[0]);
+    // Better with help comes first (the scene's sitting was taught, so supported); only two
+    // sittings that went well on his own answers withdraw the note (founder, 20 December 2026).
+    const withHelp = lines(logs.get("Thando")!, /parent note: better with help/).map(dayOf);
+    expect(withHelp).toHaveLength(1);
+    expect(withHelp[0]).toBeGreaterThan(shown("Thando")[0]);
+    expect(gone("Thando")[0]).toBeGreaterThan(withHelp[0]);
+    // Marike never improves, with help or alone: no progress note.
+    expect(lines(logs.get("Marike")!, /better with help/)).toEqual([]);
     // The note speaks of new pictures only from the day the "another way" scene was finished.
     const pictures = lines(logs.get("Thando")!, /heads-up: new pictures/).map(dayOf);
     const scene = lines(logs.get("Thando")!, /\[scene [^\]]*another-way/).map(dayOf);

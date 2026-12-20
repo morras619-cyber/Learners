@@ -239,9 +239,29 @@ describe("parent journey words (I4)", () => {
       // Nothing is asked of the parent; a suggestion only after the new pictures exist.
       expect(text).not.toMatch(/please|must|should/i);
       expect(h.optional === null).toBe(!anotherWay);
-      expect(h.after).toMatch(/goes away by itself/);
+      // It does not promise to vanish: better sittings with help change it, they do not end it.
+      expect(h.after).not.toMatch(/goes away/);
     }
     expect(headsUpWords("Thando", "x", true).doing).toMatch(/different way/);
     expect(headsUpWords("Thando", "x", false).doing).toMatch(/small steps/);
+  });
+
+  it("better with help is progress, but never said to be doing it alone (founder, 20 December 2026)", () => {
+    for (const anotherWay of [true, false]) {
+      const h = headsUpWords("Thando", "Comparing fractions", anotherWay, "progress-with-help");
+      const text = [h.title, h.text, h.doing, h.optional ?? "", h.after].join(" ");
+      expect(text).not.toMatch(BANNED);
+      expect(text).not.toMatch(/struggl|weak|behind|problem|difficult|slow|tricky|can't|cannot/i);
+      expect(text).not.toMatch(/please|must|should/i);
+      expect(text).toContain("comparing fractions");
+      expect(h.title).toMatch(/with help/);
+      // Independent understanding is still to be shown: never claimed.
+      expect(`${h.title} ${h.text} ${h.doing}`).not.toMatch(
+        /\b(can do it alone|has learnt|understands|knows it now)\b/i,
+      );
+      expect(h.doing).toMatch(/no help, to see whether/);
+      expect(h.after).toMatch(/without help in two sittings/);
+      expect(h.after).not.toMatch(/right/);
+    }
   });
 });
