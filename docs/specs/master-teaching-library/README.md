@@ -24,3 +24,6 @@ sends the phone one frame at a time, and the phone draws it with a byte-identica
 approved renderer (`mobile/teaching/`). Routes, expected choices, independent tasks and later
 frames never leave the server. Every scene is still a draft (`releaseAllowed: false`): it is never
 shown where draft content is not allowed. See docs/specs/stage-49-learning-brain.md section 24.
+On 20 December 2026 the founder's Afrikaans review corrections were made in seven lesson sources
+(FR-001, FR-003 to FR-006, FR-010, FR-011; pins in `mtl5b/consolidate.cjs` updated), and the
+closing lines are written by the server for the app's next activity (section 24.7).

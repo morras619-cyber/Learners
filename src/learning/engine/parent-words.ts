@@ -245,3 +245,24 @@ export function journeyForParent(
     ),
   };
 }
+
+/**
+ * The gentle heads-up on the parent's learning page (founder decisions 1 and 2, 20 December
+ * 2026): after several hard sittings over more than one day, say what Wraggies is doing
+ * differently, without a label for the child. Never "struggling", never from one session, and
+ * withdrawn once later sittings show improvement (src/learning/early-help.ts). The parent is not
+ * asked to do anything; the suggestion is optional.
+ */
+export function headsUpWords(name: string, skill: string, anotherWay: boolean) {
+  return {
+    title: "A gentle heads-up",
+    text: `${name} has had several tries at ${skill.toLowerCase()} on different days, and it hasn't clicked yet. That is a normal part of learning.`,
+    doing: anotherWay
+      ? "Wraggies is now explaining it in a different way, with new pictures, and is watching how the next questions go."
+      : "Wraggies is going over it again in small steps, and is watching how the next questions go.",
+    optional: anotherWay
+      ? `If you like, ask ${name} to show you the pictures from the new explanation.`
+      : null,
+    after: "This note goes away by itself once the next sittings go better.",
+  };
+}

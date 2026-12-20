@@ -644,6 +644,7 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
   return rows.map((r) => {
     const pos = historyOf(r);
     return {
+      id: r.id,
       skillCode: r.skill.code,
       mixUp: r.mixUp,
       episode: r.episode,

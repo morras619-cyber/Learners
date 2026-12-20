@@ -739,4 +739,6 @@ renderer (`mobile/teaching/`) and sends each tap to `POST journeys/{sessionId}/s
 sent twice is answered with `replayed: true` and changes nothing. While a lesson scene is open,
 `lesson-done` answers 409 `scene_first`, and answers wait (409 `lesson_first`) until it ends.
 A choice inside a scene only picks the next authored frame: it is teaching, never marking and
-never evidence. Guard: `scripts/review/mtl-boundary.test.ts`.
+never evidence. Guard: `scripts/review/mtl-boundary.test.ts`. The closing frame's instruction and
+button are written by the server for what really comes next (founder, 20 December 2026): two
+questions alone after a lesson scene, practice with help after an "another way" scene.

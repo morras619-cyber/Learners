@@ -475,7 +475,7 @@
           ],
           "why": {
             "en": "We subtract because the question asks for the smaller amount left after a piece is removed.",
-            "af": "Ons trek af omdat die vraag vra vir die kleiner hoeveelheid wat oorbly nadat 'n deel weggeneem is."
+            "af": "Ons trek af omdat die vraag na die kleiner hoeveelheid vra wat oorbly nadat 'n deel weggeneem is."
           }
         },
         {
@@ -622,7 +622,7 @@
       "chalkPolicy": "manual",
       "look": {
         "en": "Which part of the story asks for the answer?",
-        "af": "Watter deel van die storie vra vir die antwoord?"
+        "af": "Watter deel van die storie vra na die antwoord?"
       },
       "prompt": [
         {

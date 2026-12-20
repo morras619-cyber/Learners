@@ -5,7 +5,12 @@
  */
 import { describe, expect, it } from "vitest";
 import { LearningDecisionKind } from "@/generated/prisma/enums";
-import { decisionWords, journeyForParent, type ParentJourneyInput } from "./parent-words";
+import {
+  decisionWords,
+  headsUpWords,
+  journeyForParent,
+  type ParentJourneyInput,
+} from "./parent-words";
 
 const BANNED =
   /\b(forgot|forgotten|forgets|forgetting|struggl\w*|master\w*|fail\w*|proven|proof|diagnos\w*|weak\w*|lazy|behind)\b|%|\d+\s*per\s*cent/i;
@@ -221,5 +226,22 @@ describe("parent journey words (I4)", () => {
         expect(`${v.status} ${v.next}`).not.toMatch(/without help|can do|remember/i);
         expect(allText(v)).not.toMatch(BANNED);
       }
+  });
+
+  it("the gentle heads-up says what Wraggies does differently and never labels the child (founder, 20 December 2026)", () => {
+    for (const anotherWay of [true, false]) {
+      const h = headsUpWords("Thando", "Comparing fractions", anotherWay);
+      const text = [h.title, h.text, h.doing, h.optional ?? "", h.after].join(" ");
+      expect(text).not.toMatch(BANNED);
+      expect(text).not.toMatch(/struggl|weak|behind|problem|difficult|slow|tricky|can't|cannot/i);
+      expect(text).toContain("comparing fractions");
+      expect(h.doing).toMatch(/^Wraggies is /);
+      // Nothing is asked of the parent; a suggestion only after the new pictures exist.
+      expect(text).not.toMatch(/please|must|should/i);
+      expect(h.optional === null).toBe(!anotherWay);
+      expect(h.after).toMatch(/goes away by itself/);
+    }
+    expect(headsUpWords("Thando", "x", true).doing).toMatch(/different way/);
+    expect(headsUpWords("Thando", "x", false).doing).toMatch(/small steps/);
   });
 });

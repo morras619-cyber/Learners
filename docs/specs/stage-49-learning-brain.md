@@ -1024,3 +1024,57 @@ unfinished, for example on the website, which does not draw scenes yet, is offer
 than using up the library; (3) the phone's answers wait (409 `scene_first`) while an "another way"
 scene is open (test in `src/lib/mobile-p2.db.test.ts`); (4) unit tests for the early-help rule
 (`src/learning/early-help.test.ts`).
+
+### 24.7 Founder decisions, 20 December 2026, as built
+
+All of this works only where the teaching engine, draft content and early help are switched on
+(made-up test families). Production refuses to start with any of them on.
+
+1. **Parent heads-up (decision 1).** After 5 meaningful unsuccessful sittings on at least 2
+   different days, the parent's learning page shows "A gentle heads-up" on that journey
+   (`parentHeadsUps` in `src/learning/engine/sitting.ts`, scoped to the parent's own family).
+   Only completed sittings count. It is withdrawn when later evidence shows improvement: the
+   latest 2 meaningful sittings both went well (`EARLY_HELP.improvedAfter`), or the engine finds
+   the child can do it alone (waiting for a later check, or finished). After an improvement the
+   count starts again from zero, so it comes back only after 5 new unsuccessful sittings on 2
+   days, never after one. It is never sent as a message. Walk-through: Thando's note appears on day 6 and
+   goes on day 11, after the number-line scene helped; Marike's appears on day 6 and gives way to
+   the unchanged formal referral on day 19.
+2. **Supportive wording (decision 2).** `headsUpWords` in `parent-words.ts`: what was tried, that
+   it is a normal part of learning, what Wraggies is doing differently (a different explanation
+   with new pictures, said only once that scene was finished, or going over it again in small
+   steps), an optional suggestion only when there are new pictures to show, and "This note goes away by itself once the next
+   sittings go better." No label for the child; tested against banned words.
+3. **Referral (decision 3).** Unchanged: still after 12 practice days without enough progress.
+   An earlier referral is to be evaluated separately.
+4. **Afrikaans review (decision 4).** Language-accessibility review of all 745 Afrikaans scene
+   lines and the new app lines. Fixed in the library sources (pins updated, library rebuilt):
+   "pizza's"; FR-004 "Albei getalle moet met dieselfde getal vermenigvuldig word"; FR-003's
+   condition restored; FR-011 "tienrandnote"; FR-010 "vra na"; FR-001 "Op ons stafie ...";
+   "tellings" replaced by "aantalle"; "weggeneemde" and "kwartdele" made consistent. The header
+   "Kom ons probeer dit anders" and the new closing lines were found correct. For a human
+   Afrikaans maths teacher: "tellers" for counters next to "teller" for numerator; "boaan" and
+   "onderaan" for parts of a fraction; two heavy FR-004 and FR-006 sentences; "beker",
+   "kwartmeters" and "kwartliters"; the greater-than sign phrasing. All Afrikaans is AI-checked
+   only, not approved.
+5. **Closing instructions (decision 5).** The library's closing lines ("or leave the lesson", "no
+   hints will appear") are replaced at delivery by the server (`CLOSING` in
+   `src/teaching/scenes.ts`), chosen by the engine when the scene starts from what really comes
+   next. After the first lesson: "Now try two questions on your own, with no hints, to show what
+   you have learnt." ("Try on my own"). After a lesson taught again, which ends the sitting:
+   "That's the lesson for today. Next time you'll practise it." ("Done"). After an "another way"
+   scene, one line per help level of the practice that follows: the example first, a hint on
+   request, help after a wrong answer, or on your own ("Let's practise"). A test locks the "two"
+   to the engine's rule and checks every scene and every line in English and Afrikaans. The FR-010 reminder "check the starting amount" is no longer in its closing line.
+6. **Memory-check test (decision 6).** `src/learning/engine/sitting.db.test.ts`, "two journeys on
+   one skill": one journey's 7-day memory check is due while a second journey on the same skill
+   has waited longer; the card opens the memory check. The review found that an extra
+   "memory check" flag in the journey choice was redundant (a due memory check always carries its
+   due date, and dated journeys go first) and that the test passed without it; the flag was
+   removed so the test now guards the one rule that does the work.
+7. **Open question for the founder.** Sittings where the child had help (a hint or an example)
+   can withdraw the heads-up when they go well. Whether only sittings without help should count
+   as improvement is not yet decided; the engine's own evidence is unchanged either way.
+8. **Website (decision 7).** The website does not draw teaching scenes yet; it gets the same
+   server delivery when platform parity is completed. Until then a scene left unfinished on the
+   website is offered again on the phone.

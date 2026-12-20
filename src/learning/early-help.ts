@@ -11,20 +11,29 @@
  *   2. Look at earlier skills: unchanged, the tutor's look-back check-up (src/learning/tutor.ts)
  *      when a skill needs help and an earlier skill has too little evidence.
  *   3. Gently tell a parent: after 5 meaningful unsuccessful sittings on at least 2 different
- *      days (never from one session). Computed only; no message is sent or shown until the
- *      founder approves the wording and the channel.
+ *      days (never from one session), a note on the parent's learning page (founder decision 1,
+ *      20 December 2026). It is withdrawn as soon as later evidence shows improvement: the
+ *      latest 2 meaningful sittings both went well, or the engine finds the child can do it
+ *      alone (src/learning/engine/sitting.ts, parentHeadsUps). After an improvement the count
+ *      starts again from zero, so one later unsuccessful sitting never brings it back.
+ *      No message is sent anywhere.
  *   4. Formal referral: the engine's own, unchanged.
  *
  * A sitting is MEANINGFUL with at least 2 answers, and UNSUCCESSFUL when under half of them
  * were right at the first try. Extra-practice sittings are left out (they are not teaching).
  */
 export const EARLY_HELP = {
-  changes: ["2026-12-19: first proposal (founder request, under evaluation)"],
+  changes: [
+    "2026-12-19: first proposal (founder request, under evaluation)",
+    "2026-12-20: parent heads-up shown (founder decision 1); withdrawn after improvement",
+  ],
   meaningfulAnswers: 2,
   rightShareBelow: 0.5,
   changeExplanationAfter: 3,
   parentHeadsUpAfter: 5,
   parentHeadsUpMinDays: 2,
+  /** The heads-up is withdrawn once the latest this-many meaningful sittings all went well. */
+  improvedAfter: 2,
 } as const;
 
 export type SittingResult = {
@@ -39,28 +48,54 @@ export type SittingResult = {
 export type EarlyHelp = {
   /** Meaningful unsuccessful sittings in the journey. */
   unsuccessful: number;
+  /** Unsuccessful sittings since the child last improved (all of them if never). */
+  sinceImproved: number;
   /** Unsuccessful sittings since the child was last taught. */
   sinceTaught: number;
   /** Start the next guided sitting with a different explanation. */
   changeExplanation: boolean;
-  /** A parent would get a gentle note (computed only, never sent). */
+  /** Later sittings show improvement: the latest meaningful ones all went well. */
+  improved: boolean;
+  /** The parent's learning page shows a gentle note (never sent as a message). */
   parentHeadsUp: boolean;
 };
 
+const meaningful = (s: SittingResult) => s.answered >= EARLY_HELP.meaningfulAnswers;
 const unsuccessful = (s: SittingResult) =>
-  s.answered >= EARLY_HELP.meaningfulAnswers && s.right / s.answered < EARLY_HELP.rightShareBelow;
+  meaningful(s) && s.right / s.answered < EARLY_HELP.rightShareBelow;
 
 /** The early-help reading of one journey's sittings, oldest first. */
 export function earlyHelp(sittings: readonly SittingResult[]): EarlyHelp {
-  const bad = sittings.filter(unsuccessful);
+  // The heads-up counts afresh from the last time the child improved (the latest meaningful
+  // sittings all went well): an old run of tries never brings the note back by itself.
+  const counted = meaningfulRun(sittings);
+  const bad = counted.filter(unsuccessful);
   const lastTaught = sittings.findLastIndex((s) => s.taught);
   const sinceTaught = sittings.slice(Math.max(lastTaught, 0)).filter(unsuccessful).length;
+  const latest = sittings.filter(meaningful).slice(-EARLY_HELP.improvedAfter);
+  const improved =
+    latest.length === EARLY_HELP.improvedAfter && latest.every((s) => !unsuccessful(s));
   return {
-    unsuccessful: bad.length,
+    unsuccessful: sittings.filter(unsuccessful).length,
+    sinceImproved: bad.length,
     sinceTaught,
     changeExplanation: sinceTaught >= EARLY_HELP.changeExplanationAfter,
+    improved,
     parentHeadsUp:
+      !improved &&
       bad.length >= EARLY_HELP.parentHeadsUpAfter &&
       new Set(bad.map((s) => s.day)).size >= EARLY_HELP.parentHeadsUpMinDays,
   };
+}
+
+/** The sittings after the last point where the latest meaningful sittings all went well. */
+function meaningfulRun(sittings: readonly SittingResult[]): readonly SittingResult[] {
+  let from = 0;
+  let good = 0;
+  sittings.forEach((s, i) => {
+    if (!meaningful(s)) return;
+    good = unsuccessful(s) ? 0 : good + 1;
+    if (good >= EARLY_HELP.improvedAfter) from = i + 1;
+  });
+  return sittings.slice(from);
 }

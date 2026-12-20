@@ -13,6 +13,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
+import { parentHeadsUps } from "@/learning/engine/sitting";
 import {
   syntheticChildren,
   type Child,
@@ -39,7 +40,15 @@ async function makeChild(p: Profile, n: number): Promise<Child> {
     where: { id: child.id },
     select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
   });
-  return { ...p, learner, taught: new Set(), headsUp: new Set(), log: [] };
+  return {
+    ...p,
+    learner,
+    taught: new Set(),
+    headsUp: new Set(),
+    newPictures: new Set(),
+    log: [],
+    parentId: parent.id,
+  };
 }
 
 beforeAll(async () => {
@@ -108,6 +117,7 @@ async function memoryChecksOf(c: Child) {
 describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", () => {
   const logs = new Map<string, string[]>();
   const memory = new Map<string, Awaited<ReturnType<typeof memoryChecksOf>>>();
+  const children = new Map<string, Child>();
   beforeAll(async () => {
     const profiles: Profile[] = [
       // Knows Grade 6 fractions already.
@@ -129,6 +139,7 @@ describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", (
     ];
     for (const [n, p] of profiles.entries()) {
       const c = await makeChild(p, n);
+      children.set(p.name, c);
       logs.set(p.name, await live(c, 30));
       memory.set(p.name, await memoryChecksOf(c));
     }
@@ -234,8 +245,37 @@ describe("the guided Grade 6 fractions journey, made-up children (P0.1/P0.2)", (
     // The formal referral is unchanged by early help: the same day for Marike either way.
     const day = (log: string[]) => dayOf(lines(log, /-> grown-up/)[0]);
     expect(day(logs.get("Marike")!)).toBe(day(logs.get("Marike (no early help)")!));
-    // A parent heads-up is computed (never sent) after five unsuccessful sittings on 2+ days.
-    expect(lines(logs.get("Marike")!, /parent heads-up/)).toHaveLength(1);
-    expect(lines(logs.get("Sipho")!, /parent heads-up/)).toEqual([]);
+  });
+
+  it("the parent's gentle heads-up: after five hard sittings on 2+ days, withdrawn once things improve (founder, 20 December 2026)", async () => {
+    const shown = (name: string) => lines(logs.get(name)!, /\(parent heads-up\)/).map(dayOf);
+    const gone = (name: string) => lines(logs.get(name)!, /heads-up withdrawn/).map(dayOf);
+    // Thando: shown once, never from one day, then withdrawn after the new pictures helped.
+    expect(shown("Thando")).toHaveLength(1);
+    expect(shown("Thando")[0]).toBeGreaterThanOrEqual(1);
+    expect(gone("Thando")).toHaveLength(1);
+    expect(gone("Thando")[0]).toBeGreaterThan(shown("Thando")[0]);
+    // The note speaks of new pictures only from the day the "another way" scene was finished.
+    const pictures = lines(logs.get("Thando")!, /heads-up: new pictures/).map(dayOf);
+    const scene = lines(logs.get("Thando")!, /\[scene [^\]]*another-way/).map(dayOf);
+    expect(pictures).toHaveLength(1);
+    expect(pictures[0]).toBeGreaterThanOrEqual(scene[0]);
+    // Marike: shown, and it gives way to the formal referral (unchanged), never both at once.
+    expect(shown("Marike")).toHaveLength(1);
+    expect(gone("Marike")[0]).toBe(dayOf(lines(logs.get("Marike")!, /-> grown-up/)[0]));
+    // Children who are getting on: no heads-up. Without early help: none at all.
+    for (const name of [
+      "Ayanda",
+      "Sipho",
+      "Lerato",
+      "Thando (no early help)",
+      "Marike (no early help)",
+    ])
+      expect(shown(name), name).toEqual([]);
+    // Only the child's own parent can read it.
+    const thando = children.get("Thando")!;
+    await expect(
+      parentHeadsUps(db, children.get("Sipho")!.parentId!, thando.learner.id),
+    ).rejects.toThrow();
   });
 });

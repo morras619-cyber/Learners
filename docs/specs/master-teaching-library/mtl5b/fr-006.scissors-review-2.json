@@ -693,7 +693,7 @@
           "id": "instruction",
           "text": {
             "en": "One third became two sixths. Every old piece split in two, so both counts double. No ribbon was added or removed.",
-            "af": "Een derde het twee sesdes geword. Elke ou deel is in twee verdeel, dus verdubbel albei tellings. Geen lint is bygevoeg of weggeneem nie."
+            "af": "Een derde het twee sesdes geword. Elke ou deel is in twee verdeel, dus verdubbel albei aantalle. Geen lint is bygevoeg of weggeneem nie."
           }
         }
       ],
@@ -1363,7 +1363,7 @@
           "id": "instruction",
           "text": {
             "en": "Put the two removed pieces back, one at a time.",
-            "af": "Sit die twee weggenome dele een vir een terug."
+            "af": "Sit die twee weggeneemde dele een vir een terug."
           }
         }
       ],
@@ -1468,7 +1468,7 @@
           "id": "instruction",
           "text": {
             "en": "Put the last removed piece back.",
-            "af": "Sit die laaste weggenome deel terug."
+            "af": "Sit die laaste weggeneemde deel terug."
           }
         }
       ],
@@ -1645,7 +1645,7 @@
           ],
           "why": {
             "en": "Adding the removed amount back checks the subtraction.",
-            "af": "Om die weggenome hoeveelheid terug te tel, kontroleer die aftrekking."
+            "af": "Om die weggeneemde hoeveelheid terug te tel, kontroleer die aftrekking."
           }
         },
         {
@@ -1746,7 +1746,7 @@
           ],
           "why": {
             "en": "We need quarter-sized pieces.",
-            "af": "Ons het kwartgrootte dele nodig."
+            "af": "Ons het kwartdele nodig."
           }
         }
       ],
@@ -1840,7 +1840,7 @@
           ],
           "why": {
             "en": "The pieces match, so we subtract their counts.",
-            "af": "Die dele is ewe groot, dus trek ons hulle tellings af."
+            "af": "Die dele is ewe groot, dus trek ons hulle aantalle af."
           }
         },
         {
@@ -1946,7 +1946,7 @@
           ],
           "why": {
             "en": "The pieces match, so we subtract their counts.",
-            "af": "Die dele is ewe groot, dus trek ons hulle tellings af."
+            "af": "Die dele is ewe groot, dus trek ons hulle aantalle af."
           }
         },
         {

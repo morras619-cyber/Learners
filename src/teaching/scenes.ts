@@ -26,7 +26,10 @@ type Route =
   | { kind: "choice"; correct: string; onCorrect: string; onOther: string }
   | { kind: "next"; to: string }
   | { kind: "finish" };
-type Envelope = Record<string, unknown> & { frameId: string; action: { kind: string } };
+type Envelope = Record<string, unknown> & {
+  frameId: string;
+  action: { kind: string; label?: string };
+};
 type SceneLesson = {
   difficultyId: string;
   lessonId: string;
@@ -49,6 +52,8 @@ export type SceneState = {
   lessonId: string;
   revision: string;
   why: SceneWhy;
+  /** What comes straight after the scene (its closing line says so). */
+  next?: SceneNext;
   frameId: string;
   /** The frames done, with the choice made (teaching only: never marked, never evidence). */
   steps: { frameId: string; choiceId: string | null }[];
@@ -97,12 +102,13 @@ export function anotherSceneFor(
   return options[0] ?? null;
 }
 
-export function startScene(lesson: SceneLesson, why: SceneWhy): SceneState {
+export function startScene(lesson: SceneLesson, why: SceneWhy, next?: SceneNext): SceneState {
   return {
     difficultyId: lesson.difficultyId,
     lessonId: lesson.lessonId,
     revision: lesson.revision,
     why,
+    next: next ?? (why === "lesson" ? "alone" : "hint-after-wrong"),
     frameId: lesson.entryFrame,
     steps: [],
     done: false,
@@ -144,6 +150,88 @@ function leaks(x: unknown): boolean {
 }
 
 /**
+ * What the child does straight after the scene, decided by the engine when the scene starts:
+ * "alone" (two questions on their own after the first lesson), "later" (a lesson taught again:
+ * the sitting ends and practice follows next time), or the support of the guided practice an
+ * "another way" scene opens (src/learning/engine/types.ts SUPPORTS).
+ */
+export type SceneNext =
+  "alone" | "later" | "example" | "hint-on-request" | "hint-after-wrong" | "none";
+
+/**
+ * The scene's closing frame tells the child what comes next (founder decision 5, 20 December
+ * 2026). The library's own closing lines ("or leave the lesson", "no hints will appear") did not
+ * match the app, so the server writes the closing line and its button here, in the child's
+ * language, from what the engine does next. The library is not changed.
+ */
+export const CLOSING: Record<SceneNext, Record<"en" | "af", { text: string; label: string }>> = {
+  alone: {
+    en: {
+      text: "Now try two questions on your own, with no hints, to show what you have learnt.",
+      label: "Try on my own",
+    },
+    af: {
+      text: "Probeer nou twee vrae op jou eie, sonder wenke, om te wys wat jy geleer het.",
+      label: "Probeer op my eie",
+    },
+  },
+  later: {
+    en: { text: "That's the lesson for today. Next time you'll practise it.", label: "Done" },
+    af: { text: "Dit was die les vir vandag. Volgende keer oefen jy dit.", label: "Klaar" },
+  },
+  example: {
+    en: {
+      text: "Now let's practise. Look at the example first, then try one like it.",
+      label: "Let's practise",
+    },
+    af: {
+      text: "Kom ons oefen nou. Kyk eers na die voorbeeld, en probeer dan 'n soortgelyke een.",
+      label: "Kom ons oefen",
+    },
+  },
+  "hint-on-request": {
+    en: { text: "Now let's practise. A hint is there if you need it.", label: "Let's practise" },
+    af: {
+      text: "Kom ons oefen nou. Daar is 'n wenk as jy dit nodig het.",
+      label: "Kom ons oefen",
+    },
+  },
+  "hint-after-wrong": {
+    en: {
+      text: "Now let's practise. Try first. If an answer is not right yet, you will get help to try again.",
+      label: "Let's practise",
+    },
+    af: {
+      text: "Kom ons oefen nou. Probeer eers self. As 'n antwoord nog nie reg is nie, kry jy hulp om weer te probeer.",
+      label: "Kom ons oefen",
+    },
+  },
+  none: {
+    en: {
+      text: "Now let's practise on your own, to see what you can do.",
+      label: "Let's practise",
+    },
+    af: {
+      text: "Kom ons oefen nou op jou eie, om te sien wat jy kan doen.",
+      label: "Kom ons oefen",
+    },
+  },
+};
+
+/** Scenes saved before 20 December 2026 have no `next`: their first, usual case. */
+const nextOf = (state: SceneState): SceneNext =>
+  state.next ?? (state.why === "lesson" ? "alone" : "hint-after-wrong");
+
+function withClosing(frame: Envelope, next: SceneNext, language: "en" | "af"): Envelope {
+  const c = CLOSING[next][language];
+  return {
+    ...frame,
+    prompt: [{ id: "instruction", text: c.text }],
+    action: { ...frame.action, label: c.label },
+  };
+}
+
+/**
  * The one frame the child may see now, as the approved renderer draws it, or null (scene done,
  * unknown, or no longer released). A copy: nothing the caller does changes the library.
  */
@@ -153,7 +241,9 @@ export function currentFrame(state: SceneState, language: string): Envelope | nu
   if (!lesson || !released(lesson)) return null;
   const f = lesson.frames[state.frameId];
   if (!f) return null;
-  const frame = structuredClone(language === "af" ? f.af : f.en);
+  const lang = language === "af" ? "af" : "en";
+  const copy = structuredClone(f[lang]);
+  const frame = f.route.kind === "finish" ? withClosing(copy, nextOf(state), lang) : copy;
   if (leaks(frame)) throw new Error(`scene frame ${state.lessonId}/${state.frameId} leaks`);
   return frame;
 }

@@ -63,6 +63,7 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
+import { getChild } from "@/lib/learners";
 import {
   anotherSceneFor,
   currentFrame,
@@ -409,9 +410,10 @@ export async function startSkillSitting(
           id: s.row.id,
           nextDueOn: s.row.nextDueOn,
           updatedAt: s.row.updatedAt,
-          // A memory check due today counts too: before the day's visit is added its next
-          // step is a visit, which positionOf alone does not see (review, 19 December 2026).
-          midCheck: (next?.type === "ask" && next.purpose === "later-check") || s.memoryCheck,
+          // A memory check due today needs nothing extra here: it always carries its due date
+          // (nextDueOn), and dated journeys go first, earliest due first (review, 20 December
+          // 2026; the two-journey test in sitting.db.test.ts holds this).
+          midCheck: next?.type === "ask" && next.purpose === "later-check",
         };
       }),
       dayToDate(todayInSA(now)),
@@ -613,11 +615,18 @@ async function advance(
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
-        if (scene) plan.scene = startScene(scene, "lesson");
+        // The first lesson is followed by two questions alone; a lesson taught again (going over
+        // it, or after a memory check) ends the sitting, and practice follows next time.
+        if (scene)
+          plan.scene = startScene(
+            scene,
+            "lesson",
+            pos.trace.phase === "explaining" ? "alone" : "later",
+          );
         break;
       }
       if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
-        await anotherWay(tx, ctx, sessionId, plan);
+        await anotherWay(tx, ctx, sessionId, plan, req.support);
       plan.support = req.support;
       plan.example = undefined;
       if (req.support === "example") {
@@ -691,10 +700,20 @@ async function journeySittings(
       ...(except && { id: { not: except } }),
     },
     orderBy: { startedAt: "asc" },
-    select: { plan: true, startedAt: true, attempts: { select: { isCorrect: true } } },
+    select: {
+      plan: true,
+      startedAt: true,
+      completedAt: true,
+      attempts: { select: { isCorrect: true } },
+    },
   });
   return rows
-    .map((r) => ({ plan: readPlan(r.plan), at: r.startedAt, attempts: r.attempts }))
+    .map((r) => ({
+      plan: readPlan(r.plan),
+      at: r.startedAt,
+      done: r.completedAt !== null,
+      attempts: r.attempts,
+    }))
     .filter((r) => r.plan.journeyId === journey.id && !r.plan.extra);
 }
 
@@ -711,14 +730,14 @@ const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingRe
  * since the child was last taught, this guided sitting starts with a scene the child has not had
  * in this journey. Nothing about the engine's next step, evidence or referral changes.
  */
-async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan) {
+async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, support: Support) {
   const earlier = await journeySittings(tx, ctx.learnerId, ctx.row, sessionId);
   if (!earlyHelp(resultsOf(earlier)).changeExplanation) return;
   // Only scenes the child finished count as shown: one left unfinished (the website does not
   // draw scenes yet) is offered again, so the library is never used up with nothing taught.
   const shown = earlier.flatMap((r) => (r.plan.scene?.done ? [r.plan.scene.difficultyId] : []));
   const scene = anotherSceneFor(skillCodeOf(ctx), ctx.row.mixUp, shown);
-  if (scene) plan.scene = startScene(scene, "another-way");
+  if (scene) plan.scene = startScene(scene, "another-way", support);
 }
 
 /**
@@ -732,7 +751,48 @@ export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: str
   });
   if (!journey) return null;
   const rows = await journeySittings(db as unknown as Tx, learnerId, journey);
-  return earlyHelp(resultsOf(rows));
+  return earlyHelp(resultsOf(rows.filter((r) => r.done)));
+}
+
+export type ParentHeadsUp = {
+  journeyId: string;
+  /** A different explanation (an "another way" teaching scene) has been started. */
+  anotherWay: boolean;
+};
+
+/**
+ * Early help, step 3 (founder decision 1, 20 December 2026): the open journeys of a parent's
+ * own child that get a gentle heads-up on the parent's learning page. Only where early help is
+ * switched on (never in production). Completed sittings only; withdrawn as soon as later
+ * evidence shows improvement (src/learning/early-help.ts), or once the engine finds the child
+ * can do it alone (waiting for a later check, or finished). Never sent as a message.
+ */
+export async function parentHeadsUps(
+  db: Db,
+  parentId: string,
+  childId: string,
+): Promise<ParentHeadsUp[]> {
+  if (!engineOn() || !getConfig().earlyHelp) return [];
+  const child = await getChild(db, parentId, childId);
+  const open = await db.skillJourney.findMany({
+    where: {
+      learnerProfileId: child.id,
+      open: true,
+      finishedAt: null,
+      phase: { not: "waiting_for_later_check" },
+    },
+    select: { id: true, skillId: true },
+  });
+  const out: ParentHeadsUp[] = [];
+  for (const j of open) {
+    const rows = (await journeySittings(db as unknown as Tx, child.id, j)).filter((r) => r.done);
+    if (!earlyHelp(resultsOf(rows)).parentHeadsUp) continue;
+    out.push({
+      journeyId: j.id,
+      anotherWay: rows.some((r) => r.plan.scene?.why === "another-way" && r.plan.scene.done),
+    });
+  }
+  return out;
 }
 
 /** The sitting is over: saved as completed, with its XP (capped daily, cosmetic only). */

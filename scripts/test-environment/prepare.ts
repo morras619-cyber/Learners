@@ -148,7 +148,14 @@ export async function playFirstDays(db: Db, learnerId: string, now: Date, days =
     where: { id: learnerId },
     select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
   });
-  const child: Child = { ...THANDO, learner, taught: new Set(), headsUp: new Set(), log: [] };
+  const child: Child = {
+    ...THANDO,
+    learner,
+    taught: new Set(),
+    headsUp: new Set(),
+    newPictures: new Set(),
+    log: [],
+  };
   return syntheticChildren(db, start).live(child, days);
 }
 

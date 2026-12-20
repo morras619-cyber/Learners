@@ -6,7 +6,9 @@
 import { createRequire } from "node:module";
 import { afterEach, describe, expect, it } from "vitest";
 import { resetConfigForTests } from "@/lib/config";
+import { ENGINE_RULES } from "@/learning/engine/rules";
 import {
+  CLOSING,
   allScenes,
   anotherSceneFor,
   currentFrame,
@@ -121,5 +123,49 @@ describe("teaching scenes delivered by the server", () => {
   it("the server's library is exactly what the approved compiler builds today", async () => {
     const { execFileSync } = await import("node:child_process");
     execFileSync("node", ["scripts/teaching/build-scene-library.cjs", "--check"]);
+  });
+
+  it("the closing frame says what really comes next, in the child's language (founder, 20 December 2026)", () => {
+    withEnv({ ALLOW_DRAFT_CONTENT: "true", TEACHING_ENGINE: "true" });
+    // After a lesson scene the engine asks two questions alone, without help, that day.
+    expect(ENGINE_RULES.afterExplain.perDay).toBe(2);
+    for (const lesson of allScenes())
+      for (const [why, next] of [
+        ["lesson", "alone"],
+        ["lesson", "later"],
+        ["another-way", "example"],
+        ["another-way", "hint-on-request"],
+        ["another-way", "hint-after-wrong"],
+        ["another-way", "none"],
+      ] as const)
+        for (const language of ["en", "af"] as const) {
+          const [closeId] = Object.entries(lesson.frames).find(
+            ([, f]) => f.route.kind === "finish",
+          )!;
+          const state = { ...startScene(lesson, why, next), frameId: closeId };
+          const frame = currentFrame(state, language)!;
+          expect(screenFor(frame), `${lesson.lessonId} ${next} ${language}`).not.toBeNull();
+          const text = JSON.stringify(frame.prompt);
+          expect(text).toContain(CLOSING[next][language].text);
+          expect(frame.action.label).toBe(CLOSING[next][language].label);
+          // None of the library's old closing lines: there is no "leave the lesson" button,
+          // and help does come after an "another way" scene.
+          expect(text).not.toMatch(/leave|exit|verlaat|independent|onafhanklik|leidrade/i);
+        }
+    // Only the first lesson promises questions alone; a lesson taught again does not, and only
+    // the hint-after-wrong rung promises help after a wrong answer.
+    expect(CLOSING.later.en.text).not.toMatch(/question|hint/i);
+    for (const next of ["example", "hint-on-request", "none"] as const)
+      expect(CLOSING[next].en.text).not.toMatch(/not right yet/i);
+    // A scene saved before this change (no `next`) keeps its first, usual closing line.
+    const old = allScenes()[0];
+    const [oldClose] = Object.entries(old.frames).find(([, f]) => f.route.kind === "finish")!;
+    const { next: _drop, ...saved } = { ...startScene(old, "lesson"), frameId: oldClose };
+    void _drop;
+    expect(JSON.stringify(currentFrame(saved, "en")!.prompt)).toContain(CLOSING.alone.en.text);
+    // Other frames are exactly as the library has them.
+    const lesson = allScenes()[0];
+    const entry = currentFrame(startScene(lesson, "another-way"), "en")!;
+    expect(entry).toEqual(lesson.frames[lesson.entryFrame].en);
   });
 });

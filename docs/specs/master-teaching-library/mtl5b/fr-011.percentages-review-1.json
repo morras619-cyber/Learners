@@ -1067,7 +1067,7 @@
           "selectedGroupIds": [],
           "label": {
             "en": "Four ten-rand tokens",
-            "af": "Vier tienrandtekens"
+            "af": "Vier tienrandnote"
           }
         }
       ],
@@ -1217,7 +1217,7 @@
           "selectedGroupIds": [],
           "label": {
             "en": "Four ten-rand tokens",
-            "af": "Vier tienrandtekens"
+            "af": "Vier tienrandnote"
           }
         }
       ],
@@ -1351,7 +1351,7 @@
           ],
           "label": {
             "en": "Four ten-rand tokens",
-            "af": "Vier tienrandtekens"
+            "af": "Vier tienrandnote"
           }
         }
       ],
@@ -1373,7 +1373,7 @@
           ],
           "why": {
             "en": "One selected group contains one ten-rand token, not twenty-five rand.",
-            "af": "Een gekose groep bevat een tienrandteken, nie vyf-en-twintig rand nie."
+            "af": "Een gekose groep bevat een tienrandnoot, nie vyf-en-twintig rand nie."
           }
         }
       ],
@@ -1498,7 +1498,7 @@
           ],
           "label": {
             "en": "Four ten-rand tokens",
-            "af": "Vier tienrandtekens"
+            "af": "Vier tienrandnote"
           }
         }
       ],
@@ -1610,7 +1610,7 @@
           ],
           "label": {
             "en": "Four ten-rand tokens",
-            "af": "Vier tienrandtekens"
+            "af": "Vier tienrandnote"
           }
         }
       ],

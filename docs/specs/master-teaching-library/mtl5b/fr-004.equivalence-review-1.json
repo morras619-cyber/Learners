@@ -420,7 +420,7 @@
           "id": "instruction",
           "text": {
             "en": "Both counts doubled. Two shaded parts out of four equal parts cover exactly half.",
-            "af": "Albei tellings het verdubbel. Twee ingekleurde dele uit vier gelyke dele bedek presies 'n helfte."
+            "af": "Albei aantalle het verdubbel. Twee ingekleurde dele uit vier gelyke dele bedek presies 'n helfte."
           }
         }
       ],
@@ -1738,7 +1738,7 @@
           "id": "instruction",
           "text": {
             "en": "Two times two is four. Both counts must scale by the same factor.",
-            "af": "Twee maal twee is vier. Albei tellings moet met dieselfde faktor verander."
+            "af": "Twee maal twee is vier. Albei getalle moet met dieselfde getal vermenigvuldig word."
           }
         }
       ],

@@ -2,17 +2,17 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const a=require("node:assert/strict");
 const PIN={
- "fr-001.numerator-denominator-review-1.json":"4e3d4addb9126a42830d97c0e3e8634d63214520",
+ "fr-001.numerator-denominator-review-1.json":"040855a0acecd4e4b0aee549abf43ab7632f43c7",
  "fr-002.equal-parts-review-1.json":"d6c2c385f4a7ae1d95f4732b1908bfc570e0cda0",
- "fr-003.compare-review-1.json":"595d8b879c6752ac30263200c6851aedc61f5354",
- "fr-004.equivalence-review-1.json":"03129e256eb2300d37b1417afea5fc38363ccc03",
- "fr-005.pizza-review-1.json":"a73070581a84cc988b3a0bb8bef1f676dee5c1b1",
- "fr-006.scissors-review-2.json":"b5085bc7b099308a32fb1b73ee00ae36a7dbd54a",
+ "fr-003.compare-review-1.json":"047674809f72489d097c7f82c965c62909890fef",
+ "fr-004.equivalence-review-1.json":"df160f71cbc9805c4ff8695686c66b9b44570fa5",
+ "fr-005.pizza-review-1.json":"5b12c31b91fb5a6f94f3b43f44821a37573c7a07",
+ "fr-006.scissors-review-2.json":"d1654159c8ace809f25be6f186b3b31e91804330",
  "fr-007.mixed-numbers-review-1.json":"c6f92256e7d5ad2c8593853b963667cf741e2789",
  "fr-008.fractions-of-quantities-review-1.json":"0d69ada49e60d2ee67b9486713202cac672ad20c",
  "fr-009.number-line-review-1.json":"568172357396b638212aea52e35ceda61177f5d9",
- "fr-010.word-problems-review-1.json":"69a75054db2acc12696e9d2259bc5ec4903722df",
- "fr-011.percentages-review-1.json":"b96b9510d16bcab8ec1c9af8319b943e4ae4b9eb"
+ "fr-010.word-problems-review-1.json":"c7fc2c3c1ea5197d6fc712d21543ca707ed597f0",
+ "fr-011.percentages-review-1.json":"0f7fdbbe3925baf8d65d5529a0c17925dddfb977"
 };
 const C=structuredClone;
 const B=(en,af)=>({en,af});

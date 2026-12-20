@@ -14,7 +14,8 @@ import {
   type NextStep,
   type Pattern,
 } from "@/learning/brain";
-import { journeyForParent } from "@/learning/engine/parent-words";
+import { headsUpWords, journeyForParent } from "@/learning/engine/parent-words";
+import { parentHeadsUps } from "@/learning/engine/sitting";
 import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { todayInSA } from "@/lib/calendar";
@@ -211,6 +212,8 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
   });
   // I4: the teaching journeys (only where the teaching engine runs: never in production).
   const rows = config.teachingEngine ? await parentJourneys(db, parent.userId, childId) : [];
+  // Early help (founder decision 1): a gentle note on hard journeys, never in production.
+  const headsUps = await parentHeadsUps(db, parent.userId, childId);
   const mixUps = await db.misconception.findMany({
     where: { code: { in: rows.map((r) => r.mixUp) } },
     select: { code: true, parentText: true, doTogether: true },
@@ -218,7 +221,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
   const today = todayInSA();
   const ended = (j: JourneyBoxProps) =>
     j.view.label === "Finished" || j.view.label === "Stopped early";
-  const journeysOf = (code: string): JourneyBoxProps[] =>
+  const journeysOf = (code: string, skillName: string): JourneyBoxProps[] =>
     rows
       .filter((r) => r.skillCode === code)
       .map((r) => {
@@ -237,6 +240,10 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
                 !x.closedReason,
             ).length + 1,
           view: journeyForParent(r, child.nickname, today),
+          headsUp: (() => {
+            const h = headsUps.find((x) => x.journeyId === r.id);
+            return h ? headsUpWords(child.nickname, skillName, h.anotherWay) : null;
+          })(),
         };
       })
       // Open journeys first, then the finished or stopped ones.
@@ -268,7 +275,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
                   key={s.skillId}
                   s={s}
                   nickname={child.nickname}
-                  journeys={journeysOf(s.code)}
+                  journeys={journeysOf(s.code, s.name)}
                 />
               ))}
             </ul>

@@ -23,6 +23,7 @@ import { checkupFocus, tutorNextStep, type TutorStep } from "@/learning/tutor";
 import {
   finishJourneyLesson,
   journeyEarlyHelp,
+  parentHeadsUps,
   sittingView,
   startExtraPractice,
   startSkillSitting,
@@ -52,7 +53,11 @@ export type Child = Profile & {
   learner: Learner;
   taught: Set<string>;
   headsUp: Set<string>;
+  /** Journeys whose heads-up already mentions the new pictures. */
+  newPictures: Set<string>;
   log: string[];
+  /** The parent's account: when given, the heads-up is read as the parent's page reads it. */
+  parentId?: string;
 };
 
 /** The driver for made-up children, on the given database, counting days from `start`. */
@@ -244,10 +249,25 @@ export function syntheticChildren(db: Db, start: Date) {
         if (step.kind === "journey") {
           const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } }))
             .plan as { journeyId: string };
-          const help = await journeyEarlyHelp(db, c.learner.id, plan.journeyId);
-          if (help?.parentHeadsUp && !c.headsUp.has(plan.journeyId)) {
+          const heads = c.parentId
+            ? (await parentHeadsUps(db, c.parentId, c.learner.id)).find(
+                (h) => h.journeyId === plan.journeyId,
+              )
+            : undefined;
+          const shown = c.parentId
+            ? !!heads
+            : !!(await journeyEarlyHelp(db, c.learner.id, plan.journeyId))?.parentHeadsUp;
+          if (shown && !c.headsUp.has(plan.journeyId)) {
             c.headsUp.add(plan.journeyId);
             note = " (parent heads-up)";
+          } else if (!shown && c.headsUp.has(plan.journeyId)) {
+            c.headsUp.delete(plan.journeyId);
+            note = " (parent heads-up withdrawn)";
+          }
+          // The note mentions the new pictures only once the child has finished that scene.
+          if (heads?.anotherWay && !c.newPictures.has(plan.journeyId)) {
+            c.newPictures.add(plan.journeyId);
+            note += " (heads-up: new pictures)";
           }
         }
         return `${step.kind === "journey" ? `teaching (${step.why})` : "practice"} ${code} ${s.score}${shown}${end}${note}`;

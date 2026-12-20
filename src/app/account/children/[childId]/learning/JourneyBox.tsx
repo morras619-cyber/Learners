@@ -2,7 +2,7 @@
  * I4: a teaching journey on the parent's "What Learners knows" page. The words come from
  * src/learning/engine/parent-words.ts (draft wording, for the founder's approval).
  */
-import type { ParentJourneyView } from "@/learning/engine/parent-words";
+import type { ParentJourneyView, headsUpWords } from "@/learning/engine/parent-words";
 
 const LABEL_STYLE: Record<ParentJourneyView["label"], string> = {
   Learning: "bg-sky-100 text-sky-950",
@@ -20,14 +20,25 @@ export type JourneyBoxProps = {
   /** Which time this is taught (a round stopped because the questions changed is not counted). */
   episode: number;
   view: ParentJourneyView;
+  /** The gentle heads-up (early help, only where switched on), or none. */
+  headsUp?: ReturnType<typeof headsUpWords> | null;
 };
 
-export function JourneyBox({ mixUpText, doTogether, episode, view }: JourneyBoxProps) {
+export function JourneyBox({ mixUpText, doTogether, episode, view, headsUp }: JourneyBoxProps) {
   return (
     <div className="rounded-lg border-2 border-sky-600 p-3" data-testid="journey">
       <h4 className="font-bold">
         {episode > 1 ? `Teaching again (time ${episode})` : "Teaching"}: {mixUpText}
       </h4>
+      {headsUp && (
+        <div className="mt-2 rounded-lg bg-sky-50 p-3" data-testid="journey-heads-up">
+          <p className="font-bold">{headsUp.title}</p>
+          <p>{headsUp.text}</p>
+          <p className="mt-1">{headsUp.doing}</p>
+          {headsUp.optional && <p className="mt-1">{headsUp.optional}</p>}
+          <p className="mt-1 text-sm text-zinc-700">{headsUp.after}</p>
+        </div>
+      )}
       <p className="mt-2 flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-3 py-1 font-semibold ${LABEL_STYLE[view.label]}`}
